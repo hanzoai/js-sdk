@@ -23,9 +23,11 @@
     "build": "tsc && tsc -p tsconfig.esm.json",
     "typecheck": "tsc --noEmit",
     "examples": "tsc -p examples/tsconfig.json",
+    "typecheck:consumer": "tsc -p test/types/tsconfig.json",
     "smoke": "node scripts/smoke.mjs",
+    "smoke:esm": "node scripts/smoke-esm.mjs",
     "wire": "node --test test/*.test.mjs",
-    "test": "npm run build && npm run smoke && npm run wire && npm run examples",
+    "test": "npm run build && npm run smoke && npm run smoke:esm && npm run wire && npm run examples && npm run typecheck:consumer",
     "generate": "./scripts/generate.sh",
     "prepublishOnly": "npm run build"
   },
@@ -39,8 +41,10 @@
   "exports": {
     ".": {
       "types": "./dist/hanzo.d.ts",
-      "import": "./dist/hanzo.js",
-      "require": "./dist/hanzo.js"
+      "node": "./dist/hanzo.js",
+      "import": "./dist/esm/hanzo.js",
+      "require": "./dist/hanzo.js",
+      "default": "./dist/hanzo.js"
     }
   }
 }
