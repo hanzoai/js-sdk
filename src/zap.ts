@@ -14,6 +14,8 @@
 
 import {
   CONTENT_TYPE,
+  GRAPHQL_PATH,
+  MCP_PATH,
   Method,
   PATH,
   SSE_PATH,
@@ -24,6 +26,8 @@ import {
   decodePingAck,
   decodeSubscribeAck,
   encodeAckReq,
+  encodeGraphQLReq,
+  encodeMCPReq,
   encodeSubscribeReq,
   encodeUnsubscribeReq,
   type AuthAck,
@@ -227,6 +231,36 @@ export class HanzoZapClient {
       ? `topic=${encodeURIComponent(topic)}&cursor=${cursorSeq.toString()}`
       : `topic=${encodeURIComponent(topic)}`;
     return `${this.apiBase}${SSE_PATH}?${qs}`;
+  }
+
+  /** Canonical host-wide GraphQL endpoint (`/v1/graphql`) projected from the same ZAP surface. */
+  graphqlUrl(): string {
+    return `${this.apiBase}${GRAPHQL_PATH}`;
+  }
+
+  /** Canonical host-wide MCP endpoint (`/v1/mcp`) projected from the same ZAP surface. */
+  mcpUrl(): string {
+    return `${this.apiBase}${MCP_PATH}`;
+  }
+
+  /** Executes a GraphQL query/mutation over the shared binary ZAP session (`Method.GRAPHQL = 0x0020`). */
+  async graphql(
+    query: string,
+    variables: Uint8Array = EMPTY,
+    operationName = "",
+  ): Promise<ZapRpcResponse> {
+    return this.call(
+      Method.GRAPHQL,
+      encodeGraphQLReq({ version: WIRE_VERSION, query, operationName, variables }),
+    );
+  }
+
+  /** Executes an MCP RPC (`initialize`, `tools/list`, `tools/call`) over the shared binary ZAP session (`Method.MCP = 0x0021`). */
+  async mcp(method: string, params: Uint8Array = EMPTY): Promise<ZapRpcResponse> {
+    return this.call(
+      Method.MCP,
+      encodeMCPReq({ version: WIRE_VERSION, method, params }),
+    );
   }
 
   async callHttp(method: number, payload: Uint8Array = EMPTY): Promise<ZapRpcResponse> {
