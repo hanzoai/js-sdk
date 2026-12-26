@@ -208,6 +208,36 @@ hands the same identity to any generated `*Api` class.
 Types are namespaced by capability: `budget.Allowance`, `search.Hit`,
 `audit.Event`, `graph.Fact`, `kb.Doc`, `answer.Answer`.
 
+## Native Binary ZAP Transport (`/v1/zap`, `/v1/ws`, `/v1/sse`)
+
+In addition to REST over `/v1/<svc>` (HIP-0119 / HIP-0128), `hanzoai` ships a
+zero-JSON, zero-gRPC, zero-sidecar Pure-PQ binary ZAP client under the `zap`
+namespace (`zap.HanzoZapClient`):
+
+- **Primary full-duplex:** QUIC WebTransport (`https://zap.hanzo.ai/v1/zap`)
+- **Universal duplex fallback:** Binary WebSocket (`wss://api.hanzo.ai/v1/ws`)
+- **Unary binary RPC:** HTTP/2 `POST https://api.hanzo.ai/v1/zap` (`Content-Type: application/x-zap`)
+- **SSE compatibility stream:** `GET https://api.hanzo.ai/v1/sse?topic=...`
+- **Stateless session resumption:** Automatic `ZPT1` AES-256-GCM session tickets (`zap.Method.TICKET`) minted and refreshed transparently across pod reconnects.
+
+```ts
+import { zap } from 'hanzoai';
+
+const client = new zap.HanzoZapClient({
+  apiBase: 'https://api.hanzo.ai',
+  getToken: () => process.env.HANZO_API_KEY!,
+});
+
+await client.connect();                          // authenticates + auto-mints ZPT1 ticket
+const pong = await client.ping();                // binary ZAP frame, zero JSON on wire
+const mcp = await client.mcp('tools/list');      // MCP over shared binary ZAP session
+const sse = client.sseUrl('events.*');           // https://api.hanzo.ai/v1/sse?topic=events.*
+client.close();
+```
+
+All first-party endpoints stay strictly under `/v1/<svc>` (never `/api/*`, never
+gRPC).
+
 ## Examples
 
 Nine flows under [`examples/`](examples), one directory each, every one a

@@ -1,12 +1,13 @@
 // Copyright © 2026 Hanzo AI. Apache-2.0 License.
 //
-// Hanzo Shared First-Party Binary ZAP Client (`/v1/zap`, HIP-1501).
+// Hanzo Shared First-Party Binary ZAP Client (`/v1/zap`, HIP-1501 / HIP-0119 / HIP-0128 / HIP-1482).
 //
-// - Single canonical endpoint: `/v1/zap`
+// - Single canonical binary RPC endpoint: `/v1/zap` (zero gRPC, zero sidecars, Pure-PQ TLS)
 // - Transport hierarchy:
 //     1. QUIC WebTransport (`https://zap.hanzo.ai/v1/zap`) — primary full-duplex
-//     2. Binary WebSocket (`wss://api.hanzo.ai/v1/zap`)    — universal duplex fallback
+//     2. Binary WebSocket (`wss://api.hanzo.ai/v1/ws`)     — universal duplex fallback
 //     3. Binary HTTP/2 fetch (`POST https://api.hanzo.ai/v1/zap`, `application/x-zap`) — unary/stream RPC
+// - External SSE compatibility endpoint: `/v1/sse`
 // - ZERO JSON serialization on the ZAP wire (Uint8Array / DataView only).
 // - Monotonic correlation promise IDs, explicit ACK resolution, durable
 //   sequence-cursor subscriptions with automatic replay on reconnect, and
