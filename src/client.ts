@@ -20,6 +20,7 @@ import { Graph } from './graph';
 import { Kb } from './kb';
 import { Policy } from './policy';
 import { Search } from './search';
+import { Zoo } from './zoo';
 
 /**
  * How the client is addressed and who it is.
@@ -75,6 +76,7 @@ export class Client {
   readonly search: Search;
   readonly kb: Kb;
   readonly graph: Graph;
+  readonly zoo: Zoo;
 
   private readonly id: string;
   private readonly secret: string;
@@ -98,6 +100,11 @@ export class Client {
     this.search = new Search(call);
     this.kb = new Kb(call);
     this.graph = new Graph(call);
+    this.zoo = new Zoo({
+      base: this.base,
+      call: (method, path, opts) => this.zooSend(method, path, opts),
+      stream: (path, query, signal) => this.zooStream(path, query, signal),
+    });
   }
 
   /**
@@ -240,12 +247,41 @@ export class Client {
     return this.once(method, path, opts, await this.token());
   }
 
-  private async once(method: string, path: string, opts: Sent, token: string): Promise<Reply> {
+  private hasCredentials(): boolean {
+    return Boolean(this.scope || (this.id && this.secret));
+  }
+
+  private async zooSend(method: string, path: string, opts: Sent = {}): Promise<Reply> {
+    if (this.hasCredentials()) return this.send(method, path, opts);
+    return this.once(method, path, opts, undefined);
+  }
+
+  private async zooStream(path: string, query?: Query, signal?: AbortSignal): Promise<Response> {
+    const open = async (token: string | undefined): Promise<Response> => {
+      const url = this.base + path + terms(query);
+      const headers: Record<string, string> = { accept: 'text/event-stream' };
+      if (token) headers.authorization = `Bearer ${token}`;
+      try {
+        return await globalThis.fetch(url, { method: 'GET', headers, ...(signal ? { signal } : {}) });
+      } catch (cause) {
+        if ((cause as Error)?.name === 'AbortError') throw cause;
+        throw new Fault(0, 'unreachable', `GET ${url}: ${(cause as Error).message}`, '');
+      }
+    };
+    if (!this.hasCredentials()) return open(undefined);
+    const res = await open(await this.token());
+    if (res.status !== 401) return res;
+    this.held = '';
+    this.until = 0;
+    return open(await this.token());
+  }
+
+  private async once(method: string, path: string, opts: Sent, token: string | undefined): Promise<Reply> {
     const url = this.base + path + terms(opts.query);
     const headers: Record<string, string> = {
-      authorization: `Bearer ${token}`,
       accept: 'application/json',
     };
+    if (token) headers.authorization = `Bearer ${token}`;
     if (opts.body !== undefined) headers['content-type'] = opts.type ?? 'application/json';
     // A body with its own content type is sent verbatim — an export upload is
     // bytes, not a JSON document about bytes.

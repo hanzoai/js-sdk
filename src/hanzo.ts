@@ -51,4 +51,5 @@ export * as audit from './audit';
 export * as search from './search';
 export * as kb from './kb';
 export * as graph from './graph';
+export * as zoo from './zoo';
 export * as zap from './zap';

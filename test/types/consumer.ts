@@ -59,5 +59,15 @@ async function six(): Promise<void> {
       console.log(a.id, a.clause);
       break;
   }
+
+  const ov = await client.zoo.overview({ includePrivate: false });
+  void ov.models.total;
+  const fams = await client.zoo.families({ species: 'zen' });
+  void fams.summary.species_total;
+  void client.zoo.dashboardUrl();
+  for await (const ev of client.zoo.stream({ species: 'zen' })) {
+    void ev.event;
+    break;
+  }
 }
 void six();
