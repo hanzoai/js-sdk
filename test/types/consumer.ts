@@ -64,6 +64,10 @@ async function six(): Promise<void> {
   void ov.models.total;
   const fams = await client.zoo.families({ species: 'zen' });
   void fams.summary.species_total;
+  const lease = await client.zoo.claim('zen', 'zen7', { holder: 'agent-1', ttl_seconds: 1800 });
+  void lease.lease.fencing_token;
+  const rel = await client.zoo.releaseIndex({ species: 'zen', confirmed: true });
+  void rel.summary.confirmed_artifacts;
   void client.zoo.dashboardUrl();
   for await (const ev of client.zoo.stream({ species: 'zen' })) {
     void ev.event;

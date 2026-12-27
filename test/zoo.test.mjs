@@ -65,6 +65,21 @@ function startMockServer() {
           res.write(
             'id: 43\nevent: status_update\ndata: {"id":"upd_1",\ndata: "title":"12/12 BF16 gate pass"}\n\n',
           );
+          res.write(
+            'id: 44\nevent: lease_claimed\ndata: {"family":"zen","generation":"zen7","track":"","mode":"exclusive","active":true,"holder":"agent-1","fencing_token":1}\n\n',
+          );
+          res.write(
+            'id: 45\nevent: lease_renewed\ndata: {"family":"zen","generation":"zen7","track":"","mode":"exclusive","active":true,"holder":"agent-1","fencing_token":1}\n\n',
+          );
+          res.write(
+            'id: 46\nevent: lease_released\ndata: {"family":"zen","generation":"zen7","track":"","mode":"exclusive","active":false,"holder":"agent-1","fencing_token":1}\n\n',
+          );
+          res.write(
+            'id: 47\nevent: audit_updated\ndata: {"family":"zen","generation":"zen7","artifact_key":"ptq1_0:zenlm/zen7-mini-35b-a3b-gguf","status":"ready","sha_verified":true}\n\n',
+          );
+          res.write(
+            'id: 48\nevent: audit_confirmed\ndata: {"family":"zen","generation":"zen7","artifact_key":"ptq1_0:zenlm/zen7-mini-35b-a3b-gguf","status":"confirmed","confirmed":true}\n\n',
+          );
           if (!sseHold) res.end();
         }
       }, 15);
@@ -132,6 +147,162 @@ function startMockServer() {
           visibility: 'private_included',
           update: { id: 'upd_99', family: 'zen', species: 'zen', generation: 'zen7', kind: parsedBody.kind, title: parsedBody.title, actor: 'hanzo/z', created_at: '2026-12-27T00:00:00Z' },
         });
+      case 'POST /v1/zoo/families/zen/generations/zen7/claim':
+        if (parsedBody.holder === 'conflict-holder') {
+          return reply(409, { code: 'lease_conflict', detail: 'already held by agent-1' });
+        }
+        return reply(200, {
+          visibility: 'private_included',
+          lease: {
+            family: 'zen',
+            species: 'zen',
+            generation: 'zen7',
+            track: parsedBody.track ?? '',
+            mode: parsedBody.track ? 'branch' : 'exclusive',
+            active: true,
+            holder: parsedBody.holder ?? 'hanzo/z',
+            work: parsedBody.work ?? '',
+            node: parsedBody.node ?? '',
+            job_id: parsedBody.job_id ?? '',
+            fencing_token: 7,
+            ttl_seconds: parsedBody.ttl_seconds ?? 1800,
+          },
+        });
+      case 'POST /v1/zoo/families/zen/generations/zen7/renew':
+        return reply(200, {
+          visibility: 'private_included',
+          lease: {
+            family: 'zen',
+            species: 'zen',
+            generation: 'zen7',
+            track: parsedBody.track ?? '',
+            mode: parsedBody.track ? 'branch' : 'exclusive',
+            active: true,
+            holder: parsedBody.holder ?? 'hanzo/z',
+            work: parsedBody.work ?? 'gate-eval',
+            job_id: parsedBody.job_id ?? 'job-1',
+            fencing_token: parsedBody.fencing_token,
+            ttl_seconds: parsedBody.ttl_seconds ?? 3600,
+          },
+        });
+      case 'POST /v1/zoo/families/zen/generations/zen7/release':
+        return reply(200, {
+          visibility: 'private_included',
+          lease: {
+            family: 'zen',
+            species: 'zen',
+            generation: 'zen7',
+            track: parsedBody.track ?? '',
+            mode: parsedBody.track ? 'branch' : 'exclusive',
+            active: false,
+            holder: parsedBody.holder ?? 'hanzo/z',
+            fencing_token: parsedBody.fencing_token ?? 7,
+            ttl_seconds: 0,
+          },
+        });
+      case 'GET /v1/zoo/release-index':
+        return reply(200, {
+          visibility: url.searchParams.get('include_private') === 'true' ? 'private_included' : 'public',
+          summary: {
+            total_artifacts: 2,
+            confirmed_artifacts: 1,
+            audited_artifacts: 2,
+            ready_artifacts: 1,
+            stale_artifacts: 0,
+            failing_artifacts: 0,
+            pending_artifacts: 0,
+            active_leases: 1,
+            branch_tracks: 1,
+          },
+          data: [
+            {
+              family: 'zen',
+              family_name: 'Zen',
+              species: 'zen',
+              generation: 'zen7',
+              generation_name: 'Zen 7',
+              stage: 'gating',
+              visibility: 'public',
+              audit: {
+                family: 'zen',
+                species: 'zen',
+                generation: 'zen7',
+                artifact_key: 'ptq1_0:zenlm/zen7-mini-35b-a3b-gguf',
+                format: 'ptq1_0',
+                hf_repo: 'zenlm/zen7-mini-35b-a3b-GGUF',
+                weight_sha256: 'abc123',
+                hf_sha256_match: true,
+                sha_verified: true,
+                gates_passed: 12,
+                gates_total: 12,
+                visibility: 'public',
+                status: 'confirmed',
+                confirmed: true,
+                checks: {
+                  identity: { status: 'pass', measured_sha256: 'abc123' },
+                  propaganda: { status: 'pass', measured_sha256: 'abc123' },
+                  privacy: { status: 'pass', measured_sha256: 'abc123' },
+                  safety: { status: 'pass', measured_sha256: 'abc123' },
+                  benchmarks: { status: 'pass', measured_sha256: 'abc123' },
+                  performance: { status: 'pass', measured_sha256: 'abc123' },
+                  checksum_provenance: { status: 'pass', measured_sha256: 'abc123' },
+                },
+              },
+              lease: { family: 'zen', generation: 'zen7', track: '', mode: 'exclusive', active: true, holder: 'agent-1', fencing_token: 7 },
+              leases: [{ family: 'zen', generation: 'zen7', track: '', mode: 'exclusive', active: true, holder: 'agent-1', fencing_token: 7 }],
+            },
+          ],
+          by_lineage: [{ family: 'zen', family_name: 'Zen', species: 'zen', entries: [] }],
+          total: 1,
+        });
+      case 'POST /v1/zoo/families/zen/generations/zen7/audits':
+        if (parsedBody.format === 'pq2_0') {
+          return reply(422, { code: 'unprocessable', detail: 'forbidden 2-bit ternary pretender format' });
+        }
+        return reply(200, {
+          visibility: 'private_included',
+          audit: {
+            family: 'zen',
+            species: 'zen',
+            generation: 'zen7',
+            artifact_key: parsedBody.artifact_key ?? `${parsedBody.format}:${parsedBody.hf_repo.toLowerCase()}`,
+            format: parsedBody.format,
+            hf_repo: parsedBody.hf_repo,
+            weight_sha256: parsedBody.weight_sha256,
+            hf_sha256_match: Boolean(parsedBody.hf_sha256_match),
+            sha_verified: true,
+            gates_passed: parsedBody.gates_passed ?? 12,
+            gates_total: parsedBody.gates_total ?? 12,
+            visibility: parsedBody.visibility ?? 'public',
+            checks: parsedBody.checks,
+            status: 'ready',
+            confirmed: false,
+          },
+        });
+      case 'POST /v1/zoo/families/zen/generations/zen7/confirm':
+        return reply(200, {
+          visibility: 'private_included',
+          audit: {
+            family: 'zen',
+            species: 'zen',
+            generation: 'zen7',
+            artifact_key: parsedBody.artifact_key,
+            format: 'ptq1_0',
+            hf_repo: 'zenlm/zen7-mini-35b-a3b-GGUF',
+            weight_sha256: parsedBody.weight_sha256,
+            hf_sha256_match: true,
+            sha_verified: true,
+            gates_passed: 12,
+            gates_total: 12,
+            visibility: 'public',
+            checks: {},
+            status: parsedBody.confirmed ? 'confirmed' : 'ready',
+            confirmed: parsedBody.confirmed,
+            confirmed_by: 'hanzo/z',
+            confirmed_sha256: parsedBody.confirmed ? parsedBody.weight_sha256 : '',
+            confirm_note: parsedBody.note ?? '',
+          },
+        });
       case 'GET /v1/zoo/updates':
         return reply(200, { visibility: 'public', data: [{ id: 'upd_99', family: 'zen', generation: 'zen7', kind: 'gate', title: 'Gate pass' }], total: 1 });
       case 'GET /v1/zoo/models':
@@ -197,10 +368,19 @@ test('zoo covers all 18 REST endpoints, query params, path escaping, and dashboa
     const gen = await c.zoo.generation('zen', 'zen7', { org: 'hanzo' });
     assert.equal(gen.generation.id, 'zen7');
 
-    const updated = await c.zoo.updateGeneration('zen', 'zen7', { stage: 'public', owner: 'zen-release', bf16_gates_passed: 12 });
+    const updated = await c.zoo.updateGeneration('zen', 'zen7', {
+      stage: 'public',
+      owner: 'zen-release',
+      bf16_gates_passed: 12,
+      fencing_token: 7,
+      holder: 'agent-1',
+      track: '',
+    });
     assert.equal(updated.generation.stage, 'public');
     assert.equal(srv.calls.at(-1).method, 'PUT');
     assert.equal(srv.calls.at(-1).body.bf16_gates_passed, 12);
+    assert.equal(srv.calls.at(-1).body.fencing_token, 7);
+    assert.equal(srv.calls.at(-1).body.holder, 'agent-1');
 
     const posted = await c.zoo.postUpdate('zen', 'zen7', { kind: 'gate', title: '12/12 pass', metrics: { pass: 12 } });
     assert.equal(posted.update.id, 'upd_99');
@@ -257,7 +437,7 @@ test('zoo.stream parses event-driven SSE frames, UTF-8 split chunks, multiline d
     for await (const ev of c.zoo.stream({ org: 'hanzo', includePrivate: false, species: 'zen' })) {
       received.push(ev);
     }
-    assert.equal(received.length, 3);
+    assert.equal(received.length, 8);
     assert.equal(received[0].event, 'snapshot');
     assert.equal(received[0].data.visibility, 'public');
     assert.equal(received[1].id, '42');
@@ -266,6 +446,11 @@ test('zoo.stream parses event-driven SSE frames, UTF-8 split chunks, multiline d
     assert.equal(received[2].id, '43');
     assert.equal(received[2].event, 'status_update');
     assert.equal(received[2].data.title, '12/12 BF16 gate pass');
+    assert.deepEqual(
+      received.slice(3).map((e) => e.event),
+      ['lease_claimed', 'lease_renewed', 'lease_released', 'audit_updated', 'audit_confirmed'],
+    );
+    assert.deepEqual([...hanzoai.zoo.ZOO_STREAM_EVENTS], received.map((e) => e.event));
 
     // Error status raises Fault
     await assert.rejects(async () => {
@@ -303,6 +488,119 @@ test('zoo attaches IAM Bearer token and refreshes once on 401 when credentials a
     const ov = await c.zoo.overview();
     assert.equal(ov.models.total, 65);
     assert.equal(srv.calls.at(-1).headers.authorization, 'Bearer tok-fresh');
+  } finally {
+    await srv.close();
+  }
+});
+
+test('zoo atomic generation leases (claim, renew, release) and release audit matrix (releaseIndex, recordAudit, confirmAudit)', async () => {
+  const srv = await startMockServer();
+  try {
+    const c = new hanzoai.Client({ base: srv.base });
+
+    const claimed = await c.zoo.claim('zen', 'zen7', {
+      holder: 'agent-1',
+      work: 'ptq1-qat',
+      node: 'dgx-1',
+      job_id: 'job-99',
+      ttl_seconds: 1800,
+      track: 'exp/ptq1',
+      org: 'hanzo',
+    });
+    assert.equal(claimed.lease.active, true);
+    assert.equal(claimed.lease.mode, 'branch');
+    assert.equal(claimed.lease.fencing_token, 7);
+    assert.equal(srv.calls.at(-1).method, 'POST');
+    assert.equal(srv.calls.at(-1).pathname, '/v1/zoo/families/zen/generations/zen7/claim');
+
+    // 409 Conflict surfaces as Fault
+    await assert.rejects(
+      () => c.zoo.claim('zen', 'zen7', { holder: 'conflict-holder' }),
+      (err) => err instanceof hanzoai.answer.Fault && err.status === 409 && err.code === 'lease_conflict',
+    );
+
+    const renewed = await c.zoo.renew('zen', 'zen7', {
+      holder: 'agent-1',
+      fencing_token: 7,
+      ttl_seconds: 3600,
+      work: 'hanzo-gate-12/12',
+      job_id: 'job-99',
+      track: 'exp/ptq1',
+      org: 'hanzo',
+    });
+    assert.equal(renewed.lease.active, true);
+    assert.equal(renewed.lease.ttl_seconds, 3600);
+    assert.equal(srv.calls.at(-1).body.fencing_token, 7);
+
+    const released = await c.zoo.release('zen', 'zen7', {
+      holder: 'agent-1',
+      fencing_token: 7,
+      track: 'exp/ptq1',
+      force: false,
+      org: 'hanzo',
+    });
+    assert.equal(released.lease.active, false);
+    assert.equal(srv.calls.at(-1).pathname, '/v1/zoo/families/zen/generations/zen7/release');
+
+    const idx = await c.zoo.releaseIndex({
+      species: 'zen',
+      family: 'zen',
+      status: 'confirmed',
+      confirmed: true,
+      org: 'hanzo',
+      includePrivate: true,
+    });
+    assert.equal(idx.visibility, 'private_included');
+    assert.equal(idx.summary.confirmed_artifacts, 1);
+    assert.equal(idx.data[0].audit.artifact_key, 'ptq1_0:zenlm/zen7-mini-35b-a3b-gguf');
+    assert.deepEqual(srv.calls.at(-1).query, {
+      org: 'hanzo',
+      include_private: 'true',
+      species: 'zen',
+      family: 'zen',
+      status: 'confirmed',
+      confirmed: 'true',
+    });
+
+    const recorded = await c.zoo.recordAudit('zen', 'zen7', {
+      org: 'hanzo',
+      format: 'ptq1_0',
+      hf_repo: 'zenlm/zen7-mini-35b-a3b-GGUF',
+      weight_sha256: 'abc123',
+      hf_sha256_match: true,
+      gates_passed: 12,
+      gates_total: 12,
+      checks: {
+        identity: { status: 'pass', measured_sha256: 'abc123' },
+        checksum_provenance: { status: 'pass', measured_sha256: 'abc123' },
+      },
+    });
+    assert.equal(recorded.audit.status, 'ready');
+    assert.equal(recorded.audit.sha_verified, true);
+    assert.equal(srv.calls.at(-1).pathname, '/v1/zoo/families/zen/generations/zen7/audits');
+
+    await assert.rejects(
+      () =>
+        c.zoo.recordAudit('zen', 'zen7', {
+          format: 'pq2_0',
+          hf_repo: 'zenlm/zen7-mini-35b-a3b-GGUF',
+          weight_sha256: 'abc123',
+          checks: {},
+        }),
+      (err) => err instanceof hanzoai.answer.Fault && err.status === 422,
+    );
+
+    const confirmed = await c.zoo.confirmAudit('zen', 'zen7', {
+      org: 'hanzo',
+      artifact_key: 'ptq1_0:zenlm/zen7-mini-35b-a3b-gguf',
+      weight_sha256: 'abc123',
+      confirmed: true,
+      note: '12/12 gate verified',
+    });
+    assert.equal(confirmed.audit.confirmed, true);
+    assert.equal(confirmed.audit.status, 'confirmed');
+    assert.equal(confirmed.audit.confirm_note, '12/12 gate verified');
+    assert.equal(srv.calls.at(-1).pathname, '/v1/zoo/families/zen/generations/zen7/confirm');
   } finally {
     await srv.close();
   }

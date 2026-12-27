@@ -1,5 +1,9 @@
 // zoo-types — typed request/response contracts for the /v1/zoo/* Global AI Zoo API.
 
+import type { GenerationLease, WeightAudit, ZooStreamEventName } from './zoo-release-types';
+
+export * from './zoo-release-types';
+
 /** Canonical top-level AI species identifiers on /v1/zoo/families. */
 export const SPECIES = [
   'zen',
@@ -119,6 +123,9 @@ export interface UpdateGenerationBody {
   receipt_refs?: string[];
   formats?: FormatVariant[];
   blockers?: string[];
+  fencing_token?: number;
+  holder?: string;
+  track?: string;
 }
 
 export interface PostUpdateBody {
@@ -258,6 +265,8 @@ export interface GenerationRecord {
   gate: GateStatus;
   blockers: string[];
   next_milestone?: string;
+  lease?: GenerationLease | null;
+  leases?: GenerationLease[];
   updated_at?: string;
   updated_by?: string;
 }
@@ -335,6 +344,9 @@ export interface GenerationDetailOut {
   family: string;
   species: string;
   generation: GenerationRecord;
+  lease?: GenerationLease | null;
+  leases?: GenerationLease[];
+  audits?: WeightAudit[];
   benchmarks: Record<string, BenchmarkScore>;
   recent_runs: ZooRun[];
   recent_updates: StatusUpdate[];
@@ -678,7 +690,7 @@ export interface ZooStreamSnapshot {
 
 export interface ZooStreamEvent<T = unknown> {
   id?: string;
-  event: string;
+  event: ZooStreamEventName;
   data: T;
   rawData: string;
   retry?: number;

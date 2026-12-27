@@ -8,9 +8,11 @@
 import { Fault, value, type Call, type Query } from './answer';
 import type {
   ChainOut,
+  ClaimLeaseBody,
   CommonsArtifact,
   CommonsOpts,
   CommonsOut,
+  ConfirmAuditBody,
   DatasetsOpts,
   DatasetsOut,
   FamiliesOpts,
@@ -19,6 +21,7 @@ import type {
   FederatedOut,
   GenerationDetailOut,
   HealthOut,
+  LeaseOut,
   MemoryBank,
   MemoryBanksOpts,
   MemoryBanksOut,
@@ -28,6 +31,11 @@ import type {
   OverviewOut,
   PostUpdateBody,
   PostUpdateOut,
+  RecordAuditBody,
+  ReleaseIndexOpts,
+  ReleaseIndexOut,
+  ReleaseLeaseBody,
+  RenewLeaseBody,
   RunsOpts,
   RunsOut,
   ScopeOpts,
@@ -35,6 +43,7 @@ import type {
   UpdateGenerationBody,
   UpdatesOpts,
   UpdatesOut,
+  WeightAuditOut,
   ZooStreamEvent,
 } from './zoo-types';
 
@@ -215,6 +224,78 @@ export class Zoo {
     return value(reply, asTyped<PostUpdateOut>);
   }
 
+  /** POST /v1/zoo/families/:family/generations/:gen/claim */
+  async claim(family: string, gen: string, body: ClaimLeaseBody = {}): Promise<LeaseOut> {
+    const reply = await this.transport.call(
+      'POST',
+      `/v1/zoo/families/${encodeURIComponent(family)}/generations/${encodeURIComponent(gen)}/claim`,
+      { body },
+    );
+    return value(reply, asTyped<LeaseOut>);
+  }
+
+  /** POST /v1/zoo/families/:family/generations/:gen/renew */
+  async renew(family: string, gen: string, body: RenewLeaseBody): Promise<LeaseOut> {
+    const reply = await this.transport.call(
+      'POST',
+      `/v1/zoo/families/${encodeURIComponent(family)}/generations/${encodeURIComponent(gen)}/renew`,
+      { body },
+    );
+    return value(reply, asTyped<LeaseOut>);
+  }
+
+  /** POST /v1/zoo/families/:family/generations/:gen/release */
+  async release(family: string, gen: string, body: ReleaseLeaseBody = {}): Promise<LeaseOut> {
+    const reply = await this.transport.call(
+      'POST',
+      `/v1/zoo/families/${encodeURIComponent(family)}/generations/${encodeURIComponent(gen)}/release`,
+      { body },
+    );
+    return value(reply, asTyped<LeaseOut>);
+  }
+
+  /** GET /v1/zoo/release-index */
+  async releaseIndex(opts?: ReleaseIndexOpts): Promise<ReleaseIndexOut> {
+    const reply = await this.transport.call('GET', '/v1/zoo/release-index', {
+      query: {
+        ...scopeQuery(opts),
+        species: opts?.species,
+        family: opts?.family,
+        status: opts?.status,
+        confirmed: opts?.confirmed,
+      },
+    });
+    return value(reply, asTyped<ReleaseIndexOut>);
+  }
+
+  /** POST /v1/zoo/families/:family/generations/:gen/audits */
+  async recordAudit(
+    family: string,
+    gen: string,
+    body: RecordAuditBody,
+  ): Promise<WeightAuditOut> {
+    const reply = await this.transport.call(
+      'POST',
+      `/v1/zoo/families/${encodeURIComponent(family)}/generations/${encodeURIComponent(gen)}/audits`,
+      { body },
+    );
+    return value(reply, asTyped<WeightAuditOut>);
+  }
+
+  /** POST /v1/zoo/families/:family/generations/:gen/confirm */
+  async confirmAudit(
+    family: string,
+    gen: string,
+    body: ConfirmAuditBody,
+  ): Promise<WeightAuditOut> {
+    const reply = await this.transport.call(
+      'POST',
+      `/v1/zoo/families/${encodeURIComponent(family)}/generations/${encodeURIComponent(gen)}/confirm`,
+      { body },
+    );
+    return value(reply, asTyped<WeightAuditOut>);
+  }
+
   /** GET /v1/zoo/updates */
   async updates(opts?: UpdatesOpts): Promise<UpdatesOut> {
     const reply = await this.transport.call('GET', '/v1/zoo/updates', {
@@ -351,7 +432,9 @@ export class Zoo {
 
   /**
    * Event-driven SSE stream reading `GET /v1/zoo/stream` (zero polling).
-   * Yields `snapshot`, `generation_updated`, and `status_update` frames as they arrive.
+   * Yields `snapshot`, `generation_updated`, `status_update`, `lease_claimed`,
+   * `lease_renewed`, `lease_released`, `audit_updated`, and `audit_confirmed`
+   * frames as they arrive.
    */
   async *stream(opts?: StreamOpts): AsyncGenerator<ZooStreamEvent, void, unknown> {
     const res = await this.transport.stream(
