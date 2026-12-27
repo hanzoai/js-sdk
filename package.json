@@ -4,7 +4,14 @@
   "description": "The official TypeScript library for the Hanzo API",
   "author": "Hanzo <dev@hanzo.ai>",
   "license": "Apache-2.0",
-  "repository": "github:hanzoai/js-sdk",
+  "repository": {
+    "type": "git",
+    "url": "https://git.hanzo.ai/hanzoai/js-sdk"
+  },
+  "homepage": "https://git.hanzo.ai/hanzoai/js-sdk",
+  "bugs": {
+    "url": "https://git.hanzo.ai/hanzoai/js-sdk/issues"
+  },
   "type": "commonjs",
   "main": "dist/hanzo.js",
   "module": "dist/esm/hanzo.js",
