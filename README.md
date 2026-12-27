@@ -39,6 +39,30 @@ Calls without a valid credential are limited per address in 8-hour windows.
 Past the limit the answer is `429`, which arrives as an `AxiosError` with
 `err.response.status` set.
 
+## Hanzo Zoo
+
+Use `client.zoo` for the research catalog and Science Ledger projections at `/v1/zoo`. The fleet and private views require Hanzo IAM authorization in the active organization.
+
+```ts
+import { Client } from 'hanzoai';
+
+const app = new Client().zoo;
+const runs = await app.runs({ includePrivate: true, limit: 20 });
+const experiments = await app.experiments({ includePrivate: true, status: 'running' });
+const fleet = await app.fleet({ includePrivate: true, history: true });
+const frontier = await app.benchmarks({ view: 'pareto', axis: 'latency' });
+```
+
+### Interpreting a record
+
+Read `sources`, `observed_at`, `history_truncated` and `next_cursor` before counting work. An unavailable source leaves activity unknown. A Science record marked `unverified_running` needs a fresh Compute observation. `historical_import` records describe past work.
+
+On a job, `target` is a requested placement and `claimed_worker` is the scheduler's binding. In Science attribution, `agent_model` describes the researcher and `model` identifies the subject when explicitly recorded. Treat declarations as unverified and skip conflicting attributions. An absent `autonomous` field means unknown.
+
+Use the same filters with each returned cursor. Benchmarks support `compare`, `leaderboard` and `pareto` views. Keep protocols, cohorts, scoring modes and checkpoints separate.
+
+Run `node scripts/qualify-zoo.mjs` after building to check anonymous reads, private denials, the event stream and service health. Supply a Cloud base URL as the first argument to test an independent installation.
+
 ## Auth
 
 One scheme: a bearer token — an IAM access token or a Cloud API key. The server

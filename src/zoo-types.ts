@@ -1,10 +1,30 @@
-// zoo-types — typed request/response contracts for the /v1/zoo/* Global AI Zoo API.
+// Request and response types for Hanzo Zoo.
+import type {
+  ZooWorkflowStatus,
+  Activity,
+  EvidenceCounts,
+  Release,
+  SourceReport,
+  ZooBaseModelRef,
+  ZooEvolutionSummary,
+  ZooFamilyGovernance,
+  ZooGateSpec,
+  ZooGatesSummary,
+  ZooGovernanceContract,
+  ZooModelFormat,
+  ZooModelProvenance,
+  ZooUpdateEntry,
+  ZooVoteURLs,
+} from './zoo-research';
+export * from './zoo-research';
+import type { ScientificAttribution } from './zoo-index';
+export * from './zoo-index';
 
 import type { GenerationLease, WeightAudit, ZooStreamEventName } from './zoo-release-types';
 
 export * from './zoo-release-types';
 
-/** Canonical top-level AI species identifiers on /v1/zoo/families. */
+/** Known family keys. Use families() for the current IAM-visible catalog. */
 export const SPECIES = [
   'zen',
   'kai',
@@ -63,12 +83,14 @@ export interface UpdatesOpts extends ScopeOpts {
 }
 
 export interface ModelsOpts extends ScopeOpts {
+  tier?: string;
   family?: string;
   status?: string;
   q?: string;
 }
 
 export interface RunsOpts extends ScopeOpts {
+  exactModel?: boolean;
   study?: string;
   system?: string;
   model?: string;
@@ -108,20 +130,13 @@ export interface StreamOpts extends ScopeOpts {
 
 export interface UpdateGenerationBody {
   org?: string;
-  stage?: GenerationStage;
-  visibility?: 'public' | 'private';
+  stage?: ZooWorkflowStatus | 'research' | 'qat' | 'gating' | 'staged';
+  visibility?: 'private';
   owner?: string;
   workstream?: string;
   summary?: string;
   docs_markdown?: string;
   next_milestone?: string;
-  sha256_verified?: boolean;
-  bf16_gates_passed?: number;
-  quant_gates_passed?: number;
-  gate_total?: number;
-  gate_program?: string;
-  receipt_refs?: string[];
-  formats?: FormatVariant[];
   blockers?: string[];
   fencing_token?: number;
   holder?: string;
@@ -136,7 +151,7 @@ export interface PostUpdateBody {
   metrics?: Record<string, unknown>;
   commit_sha?: string;
   receipt_url?: string;
-  visibility?: 'public' | 'private';
+  visibility?: 'private';
 }
 
 // ── Response types ───────────────────────────────────────────────────────────
@@ -204,6 +219,10 @@ export interface ChainOverview {
 }
 
 export interface OverviewOut {
+  sources?: SourceReport;
+  families_endpoint?: string;
+  specimens_endpoint?: string;
+  governance?: GovernanceLinks;
   visibility: Visibility;
   models: ModelFamilySummary;
   studies_total: number;
@@ -284,6 +303,13 @@ export interface FamilyReadiness {
 }
 
 export interface FamilySummary {
+  root_architecture?: string;
+  base_models?: ZooBaseModelRef[];
+  specimen_count?: number;
+  open_weight?: boolean;
+  default_license?: string;
+  governance?: ZooFamilyGovernance;
+  evolution_summary?: ZooEvolutionSummary;
   id: string;
   species: string;
   name: string;
@@ -309,6 +335,8 @@ export interface GlobalSpeciesSummary {
 }
 
 export interface StatusUpdate {
+  digest?: string;
+  model?: string;
   id: string;
   family: string;
   species: string;
@@ -398,6 +426,8 @@ export interface ModelTelemetry {
 }
 
 export interface RunRef {
+  evidence?: string;
+  ended?: string;
   id: string;
   benchmark: string;
   study?: string;
@@ -418,6 +448,35 @@ export interface MemoryBankRef {
 }
 
 export interface ZooModel {
+  releases?: Release[];
+  variant_runs?: RunRef[];
+  activity?: Activity;
+  release?: Release;
+  listed?: boolean;
+  evidence?: EvidenceCounts;
+  last_updated?: string;
+  family_slug?: string;
+  generation?: number;
+  visibility?: string;
+  availability?: string;
+  foundation?: string;
+  thinking_mode?: string;
+  looping_mode?: string;
+  capabilities?: string[];
+  hardware_class?: string;
+  shared_weights?: boolean;
+  shared_weights_base?: string;
+  paired_required?: boolean;
+  certified?: boolean;
+  gates_summary?: ZooGatesSummary;
+  formats?: ZooModelFormat[];
+  hf_repos?: string[];
+  blockers?: string[];
+  owner?: string;
+  eta?: string;
+  active_job_id?: string;
+  notes?: string;
+  updated_at?: string;
   id: string;
   name: string;
   family: string;
@@ -435,6 +494,7 @@ export interface ZooModel {
 }
 
 export interface ModelsOut {
+  sources?: SourceReport;
   visibility: Visibility;
   data: ZooModel[];
   total: number;
@@ -442,6 +502,10 @@ export interface ModelsOut {
 }
 
 export interface ModelDetailOut {
+  sources?: SourceReport;
+  gate_specs?: ZooGateSpec[];
+  provenance?: ZooModelProvenance;
+  updates?: ZooUpdateEntry[];
   visibility: Visibility;
   model: ZooModel;
 }
@@ -469,6 +533,7 @@ export interface ZooDataset {
 }
 
 export interface DatasetsOut {
+  sources?: SourceReport;
   visibility: Visibility;
   data: ZooDataset[];
   total: number;
@@ -485,6 +550,11 @@ export interface ZooMeasure {
 }
 
 export interface ZooRun {
+  attribution?: ScientificAttribution;
+  track?: string;
+  receipt_sha256?: string;
+  checkpoint_sha256?: string;
+  evidence?: string;
   id: string;
   domain: string;
   model: string;
@@ -504,6 +574,7 @@ export interface ZooRun {
 }
 
 export interface RunsOut {
+  sources?: SourceReport;
   visibility: Visibility;
   data: ZooRun[];
   total: number;
@@ -539,6 +610,7 @@ export interface AggregationStatus {
 }
 
 export interface FederatedOut {
+  sources?: SourceReport;
   visibility: Visibility;
   mode: string;
   specifications: ZIPSpec[];
@@ -601,6 +673,12 @@ export interface PoAIAnchor {
 }
 
 export interface GovernanceLinks {
+  vote_urls?: ZooVoteURLs;
+  zoo_dao?: ZooGovernanceContract;
+  hanzo_governor?: ZooGovernanceContract;
+  lux_dao?: ZooGovernanceContract;
+  families_endpoint?: string;
+  specimens_endpoint?: string;
   zips_url: string;
   network_url: string;
   key_zips: string[];
@@ -648,6 +726,7 @@ export interface MemoryBank {
 }
 
 export interface MemoryBanksOut {
+  sources?: SourceReport;
   visibility: Visibility;
   data: MemoryBank[];
   total: number;
@@ -674,6 +753,7 @@ export interface CommonsArtifact {
 }
 
 export interface CommonsOut {
+  sources?: SourceReport;
   visibility: Visibility;
   data: CommonsArtifact[];
   total: number;

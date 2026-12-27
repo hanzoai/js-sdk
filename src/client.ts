@@ -262,7 +262,7 @@ export class Client {
       const headers: Record<string, string> = { accept: 'text/event-stream' };
       if (token) headers.authorization = `Bearer ${token}`;
       try {
-        return await globalThis.fetch(url, { method: 'GET', headers, ...(signal ? { signal } : {}) });
+        return await globalThis.fetch(url, { method: 'GET', headers, cache: 'no-store', credentials: 'omit', redirect: 'error', ...(signal ? { signal } : {}) });
       } catch (cause) {
         if ((cause as Error)?.name === 'AbortError') throw cause;
         throw new Fault(0, 'unreachable', `GET ${url}: ${(cause as Error).message}`, '');
@@ -271,6 +271,7 @@ export class Client {
     if (!this.hasCredentials()) return open(undefined);
     const res = await open(await this.token());
     if (res.status !== 401) return res;
+    await res.body?.cancel();
     this.held = '';
     this.until = 0;
     return open(await this.token());
@@ -293,7 +294,14 @@ export class Client {
           : JSON.stringify(opts.body);
     let res: Response;
     try {
-      res = await globalThis.fetch(url, { method, headers, ...(body === undefined ? {} : { body }) });
+      res = await globalThis.fetch(url, {
+        method,
+        headers,
+        ...(path === '/v1/zoo' || path.startsWith('/v1/zoo/')
+          ? { cache: 'no-store' as const, credentials: 'omit' as const, redirect: 'error' as const }
+          : {}),
+        ...(body === undefined ? {} : { body }),
+      });
     } catch (cause) {
       // Nothing answered, so nothing was decided.
       throw new Fault(0, 'unreachable', `${method} ${url}: ${(cause as Error).message}`, '');

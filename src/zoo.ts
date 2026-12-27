@@ -1,14 +1,26 @@
-// zoo — typed client for the /v1/zoo/* Global AI Zoo API.
-//
-// Covers all 10 canonical AI species (zen 1–8, kai, enso, sekai, jin, satori,
-// zoo, search, guard, agents), durable generation management mutations,
-// event-driven Server-Sent Events (/v1/zoo/stream, zero polling), and the
-// dashboard URL.
+// Hanzo Zoo. The application owns the research workspace. Network data is
+// available through separate read operations with its own provenance.
 
 import { Fault, value, type Call, type Query } from './answer';
 import type {
   ChainOut,
   ClaimLeaseBody,
+  IndexOpts,
+  IndexOut,
+  DashboardOut,
+  Revision,
+  RevisionIn,
+  RevisionsOut,
+  ZooAncestorsOut,
+  ZooDescendantsOut,
+  ZooGateUpdateIn,
+  ZooGenerationDetailOut,
+  ZooGenerationsOut,
+  ZooHomeOut,
+  ZooSpecimenOut,
+  ZooStatusUpdateIn,
+  ZooUpdateEntry,
+  ZooUpdatePostIn,
   CommonsArtifact,
   CommonsOpts,
   CommonsOut,
@@ -57,6 +69,11 @@ export interface ZooTransport {
   readonly stream: (path: string, query?: Query, signal?: AbortSignal) => Promise<Response>;
 }
 
+function segment(id: string): string {
+  if (!id.trim() || id === '.' || id === '..') throw new TypeError('Expected a Zoo identifier');
+  return encodeURIComponent(id);
+}
+
 function scopeQuery(opts?: ScopeOpts): Query {
   return {
     org: opts?.org,
@@ -64,7 +81,14 @@ function scopeQuery(opts?: ScopeOpts): Query {
   };
 }
 
+function expectedScope(opts?: ScopeOpts): string {
+  return opts?.includePrivate === true ? 'private_included' : 'public';
+}
+
 function asTyped<T>(body: unknown): T {
+  if (!body || typeof body !== 'object' || Array.isArray(body) || !Object.keys(body).length) {
+    throw new Fault(502, 'invalid_response', 'Expected a Zoo JSON record', '');
+  }
   return body as T;
 }
 
@@ -89,13 +113,17 @@ async function* parseSSEStream(res: Response): AsyncGenerator<ZooStreamEvent, vo
   const reader = body.getReader();
   const decoder = new TextDecoder('utf-8');
   let buffer = '';
+  let afterCR = false;
   let eventName = '';
   let dataLines: string[] = [];
   let lastId: string | undefined;
   let retry: number | undefined;
 
   const dispatch = (): ZooStreamEvent | undefined => {
-    if (dataLines.length === 0 && !eventName) return undefined;
+    if (!dataLines.length) {
+      eventName = '';
+      return undefined;
+    }
     const rawData = dataLines.join('\n');
     const event = eventName || 'message';
     eventName = '';
@@ -129,7 +157,12 @@ async function* parseSSEStream(res: Response): AsyncGenerator<ZooStreamEvent, vo
     while (true) {
       const { value: chunk, done } = await reader.read();
       if (done) break;
-      buffer += decoder.decode(chunk, { stream: true }).replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+      // CRLF can be split between transport chunks. Its LF must not end a frame twice.
+      let text = decoder.decode(chunk, { stream: true });
+      if (!text) continue;
+      if (afterCR && text[0] === '\n') text = text.slice(1);
+      afterCR = text.endsWith('\r');
+      buffer += text.replace(/\r\n?/g, '\n');
       let nl = buffer.indexOf('\n');
       while (nl !== -1) {
         const line = buffer.slice(0, nl);
@@ -139,17 +172,9 @@ async function* parseSSEStream(res: Response): AsyncGenerator<ZooStreamEvent, vo
         nl = buffer.indexOf('\n');
       }
     }
-    const tail = decoder.decode().replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-    if (tail) buffer += tail;
-    if (buffer) {
-      for (const line of buffer.split('\n')) {
-        const ev = processLine(line);
-        if (ev) yield ev;
-      }
-    }
-    const final = dispatch();
-    if (final) yield final;
+    // A disconnected, incomplete event is never a committed update.
   } finally {
+    await reader.cancel().catch(() => {});
     reader.releaseLock();
   }
 }
@@ -158,6 +183,74 @@ async function* parseSSEStream(res: Response): AsyncGenerator<ZooStreamEvent, vo
 
 export class Zoo {
   constructor(private readonly transport: ZooTransport) {}
+
+  private async read<T>(path: string, opts?: ScopeOpts, params?: Query): Promise<T> {
+    const reply = await this.transport.call('GET', '/v1/zoo' + path, {
+      query: { ...scopeQuery(opts), ...params },
+    });
+    return value(reply, asTyped<T>);
+  }
+
+  private async post<T>(path: string, body: object): Promise<T> {
+    const reply = await this.transport.call('POST', '/v1/zoo' + path, { body });
+    return value(reply, asTyped<T>);
+  }
+
+  /** The server publishes its versioned release policy in gate_specs. */
+  home(opts?: ScopeOpts): Promise<ZooHomeOut> {
+    return this.read('', opts);
+  }
+
+  portfolio(opts?: ScopeOpts): Promise<DashboardOut> {
+    return this.read('/portfolio', opts);
+  }
+
+  generations(opts?: ScopeOpts): Promise<ZooGenerationsOut> {
+    return this.read('/generations', opts);
+  }
+
+  generationDetail(gen: string, opts?: ScopeOpts): Promise<ZooGenerationDetailOut> {
+    return this.read('/generations/' + segment(gen), opts);
+  }
+
+  specimen(id: string, opts?: ScopeOpts): Promise<ZooSpecimenOut> {
+    return this.read('/specimens/' + segment(id), opts);
+  }
+
+  ancestors(id: string, opts?: ScopeOpts): Promise<ZooAncestorsOut> {
+    return this.read('/specimens/' + segment(id) + '/ancestors', opts);
+  }
+
+  descendants(id: string, opts?: ScopeOpts & { relation?: string }): Promise<ZooDescendantsOut> {
+    return this.read('/specimens/' + segment(id) + '/descendants', opts, { relation: opts?.relation });
+  }
+
+  gates(id: string, opts?: ScopeOpts): Promise<ModelDetailOut> {
+    return this.read('/models/' + segment(id) + '/gates', opts);
+  }
+
+  /** Set workflow state or blockers. Certification is derived by the server. */
+  updateModel(id: string, body: ZooStatusUpdateIn): Promise<ModelDetailOut> {
+    return this.post('/models/' + segment(id) + '/status', body);
+  }
+
+  /** Submit gate observations for one artifact. Inspect the returned verification state. */
+  updateGate(id: string, body: ZooGateUpdateIn): Promise<ModelDetailOut> {
+    return this.post('/models/' + segment(id) + '/gates', body);
+  }
+
+  createUpdate(body: ZooUpdatePostIn): Promise<ZooUpdateEntry> {
+    return this.post('/updates', { ...body, visibility: body.visibility ?? 'private' });
+  }
+
+  revisions(opts?: { model?: string; page?: number; org?: string }): Promise<RevisionsOut> {
+    return this.read('/revisions', opts, { model: opts?.model, page: opts?.page });
+  }
+
+  /** Link evidence to a private revision without initiating training or publication. */
+  addRevision(body: RevisionIn): Promise<Revision> {
+    return this.post('/revisions', { ...body, visibility: 'private' });
+  }
 
   /** GET /v1/zoo/overview */
   async overview(opts?: ScopeOpts): Promise<OverviewOut> {
@@ -184,7 +277,7 @@ export class Zoo {
   async family(family: string, opts?: ScopeOpts): Promise<FamilyDetailOut> {
     const reply = await this.transport.call(
       'GET',
-      `/v1/zoo/families/${encodeURIComponent(family)}`,
+      `/v1/zoo/families/${segment(family)}`,
       { query: scopeQuery(opts) },
     );
     return value(reply, asTyped<FamilyDetailOut>);
@@ -194,7 +287,7 @@ export class Zoo {
   async generation(family: string, gen: string, opts?: ScopeOpts): Promise<GenerationDetailOut> {
     const reply = await this.transport.call(
       'GET',
-      `/v1/zoo/families/${encodeURIComponent(family)}/generations/${encodeURIComponent(gen)}`,
+      `/v1/zoo/families/${segment(family)}/generations/${segment(gen)}`,
       { query: scopeQuery(opts) },
     );
     return value(reply, asTyped<GenerationDetailOut>);
@@ -208,7 +301,7 @@ export class Zoo {
   ): Promise<GenerationDetailOut> {
     const reply = await this.transport.call(
       'PUT',
-      `/v1/zoo/families/${encodeURIComponent(family)}/generations/${encodeURIComponent(gen)}`,
+      `/v1/zoo/families/${segment(family)}/generations/${segment(gen)}`,
       { body },
     );
     return value(reply, asTyped<GenerationDetailOut>);
@@ -218,7 +311,7 @@ export class Zoo {
   async postUpdate(family: string, gen: string, body: PostUpdateBody): Promise<PostUpdateOut> {
     const reply = await this.transport.call(
       'POST',
-      `/v1/zoo/families/${encodeURIComponent(family)}/generations/${encodeURIComponent(gen)}/updates`,
+      `/v1/zoo/families/${segment(family)}/generations/${segment(gen)}/updates`,
       { body },
     );
     return value(reply, asTyped<PostUpdateOut>);
@@ -317,6 +410,7 @@ export class Zoo {
       query: {
         ...scopeQuery(opts),
         family: opts?.family,
+        tier: opts?.tier,
         status: opts?.status,
         q: opts?.q,
       },
@@ -326,10 +420,119 @@ export class Zoo {
 
   /** GET /v1/zoo/models/:id */
   async model(id: string, opts?: ScopeOpts): Promise<ModelDetailOut> {
-    const reply = await this.transport.call('GET', `/v1/zoo/models/${encodeURIComponent(id)}`, {
+    const reply = await this.transport.call('GET', `/v1/zoo/models/${segment(id)}`, {
       query: scopeQuery(opts),
     });
     return value(reply, asTyped<ModelDetailOut>);
+  }
+
+  private async index(path: string, opts?: IndexOpts): Promise<IndexOut> {
+    const reply = await this.transport.call('GET', '/v1/zoo/' + path, {
+      query: {
+        ...scopeQuery(opts),
+        history: opts?.history,
+        status: opts?.status,
+        since: opts?.since,
+        model: opts?.model,
+        models: opts?.models,
+        view: opts?.view,
+        benchmark: opts?.benchmark,
+        domain: opts?.domain,
+        track: opts?.track,
+        metric: opts?.metric,
+        axis: opts?.axis,
+        limit: opts?.limit,
+        cursor: opts?.cursor,
+      },
+    });
+    return value(reply, (body) => {
+      const page = asTyped<IndexOut>(body);
+      if (page.visibility !== expectedScope(opts) || !page.sources?.research || !Array.isArray(page.data) ||
+          !Number.isSafeInteger(page.total) || page.total < page.data.length) {
+        throw new Fault(502, 'invalid_response', 'Incomplete Zoo index', '');
+      }
+      for (const item of page.data) {
+        if (!item?.id || !item.kind || !item.source) {
+          throw new Fault(502, 'invalid_response', 'Missing Zoo evidence identity', '');
+        }
+        if (page.visibility === 'public' && (item.attribution || item.worker || item.job)) {
+          throw new Fault(502, 'invalid_response', 'Unexpected private Zoo data', '');
+        }
+      }
+      return page;
+    });
+  }
+
+  hypotheses(opts?: IndexOpts): Promise<IndexOut> {
+    return this.index('hypotheses', opts);
+  }
+
+  experiments(opts?: IndexOpts): Promise<IndexOut> {
+    return this.index('experiments', opts);
+  }
+
+  evaluations(opts?: IndexOpts): Promise<IndexOut> {
+    return this.index('evaluations', opts);
+  }
+
+  benchmarks(opts?: IndexOpts): Promise<IndexOut> {
+    return this.index('benchmarks', opts);
+  }
+
+  papers(opts?: IndexOpts): Promise<IndexOut> {
+    return this.index('papers', opts);
+  }
+
+  claims(opts?: IndexOpts): Promise<IndexOut> {
+    return this.index('claims', opts);
+  }
+
+  replications(opts?: IndexOpts): Promise<IndexOut> {
+    return this.index('replications', opts);
+  }
+
+  fleet(opts?: IndexOpts): Promise<IndexOut> {
+    return this.index('fleet', opts);
+  }
+
+  optimizations(opts?: IndexOpts): Promise<IndexOut> {
+    return this.index('optimizations', opts);
+  }
+
+  releases(opts?: IndexOpts): Promise<IndexOut> {
+    return this.index('releases', opts);
+  }
+
+  receipts(opts?: IndexOpts): Promise<IndexOut> {
+    return this.index('receipts', opts);
+  }
+
+  network(opts?: IndexOpts): Promise<IndexOut> {
+    return this.index('network', opts);
+  }
+
+  contributions(opts?: IndexOpts): Promise<IndexOut> {
+    return this.index('contributions', opts);
+  }
+
+  challenges(opts?: IndexOpts): Promise<IndexOut> {
+    return this.index('challenges', opts);
+  }
+
+  verifications(opts?: IndexOpts): Promise<IndexOut> {
+    return this.index('verifications', opts);
+  }
+
+  rewards(opts?: IndexOpts): Promise<IndexOut> {
+    return this.index('rewards', opts);
+  }
+
+  artifacts(id: string, opts?: ScopeOpts): Promise<IndexOut> {
+    return this.index(`models/${segment(id)}/artifacts`, opts);
+  }
+
+  lineage(id: string, opts?: ScopeOpts): Promise<IndexOut> {
+    return this.index(`models/${segment(id)}/lineage`, opts);
   }
 
   /** GET /v1/zoo/runs */
@@ -338,6 +541,7 @@ export class Zoo {
       query: {
         ...scopeQuery(opts),
         study: opts?.study,
+        exact_model: opts?.exactModel,
         system: opts?.system,
         model: opts?.model ?? opts?.system,
         domain: opts?.domain,
@@ -349,7 +553,15 @@ export class Zoo {
         cursor: opts?.cursor,
       },
     });
-    return value(reply, asTyped<RunsOut>);
+    return value(reply, (body) => {
+      const page = asTyped<RunsOut>(body);
+      if (page.visibility !== expectedScope(opts) || !Array.isArray(page.data) ||
+          !Number.isSafeInteger(page.total) || page.total < page.data.length ||
+          page.data.some((run) => !run?.id || (page.visibility === 'public' && run.attribution))) {
+        throw new Fault(502, 'invalid_response', 'Invalid Zoo run page', '');
+      }
+      return page;
+    });
   }
 
   /** GET /v1/zoo/datasets */
@@ -380,7 +592,7 @@ export class Zoo {
 
   /** GET /v1/zoo/commons/:id */
   async commonsArtifact(id: string, opts?: ScopeOpts): Promise<CommonsArtifact> {
-    const reply = await this.transport.call('GET', `/v1/zoo/commons/${encodeURIComponent(id)}`, {
+    const reply = await this.transport.call('GET', `/v1/zoo/commons/${segment(id)}`, {
       query: scopeQuery(opts),
     });
     return value(reply, asTyped<CommonsArtifact>);
@@ -404,7 +616,7 @@ export class Zoo {
   async memoryBank(id: string, opts?: ScopeOpts): Promise<MemoryBank> {
     const reply = await this.transport.call(
       'GET',
-      `/v1/zoo/memory-banks/${encodeURIComponent(id)}`,
+      `/v1/zoo/memory-banks/${segment(id)}`,
       { query: scopeQuery(opts) },
     );
     return value(reply, asTyped<MemoryBank>);
@@ -466,10 +678,14 @@ export class Zoo {
       }
       throw new Fault(res.status, code, detail, request);
     }
+    if (res.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'text/event-stream') {
+      await res.body?.cancel();
+      throw new Fault(502, 'invalid_response', 'Expected a Zoo event stream', '');
+    }
     yield* parseSSEStream(res);
   }
 
-  /** Canonical browser URL for the Global AI Zoo Dashboard. */
+  /** Server-provided dashboard for this API host, including self-hosted deployments. */
   dashboardUrl(): string {
     return `${this.transport.base}/v1/zoo/dashboard`;
   }

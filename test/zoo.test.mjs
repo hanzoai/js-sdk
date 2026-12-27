@@ -346,7 +346,7 @@ function startMockServer() {
   });
 }
 
-test('zoo covers all 18 REST endpoints, query params, path escaping, and dashboardUrl', async () => {
+test('zoo catalog routes, query params, path escaping, and dashboardUrl', async () => {
   const srv = await startMockServer();
   try {
     const c = new hanzoai.Client({ base: srv.base });
@@ -369,16 +369,15 @@ test('zoo covers all 18 REST endpoints, query params, path escaping, and dashboa
     assert.equal(gen.generation.id, 'zen7');
 
     const updated = await c.zoo.updateGeneration('zen', 'zen7', {
-      stage: 'public',
+      stage: 'qualifying',
       owner: 'zen-release',
-      bf16_gates_passed: 12,
       fencing_token: 7,
       holder: 'agent-1',
       track: '',
     });
-    assert.equal(updated.generation.stage, 'public');
+    assert.equal(updated.generation.stage, 'qualifying');
     assert.equal(srv.calls.at(-1).method, 'PUT');
-    assert.equal(srv.calls.at(-1).body.bf16_gates_passed, 12);
+    assert.equal('bf16_gates_passed' in srv.calls.at(-1).body, false);
     assert.equal(srv.calls.at(-1).body.fencing_token, 7);
     assert.equal(srv.calls.at(-1).body.holder, 'agent-1');
 

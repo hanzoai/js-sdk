@@ -12,6 +12,7 @@
 import {
   AiApi,
   Client,
+  type zoo,
   Configuration,
   ModelCapError,
   UsageLimitError,
@@ -68,6 +69,23 @@ async function six(): Promise<void> {
   void lease.lease.fencing_token;
   const rel = await client.zoo.releaseIndex({ species: 'zen', confirmed: true });
   void rel.summary.confirmed_artifacts;
+  const home = await client.zoo.home();
+  const dashboard = await client.zoo.portfolio();
+  const view = await client.zoo.generations();
+  const model = dashboard.data.find((item) => item.formats?.length);
+  if (model && home.gate_specs.length && view.core.length) {
+    const revision = await client.zoo.gates(model.id);
+    void revision.gate_specs?.map((gate) => gate.version);
+    void revision.model.formats?.map((format) => format.artifact_revision);
+  }
+  const jobs = await client.zoo.fleet({ includePrivate: true, history: true });
+  void jobs.data.map(({ job, attribution }) => [job?.claimed_worker, attribution?.agent_model]);
+  const ledger = await client.zoo.experiments({ status: 'running' });
+  void ledger.data.map((item) => item.attribution?.received_at);
+  const runs = await client.zoo.runs({ exactModel: true, model: model?.id });
+  void runs.data.map((run) => run.attribution?.autonomous);
+  const frontier = await client.zoo.benchmarks({ view: 'pareto', axis: 'memory' });
+  void frontier.data.map((item) => item.frontier);
   void client.zoo.dashboardUrl();
   for await (const ev of client.zoo.stream({ species: 'zen' })) {
     void ev.event;
@@ -75,3 +93,15 @@ async function six(): Promise<void> {
   }
 }
 void six();
+
+// Server-derived state must never become a writable SDK field.
+type Assert<T extends true> = T;
+export type NoCertificationInput = Assert<
+  'certified' extends keyof zoo.ZooGateUpdateIn | keyof zoo.ZooStatusUpdateIn ? false : true
+>;
+export type NoGenerationCounts = Assert<
+  'bf16_gates_passed' extends keyof zoo.UpdateGenerationBody ? false : true
+>;
+export type NoPublicRevision = Assert<
+  'public' extends zoo.RevisionIn['visibility'] ? false : true
+>;
