@@ -7,6 +7,8 @@ export interface AgentReport {
   session_name?: string;
   agent_harness?: string;
   agent_llm?: string;
+  /** A personal statement. Omission means unknown. */
+  declared_autonomous?: boolean;
   machine_id?: string;
   hardware_class?: string;
   gpu_backend?: string;
@@ -47,9 +49,28 @@ export interface AgentDeleteOut {
 }
 
 export interface FleetOpts extends IndexOpts {
+  includeScientists?: boolean;
   targetModel?: string;
   machineId?: string;
   phase?: string;
+}
+
+export type ScientistSource = 'ready' | 'omitted' | 'unsupported' | 'unavailable';
+
+/** Model and host describe the reporting scientist, independently of any queue entry. */
+export interface ScientistDeclaration {
+  source: 'declared';
+  agent_id: string;
+  host: string;
+  status: string;
+  last_seen: string;
+  expires_at: string;
+  project: string;
+  harness?: string;
+  model?: string;
+  model_revision?: string;
+  study_id?: string;
+  autonomous?: boolean;
 }
 
 export interface FleetAlert {
@@ -67,6 +88,9 @@ export interface FleetOut extends IndexOut {
   visibility: 'private_included';
   generated_at: string;
   org: string;
+  project?: string;
+  scientist_source?: ScientistSource;
+  scientists?: ScientistDeclaration[];
   agents: AgentHeartbeat[];
   alerts: FleetAlert[];
   leases?: GenerationLease[];

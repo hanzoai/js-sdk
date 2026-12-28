@@ -3,9 +3,9 @@
 
 import { Fault, value, type Call, type Query } from './answer';
 import { checkCandidate, checkRecent, checkRun } from './zoo-candidate';
+import { checkFleet, declared, fleetQuery, heartbeatBody } from './zoo-scientist';
 import type {
   AgentDeleteOut,
-  AgentHeartbeat,
   AgentHeartbeatIn,
   AgentHeartbeatOut,
   FleetOpts,
@@ -91,10 +91,6 @@ function segment(id: string): string {
 function agentID(id: string): string {
   if (!/^[a-zA-Z0-9][a-zA-Z0-9.:_-]{0,127}$/.test(id)) throw new TypeError('Invalid agent identifier');
   return segment(id);
-}
-
-function declared(a: AgentHeartbeat): boolean {
-  return !!(a?.source === 'declared' && !('candidate_id' in a) && !('attribution' in a) && a.agent_id && a.last_heartbeat_at && a.updated_at && a.status);
 }
 
 function digest(s: string): string {
@@ -509,7 +505,8 @@ export class Zoo extends NativeZoo {
     return value(reply, (body) => {
       const page = asTyped<IndexOut>(body);
       const scope = path === 'fleet' && opts?.includePrivate !== false ? 'private_included' : expectedScope(opts);
-      if (path !== 'fleet' && ('agents' in page || 'leases' in page || 'alerts' in page || 'summary' in page)) {
+      if (path !== 'fleet' && ('agents' in page || 'leases' in page || 'alerts' in page || 'summary' in page ||
+          'project' in page || 'scientist_source' in page || 'scientists' in page)) {
         throw new Fault(502, 'invalid_response', 'Unexpected fleet data in Zoo index', '');
       }
       if (page.visibility !== scope || 'candidate_id' in page || !page.sources?.research || !Array.isArray(page.data) ||
@@ -557,34 +554,18 @@ export class Zoo extends NativeZoo {
     return this.index('replications', opts);
   }
 
-  /** Private IAM session reports. includePrivate=true adds managed execution evidence. */
+  /** Opt into private Science declarations and managed queue rows separately. */
   async fleet(opts?: FleetOpts): Promise<FleetOut> {
-    const page = await this.index('fleet', opts, {
-      target_model: opts?.targetModel,
-      machine_id: opts?.machineId,
-      phase: opts?.phase,
-    }) as FleetOut;
-    if (page.visibility !== 'private_included' || !page.org || (opts?.org && page.org !== opts.org) ||
-        !page.generated_at || !page.summary || !Array.isArray(page.agents) || !Array.isArray(page.alerts) ||
-        !page.agents.every(declared) || (!opts?.includePrivate && page.total !== 0)) {
-      throw new Fault(502, 'invalid_response', 'Unexpected Zoo fleet projection', '');
-    }
-    return page;
+    const page = await this.index('fleet', opts, fleetQuery(opts)) as FleetOut;
+    return checkFleet(page, opts);
   }
 
   /** Record a personal session declaration, separate from queue evidence. */
   async heartbeat(body: AgentHeartbeatIn): Promise<AgentHeartbeatOut> {
     agentID(body.agent_id);
-    if (!body.target_model?.trim() && !body.phase?.trim()) throw new TypeError('Supply a target model or phase');
-    const {
-      agent_id, org, agent_llm, agent_harness, session_name, machine_id, hardware_class, gpu_backend,
-      target_model, study_id, phase, step_current, step_total, last_metric, job_id, eta, status, ttl_seconds,
-    } = body;
-    const out = await this.post<AgentHeartbeatOut>('/agents/heartbeat', {
-      agent_id, org, agent_llm, agent_harness, session_name, machine_id, hardware_class, gpu_backend,
-      target_model, study_id, phase, step_current, step_total, last_metric, job_id, eta, status, ttl_seconds,
-    });
-    if (out.visibility !== 'private_included' || !declared(out.agent) || out.agent.agent_id !== agent_id) {
+    const request = heartbeatBody(body);
+    const out = await this.post<AgentHeartbeatOut>('/agents/heartbeat', request);
+    if (out.visibility !== 'private_included' || !declared(out.agent) || out.agent.agent_id !== request.agent_id) {
       throw new Fault(502, 'invalid_response', 'Invalid Zoo heartbeat acknowledgement', '');
     }
     return out;
