@@ -29,6 +29,8 @@ export interface ScientificAttribution {
   model?: string;
   agent_id?: string;
   agent_model?: string;
+  agent_host?: string;
+  agent_model_revision?: string;
   agent_harness?: string;
   mcp_client?: string;
   worker?: string;

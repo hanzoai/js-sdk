@@ -13,6 +13,7 @@ import type {
   ZooGovernanceContract,
   ZooModelFormat,
   ZooModelProvenance,
+  ZooRealtime,
   ZooUpdateEntry,
   ZooVoteURLs,
 } from './zoo-research';
@@ -222,6 +223,7 @@ export interface ChainOverview {
 }
 
 export interface OverviewOut {
+  realtime?: ZooRealtime;
   sources?: SourceReport;
   families_endpoint?: string;
   specimens_endpoint?: string;

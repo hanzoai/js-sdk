@@ -85,7 +85,10 @@ async function six(): Promise<void> {
   void jobs.agents.map(({ agent_id, agent_llm, machine_id, target_model, source }) =>
     [agent_id, agent_llm, machine_id, target_model, source]);
   const ledger = await client.zoo.experiments({ status: 'running' });
-  void ledger.data.map((item) => item.attribution?.received_at);
+  void ledger.data.map(({ attribution }) =>
+    [attribution?.received_at, attribution?.agent_host, attribution?.agent_model_revision, attribution?.worker]);
+  const overview = await client.zoo.overview();
+  void overview.realtime?.subjects.public;
   const runs = await client.zoo.runs({ exactModel: true, model: model?.id });
   void runs.data.map((run) => run.attribution?.autonomous);
   const frontier = await client.zoo.benchmarks({ view: 'pareto', axis: 'memory' });
@@ -101,7 +104,8 @@ void six();
 // Server-derived state must never become a writable SDK field.
 type Assert<T extends true> = T;
 export type NoHeartbeatProof = Assert<
-  Extract<'actor' | 'source' | 'last_heartbeat_at' | 'autonomous', keyof zoo.AgentHeartbeatIn> extends never ? true : false
+  Extract<'actor' | 'source' | 'last_heartbeat_at' | 'autonomous' | 'agent_host' | 'agent_model_revision' |
+    'claimed_worker', keyof zoo.AgentHeartbeatIn> extends never ? true : false
 >;
 export type PublicationEligibility = Assert<
   ReturnType<zoo.Zoo['publicationEligibility']> extends Promise<string> ? true : false

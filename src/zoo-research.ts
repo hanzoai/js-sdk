@@ -140,8 +140,22 @@ export interface ZooGPUSummary {
   hardware_classes: string[];
 }
 
+export interface ZooRealtimeSubjects {
+  public: string;
+  private: string;
+}
+
+/** Native ZAP metadata. Use stream() for application events. */
+export interface ZooRealtime {
+  protocol: string;
+  endpoint: string;
+  ws_endpoint: string;
+  subjects: ZooRealtimeSubjects;
+}
+
 /** GET /v1/zoo. Use gate_specs when rendering a certification matrix. */
 export interface ZooHomeOut {
+  realtime?: ZooRealtime;
   visibility: string;
   generated_at: string;
   dashboard_url: string;

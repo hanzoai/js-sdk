@@ -50,6 +50,15 @@ async function qualify() {
   check(app instanceof zoo.Zoo, 'wrong Zoo client binding');
   const home = await app.home();
   check(home.visibility === 'public', 'unexpected home scope');
+  const overview = await app.overview();
+  check(overview.visibility === 'public' && home.stream_url === '/v1/zoo/stream', 'inconsistent Zoo event metadata');
+  assert.deepEqual(home.realtime, overview.realtime);
+  const rt = home.realtime;
+  if (rt !== undefined) {
+    check(rt?.protocol === 'zap' && rt.endpoint === '/v1/zap' && rt.ws_endpoint === '/v1/ws' &&
+      rt.subjects?.public && rt.subjects.private && rt.subjects.public !== rt.subjects.private,
+      'invalid Zoo event channels');
+  }
   const definitions = policy(home.gate_specs);
   const families = await app.families();
   check(families.visibility === 'public' && families.total === families.data.length && families.total > 0,
