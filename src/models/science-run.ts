@@ -13,6 +13,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { ScienceRunLineage } from './science-run-lineage';
 
 /**
  * 
@@ -21,13 +24,13 @@
  */
 export interface ScienceRun {
     /**
-     * 
+     * ArtifactPaths are the files the run was asked to keep.
      * @type {Array<string>}
      * @memberof ScienceRun
      */
     'artifact_paths'?: Array<string>;
     /**
-     * 
+     * Artifacts are the files filed for the run: path, kind, ref, sha256 and bytes.
      * @type {Array<any>}
      * @memberof ScienceRun
      */
@@ -39,43 +42,43 @@ export interface ScienceRun {
      */
     'asked_by'?: string;
     /**
-     * 
+     * Attempt counts the claims of the job, from 1.
      * @type {number}
      * @memberof ScienceRun
      */
     'attempt'?: number;
     /**
-     * 
+     * BenchmarkID is the benchmark the run measures.
      * @type {string}
      * @memberof ScienceRun
      */
     'benchmark_id'?: string;
     /**
-     * 
+     * CandidateID is the candidate the run measures.
      * @type {string}
      * @memberof ScienceRun
      */
     'candidate_id'?: string;
     /**
-     * 
+     * Command is the shell command the machine runs.
      * @type {string}
      * @memberof ScienceRun
      */
     'command'?: string;
     /**
-     * 
+     * EndedAt is when it ended, RFC3339 UTC.
      * @type {string}
      * @memberof ScienceRun
      */
     'ended_at'?: string;
     /**
-     * 
+     * Error is why it failed.
      * @type {string}
      * @memberof ScienceRun
      */
     'error'?: string;
     /**
-     * 
+     * ExitCode is what the command exited with, once it has.
      * @type {number}
      * @memberof ScienceRun
      */
@@ -93,6 +96,12 @@ export interface ScienceRun {
      */
     'kind'?: string;
     /**
+     * Lineage is every operation recorded under the run id, when there is any.
+     * @type {ScienceRunLineage}
+     * @memberof ScienceRun
+     */
+    'lineage'?: ScienceRunLineage;
+    /**
      * Machine is the device id the run is for or was claimed by.
      * @type {string}
      * @memberof ScienceRun
@@ -105,13 +114,25 @@ export interface ScienceRun {
      */
     'machine_name'?: string;
     /**
-     * 
+     * MemoryGB is the memory held for the run.
      * @type {number}
      * @memberof ScienceRun
      */
     'memory_gb'?: number;
     /**
-     * 
+     * MemoryPeakGB is the most memory the worker measured it holding.
+     * @type {number}
+     * @memberof ScienceRun
+     */
+    'memory_peak_gb'?: number;
+    /**
+     * MemoryUsedGB is the memory the worker measured at its last report.
+     * @type {number}
+     * @memberof ScienceRun
+     */
+    'memory_used_gb'?: number;
+    /**
+     * Mode is the study mode the run was asked in.
      * @type {string}
      * @memberof ScienceRun
      */
@@ -123,19 +144,19 @@ export interface ScienceRun {
      */
     'output_tail'?: string;
     /**
-     * 
+     * Ref is the commit checked out.
      * @type {string}
      * @memberof ScienceRun
      */
     'ref'?: string;
     /**
-     * 
+     * Repo is the repository checked out for the run.
      * @type {string}
      * @memberof ScienceRun
      */
     'repo'?: string;
     /**
-     * 
+     * RequiredBackend is the accelerator it needs: CPU, CUDA, NVFP4, METAL, ROCM or VULKAN.
      * @type {string}
      * @memberof ScienceRun
      */
@@ -147,37 +168,37 @@ export interface ScienceRun {
      */
     'run_id'?: string;
     /**
-     * 
+     * StartedAt is when a worker claimed it, RFC3339 UTC.
      * @type {string}
      * @memberof ScienceRun
      */
     'started_at'?: string;
     /**
-     * State is queued, running, stalled, completed, failed or canceled.
+     * State is queued, running, stalled, completed, failed or canceled. A run that was never queued has no state and no job, only its lineage.
      * @type {string}
      * @memberof ScienceRun
      */
     'state'?: string;
     /**
-     * 
+     * StudyID is the study the run belongs to.
      * @type {string}
      * @memberof ScienceRun
      */
     'study_id'?: string;
     /**
-     * 
+     * SubmittedAt is when the run was queued, RFC3339 UTC.
      * @type {string}
      * @memberof ScienceRun
      */
     'submitted_at'?: string;
     /**
-     * Target through Mode are what asking for the run again takes. Target is the machine the caller named, and is empty when the run did not name one.
+     * Target is the machine the caller named, and is empty when the run did not name one. It and the fields through Mode are what asking again takes.
      * @type {string}
      * @memberof ScienceRun
      */
     'target'?: string;
     /**
-     * 
+     * TimeoutSeconds bounds one attempt.
      * @type {number}
      * @memberof ScienceRun
      */

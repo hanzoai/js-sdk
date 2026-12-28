@@ -220,7 +220,7 @@ import type { ScienceReviewIn } from '../models';
 // @ts-ignore
 import type { ScienceReviewOut } from '../models';
 // @ts-ignore
-import type { ScienceRunLineage } from '../models';
+import type { ScienceRun } from '../models';
 // @ts-ignore
 import type { ScienceRunRequest } from '../models';
 // @ts-ignore
@@ -2712,8 +2712,8 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * Returns the complete cross-surface lineage for one shared run_id, preserving distinct study_id, benchmark_id, candidate_id, item_id, and trace_id links as well as every retained failed or partial operation.
-         * @summary Returns the complete cross-surface lineage for one shared run_id, preserving distinct study_id, benchmark_id, candidate_id, item_id, and trace_id links as well as every retained failed or partial operation.
+         * Returns one run: its place on the queue when it has one, and the cross-surface lineage recorded under its run_id, preserving distinct study_id, benchmark_id, candidate_id, item_id, and trace_id links as well as every retained failed or partial operation.
+         * @summary Returns one run: its place on the queue when it has one, and the cross-surface lineage recorded under its run_id, preserving distinct study_id, benchmark_id, candidate_id, item_id, and trace_id links as well as every retained failed or partial operation.
          * @param {string} runId RunID is the shared execution identifier from the URL path.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -6475,13 +6475,13 @@ export const ScienceApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns the complete cross-surface lineage for one shared run_id, preserving distinct study_id, benchmark_id, candidate_id, item_id, and trace_id links as well as every retained failed or partial operation.
-         * @summary Returns the complete cross-surface lineage for one shared run_id, preserving distinct study_id, benchmark_id, candidate_id, item_id, and trace_id links as well as every retained failed or partial operation.
+         * Returns one run: its place on the queue when it has one, and the cross-surface lineage recorded under its run_id, preserving distinct study_id, benchmark_id, candidate_id, item_id, and trace_id links as well as every retained failed or partial operation.
+         * @summary Returns one run: its place on the queue when it has one, and the cross-surface lineage recorded under its run_id, preserving distinct study_id, benchmark_id, candidate_id, item_id, and trace_id links as well as every retained failed or partial operation.
          * @param {string} runId RunID is the shared execution identifier from the URL path.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getScienceRunsByRunId(runId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceRunLineage>> {
+        async getScienceRunsByRunId(runId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceRun>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getScienceRunsByRunId(runId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ScienceApi.getScienceRunsByRunId']?.[localVarOperationServerIndex]?.url;
@@ -7977,13 +7977,13 @@ export const ScienceApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getScienceRuns(requestParameters.study, requestParameters.benchmark, requestParameters.candidate, requestParameters.kind, requestParameters.agentModel, requestParameters.agentHarness, requestParameters.mcpClient, requestParameters.experimentGroup, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns the complete cross-surface lineage for one shared run_id, preserving distinct study_id, benchmark_id, candidate_id, item_id, and trace_id links as well as every retained failed or partial operation.
-         * @summary Returns the complete cross-surface lineage for one shared run_id, preserving distinct study_id, benchmark_id, candidate_id, item_id, and trace_id links as well as every retained failed or partial operation.
+         * Returns one run: its place on the queue when it has one, and the cross-surface lineage recorded under its run_id, preserving distinct study_id, benchmark_id, candidate_id, item_id, and trace_id links as well as every retained failed or partial operation.
+         * @summary Returns one run: its place on the queue when it has one, and the cross-surface lineage recorded under its run_id, preserving distinct study_id, benchmark_id, candidate_id, item_id, and trace_id links as well as every retained failed or partial operation.
          * @param {ScienceApiGetScienceRunsByRunIdRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getScienceRunsByRunId(requestParameters: ScienceApiGetScienceRunsByRunIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceRunLineage> {
+        getScienceRunsByRunId(requestParameters: ScienceApiGetScienceRunsByRunIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceRun> {
             return localVarFp.getScienceRunsByRunId(requestParameters.runId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -11941,8 +11941,8 @@ export class ScienceApi extends BaseAPI {
     }
 
     /**
-     * Returns the complete cross-surface lineage for one shared run_id, preserving distinct study_id, benchmark_id, candidate_id, item_id, and trace_id links as well as every retained failed or partial operation.
-     * @summary Returns the complete cross-surface lineage for one shared run_id, preserving distinct study_id, benchmark_id, candidate_id, item_id, and trace_id links as well as every retained failed or partial operation.
+     * Returns one run: its place on the queue when it has one, and the cross-surface lineage recorded under its run_id, preserving distinct study_id, benchmark_id, candidate_id, item_id, and trace_id links as well as every retained failed or partial operation.
+     * @summary Returns one run: its place on the queue when it has one, and the cross-surface lineage recorded under its run_id, preserving distinct study_id, benchmark_id, candidate_id, item_id, and trace_id links as well as every retained failed or partial operation.
      * @param {ScienceApiGetScienceRunsByRunIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

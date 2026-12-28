@@ -45,6 +45,18 @@ export interface ScienceMachine {
      */
     'memory_gb'?: number;
     /**
+     * MemoryReservedGB is what the runs it is executing asked for, together.
+     * @type {number}
+     * @memberof ScienceMachine
+     */
+    'memory_reserved_gb'?: number;
+    /**
+     * MemoryUsedGB is what those runs are measured to hold, and is absent when none reports it.
+     * @type {number}
+     * @memberof ScienceMachine
+     */
+    'memory_used_gb'?: number;
+    /**
      * 
      * @type {string}
      * @memberof ScienceMachine

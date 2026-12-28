@@ -8,6 +8,7 @@
 // Cloud resolves `target` (a device id or a machine name) and picks the queue.
 
 import { value, type Call } from './answer';
+import type { ScienceRunLineage } from './models';
 
 export type RunKind = 'build' | 'test' | 'bench' | 'eval' | 'train' | 'serve' | 'dataset' | 'neural_edit';
 
@@ -77,6 +78,10 @@ export interface Run {
   output_tail?: string;
   artifacts?: unknown[];
   error?: string;
+  memory_used_gb?: number;
+  memory_peak_gb?: number;
+  /** Every operation recorded under the run id, when there is any. */
+  lineage?: ScienceRunLineage;
 }
 
 export interface RunFilter {
@@ -95,6 +100,8 @@ export interface Machine {
   last_seen?: string;
   memory_gb?: number;
   memory_free_gb?: number;
+  memory_reserved_gb?: number;
+  memory_used_gb?: number;
   /** Why a run queued for it would not start. */
   waiting?: string;
   /** Ids of the runs it is executing. */
