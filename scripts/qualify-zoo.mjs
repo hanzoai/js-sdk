@@ -111,7 +111,7 @@ async function qualify() {
 
   const runs = await app.runs({ limit: 1 });
   check(runs.visibility === 'public' && runs.data.length <= 1 && runs.sources?.research, 'invalid run page');
-  check(runs.data.every((r) => !r.attribution), 'private attribution in public runs');
+  check(runs.data.every((r) => !r.attribution && !('candidate_id' in r)), 'private attribution in public runs');
   for (const load of [
     () => app.experiments({ limit: 1 }),
     () => app.evaluations({ limit: 1 }),

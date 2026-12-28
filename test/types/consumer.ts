@@ -81,12 +81,12 @@ async function six(): Promise<void> {
     void revision.model.formats?.map((format) => format.artifact_revision);
   }
   const jobs = await client.zoo.fleet({ includePrivate: true, history: true });
-  void jobs.data.map(({ job, attribution, worker }) => [job?.claimed_worker, attribution?.agent_model, worker?.task_claim_mode]);
+  void jobs.data.map(({ job, attribution, worker }) => [job?.claimed_worker, attribution?.candidate_id, attribution?.agent_model, worker?.task_claim_mode]);
   void jobs.agents.map(({ agent_id, agent_llm, machine_id, target_model, source }) =>
     [agent_id, agent_llm, machine_id, target_model, source]);
   const ledger = await client.zoo.experiments({ status: 'running' });
   void ledger.data.map(({ attribution }) =>
-    [attribution?.received_at, attribution?.agent_host, attribution?.agent_model_revision, attribution?.worker]);
+    [attribution?.candidate_id, attribution?.received_at, attribution?.agent_host, attribution?.agent_model_revision, attribution?.worker]);
   const overview = await client.zoo.overview();
   void overview.realtime?.subjects.public;
   const config: zoo.ZooRealtimeConfig = client.zoo.realtimeConfig();
@@ -100,6 +100,7 @@ async function six(): Promise<void> {
     [score.track, score.cohort, score.checkpoint_sha256, score.receipt_sha256, score.baseline_run]);
   void [model?.telemetry?.run_id, model?.telemetry?.track, model?.telemetry?.measured_at];
   const runs = await client.zoo.runs({ exactModel: true, model: model?.id });
+  void runs.data.map((run): `sha256:${string}` | undefined => run.attribution?.candidate_id);
   void runs.data.map((run) => run.attribution?.autonomous);
   const frontier = await client.zoo.benchmarks({ view: 'pareto', axis: 'memory' });
   void frontier.data.map((item) => item.frontier);
@@ -114,7 +115,7 @@ void six();
 // Server-derived state must never become a writable SDK field.
 type Assert<T extends true> = T;
 export type NoHeartbeatProof = Assert<
-  Extract<'actor' | 'source' | 'last_heartbeat_at' | 'autonomous' | 'agent_host' | 'agent_model_revision' |
+  Extract<'candidate_id' | 'actor' | 'source' | 'last_heartbeat_at' | 'autonomous' | 'agent_host' | 'agent_model_revision' |
     'claimed_worker', keyof zoo.AgentHeartbeatIn> extends never ? true : false
 >;
 export type PublicationEligibility = Assert<

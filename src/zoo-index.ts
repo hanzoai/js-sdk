@@ -20,6 +20,8 @@ export interface IndexOpts extends ScopeOpts {
 
 /** Science declarations about authorship. A declared worker carries no scheduler authority. */
 export interface ScientificAttribution {
+  /** Private Science run target only. This carries no lineage or promotion authority. */
+  candidate_id?: `sha256:${string}`;
   source: string;
   provenance: string;
   schema?: string;

@@ -2,6 +2,7 @@
 // available through separate read operations with its own provenance.
 
 import { Fault, value, type Call, type Query } from './answer';
+import { checkCandidate, checkRecent, checkRun } from './zoo-candidate';
 import type {
   AgentDeleteOut,
   AgentHeartbeat,
@@ -93,7 +94,7 @@ function agentID(id: string): string {
 }
 
 function declared(a: AgentHeartbeat): boolean {
-  return !!(a?.source === 'declared' && a.agent_id && a.last_heartbeat_at && a.updated_at && a.status);
+  return !!(a?.source === 'declared' && !('candidate_id' in a) && !('attribution' in a) && a.agent_id && a.last_heartbeat_at && a.updated_at && a.status);
 }
 
 function digest(s: string): string {
@@ -339,7 +340,7 @@ export class Zoo extends NativeZoo {
       `/v1/zoo/families/${segment(family)}`,
       { query: scopeQuery(opts) },
     );
-    return value(reply, asTyped<FamilyDetailOut>);
+    return value(reply, (body) => checkRecent(asTyped<FamilyDetailOut>(body), expectedScope(opts)));
   }
 
   /** GET /v1/zoo/families/:family/generations/:gen */
@@ -349,7 +350,7 @@ export class Zoo extends NativeZoo {
       `/v1/zoo/families/${segment(family)}/generations/${segment(gen)}`,
       { query: { ...scopeQuery(opts), track: opts?.track } },
     );
-    return value(reply, asTyped<GenerationDetailOut>);
+    return value(reply, (body) => checkRecent(asTyped<GenerationDetailOut>(body), expectedScope(opts)));
   }
 
   /** PUT /v1/zoo/families/:family/generations/:gen */
@@ -363,7 +364,7 @@ export class Zoo extends NativeZoo {
       `/v1/zoo/families/${segment(family)}/generations/${segment(gen)}`,
       { body },
     );
-    return value(reply, asTyped<GenerationDetailOut>);
+    return value(reply, (result) => checkRecent(asTyped<GenerationDetailOut>(result), 'private_included'));
   }
 
   /** POST /v1/zoo/families/:family/generations/:gen/updates */
@@ -511,7 +512,7 @@ export class Zoo extends NativeZoo {
       if (path !== 'fleet' && ('agents' in page || 'leases' in page || 'alerts' in page || 'summary' in page)) {
         throw new Fault(502, 'invalid_response', 'Unexpected fleet data in Zoo index', '');
       }
-      if (page.visibility !== scope || !page.sources?.research || !Array.isArray(page.data) ||
+      if (page.visibility !== scope || 'candidate_id' in page || !page.sources?.research || !Array.isArray(page.data) ||
           !Number.isSafeInteger(page.total) || page.total < page.data.length) {
         throw new Fault(502, 'invalid_response', 'Incomplete Zoo index', '');
       }
@@ -519,6 +520,7 @@ export class Zoo extends NativeZoo {
         if (!item?.id || !item.kind || !item.source) {
           throw new Fault(502, 'invalid_response', 'Missing Zoo evidence identity', '');
         }
+        checkCandidate(item, page.visibility, path);
         if (page.visibility === 'public' && (item.attribution || item.worker || item.job)) {
           throw new Fault(502, 'invalid_response', 'Unexpected private Zoo data', '');
         }
@@ -710,10 +712,10 @@ export class Zoo extends NativeZoo {
     return value(reply, (body) => {
       const page = asTyped<RunsOut>(body);
       if (page.visibility !== expectedScope(opts) || !Array.isArray(page.data) ||
-          !Number.isSafeInteger(page.total) || page.total < page.data.length ||
-          page.data.some((run) => !run?.id || (page.visibility === 'public' && run.attribution))) {
+          !Number.isSafeInteger(page.total) || page.total < page.data.length || 'candidate_id' in page) {
         throw new Fault(502, 'invalid_response', 'Invalid Zoo run page', '');
       }
+      for (const run of page.data) checkRun(run, page.visibility);
       return page;
     });
   }
