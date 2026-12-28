@@ -13,6 +13,13 @@ export const ZOO_STREAM_EVENTS = [
   'lease_released',
   'audit_updated',
   'audit_confirmed',
+  'agent_heartbeat',
+  'agent_deleted',
+  'publication_changed',
+  'revision_saved',
+  'update_posted',
+  'model_updated',
+  'gate_updated',
 ] as const;
 
 export type ZooStreamEventName = (typeof ZOO_STREAM_EVENTS)[number] | (string & {});

@@ -40,7 +40,8 @@ function catalog(response) {
         !Object.keys(benchmarks).length && Object.values(radar).every((v) => v === null) &&
         Object.values(evidence).every((v) => v === 0), 'restricted evidence in public models');
     }
-    check(!model.active_job_id && !model.blockers?.length && !model.notes, 'internal model state in public scope');
+    check(!model.active_job_id && !model.job_link && !model.publication && !model.blockers?.length && !model.notes,
+      'internal model state in public scope');
   }
 }
 
@@ -116,6 +117,7 @@ async function qualify() {
     check(page.visibility === 'public' && page.total >= page.data.length, 'incomplete public index');
   }
   for (const load of [
+    () => app.fleet(),
     () => app.fleet({ includePrivate: true, history: true }),
     () => app.experiments({ includePrivate: true }),
     () => app.runs({ includePrivate: true }),

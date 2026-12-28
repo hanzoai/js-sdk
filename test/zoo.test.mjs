@@ -449,7 +449,10 @@ test('zoo.stream parses event-driven SSE frames, UTF-8 split chunks, multiline d
       received.slice(3).map((e) => e.event),
       ['lease_claimed', 'lease_renewed', 'lease_released', 'audit_updated', 'audit_confirmed'],
     );
-    assert.deepEqual([...hanzoai.zoo.ZOO_STREAM_EVENTS], received.map((e) => e.event));
+    assert.deepEqual([...hanzoai.zoo.ZOO_STREAM_EVENTS], [
+      ...received.map((e) => e.event),
+      'agent_heartbeat', 'agent_deleted', 'publication_changed', 'revision_saved', 'update_posted', 'model_updated', 'gate_updated',
+    ]);
 
     // Error status raises Fault
     await assert.rejects(async () => {

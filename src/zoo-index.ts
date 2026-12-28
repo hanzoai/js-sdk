@@ -76,6 +76,7 @@ export interface QueueEntry {
 
 /** Registered capacity. A busy worker alone does not identify the job. */
 export interface ActivityWorker {
+  task_claim_mode?: string;
   id: string;
   hostname?: string;
   state: string;

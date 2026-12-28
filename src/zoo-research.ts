@@ -1,4 +1,5 @@
 // Hanzo Zoo catalog, evidence and private research types.
+import type { JobLink } from './zoo-fleet';
 import type { BenchmarkScore, MemoryBankRef, RunRef, ZooModel } from './zoo-types';
 
 /** The backend defines gate identity, order and mandatory checks. */
@@ -174,6 +175,7 @@ export interface ZooUpdatePostIn {
 
 /** Omitted fields remain unchanged. Empty blockers clears the current list. */
 export interface ZooStatusUpdateIn {
+  job_link?: JobLink;
   status?: ZooWorkflowStatus;
   owner?: string;
   eta?: string;
@@ -399,6 +401,8 @@ export interface EvidenceCounts {
 
 /** A missing source is distinct from a successful read returning zero records. */
 export interface SourceReport {
+  claims?: string;
+  scope?: string;
   fleet?: string;
   network?: string;
   references?: string;
@@ -496,6 +500,7 @@ export interface Release {
 
 /** A private model revision referencing an existing checkpoint or experiment. */
 export interface RevisionIn {
+  job_link?: JobLink;
   org?: string;
   model: string;
   family: string;

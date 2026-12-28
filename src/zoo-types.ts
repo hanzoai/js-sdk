@@ -19,6 +19,8 @@ import type {
 export * from './zoo-research';
 import type { ScientificAttribution } from './zoo-index';
 export * from './zoo-index';
+import type { JobLink, PublicationState, PublishedClaim } from './zoo-fleet';
+export * from './zoo-fleet';
 
 import type { GenerationLease, WeightAudit, ZooStreamEventName } from './zoo-release-types';
 
@@ -455,6 +457,12 @@ export interface MemoryBankRef {
 }
 
 export interface ZooModel {
+  job_link?: JobLink;
+  publication?: PublicationState;
+  published_summary?: string;
+  published_claims?: PublishedClaim[];
+  published_receipts?: string[];
+  publish_gate_receipts?: boolean;
   releases?: Release[];
   variant_runs?: RunRef[];
   activity?: Activity;

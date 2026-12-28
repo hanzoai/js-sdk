@@ -3,6 +3,13 @@
 
 import { Fault, value, type Call, type Query } from './answer';
 import type {
+  AgentDeleteOut,
+  AgentHeartbeat,
+  AgentHeartbeatIn,
+  AgentHeartbeatOut,
+  FleetOpts,
+  FleetOut,
+  ZooPublishUpdateIn,
   ChainOut,
   ClaimLeaseBody,
   IndexOpts,
@@ -72,6 +79,21 @@ export interface ZooTransport {
 function segment(id: string): string {
   if (!id.trim() || id === '.' || id === '..') throw new TypeError('Expected a Zoo identifier');
   return encodeURIComponent(id);
+}
+
+function agentID(id: string): string {
+  if (!/^[a-zA-Z0-9][a-zA-Z0-9.:_-]{0,127}$/.test(id)) throw new TypeError('Invalid agent identifier');
+  return segment(id);
+}
+
+function declared(a: AgentHeartbeat): boolean {
+  return !!(a?.source === 'declared' && a.agent_id && a.last_heartbeat_at && a.updated_at && a.status);
+}
+
+function digest(s: string): string {
+  const hex = s.trim().toLowerCase().replace(/^sha256:/, '');
+  if (!/^[a-f0-9]{64}$/.test(hex)) throw new TypeError('Expected a SHA-256 digest');
+  return hex;
 }
 
 function scopeQuery(opts?: ScopeOpts): Query {
@@ -426,10 +448,11 @@ export class Zoo {
     return value(reply, asTyped<ModelDetailOut>);
   }
 
-  private async index(path: string, opts?: IndexOpts): Promise<IndexOut> {
+  private async index(path: string, opts?: IndexOpts, filters?: Query): Promise<IndexOut> {
     const reply = await this.transport.call('GET', '/v1/zoo/' + path, {
       query: {
         ...scopeQuery(opts),
+        ...filters,
         history: opts?.history,
         status: opts?.status,
         since: opts?.since,
@@ -447,7 +470,11 @@ export class Zoo {
     });
     return value(reply, (body) => {
       const page = asTyped<IndexOut>(body);
-      if (page.visibility !== expectedScope(opts) || !page.sources?.research || !Array.isArray(page.data) ||
+      const scope = path === 'fleet' && opts?.includePrivate !== false ? 'private_included' : expectedScope(opts);
+      if (path !== 'fleet' && ('agents' in page || 'leases' in page || 'alerts' in page || 'summary' in page)) {
+        throw new Fault(502, 'invalid_response', 'Unexpected fleet data in Zoo index', '');
+      }
+      if (page.visibility !== scope || !page.sources?.research || !Array.isArray(page.data) ||
           !Number.isSafeInteger(page.total) || page.total < page.data.length) {
         throw new Fault(502, 'invalid_response', 'Incomplete Zoo index', '');
       }
@@ -491,8 +518,81 @@ export class Zoo {
     return this.index('replications', opts);
   }
 
-  fleet(opts?: IndexOpts): Promise<IndexOut> {
-    return this.index('fleet', opts);
+  /** Private IAM session reports. includePrivate=true adds managed execution evidence. */
+  async fleet(opts?: FleetOpts): Promise<FleetOut> {
+    const page = await this.index('fleet', opts, {
+      target_model: opts?.targetModel,
+      machine_id: opts?.machineId,
+      phase: opts?.phase,
+    }) as FleetOut;
+    if (page.visibility !== 'private_included' || !page.org || (opts?.org && page.org !== opts.org) ||
+        !page.generated_at || !page.summary || !Array.isArray(page.agents) || !Array.isArray(page.alerts) ||
+        !page.agents.every(declared) || (!opts?.includePrivate && page.total !== 0)) {
+      throw new Fault(502, 'invalid_response', 'Unexpected Zoo fleet projection', '');
+    }
+    return page;
+  }
+
+  /** Record a personal session declaration, separate from queue evidence. */
+  async heartbeat(body: AgentHeartbeatIn): Promise<AgentHeartbeatOut> {
+    agentID(body.agent_id);
+    if (!body.target_model?.trim() && !body.phase?.trim()) throw new TypeError('Supply a target model or phase');
+    const {
+      agent_id, org, agent_llm, agent_harness, session_name, machine_id, hardware_class, gpu_backend,
+      target_model, study_id, phase, step_current, step_total, last_metric, job_id, eta, status, ttl_seconds,
+    } = body;
+    const out = await this.post<AgentHeartbeatOut>('/agents/heartbeat', {
+      agent_id, org, agent_llm, agent_harness, session_name, machine_id, hardware_class, gpu_backend,
+      target_model, study_id, phase, step_current, step_total, last_metric, job_id, eta, status, ttl_seconds,
+    });
+    if (out.visibility !== 'private_included' || !declared(out.agent) || out.agent.agent_id !== agent_id) {
+      throw new Fault(502, 'invalid_response', 'Invalid Zoo heartbeat acknowledgement', '');
+    }
+    return out;
+  }
+
+  /** Deregister this IAM subject's declaration. Managed jobs continue independently. */
+  async deleteAgent(agent: string, org?: string): Promise<AgentDeleteOut> {
+    const reply = await this.transport.call('DELETE', '/v1/zoo/agents/' + agentID(agent), { query: { org } });
+    const out = value(reply, asTyped<AgentDeleteOut>);
+    if (!out.deleted || out.agent_id !== agent || out.status !== 'completed') {
+      throw new Fault(502, 'invalid_response', 'Invalid Zoo deletion acknowledgement', '');
+    }
+    return out;
+  }
+
+  /** Publish the explicitly reviewed digest. The server verifies the current evidence. */
+  async publish(id: string, body: ZooPublishUpdateIn): Promise<ModelDetailOut> {
+    const subject = digest(body.subject_digest);
+    const { published_summary, publish_gate_receipts } = body;
+    if (published_summary == null && publish_gate_receipts == null && body.published_claims == null) {
+      throw new TypeError('Expected an explicit publication decision');
+    }
+    if ((body.published_claims?.length ?? 0) > 32) throw new TypeError('Too many claims');
+    const published_claims = body.published_claims?.map(({ id, label, value, track, methodology, receipt_ref }) => {
+      if (!label || !value || !track || !methodology) throw new TypeError('Incomplete claim evidence');
+      return { id, label, value, track, methodology, receipt_ref: digest(receipt_ref) };
+    });
+    const out = await this.post<ModelDetailOut>('/models/' + segment(id) + '/publish', {
+      subject_digest: subject, published_summary, published_claims, publish_gate_receipts,
+    });
+    if (out.visibility !== 'private_included' || out.model?.id !== id.toLowerCase() ||
+        out.model.publication?.subject_digest !== subject) {
+      throw new Fault(502, 'invalid_response', 'Invalid Zoo publication acknowledgement', '');
+    }
+    return out;
+  }
+
+  /** Withdraw one claim by ID or explicitly pass "all" for the entire publication. */
+  async retract(id: string, claim: string): Promise<ModelDetailOut> {
+    if (claim !== 'all' && !/^[a-f0-9]{64}$/.test(claim)) throw new TypeError('Invalid claim ID');
+    const path = '/v1/zoo/models/' + segment(id) + '/publish/' + segment(claim);
+    const out = value(await this.transport.call('DELETE', path), asTyped<ModelDetailOut>);
+    if (out.visibility !== 'private_included' || out.model?.id !== id.toLowerCase() ||
+        out.model.publication?.subject_digest) {
+      throw new Fault(502, 'invalid_response', 'Invalid Zoo withdrawal acknowledgement', '');
+    }
+    return out;
   }
 
   optimizations(opts?: IndexOpts): Promise<IndexOut> {

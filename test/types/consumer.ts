@@ -81,7 +81,9 @@ async function six(): Promise<void> {
     void revision.model.formats?.map((format) => format.artifact_revision);
   }
   const jobs = await client.zoo.fleet({ includePrivate: true, history: true });
-  void jobs.data.map(({ job, attribution }) => [job?.claimed_worker, attribution?.agent_model]);
+  void jobs.data.map(({ job, attribution, worker }) => [job?.claimed_worker, attribution?.agent_model, worker?.task_claim_mode]);
+  void jobs.agents.map(({ agent_id, agent_llm, machine_id, target_model, source }) =>
+    [agent_id, agent_llm, machine_id, target_model, source]);
   const ledger = await client.zoo.experiments({ status: 'running' });
   void ledger.data.map((item) => item.attribution?.received_at);
   const runs = await client.zoo.runs({ exactModel: true, model: model?.id });
@@ -98,6 +100,12 @@ void six();
 
 // Server-derived state must never become a writable SDK field.
 type Assert<T extends true> = T;
+export type NoHeartbeatProof = Assert<
+  Extract<'actor' | 'source' | 'last_heartbeat_at' | 'autonomous', keyof zoo.AgentHeartbeatIn> extends never ? true : false
+>;
+export type PublishRequiresReview = Assert<
+  zoo.ZooPublishUpdateIn extends { subject_digest: string } ? true : false
+>;
 export type UnknownManagedActivity = Assert<
   null extends zoo.FamilyReadiness['active_runs'] & zoo.GlobalSpeciesSummary['active_runs'] ? true : false
 >;
