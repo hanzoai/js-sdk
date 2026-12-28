@@ -33,6 +33,12 @@ export interface ScienceMachine {
      */
     'last_seen'?: string;
     /**
+     * MemoryFreeGB is what its worker last reported a job could be admitted with, and is absent when the worker reports none.
+     * @type {number}
+     * @memberof ScienceMachine
+     */
+    'memory_free_gb'?: number;
+    /**
      * MemoryGB is the machine\'s registered unified or accelerator memory.
      * @type {number}
      * @memberof ScienceMachine

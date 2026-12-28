@@ -94,6 +94,7 @@ export interface Machine {
   online: boolean;
   last_seen?: string;
   memory_gb?: number;
+  memory_free_gb?: number;
   /** Why a run queued for it would not start. */
   waiting?: string;
   /** Ids of the runs it is executing. */

@@ -117,7 +117,7 @@ export interface ScienceRun {
      */
     'mode'?: string;
     /**
-     * OutputTail is the end of the output, there once the run has ended.
+     * OutputTail is the end of the output, so far while the run is running.
      * @type {string}
      * @memberof ScienceRun
      */
