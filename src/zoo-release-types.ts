@@ -1,11 +1,10 @@
 // zoo-release-types — typed request/response contracts for atomic generation
-// leases, per-weight Release Audit Matrix, confirmation sign-off, and SSE events.
+// leases, per-weight Release Audit Matrix, confirmation sign-off, and live ZAP events.
 
 import type { GenerationStage, ScopeOpts, Species, Visibility } from './zoo-types';
 
-/** Canonical Server-Sent Events emitted on GET /v1/zoo/stream. */
+/** Canonical Zoo live events delivered via ZAP v2 EventPush (0x0013) on /v1/zap and /v1/ws. */
 export const ZOO_STREAM_EVENTS = [
-  'snapshot',
   'generation_updated',
   'status_update',
   'lease_claimed',
@@ -13,6 +12,8 @@ export const ZOO_STREAM_EVENTS = [
   'lease_released',
   'audit_updated',
   'audit_confirmed',
+  'update_posted',
+  'publication_updated',
 ] as const;
 
 export type ZooStreamEventName = (typeof ZOO_STREAM_EVENTS)[number] | (string & {});

@@ -2,10 +2,33 @@
 //
 // Covers all 10 canonical AI species (zen 1–8, kai, enso, sekai, jin, satori,
 // zoo, search, guard, agents), durable generation management mutations,
-// event-driven Server-Sent Events (/v1/zoo/stream, zero polling), and the
+// unified binary ZAP v2 realtime (/v1/zap + /v1/ws, zero polling), and the
 // dashboard URL.
 
 import { Fault, value, type Call, type Query } from './answer';
+import {
+  ZOO_ZAP_CONTENT_TYPE,
+  ZOO_ZAP_ENDPOINT,
+  ZOO_ZAP_METHOD_ACK,
+  ZOO_ZAP_METHOD_SUBSCRIBE,
+  buildZapRequest,
+  decodeUtf8,
+  decodeZapEventPush,
+  decodeZapSubscribeAck,
+  decodeZooStreamEvent,
+  encodeUtf8,
+  encodeZapAck,
+  encodeZapSubscribe,
+  isZapEventPush,
+  parseZapFrames,
+  parseZapResponse,
+  stripBearerPrefix,
+  toUint8Array,
+  zooRealtimeConfig,
+  zooSubject,
+  type ZooWebSocketCtor,
+  type ZooWebSocketLike,
+} from './zoo-zap';
 import type {
   ChainOut,
   ClaimLeaseBody,
@@ -40,21 +63,26 @@ import type {
   RunsOut,
   ScopeOpts,
   StreamOpts,
+  SubscribeReplayOpts,
   UpdateGenerationBody,
   UpdatesOpts,
   UpdatesOut,
   WeightAuditOut,
+  ZooRealtimeConfig,
+  ZooReplayOut,
   ZooStreamEvent,
 } from './zoo-types';
 
 export * from './zoo-types';
+export * from './zoo-zap';
 
-// ── Transport contract & SSE parser ──────────────────────────────────────────
+// ── Transport contract & ZAP helpers ─────────────────────────────────────────
 
 export interface ZooTransport {
   readonly base: string;
   readonly call: Call;
-  readonly stream: (path: string, query?: Query, signal?: AbortSignal) => Promise<Response>;
+  readonly token?: (refresh?: boolean) => Promise<string | undefined>;
+  readonly WebSocket?: ZooWebSocketCtor;
 }
 
 function scopeQuery(opts?: ScopeOpts): Query {
@@ -68,90 +96,36 @@ function asTyped<T>(body: unknown): T {
   return body as T;
 }
 
-function parseSSEData(raw: string): unknown {
-  if (!raw) return null;
-  try {
-    return JSON.parse(raw) as unknown;
-  } catch {
-    return raw;
-  }
+function makeAbortError(): Error {
+  const err = new Error('The operation was aborted.');
+  err.name = 'AbortError';
+  return err;
 }
 
-/**
- * Incremental WHATWG Server-Sent Events parser over a Fetch Response stream.
- * Handles multi-line `data:`, CRLF/CR/LF line endings, comments, and UTF-8
- * code points split across chunk boundaries with zero polling.
- */
-async function* parseSSEStream(res: Response): AsyncGenerator<ZooStreamEvent, void, unknown> {
-  const body = res.body;
-  if (!body) return;
-
-  const reader = body.getReader();
-  const decoder = new TextDecoder('utf-8');
-  let buffer = '';
-  let eventName = '';
-  let dataLines: string[] = [];
-  let lastId: string | undefined;
-  let retry: number | undefined;
-
-  const dispatch = (): ZooStreamEvent | undefined => {
-    if (dataLines.length === 0 && !eventName) return undefined;
-    const rawData = dataLines.join('\n');
-    const event = eventName || 'message';
-    eventName = '';
-    dataLines = [];
-    if (rawData === '[DONE]') return undefined;
-    const out: ZooStreamEvent = {
-      event,
-      data: parseSSEData(rawData),
-      rawData,
-    };
-    if (lastId !== undefined) out.id = lastId;
-    if (retry !== undefined) out.retry = retry;
-    return out;
-  };
-
-  const processLine = (line: string): ZooStreamEvent | undefined => {
-    if (line === '') return dispatch();
-    if (line.startsWith(':')) return undefined;
-    const idx = line.indexOf(':');
-    const field = idx === -1 ? line : line.slice(0, idx);
-    let val = idx === -1 ? '' : line.slice(idx + 1);
-    if (val.startsWith(' ')) val = val.slice(1);
-    if (field === 'event') eventName = val;
-    else if (field === 'data') dataLines.push(val);
-    else if (field === 'id' && !val.includes('\0')) lastId = val;
-    else if (field === 'retry' && /^\d+$/.test(val)) retry = Number(val);
-    return undefined;
-  };
-
-  try {
-    while (true) {
-      const { value: chunk, done } = await reader.read();
-      if (done) break;
-      buffer += decoder.decode(chunk, { stream: true }).replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-      let nl = buffer.indexOf('\n');
-      while (nl !== -1) {
-        const line = buffer.slice(0, nl);
-        buffer = buffer.slice(nl + 1);
-        const ev = processLine(line);
-        if (ev) yield ev;
-        nl = buffer.indexOf('\n');
-      }
-    }
-    const tail = decoder.decode().replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-    if (tail) buffer += tail;
-    if (buffer) {
-      for (const line of buffer.split('\n')) {
-        const ev = processLine(line);
-        if (ev) yield ev;
-      }
-    }
-    const final = dispatch();
-    if (final) yield final;
-  } finally {
-    reader.releaseLock();
+function matchesEventFilter(ev: ZooStreamEvent, species?: string, family?: string): boolean {
+  if (species && ev.species && ev.species.toLowerCase() !== species.toLowerCase()) {
+    return false;
   }
+  if (family && ev.family && ev.family.toLowerCase() !== family.toLowerCase()) {
+    return false;
+  }
+  return true;
+}
+
+function faultFromZapError(status: number, body: Uint8Array, request = ''): Fault {
+  const text = decodeUtf8(body).trim();
+  let code = '';
+  let detail = text || `HTTP ${status}`;
+  if (text.startsWith('{')) {
+    try {
+      const parsed = JSON.parse(text) as { code?: string; error?: string; detail?: string; message?: string };
+      code = parsed.code ?? parsed.error ?? '';
+      detail = parsed.detail ?? parsed.message ?? detail;
+    } catch {
+      // Keep plain text detail.
+    }
+  }
+  return new Fault(status, code, detail, request);
 }
 
 // ── Zoo client resource ──────────────────────────────────────────────────────
@@ -431,42 +405,317 @@ export class Zoo {
   }
 
   /**
-   * Event-driven SSE stream reading `GET /v1/zoo/stream` (zero polling).
-   * Yields `snapshot`, `generation_updated`, `status_update`, `lease_claimed`,
-   * `lease_renewed`, `lease_released`, `audit_updated`, and `audit_confirmed`
-   * frames as they arrive.
+   * Returns canonical ZAP v2 realtime endpoints and public/private subjects
+   * for the configured API base and target organization.
    */
-  async *stream(opts?: StreamOpts): AsyncGenerator<ZooStreamEvent, void, unknown> {
-    const res = await this.transport.stream(
-      '/v1/zoo/stream',
-      {
-        ...scopeQuery(opts),
-        species: opts?.species,
-        family: opts?.family,
-      },
-      opts?.signal,
-    );
-    if (!res.ok) {
-      const request = res.headers.get('x-request-id') ?? '';
-      let detail = `HTTP ${res.status}`;
-      let code = '';
-      try {
-        const text = await res.text();
-        if (text) {
-          try {
-            const parsed = JSON.parse(text) as { code?: string; error?: string; detail?: string; message?: string };
-            code = parsed.code ?? parsed.error ?? '';
-            detail = parsed.detail ?? parsed.message ?? text;
-          } catch {
-            detail = text;
-          }
-        }
-      } catch {
-        // Keep HTTP status fallback.
+  realtimeConfig(org?: string): ZooRealtimeConfig {
+    return zooRealtimeConfig(this.transport.base, org);
+  }
+
+  /**
+   * Replays missed Zoo events from `cursor` over binary `POST /v1/zap`
+   * (`Content-Type: application/x-zap`) using ZAP v2 opcode `0x0010` Subscribe.
+   */
+  async subscribeReplay<T = unknown>(opts?: SubscribeReplayOpts): Promise<ZooReplayOut<T>> {
+    const topic = zooSubject(opts?.org, opts?.includePrivate);
+    const subId = 1;
+    const promiseId = 1;
+    const cursor = opts?.cursor ?? 0;
+    const url = `${this.transport.base}${ZOO_ZAP_ENDPOINT}`;
+
+    const attempt = async (refresh: boolean): Promise<{ res: Response; raw: Uint8Array }> => {
+      let cap: Uint8Array | undefined;
+      if (opts?.includePrivate && this.transport.token) {
+        const tok = await this.transport.token(refresh);
+        if (tok) cap = encodeUtf8(stripBearerPrefix(tok));
       }
-      throw new Fault(res.status, code, detail, request);
+      const reqFrame = buildZapRequest({
+        method: ZOO_ZAP_METHOD_SUBSCRIBE,
+        promiseId,
+        cap,
+        payload: encodeZapSubscribe(subId, cursor, topic),
+      });
+      let res: Response;
+      try {
+        res = await globalThis.fetch(url, {
+          method: 'POST',
+          headers: {
+            'content-type': ZOO_ZAP_CONTENT_TYPE,
+            accept: ZOO_ZAP_CONTENT_TYPE,
+          },
+          body: reqFrame,
+          ...(opts?.signal ? { signal: opts.signal } : {}),
+        });
+      } catch (cause) {
+        if ((cause as Error)?.name === 'AbortError') throw cause;
+        throw new Fault(0, 'unreachable', `POST ${url}: ${(cause as Error).message}`, '');
+      }
+      const raw = new Uint8Array(await res.arrayBuffer());
+      return { res, raw };
+    };
+
+    let { res, raw } = await attempt(false);
+    const reqId = res.headers.get('x-request-id') ?? '';
+    if (res.status === 401 && opts?.includePrivate && this.transport.token) {
+      ({ res, raw } = await attempt(true));
     }
-    yield* parseSSEStream(res);
+    if (!res.ok) {
+      throw faultFromZapError(res.status, raw, reqId);
+    }
+
+    let frames = parseZapFrames(raw);
+    if (
+      frames.length === 1 &&
+      frames[0].status === 401 &&
+      opts?.includePrivate &&
+      this.transport.token
+    ) {
+      ({ res, raw } = await attempt(true));
+      if (!res.ok) throw faultFromZapError(res.status, raw, res.headers.get('x-request-id') ?? '');
+      frames = parseZapFrames(raw);
+    }
+
+    let ackSubId = subId;
+    let latestSeq = 0;
+    const events: ZooStreamEvent<T>[] = [];
+    for (const frame of frames) {
+      if (frame.status < 200 || frame.status >= 300) {
+        throw faultFromZapError(frame.status, frame.body, reqId);
+      }
+      if (isZapEventPush(frame.body)) {
+        const push = decodeZapEventPush(frame.body);
+        const ev = decodeZooStreamEvent<T>(push);
+        if (matchesEventFilter(ev, opts?.species, opts?.family)) {
+          events.push(ev);
+        }
+        if (push.seq > latestSeq) latestSeq = push.seq;
+      } else if (frame.promiseId === promiseId && frame.body.byteLength >= 13) {
+        const ack = decodeZapSubscribeAck(frame.body);
+        ackSubId = ack.subId;
+        latestSeq = ack.latestSeq;
+      }
+    }
+    return { subId: ackSubId, latestSeq, topic, events };
+  }
+
+  /**
+   * Opens a live binary WebSocket ZAP v2 stream to `/v1/ws` (zero polling).
+   * Sends `0x0010` Subscribe for `t-<org>-zoo.public` (or `t-<org>-zoo.private`
+   * when `includePrivate: true`), yields typed `ZooStreamEvent`s on `0x0013`
+   * EventPush frames, and sends `0x0012` Ack for each delivered sequence.
+   */
+  async *stream<T = unknown>(opts?: StreamOpts): AsyncGenerator<ZooStreamEvent<T>, void, unknown> {
+    const signal = opts?.signal;
+    if (signal?.aborted) throw makeAbortError();
+
+    const WS: ZooWebSocketCtor | undefined =
+      this.transport.WebSocket ??
+      (globalThis as unknown as { WebSocket?: ZooWebSocketCtor }).WebSocket;
+    if (!WS) {
+      throw new Fault(0, 'unsupported', 'WebSocket is not available in this runtime', '');
+    }
+
+    const cfg = this.realtimeConfig(opts?.org);
+    const topic = opts?.includePrivate ? cfg.subjects.private : cfg.subjects.public;
+    const subId = 1;
+    const subPromiseId = 1;
+    let nextPromiseId = 2;
+
+    const openOnce = async (refresh: boolean): Promise<{
+      ws: ZooWebSocketLike;
+      queue: ZooStreamEvent<T>[];
+      waiters: Array<{
+        resolve: (item: IteratorResult<ZooStreamEvent<T>>) => void;
+        reject: (err: Error) => void;
+      }>;
+      state: { done: boolean; err: Error | null };
+      cleanup: () => void;
+    }> => {
+      let cap: Uint8Array | undefined;
+      if (opts?.includePrivate && this.transport.token) {
+        const tok = await this.transport.token(refresh);
+        if (tok) cap = encodeUtf8(stripBearerPrefix(tok));
+      }
+
+      const ws = new WS(cfg.wsEndpoint);
+      ws.binaryType = 'arraybuffer';
+
+      const queue: ZooStreamEvent<T>[] = [];
+      const waiters: Array<{
+        resolve: (item: IteratorResult<ZooStreamEvent<T>>) => void;
+        reject: (err: Error) => void;
+      }> = [];
+      const state: { done: boolean; err: Error | null } = { done: false, err: null };
+
+      let ackSettled = false;
+      let resolveAck!: () => void;
+      let rejectAck!: (err: Error) => void;
+      const ackPromise = new Promise<void>((res, rej) => {
+        resolveAck = res;
+        rejectAck = rej;
+      });
+
+      const finish = (err: Error | null): void => {
+        if (state.done) return;
+        state.done = true;
+        state.err = err;
+        if (!ackSettled) {
+          ackSettled = true;
+          rejectAck(err ?? new Fault(0, 'closed', 'ZAP WebSocket closed before subscribe ack', ''));
+        }
+        while (waiters.length > 0) {
+          const w = waiters.shift()!;
+          if (err) w.reject(err);
+          else w.resolve({ value: undefined as unknown as ZooStreamEvent<T>, done: true });
+        }
+      };
+
+      const pushEvent = (ev: ZooStreamEvent<T>): void => {
+        if (state.done) return;
+        const w = waiters.shift();
+        if (w) w.resolve({ value: ev, done: false });
+        else queue.push(ev);
+      };
+
+      const onAbort = (): void => {
+        try {
+          ws.close(1000, 'aborted');
+        } catch {
+          // Ignore close races on abort.
+        }
+        finish(makeAbortError());
+      };
+      if (signal) {
+        signal.addEventListener('abort', onAbort, { once: true });
+      }
+      const cleanup = (): void => {
+        if (signal) signal.removeEventListener('abort', onAbort);
+        ws.onopen = null;
+        ws.onmessage = null;
+        ws.onerror = null;
+        ws.onclose = null;
+        try {
+          if (ws.readyState === 0 || ws.readyState === 1) ws.close(1000, 'done');
+        } catch {
+          // Ignore close errors.
+        }
+      };
+
+      ws.onopen = () => {
+        if (state.done) return;
+        try {
+          const subReq = buildZapRequest({
+            method: ZOO_ZAP_METHOD_SUBSCRIBE,
+            promiseId: subPromiseId,
+            cap,
+            payload: encodeZapSubscribe(subId, opts?.cursor ?? 0, topic),
+          });
+          ws.send(subReq);
+        } catch (err) {
+          finish(err instanceof Error ? err : new Fault(0, 'ws_send', String(err), ''));
+        }
+      };
+
+      ws.onmessage = (msg) => {
+        void (async () => {
+          const raw = await toUint8Array(msg.data);
+          if (!raw || raw.byteLength === 0) return;
+          let resp;
+          try {
+            resp = parseZapResponse(raw);
+          } catch {
+            return;
+          }
+          if (isZapEventPush(resp.body)) {
+            const push = decodeZapEventPush(resp.body);
+            try {
+              const ackFrame = buildZapRequest({
+                method: ZOO_ZAP_METHOD_ACK,
+                promiseId: nextPromiseId++,
+                payload: encodeZapAck(push.seq),
+              });
+              ws.send(ackFrame);
+            } catch {
+              // Ignore best-effort ack write error if closing.
+            }
+            const ev = decodeZooStreamEvent<T>(push);
+            if (matchesEventFilter(ev, opts?.species, opts?.family)) {
+              pushEvent(ev);
+            }
+            return;
+          }
+          if (!ackSettled && resp.promiseId === subPromiseId) {
+            if (resp.status >= 200 && resp.status < 300) {
+              ackSettled = true;
+              resolveAck();
+            } else {
+              const fault = faultFromZapError(resp.status, resp.body);
+              try {
+                ws.close(1000, 'subscribe_rejected');
+              } catch {
+                // Ignore close error.
+              }
+              finish(fault);
+            }
+          }
+        })();
+      };
+
+      ws.onerror = () => {
+        if (!state.done) {
+          finish(new Fault(0, 'unreachable', `WS ${cfg.wsEndpoint}: connection error`, ''));
+        }
+      };
+
+      ws.onclose = () => {
+        finish(null);
+      };
+
+      try {
+        await ackPromise;
+      } catch (err) {
+        cleanup();
+        throw err;
+      }
+      return { ws, queue, waiters, state, cleanup };
+    };
+
+    let session;
+    try {
+      session = await openOnce(false);
+    } catch (err) {
+      if (
+        err instanceof Fault &&
+        err.status === 401 &&
+        opts?.includePrivate &&
+        this.transport.token
+      ) {
+        session = await openOnce(true);
+      } else {
+        throw err;
+      }
+    }
+
+    try {
+      while (true) {
+        if (signal?.aborted) throw makeAbortError();
+        if (session.state.err) throw session.state.err;
+        if (session.queue.length > 0) {
+          yield session.queue.shift()!;
+          continue;
+        }
+        if (session.state.done) {
+          return;
+        }
+        const next = await new Promise<IteratorResult<ZooStreamEvent<T>>>((resolve, reject) => {
+          session.waiters.push({ resolve, reject });
+        });
+        if (next.done) return;
+        yield next.value;
+      }
+    } finally {
+      session.cleanup();
+    }
   }
 
   /** Canonical browser URL for the Global AI Zoo Dashboard. */

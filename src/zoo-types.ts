@@ -101,9 +101,38 @@ export interface MemoryBanksOpts extends ScopeOpts {
 }
 
 export interface StreamOpts extends ScopeOpts {
+  /** Sequence cursor: replay events with seq > cursor before streaming live pushes. */
+  cursor?: number | bigint;
   species?: Species;
   family?: string;
   signal?: AbortSignal;
+}
+
+export interface SubscribeReplayOpts extends ScopeOpts {
+  /** Sequence cursor: replay all events with seq > cursor (default 0). */
+  cursor?: number | bigint;
+  species?: Species;
+  family?: string;
+  signal?: AbortSignal;
+}
+
+export interface ZooRealtimeSubjects {
+  public: string;
+  private: string;
+}
+
+export interface ZooRealtime {
+  protocol: 'zap' | (string & {});
+  endpoint: string;
+  ws_endpoint: string;
+  subjects: ZooRealtimeSubjects;
+}
+
+export interface ZooRealtimeConfig {
+  protocol: 'zap';
+  endpoint: string;
+  wsEndpoint: string;
+  subjects: ZooRealtimeSubjects;
 }
 
 export interface UpdateGenerationBody {
@@ -216,6 +245,7 @@ export interface OverviewOut {
   federated: FederatedOverview;
   memory_banks: MemoryBankOverview;
   chain: ChainOverview;
+  realtime?: ZooRealtime;
 }
 
 export interface FormatVariant {
@@ -680,18 +710,23 @@ export interface CommonsOut {
   by_kind: Record<string, number>;
 }
 
-export interface ZooStreamSnapshot {
-  visibility: Visibility;
-  timestamp: string;
-  families: FamilySummary[];
-  summary: GlobalSpeciesSummary;
-  updates: StatusUpdate[];
-}
-
 export interface ZooStreamEvent<T = unknown> {
-  id?: string;
+  seq: number;
+  topic: string;
   event: ZooStreamEventName;
+  org?: string;
+  family?: string;
+  species?: string;
+  generation?: string;
+  visibility?: Visibility;
+  timestamp?: string;
   data: T;
   rawData: string;
-  retry?: number;
+}
+
+export interface ZooReplayOut<T = unknown> {
+  subId: number;
+  latestSeq: number;
+  topic: string;
+  events: ZooStreamEvent<T>[];
 }

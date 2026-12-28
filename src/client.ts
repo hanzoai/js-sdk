@@ -103,7 +103,7 @@ export class Client {
     this.zoo = new Zoo({
       base: this.base,
       call: (method, path, opts) => this.zooSend(method, path, opts),
-      stream: (path, query, signal) => this.zooStream(path, query, signal),
+      token: (refresh) => this.zooToken(refresh),
     });
   }
 
@@ -256,24 +256,13 @@ export class Client {
     return this.once(method, path, opts, undefined);
   }
 
-  private async zooStream(path: string, query?: Query, signal?: AbortSignal): Promise<Response> {
-    const open = async (token: string | undefined): Promise<Response> => {
-      const url = this.base + path + terms(query);
-      const headers: Record<string, string> = { accept: 'text/event-stream' };
-      if (token) headers.authorization = `Bearer ${token}`;
-      try {
-        return await globalThis.fetch(url, { method: 'GET', headers, ...(signal ? { signal } : {}) });
-      } catch (cause) {
-        if ((cause as Error)?.name === 'AbortError') throw cause;
-        throw new Fault(0, 'unreachable', `GET ${url}: ${(cause as Error).message}`, '');
-      }
-    };
-    if (!this.hasCredentials()) return open(undefined);
-    const res = await open(await this.token());
-    if (res.status !== 401) return res;
-    this.held = '';
-    this.until = 0;
-    return open(await this.token());
+  private async zooToken(refresh = false): Promise<string | undefined> {
+    if (!this.hasCredentials()) return undefined;
+    if (refresh) {
+      this.held = '';
+      this.until = 0;
+    }
+    return this.token();
   }
 
   private async once(method: string, path: string, opts: Sent, token: string | undefined): Promise<Reply> {
