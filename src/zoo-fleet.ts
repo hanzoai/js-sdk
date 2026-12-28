@@ -55,6 +55,7 @@ export interface FleetOpts extends IndexOpts {
   phase?: string;
 }
 
+export type ScientistScope = 'own_reports' | 'project';
 export type ScientistSource = 'ready' | 'omitted' | 'unsupported' | 'unavailable';
 
 /** Model and host describe the reporting scientist, independently of any queue entry. */
@@ -90,6 +91,7 @@ export interface FleetOut extends IndexOut {
   org: string;
   project?: string;
   scientist_source?: ScientistSource;
+  scientist_scope?: ScientistScope;
   scientists?: ScientistDeclaration[];
   agents: AgentHeartbeat[];
   alerts: FleetAlert[];

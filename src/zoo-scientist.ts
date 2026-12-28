@@ -58,6 +58,8 @@ export function checkFleet(page: FleetOut, opts?: FleetOpts): FleetOut {
       !Array.isArray(page.agents) || !Array.isArray(page.alerts) || !page.agents.every(declared) ||
       (!opts?.includePrivate && page.total !== 0) ||
       (page.project !== undefined && (typeof page.project !== 'string' || !page.project)) ||
+      (page.scientist_scope !== undefined && (source !== 'ready' ||
+        (page.scientist_scope !== 'own_reports' && page.scientist_scope !== 'project'))) ||
       (source === undefined) !== (rows === undefined) ||
       (source !== undefined && (!page.project || !Array.isArray(rows) ||
         !['ready', 'omitted', 'unsupported', 'unavailable'].includes(source) ||

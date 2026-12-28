@@ -87,6 +87,8 @@ export interface ActivityWorker {
   heartbeat?: string;
   version?: string;
   busy: boolean;
+  /** Only true confirms that this worker supplied an explicit current busy value. */
+  busy_known?: boolean;
   capabilities: string[] | null;
   gpus: string[] | null;
 }

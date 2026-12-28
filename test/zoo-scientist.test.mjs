@@ -42,7 +42,11 @@ test('scientist declarations are private and project-scoped', () => {
   assert.equal(out.total, 0);
   assert.throws(() => checkFleet(page, { includePrivate: true }));
   assert.throws(() => checkFleet(page, { ...opts, org: 'other' }));
-  for (const bad of [{ project: 'other' }, { visibility: 'public' }, { scientist_source: 'omitted' },
+  for (const scientist_scope of ['own_reports', 'project']) {
+    assert.equal(checkFleet({ ...page, scientist_scope }, opts).scientist_scope, scientist_scope);
+  }
+  for (const bad of [{ scientist_scope: 'org' }, { scientist_scope: 'project', scientist_source: 'unavailable', scientists: [] },
+    { project: 'other' }, { visibility: 'public' }, { scientist_source: 'omitted' },
     { scientist_source: 'verified' }, { scientists: undefined }]) {
     assert.throws(() => checkFleet({ ...page, ...bad }, opts));
   }

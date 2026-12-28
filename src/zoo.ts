@@ -506,7 +506,7 @@ export class Zoo extends NativeZoo {
       const page = asTyped<IndexOut>(body);
       const scope = path === 'fleet' && opts?.includePrivate !== false ? 'private_included' : expectedScope(opts);
       if (path !== 'fleet' && ('agents' in page || 'leases' in page || 'alerts' in page || 'summary' in page ||
-          'project' in page || 'scientist_source' in page || 'scientists' in page)) {
+          'project' in page || 'scientist_source' in page || 'scientist_scope' in page || 'scientists' in page)) {
         throw new Fault(502, 'invalid_response', 'Unexpected fleet data in Zoo index', '');
       }
       if (page.visibility !== scope || 'candidate_id' in page || !page.sources?.research || !Array.isArray(page.data) ||
