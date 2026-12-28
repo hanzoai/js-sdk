@@ -78,6 +78,12 @@ export interface ExperimentTrial {
      */
     'name'?: string;
     /**
+     * monotonically incremented on every rollout or targeting policy mutation
+     * @type {number}
+     * @memberof ExperimentTrial
+     */
+    'policyVersion'?: number;
+    /**
      * the sub-scope within the org, stamped from the principal
      * @type {string}
      * @memberof ExperimentTrial

@@ -56,6 +56,8 @@ import type { O11yHeartbeat } from '../models';
 // @ts-ignore
 import type { O11yHostListRequest } from '../models';
 // @ts-ignore
+import type { O11yIncidentsOut } from '../models';
+// @ts-ignore
 import type { O11yInstallIntegrationRequest } from '../models';
 // @ts-ignore
 import type { O11yJobListRequest } from '../models';
@@ -5378,6 +5380,40 @@ export const O11yApiAxiosParamCreator = function (configuration?: Configuration)
             if (limit !== undefined) {
                 localVarQueryParameter['limit'] = limit;
             }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns active and recently resolved aggregated observability incidents grouped by unique failure fingerprint and correlated by dependency.
+         * @summary Returns active and recently resolved aggregated observability incidents grouped by unique failure fingerprint and correlated by dependency.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getO11yIncidents: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/o11y/incidents`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -12982,6 +13018,40 @@ export const O11yApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
+         * Accepts canonical JSON ingest frames (`{\"table\":\"event.compute_receipt\"|\"event.poai_epoch_commitment\"|\"event.poai_settlement\",\"row\":{...}}`) and writes them to the unified Hanzo Datastore event plane via `hanzo.ai/o11y/pkg/poaireceipt.IngestHandler`.  Authenticated and fail-closed: callers must present a validated Hanzo IAM principal (an org-scoped credential or platform SuperAdmin), and any compute receipt claiming `verified: true` is independently re-verified against its FIPS 204 ML-DSA-65 signature and optional node/model registries before landing. Tampered or unauthorized receipts are rejected with 422 Unprocessable Entity; an uninitialized datastore sink fails closed with 503.
+         * @summary Ingest verified Proof-of-AI compute receipts, epoch commitments, and settlements
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postO11yPoaiIngest: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/o11y/poai/ingest`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Lists Kubernetes pods over a time range, each with its CPU and memory usage against request and limit, restart count, phase counts and attributes; filterable, groupable and paginated.
          * @summary Lists Kubernetes pods over a time range, each with its CPU and memory usage against request and limit, restart count, phase counts and attributes; filterable, groupable and paginated.
          * @param {O11yPodListRequest} o11yPodListRequest 
@@ -17281,6 +17351,18 @@ export const O11yApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns active and recently resolved aggregated observability incidents grouped by unique failure fingerprint and correlated by dependency.
+         * @summary Returns active and recently resolved aggregated observability incidents grouped by unique failure fingerprint and correlated by dependency.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getO11yIncidents(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<O11yIncidentsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getO11yIncidents(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['O11yApi.getO11yIncidents']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Reports whether the metrics and attributes an infra-monitoring section needs are being received — for each collector receiver or processor involved, what is present and what is missing, with a user-facing message and a docs link per missing piece. Ready is true only when nothing is missing.
          * @summary Reports whether the metrics and attributes an infra-monitoring section needs are being received — for each collector receiver or processor involved, what is present and what is missing, with a user-facing message and a docs link per missing piece.
          * @param {string} type Type is the section to check — hosts, processes, pods, nodes, deployments, daemonsets, statefulsets, jobs, namespaces, clusters or volumes. Required.
@@ -19660,6 +19742,18 @@ export const O11yApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Accepts canonical JSON ingest frames (`{\"table\":\"event.compute_receipt\"|\"event.poai_epoch_commitment\"|\"event.poai_settlement\",\"row\":{...}}`) and writes them to the unified Hanzo Datastore event plane via `hanzo.ai/o11y/pkg/poaireceipt.IngestHandler`.  Authenticated and fail-closed: callers must present a validated Hanzo IAM principal (an org-scoped credential or platform SuperAdmin), and any compute receipt claiming `verified: true` is independently re-verified against its FIPS 204 ML-DSA-65 signature and optional node/model registries before landing. Tampered or unauthorized receipts are rejected with 422 Unprocessable Entity; an uninitialized datastore sink fails closed with 503.
+         * @summary Ingest verified Proof-of-AI compute receipts, epoch commitments, and settlements
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postO11yPoaiIngest(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postO11yPoaiIngest(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['O11yApi.postO11yPoaiIngest']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Lists Kubernetes pods over a time range, each with its CPU and memory usage against request and limit, restart count, phase counts and attributes; filterable, groupable and paginated.
          * @summary Lists Kubernetes pods over a time range, each with its CPU and memory usage against request and limit, restart count, phase counts and attributes; filterable, groupable and paginated.
          * @param {O11yPodListRequest} o11yPodListRequest 
@@ -21629,6 +21723,15 @@ export const O11yApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.getO11yHostsAttributeValues(requestParameters.dataSource, requestParameters.aggregateOperator, requestParameters.aggregateAttribute, requestParameters.attributeKey, requestParameters.filterAttributeKeyDataType, requestParameters.searchText, requestParameters.tagType, requestParameters.limit, options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns active and recently resolved aggregated observability incidents grouped by unique failure fingerprint and correlated by dependency.
+         * @summary Returns active and recently resolved aggregated observability incidents grouped by unique failure fingerprint and correlated by dependency.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getO11yIncidents(options?: RawAxiosRequestConfig): AxiosPromise<O11yIncidentsOut> {
+            return localVarFp.getO11yIncidents(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Reports whether the metrics and attributes an infra-monitoring section needs are being received — for each collector receiver or processor involved, what is present and what is missing, with a user-facing message and a docs link per missing piece. Ready is true only when nothing is missing.
          * @summary Reports whether the metrics and attributes an infra-monitoring section needs are being received — for each collector receiver or processor involved, what is present and what is missing, with a user-facing message and a docs link per missing piece.
          * @param {O11yApiGetO11yInfraMonitoringChecksRequest} requestParameters Request parameters.
@@ -23268,6 +23371,15 @@ export const O11yApiFactory = function (configuration?: Configuration, basePath?
          */
         postO11yNodesList(requestParameters: O11yApiPostO11yNodesListRequest, options?: RawAxiosRequestConfig): AxiosPromise<O11yO11yNodeListOut> {
             return localVarFp.postO11yNodesList(requestParameters.o11yNodeListRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Accepts canonical JSON ingest frames (`{\"table\":\"event.compute_receipt\"|\"event.poai_epoch_commitment\"|\"event.poai_settlement\",\"row\":{...}}`) and writes them to the unified Hanzo Datastore event plane via `hanzo.ai/o11y/pkg/poaireceipt.IngestHandler`.  Authenticated and fail-closed: callers must present a validated Hanzo IAM principal (an org-scoped credential or platform SuperAdmin), and any compute receipt claiming `verified: true` is independently re-verified against its FIPS 204 ML-DSA-65 signature and optional node/model registries before landing. Tampered or unauthorized receipts are rejected with 422 Unprocessable Entity; an uninitialized datastore sink fails closed with 503.
+         * @summary Ingest verified Proof-of-AI compute receipts, epoch commitments, and settlements
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postO11yPoaiIngest(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postO11yPoaiIngest(options).then((request) => request(axios, basePath));
         },
         /**
          * Lists Kubernetes pods over a time range, each with its CPU and memory usage against request and limit, restart count, phase counts and attributes; filterable, groupable and paginated.
@@ -32123,6 +32235,17 @@ export class O11yApi extends BaseAPI {
     }
 
     /**
+     * Returns active and recently resolved aggregated observability incidents grouped by unique failure fingerprint and correlated by dependency.
+     * @summary Returns active and recently resolved aggregated observability incidents grouped by unique failure fingerprint and correlated by dependency.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof O11yApi
+     */
+    public getO11yIncidents(options?: RawAxiosRequestConfig) {
+        return O11yApiFp(this.configuration).getO11yIncidents(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Reports whether the metrics and attributes an infra-monitoring section needs are being received — for each collector receiver or processor involved, what is present and what is missing, with a user-facing message and a docs link per missing piece. Ready is true only when nothing is missing.
      * @summary Reports whether the metrics and attributes an infra-monitoring section needs are being received — for each collector receiver or processor involved, what is present and what is missing, with a user-facing message and a docs link per missing piece.
      * @param {O11yApiGetO11yInfraMonitoringChecksRequest} requestParameters Request parameters.
@@ -34095,6 +34218,17 @@ export class O11yApi extends BaseAPI {
      */
     public postO11yNodesList(requestParameters: O11yApiPostO11yNodesListRequest, options?: RawAxiosRequestConfig) {
         return O11yApiFp(this.configuration).postO11yNodesList(requestParameters.o11yNodeListRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Accepts canonical JSON ingest frames (`{\"table\":\"event.compute_receipt\"|\"event.poai_epoch_commitment\"|\"event.poai_settlement\",\"row\":{...}}`) and writes them to the unified Hanzo Datastore event plane via `hanzo.ai/o11y/pkg/poaireceipt.IngestHandler`.  Authenticated and fail-closed: callers must present a validated Hanzo IAM principal (an org-scoped credential or platform SuperAdmin), and any compute receipt claiming `verified: true` is independently re-verified against its FIPS 204 ML-DSA-65 signature and optional node/model registries before landing. Tampered or unauthorized receipts are rejected with 422 Unprocessable Entity; an uninitialized datastore sink fails closed with 503.
+     * @summary Ingest verified Proof-of-AI compute receipts, epoch commitments, and settlements
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof O11yApi
+     */
+    public postO11yPoaiIngest(options?: RawAxiosRequestConfig) {
+        return O11yApiFp(this.configuration).postO11yPoaiIngest(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

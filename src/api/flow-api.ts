@@ -24,11 +24,19 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { FlowFlowCreate } from '../models';
 // @ts-ignore
+import type { FlowFlowDeleted } from '../models';
+// @ts-ignore
 import type { FlowFlowRun } from '../models';
 // @ts-ignore
 import type { FlowFlowStatus } from '../models';
 // @ts-ignore
+import type { FlowFlowTriggerRun } from '../models';
+// @ts-ignore
 import type { FlowFlowUpdate } from '../models';
+// @ts-ignore
+import type { FlowFlowWorkflow } from '../models';
+// @ts-ignore
+import type { FlowFlowWorkflowPage } from '../models';
 // @ts-ignore
 import type { ProblemDetails } from '../models';
 /**
@@ -38,17 +46,17 @@ import type { ProblemDetails } from '../models';
 export const FlowApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * Deletes one of the caller\'s workflows and its runs. Ownership is verified first; a foreign id answers 404 and deletes nothing.
-         * @summary Deletes one of the caller\'s workflows and its runs.
-         * @param {string} workflow Workflow is the workflow\&#39;s UUID, taken from the path.
+         * Deletes one of the caller\'s flows, disarms any durable schedule, and removes its run records. Ownership is verified first; a foreign id answers 404 and deletes nothing.
+         * @summary Deletes one of the caller\'s flows, disarms any durable schedule, and removes its run records.
+         * @param {string} flow Flow is the flow\&#39;s id, taken from the path.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deleteFlowWorkflowsByWorkflow: async (workflow: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'workflow' is not null or undefined
-            assertParamExists('deleteFlowWorkflowsByWorkflow', 'workflow', workflow)
-            const localVarPath = `/v1/flow/workflows/{workflow}`
-                .replace(`{${"workflow"}}`, encodeURIComponent(String(workflow)));
+        deleteFlowsByFlow: async (flow: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'flow' is not null or undefined
+            assertParamExists('deleteFlowsByFlow', 'flow', flow)
+            const localVarPath = `/v1/flows/{flow}`
+                .replace(`{${"flow"}}`, encodeURIComponent(String(flow)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -76,88 +84,15 @@ export const FlowApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * Reads one workflow\'s recorded runs: every component build with its result, keyed by component. Ownership is verified first — run records never cross the org boundary.
-         * @summary Reads one workflow\'s recorded runs: every component build with its result, keyed by component.
-         * @param {string} [workflow] Workflow is the UUID of the workflow whose run records to read. It rides the query string.
+         * Lists the caller\'s flows, newest first, paged. The store is the org\'s own — the page can only ever hold the caller\'s flows.
+         * @summary Lists the caller\'s flows, newest first, paged.
+         * @param {string} [page] Page is the 1-based page of flows to return.
+         * @param {string} [size] Size is how many flows one page holds, at most 100.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getFlowRuns: async (workflow?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/v1/flow/runs`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            if (workflow !== undefined) {
-                localVarQueryParameter['workflow'] = workflow;
-            }
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Reports whether the flow service is reachable and which version it runs. It is the product\'s own /health and /v1/version composed — an honest lens for \"is the workflow plane up\", never a fabricated ok.
-         * @summary Reports whether the flow service is reachable and which version it runs.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getFlowStatus: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/v1/flow/status`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Lists the caller\'s workflows, paged. The list is scoped server-side to the org\'s project — the page can only ever hold the caller\'s own workflows.
-         * @summary Lists the caller\'s workflows, paged.
-         * @param {string} [page] Page is the 1-based page of workflows to return.
-         * @param {string} [size] Size is how many workflows one page holds (the product caps it at 100).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getFlowWorkflows: async (page?: string, size?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/v1/flow/workflows`;
+        getFlows: async (page?: string, size?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/flows`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -193,17 +128,17 @@ export const FlowApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * Reads one of the caller\'s workflows — the full record, graph included. A workflow outside the caller\'s org answers 404, indistinguishable from one that does not exist.
-         * @summary Reads one of the caller\'s workflows — the full record, graph included.
-         * @param {string} workflow Workflow is the workflow\&#39;s UUID, taken from the path.
+         * Reads one of the caller\'s flows — the full record, graph included. A flow outside the caller\'s org answers 404, indistinguishable from one that does not exist.
+         * @summary Reads one of the caller\'s flows — the full record, graph included.
+         * @param {string} flow Flow is the flow\&#39;s id, taken from the path.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getFlowWorkflowsByWorkflow: async (workflow: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'workflow' is not null or undefined
-            assertParamExists('getFlowWorkflowsByWorkflow', 'workflow', workflow)
-            const localVarPath = `/v1/flow/workflows/{workflow}`
-                .replace(`{${"workflow"}}`, encodeURIComponent(String(workflow)));
+        getFlowsByFlow: async (flow: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'flow' is not null or undefined
+            assertParamExists('getFlowsByFlow', 'flow', flow)
+            const localVarPath = `/v1/flows/{flow}`
+                .replace(`{${"flow"}}`, encodeURIComponent(String(flow)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -231,20 +166,113 @@ export const FlowApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * Patches one of the caller\'s workflows: name, description, graph, or the locked flag — only the stated fields move. Ownership is verified before the patch reaches the product.
-         * @summary Patches one of the caller\'s workflows: name, description, graph, or the locked flag — only the stated fields move.
-         * @param {string} workflow Workflow is the workflow\&#39;s UUID, taken from the path.
+         * Reads one flow\'s recorded runs: the durable stage, scheduled, and idempotent runs from the org\'s store, then the recent traces held in memory. Ownership is verified first — run records never cross the org boundary.
+         * @summary Reads one flow\'s recorded runs: the durable stage, scheduled, and idempotent runs from the org\'s store, then the recent traces held in memory.
+         * @param {string} [flow] Flow is the id of the flow whose run records to read. It rides the query string.
+         * @param {string} [workflow] Workflow is an alias for Flow on the query string.
+         * @param {string} [opportunityId] OpportunityID optionally filters durable runs to one opportunity (exact match).
+         * @param {string} [idempotencyKey] IdempotencyKey optionally filters durable runs to one exact idempotency key.
+         * @param {string} [stage] Stage optionally filters durable runs to one exact stage name.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFlowsRuns: async (flow?: string, workflow?: string, opportunityId?: string, idempotencyKey?: string, stage?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/flows/runs`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (flow !== undefined) {
+                localVarQueryParameter['flow'] = flow;
+            }
+
+            if (workflow !== undefined) {
+                localVarQueryParameter['workflow'] = workflow;
+            }
+
+            if (opportunityId !== undefined) {
+                localVarQueryParameter['opportunity_id'] = opportunityId;
+            }
+
+            if (idempotencyKey !== undefined) {
+                localVarQueryParameter['idempotency_key'] = idempotencyKey;
+            }
+
+            if (stage !== undefined) {
+                localVarQueryParameter['stage'] = stage;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Names the engine and reports whether the caller\'s org store and shared durable scheduler are open. Durable is measured by opening the store, never assumed.
+         * @summary Names the engine and reports whether the caller\'s org store and shared durable scheduler are open.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFlowsStatus: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/flows/status`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Patches one of the caller\'s flows: name, description, graph, locked, enabled, or schedule — only the stated fields move. A locked flow refuses every edit but unlocking. Any change moves updated_at, so an approval granted on the previous version no longer binds. Updating enabled, schedule, or a trigger node synchronizes the durable hanzoai/tasks schedule.
+         * @summary Patches one of the caller\'s flows: name, description, graph, locked, enabled, or schedule — only the stated fields move.
+         * @param {string} flow Flow is the flow\&#39;s id, taken from the path.
          * @param {FlowFlowUpdate} flowFlowUpdate 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        patchFlowWorkflowsByWorkflow: async (workflow: string, flowFlowUpdate: FlowFlowUpdate, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'workflow' is not null or undefined
-            assertParamExists('patchFlowWorkflowsByWorkflow', 'workflow', workflow)
+        patchFlowsByFlow: async (flow: string, flowFlowUpdate: FlowFlowUpdate, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'flow' is not null or undefined
+            assertParamExists('patchFlowsByFlow', 'flow', flow)
             // verify required parameter 'flowFlowUpdate' is not null or undefined
-            assertParamExists('patchFlowWorkflowsByWorkflow', 'flowFlowUpdate', flowFlowUpdate)
-            const localVarPath = `/v1/flow/workflows/{workflow}`
-                .replace(`{${"workflow"}}`, encodeURIComponent(String(workflow)));
+            assertParamExists('patchFlowsByFlow', 'flowFlowUpdate', flowFlowUpdate)
+            const localVarPath = `/v1/flows/{flow}`
+                .replace(`{${"flow"}}`, encodeURIComponent(String(flow)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -275,56 +303,16 @@ export const FlowApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * Executes one of the caller\'s workflows synchronously: the graph runs in the flow service and the response carries the run\'s session and outputs. A graph whose components fail reports the product\'s own error. Runs are bounded by the product\'s five-minute sync ceiling.
-         * @summary Executes one of the caller\'s workflows synchronously: the graph runs in the flow service and the response carries the run\'s session and outputs.
-         * @param {FlowFlowRun} flowFlowRun 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        postFlowRuns: async (flowFlowRun: FlowFlowRun, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'flowFlowRun' is not null or undefined
-            assertParamExists('postFlowRuns', 'flowFlowRun', flowFlowRun)
-            const localVarPath = `/v1/flow/runs`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(flowFlowRun, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Creates a workflow in the caller\'s org. The org\'s project id is pinned server-side from the validated principal — there is no field by which a caller could place a workflow in another org.
-         * @summary Creates a workflow in the caller\'s org.
+         * Creates a flow in the caller\'s org. The org comes from the validated principal — there is no field by which a caller could place a flow in another org. A graph, when given, must be a hanzo.flow/v1 document. If enabled (or carrying an enabled cron/schedule trigger node), its durable hanzoai/tasks schedule is armed immediately.
+         * @summary Creates a flow in the caller\'s org.
          * @param {FlowFlowCreate} flowFlowCreate 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        postFlowWorkflows: async (flowFlowCreate: FlowFlowCreate, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        postFlows: async (flowFlowCreate: FlowFlowCreate, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'flowFlowCreate' is not null or undefined
-            assertParamExists('postFlowWorkflows', 'flowFlowCreate', flowFlowCreate)
-            const localVarPath = `/v1/flow/workflows`;
+            assertParamExists('postFlows', 'flowFlowCreate', flowFlowCreate)
+            const localVarPath = `/v1/flows`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -354,6 +342,166 @@ export const FlowApiAxiosParamCreator = function (configuration?: Configuration)
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * Disables one of the caller\'s flows and disarms any durable hanzoai/tasks schedule registered for it.
+         * @summary Disables one of the caller\'s flows and disarms any durable hanzoai/tasks schedule registered for it.
+         * @param {string} flow Flow is the flow\&#39;s id, taken from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postFlowsByFlowDisable: async (flow: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'flow' is not null or undefined
+            assertParamExists('postFlowsByFlowDisable', 'flow', flow)
+            const localVarPath = `/v1/flows/{flow}/disable`
+                .replace(`{${"flow"}}`, encodeURIComponent(String(flow)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Enables one of the caller\'s flows and arms a durable hanzoai/tasks schedule inside the caller\'s org shard whenever the flow carries a cron or schedule trigger.
+         * @summary Enables one of the caller\'s flows and arms a durable hanzoai/tasks schedule inside the caller\'s org shard whenever the flow carries a cron or schedule trigger.
+         * @param {string} flow Flow is the flow\&#39;s id, taken from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postFlowsByFlowEnable: async (flow: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'flow' is not null or undefined
+            assertParamExists('postFlowsByFlowEnable', 'flow', flow)
+            const localVarPath = `/v1/flows/{flow}/enable`
+                .replace(`{${"flow"}}`, encodeURIComponent(String(flow)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Executes the flow addressed by the URL path synchronously and returns its trace. Supports the same durable idempotency, stage uniqueness, and approval gates as POST /v1/flows/runs.
+         * @summary Executes the flow addressed by the URL path synchronously and returns its trace.
+         * @param {string} flow Flow is the flow\&#39;s id, taken from the path.
+         * @param {FlowFlowTriggerRun} flowFlowTriggerRun 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postFlowsByFlowRun: async (flow: string, flowFlowTriggerRun: FlowFlowTriggerRun, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'flow' is not null or undefined
+            assertParamExists('postFlowsByFlowRun', 'flow', flow)
+            // verify required parameter 'flowFlowTriggerRun' is not null or undefined
+            assertParamExists('postFlowsByFlowRun', 'flowFlowTriggerRun', flowFlowTriggerRun)
+            const localVarPath = `/v1/flows/{flow}/run`
+                .replace(`{${"flow"}}`, encodeURIComponent(String(flow)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(flowFlowTriggerRun, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Executes one of the caller\'s flows synchronously: the graph runs here, in Go, and the response carries the run\'s session, every step\'s status and the outputs. A step that fails reports its own error. Runs are bounded by a five-minute ceiling.
+         * @summary Executes one of the caller\'s flows synchronously: the graph runs here, in Go, and the response carries the run\'s session, every step\'s status and the outputs.
+         * @param {FlowFlowRun} flowFlowRun 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postFlowsRuns: async (flowFlowRun: FlowFlowRun, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'flowFlowRun' is not null or undefined
+            assertParamExists('postFlowsRuns', 'flowFlowRun', flowFlowRun)
+            const localVarPath = `/v1/flows/runs`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(flowFlowRun, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -365,108 +513,152 @@ export const FlowApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = FlowApiAxiosParamCreator(configuration)
     return {
         /**
-         * Deletes one of the caller\'s workflows and its runs. Ownership is verified first; a foreign id answers 404 and deletes nothing.
-         * @summary Deletes one of the caller\'s workflows and its runs.
-         * @param {string} workflow Workflow is the workflow\&#39;s UUID, taken from the path.
+         * Deletes one of the caller\'s flows, disarms any durable schedule, and removes its run records. Ownership is verified first; a foreign id answers 404 and deletes nothing.
+         * @summary Deletes one of the caller\'s flows, disarms any durable schedule, and removes its run records.
+         * @param {string} flow Flow is the flow\&#39;s id, taken from the path.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async deleteFlowWorkflowsByWorkflow(workflow: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteFlowWorkflowsByWorkflow(workflow, options);
+        async deleteFlowsByFlow(flow: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FlowFlowDeleted>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteFlowsByFlow(flow, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['FlowApi.deleteFlowWorkflowsByWorkflow']?.[localVarOperationServerIndex]?.url;
+            const localVarOperationServerBasePath = operationServerMap['FlowApi.deleteFlowsByFlow']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Reads one workflow\'s recorded runs: every component build with its result, keyed by component. Ownership is verified first — run records never cross the org boundary.
-         * @summary Reads one workflow\'s recorded runs: every component build with its result, keyed by component.
-         * @param {string} [workflow] Workflow is the UUID of the workflow whose run records to read. It rides the query string.
+         * Lists the caller\'s flows, newest first, paged. The store is the org\'s own — the page can only ever hold the caller\'s flows.
+         * @summary Lists the caller\'s flows, newest first, paged.
+         * @param {string} [page] Page is the 1-based page of flows to return.
+         * @param {string} [size] Size is how many flows one page holds, at most 100.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getFlowRuns(workflow?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getFlowRuns(workflow, options);
+        async getFlows(page?: string, size?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FlowFlowWorkflowPage>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getFlows(page, size, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['FlowApi.getFlowRuns']?.[localVarOperationServerIndex]?.url;
+            const localVarOperationServerBasePath = operationServerMap['FlowApi.getFlows']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Reports whether the flow service is reachable and which version it runs. It is the product\'s own /health and /v1/version composed — an honest lens for \"is the workflow plane up\", never a fabricated ok.
-         * @summary Reports whether the flow service is reachable and which version it runs.
+         * Reads one of the caller\'s flows — the full record, graph included. A flow outside the caller\'s org answers 404, indistinguishable from one that does not exist.
+         * @summary Reads one of the caller\'s flows — the full record, graph included.
+         * @param {string} flow Flow is the flow\&#39;s id, taken from the path.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getFlowStatus(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FlowFlowStatus>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getFlowStatus(options);
+        async getFlowsByFlow(flow: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FlowFlowWorkflow>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getFlowsByFlow(flow, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['FlowApi.getFlowStatus']?.[localVarOperationServerIndex]?.url;
+            const localVarOperationServerBasePath = operationServerMap['FlowApi.getFlowsByFlow']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Lists the caller\'s workflows, paged. The list is scoped server-side to the org\'s project — the page can only ever hold the caller\'s own workflows.
-         * @summary Lists the caller\'s workflows, paged.
-         * @param {string} [page] Page is the 1-based page of workflows to return.
-         * @param {string} [size] Size is how many workflows one page holds (the product caps it at 100).
+         * Reads one flow\'s recorded runs: the durable stage, scheduled, and idempotent runs from the org\'s store, then the recent traces held in memory. Ownership is verified first — run records never cross the org boundary.
+         * @summary Reads one flow\'s recorded runs: the durable stage, scheduled, and idempotent runs from the org\'s store, then the recent traces held in memory.
+         * @param {string} [flow] Flow is the id of the flow whose run records to read. It rides the query string.
+         * @param {string} [workflow] Workflow is an alias for Flow on the query string.
+         * @param {string} [opportunityId] OpportunityID optionally filters durable runs to one opportunity (exact match).
+         * @param {string} [idempotencyKey] IdempotencyKey optionally filters durable runs to one exact idempotency key.
+         * @param {string} [stage] Stage optionally filters durable runs to one exact stage name.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getFlowWorkflows(page?: string, size?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getFlowWorkflows(page, size, options);
+        async getFlowsRuns(flow?: string, workflow?: string, opportunityId?: string, idempotencyKey?: string, stage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getFlowsRuns(flow, workflow, opportunityId, idempotencyKey, stage, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['FlowApi.getFlowWorkflows']?.[localVarOperationServerIndex]?.url;
+            const localVarOperationServerBasePath = operationServerMap['FlowApi.getFlowsRuns']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Reads one of the caller\'s workflows — the full record, graph included. A workflow outside the caller\'s org answers 404, indistinguishable from one that does not exist.
-         * @summary Reads one of the caller\'s workflows — the full record, graph included.
-         * @param {string} workflow Workflow is the workflow\&#39;s UUID, taken from the path.
+         * Names the engine and reports whether the caller\'s org store and shared durable scheduler are open. Durable is measured by opening the store, never assumed.
+         * @summary Names the engine and reports whether the caller\'s org store and shared durable scheduler are open.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getFlowWorkflowsByWorkflow(workflow: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getFlowWorkflowsByWorkflow(workflow, options);
+        async getFlowsStatus(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FlowFlowStatus>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getFlowsStatus(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['FlowApi.getFlowWorkflowsByWorkflow']?.[localVarOperationServerIndex]?.url;
+            const localVarOperationServerBasePath = operationServerMap['FlowApi.getFlowsStatus']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Patches one of the caller\'s workflows: name, description, graph, or the locked flag — only the stated fields move. Ownership is verified before the patch reaches the product.
-         * @summary Patches one of the caller\'s workflows: name, description, graph, or the locked flag — only the stated fields move.
-         * @param {string} workflow Workflow is the workflow\&#39;s UUID, taken from the path.
+         * Patches one of the caller\'s flows: name, description, graph, locked, enabled, or schedule — only the stated fields move. A locked flow refuses every edit but unlocking. Any change moves updated_at, so an approval granted on the previous version no longer binds. Updating enabled, schedule, or a trigger node synchronizes the durable hanzoai/tasks schedule.
+         * @summary Patches one of the caller\'s flows: name, description, graph, locked, enabled, or schedule — only the stated fields move.
+         * @param {string} flow Flow is the flow\&#39;s id, taken from the path.
          * @param {FlowFlowUpdate} flowFlowUpdate 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async patchFlowWorkflowsByWorkflow(workflow: string, flowFlowUpdate: FlowFlowUpdate, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.patchFlowWorkflowsByWorkflow(workflow, flowFlowUpdate, options);
+        async patchFlowsByFlow(flow: string, flowFlowUpdate: FlowFlowUpdate, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FlowFlowWorkflow>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.patchFlowsByFlow(flow, flowFlowUpdate, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['FlowApi.patchFlowWorkflowsByWorkflow']?.[localVarOperationServerIndex]?.url;
+            const localVarOperationServerBasePath = operationServerMap['FlowApi.patchFlowsByFlow']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Executes one of the caller\'s workflows synchronously: the graph runs in the flow service and the response carries the run\'s session and outputs. A graph whose components fail reports the product\'s own error. Runs are bounded by the product\'s five-minute sync ceiling.
-         * @summary Executes one of the caller\'s workflows synchronously: the graph runs in the flow service and the response carries the run\'s session and outputs.
-         * @param {FlowFlowRun} flowFlowRun 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async postFlowRuns(flowFlowRun: FlowFlowRun, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.postFlowRuns(flowFlowRun, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['FlowApi.postFlowRuns']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Creates a workflow in the caller\'s org. The org\'s project id is pinned server-side from the validated principal — there is no field by which a caller could place a workflow in another org.
-         * @summary Creates a workflow in the caller\'s org.
+         * Creates a flow in the caller\'s org. The org comes from the validated principal — there is no field by which a caller could place a flow in another org. A graph, when given, must be a hanzo.flow/v1 document. If enabled (or carrying an enabled cron/schedule trigger node), its durable hanzoai/tasks schedule is armed immediately.
+         * @summary Creates a flow in the caller\'s org.
          * @param {FlowFlowCreate} flowFlowCreate 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async postFlowWorkflows(flowFlowCreate: FlowFlowCreate, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.postFlowWorkflows(flowFlowCreate, options);
+        async postFlows(flowFlowCreate: FlowFlowCreate, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FlowFlowWorkflow>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postFlows(flowFlowCreate, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['FlowApi.postFlowWorkflows']?.[localVarOperationServerIndex]?.url;
+            const localVarOperationServerBasePath = operationServerMap['FlowApi.postFlows']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Disables one of the caller\'s flows and disarms any durable hanzoai/tasks schedule registered for it.
+         * @summary Disables one of the caller\'s flows and disarms any durable hanzoai/tasks schedule registered for it.
+         * @param {string} flow Flow is the flow\&#39;s id, taken from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postFlowsByFlowDisable(flow: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FlowFlowWorkflow>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postFlowsByFlowDisable(flow, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FlowApi.postFlowsByFlowDisable']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Enables one of the caller\'s flows and arms a durable hanzoai/tasks schedule inside the caller\'s org shard whenever the flow carries a cron or schedule trigger.
+         * @summary Enables one of the caller\'s flows and arms a durable hanzoai/tasks schedule inside the caller\'s org shard whenever the flow carries a cron or schedule trigger.
+         * @param {string} flow Flow is the flow\&#39;s id, taken from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postFlowsByFlowEnable(flow: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FlowFlowWorkflow>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postFlowsByFlowEnable(flow, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FlowApi.postFlowsByFlowEnable']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Executes the flow addressed by the URL path synchronously and returns its trace. Supports the same durable idempotency, stage uniqueness, and approval gates as POST /v1/flows/runs.
+         * @summary Executes the flow addressed by the URL path synchronously and returns its trace.
+         * @param {string} flow Flow is the flow\&#39;s id, taken from the path.
+         * @param {FlowFlowTriggerRun} flowFlowTriggerRun 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postFlowsByFlowRun(flow: string, flowFlowTriggerRun: FlowFlowTriggerRun, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postFlowsByFlowRun(flow, flowFlowTriggerRun, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FlowApi.postFlowsByFlowRun']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Executes one of the caller\'s flows synchronously: the graph runs here, in Go, and the response carries the run\'s session, every step\'s status and the outputs. A step that fails reports its own error. Runs are bounded by a five-minute ceiling.
+         * @summary Executes one of the caller\'s flows synchronously: the graph runs here, in Go, and the response carries the run\'s session, every step\'s status and the outputs.
+         * @param {FlowFlowRun} flowFlowRun 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postFlowsRuns(flowFlowRun: FlowFlowRun, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postFlowsRuns(flowFlowRun, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FlowApi.postFlowsRuns']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -480,197 +672,304 @@ export const FlowApiFactory = function (configuration?: Configuration, basePath?
     const localVarFp = FlowApiFp(configuration)
     return {
         /**
-         * Deletes one of the caller\'s workflows and its runs. Ownership is verified first; a foreign id answers 404 and deletes nothing.
-         * @summary Deletes one of the caller\'s workflows and its runs.
-         * @param {FlowApiDeleteFlowWorkflowsByWorkflowRequest} requestParameters Request parameters.
+         * Deletes one of the caller\'s flows, disarms any durable schedule, and removes its run records. Ownership is verified first; a foreign id answers 404 and deletes nothing.
+         * @summary Deletes one of the caller\'s flows, disarms any durable schedule, and removes its run records.
+         * @param {FlowApiDeleteFlowsByFlowRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deleteFlowWorkflowsByWorkflow(requestParameters: FlowApiDeleteFlowWorkflowsByWorkflowRequest, options?: RawAxiosRequestConfig): AxiosPromise<any> {
-            return localVarFp.deleteFlowWorkflowsByWorkflow(requestParameters.workflow, options).then((request) => request(axios, basePath));
+        deleteFlowsByFlow(requestParameters: FlowApiDeleteFlowsByFlowRequest, options?: RawAxiosRequestConfig): AxiosPromise<FlowFlowDeleted> {
+            return localVarFp.deleteFlowsByFlow(requestParameters.flow, options).then((request) => request(axios, basePath));
         },
         /**
-         * Reads one workflow\'s recorded runs: every component build with its result, keyed by component. Ownership is verified first — run records never cross the org boundary.
-         * @summary Reads one workflow\'s recorded runs: every component build with its result, keyed by component.
-         * @param {FlowApiGetFlowRunsRequest} requestParameters Request parameters.
+         * Lists the caller\'s flows, newest first, paged. The store is the org\'s own — the page can only ever hold the caller\'s flows.
+         * @summary Lists the caller\'s flows, newest first, paged.
+         * @param {FlowApiGetFlowsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getFlowRuns(requestParameters: FlowApiGetFlowRunsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<any> {
-            return localVarFp.getFlowRuns(requestParameters.workflow, options).then((request) => request(axios, basePath));
+        getFlows(requestParameters: FlowApiGetFlowsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<FlowFlowWorkflowPage> {
+            return localVarFp.getFlows(requestParameters.page, requestParameters.size, options).then((request) => request(axios, basePath));
         },
         /**
-         * Reports whether the flow service is reachable and which version it runs. It is the product\'s own /health and /v1/version composed — an honest lens for \"is the workflow plane up\", never a fabricated ok.
-         * @summary Reports whether the flow service is reachable and which version it runs.
+         * Reads one of the caller\'s flows — the full record, graph included. A flow outside the caller\'s org answers 404, indistinguishable from one that does not exist.
+         * @summary Reads one of the caller\'s flows — the full record, graph included.
+         * @param {FlowApiGetFlowsByFlowRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getFlowStatus(options?: RawAxiosRequestConfig): AxiosPromise<FlowFlowStatus> {
-            return localVarFp.getFlowStatus(options).then((request) => request(axios, basePath));
+        getFlowsByFlow(requestParameters: FlowApiGetFlowsByFlowRequest, options?: RawAxiosRequestConfig): AxiosPromise<FlowFlowWorkflow> {
+            return localVarFp.getFlowsByFlow(requestParameters.flow, options).then((request) => request(axios, basePath));
         },
         /**
-         * Lists the caller\'s workflows, paged. The list is scoped server-side to the org\'s project — the page can only ever hold the caller\'s own workflows.
-         * @summary Lists the caller\'s workflows, paged.
-         * @param {FlowApiGetFlowWorkflowsRequest} requestParameters Request parameters.
+         * Reads one flow\'s recorded runs: the durable stage, scheduled, and idempotent runs from the org\'s store, then the recent traces held in memory. Ownership is verified first — run records never cross the org boundary.
+         * @summary Reads one flow\'s recorded runs: the durable stage, scheduled, and idempotent runs from the org\'s store, then the recent traces held in memory.
+         * @param {FlowApiGetFlowsRunsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getFlowWorkflows(requestParameters: FlowApiGetFlowWorkflowsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<any> {
-            return localVarFp.getFlowWorkflows(requestParameters.page, requestParameters.size, options).then((request) => request(axios, basePath));
+        getFlowsRuns(requestParameters: FlowApiGetFlowsRunsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<any> {
+            return localVarFp.getFlowsRuns(requestParameters.flow, requestParameters.workflow, requestParameters.opportunityId, requestParameters.idempotencyKey, requestParameters.stage, options).then((request) => request(axios, basePath));
         },
         /**
-         * Reads one of the caller\'s workflows — the full record, graph included. A workflow outside the caller\'s org answers 404, indistinguishable from one that does not exist.
-         * @summary Reads one of the caller\'s workflows — the full record, graph included.
-         * @param {FlowApiGetFlowWorkflowsByWorkflowRequest} requestParameters Request parameters.
+         * Names the engine and reports whether the caller\'s org store and shared durable scheduler are open. Durable is measured by opening the store, never assumed.
+         * @summary Names the engine and reports whether the caller\'s org store and shared durable scheduler are open.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getFlowWorkflowsByWorkflow(requestParameters: FlowApiGetFlowWorkflowsByWorkflowRequest, options?: RawAxiosRequestConfig): AxiosPromise<any> {
-            return localVarFp.getFlowWorkflowsByWorkflow(requestParameters.workflow, options).then((request) => request(axios, basePath));
+        getFlowsStatus(options?: RawAxiosRequestConfig): AxiosPromise<FlowFlowStatus> {
+            return localVarFp.getFlowsStatus(options).then((request) => request(axios, basePath));
         },
         /**
-         * Patches one of the caller\'s workflows: name, description, graph, or the locked flag — only the stated fields move. Ownership is verified before the patch reaches the product.
-         * @summary Patches one of the caller\'s workflows: name, description, graph, or the locked flag — only the stated fields move.
-         * @param {FlowApiPatchFlowWorkflowsByWorkflowRequest} requestParameters Request parameters.
+         * Patches one of the caller\'s flows: name, description, graph, locked, enabled, or schedule — only the stated fields move. A locked flow refuses every edit but unlocking. Any change moves updated_at, so an approval granted on the previous version no longer binds. Updating enabled, schedule, or a trigger node synchronizes the durable hanzoai/tasks schedule.
+         * @summary Patches one of the caller\'s flows: name, description, graph, locked, enabled, or schedule — only the stated fields move.
+         * @param {FlowApiPatchFlowsByFlowRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        patchFlowWorkflowsByWorkflow(requestParameters: FlowApiPatchFlowWorkflowsByWorkflowRequest, options?: RawAxiosRequestConfig): AxiosPromise<any> {
-            return localVarFp.patchFlowWorkflowsByWorkflow(requestParameters.workflow, requestParameters.flowFlowUpdate, options).then((request) => request(axios, basePath));
+        patchFlowsByFlow(requestParameters: FlowApiPatchFlowsByFlowRequest, options?: RawAxiosRequestConfig): AxiosPromise<FlowFlowWorkflow> {
+            return localVarFp.patchFlowsByFlow(requestParameters.flow, requestParameters.flowFlowUpdate, options).then((request) => request(axios, basePath));
         },
         /**
-         * Executes one of the caller\'s workflows synchronously: the graph runs in the flow service and the response carries the run\'s session and outputs. A graph whose components fail reports the product\'s own error. Runs are bounded by the product\'s five-minute sync ceiling.
-         * @summary Executes one of the caller\'s workflows synchronously: the graph runs in the flow service and the response carries the run\'s session and outputs.
-         * @param {FlowApiPostFlowRunsRequest} requestParameters Request parameters.
+         * Creates a flow in the caller\'s org. The org comes from the validated principal — there is no field by which a caller could place a flow in another org. A graph, when given, must be a hanzo.flow/v1 document. If enabled (or carrying an enabled cron/schedule trigger node), its durable hanzoai/tasks schedule is armed immediately.
+         * @summary Creates a flow in the caller\'s org.
+         * @param {FlowApiPostFlowsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        postFlowRuns(requestParameters: FlowApiPostFlowRunsRequest, options?: RawAxiosRequestConfig): AxiosPromise<any> {
-            return localVarFp.postFlowRuns(requestParameters.flowFlowRun, options).then((request) => request(axios, basePath));
+        postFlows(requestParameters: FlowApiPostFlowsRequest, options?: RawAxiosRequestConfig): AxiosPromise<FlowFlowWorkflow> {
+            return localVarFp.postFlows(requestParameters.flowFlowCreate, options).then((request) => request(axios, basePath));
         },
         /**
-         * Creates a workflow in the caller\'s org. The org\'s project id is pinned server-side from the validated principal — there is no field by which a caller could place a workflow in another org.
-         * @summary Creates a workflow in the caller\'s org.
-         * @param {FlowApiPostFlowWorkflowsRequest} requestParameters Request parameters.
+         * Disables one of the caller\'s flows and disarms any durable hanzoai/tasks schedule registered for it.
+         * @summary Disables one of the caller\'s flows and disarms any durable hanzoai/tasks schedule registered for it.
+         * @param {FlowApiPostFlowsByFlowDisableRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        postFlowWorkflows(requestParameters: FlowApiPostFlowWorkflowsRequest, options?: RawAxiosRequestConfig): AxiosPromise<any> {
-            return localVarFp.postFlowWorkflows(requestParameters.flowFlowCreate, options).then((request) => request(axios, basePath));
+        postFlowsByFlowDisable(requestParameters: FlowApiPostFlowsByFlowDisableRequest, options?: RawAxiosRequestConfig): AxiosPromise<FlowFlowWorkflow> {
+            return localVarFp.postFlowsByFlowDisable(requestParameters.flow, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Enables one of the caller\'s flows and arms a durable hanzoai/tasks schedule inside the caller\'s org shard whenever the flow carries a cron or schedule trigger.
+         * @summary Enables one of the caller\'s flows and arms a durable hanzoai/tasks schedule inside the caller\'s org shard whenever the flow carries a cron or schedule trigger.
+         * @param {FlowApiPostFlowsByFlowEnableRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postFlowsByFlowEnable(requestParameters: FlowApiPostFlowsByFlowEnableRequest, options?: RawAxiosRequestConfig): AxiosPromise<FlowFlowWorkflow> {
+            return localVarFp.postFlowsByFlowEnable(requestParameters.flow, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Executes the flow addressed by the URL path synchronously and returns its trace. Supports the same durable idempotency, stage uniqueness, and approval gates as POST /v1/flows/runs.
+         * @summary Executes the flow addressed by the URL path synchronously and returns its trace.
+         * @param {FlowApiPostFlowsByFlowRunRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postFlowsByFlowRun(requestParameters: FlowApiPostFlowsByFlowRunRequest, options?: RawAxiosRequestConfig): AxiosPromise<any> {
+            return localVarFp.postFlowsByFlowRun(requestParameters.flow, requestParameters.flowFlowTriggerRun, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Executes one of the caller\'s flows synchronously: the graph runs here, in Go, and the response carries the run\'s session, every step\'s status and the outputs. A step that fails reports its own error. Runs are bounded by a five-minute ceiling.
+         * @summary Executes one of the caller\'s flows synchronously: the graph runs here, in Go, and the response carries the run\'s session, every step\'s status and the outputs.
+         * @param {FlowApiPostFlowsRunsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postFlowsRuns(requestParameters: FlowApiPostFlowsRunsRequest, options?: RawAxiosRequestConfig): AxiosPromise<any> {
+            return localVarFp.postFlowsRuns(requestParameters.flowFlowRun, options).then((request) => request(axios, basePath));
         },
     };
 };
 
 /**
- * Request parameters for deleteFlowWorkflowsByWorkflow operation in FlowApi.
+ * Request parameters for deleteFlowsByFlow operation in FlowApi.
  * @export
- * @interface FlowApiDeleteFlowWorkflowsByWorkflowRequest
+ * @interface FlowApiDeleteFlowsByFlowRequest
  */
-export interface FlowApiDeleteFlowWorkflowsByWorkflowRequest {
+export interface FlowApiDeleteFlowsByFlowRequest {
     /**
-     * Workflow is the workflow\&#39;s UUID, taken from the path.
+     * Flow is the flow\&#39;s id, taken from the path.
      * @type {string}
-     * @memberof FlowApiDeleteFlowWorkflowsByWorkflow
+     * @memberof FlowApiDeleteFlowsByFlow
      */
-    readonly workflow: string
+    readonly flow: string
 }
 
 /**
- * Request parameters for getFlowRuns operation in FlowApi.
+ * Request parameters for getFlows operation in FlowApi.
  * @export
- * @interface FlowApiGetFlowRunsRequest
+ * @interface FlowApiGetFlowsRequest
  */
-export interface FlowApiGetFlowRunsRequest {
+export interface FlowApiGetFlowsRequest {
     /**
-     * Workflow is the UUID of the workflow whose run records to read. It rides the query string.
+     * Page is the 1-based page of flows to return.
      * @type {string}
-     * @memberof FlowApiGetFlowRuns
-     */
-    readonly workflow?: string
-}
-
-/**
- * Request parameters for getFlowWorkflows operation in FlowApi.
- * @export
- * @interface FlowApiGetFlowWorkflowsRequest
- */
-export interface FlowApiGetFlowWorkflowsRequest {
-    /**
-     * Page is the 1-based page of workflows to return.
-     * @type {string}
-     * @memberof FlowApiGetFlowWorkflows
+     * @memberof FlowApiGetFlows
      */
     readonly page?: string
 
     /**
-     * Size is how many workflows one page holds (the product caps it at 100).
+     * Size is how many flows one page holds, at most 100.
      * @type {string}
-     * @memberof FlowApiGetFlowWorkflows
+     * @memberof FlowApiGetFlows
      */
     readonly size?: string
 }
 
 /**
- * Request parameters for getFlowWorkflowsByWorkflow operation in FlowApi.
+ * Request parameters for getFlowsByFlow operation in FlowApi.
  * @export
- * @interface FlowApiGetFlowWorkflowsByWorkflowRequest
+ * @interface FlowApiGetFlowsByFlowRequest
  */
-export interface FlowApiGetFlowWorkflowsByWorkflowRequest {
+export interface FlowApiGetFlowsByFlowRequest {
     /**
-     * Workflow is the workflow\&#39;s UUID, taken from the path.
+     * Flow is the flow\&#39;s id, taken from the path.
      * @type {string}
-     * @memberof FlowApiGetFlowWorkflowsByWorkflow
+     * @memberof FlowApiGetFlowsByFlow
      */
-    readonly workflow: string
+    readonly flow: string
 }
 
 /**
- * Request parameters for patchFlowWorkflowsByWorkflow operation in FlowApi.
+ * Request parameters for getFlowsRuns operation in FlowApi.
  * @export
- * @interface FlowApiPatchFlowWorkflowsByWorkflowRequest
+ * @interface FlowApiGetFlowsRunsRequest
  */
-export interface FlowApiPatchFlowWorkflowsByWorkflowRequest {
+export interface FlowApiGetFlowsRunsRequest {
     /**
-     * Workflow is the workflow\&#39;s UUID, taken from the path.
+     * Flow is the id of the flow whose run records to read. It rides the query string.
      * @type {string}
-     * @memberof FlowApiPatchFlowWorkflowsByWorkflow
+     * @memberof FlowApiGetFlowsRuns
      */
-    readonly workflow: string
+    readonly flow?: string
+
+    /**
+     * Workflow is an alias for Flow on the query string.
+     * @type {string}
+     * @memberof FlowApiGetFlowsRuns
+     */
+    readonly workflow?: string
+
+    /**
+     * OpportunityID optionally filters durable runs to one opportunity (exact match).
+     * @type {string}
+     * @memberof FlowApiGetFlowsRuns
+     */
+    readonly opportunityId?: string
+
+    /**
+     * IdempotencyKey optionally filters durable runs to one exact idempotency key.
+     * @type {string}
+     * @memberof FlowApiGetFlowsRuns
+     */
+    readonly idempotencyKey?: string
+
+    /**
+     * Stage optionally filters durable runs to one exact stage name.
+     * @type {string}
+     * @memberof FlowApiGetFlowsRuns
+     */
+    readonly stage?: string
+}
+
+/**
+ * Request parameters for patchFlowsByFlow operation in FlowApi.
+ * @export
+ * @interface FlowApiPatchFlowsByFlowRequest
+ */
+export interface FlowApiPatchFlowsByFlowRequest {
+    /**
+     * Flow is the flow\&#39;s id, taken from the path.
+     * @type {string}
+     * @memberof FlowApiPatchFlowsByFlow
+     */
+    readonly flow: string
 
     /**
      * 
      * @type {FlowFlowUpdate}
-     * @memberof FlowApiPatchFlowWorkflowsByWorkflow
+     * @memberof FlowApiPatchFlowsByFlow
      */
     readonly flowFlowUpdate: FlowFlowUpdate
 }
 
 /**
- * Request parameters for postFlowRuns operation in FlowApi.
+ * Request parameters for postFlows operation in FlowApi.
  * @export
- * @interface FlowApiPostFlowRunsRequest
+ * @interface FlowApiPostFlowsRequest
  */
-export interface FlowApiPostFlowRunsRequest {
-    /**
-     * 
-     * @type {FlowFlowRun}
-     * @memberof FlowApiPostFlowRuns
-     */
-    readonly flowFlowRun: FlowFlowRun
-}
-
-/**
- * Request parameters for postFlowWorkflows operation in FlowApi.
- * @export
- * @interface FlowApiPostFlowWorkflowsRequest
- */
-export interface FlowApiPostFlowWorkflowsRequest {
+export interface FlowApiPostFlowsRequest {
     /**
      * 
      * @type {FlowFlowCreate}
-     * @memberof FlowApiPostFlowWorkflows
+     * @memberof FlowApiPostFlows
      */
     readonly flowFlowCreate: FlowFlowCreate
+}
+
+/**
+ * Request parameters for postFlowsByFlowDisable operation in FlowApi.
+ * @export
+ * @interface FlowApiPostFlowsByFlowDisableRequest
+ */
+export interface FlowApiPostFlowsByFlowDisableRequest {
+    /**
+     * Flow is the flow\&#39;s id, taken from the path.
+     * @type {string}
+     * @memberof FlowApiPostFlowsByFlowDisable
+     */
+    readonly flow: string
+}
+
+/**
+ * Request parameters for postFlowsByFlowEnable operation in FlowApi.
+ * @export
+ * @interface FlowApiPostFlowsByFlowEnableRequest
+ */
+export interface FlowApiPostFlowsByFlowEnableRequest {
+    /**
+     * Flow is the flow\&#39;s id, taken from the path.
+     * @type {string}
+     * @memberof FlowApiPostFlowsByFlowEnable
+     */
+    readonly flow: string
+}
+
+/**
+ * Request parameters for postFlowsByFlowRun operation in FlowApi.
+ * @export
+ * @interface FlowApiPostFlowsByFlowRunRequest
+ */
+export interface FlowApiPostFlowsByFlowRunRequest {
+    /**
+     * Flow is the flow\&#39;s id, taken from the path.
+     * @type {string}
+     * @memberof FlowApiPostFlowsByFlowRun
+     */
+    readonly flow: string
+
+    /**
+     * 
+     * @type {FlowFlowTriggerRun}
+     * @memberof FlowApiPostFlowsByFlowRun
+     */
+    readonly flowFlowTriggerRun: FlowFlowTriggerRun
+}
+
+/**
+ * Request parameters for postFlowsRuns operation in FlowApi.
+ * @export
+ * @interface FlowApiPostFlowsRunsRequest
+ */
+export interface FlowApiPostFlowsRunsRequest {
+    /**
+     * 
+     * @type {FlowFlowRun}
+     * @memberof FlowApiPostFlowsRuns
+     */
+    readonly flowFlowRun: FlowFlowRun
 }
 
 /**
@@ -681,98 +980,134 @@ export interface FlowApiPostFlowWorkflowsRequest {
  */
 export class FlowApi extends BaseAPI {
     /**
-     * Deletes one of the caller\'s workflows and its runs. Ownership is verified first; a foreign id answers 404 and deletes nothing.
-     * @summary Deletes one of the caller\'s workflows and its runs.
-     * @param {FlowApiDeleteFlowWorkflowsByWorkflowRequest} requestParameters Request parameters.
+     * Deletes one of the caller\'s flows, disarms any durable schedule, and removes its run records. Ownership is verified first; a foreign id answers 404 and deletes nothing.
+     * @summary Deletes one of the caller\'s flows, disarms any durable schedule, and removes its run records.
+     * @param {FlowApiDeleteFlowsByFlowRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof FlowApi
      */
-    public deleteFlowWorkflowsByWorkflow(requestParameters: FlowApiDeleteFlowWorkflowsByWorkflowRequest, options?: RawAxiosRequestConfig) {
-        return FlowApiFp(this.configuration).deleteFlowWorkflowsByWorkflow(requestParameters.workflow, options).then((request) => request(this.axios, this.basePath));
+    public deleteFlowsByFlow(requestParameters: FlowApiDeleteFlowsByFlowRequest, options?: RawAxiosRequestConfig) {
+        return FlowApiFp(this.configuration).deleteFlowsByFlow(requestParameters.flow, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * Reads one workflow\'s recorded runs: every component build with its result, keyed by component. Ownership is verified first — run records never cross the org boundary.
-     * @summary Reads one workflow\'s recorded runs: every component build with its result, keyed by component.
-     * @param {FlowApiGetFlowRunsRequest} requestParameters Request parameters.
+     * Lists the caller\'s flows, newest first, paged. The store is the org\'s own — the page can only ever hold the caller\'s flows.
+     * @summary Lists the caller\'s flows, newest first, paged.
+     * @param {FlowApiGetFlowsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof FlowApi
      */
-    public getFlowRuns(requestParameters: FlowApiGetFlowRunsRequest = {}, options?: RawAxiosRequestConfig) {
-        return FlowApiFp(this.configuration).getFlowRuns(requestParameters.workflow, options).then((request) => request(this.axios, this.basePath));
+    public getFlows(requestParameters: FlowApiGetFlowsRequest = {}, options?: RawAxiosRequestConfig) {
+        return FlowApiFp(this.configuration).getFlows(requestParameters.page, requestParameters.size, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * Reports whether the flow service is reachable and which version it runs. It is the product\'s own /health and /v1/version composed — an honest lens for \"is the workflow plane up\", never a fabricated ok.
-     * @summary Reports whether the flow service is reachable and which version it runs.
+     * Reads one of the caller\'s flows — the full record, graph included. A flow outside the caller\'s org answers 404, indistinguishable from one that does not exist.
+     * @summary Reads one of the caller\'s flows — the full record, graph included.
+     * @param {FlowApiGetFlowsByFlowRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof FlowApi
      */
-    public getFlowStatus(options?: RawAxiosRequestConfig) {
-        return FlowApiFp(this.configuration).getFlowStatus(options).then((request) => request(this.axios, this.basePath));
+    public getFlowsByFlow(requestParameters: FlowApiGetFlowsByFlowRequest, options?: RawAxiosRequestConfig) {
+        return FlowApiFp(this.configuration).getFlowsByFlow(requestParameters.flow, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * Lists the caller\'s workflows, paged. The list is scoped server-side to the org\'s project — the page can only ever hold the caller\'s own workflows.
-     * @summary Lists the caller\'s workflows, paged.
-     * @param {FlowApiGetFlowWorkflowsRequest} requestParameters Request parameters.
+     * Reads one flow\'s recorded runs: the durable stage, scheduled, and idempotent runs from the org\'s store, then the recent traces held in memory. Ownership is verified first — run records never cross the org boundary.
+     * @summary Reads one flow\'s recorded runs: the durable stage, scheduled, and idempotent runs from the org\'s store, then the recent traces held in memory.
+     * @param {FlowApiGetFlowsRunsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof FlowApi
      */
-    public getFlowWorkflows(requestParameters: FlowApiGetFlowWorkflowsRequest = {}, options?: RawAxiosRequestConfig) {
-        return FlowApiFp(this.configuration).getFlowWorkflows(requestParameters.page, requestParameters.size, options).then((request) => request(this.axios, this.basePath));
+    public getFlowsRuns(requestParameters: FlowApiGetFlowsRunsRequest = {}, options?: RawAxiosRequestConfig) {
+        return FlowApiFp(this.configuration).getFlowsRuns(requestParameters.flow, requestParameters.workflow, requestParameters.opportunityId, requestParameters.idempotencyKey, requestParameters.stage, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * Reads one of the caller\'s workflows — the full record, graph included. A workflow outside the caller\'s org answers 404, indistinguishable from one that does not exist.
-     * @summary Reads one of the caller\'s workflows — the full record, graph included.
-     * @param {FlowApiGetFlowWorkflowsByWorkflowRequest} requestParameters Request parameters.
+     * Names the engine and reports whether the caller\'s org store and shared durable scheduler are open. Durable is measured by opening the store, never assumed.
+     * @summary Names the engine and reports whether the caller\'s org store and shared durable scheduler are open.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof FlowApi
      */
-    public getFlowWorkflowsByWorkflow(requestParameters: FlowApiGetFlowWorkflowsByWorkflowRequest, options?: RawAxiosRequestConfig) {
-        return FlowApiFp(this.configuration).getFlowWorkflowsByWorkflow(requestParameters.workflow, options).then((request) => request(this.axios, this.basePath));
+    public getFlowsStatus(options?: RawAxiosRequestConfig) {
+        return FlowApiFp(this.configuration).getFlowsStatus(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * Patches one of the caller\'s workflows: name, description, graph, or the locked flag — only the stated fields move. Ownership is verified before the patch reaches the product.
-     * @summary Patches one of the caller\'s workflows: name, description, graph, or the locked flag — only the stated fields move.
-     * @param {FlowApiPatchFlowWorkflowsByWorkflowRequest} requestParameters Request parameters.
+     * Patches one of the caller\'s flows: name, description, graph, locked, enabled, or schedule — only the stated fields move. A locked flow refuses every edit but unlocking. Any change moves updated_at, so an approval granted on the previous version no longer binds. Updating enabled, schedule, or a trigger node synchronizes the durable hanzoai/tasks schedule.
+     * @summary Patches one of the caller\'s flows: name, description, graph, locked, enabled, or schedule — only the stated fields move.
+     * @param {FlowApiPatchFlowsByFlowRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof FlowApi
      */
-    public patchFlowWorkflowsByWorkflow(requestParameters: FlowApiPatchFlowWorkflowsByWorkflowRequest, options?: RawAxiosRequestConfig) {
-        return FlowApiFp(this.configuration).patchFlowWorkflowsByWorkflow(requestParameters.workflow, requestParameters.flowFlowUpdate, options).then((request) => request(this.axios, this.basePath));
+    public patchFlowsByFlow(requestParameters: FlowApiPatchFlowsByFlowRequest, options?: RawAxiosRequestConfig) {
+        return FlowApiFp(this.configuration).patchFlowsByFlow(requestParameters.flow, requestParameters.flowFlowUpdate, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * Executes one of the caller\'s workflows synchronously: the graph runs in the flow service and the response carries the run\'s session and outputs. A graph whose components fail reports the product\'s own error. Runs are bounded by the product\'s five-minute sync ceiling.
-     * @summary Executes one of the caller\'s workflows synchronously: the graph runs in the flow service and the response carries the run\'s session and outputs.
-     * @param {FlowApiPostFlowRunsRequest} requestParameters Request parameters.
+     * Creates a flow in the caller\'s org. The org comes from the validated principal — there is no field by which a caller could place a flow in another org. A graph, when given, must be a hanzo.flow/v1 document. If enabled (or carrying an enabled cron/schedule trigger node), its durable hanzoai/tasks schedule is armed immediately.
+     * @summary Creates a flow in the caller\'s org.
+     * @param {FlowApiPostFlowsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof FlowApi
      */
-    public postFlowRuns(requestParameters: FlowApiPostFlowRunsRequest, options?: RawAxiosRequestConfig) {
-        return FlowApiFp(this.configuration).postFlowRuns(requestParameters.flowFlowRun, options).then((request) => request(this.axios, this.basePath));
+    public postFlows(requestParameters: FlowApiPostFlowsRequest, options?: RawAxiosRequestConfig) {
+        return FlowApiFp(this.configuration).postFlows(requestParameters.flowFlowCreate, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * Creates a workflow in the caller\'s org. The org\'s project id is pinned server-side from the validated principal — there is no field by which a caller could place a workflow in another org.
-     * @summary Creates a workflow in the caller\'s org.
-     * @param {FlowApiPostFlowWorkflowsRequest} requestParameters Request parameters.
+     * Disables one of the caller\'s flows and disarms any durable hanzoai/tasks schedule registered for it.
+     * @summary Disables one of the caller\'s flows and disarms any durable hanzoai/tasks schedule registered for it.
+     * @param {FlowApiPostFlowsByFlowDisableRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof FlowApi
      */
-    public postFlowWorkflows(requestParameters: FlowApiPostFlowWorkflowsRequest, options?: RawAxiosRequestConfig) {
-        return FlowApiFp(this.configuration).postFlowWorkflows(requestParameters.flowFlowCreate, options).then((request) => request(this.axios, this.basePath));
+    public postFlowsByFlowDisable(requestParameters: FlowApiPostFlowsByFlowDisableRequest, options?: RawAxiosRequestConfig) {
+        return FlowApiFp(this.configuration).postFlowsByFlowDisable(requestParameters.flow, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Enables one of the caller\'s flows and arms a durable hanzoai/tasks schedule inside the caller\'s org shard whenever the flow carries a cron or schedule trigger.
+     * @summary Enables one of the caller\'s flows and arms a durable hanzoai/tasks schedule inside the caller\'s org shard whenever the flow carries a cron or schedule trigger.
+     * @param {FlowApiPostFlowsByFlowEnableRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof FlowApi
+     */
+    public postFlowsByFlowEnable(requestParameters: FlowApiPostFlowsByFlowEnableRequest, options?: RawAxiosRequestConfig) {
+        return FlowApiFp(this.configuration).postFlowsByFlowEnable(requestParameters.flow, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Executes the flow addressed by the URL path synchronously and returns its trace. Supports the same durable idempotency, stage uniqueness, and approval gates as POST /v1/flows/runs.
+     * @summary Executes the flow addressed by the URL path synchronously and returns its trace.
+     * @param {FlowApiPostFlowsByFlowRunRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof FlowApi
+     */
+    public postFlowsByFlowRun(requestParameters: FlowApiPostFlowsByFlowRunRequest, options?: RawAxiosRequestConfig) {
+        return FlowApiFp(this.configuration).postFlowsByFlowRun(requestParameters.flow, requestParameters.flowFlowTriggerRun, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Executes one of the caller\'s flows synchronously: the graph runs here, in Go, and the response carries the run\'s session, every step\'s status and the outputs. A step that fails reports its own error. Runs are bounded by a five-minute ceiling.
+     * @summary Executes one of the caller\'s flows synchronously: the graph runs here, in Go, and the response carries the run\'s session, every step\'s status and the outputs.
+     * @param {FlowApiPostFlowsRunsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof FlowApi
+     */
+    public postFlowsRuns(requestParameters: FlowApiPostFlowsRunsRequest, options?: RawAxiosRequestConfig) {
+        return FlowApiFp(this.configuration).postFlowsRuns(requestParameters.flowFlowRun, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

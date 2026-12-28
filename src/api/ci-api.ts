@@ -22,7 +22,39 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
+import type { CiAttestIn } from '../models';
+// @ts-ignore
+import type { CiAttestation } from '../models';
+// @ts-ignore
+import type { CiDependency } from '../models';
+// @ts-ignore
+import type { CiDependencyIn } from '../models';
+// @ts-ignore
+import type { CiDependencyList } from '../models';
+// @ts-ignore
 import type { CiExecutions } from '../models';
+// @ts-ignore
+import type { CiGenesisLedger } from '../models';
+// @ts-ignore
+import type { CiImageProvenance } from '../models';
+// @ts-ignore
+import type { CiReleasesResponse } from '../models';
+// @ts-ignore
+import type { CiRunArtifacts } from '../models';
+// @ts-ignore
+import type { CiRunCompletedEventIn } from '../models';
+// @ts-ignore
+import type { CiRunCompletedReceipt } from '../models';
+// @ts-ignore
+import type { CiRunDetail } from '../models';
+// @ts-ignore
+import type { CiRunEventsResponse } from '../models';
+// @ts-ignore
+import type { CiRunJobs } from '../models';
+// @ts-ignore
+import type { CiRunLogs } from '../models';
+// @ts-ignore
+import type { CiRunnersResponse } from '../models';
 // @ts-ignore
 import type { ProblemDetails } from '../models';
 /**
@@ -32,12 +64,288 @@ import type { ProblemDetails } from '../models';
 export const CiApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * Lists recent builds: the repo, the branch, the commit and how each run ended, newest first. A run names a repo, a branch and an actor, so the list is never wider than the caller — a SuperAdmin sees the fleet, an org member sees only its own org.
-         * @summary Lists recent builds: the repo, the branch, the commit and how each run ended, newest first.
+         * Lists declared CI dependencies for the caller\'s organization, optionally narrowed to a single upstream repository.
+         * @summary Lists declared CI dependencies for the caller\'s organization, optionally narrowed to a single upstream repository.
+         * @param {string} [upstream] Upstream filters dependencies to one upstream repository (\&quot;owner/name\&quot;).
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getCiRuns: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getCiDependencies: async (upstream?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/ci/dependencies`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (upstream !== undefined) {
+                localVarQueryParameter['upstream'] = upstream;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns persisted durable ci.run.completed events and their delivery receipts for the caller\'s organization.
+         * @summary Returns persisted durable ci.run.completed events and their delivery receipts for the caller\'s organization.
+         * @param {string} [repo] Repo filters events by repository (\&quot;owner/name\&quot; or \&quot;name\&quot;).
+         * @param {string} [state] State filters events by delivery state (pending, delivered).
+         * @param {number} [limit] Limit caps the number of returned events (default 50, max 200).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCiEvents: async (repo?: string, state?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/ci/events`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (repo !== undefined) {
+                localVarQueryParameter['repo'] = repo;
+            }
+
+            if (state !== undefined) {
+                localVarQueryParameter['state'] = state;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Evaluates where one commit stands across all six Genesis states (source_merged, manual_qualification, native_ci_qualified, release_authorization, deployed, live_acceptance_verified) from authoritative Forge, CI run, and attestation evidence.
+         * @summary Evaluates where one commit stands across all six Genesis states (source_merged, manual_qualification, native_ci_qualified, release_authorization, deployed, live_acceptance_verified) from authoritative Forge, CI run, and attestation evidence.
+         * @param {string} [repo] Repo is the repository (\&quot;owner/name\&quot;).
+         * @param {string} [commit] Commit is the full 40-character commit SHA.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCiLedger: async (repo?: string, commit?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/ci/ledger`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (repo !== undefined) {
+                localVarQueryParameter['repo'] = repo;
+            }
+
+            if (commit !== undefined) {
+                localVarQueryParameter['commit'] = commit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Resolves an immutable image digest to the source commit recorded by refs/tags/smoked/sha256-<hex> on the Forge, the latest CI runs that qualified that commit, and any verified deployments of that digest.
+         * @summary Resolves an immutable image digest to the source commit recorded by refs/tags/smoked/sha256-<hex> on the Forge, the latest CI runs that qualified that commit, and any verified deployments of that digest.
+         * @param {string} [repo] Repo is the repository the image was built from (\&quot;owner/name\&quot;).
+         * @param {string} [digest] Digest is the immutable image digest (\&quot;sha256:&lt;64-hex&gt;\&quot;).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCiProvenance: async (repo?: string, digest?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/ci/provenance`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (repo !== undefined) {
+                localVarQueryParameter['repo'] = repo;
+            }
+
+            if (digest !== undefined) {
+                localVarQueryParameter['digest'] = digest;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns deployment and rollback state linked to CI builds by delegating to apps/deploy over the canonical ZAP peer plane.
+         * @summary Returns deployment and rollback state linked to CI builds by delegating to apps/deploy over the canonical ZAP peer plane.
+         * @param {string} [service] Service filters to one CD Application service name.
+         * @param {string} [commit] Commit filters/checks whether services run an image built from this commit prefix.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCiReleases: async (service?: string, commit?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/ci/releases`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (service !== undefined) {
+                localVarQueryParameter['service'] = service;
+            }
+
+            if (commit !== undefined) {
+                localVarQueryParameter['commit'] = commit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns live runner inventory, labels, online/busy status, and capacity directly from the Forge. Propagates Forge errors explicitly as 502/503.
+         * @summary Returns live runner inventory, labels, online/busy status, and capacity directly from the Forge.
+         * @param {string} [label] Label filters runners that advertise this label.
+         * @param {string} [status] Status filters runners by status (online, offline, busy, idle, disabled).
+         * @param {boolean} [includeOffline] IncludeOffline includes offline/stale runners when true; defaults to false unless Status explicitly requests offline.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCiRunners: async (label?: string, status?: string, includeOffline?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/ci/runners`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (label !== undefined) {
+                localVarQueryParameter['label'] = label;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (includeOffline !== undefined) {
+                localVarQueryParameter['includeOffline'] = includeOffline;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists recent builds across the caller\'s authorized namespaces, newest first, with optional org, repo, ref, sha, status, conclusion, and limit filters. Upstream Forge failures propagate explicitly as 502/503 instead of returning a misleading empty list.
+         * @summary Lists recent builds across the caller\'s authorized namespaces, newest first, with optional org, repo, ref, sha, status, conclusion, and limit filters.
+         * @param {string} [org] Org filters runs to a single forge organization within the caller\&#39;s scope.
+         * @param {string} [repo] Repo filters runs to a repository (\&quot;owner/name\&quot; or \&quot;name\&quot; when Org is set).
+         * @param {string} [ref] Ref filters runs to a branch or tag ref name.
+         * @param {string} [sha] SHA filters runs to a commit SHA (full SHA or prefix).
+         * @param {string} [status] Status filters runs by lifecycle status (queued, waiting, in_progress, completed).
+         * @param {string} [conclusion] Conclusion filters completed runs by conclusion (success, failure, cancelled, skipped).
+         * @param {number} [limit] Limit caps the number of returned runs (0 keeps the default window, max 200).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCiRuns: async (org?: string, repo?: string, ref?: string, sha?: string, status?: string, conclusion?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/ci/runs`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -54,11 +362,336 @@ export const CiApiAxiosParamCreator = function (configuration?: Configuration) {
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (repo !== undefined) {
+                localVarQueryParameter['repo'] = repo;
+            }
+
+            if (ref !== undefined) {
+                localVarQueryParameter['ref'] = ref;
+            }
+
+            if (sha !== undefined) {
+                localVarQueryParameter['sha'] = sha;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (conclusion !== undefined) {
+                localVarQueryParameter['conclusion'] = conclusion;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns detailed metadata, timing, verdict, and matrix jobs for one CI run.
+         * @summary Returns detailed metadata, timing, verdict, and matrix jobs for one CI run.
+         * @param {string} id ID is the numeric Forge workflow run identifier from the :id path segment.
+         * @param {string} [repo] Repo is the repository owning the run (\&quot;owner/name\&quot;). Optional when the run is present in the CI snapshot or durable event index.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCiRunsById: async (id: string, repo?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getCiRunsById', 'id', id)
+            const localVarPath = `/v1/ci/runs/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (repo !== undefined) {
+                localVarQueryParameter['repo'] = repo;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns Forge run artifacts plus commit-linked OCI digest, SBOM, and provenance metadata for one CI run.
+         * @summary Returns Forge run artifacts plus commit-linked OCI digest, SBOM, and provenance metadata for one CI run.
+         * @param {string} id ID is the numeric Forge workflow run identifier from the :id path segment.
+         * @param {string} [repo] Repo is the repository owning the run (\&quot;owner/name\&quot;). Optional when the run is present in the CI snapshot or durable event index.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCiRunsByIdArtifacts: async (id: string, repo?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getCiRunsByIdArtifacts', 'id', id)
+            const localVarPath = `/v1/ci/runs/{id}/artifacts`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (repo !== undefined) {
+                localVarQueryParameter['repo'] = repo;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the matrix jobs and per-step execution results for one CI run.
+         * @summary Returns the matrix jobs and per-step execution results for one CI run.
+         * @param {string} id ID is the numeric Forge workflow run identifier from the :id path segment.
+         * @param {string} [repo] Repo is the repository owning the run (\&quot;owner/name\&quot;). Optional when the run is present in the CI snapshot or durable event index.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCiRunsByIdJobs: async (id: string, repo?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getCiRunsByIdJobs', 'id', id)
+            const localVarPath = `/v1/ci/runs/{id}/jobs`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (repo !== undefined) {
+                localVarQueryParameter['repo'] = repo;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns bounded build/job logs and extracted failure lines for one CI run. Returns an explicit error when the requested job or its logs are unavailable.
+         * @summary Returns bounded build/job logs and extracted failure lines for one CI run.
+         * @param {string} id ID is the numeric Forge workflow run identifier from the :id path segment.
+         * @param {string} [repo] Repo is the repository owning the run (\&quot;owner/name\&quot;). Optional when the run is present in the CI snapshot or durable event index.
+         * @param {string} [job] Job narrows logs to one job by its numeric ID or workflow job name. Empty returns logs for failed jobs (or all jobs up to the per-request bound when none failed).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCiRunsByIdLogs: async (id: string, repo?: string, job?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getCiRunsByIdLogs', 'id', id)
+            const localVarPath = `/v1/ci/runs/{id}/logs`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (repo !== undefined) {
+                localVarQueryParameter['repo'] = repo;
+            }
+
+            if (job !== undefined) {
+                localVarQueryParameter['job'] = job;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Durably records one governance attestation (manual_qualification, release_authorization, deployed, or live_acceptance) for a commit. Duplicate attestations for the same (repo, commit, kind, digest) return the original record unchanged.
+         * @summary Durably records one governance attestation (manual_qualification, release_authorization, deployed, or live_acceptance) for a commit.
+         * @param {CiAttestIn} ciAttestIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCiAttestations: async (ciAttestIn: CiAttestIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'ciAttestIn' is not null or undefined
+            assertParamExists('postCiAttestations', 'ciAttestIn', ciAttestIn)
+            const localVarPath = `/v1/ci/attestations`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(ciAttestIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Records that Downstream\'s Qualification starts when Upstream qualifies a commit (latest attempt of every workflow succeeded, with no run in flight). Each qualified upstream commit raises ci.dependency.satisfied once with key dep/<id>/<commit>.
+         * @summary Records that Downstream\'s Qualification starts when Upstream qualifies a commit (latest attempt of every workflow succeeded, with no run in flight).
+         * @param {CiDependencyIn} ciDependencyIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCiDependencies: async (ciDependencyIn: CiDependencyIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'ciDependencyIn' is not null or undefined
+            assertParamExists('postCiDependencies', 'ciDependencyIn', ciDependencyIn)
+            const localVarPath = `/v1/ci/dependencies`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(ciDependencyIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Verifies webhook HMAC or principal provenance, enforces replay protection and run_id:attempt:sha idempotency, durably records the ci.run.completed event, and dispatches it immediately to Hanzo Auto.
+         * @summary Verifies webhook HMAC or principal provenance, enforces replay protection and run_id:attempt:sha idempotency, durably records the ci.run.completed event, and dispatches it immediately to Hanzo Auto.
+         * @param {CiRunCompletedEventIn} ciRunCompletedEventIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCiEventsRunCompleted: async (ciRunCompletedEventIn: CiRunCompletedEventIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'ciRunCompletedEventIn' is not null or undefined
+            assertParamExists('postCiEventsRunCompleted', 'ciRunCompletedEventIn', ciRunCompletedEventIn)
+            const localVarPath = `/v1/ci/events/run-completed`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(ciRunCompletedEventIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -76,15 +709,203 @@ export const CiApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CiApiAxiosParamCreator(configuration)
     return {
         /**
-         * Lists recent builds: the repo, the branch, the commit and how each run ended, newest first. A run names a repo, a branch and an actor, so the list is never wider than the caller — a SuperAdmin sees the fleet, an org member sees only its own org.
-         * @summary Lists recent builds: the repo, the branch, the commit and how each run ended, newest first.
+         * Lists declared CI dependencies for the caller\'s organization, optionally narrowed to a single upstream repository.
+         * @summary Lists declared CI dependencies for the caller\'s organization, optionally narrowed to a single upstream repository.
+         * @param {string} [upstream] Upstream filters dependencies to one upstream repository (\&quot;owner/name\&quot;).
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getCiRuns(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CiExecutions>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getCiRuns(options);
+        async getCiDependencies(upstream?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CiDependencyList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCiDependencies(upstream, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CiApi.getCiDependencies']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns persisted durable ci.run.completed events and their delivery receipts for the caller\'s organization.
+         * @summary Returns persisted durable ci.run.completed events and their delivery receipts for the caller\'s organization.
+         * @param {string} [repo] Repo filters events by repository (\&quot;owner/name\&quot; or \&quot;name\&quot;).
+         * @param {string} [state] State filters events by delivery state (pending, delivered).
+         * @param {number} [limit] Limit caps the number of returned events (default 50, max 200).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCiEvents(repo?: string, state?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CiRunEventsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCiEvents(repo, state, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CiApi.getCiEvents']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Evaluates where one commit stands across all six Genesis states (source_merged, manual_qualification, native_ci_qualified, release_authorization, deployed, live_acceptance_verified) from authoritative Forge, CI run, and attestation evidence.
+         * @summary Evaluates where one commit stands across all six Genesis states (source_merged, manual_qualification, native_ci_qualified, release_authorization, deployed, live_acceptance_verified) from authoritative Forge, CI run, and attestation evidence.
+         * @param {string} [repo] Repo is the repository (\&quot;owner/name\&quot;).
+         * @param {string} [commit] Commit is the full 40-character commit SHA.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCiLedger(repo?: string, commit?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CiGenesisLedger>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCiLedger(repo, commit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CiApi.getCiLedger']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Resolves an immutable image digest to the source commit recorded by refs/tags/smoked/sha256-<hex> on the Forge, the latest CI runs that qualified that commit, and any verified deployments of that digest.
+         * @summary Resolves an immutable image digest to the source commit recorded by refs/tags/smoked/sha256-<hex> on the Forge, the latest CI runs that qualified that commit, and any verified deployments of that digest.
+         * @param {string} [repo] Repo is the repository the image was built from (\&quot;owner/name\&quot;).
+         * @param {string} [digest] Digest is the immutable image digest (\&quot;sha256:&lt;64-hex&gt;\&quot;).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCiProvenance(repo?: string, digest?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CiImageProvenance>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCiProvenance(repo, digest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CiApi.getCiProvenance']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns deployment and rollback state linked to CI builds by delegating to apps/deploy over the canonical ZAP peer plane.
+         * @summary Returns deployment and rollback state linked to CI builds by delegating to apps/deploy over the canonical ZAP peer plane.
+         * @param {string} [service] Service filters to one CD Application service name.
+         * @param {string} [commit] Commit filters/checks whether services run an image built from this commit prefix.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCiReleases(service?: string, commit?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CiReleasesResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCiReleases(service, commit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CiApi.getCiReleases']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns live runner inventory, labels, online/busy status, and capacity directly from the Forge. Propagates Forge errors explicitly as 502/503.
+         * @summary Returns live runner inventory, labels, online/busy status, and capacity directly from the Forge.
+         * @param {string} [label] Label filters runners that advertise this label.
+         * @param {string} [status] Status filters runners by status (online, offline, busy, idle, disabled).
+         * @param {boolean} [includeOffline] IncludeOffline includes offline/stale runners when true; defaults to false unless Status explicitly requests offline.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCiRunners(label?: string, status?: string, includeOffline?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CiRunnersResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCiRunners(label, status, includeOffline, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CiApi.getCiRunners']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists recent builds across the caller\'s authorized namespaces, newest first, with optional org, repo, ref, sha, status, conclusion, and limit filters. Upstream Forge failures propagate explicitly as 502/503 instead of returning a misleading empty list.
+         * @summary Lists recent builds across the caller\'s authorized namespaces, newest first, with optional org, repo, ref, sha, status, conclusion, and limit filters.
+         * @param {string} [org] Org filters runs to a single forge organization within the caller\&#39;s scope.
+         * @param {string} [repo] Repo filters runs to a repository (\&quot;owner/name\&quot; or \&quot;name\&quot; when Org is set).
+         * @param {string} [ref] Ref filters runs to a branch or tag ref name.
+         * @param {string} [sha] SHA filters runs to a commit SHA (full SHA or prefix).
+         * @param {string} [status] Status filters runs by lifecycle status (queued, waiting, in_progress, completed).
+         * @param {string} [conclusion] Conclusion filters completed runs by conclusion (success, failure, cancelled, skipped).
+         * @param {number} [limit] Limit caps the number of returned runs (0 keeps the default window, max 200).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCiRuns(org?: string, repo?: string, ref?: string, sha?: string, status?: string, conclusion?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CiExecutions>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCiRuns(org, repo, ref, sha, status, conclusion, limit, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CiApi.getCiRuns']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns detailed metadata, timing, verdict, and matrix jobs for one CI run.
+         * @summary Returns detailed metadata, timing, verdict, and matrix jobs for one CI run.
+         * @param {string} id ID is the numeric Forge workflow run identifier from the :id path segment.
+         * @param {string} [repo] Repo is the repository owning the run (\&quot;owner/name\&quot;). Optional when the run is present in the CI snapshot or durable event index.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCiRunsById(id: string, repo?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CiRunDetail>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCiRunsById(id, repo, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CiApi.getCiRunsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns Forge run artifacts plus commit-linked OCI digest, SBOM, and provenance metadata for one CI run.
+         * @summary Returns Forge run artifacts plus commit-linked OCI digest, SBOM, and provenance metadata for one CI run.
+         * @param {string} id ID is the numeric Forge workflow run identifier from the :id path segment.
+         * @param {string} [repo] Repo is the repository owning the run (\&quot;owner/name\&quot;). Optional when the run is present in the CI snapshot or durable event index.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCiRunsByIdArtifacts(id: string, repo?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CiRunArtifacts>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCiRunsByIdArtifacts(id, repo, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CiApi.getCiRunsByIdArtifacts']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the matrix jobs and per-step execution results for one CI run.
+         * @summary Returns the matrix jobs and per-step execution results for one CI run.
+         * @param {string} id ID is the numeric Forge workflow run identifier from the :id path segment.
+         * @param {string} [repo] Repo is the repository owning the run (\&quot;owner/name\&quot;). Optional when the run is present in the CI snapshot or durable event index.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCiRunsByIdJobs(id: string, repo?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CiRunJobs>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCiRunsByIdJobs(id, repo, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CiApi.getCiRunsByIdJobs']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns bounded build/job logs and extracted failure lines for one CI run. Returns an explicit error when the requested job or its logs are unavailable.
+         * @summary Returns bounded build/job logs and extracted failure lines for one CI run.
+         * @param {string} id ID is the numeric Forge workflow run identifier from the :id path segment.
+         * @param {string} [repo] Repo is the repository owning the run (\&quot;owner/name\&quot;). Optional when the run is present in the CI snapshot or durable event index.
+         * @param {string} [job] Job narrows logs to one job by its numeric ID or workflow job name. Empty returns logs for failed jobs (or all jobs up to the per-request bound when none failed).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCiRunsByIdLogs(id: string, repo?: string, job?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CiRunLogs>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCiRunsByIdLogs(id, repo, job, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CiApi.getCiRunsByIdLogs']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Durably records one governance attestation (manual_qualification, release_authorization, deployed, or live_acceptance) for a commit. Duplicate attestations for the same (repo, commit, kind, digest) return the original record unchanged.
+         * @summary Durably records one governance attestation (manual_qualification, release_authorization, deployed, or live_acceptance) for a commit.
+         * @param {CiAttestIn} ciAttestIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postCiAttestations(ciAttestIn: CiAttestIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CiAttestation>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postCiAttestations(ciAttestIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CiApi.postCiAttestations']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Records that Downstream\'s Qualification starts when Upstream qualifies a commit (latest attempt of every workflow succeeded, with no run in flight). Each qualified upstream commit raises ci.dependency.satisfied once with key dep/<id>/<commit>.
+         * @summary Records that Downstream\'s Qualification starts when Upstream qualifies a commit (latest attempt of every workflow succeeded, with no run in flight).
+         * @param {CiDependencyIn} ciDependencyIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postCiDependencies(ciDependencyIn: CiDependencyIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CiDependency>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postCiDependencies(ciDependencyIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CiApi.postCiDependencies']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Verifies webhook HMAC or principal provenance, enforces replay protection and run_id:attempt:sha idempotency, durably records the ci.run.completed event, and dispatches it immediately to Hanzo Auto.
+         * @summary Verifies webhook HMAC or principal provenance, enforces replay protection and run_id:attempt:sha idempotency, durably records the ci.run.completed event, and dispatches it immediately to Hanzo Auto.
+         * @param {CiRunCompletedEventIn} ciRunCompletedEventIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postCiEventsRunCompleted(ciRunCompletedEventIn: CiRunCompletedEventIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CiRunCompletedReceipt>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postCiEventsRunCompleted(ciRunCompletedEventIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CiApi.postCiEventsRunCompleted']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -98,16 +919,469 @@ export const CiApiFactory = function (configuration?: Configuration, basePath?: 
     const localVarFp = CiApiFp(configuration)
     return {
         /**
-         * Lists recent builds: the repo, the branch, the commit and how each run ended, newest first. A run names a repo, a branch and an actor, so the list is never wider than the caller — a SuperAdmin sees the fleet, an org member sees only its own org.
-         * @summary Lists recent builds: the repo, the branch, the commit and how each run ended, newest first.
+         * Lists declared CI dependencies for the caller\'s organization, optionally narrowed to a single upstream repository.
+         * @summary Lists declared CI dependencies for the caller\'s organization, optionally narrowed to a single upstream repository.
+         * @param {CiApiGetCiDependenciesRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getCiRuns(options?: RawAxiosRequestConfig): AxiosPromise<CiExecutions> {
-            return localVarFp.getCiRuns(options).then((request) => request(axios, basePath));
+        getCiDependencies(requestParameters: CiApiGetCiDependenciesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<CiDependencyList> {
+            return localVarFp.getCiDependencies(requestParameters.upstream, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns persisted durable ci.run.completed events and their delivery receipts for the caller\'s organization.
+         * @summary Returns persisted durable ci.run.completed events and their delivery receipts for the caller\'s organization.
+         * @param {CiApiGetCiEventsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCiEvents(requestParameters: CiApiGetCiEventsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<CiRunEventsResponse> {
+            return localVarFp.getCiEvents(requestParameters.repo, requestParameters.state, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Evaluates where one commit stands across all six Genesis states (source_merged, manual_qualification, native_ci_qualified, release_authorization, deployed, live_acceptance_verified) from authoritative Forge, CI run, and attestation evidence.
+         * @summary Evaluates where one commit stands across all six Genesis states (source_merged, manual_qualification, native_ci_qualified, release_authorization, deployed, live_acceptance_verified) from authoritative Forge, CI run, and attestation evidence.
+         * @param {CiApiGetCiLedgerRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCiLedger(requestParameters: CiApiGetCiLedgerRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<CiGenesisLedger> {
+            return localVarFp.getCiLedger(requestParameters.repo, requestParameters.commit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Resolves an immutable image digest to the source commit recorded by refs/tags/smoked/sha256-<hex> on the Forge, the latest CI runs that qualified that commit, and any verified deployments of that digest.
+         * @summary Resolves an immutable image digest to the source commit recorded by refs/tags/smoked/sha256-<hex> on the Forge, the latest CI runs that qualified that commit, and any verified deployments of that digest.
+         * @param {CiApiGetCiProvenanceRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCiProvenance(requestParameters: CiApiGetCiProvenanceRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<CiImageProvenance> {
+            return localVarFp.getCiProvenance(requestParameters.repo, requestParameters.digest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns deployment and rollback state linked to CI builds by delegating to apps/deploy over the canonical ZAP peer plane.
+         * @summary Returns deployment and rollback state linked to CI builds by delegating to apps/deploy over the canonical ZAP peer plane.
+         * @param {CiApiGetCiReleasesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCiReleases(requestParameters: CiApiGetCiReleasesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<CiReleasesResponse> {
+            return localVarFp.getCiReleases(requestParameters.service, requestParameters.commit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns live runner inventory, labels, online/busy status, and capacity directly from the Forge. Propagates Forge errors explicitly as 502/503.
+         * @summary Returns live runner inventory, labels, online/busy status, and capacity directly from the Forge.
+         * @param {CiApiGetCiRunnersRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCiRunners(requestParameters: CiApiGetCiRunnersRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<CiRunnersResponse> {
+            return localVarFp.getCiRunners(requestParameters.label, requestParameters.status, requestParameters.includeOffline, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists recent builds across the caller\'s authorized namespaces, newest first, with optional org, repo, ref, sha, status, conclusion, and limit filters. Upstream Forge failures propagate explicitly as 502/503 instead of returning a misleading empty list.
+         * @summary Lists recent builds across the caller\'s authorized namespaces, newest first, with optional org, repo, ref, sha, status, conclusion, and limit filters.
+         * @param {CiApiGetCiRunsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCiRuns(requestParameters: CiApiGetCiRunsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<CiExecutions> {
+            return localVarFp.getCiRuns(requestParameters.org, requestParameters.repo, requestParameters.ref, requestParameters.sha, requestParameters.status, requestParameters.conclusion, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns detailed metadata, timing, verdict, and matrix jobs for one CI run.
+         * @summary Returns detailed metadata, timing, verdict, and matrix jobs for one CI run.
+         * @param {CiApiGetCiRunsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCiRunsById(requestParameters: CiApiGetCiRunsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<CiRunDetail> {
+            return localVarFp.getCiRunsById(requestParameters.id, requestParameters.repo, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns Forge run artifacts plus commit-linked OCI digest, SBOM, and provenance metadata for one CI run.
+         * @summary Returns Forge run artifacts plus commit-linked OCI digest, SBOM, and provenance metadata for one CI run.
+         * @param {CiApiGetCiRunsByIdArtifactsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCiRunsByIdArtifacts(requestParameters: CiApiGetCiRunsByIdArtifactsRequest, options?: RawAxiosRequestConfig): AxiosPromise<CiRunArtifacts> {
+            return localVarFp.getCiRunsByIdArtifacts(requestParameters.id, requestParameters.repo, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the matrix jobs and per-step execution results for one CI run.
+         * @summary Returns the matrix jobs and per-step execution results for one CI run.
+         * @param {CiApiGetCiRunsByIdJobsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCiRunsByIdJobs(requestParameters: CiApiGetCiRunsByIdJobsRequest, options?: RawAxiosRequestConfig): AxiosPromise<CiRunJobs> {
+            return localVarFp.getCiRunsByIdJobs(requestParameters.id, requestParameters.repo, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns bounded build/job logs and extracted failure lines for one CI run. Returns an explicit error when the requested job or its logs are unavailable.
+         * @summary Returns bounded build/job logs and extracted failure lines for one CI run.
+         * @param {CiApiGetCiRunsByIdLogsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCiRunsByIdLogs(requestParameters: CiApiGetCiRunsByIdLogsRequest, options?: RawAxiosRequestConfig): AxiosPromise<CiRunLogs> {
+            return localVarFp.getCiRunsByIdLogs(requestParameters.id, requestParameters.repo, requestParameters.job, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Durably records one governance attestation (manual_qualification, release_authorization, deployed, or live_acceptance) for a commit. Duplicate attestations for the same (repo, commit, kind, digest) return the original record unchanged.
+         * @summary Durably records one governance attestation (manual_qualification, release_authorization, deployed, or live_acceptance) for a commit.
+         * @param {CiApiPostCiAttestationsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCiAttestations(requestParameters: CiApiPostCiAttestationsRequest, options?: RawAxiosRequestConfig): AxiosPromise<CiAttestation> {
+            return localVarFp.postCiAttestations(requestParameters.ciAttestIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Records that Downstream\'s Qualification starts when Upstream qualifies a commit (latest attempt of every workflow succeeded, with no run in flight). Each qualified upstream commit raises ci.dependency.satisfied once with key dep/<id>/<commit>.
+         * @summary Records that Downstream\'s Qualification starts when Upstream qualifies a commit (latest attempt of every workflow succeeded, with no run in flight).
+         * @param {CiApiPostCiDependenciesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCiDependencies(requestParameters: CiApiPostCiDependenciesRequest, options?: RawAxiosRequestConfig): AxiosPromise<CiDependency> {
+            return localVarFp.postCiDependencies(requestParameters.ciDependencyIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Verifies webhook HMAC or principal provenance, enforces replay protection and run_id:attempt:sha idempotency, durably records the ci.run.completed event, and dispatches it immediately to Hanzo Auto.
+         * @summary Verifies webhook HMAC or principal provenance, enforces replay protection and run_id:attempt:sha idempotency, durably records the ci.run.completed event, and dispatches it immediately to Hanzo Auto.
+         * @param {CiApiPostCiEventsRunCompletedRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCiEventsRunCompleted(requestParameters: CiApiPostCiEventsRunCompletedRequest, options?: RawAxiosRequestConfig): AxiosPromise<CiRunCompletedReceipt> {
+            return localVarFp.postCiEventsRunCompleted(requestParameters.ciRunCompletedEventIn, options).then((request) => request(axios, basePath));
         },
     };
 };
+
+/**
+ * Request parameters for getCiDependencies operation in CiApi.
+ * @export
+ * @interface CiApiGetCiDependenciesRequest
+ */
+export interface CiApiGetCiDependenciesRequest {
+    /**
+     * Upstream filters dependencies to one upstream repository (\&quot;owner/name\&quot;).
+     * @type {string}
+     * @memberof CiApiGetCiDependencies
+     */
+    readonly upstream?: string
+}
+
+/**
+ * Request parameters for getCiEvents operation in CiApi.
+ * @export
+ * @interface CiApiGetCiEventsRequest
+ */
+export interface CiApiGetCiEventsRequest {
+    /**
+     * Repo filters events by repository (\&quot;owner/name\&quot; or \&quot;name\&quot;).
+     * @type {string}
+     * @memberof CiApiGetCiEvents
+     */
+    readonly repo?: string
+
+    /**
+     * State filters events by delivery state (pending, delivered).
+     * @type {string}
+     * @memberof CiApiGetCiEvents
+     */
+    readonly state?: string
+
+    /**
+     * Limit caps the number of returned events (default 50, max 200).
+     * @type {number}
+     * @memberof CiApiGetCiEvents
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getCiLedger operation in CiApi.
+ * @export
+ * @interface CiApiGetCiLedgerRequest
+ */
+export interface CiApiGetCiLedgerRequest {
+    /**
+     * Repo is the repository (\&quot;owner/name\&quot;).
+     * @type {string}
+     * @memberof CiApiGetCiLedger
+     */
+    readonly repo?: string
+
+    /**
+     * Commit is the full 40-character commit SHA.
+     * @type {string}
+     * @memberof CiApiGetCiLedger
+     */
+    readonly commit?: string
+}
+
+/**
+ * Request parameters for getCiProvenance operation in CiApi.
+ * @export
+ * @interface CiApiGetCiProvenanceRequest
+ */
+export interface CiApiGetCiProvenanceRequest {
+    /**
+     * Repo is the repository the image was built from (\&quot;owner/name\&quot;).
+     * @type {string}
+     * @memberof CiApiGetCiProvenance
+     */
+    readonly repo?: string
+
+    /**
+     * Digest is the immutable image digest (\&quot;sha256:&lt;64-hex&gt;\&quot;).
+     * @type {string}
+     * @memberof CiApiGetCiProvenance
+     */
+    readonly digest?: string
+}
+
+/**
+ * Request parameters for getCiReleases operation in CiApi.
+ * @export
+ * @interface CiApiGetCiReleasesRequest
+ */
+export interface CiApiGetCiReleasesRequest {
+    /**
+     * Service filters to one CD Application service name.
+     * @type {string}
+     * @memberof CiApiGetCiReleases
+     */
+    readonly service?: string
+
+    /**
+     * Commit filters/checks whether services run an image built from this commit prefix.
+     * @type {string}
+     * @memberof CiApiGetCiReleases
+     */
+    readonly commit?: string
+}
+
+/**
+ * Request parameters for getCiRunners operation in CiApi.
+ * @export
+ * @interface CiApiGetCiRunnersRequest
+ */
+export interface CiApiGetCiRunnersRequest {
+    /**
+     * Label filters runners that advertise this label.
+     * @type {string}
+     * @memberof CiApiGetCiRunners
+     */
+    readonly label?: string
+
+    /**
+     * Status filters runners by status (online, offline, busy, idle, disabled).
+     * @type {string}
+     * @memberof CiApiGetCiRunners
+     */
+    readonly status?: string
+
+    /**
+     * IncludeOffline includes offline/stale runners when true; defaults to false unless Status explicitly requests offline.
+     * @type {boolean}
+     * @memberof CiApiGetCiRunners
+     */
+    readonly includeOffline?: boolean
+}
+
+/**
+ * Request parameters for getCiRuns operation in CiApi.
+ * @export
+ * @interface CiApiGetCiRunsRequest
+ */
+export interface CiApiGetCiRunsRequest {
+    /**
+     * Org filters runs to a single forge organization within the caller\&#39;s scope.
+     * @type {string}
+     * @memberof CiApiGetCiRuns
+     */
+    readonly org?: string
+
+    /**
+     * Repo filters runs to a repository (\&quot;owner/name\&quot; or \&quot;name\&quot; when Org is set).
+     * @type {string}
+     * @memberof CiApiGetCiRuns
+     */
+    readonly repo?: string
+
+    /**
+     * Ref filters runs to a branch or tag ref name.
+     * @type {string}
+     * @memberof CiApiGetCiRuns
+     */
+    readonly ref?: string
+
+    /**
+     * SHA filters runs to a commit SHA (full SHA or prefix).
+     * @type {string}
+     * @memberof CiApiGetCiRuns
+     */
+    readonly sha?: string
+
+    /**
+     * Status filters runs by lifecycle status (queued, waiting, in_progress, completed).
+     * @type {string}
+     * @memberof CiApiGetCiRuns
+     */
+    readonly status?: string
+
+    /**
+     * Conclusion filters completed runs by conclusion (success, failure, cancelled, skipped).
+     * @type {string}
+     * @memberof CiApiGetCiRuns
+     */
+    readonly conclusion?: string
+
+    /**
+     * Limit caps the number of returned runs (0 keeps the default window, max 200).
+     * @type {number}
+     * @memberof CiApiGetCiRuns
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getCiRunsById operation in CiApi.
+ * @export
+ * @interface CiApiGetCiRunsByIdRequest
+ */
+export interface CiApiGetCiRunsByIdRequest {
+    /**
+     * ID is the numeric Forge workflow run identifier from the :id path segment.
+     * @type {string}
+     * @memberof CiApiGetCiRunsById
+     */
+    readonly id: string
+
+    /**
+     * Repo is the repository owning the run (\&quot;owner/name\&quot;). Optional when the run is present in the CI snapshot or durable event index.
+     * @type {string}
+     * @memberof CiApiGetCiRunsById
+     */
+    readonly repo?: string
+}
+
+/**
+ * Request parameters for getCiRunsByIdArtifacts operation in CiApi.
+ * @export
+ * @interface CiApiGetCiRunsByIdArtifactsRequest
+ */
+export interface CiApiGetCiRunsByIdArtifactsRequest {
+    /**
+     * ID is the numeric Forge workflow run identifier from the :id path segment.
+     * @type {string}
+     * @memberof CiApiGetCiRunsByIdArtifacts
+     */
+    readonly id: string
+
+    /**
+     * Repo is the repository owning the run (\&quot;owner/name\&quot;). Optional when the run is present in the CI snapshot or durable event index.
+     * @type {string}
+     * @memberof CiApiGetCiRunsByIdArtifacts
+     */
+    readonly repo?: string
+}
+
+/**
+ * Request parameters for getCiRunsByIdJobs operation in CiApi.
+ * @export
+ * @interface CiApiGetCiRunsByIdJobsRequest
+ */
+export interface CiApiGetCiRunsByIdJobsRequest {
+    /**
+     * ID is the numeric Forge workflow run identifier from the :id path segment.
+     * @type {string}
+     * @memberof CiApiGetCiRunsByIdJobs
+     */
+    readonly id: string
+
+    /**
+     * Repo is the repository owning the run (\&quot;owner/name\&quot;). Optional when the run is present in the CI snapshot or durable event index.
+     * @type {string}
+     * @memberof CiApiGetCiRunsByIdJobs
+     */
+    readonly repo?: string
+}
+
+/**
+ * Request parameters for getCiRunsByIdLogs operation in CiApi.
+ * @export
+ * @interface CiApiGetCiRunsByIdLogsRequest
+ */
+export interface CiApiGetCiRunsByIdLogsRequest {
+    /**
+     * ID is the numeric Forge workflow run identifier from the :id path segment.
+     * @type {string}
+     * @memberof CiApiGetCiRunsByIdLogs
+     */
+    readonly id: string
+
+    /**
+     * Repo is the repository owning the run (\&quot;owner/name\&quot;). Optional when the run is present in the CI snapshot or durable event index.
+     * @type {string}
+     * @memberof CiApiGetCiRunsByIdLogs
+     */
+    readonly repo?: string
+
+    /**
+     * Job narrows logs to one job by its numeric ID or workflow job name. Empty returns logs for failed jobs (or all jobs up to the per-request bound when none failed).
+     * @type {string}
+     * @memberof CiApiGetCiRunsByIdLogs
+     */
+    readonly job?: string
+}
+
+/**
+ * Request parameters for postCiAttestations operation in CiApi.
+ * @export
+ * @interface CiApiPostCiAttestationsRequest
+ */
+export interface CiApiPostCiAttestationsRequest {
+    /**
+     * 
+     * @type {CiAttestIn}
+     * @memberof CiApiPostCiAttestations
+     */
+    readonly ciAttestIn: CiAttestIn
+}
+
+/**
+ * Request parameters for postCiDependencies operation in CiApi.
+ * @export
+ * @interface CiApiPostCiDependenciesRequest
+ */
+export interface CiApiPostCiDependenciesRequest {
+    /**
+     * 
+     * @type {CiDependencyIn}
+     * @memberof CiApiPostCiDependencies
+     */
+    readonly ciDependencyIn: CiDependencyIn
+}
+
+/**
+ * Request parameters for postCiEventsRunCompleted operation in CiApi.
+ * @export
+ * @interface CiApiPostCiEventsRunCompletedRequest
+ */
+export interface CiApiPostCiEventsRunCompletedRequest {
+    /**
+     * 
+     * @type {CiRunCompletedEventIn}
+     * @memberof CiApiPostCiEventsRunCompleted
+     */
+    readonly ciRunCompletedEventIn: CiRunCompletedEventIn
+}
 
 /**
  * CiApi - object-oriented interface
@@ -117,14 +1391,171 @@ export const CiApiFactory = function (configuration?: Configuration, basePath?: 
  */
 export class CiApi extends BaseAPI {
     /**
-     * Lists recent builds: the repo, the branch, the commit and how each run ended, newest first. A run names a repo, a branch and an actor, so the list is never wider than the caller — a SuperAdmin sees the fleet, an org member sees only its own org.
-     * @summary Lists recent builds: the repo, the branch, the commit and how each run ended, newest first.
+     * Lists declared CI dependencies for the caller\'s organization, optionally narrowed to a single upstream repository.
+     * @summary Lists declared CI dependencies for the caller\'s organization, optionally narrowed to a single upstream repository.
+     * @param {CiApiGetCiDependenciesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof CiApi
      */
-    public getCiRuns(options?: RawAxiosRequestConfig) {
-        return CiApiFp(this.configuration).getCiRuns(options).then((request) => request(this.axios, this.basePath));
+    public getCiDependencies(requestParameters: CiApiGetCiDependenciesRequest = {}, options?: RawAxiosRequestConfig) {
+        return CiApiFp(this.configuration).getCiDependencies(requestParameters.upstream, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns persisted durable ci.run.completed events and their delivery receipts for the caller\'s organization.
+     * @summary Returns persisted durable ci.run.completed events and their delivery receipts for the caller\'s organization.
+     * @param {CiApiGetCiEventsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CiApi
+     */
+    public getCiEvents(requestParameters: CiApiGetCiEventsRequest = {}, options?: RawAxiosRequestConfig) {
+        return CiApiFp(this.configuration).getCiEvents(requestParameters.repo, requestParameters.state, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Evaluates where one commit stands across all six Genesis states (source_merged, manual_qualification, native_ci_qualified, release_authorization, deployed, live_acceptance_verified) from authoritative Forge, CI run, and attestation evidence.
+     * @summary Evaluates where one commit stands across all six Genesis states (source_merged, manual_qualification, native_ci_qualified, release_authorization, deployed, live_acceptance_verified) from authoritative Forge, CI run, and attestation evidence.
+     * @param {CiApiGetCiLedgerRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CiApi
+     */
+    public getCiLedger(requestParameters: CiApiGetCiLedgerRequest = {}, options?: RawAxiosRequestConfig) {
+        return CiApiFp(this.configuration).getCiLedger(requestParameters.repo, requestParameters.commit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Resolves an immutable image digest to the source commit recorded by refs/tags/smoked/sha256-<hex> on the Forge, the latest CI runs that qualified that commit, and any verified deployments of that digest.
+     * @summary Resolves an immutable image digest to the source commit recorded by refs/tags/smoked/sha256-<hex> on the Forge, the latest CI runs that qualified that commit, and any verified deployments of that digest.
+     * @param {CiApiGetCiProvenanceRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CiApi
+     */
+    public getCiProvenance(requestParameters: CiApiGetCiProvenanceRequest = {}, options?: RawAxiosRequestConfig) {
+        return CiApiFp(this.configuration).getCiProvenance(requestParameters.repo, requestParameters.digest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns deployment and rollback state linked to CI builds by delegating to apps/deploy over the canonical ZAP peer plane.
+     * @summary Returns deployment and rollback state linked to CI builds by delegating to apps/deploy over the canonical ZAP peer plane.
+     * @param {CiApiGetCiReleasesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CiApi
+     */
+    public getCiReleases(requestParameters: CiApiGetCiReleasesRequest = {}, options?: RawAxiosRequestConfig) {
+        return CiApiFp(this.configuration).getCiReleases(requestParameters.service, requestParameters.commit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns live runner inventory, labels, online/busy status, and capacity directly from the Forge. Propagates Forge errors explicitly as 502/503.
+     * @summary Returns live runner inventory, labels, online/busy status, and capacity directly from the Forge.
+     * @param {CiApiGetCiRunnersRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CiApi
+     */
+    public getCiRunners(requestParameters: CiApiGetCiRunnersRequest = {}, options?: RawAxiosRequestConfig) {
+        return CiApiFp(this.configuration).getCiRunners(requestParameters.label, requestParameters.status, requestParameters.includeOffline, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists recent builds across the caller\'s authorized namespaces, newest first, with optional org, repo, ref, sha, status, conclusion, and limit filters. Upstream Forge failures propagate explicitly as 502/503 instead of returning a misleading empty list.
+     * @summary Lists recent builds across the caller\'s authorized namespaces, newest first, with optional org, repo, ref, sha, status, conclusion, and limit filters.
+     * @param {CiApiGetCiRunsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CiApi
+     */
+    public getCiRuns(requestParameters: CiApiGetCiRunsRequest = {}, options?: RawAxiosRequestConfig) {
+        return CiApiFp(this.configuration).getCiRuns(requestParameters.org, requestParameters.repo, requestParameters.ref, requestParameters.sha, requestParameters.status, requestParameters.conclusion, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns detailed metadata, timing, verdict, and matrix jobs for one CI run.
+     * @summary Returns detailed metadata, timing, verdict, and matrix jobs for one CI run.
+     * @param {CiApiGetCiRunsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CiApi
+     */
+    public getCiRunsById(requestParameters: CiApiGetCiRunsByIdRequest, options?: RawAxiosRequestConfig) {
+        return CiApiFp(this.configuration).getCiRunsById(requestParameters.id, requestParameters.repo, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns Forge run artifacts plus commit-linked OCI digest, SBOM, and provenance metadata for one CI run.
+     * @summary Returns Forge run artifacts plus commit-linked OCI digest, SBOM, and provenance metadata for one CI run.
+     * @param {CiApiGetCiRunsByIdArtifactsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CiApi
+     */
+    public getCiRunsByIdArtifacts(requestParameters: CiApiGetCiRunsByIdArtifactsRequest, options?: RawAxiosRequestConfig) {
+        return CiApiFp(this.configuration).getCiRunsByIdArtifacts(requestParameters.id, requestParameters.repo, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the matrix jobs and per-step execution results for one CI run.
+     * @summary Returns the matrix jobs and per-step execution results for one CI run.
+     * @param {CiApiGetCiRunsByIdJobsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CiApi
+     */
+    public getCiRunsByIdJobs(requestParameters: CiApiGetCiRunsByIdJobsRequest, options?: RawAxiosRequestConfig) {
+        return CiApiFp(this.configuration).getCiRunsByIdJobs(requestParameters.id, requestParameters.repo, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns bounded build/job logs and extracted failure lines for one CI run. Returns an explicit error when the requested job or its logs are unavailable.
+     * @summary Returns bounded build/job logs and extracted failure lines for one CI run.
+     * @param {CiApiGetCiRunsByIdLogsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CiApi
+     */
+    public getCiRunsByIdLogs(requestParameters: CiApiGetCiRunsByIdLogsRequest, options?: RawAxiosRequestConfig) {
+        return CiApiFp(this.configuration).getCiRunsByIdLogs(requestParameters.id, requestParameters.repo, requestParameters.job, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Durably records one governance attestation (manual_qualification, release_authorization, deployed, or live_acceptance) for a commit. Duplicate attestations for the same (repo, commit, kind, digest) return the original record unchanged.
+     * @summary Durably records one governance attestation (manual_qualification, release_authorization, deployed, or live_acceptance) for a commit.
+     * @param {CiApiPostCiAttestationsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CiApi
+     */
+    public postCiAttestations(requestParameters: CiApiPostCiAttestationsRequest, options?: RawAxiosRequestConfig) {
+        return CiApiFp(this.configuration).postCiAttestations(requestParameters.ciAttestIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Records that Downstream\'s Qualification starts when Upstream qualifies a commit (latest attempt of every workflow succeeded, with no run in flight). Each qualified upstream commit raises ci.dependency.satisfied once with key dep/<id>/<commit>.
+     * @summary Records that Downstream\'s Qualification starts when Upstream qualifies a commit (latest attempt of every workflow succeeded, with no run in flight).
+     * @param {CiApiPostCiDependenciesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CiApi
+     */
+    public postCiDependencies(requestParameters: CiApiPostCiDependenciesRequest, options?: RawAxiosRequestConfig) {
+        return CiApiFp(this.configuration).postCiDependencies(requestParameters.ciDependencyIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Verifies webhook HMAC or principal provenance, enforces replay protection and run_id:attempt:sha idempotency, durably records the ci.run.completed event, and dispatches it immediately to Hanzo Auto.
+     * @summary Verifies webhook HMAC or principal provenance, enforces replay protection and run_id:attempt:sha idempotency, durably records the ci.run.completed event, and dispatches it immediately to Hanzo Auto.
+     * @param {CiApiPostCiEventsRunCompletedRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CiApi
+     */
+    public postCiEventsRunCompleted(requestParameters: CiApiPostCiEventsRunCompletedRequest, options?: RawAxiosRequestConfig) {
+        return CiApiFp(this.configuration).postCiEventsRunCompleted(requestParameters.ciRunCompletedEventIn, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

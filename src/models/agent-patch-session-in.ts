@@ -27,6 +27,12 @@ export interface AgentPatchSessionIn {
      */
     'cwd'?: string;
     /**
+     * Error is why the session ended in error: the exit status or refusal and the last lines the process wrote. Kept only on a session in error.
+     * @type {string}
+     * @memberof AgentPatchSessionIn
+     */
+    'error'?: string;
+    /**
      * ID is the session to update, from the path.
      * @type {string}
      * @memberof AgentPatchSessionIn

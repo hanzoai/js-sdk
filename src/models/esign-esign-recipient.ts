@@ -75,10 +75,22 @@ export interface EsignEsignRecipient {
      */
     'signingOrder'?: number;
     /**
+     * SigningPath is the signer\'s API path, the one send answers. It is set only on a read of a single document that is PENDING, and only for a SIGNER or APPROVER; null on a listing, on every other status, for every other role, and for a support session. It holds the signer\'s token, so treat it as a secret.
+     * @type {string}
+     * @memberof EsignEsignRecipient
+     */
+    'signingPath'?: string;
+    /**
      * SigningStatus is NOT_SIGNED, SIGNED or REJECTED. A CC recipient is SIGNED from the moment they are added, because they are never asked.
      * @type {string}
      * @memberof EsignEsignRecipient
      */
     'signingStatus'?: string;
+    /**
+     * SigningURL is the address of the signer\'s signing page, the link send mails, under the same conditions as signingPath and also null when the deployment has no signing page. It holds the signer\'s token, so treat it as a secret.
+     * @type {string}
+     * @memberof EsignEsignRecipient
+     */
+    'signingUrl'?: string;
 }
 

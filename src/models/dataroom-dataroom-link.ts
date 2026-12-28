@@ -57,11 +57,17 @@ export interface DataroomDataroomLink {
      */
     'documentId'?: string;
     /**
-     * EmailProtected is whether a visitor must state an address to enter.
+     * EmailProtected is whether a visitor must state an address to enter. It is always true for a link that names an address in either list.
      * @type {boolean}
      * @memberof DataroomDataroomLink
      */
     'emailProtected'?: boolean;
+    /**
+     * EnableWatermark is whether viewer sessions render a dynamic viewer watermark.
+     * @type {boolean}
+     * @memberof DataroomDataroomLink
+     */
+    'enableWatermark'?: boolean;
     /**
      * ExpiresAt is when the link closes, in unix milliseconds; null never expires.
      * @type {number}

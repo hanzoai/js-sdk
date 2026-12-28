@@ -63,6 +63,12 @@ export interface SyncSyncView {
      */
     'native'?: SyncNativeView;
     /**
+     * Refused is why the engine would not reach one of the link\'s endpoints the last time it tried, as \"source: \" or \"target: \" and one of a fixed set of reasons — a locator naming another host, a namespace that is not the org\'s — so the link moves nothing until it is fixed. Absent once a reconcile reaches both.
+     * @type {string}
+     * @memberof SyncSyncView
+     */
+    'refused'?: string;
+    /**
      * Scope is \"repo\" for a link to one repository, or \"account\" for a link to a whole GitHub account, which declares a repo link for every repository the account holds — the ones created later included.
      * @type {string}
      * @memberof SyncSyncView

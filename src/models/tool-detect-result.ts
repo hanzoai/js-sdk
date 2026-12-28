@@ -30,13 +30,13 @@ export interface ToolDetectResult {
      */
     'activated'?: Array<string>;
     /**
-     * DecisionID is the decision identifier returned by POST /v1/decisions when the Kai service answered the batch.
+     * DecisionID is the identifier of the decision (POST /v1/decisions) the candidates were ranked by, when a decision model ranked them; absent from rank-1.
      * @type {string}
      * @memberof ToolDetectResult
      */
     'decisionId'?: string;
     /**
-     * Model is the decision model that evaluated the candidates (for example \"kai\" or a versioned \"kai-<hash>\").
+     * Model names what ranked the candidates (\"rank-1\").
      * @type {string}
      * @memberof ToolDetectResult
      */

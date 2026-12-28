@@ -45,7 +45,7 @@ export interface CaptableCaptableShareIn {
      */
     'cliffYears'?: any;
     /**
-     * CompanyLegends are the restrictive legends printed on the certificate.  A LIST, and it must be sent as one: the bundle substitutes an EMPTY list for anything that is not an array, so a single string would be accepted and silently discarded — the certificate issued with no legends and nothing reporting it.
+     * CompanyLegends are the restrictive legends printed on the certificate.  A LIST, and it must be sent as one: the engine substitutes an EMPTY list for anything that is not an array, so a single string would be accepted and silently discarded — the certificate issued with no legends and nothing reporting it.
      * @type {Array<any>}
      * @memberof CaptableCaptableShareIn
      */

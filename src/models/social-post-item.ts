@@ -105,7 +105,7 @@ export interface SocialPostItem {
      */
     'scheduleAt'?: number;
     /**
-     * Status is the post lifecycle state: draft, scheduled, published, failed, or mirrored.
+     * Status is the post lifecycle state: draft, scheduled, submitted, published, failed, rejected, or mirrored.
      * @type {string}
      * @memberof SocialPostItem
      */

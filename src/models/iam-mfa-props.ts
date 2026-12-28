@@ -28,6 +28,12 @@ export interface IamMfaProps {
     'countryCode'?: string;
     /**
      * 
+     * @type {string}
+     * @memberof IamMfaProps
+     */
+    'destination'?: string;
+    /**
+     * 
      * @type {boolean}
      * @memberof IamMfaProps
      */
@@ -50,6 +56,12 @@ export interface IamMfaProps {
      * @memberof IamMfaProps
      */
     'mfaType'?: string;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof IamMfaProps
+     */
+    'sent'?: boolean;
     /**
      * 
      * @type {string}

@@ -15,6 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { LibraryLibraryProvenance } from './library-library-provenance';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { LibraryLibraryUpload } from './library-library-upload';
 
 /**
@@ -119,6 +122,12 @@ export interface LibraryLibraryItem {
      * @memberof LibraryLibraryItem
      */
     'project'?: string;
+    /**
+     * Provenance is what made it and that it is synthetic; absent for a file nothing stated it for.
+     * @type {LibraryLibraryProvenance}
+     * @memberof LibraryLibraryItem
+     */
+    'provenance'?: LibraryLibraryProvenance;
     /**
      * 
      * @type {string}

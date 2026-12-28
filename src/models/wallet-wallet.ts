@@ -81,11 +81,29 @@ export interface WalletWallet {
      */
     'org'?: string;
     /**
+     * PQProtected reports whether this wallet carries post-quantum FIPS 204 ML-DSA-65 signing protection (\"pulsar\" and \"hybrid\" schemes).
+     * @type {boolean}
+     * @memberof WalletWallet
+     */
+    'pq_protected'?: boolean;
+    /**
+     * PQPublicKey is the hex-encoded ML-DSA-65 (Pulsar-65) public key for post-quantum (\"pulsar\" and \"hybrid\") wallets. Empty for classical-only wallets.
+     * @type {string}
+     * @memberof WalletWallet
+     */
+    'pq_public_key'?: string;
+    /**
      * Project narrows within the org to one project. On a wallet it is the caller\'s ambient X-Project-Id at creation and never a body field, so key material cannot be addressed under a scope no minter validated; the DEFAULT project collapses to empty, which is what keeps an org\'s default-scope wallet on the un-suffixed ref. Empty means the dimension is unused.
      * @type {string}
      * @memberof WalletWallet
      */
     'project'?: string;
+    /**
+     * Scheme is the cryptographic signature family backing this wallet: \"pulsar\" (pure post-quantum FIPS 204 ML-DSA-65), \"hybrid\" (EVM secp256k1 paired with ML-DSA-65), \"frost\" (Ed25519), or \"secp256k1\" (legacy EVM). P-256 is never accepted.
+     * @type {string}
+     * @memberof WalletWallet
+     */
+    'scheme'?: string;
     /**
      * Tier is the wallet tier the ring keys its TierPolicy on: hot, warm, cold, gas, bridge, contract_admin, validator, quarantine or disaster_recovery. It defaults to hot and is refused at the boundary if it is none of the nine.
      * @type {string}

@@ -27,10 +27,34 @@ export interface BenchmarkSuite {
      */
     'benchmarks': Array<string>;
     /**
+     * CandidateID optionally binds a dispatched benchmark run to a candidate digest.
+     * @type {string}
+     * @memberof BenchmarkSuite
+     */
+    'candidate_id'?: string;
+    /**
+     * Force dispatches a fresh run to the configured executor even when a held measurement already exists. Ignored when no executor is configured.
+     * @type {boolean}
+     * @memberof BenchmarkSuite
+     */
+    'force'?: boolean;
+    /**
      * Model is the model to ask about, by the id its attempts are stored under. Required.
      * @type {string}
      * @memberof BenchmarkSuite
      */
     'model'?: string;
+    /**
+     * RunID optionally names the shared execution identifier to pass to the executor when dispatching a benchmark run.
+     * @type {string}
+     * @memberof BenchmarkSuite
+     */
+    'run_id'?: string;
+    /**
+     * StudyID optionally binds a dispatched benchmark run to a study identifier (distinct from benchmark).
+     * @type {string}
+     * @memberof BenchmarkSuite
+     */
+    'study_id'?: string;
 }
 

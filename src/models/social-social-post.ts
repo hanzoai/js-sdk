@@ -105,7 +105,7 @@ export interface SocialSocialPost {
      */
     'scheduleAt'?: number;
     /**
-     * Status is the post\'s lifecycle state: draft, scheduled, published or failed. A fifth, transient publishing state exists while a publish attempt holds the claim; it is never settable from a request and a caller sees it only if it reads a post mid-attempt.
+     * Status is the post\'s lifecycle state: draft or scheduled (set by the caller), then submitted, published, failed or rejected (the provider\'s answer). A transient publishing state exists while a publish attempt holds the claim; it is never settable from a request.
      * @type {string}
      * @memberof SocialSocialPost
      */

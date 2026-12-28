@@ -27,7 +27,7 @@ export interface DataroomDataroomLinkCreate {
      */
     'allowDownload'?: any;
     /**
-     * AllowList narrows which addresses pass the email gate. Optional; an entry may be a full address (\"ada@example.com\"), an \"@domain.com\" suffix, or a bare \"domain.com\". An omitted or EMPTY list admits everyone, so a link with no list enforces the email gate alone.
+     * AllowList narrows which addresses pass the email gate. Optional; an entry may be a full address (\"ada@example.com\"), an \"@domain.com\" suffix, or a bare \"domain.com\". An omitted or EMPTY list admits everyone, so a link with no list enforces the email gate alone. It must be an array of strings: a value of any other shape is refused 400, never dropped, because a dropped list would admit everyone.
      * @type {Array<any>}
      * @memberof DataroomDataroomLinkCreate
      */
@@ -39,7 +39,7 @@ export interface DataroomDataroomLinkCreate {
      */
     'dataroomId'?: any;
     /**
-     * DenyList rejects addresses, in the same three forms as the allow list. Optional. It is checked BEFORE the allow list, so deny always wins.
+     * DenyList rejects addresses, in the same three forms as the allow list. Optional. It is checked BEFORE the allow list, so deny always wins. Like the allow list it must be an array of strings.
      * @type {Array<any>}
      * @memberof DataroomDataroomLinkCreate
      */
@@ -56,6 +56,12 @@ export interface DataroomDataroomLinkCreate {
      * @memberof DataroomDataroomLinkCreate
      */
     'emailProtected'?: any;
+    /**
+     * 
+     * @type {any}
+     * @memberof DataroomDataroomLinkCreate
+     */
+    'enableWatermark'?: any;
     /**
      * 
      * @type {any}

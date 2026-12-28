@@ -48,6 +48,8 @@ import type { EsignEsignRejectIn } from '../models';
 // @ts-ignore
 import type { EsignEsignRejection } from '../models';
 // @ts-ignore
+import type { EsignEsignRemoval } from '../models';
+// @ts-ignore
 import type { EsignEsignSession } from '../models';
 // @ts-ignore
 import type { EsignEsignTrail } from '../models';
@@ -56,6 +58,8 @@ import type { EsignEsignUploadIn } from '../models';
 // @ts-ignore
 import type { EsignEsignValueIn } from '../models';
 // @ts-ignore
+import type { EsignEsignVoidIn } from '../models';
+// @ts-ignore
 import type { ProblemDetails } from '../models';
 /**
  * EsignApi - axios parameter creator
@@ -63,6 +67,48 @@ import type { ProblemDetails } from '../models';
  */
 export const EsignApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * Takes a field off a draft.  It removes one field from a document that has not been sent, so a layout can be corrected without starting over, and answers the field\'s id with removed true. It is refused with 409 once the document is out for signature — the layout was fixed when it was sent, and signers are filling these fields — and with 404 for a field the document does not have or a document the caller\'s org does not. The removal is recorded on the audit trail.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Takes a field off a draft.
+         * @param {string} id 
+         * @param {string} fieldId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteEsignDocumentsByIdFieldsByFieldid: async (id: string, fieldId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteEsignDocumentsByIdFieldsByFieldid', 'id', id)
+            // verify required parameter 'fieldId' is not null or undefined
+            assertParamExists('deleteEsignDocumentsByIdFieldsByFieldid', 'fieldId', fieldId)
+            const localVarPath = `/v1/esign/documents/{id}/fields/{fieldId}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)))
+                .replace(`{${"fieldId"}}`, encodeURIComponent(String(fieldId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * Returns your org\'s documents, newest first.  Each carries its status, recipients and field layout. The listing is capped at 200 and there is no paging, so treat it as the recent window rather than a complete export. It reads the caller\'s own tenant store, so no other org\'s documents can appear in it.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Returns your org\'s documents, newest first.
@@ -98,7 +144,7 @@ export const EsignApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Returns one document with its recipients and field layout.  It answers the document, its recipients with each one\'s read and signing status, and every field with its type, page and position — the view a sender\'s UI renders, and where the field ids come from. The id is resolved in the caller\'s OWN tenant store, so another org\'s document id is a 404 rather than a refusal that would confirm it exists.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Returns one document with its recipients and field layout.  It answers the document, its recipients with each one\'s read and signing status, and every field with its type, page and position — the view a sender\'s UI renders, and where the field ids come from. While the document is PENDING each SIGNER and APPROVER also carries their signing link (signingPath, signingUrl, the same two addresses send answers), so a page that reloads can show them again without re-sending, and so without mailing anyone twice. In every other status, and on the listing, there are none. A support session reads the document without them. Reading records nothing on the audit trail. The id is resolved in the caller\'s OWN tenant store, so another org\'s document id is a 404 rather than a refusal that would confirm it exists.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Returns one document with its recipients and field layout.
          * @param {string} id ID is the document to act on. It is the path segment: the URL is the addressing authority, and the org it is resolved in comes from the caller\&#39;s principal, so an id belonging to another tenant is simply not found.
          * @param {*} [options] Override http request option.
@@ -136,7 +182,7 @@ export const EsignApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Returns the document\'s full audit trail, oldest first.  It answers every recorded event for the document in order — created, recipient added, field created, sent, opened, each field inserted, each recipient completed or rejected, and completion — with the actor and timestamp on each. This is the evidence record behind a signature, so it is append-only and nothing in the surface edits it.  The id is resolved in the caller\'s OWN tenant store, so another org\'s document id is a 404.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Returns the document\'s full audit trail, oldest first.  It answers every recorded event for the document in order — created, recipient added, field created, sent, opened, each field inserted, each recipient completed or rejected, completion and the seal — with the actor, the timestamp and the address the request came from on each. This is the evidence record behind a signature, so it is append-only and nothing in the surface edits it. The same trail, up to completion, is printed on the sealed PDF\'s certificate page.  The id is resolved in the caller\'s OWN tenant store, so another org\'s document id is a 404.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Returns the document\'s full audit trail, oldest first.
          * @param {string} id ID is the document to act on. It is the path segment: the URL is the addressing authority, and the org it is resolved in comes from the caller\&#39;s principal, so an id belonging to another tenant is simply not found.
          * @param {*} [options] Override http request option.
@@ -174,7 +220,7 @@ export const EsignApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Returns the document — the sealed PDF once it is complete.  It answers the document\'s current PDF as base64 with a sealed flag and a filename. Before completion that is the original upload; once every signer has finished it is the SEALED artifact, with the field values rendered onto the page and a real x509 PKCS#7 digital signature applied. There is one pdfBase64 field either way, so sealed is what tells you which you are holding.  The id is resolved in the caller\'s OWN tenant store, so another org\'s document id is a 404.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Returns the document — the sealed PDF once it is complete.  It answers the document\'s current PDF as base64 with a sealed flag and a filename. Before completion that is the original upload; once every signer has finished it is the SEALED artifact: the field values rendered onto the page, a final page — the certificate of completion — listing the document, the SHA-256 of the original upload, the sender, every signer with when and from where they signed, and the audit trail with UTC timestamps, and a real x509 PKCS#7 digital signature over the whole file, that page included. There is one pdfBase64 field either way, so sealed is what tells you which you are holding.  The id is resolved in the caller\'s OWN tenant store, so another org\'s document id is a 404.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Returns the document — the sealed PDF once it is complete.
          * @param {string} id ID is the document to act on. It is the path segment: the URL is the addressing authority, and the org it is resolved in comes from the caller\&#39;s principal, so an id belonging to another tenant is simply not found.
          * @param {*} [options] Override http request option.
@@ -288,7 +334,49 @@ export const EsignApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Uploads a PDF and opens a draft ready for recipients and fields.  It answers 201 with the document in DRAFT — the state where recipients and fields may still be added, and the only state they may. The bytes go to object storage rather than into the tenant database, and the original is kept under its own key so it survives sealing untouched: a completed document can always be compared against what was uploaded. Creation is recorded on the audit trail.  This is the sender\'s surface: a validated principal is required, and the document lands in that principal\'s OWN org. Isolation is physical rather than a filter — each tenant has its own store — so another org\'s document id is simply not there. A body over 32 MiB is refused with 413.   Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Returns the sealed PDF to a signer, once the document is complete.  It answers the finished document — the field values rendered onto the page, the certificate of completion as its final page, and the PKCS#7 signature over all of it — as base64 with sealed true and a filename, to anyone the document has a signing link for. That is how a signer keeps their own signed copy without an account.  Only a COMPLETED document is served: one still out for signature, or rejected, is a 409, because what is stored is the original upload and a signer\'s token is not a way to read that again; a voided document is a 410 as it is on every signer route. The token is the whole credential and a token that does not resolve under the org segment is a 404, the same one an unknown token gets.
+         * @summary Returns the sealed PDF to a signer, once the document is complete.
+         * @param {string} org 
+         * @param {string} token 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEsignOByOrgSignByTokenDownload: async (org: string, token: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'org' is not null or undefined
+            assertParamExists('getEsignOByOrgSignByTokenDownload', 'org', org)
+            // verify required parameter 'token' is not null or undefined
+            assertParamExists('getEsignOByOrgSignByTokenDownload', 'token', token)
+            const localVarPath = `/v1/esign/o/{org}/sign/{token}/download`
+                .replace(`{${"org"}}`, encodeURIComponent(String(org)))
+                .replace(`{${"token"}}`, encodeURIComponent(String(token)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Uploads a PDF and opens a draft ready for recipients and fields.  It answers 201 with the document in DRAFT — the state where recipients and fields may still be added, and the only state they may. The bytes go to object storage rather than into the tenant database, and the original is kept under its own key so it survives sealing untouched: a completed document can always be compared against what was uploaded. Creation is recorded on the audit trail.  This is the sender\'s surface: a validated principal is required, and the document lands in that principal\'s OWN org. Isolation is physical rather than a filter — each tenant has its own store — so another org\'s document id is simply not there. A body over 32 MiB is refused with 413, and an upload that is not a readable PDF with 400 — nothing is stored for either.   Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Uploads a PDF and opens a draft ready for recipients and fields.
          * @param {EsignEsignUploadIn} esignEsignUploadIn 
          * @param {*} [options] Override http request option.
@@ -416,8 +504,8 @@ export const EsignApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Sends the document out and answers each signer\'s link.  It moves the document from DRAFT to PENDING and answers the signing tokens — one per signing recipient, with the path to hand them — which is how the links reach the people who must sign. Nothing is emailed by this call; delivering the links is the caller\'s.  It refuses to send an unsignable document: no recipients at all is a 400, and so is any signing recipient with no fields to fill, named in the error. Re-sending an already-pending document is allowed and re-issues the same links rather than restarting anything; a completed document is a 409, and an unknown one a 404. The send is recorded on the audit trail.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
-         * @summary Sends the document out and answers each signer\'s link.
+         * Sends the document out, mails each signer their link, and answers every link.  It moves the document from DRAFT to PENDING, emails each signing recipient an invitation to their signing page on the org\'s own mail provider, and answers the signing tokens — one per signing recipient — with whether each mail was delivered. Delivery is best effort: a mail that fails is reported on its recipient (delivered false, error saying why) and never undoes the send or holds back a link, so the answer always carries every link to pass on yourself.  It refuses to send an unsignable document: no recipients at all is a 400, and so is any signing recipient with no fields to fill, named in the error. Re-sending an already-pending document is allowed and re-issues the same links, mailing each signer who has not yet signed again, rather than restarting anything; a completed document is a 409, and an unknown one a 404. The send is recorded on the audit trail.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Sends the document out, mails each signer their link, and answers every link.
          * @param {string} id ID is the document to send. The URL is the addressing authority.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -454,7 +542,51 @@ export const EsignApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Finishes your signing — and seals the document if you were the last.  It marks this recipient as done and answers whether the DOCUMENT sealed with it. When every signing recipient has completed, sealing happens right here in the same call: the collected values are rendered onto the PDF, a real x509 PKCS#7 signature is applied, the sealed bytes are stored beside the untouched original, and the document moves to COMPLETED. Until then the answer is the recipient\'s own completion with the document still pending.  It refuses to complete a half-filled signature: a recipient with any unfilled field is a 400 naming how many remain. A document not out for signature is a 409, as is a recipient who has already completed, and under SEQUENTIAL order a signer out of turn is a 403. The token is the whole credential — no account, and a token that does not resolve under the org segment is a 404. Sealing and completion are one transaction, so a failure anywhere leaves the document exactly as it was.
+         * Cancels a draft or pending document and invalidates signing links.  It moves a DRAFT or PENDING document to VOIDED, prevents any pending recipient signing token from viewing, signing, completing, or rejecting the document (all signer routes fail closed with 410 Gone), records a DOCUMENT_VOIDED audit event carrying the acting caller and optional reason, and answers the updated document.  A document that is already COMPLETED, REJECTED, or VOIDED cannot be voided and is refused with 409. An unknown document (or one belonging to another org) is a 404.   Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Cancels a draft or pending document and invalidates signing links.
+         * @param {string} id 
+         * @param {EsignEsignVoidIn} esignEsignVoidIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postEsignDocumentsByIdVoid: async (id: string, esignEsignVoidIn: EsignEsignVoidIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postEsignDocumentsByIdVoid', 'id', id)
+            // verify required parameter 'esignEsignVoidIn' is not null or undefined
+            assertParamExists('postEsignDocumentsByIdVoid', 'esignEsignVoidIn', esignEsignVoidIn)
+            const localVarPath = `/v1/esign/documents/{id}/void`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(esignEsignVoidIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Finishes your signing — and seals the document if you were the last.  It marks this recipient as done and answers whether the DOCUMENT sealed with it. When every signing recipient has completed, sealing happens right here in the same call: the collected values are rendered onto the PDF, a certificate of completion is appended as its final page, a real x509 PKCS#7 signature is applied over the whole file, the sealed bytes are stored beside the untouched original, and the document moves to COMPLETED. Until then the answer is the recipient\'s own completion with the document still pending.  It refuses to complete a half-filled signature: a recipient with any unfilled field is a 400 naming how many remain. A document not out for signature is a 409, as is a recipient who has already completed, and under SEQUENTIAL order a signer out of turn is a 403. The token is the whole credential — no account, and a token that does not resolve under the org segment is a 404. Sealing and completion are one transaction, so a failure anywhere leaves the document exactly as it was.
          * @summary Finishes your signing — and seals the document if you were the last.
          * @param {string} org 
          * @param {string} token 
@@ -496,7 +628,7 @@ export const EsignApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Fills in one of your fields.  It records a value for one field and marks it inserted. A signature field takes a value with isBase64 true for drawn image bytes, or false for a typed signature; a date, name or email field falls back to today, the recipient\'s name or their email when the value is omitted; any other type requires one.  Nothing is sealed here — filling every field still leaves the document pending until the completion call. The token is the whole credential and it bounds what can be written: a field belonging to another recipient is refused with 401 even under a valid token, an unknown field is a 404, and a field already filled is a 409. A document not out for signature is a 409, as is a recipient who has already completed or rejected. Under SEQUENTIAL order a signer whose turn has not come is refused 403 until every earlier signer has signed. Each insertion is recorded on the audit trail.
+         * Fills in one of your fields.  It records a value for one field and marks it inserted. A signature field takes a drawn image — base64 with isBase64 true, or a data: URL — or a typed name; a date, name or email field falls back to today, the recipient\'s name or their email when the value is omitted; any other type requires one.  A drawn signature must be a PNG or JPEG the seal can set on the page, within 2 MiB and 4096 pixels a side, and a typed one at most 200 characters; anything else is a 400 here, at the field. A filled field is never reopened, so an image accepted now that the seal could not set would leave the document unable to complete for anyone.  Nothing is sealed here — filling every field still leaves the document pending until the completion call. The token is the whole credential and it bounds what can be written: a field belonging to another recipient is refused with 401 even under a valid token, an unknown field is a 404, and a field already filled is a 409. A document not out for signature is a 409, as is a recipient who has already completed or rejected. Under SEQUENTIAL order a signer whose turn has not come is refused 403 until every earlier signer has signed. Each insertion is recorded on the audit trail.
          * @summary Fills in one of your fields.
          * @param {string} org 
          * @param {string} token 
@@ -606,6 +738,20 @@ export const EsignApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = EsignApiAxiosParamCreator(configuration)
     return {
         /**
+         * Takes a field off a draft.  It removes one field from a document that has not been sent, so a layout can be corrected without starting over, and answers the field\'s id with removed true. It is refused with 409 once the document is out for signature — the layout was fixed when it was sent, and signers are filling these fields — and with 404 for a field the document does not have or a document the caller\'s org does not. The removal is recorded on the audit trail.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Takes a field off a draft.
+         * @param {string} id 
+         * @param {string} fieldId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteEsignDocumentsByIdFieldsByFieldid(id: string, fieldId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EsignEsignRemoval>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteEsignDocumentsByIdFieldsByFieldid(id, fieldId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EsignApi.deleteEsignDocumentsByIdFieldsByFieldid']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns your org\'s documents, newest first.  Each carries its status, recipients and field layout. The listing is capped at 200 and there is no paging, so treat it as the recent window rather than a complete export. It reads the caller\'s own tenant store, so no other org\'s documents can appear in it.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Returns your org\'s documents, newest first.
          * @param {*} [options] Override http request option.
@@ -618,7 +764,7 @@ export const EsignApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns one document with its recipients and field layout.  It answers the document, its recipients with each one\'s read and signing status, and every field with its type, page and position — the view a sender\'s UI renders, and where the field ids come from. The id is resolved in the caller\'s OWN tenant store, so another org\'s document id is a 404 rather than a refusal that would confirm it exists.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Returns one document with its recipients and field layout.  It answers the document, its recipients with each one\'s read and signing status, and every field with its type, page and position — the view a sender\'s UI renders, and where the field ids come from. While the document is PENDING each SIGNER and APPROVER also carries their signing link (signingPath, signingUrl, the same two addresses send answers), so a page that reloads can show them again without re-sending, and so without mailing anyone twice. In every other status, and on the listing, there are none. A support session reads the document without them. Reading records nothing on the audit trail. The id is resolved in the caller\'s OWN tenant store, so another org\'s document id is a 404 rather than a refusal that would confirm it exists.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Returns one document with its recipients and field layout.
          * @param {string} id ID is the document to act on. It is the path segment: the URL is the addressing authority, and the org it is resolved in comes from the caller\&#39;s principal, so an id belonging to another tenant is simply not found.
          * @param {*} [options] Override http request option.
@@ -631,7 +777,7 @@ export const EsignApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns the document\'s full audit trail, oldest first.  It answers every recorded event for the document in order — created, recipient added, field created, sent, opened, each field inserted, each recipient completed or rejected, and completion — with the actor and timestamp on each. This is the evidence record behind a signature, so it is append-only and nothing in the surface edits it.  The id is resolved in the caller\'s OWN tenant store, so another org\'s document id is a 404.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Returns the document\'s full audit trail, oldest first.  It answers every recorded event for the document in order — created, recipient added, field created, sent, opened, each field inserted, each recipient completed or rejected, completion and the seal — with the actor, the timestamp and the address the request came from on each. This is the evidence record behind a signature, so it is append-only and nothing in the surface edits it. The same trail, up to completion, is printed on the sealed PDF\'s certificate page.  The id is resolved in the caller\'s OWN tenant store, so another org\'s document id is a 404.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Returns the document\'s full audit trail, oldest first.
          * @param {string} id ID is the document to act on. It is the path segment: the URL is the addressing authority, and the org it is resolved in comes from the caller\&#39;s principal, so an id belonging to another tenant is simply not found.
          * @param {*} [options] Override http request option.
@@ -644,7 +790,7 @@ export const EsignApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns the document — the sealed PDF once it is complete.  It answers the document\'s current PDF as base64 with a sealed flag and a filename. Before completion that is the original upload; once every signer has finished it is the SEALED artifact, with the field values rendered onto the page and a real x509 PKCS#7 digital signature applied. There is one pdfBase64 field either way, so sealed is what tells you which you are holding.  The id is resolved in the caller\'s OWN tenant store, so another org\'s document id is a 404.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Returns the document — the sealed PDF once it is complete.  It answers the document\'s current PDF as base64 with a sealed flag and a filename. Before completion that is the original upload; once every signer has finished it is the SEALED artifact: the field values rendered onto the page, a final page — the certificate of completion — listing the document, the SHA-256 of the original upload, the sender, every signer with when and from where they signed, and the audit trail with UTC timestamps, and a real x509 PKCS#7 digital signature over the whole file, that page included. There is one pdfBase64 field either way, so sealed is what tells you which you are holding.  The id is resolved in the caller\'s OWN tenant store, so another org\'s document id is a 404.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Returns the document — the sealed PDF once it is complete.
          * @param {string} id ID is the document to act on. It is the path segment: the URL is the addressing authority, and the org it is resolved in comes from the caller\&#39;s principal, so an id belonging to another tenant is simply not found.
          * @param {*} [options] Override http request option.
@@ -683,7 +829,21 @@ export const EsignApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Uploads a PDF and opens a draft ready for recipients and fields.  It answers 201 with the document in DRAFT — the state where recipients and fields may still be added, and the only state they may. The bytes go to object storage rather than into the tenant database, and the original is kept under its own key so it survives sealing untouched: a completed document can always be compared against what was uploaded. Creation is recorded on the audit trail.  This is the sender\'s surface: a validated principal is required, and the document lands in that principal\'s OWN org. Isolation is physical rather than a filter — each tenant has its own store — so another org\'s document id is simply not there. A body over 32 MiB is refused with 413.   Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Returns the sealed PDF to a signer, once the document is complete.  It answers the finished document — the field values rendered onto the page, the certificate of completion as its final page, and the PKCS#7 signature over all of it — as base64 with sealed true and a filename, to anyone the document has a signing link for. That is how a signer keeps their own signed copy without an account.  Only a COMPLETED document is served: one still out for signature, or rejected, is a 409, because what is stored is the original upload and a signer\'s token is not a way to read that again; a voided document is a 410 as it is on every signer route. The token is the whole credential and a token that does not resolve under the org segment is a 404, the same one an unknown token gets.
+         * @summary Returns the sealed PDF to a signer, once the document is complete.
+         * @param {string} org 
+         * @param {string} token 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getEsignOByOrgSignByTokenDownload(org: string, token: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EsignEsignPDF>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEsignOByOrgSignByTokenDownload(org, token, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EsignApi.getEsignOByOrgSignByTokenDownload']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Uploads a PDF and opens a draft ready for recipients and fields.  It answers 201 with the document in DRAFT — the state where recipients and fields may still be added, and the only state they may. The bytes go to object storage rather than into the tenant database, and the original is kept under its own key so it survives sealing untouched: a completed document can always be compared against what was uploaded. Creation is recorded on the audit trail.  This is the sender\'s surface: a validated principal is required, and the document lands in that principal\'s OWN org. Isolation is physical rather than a filter — each tenant has its own store — so another org\'s document id is simply not there. A body over 32 MiB is refused with 413, and an upload that is not a readable PDF with 400 — nothing is stored for either.   Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Uploads a PDF and opens a draft ready for recipients and fields.
          * @param {EsignEsignUploadIn} esignEsignUploadIn 
          * @param {*} [options] Override http request option.
@@ -724,8 +884,8 @@ export const EsignApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Sends the document out and answers each signer\'s link.  It moves the document from DRAFT to PENDING and answers the signing tokens — one per signing recipient, with the path to hand them — which is how the links reach the people who must sign. Nothing is emailed by this call; delivering the links is the caller\'s.  It refuses to send an unsignable document: no recipients at all is a 400, and so is any signing recipient with no fields to fill, named in the error. Re-sending an already-pending document is allowed and re-issues the same links rather than restarting anything; a completed document is a 409, and an unknown one a 404. The send is recorded on the audit trail.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
-         * @summary Sends the document out and answers each signer\'s link.
+         * Sends the document out, mails each signer their link, and answers every link.  It moves the document from DRAFT to PENDING, emails each signing recipient an invitation to their signing page on the org\'s own mail provider, and answers the signing tokens — one per signing recipient — with whether each mail was delivered. Delivery is best effort: a mail that fails is reported on its recipient (delivered false, error saying why) and never undoes the send or holds back a link, so the answer always carries every link to pass on yourself.  It refuses to send an unsignable document: no recipients at all is a 400, and so is any signing recipient with no fields to fill, named in the error. Re-sending an already-pending document is allowed and re-issues the same links, mailing each signer who has not yet signed again, rather than restarting anything; a completed document is a 409, and an unknown one a 404. The send is recorded on the audit trail.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Sends the document out, mails each signer their link, and answers every link.
          * @param {string} id ID is the document to send. The URL is the addressing authority.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -737,7 +897,21 @@ export const EsignApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Finishes your signing — and seals the document if you were the last.  It marks this recipient as done and answers whether the DOCUMENT sealed with it. When every signing recipient has completed, sealing happens right here in the same call: the collected values are rendered onto the PDF, a real x509 PKCS#7 signature is applied, the sealed bytes are stored beside the untouched original, and the document moves to COMPLETED. Until then the answer is the recipient\'s own completion with the document still pending.  It refuses to complete a half-filled signature: a recipient with any unfilled field is a 400 naming how many remain. A document not out for signature is a 409, as is a recipient who has already completed, and under SEQUENTIAL order a signer out of turn is a 403. The token is the whole credential — no account, and a token that does not resolve under the org segment is a 404. Sealing and completion are one transaction, so a failure anywhere leaves the document exactly as it was.
+         * Cancels a draft or pending document and invalidates signing links.  It moves a DRAFT or PENDING document to VOIDED, prevents any pending recipient signing token from viewing, signing, completing, or rejecting the document (all signer routes fail closed with 410 Gone), records a DOCUMENT_VOIDED audit event carrying the acting caller and optional reason, and answers the updated document.  A document that is already COMPLETED, REJECTED, or VOIDED cannot be voided and is refused with 409. An unknown document (or one belonging to another org) is a 404.   Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Cancels a draft or pending document and invalidates signing links.
+         * @param {string} id 
+         * @param {EsignEsignVoidIn} esignEsignVoidIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postEsignDocumentsByIdVoid(id: string, esignEsignVoidIn: EsignEsignVoidIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EsignEsignDocument>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postEsignDocumentsByIdVoid(id, esignEsignVoidIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EsignApi.postEsignDocumentsByIdVoid']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Finishes your signing — and seals the document if you were the last.  It marks this recipient as done and answers whether the DOCUMENT sealed with it. When every signing recipient has completed, sealing happens right here in the same call: the collected values are rendered onto the PDF, a certificate of completion is appended as its final page, a real x509 PKCS#7 signature is applied over the whole file, the sealed bytes are stored beside the untouched original, and the document moves to COMPLETED. Until then the answer is the recipient\'s own completion with the document still pending.  It refuses to complete a half-filled signature: a recipient with any unfilled field is a 400 naming how many remain. A document not out for signature is a 409, as is a recipient who has already completed, and under SEQUENTIAL order a signer out of turn is a 403. The token is the whole credential — no account, and a token that does not resolve under the org segment is a 404. Sealing and completion are one transaction, so a failure anywhere leaves the document exactly as it was.
          * @summary Finishes your signing — and seals the document if you were the last.
          * @param {string} org 
          * @param {string} token 
@@ -751,7 +925,7 @@ export const EsignApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Fills in one of your fields.  It records a value for one field and marks it inserted. A signature field takes a value with isBase64 true for drawn image bytes, or false for a typed signature; a date, name or email field falls back to today, the recipient\'s name or their email when the value is omitted; any other type requires one.  Nothing is sealed here — filling every field still leaves the document pending until the completion call. The token is the whole credential and it bounds what can be written: a field belonging to another recipient is refused with 401 even under a valid token, an unknown field is a 404, and a field already filled is a 409. A document not out for signature is a 409, as is a recipient who has already completed or rejected. Under SEQUENTIAL order a signer whose turn has not come is refused 403 until every earlier signer has signed. Each insertion is recorded on the audit trail.
+         * Fills in one of your fields.  It records a value for one field and marks it inserted. A signature field takes a drawn image — base64 with isBase64 true, or a data: URL — or a typed name; a date, name or email field falls back to today, the recipient\'s name or their email when the value is omitted; any other type requires one.  A drawn signature must be a PNG or JPEG the seal can set on the page, within 2 MiB and 4096 pixels a side, and a typed one at most 200 characters; anything else is a 400 here, at the field. A filled field is never reopened, so an image accepted now that the seal could not set would leave the document unable to complete for anyone.  Nothing is sealed here — filling every field still leaves the document pending until the completion call. The token is the whole credential and it bounds what can be written: a field belonging to another recipient is refused with 401 even under a valid token, an unknown field is a 404, and a field already filled is a 409. A document not out for signature is a 409, as is a recipient who has already completed or rejected. Under SEQUENTIAL order a signer whose turn has not come is refused 403 until every earlier signer has signed. Each insertion is recorded on the audit trail.
          * @summary Fills in one of your fields.
          * @param {string} org 
          * @param {string} token 
@@ -792,6 +966,16 @@ export const EsignApiFactory = function (configuration?: Configuration, basePath
     const localVarFp = EsignApiFp(configuration)
     return {
         /**
+         * Takes a field off a draft.  It removes one field from a document that has not been sent, so a layout can be corrected without starting over, and answers the field\'s id with removed true. It is refused with 409 once the document is out for signature — the layout was fixed when it was sent, and signers are filling these fields — and with 404 for a field the document does not have or a document the caller\'s org does not. The removal is recorded on the audit trail.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Takes a field off a draft.
+         * @param {EsignApiDeleteEsignDocumentsByIdFieldsByFieldidRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteEsignDocumentsByIdFieldsByFieldid(requestParameters: EsignApiDeleteEsignDocumentsByIdFieldsByFieldidRequest, options?: RawAxiosRequestConfig): AxiosPromise<EsignEsignRemoval> {
+            return localVarFp.deleteEsignDocumentsByIdFieldsByFieldid(requestParameters.id, requestParameters.fieldId, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns your org\'s documents, newest first.  Each carries its status, recipients and field layout. The listing is capped at 200 and there is no paging, so treat it as the recent window rather than a complete export. It reads the caller\'s own tenant store, so no other org\'s documents can appear in it.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Returns your org\'s documents, newest first.
          * @param {*} [options] Override http request option.
@@ -801,7 +985,7 @@ export const EsignApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.getEsignDocuments(options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns one document with its recipients and field layout.  It answers the document, its recipients with each one\'s read and signing status, and every field with its type, page and position — the view a sender\'s UI renders, and where the field ids come from. The id is resolved in the caller\'s OWN tenant store, so another org\'s document id is a 404 rather than a refusal that would confirm it exists.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Returns one document with its recipients and field layout.  It answers the document, its recipients with each one\'s read and signing status, and every field with its type, page and position — the view a sender\'s UI renders, and where the field ids come from. While the document is PENDING each SIGNER and APPROVER also carries their signing link (signingPath, signingUrl, the same two addresses send answers), so a page that reloads can show them again without re-sending, and so without mailing anyone twice. In every other status, and on the listing, there are none. A support session reads the document without them. Reading records nothing on the audit trail. The id is resolved in the caller\'s OWN tenant store, so another org\'s document id is a 404 rather than a refusal that would confirm it exists.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Returns one document with its recipients and field layout.
          * @param {EsignApiGetEsignDocumentsByIdRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -811,7 +995,7 @@ export const EsignApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.getEsignDocumentsById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns the document\'s full audit trail, oldest first.  It answers every recorded event for the document in order — created, recipient added, field created, sent, opened, each field inserted, each recipient completed or rejected, and completion — with the actor and timestamp on each. This is the evidence record behind a signature, so it is append-only and nothing in the surface edits it.  The id is resolved in the caller\'s OWN tenant store, so another org\'s document id is a 404.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Returns the document\'s full audit trail, oldest first.  It answers every recorded event for the document in order — created, recipient added, field created, sent, opened, each field inserted, each recipient completed or rejected, completion and the seal — with the actor, the timestamp and the address the request came from on each. This is the evidence record behind a signature, so it is append-only and nothing in the surface edits it. The same trail, up to completion, is printed on the sealed PDF\'s certificate page.  The id is resolved in the caller\'s OWN tenant store, so another org\'s document id is a 404.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Returns the document\'s full audit trail, oldest first.
          * @param {EsignApiGetEsignDocumentsByIdAuditRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -821,7 +1005,7 @@ export const EsignApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.getEsignDocumentsByIdAudit(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns the document — the sealed PDF once it is complete.  It answers the document\'s current PDF as base64 with a sealed flag and a filename. Before completion that is the original upload; once every signer has finished it is the SEALED artifact, with the field values rendered onto the page and a real x509 PKCS#7 digital signature applied. There is one pdfBase64 field either way, so sealed is what tells you which you are holding.  The id is resolved in the caller\'s OWN tenant store, so another org\'s document id is a 404.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Returns the document — the sealed PDF once it is complete.  It answers the document\'s current PDF as base64 with a sealed flag and a filename. Before completion that is the original upload; once every signer has finished it is the SEALED artifact: the field values rendered onto the page, a final page — the certificate of completion — listing the document, the SHA-256 of the original upload, the sender, every signer with when and from where they signed, and the audit trail with UTC timestamps, and a real x509 PKCS#7 digital signature over the whole file, that page included. There is one pdfBase64 field either way, so sealed is what tells you which you are holding.  The id is resolved in the caller\'s OWN tenant store, so another org\'s document id is a 404.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Returns the document — the sealed PDF once it is complete.
          * @param {EsignApiGetEsignDocumentsByIdDownloadRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -850,7 +1034,17 @@ export const EsignApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.getEsignOByOrgSignByToken(requestParameters.org, requestParameters.token, options).then((request) => request(axios, basePath));
         },
         /**
-         * Uploads a PDF and opens a draft ready for recipients and fields.  It answers 201 with the document in DRAFT — the state where recipients and fields may still be added, and the only state they may. The bytes go to object storage rather than into the tenant database, and the original is kept under its own key so it survives sealing untouched: a completed document can always be compared against what was uploaded. Creation is recorded on the audit trail.  This is the sender\'s surface: a validated principal is required, and the document lands in that principal\'s OWN org. Isolation is physical rather than a filter — each tenant has its own store — so another org\'s document id is simply not there. A body over 32 MiB is refused with 413.   Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Returns the sealed PDF to a signer, once the document is complete.  It answers the finished document — the field values rendered onto the page, the certificate of completion as its final page, and the PKCS#7 signature over all of it — as base64 with sealed true and a filename, to anyone the document has a signing link for. That is how a signer keeps their own signed copy without an account.  Only a COMPLETED document is served: one still out for signature, or rejected, is a 409, because what is stored is the original upload and a signer\'s token is not a way to read that again; a voided document is a 410 as it is on every signer route. The token is the whole credential and a token that does not resolve under the org segment is a 404, the same one an unknown token gets.
+         * @summary Returns the sealed PDF to a signer, once the document is complete.
+         * @param {EsignApiGetEsignOByOrgSignByTokenDownloadRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEsignOByOrgSignByTokenDownload(requestParameters: EsignApiGetEsignOByOrgSignByTokenDownloadRequest, options?: RawAxiosRequestConfig): AxiosPromise<EsignEsignPDF> {
+            return localVarFp.getEsignOByOrgSignByTokenDownload(requestParameters.org, requestParameters.token, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Uploads a PDF and opens a draft ready for recipients and fields.  It answers 201 with the document in DRAFT — the state where recipients and fields may still be added, and the only state they may. The bytes go to object storage rather than into the tenant database, and the original is kept under its own key so it survives sealing untouched: a completed document can always be compared against what was uploaded. Creation is recorded on the audit trail.  This is the sender\'s surface: a validated principal is required, and the document lands in that principal\'s OWN org. Isolation is physical rather than a filter — each tenant has its own store — so another org\'s document id is simply not there. A body over 32 MiB is refused with 413, and an upload that is not a readable PDF with 400 — nothing is stored for either.   Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Uploads a PDF and opens a draft ready for recipients and fields.
          * @param {EsignApiPostEsignDocumentsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -880,8 +1074,8 @@ export const EsignApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.postEsignDocumentsByIdRecipients(requestParameters.id, requestParameters.esignEsignRecipientIn, options).then((request) => request(axios, basePath));
         },
         /**
-         * Sends the document out and answers each signer\'s link.  It moves the document from DRAFT to PENDING and answers the signing tokens — one per signing recipient, with the path to hand them — which is how the links reach the people who must sign. Nothing is emailed by this call; delivering the links is the caller\'s.  It refuses to send an unsignable document: no recipients at all is a 400, and so is any signing recipient with no fields to fill, named in the error. Re-sending an already-pending document is allowed and re-issues the same links rather than restarting anything; a completed document is a 409, and an unknown one a 404. The send is recorded on the audit trail.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
-         * @summary Sends the document out and answers each signer\'s link.
+         * Sends the document out, mails each signer their link, and answers every link.  It moves the document from DRAFT to PENDING, emails each signing recipient an invitation to their signing page on the org\'s own mail provider, and answers the signing tokens — one per signing recipient — with whether each mail was delivered. Delivery is best effort: a mail that fails is reported on its recipient (delivered false, error saying why) and never undoes the send or holds back a link, so the answer always carries every link to pass on yourself.  It refuses to send an unsignable document: no recipients at all is a 400, and so is any signing recipient with no fields to fill, named in the error. Re-sending an already-pending document is allowed and re-issues the same links, mailing each signer who has not yet signed again, rather than restarting anything; a completed document is a 409, and an unknown one a 404. The send is recorded on the audit trail.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Sends the document out, mails each signer their link, and answers every link.
          * @param {EsignApiPostEsignDocumentsByIdSendRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -890,7 +1084,17 @@ export const EsignApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.postEsignDocumentsByIdSend(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Finishes your signing — and seals the document if you were the last.  It marks this recipient as done and answers whether the DOCUMENT sealed with it. When every signing recipient has completed, sealing happens right here in the same call: the collected values are rendered onto the PDF, a real x509 PKCS#7 signature is applied, the sealed bytes are stored beside the untouched original, and the document moves to COMPLETED. Until then the answer is the recipient\'s own completion with the document still pending.  It refuses to complete a half-filled signature: a recipient with any unfilled field is a 400 naming how many remain. A document not out for signature is a 409, as is a recipient who has already completed, and under SEQUENTIAL order a signer out of turn is a 403. The token is the whole credential — no account, and a token that does not resolve under the org segment is a 404. Sealing and completion are one transaction, so a failure anywhere leaves the document exactly as it was.
+         * Cancels a draft or pending document and invalidates signing links.  It moves a DRAFT or PENDING document to VOIDED, prevents any pending recipient signing token from viewing, signing, completing, or rejecting the document (all signer routes fail closed with 410 Gone), records a DOCUMENT_VOIDED audit event carrying the acting caller and optional reason, and answers the updated document.  A document that is already COMPLETED, REJECTED, or VOIDED cannot be voided and is refused with 409. An unknown document (or one belonging to another org) is a 404.   Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Cancels a draft or pending document and invalidates signing links.
+         * @param {EsignApiPostEsignDocumentsByIdVoidRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postEsignDocumentsByIdVoid(requestParameters: EsignApiPostEsignDocumentsByIdVoidRequest, options?: RawAxiosRequestConfig): AxiosPromise<EsignEsignDocument> {
+            return localVarFp.postEsignDocumentsByIdVoid(requestParameters.id, requestParameters.esignEsignVoidIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Finishes your signing — and seals the document if you were the last.  It marks this recipient as done and answers whether the DOCUMENT sealed with it. When every signing recipient has completed, sealing happens right here in the same call: the collected values are rendered onto the PDF, a certificate of completion is appended as its final page, a real x509 PKCS#7 signature is applied over the whole file, the sealed bytes are stored beside the untouched original, and the document moves to COMPLETED. Until then the answer is the recipient\'s own completion with the document still pending.  It refuses to complete a half-filled signature: a recipient with any unfilled field is a 400 naming how many remain. A document not out for signature is a 409, as is a recipient who has already completed, and under SEQUENTIAL order a signer out of turn is a 403. The token is the whole credential — no account, and a token that does not resolve under the org segment is a 404. Sealing and completion are one transaction, so a failure anywhere leaves the document exactly as it was.
          * @summary Finishes your signing — and seals the document if you were the last.
          * @param {EsignApiPostEsignOByOrgSignByTokenCompleteRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -900,7 +1104,7 @@ export const EsignApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.postEsignOByOrgSignByTokenComplete(requestParameters.org, requestParameters.token, options).then((request) => request(axios, basePath));
         },
         /**
-         * Fills in one of your fields.  It records a value for one field and marks it inserted. A signature field takes a value with isBase64 true for drawn image bytes, or false for a typed signature; a date, name or email field falls back to today, the recipient\'s name or their email when the value is omitted; any other type requires one.  Nothing is sealed here — filling every field still leaves the document pending until the completion call. The token is the whole credential and it bounds what can be written: a field belonging to another recipient is refused with 401 even under a valid token, an unknown field is a 404, and a field already filled is a 409. A document not out for signature is a 409, as is a recipient who has already completed or rejected. Under SEQUENTIAL order a signer whose turn has not come is refused 403 until every earlier signer has signed. Each insertion is recorded on the audit trail.
+         * Fills in one of your fields.  It records a value for one field and marks it inserted. A signature field takes a drawn image — base64 with isBase64 true, or a data: URL — or a typed name; a date, name or email field falls back to today, the recipient\'s name or their email when the value is omitted; any other type requires one.  A drawn signature must be a PNG or JPEG the seal can set on the page, within 2 MiB and 4096 pixels a side, and a typed one at most 200 characters; anything else is a 400 here, at the field. A filled field is never reopened, so an image accepted now that the seal could not set would leave the document unable to complete for anyone.  Nothing is sealed here — filling every field still leaves the document pending until the completion call. The token is the whole credential and it bounds what can be written: a field belonging to another recipient is refused with 401 even under a valid token, an unknown field is a 404, and a field already filled is a 409. A document not out for signature is a 409, as is a recipient who has already completed or rejected. Under SEQUENTIAL order a signer whose turn has not come is refused 403 until every earlier signer has signed. Each insertion is recorded on the audit trail.
          * @summary Fills in one of your fields.
          * @param {EsignApiPostEsignOByOrgSignByTokenFieldsByFieldidRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -921,6 +1125,27 @@ export const EsignApiFactory = function (configuration?: Configuration, basePath
         },
     };
 };
+
+/**
+ * Request parameters for deleteEsignDocumentsByIdFieldsByFieldid operation in EsignApi.
+ * @export
+ * @interface EsignApiDeleteEsignDocumentsByIdFieldsByFieldidRequest
+ */
+export interface EsignApiDeleteEsignDocumentsByIdFieldsByFieldidRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof EsignApiDeleteEsignDocumentsByIdFieldsByFieldid
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof EsignApiDeleteEsignDocumentsByIdFieldsByFieldid
+     */
+    readonly fieldId: string
+}
 
 /**
  * Request parameters for getEsignDocumentsById operation in EsignApi.
@@ -981,6 +1206,27 @@ export interface EsignApiGetEsignOByOrgSignByTokenRequest {
      * 
      * @type {string}
      * @memberof EsignApiGetEsignOByOrgSignByToken
+     */
+    readonly token: string
+}
+
+/**
+ * Request parameters for getEsignOByOrgSignByTokenDownload operation in EsignApi.
+ * @export
+ * @interface EsignApiGetEsignOByOrgSignByTokenDownloadRequest
+ */
+export interface EsignApiGetEsignOByOrgSignByTokenDownloadRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof EsignApiGetEsignOByOrgSignByTokenDownload
+     */
+    readonly org: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof EsignApiGetEsignOByOrgSignByTokenDownload
      */
     readonly token: string
 }
@@ -1053,6 +1299,27 @@ export interface EsignApiPostEsignDocumentsByIdSendRequest {
      * @memberof EsignApiPostEsignDocumentsByIdSend
      */
     readonly id: string
+}
+
+/**
+ * Request parameters for postEsignDocumentsByIdVoid operation in EsignApi.
+ * @export
+ * @interface EsignApiPostEsignDocumentsByIdVoidRequest
+ */
+export interface EsignApiPostEsignDocumentsByIdVoidRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof EsignApiPostEsignDocumentsByIdVoid
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {EsignEsignVoidIn}
+     * @memberof EsignApiPostEsignDocumentsByIdVoid
+     */
+    readonly esignEsignVoidIn: EsignEsignVoidIn
 }
 
 /**
@@ -1147,6 +1414,18 @@ export interface EsignApiPostEsignOByOrgSignByTokenRejectRequest {
  */
 export class EsignApi extends BaseAPI {
     /**
+     * Takes a field off a draft.  It removes one field from a document that has not been sent, so a layout can be corrected without starting over, and answers the field\'s id with removed true. It is refused with 409 once the document is out for signature — the layout was fixed when it was sent, and signers are filling these fields — and with 404 for a field the document does not have or a document the caller\'s org does not. The removal is recorded on the audit trail.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+     * @summary Takes a field off a draft.
+     * @param {EsignApiDeleteEsignDocumentsByIdFieldsByFieldidRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EsignApi
+     */
+    public deleteEsignDocumentsByIdFieldsByFieldid(requestParameters: EsignApiDeleteEsignDocumentsByIdFieldsByFieldidRequest, options?: RawAxiosRequestConfig) {
+        return EsignApiFp(this.configuration).deleteEsignDocumentsByIdFieldsByFieldid(requestParameters.id, requestParameters.fieldId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns your org\'s documents, newest first.  Each carries its status, recipients and field layout. The listing is capped at 200 and there is no paging, so treat it as the recent window rather than a complete export. It reads the caller\'s own tenant store, so no other org\'s documents can appear in it.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
      * @summary Returns your org\'s documents, newest first.
      * @param {*} [options] Override http request option.
@@ -1158,7 +1437,7 @@ export class EsignApi extends BaseAPI {
     }
 
     /**
-     * Returns one document with its recipients and field layout.  It answers the document, its recipients with each one\'s read and signing status, and every field with its type, page and position — the view a sender\'s UI renders, and where the field ids come from. The id is resolved in the caller\'s OWN tenant store, so another org\'s document id is a 404 rather than a refusal that would confirm it exists.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+     * Returns one document with its recipients and field layout.  It answers the document, its recipients with each one\'s read and signing status, and every field with its type, page and position — the view a sender\'s UI renders, and where the field ids come from. While the document is PENDING each SIGNER and APPROVER also carries their signing link (signingPath, signingUrl, the same two addresses send answers), so a page that reloads can show them again without re-sending, and so without mailing anyone twice. In every other status, and on the listing, there are none. A support session reads the document without them. Reading records nothing on the audit trail. The id is resolved in the caller\'s OWN tenant store, so another org\'s document id is a 404 rather than a refusal that would confirm it exists.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
      * @summary Returns one document with its recipients and field layout.
      * @param {EsignApiGetEsignDocumentsByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1170,7 +1449,7 @@ export class EsignApi extends BaseAPI {
     }
 
     /**
-     * Returns the document\'s full audit trail, oldest first.  It answers every recorded event for the document in order — created, recipient added, field created, sent, opened, each field inserted, each recipient completed or rejected, and completion — with the actor and timestamp on each. This is the evidence record behind a signature, so it is append-only and nothing in the surface edits it.  The id is resolved in the caller\'s OWN tenant store, so another org\'s document id is a 404.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+     * Returns the document\'s full audit trail, oldest first.  It answers every recorded event for the document in order — created, recipient added, field created, sent, opened, each field inserted, each recipient completed or rejected, completion and the seal — with the actor, the timestamp and the address the request came from on each. This is the evidence record behind a signature, so it is append-only and nothing in the surface edits it. The same trail, up to completion, is printed on the sealed PDF\'s certificate page.  The id is resolved in the caller\'s OWN tenant store, so another org\'s document id is a 404.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
      * @summary Returns the document\'s full audit trail, oldest first.
      * @param {EsignApiGetEsignDocumentsByIdAuditRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1182,7 +1461,7 @@ export class EsignApi extends BaseAPI {
     }
 
     /**
-     * Returns the document — the sealed PDF once it is complete.  It answers the document\'s current PDF as base64 with a sealed flag and a filename. Before completion that is the original upload; once every signer has finished it is the SEALED artifact, with the field values rendered onto the page and a real x509 PKCS#7 digital signature applied. There is one pdfBase64 field either way, so sealed is what tells you which you are holding.  The id is resolved in the caller\'s OWN tenant store, so another org\'s document id is a 404.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+     * Returns the document — the sealed PDF once it is complete.  It answers the document\'s current PDF as base64 with a sealed flag and a filename. Before completion that is the original upload; once every signer has finished it is the SEALED artifact: the field values rendered onto the page, a final page — the certificate of completion — listing the document, the SHA-256 of the original upload, the sender, every signer with when and from where they signed, and the audit trail with UTC timestamps, and a real x509 PKCS#7 digital signature over the whole file, that page included. There is one pdfBase64 field either way, so sealed is what tells you which you are holding.  The id is resolved in the caller\'s OWN tenant store, so another org\'s document id is a 404.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
      * @summary Returns the document — the sealed PDF once it is complete.
      * @param {EsignApiGetEsignDocumentsByIdDownloadRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1217,7 +1496,19 @@ export class EsignApi extends BaseAPI {
     }
 
     /**
-     * Uploads a PDF and opens a draft ready for recipients and fields.  It answers 201 with the document in DRAFT — the state where recipients and fields may still be added, and the only state they may. The bytes go to object storage rather than into the tenant database, and the original is kept under its own key so it survives sealing untouched: a completed document can always be compared against what was uploaded. Creation is recorded on the audit trail.  This is the sender\'s surface: a validated principal is required, and the document lands in that principal\'s OWN org. Isolation is physical rather than a filter — each tenant has its own store — so another org\'s document id is simply not there. A body over 32 MiB is refused with 413.   Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+     * Returns the sealed PDF to a signer, once the document is complete.  It answers the finished document — the field values rendered onto the page, the certificate of completion as its final page, and the PKCS#7 signature over all of it — as base64 with sealed true and a filename, to anyone the document has a signing link for. That is how a signer keeps their own signed copy without an account.  Only a COMPLETED document is served: one still out for signature, or rejected, is a 409, because what is stored is the original upload and a signer\'s token is not a way to read that again; a voided document is a 410 as it is on every signer route. The token is the whole credential and a token that does not resolve under the org segment is a 404, the same one an unknown token gets.
+     * @summary Returns the sealed PDF to a signer, once the document is complete.
+     * @param {EsignApiGetEsignOByOrgSignByTokenDownloadRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EsignApi
+     */
+    public getEsignOByOrgSignByTokenDownload(requestParameters: EsignApiGetEsignOByOrgSignByTokenDownloadRequest, options?: RawAxiosRequestConfig) {
+        return EsignApiFp(this.configuration).getEsignOByOrgSignByTokenDownload(requestParameters.org, requestParameters.token, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Uploads a PDF and opens a draft ready for recipients and fields.  It answers 201 with the document in DRAFT — the state where recipients and fields may still be added, and the only state they may. The bytes go to object storage rather than into the tenant database, and the original is kept under its own key so it survives sealing untouched: a completed document can always be compared against what was uploaded. Creation is recorded on the audit trail.  This is the sender\'s surface: a validated principal is required, and the document lands in that principal\'s OWN org. Isolation is physical rather than a filter — each tenant has its own store — so another org\'s document id is simply not there. A body over 32 MiB is refused with 413, and an upload that is not a readable PDF with 400 — nothing is stored for either.   Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
      * @summary Uploads a PDF and opens a draft ready for recipients and fields.
      * @param {EsignApiPostEsignDocumentsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1253,8 +1544,8 @@ export class EsignApi extends BaseAPI {
     }
 
     /**
-     * Sends the document out and answers each signer\'s link.  It moves the document from DRAFT to PENDING and answers the signing tokens — one per signing recipient, with the path to hand them — which is how the links reach the people who must sign. Nothing is emailed by this call; delivering the links is the caller\'s.  It refuses to send an unsignable document: no recipients at all is a 400, and so is any signing recipient with no fields to fill, named in the error. Re-sending an already-pending document is allowed and re-issues the same links rather than restarting anything; a completed document is a 409, and an unknown one a 404. The send is recorded on the audit trail.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
-     * @summary Sends the document out and answers each signer\'s link.
+     * Sends the document out, mails each signer their link, and answers every link.  It moves the document from DRAFT to PENDING, emails each signing recipient an invitation to their signing page on the org\'s own mail provider, and answers the signing tokens — one per signing recipient — with whether each mail was delivered. Delivery is best effort: a mail that fails is reported on its recipient (delivered false, error saying why) and never undoes the send or holds back a link, so the answer always carries every link to pass on yourself.  It refuses to send an unsignable document: no recipients at all is a 400, and so is any signing recipient with no fields to fill, named in the error. Re-sending an already-pending document is allowed and re-issues the same links, mailing each signer who has not yet signed again, rather than restarting anything; a completed document is a 409, and an unknown one a 404. The send is recorded on the audit trail.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+     * @summary Sends the document out, mails each signer their link, and answers every link.
      * @param {EsignApiPostEsignDocumentsByIdSendRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1265,7 +1556,19 @@ export class EsignApi extends BaseAPI {
     }
 
     /**
-     * Finishes your signing — and seals the document if you were the last.  It marks this recipient as done and answers whether the DOCUMENT sealed with it. When every signing recipient has completed, sealing happens right here in the same call: the collected values are rendered onto the PDF, a real x509 PKCS#7 signature is applied, the sealed bytes are stored beside the untouched original, and the document moves to COMPLETED. Until then the answer is the recipient\'s own completion with the document still pending.  It refuses to complete a half-filled signature: a recipient with any unfilled field is a 400 naming how many remain. A document not out for signature is a 409, as is a recipient who has already completed, and under SEQUENTIAL order a signer out of turn is a 403. The token is the whole credential — no account, and a token that does not resolve under the org segment is a 404. Sealing and completion are one transaction, so a failure anywhere leaves the document exactly as it was.
+     * Cancels a draft or pending document and invalidates signing links.  It moves a DRAFT or PENDING document to VOIDED, prevents any pending recipient signing token from viewing, signing, completing, or rejecting the document (all signer routes fail closed with 410 Gone), records a DOCUMENT_VOIDED audit event carrying the acting caller and optional reason, and answers the updated document.  A document that is already COMPLETED, REJECTED, or VOIDED cannot be voided and is refused with 409. An unknown document (or one belonging to another org) is a 404.   Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+     * @summary Cancels a draft or pending document and invalidates signing links.
+     * @param {EsignApiPostEsignDocumentsByIdVoidRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EsignApi
+     */
+    public postEsignDocumentsByIdVoid(requestParameters: EsignApiPostEsignDocumentsByIdVoidRequest, options?: RawAxiosRequestConfig) {
+        return EsignApiFp(this.configuration).postEsignDocumentsByIdVoid(requestParameters.id, requestParameters.esignEsignVoidIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Finishes your signing — and seals the document if you were the last.  It marks this recipient as done and answers whether the DOCUMENT sealed with it. When every signing recipient has completed, sealing happens right here in the same call: the collected values are rendered onto the PDF, a certificate of completion is appended as its final page, a real x509 PKCS#7 signature is applied over the whole file, the sealed bytes are stored beside the untouched original, and the document moves to COMPLETED. Until then the answer is the recipient\'s own completion with the document still pending.  It refuses to complete a half-filled signature: a recipient with any unfilled field is a 400 naming how many remain. A document not out for signature is a 409, as is a recipient who has already completed, and under SEQUENTIAL order a signer out of turn is a 403. The token is the whole credential — no account, and a token that does not resolve under the org segment is a 404. Sealing and completion are one transaction, so a failure anywhere leaves the document exactly as it was.
      * @summary Finishes your signing — and seals the document if you were the last.
      * @param {EsignApiPostEsignOByOrgSignByTokenCompleteRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1277,7 +1580,7 @@ export class EsignApi extends BaseAPI {
     }
 
     /**
-     * Fills in one of your fields.  It records a value for one field and marks it inserted. A signature field takes a value with isBase64 true for drawn image bytes, or false for a typed signature; a date, name or email field falls back to today, the recipient\'s name or their email when the value is omitted; any other type requires one.  Nothing is sealed here — filling every field still leaves the document pending until the completion call. The token is the whole credential and it bounds what can be written: a field belonging to another recipient is refused with 401 even under a valid token, an unknown field is a 404, and a field already filled is a 409. A document not out for signature is a 409, as is a recipient who has already completed or rejected. Under SEQUENTIAL order a signer whose turn has not come is refused 403 until every earlier signer has signed. Each insertion is recorded on the audit trail.
+     * Fills in one of your fields.  It records a value for one field and marks it inserted. A signature field takes a drawn image — base64 with isBase64 true, or a data: URL — or a typed name; a date, name or email field falls back to today, the recipient\'s name or their email when the value is omitted; any other type requires one.  A drawn signature must be a PNG or JPEG the seal can set on the page, within 2 MiB and 4096 pixels a side, and a typed one at most 200 characters; anything else is a 400 here, at the field. A filled field is never reopened, so an image accepted now that the seal could not set would leave the document unable to complete for anyone.  Nothing is sealed here — filling every field still leaves the document pending until the completion call. The token is the whole credential and it bounds what can be written: a field belonging to another recipient is refused with 401 even under a valid token, an unknown field is a 404, and a field already filled is a 409. A document not out for signature is a 409, as is a recipient who has already completed or rejected. Under SEQUENTIAL order a signer whose turn has not come is refused 403 until every earlier signer has signed. Each insertion is recorded on the audit trail.
      * @summary Fills in one of your fields.
      * @param {EsignApiPostEsignOByOrgSignByTokenFieldsByFieldidRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.

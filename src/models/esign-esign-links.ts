@@ -30,7 +30,7 @@ export interface EsignEsignLinks {
      */
     'id'?: string;
     /**
-     * Recipients is one link per signing recipient. Nothing is emailed by this call; delivering the links is the caller\'s.
+     * Recipients is one link per signing recipient, each with whether its invitation email was delivered.
      * @type {Array<EsignEsignLink>}
      * @memberof EsignEsignLinks
      */

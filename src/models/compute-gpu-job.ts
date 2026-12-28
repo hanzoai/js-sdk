@@ -69,6 +69,12 @@ export interface ComputeGpuJob {
      */
     'leaseExpiry'?: string;
     /**
+     * 
+     * @type {any}
+     * @memberof ComputeGpuJob
+     */
+    'result'?: any;
+    /**
      * RunID identifies this execution of the job. It equals ID for a job the dispatcher submitted, which is why a cancel that omits it still works.
      * @type {string}
      * @memberof ComputeGpuJob

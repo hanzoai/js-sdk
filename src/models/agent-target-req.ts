@@ -33,11 +33,23 @@ export interface AgentTargetReq {
      */
     'capacity'?: string;
     /**
+     * DeviceID names the /v1/devices record this machine is. A new one must be a device the caller linked (403 otherwise; 503 when the registry cannot be asked); the one a re-linked row already records is not asked about again. Omit it to leave a re-linked row\'s alone.
+     * @type {string}
+     * @memberof AgentTargetReq
+     */
+    'deviceId'?: string;
+    /**
      * Host is the hostname sessions on this machine will report. It is what makes a re-link IDEMPOTENT: the same (org, host, owner) refreshes the existing row and answers 200, while a request with no host always creates a new target and answers 201. It never adopts a row owned by somebody else.
      * @type {string}
      * @memberof AgentTargetReq
      */
     'host'?: string;
+    /**
+     * InstructionsHash is the optional digest of the machine\'s active local instructions (AGENTS.md / CLAUDE.md), up to 128 characters.
+     * @type {string}
+     * @memberof AgentTargetReq
+     */
+    'instructionsHash'?: string;
     /**
      * Kind is laptop | cloud | gpu | cluster | machine. Empty registers a `machine`; anything outside the five is a 400.
      * @type {string}
@@ -68,5 +80,11 @@ export interface AgentTargetReq {
      * @memberof AgentTargetReq
      */
     'status'?: string;
+    /**
+     * Terminal is the https URL this machine\'s live terminal is published at. Optional: omit it to leave the stored one alone, send \"\" to clear it (the link is ending). The server stamps the time, and the terminal shows on the machine only while the machine beats and restates it within the 90-second window.
+     * @type {string}
+     * @memberof AgentTargetReq
+     */
+    'terminal'?: string;
 }
 

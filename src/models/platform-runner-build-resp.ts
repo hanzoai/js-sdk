@@ -27,6 +27,12 @@ export interface PlatformRunnerBuildResp {
      */
     'buildJobId'?: string;
     /**
+     * Digest is the pushed OCI manifest or index digest (`sha256:...`), populated once the build succeeds so callers can pin private and public images without a separate GHCR read:packages credential.
+     * @type {string}
+     * @memberof PlatformRunnerBuildResp
+     */
+    'digest'?: string;
+    /**
      * Image is the ref the image lane will push.
      * @type {string}
      * @memberof PlatformRunnerBuildResp
@@ -45,6 +51,12 @@ export interface PlatformRunnerBuildResp {
      */
     'platforms'?: Array<string>;
     /**
+     * Position is the build\'s place in line while it is `queued`, from 1: how many builds start before it, and it, were nothing to finish meanwhile. Absent once it runs.
+     * @type {number}
+     * @memberof PlatformRunnerBuildResp
+     */
+    'position'?: number;
+    /**
      * Reason is why a failed build failed, as the cluster said it: the solve\'s error line (`error: failed to solve: ...`), a container waiting on what it cannot have, or the deadline.
      * @type {string}
      * @memberof PlatformRunnerBuildResp
@@ -57,7 +69,7 @@ export interface PlatformRunnerBuildResp {
      */
     'runnerPool'?: string;
     /**
-     * Status is `queued` until the build finishes, then `succeeded` or `failed`. The POST answers `queued`: a build that is accepted has not finished.
+     * Status is `queued` while the build waits its turn, `building` once it runs, then `succeeded` or `failed`. The POST answers `queued`: a build that is accepted has not run. A build is never refused for the others running.
      * @type {string}
      * @memberof PlatformRunnerBuildResp
      */

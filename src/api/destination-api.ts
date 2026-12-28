@@ -42,7 +42,7 @@ export const DestinationApiAxiosParamCreator = function (configuration?: Configu
         /**
          * Forgets a destination for the caller\'s org: every credential held in KMS, then the stored config. Idempotent, and it requires org admin.
          * @summary Forgets a destination for the caller\'s org: every credential held in KMS, then the stored config.
-         * @param {string} platform Platform is the destination to act on, from the path: ga4 | meta | tiktok | linkedin | x | reddit | insights.
+         * @param {string} platform Platform is the destination to act on, from the path: ga4 | meta | tiktok | linkedin | x | reddit | openai | insights.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -114,7 +114,7 @@ export const DestinationApiAxiosParamCreator = function (configuration?: Configu
         /**
          * Reports one destination\'s card for the caller\'s org — its config fields, its connection state, and whether a credential resolves right now. A platform this deployment does not carry is not found.
          * @summary Reports one destination\'s card for the caller\'s org — its config fields, its connection state, and whether a credential resolves right now.
-         * @param {string} platform Platform is the destination to act on, from the path: ga4 | meta | tiktok | linkedin | x | reddit | insights.
+         * @param {string} platform Platform is the destination to act on, from the path: ga4 | meta | tiktok | linkedin | x | reddit | openai | insights.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -194,7 +194,7 @@ export const DestinationApiAxiosParamCreator = function (configuration?: Configu
         /**
          * Sends ONE synthetic conversion through the connected destination end to end and reports what the platform said. Where the platform can check one without recording it, it is a lead and nothing is kept: GA4 answers from its validation server, Google Ads validates without importing, and Meta files it under the connection\'s Test Event Code (and is refused without one). Anywhere else it is a page view. A send the platform refuses is reported as data — {\"ok\": false, \"error\": …} at 200 — so the console shows the platform\'s own words rather than an error about Hanzo. It requires org admin.
          * @summary Sends ONE synthetic conversion through the connected destination end to end and reports what the platform said.
-         * @param {string} platform Platform is the destination to act on, from the path: ga4 | meta | tiktok | linkedin | x | reddit | insights.
+         * @param {string} platform Platform is the destination to act on, from the path: ga4 | meta | tiktok | linkedin | x | reddit | openai | insights.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -242,7 +242,7 @@ export const DestinationApiFp = function(configuration?: Configuration) {
         /**
          * Forgets a destination for the caller\'s org: every credential held in KMS, then the stored config. Idempotent, and it requires org admin.
          * @summary Forgets a destination for the caller\'s org: every credential held in KMS, then the stored config.
-         * @param {string} platform Platform is the destination to act on, from the path: ga4 | meta | tiktok | linkedin | x | reddit | insights.
+         * @param {string} platform Platform is the destination to act on, from the path: ga4 | meta | tiktok | linkedin | x | reddit | openai | insights.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -267,7 +267,7 @@ export const DestinationApiFp = function(configuration?: Configuration) {
         /**
          * Reports one destination\'s card for the caller\'s org — its config fields, its connection state, and whether a credential resolves right now. A platform this deployment does not carry is not found.
          * @summary Reports one destination\'s card for the caller\'s org — its config fields, its connection state, and whether a credential resolves right now.
-         * @param {string} platform Platform is the destination to act on, from the path: ga4 | meta | tiktok | linkedin | x | reddit | insights.
+         * @param {string} platform Platform is the destination to act on, from the path: ga4 | meta | tiktok | linkedin | x | reddit | openai | insights.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -294,7 +294,7 @@ export const DestinationApiFp = function(configuration?: Configuration) {
         /**
          * Sends ONE synthetic conversion through the connected destination end to end and reports what the platform said. Where the platform can check one without recording it, it is a lead and nothing is kept: GA4 answers from its validation server, Google Ads validates without importing, and Meta files it under the connection\'s Test Event Code (and is refused without one). Anywhere else it is a page view. A send the platform refuses is reported as data — {\"ok\": false, \"error\": …} at 200 — so the console shows the platform\'s own words rather than an error about Hanzo. It requires org admin.
          * @summary Sends ONE synthetic conversion through the connected destination end to end and reports what the platform said.
-         * @param {string} platform Platform is the destination to act on, from the path: ga4 | meta | tiktok | linkedin | x | reddit | insights.
+         * @param {string} platform Platform is the destination to act on, from the path: ga4 | meta | tiktok | linkedin | x | reddit | openai | insights.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -373,7 +373,7 @@ export const DestinationApiFactory = function (configuration?: Configuration, ba
  */
 export interface DestinationApiDeleteDestinationByPlatformRequest {
     /**
-     * Platform is the destination to act on, from the path: ga4 | meta | tiktok | linkedin | x | reddit | insights.
+     * Platform is the destination to act on, from the path: ga4 | meta | tiktok | linkedin | x | reddit | openai | insights.
      * @type {string}
      * @memberof DestinationApiDeleteDestinationByPlatform
      */
@@ -387,7 +387,7 @@ export interface DestinationApiDeleteDestinationByPlatformRequest {
  */
 export interface DestinationApiGetDestinationByPlatformRequest {
     /**
-     * Platform is the destination to act on, from the path: ga4 | meta | tiktok | linkedin | x | reddit | insights.
+     * Platform is the destination to act on, from the path: ga4 | meta | tiktok | linkedin | x | reddit | openai | insights.
      * @type {string}
      * @memberof DestinationApiGetDestinationByPlatform
      */
@@ -422,7 +422,7 @@ export interface DestinationApiPostDestinationByPlatformRequest {
  */
 export interface DestinationApiPostDestinationByPlatformTestRequest {
     /**
-     * Platform is the destination to act on, from the path: ga4 | meta | tiktok | linkedin | x | reddit | insights.
+     * Platform is the destination to act on, from the path: ga4 | meta | tiktok | linkedin | x | reddit | openai | insights.
      * @type {string}
      * @memberof DestinationApiPostDestinationByPlatformTest
      */

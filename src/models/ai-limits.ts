@@ -21,10 +21,16 @@ import type { AiAction } from './ai-action';
 import type { AiClass } from './ai-class';
 // May contain unused imports in some cases
 // @ts-ignore
+import type { AiEntitlement } from './ai-entitlement';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { AiLimited } from './ai-limited';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { AiPaused } from './ai-paused';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { AiReset } from './ai-reset';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { AiWindow } from './ai-window';
@@ -53,6 +59,12 @@ export interface AiLimits {
      * @memberof AiLimits
      */
     'day'?: AiWindow;
+    /**
+     * Entitlements are what a model or mode needs the plan to include by name, beyond its usage: fable (Claude Fable 5.2) and fast (fast mode). A request that needs one the plan does not include is refused 402 entitlement_required whatever the caller holds, so a picker hides or marks it here instead.
+     * @type {{ [key: string]: AiEntitlement; }}
+     * @memberof AiLimits
+     */
+    'entitlements'?: { [key: string]: AiEntitlement; };
     /**
      * Limited is present in limited mode.
      * @type {AiLimited}
@@ -89,6 +101,12 @@ export interface AiLimits {
      * @memberof AiLimits
      */
     'plan'?: string;
+    /**
+     * Reset describes the caller\'s self-service weekly free usage reset.
+     * @type {AiReset}
+     * @memberof AiLimits
+     */
+    'reset'?: AiReset;
     /**
      * Session and Day are the request windows over every request the plan covers.
      * @type {AiWindow}

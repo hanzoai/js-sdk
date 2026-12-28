@@ -2245,8 +2245,8 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Republishes what a registered runner can do, and answers with what this side understands, so the two learn about each other from one exchange.
-         * @summary Republishes what a registered runner can do, and answers with what this side understands, so the two learn about each other from one exchange.
+         * Republishes what a registered runner can do and returns server capabilities.
+         * @summary Republishes what a registered runner can do and returns server capabilities.
          * @param {RunnerDeclareIn} runnerDeclareIn 
          * @param {string} [xRunnerUuid] 
          * @param {string} [xRunnerToken] 
@@ -2293,8 +2293,8 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Adds console output to a task\'s log and answers with how far that log is durable, so the runner knows where to resend from.
-         * @summary Adds console output to a task\'s log and answers with how far that log is durable, so the runner knows where to resend from.
+         * Appends console output lines to a task\'s log and seals on completion.
+         * @summary Appends console output lines to a task\'s log and seals on completion.
          * @param {RunnerLogIn} runnerLogIn 
          * @param {string} [xRunnerUuid] 
          * @param {string} [xRunnerToken] 
@@ -2341,8 +2341,8 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Trades a pool\'s join secret for a runner identity and the token that authenticates every later call. It is the one operation with no credential to check, because a runner has none until this answers.  The secret names the pool it opens, and a pool exists only because somebody declared it. A daemon that starts against capacity nobody declared is refused here, which is where the rule that pools are declared state actually holds.
-         * @summary Trades a pool\'s join secret for a runner identity and the token that authenticates every later call.
+         * Trades a pool\'s join secret for a runner identity and credential token.
+         * @summary Trades a pool\'s join secret for a runner identity and credential token.
          * @param {RunnerRegisterIn} runnerRegisterIn 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2381,8 +2381,8 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Records a task\'s progress and that of its steps, and answers with the result this side now holds — which is how a runner learns its task was stopped from somewhere else.
-         * @summary Records a task\'s progress and that of its steps, and answers with the result this side now holds — which is how a runner learns its task was stopped from somewhere else.
+         * Records a leased task\'s progress, step statuses, and job outputs.
+         * @summary Records a leased task\'s progress, step statuses, and job outputs.
          * @param {RunnerStateIn} runnerStateIn 
          * @param {string} [xRunnerUuid] 
          * @param {string} [xRunnerToken] 
@@ -2429,8 +2429,8 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Hands the runner a job to execute, if its pool has one, and answers immediately either way. A runner sends the queue version it last saw; when it matches, nothing has been queued since and no lease transaction is opened.
-         * @summary Hands the runner a job to execute, if its pool has one, and answers immediately either way.
+         * Leases a queued workflow job to the calling runner if available.
+         * @summary Leases a queued workflow job to the calling runner if available.
          * @param {RunnerTaskIn} runnerTaskIn 
          * @param {string} [xRunnerUuid] 
          * @param {string} [xRunnerToken] 
@@ -3177,8 +3177,8 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Republishes what a registered runner can do, and answers with what this side understands, so the two learn about each other from one exchange.
-         * @summary Republishes what a registered runner can do, and answers with what this side understands, so the two learn about each other from one exchange.
+         * Republishes what a registered runner can do and returns server capabilities.
+         * @summary Republishes what a registered runner can do and returns server capabilities.
          * @param {RunnerDeclareIn} runnerDeclareIn 
          * @param {string} [xRunnerUuid] 
          * @param {string} [xRunnerToken] 
@@ -3192,8 +3192,8 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Adds console output to a task\'s log and answers with how far that log is durable, so the runner knows where to resend from.
-         * @summary Adds console output to a task\'s log and answers with how far that log is durable, so the runner knows where to resend from.
+         * Appends console output lines to a task\'s log and seals on completion.
+         * @summary Appends console output lines to a task\'s log and seals on completion.
          * @param {RunnerLogIn} runnerLogIn 
          * @param {string} [xRunnerUuid] 
          * @param {string} [xRunnerToken] 
@@ -3207,8 +3207,8 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Trades a pool\'s join secret for a runner identity and the token that authenticates every later call. It is the one operation with no credential to check, because a runner has none until this answers.  The secret names the pool it opens, and a pool exists only because somebody declared it. A daemon that starts against capacity nobody declared is refused here, which is where the rule that pools are declared state actually holds.
-         * @summary Trades a pool\'s join secret for a runner identity and the token that authenticates every later call.
+         * Trades a pool\'s join secret for a runner identity and credential token.
+         * @summary Trades a pool\'s join secret for a runner identity and credential token.
          * @param {RunnerRegisterIn} runnerRegisterIn 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3220,8 +3220,8 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Records a task\'s progress and that of its steps, and answers with the result this side now holds — which is how a runner learns its task was stopped from somewhere else.
-         * @summary Records a task\'s progress and that of its steps, and answers with the result this side now holds — which is how a runner learns its task was stopped from somewhere else.
+         * Records a leased task\'s progress, step statuses, and job outputs.
+         * @summary Records a leased task\'s progress, step statuses, and job outputs.
          * @param {RunnerStateIn} runnerStateIn 
          * @param {string} [xRunnerUuid] 
          * @param {string} [xRunnerToken] 
@@ -3235,8 +3235,8 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Hands the runner a job to execute, if its pool has one, and answers immediately either way. A runner sends the queue version it last saw; when it matches, nothing has been queued since and no lease transaction is opened.
-         * @summary Hands the runner a job to execute, if its pool has one, and answers immediately either way.
+         * Leases a queued workflow job to the calling runner if available.
+         * @summary Leases a queued workflow job to the calling runner if available.
          * @param {RunnerTaskIn} runnerTaskIn 
          * @param {string} [xRunnerUuid] 
          * @param {string} [xRunnerToken] 
@@ -3754,8 +3754,8 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postGitWorkspace(options).then((request) => request(axios, basePath));
         },
         /**
-         * Republishes what a registered runner can do, and answers with what this side understands, so the two learn about each other from one exchange.
-         * @summary Republishes what a registered runner can do, and answers with what this side understands, so the two learn about each other from one exchange.
+         * Republishes what a registered runner can do and returns server capabilities.
+         * @summary Republishes what a registered runner can do and returns server capabilities.
          * @param {GitApiPostRunnerDeclareRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3764,8 +3764,8 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postRunnerDeclare(requestParameters.runnerDeclareIn, requestParameters.xRunnerUuid, requestParameters.xRunnerToken, options).then((request) => request(axios, basePath));
         },
         /**
-         * Adds console output to a task\'s log and answers with how far that log is durable, so the runner knows where to resend from.
-         * @summary Adds console output to a task\'s log and answers with how far that log is durable, so the runner knows where to resend from.
+         * Appends console output lines to a task\'s log and seals on completion.
+         * @summary Appends console output lines to a task\'s log and seals on completion.
          * @param {GitApiPostRunnerLogRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3774,8 +3774,8 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postRunnerLog(requestParameters.runnerLogIn, requestParameters.xRunnerUuid, requestParameters.xRunnerToken, options).then((request) => request(axios, basePath));
         },
         /**
-         * Trades a pool\'s join secret for a runner identity and the token that authenticates every later call. It is the one operation with no credential to check, because a runner has none until this answers.  The secret names the pool it opens, and a pool exists only because somebody declared it. A daemon that starts against capacity nobody declared is refused here, which is where the rule that pools are declared state actually holds.
-         * @summary Trades a pool\'s join secret for a runner identity and the token that authenticates every later call.
+         * Trades a pool\'s join secret for a runner identity and credential token.
+         * @summary Trades a pool\'s join secret for a runner identity and credential token.
          * @param {GitApiPostRunnerRegisterRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3784,8 +3784,8 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postRunnerRegister(requestParameters.runnerRegisterIn, options).then((request) => request(axios, basePath));
         },
         /**
-         * Records a task\'s progress and that of its steps, and answers with the result this side now holds — which is how a runner learns its task was stopped from somewhere else.
-         * @summary Records a task\'s progress and that of its steps, and answers with the result this side now holds — which is how a runner learns its task was stopped from somewhere else.
+         * Records a leased task\'s progress, step statuses, and job outputs.
+         * @summary Records a leased task\'s progress, step statuses, and job outputs.
          * @param {GitApiPostRunnerStateRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3794,8 +3794,8 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postRunnerState(requestParameters.runnerStateIn, requestParameters.xRunnerUuid, requestParameters.xRunnerToken, options).then((request) => request(axios, basePath));
         },
         /**
-         * Hands the runner a job to execute, if its pool has one, and answers immediately either way. A runner sends the queue version it last saw; when it matches, nothing has been queued since and no lease transaction is opened.
-         * @summary Hands the runner a job to execute, if its pool has one, and answers immediately either way.
+         * Leases a queued workflow job to the calling runner if available.
+         * @summary Leases a queued workflow job to the calling runner if available.
          * @param {GitApiPostRunnerTaskRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -5472,8 +5472,8 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Republishes what a registered runner can do, and answers with what this side understands, so the two learn about each other from one exchange.
-     * @summary Republishes what a registered runner can do, and answers with what this side understands, so the two learn about each other from one exchange.
+     * Republishes what a registered runner can do and returns server capabilities.
+     * @summary Republishes what a registered runner can do and returns server capabilities.
      * @param {GitApiPostRunnerDeclareRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -5484,8 +5484,8 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Adds console output to a task\'s log and answers with how far that log is durable, so the runner knows where to resend from.
-     * @summary Adds console output to a task\'s log and answers with how far that log is durable, so the runner knows where to resend from.
+     * Appends console output lines to a task\'s log and seals on completion.
+     * @summary Appends console output lines to a task\'s log and seals on completion.
      * @param {GitApiPostRunnerLogRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -5496,8 +5496,8 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Trades a pool\'s join secret for a runner identity and the token that authenticates every later call. It is the one operation with no credential to check, because a runner has none until this answers.  The secret names the pool it opens, and a pool exists only because somebody declared it. A daemon that starts against capacity nobody declared is refused here, which is where the rule that pools are declared state actually holds.
-     * @summary Trades a pool\'s join secret for a runner identity and the token that authenticates every later call.
+     * Trades a pool\'s join secret for a runner identity and credential token.
+     * @summary Trades a pool\'s join secret for a runner identity and credential token.
      * @param {GitApiPostRunnerRegisterRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -5508,8 +5508,8 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Records a task\'s progress and that of its steps, and answers with the result this side now holds — which is how a runner learns its task was stopped from somewhere else.
-     * @summary Records a task\'s progress and that of its steps, and answers with the result this side now holds — which is how a runner learns its task was stopped from somewhere else.
+     * Records a leased task\'s progress, step statuses, and job outputs.
+     * @summary Records a leased task\'s progress, step statuses, and job outputs.
      * @param {GitApiPostRunnerStateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -5520,8 +5520,8 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Hands the runner a job to execute, if its pool has one, and answers immediately either way. A runner sends the queue version it last saw; when it matches, nothing has been queued since and no lease transaction is opened.
-     * @summary Hands the runner a job to execute, if its pool has one, and answers immediately either way.
+     * Leases a queued workflow job to the calling runner if available.
+     * @summary Leases a queued workflow job to the calling runner if available.
      * @param {GitApiPostRunnerTaskRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

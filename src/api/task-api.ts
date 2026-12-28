@@ -93,10 +93,12 @@ export const TaskApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {string} [label] Label keeps only issues carrying that label, compared case-insensitively.  This is how a board narrows to something SMALLER than a repository — the one mechanism for it. An estate whose apps are directories inside one repository (hanzoai/cloud carries ~140 of them) has no repository per app to address, so the app is a label: &#x60;label&#x3D;app/meet&#x60; is the meet board. Nothing is provisioned to make one exist; a board is the query.
          * @param {string} [source] Source keeps only issues opened from that surface: team, git, crm, helpdesk, cms or agent. An unknown value is refused with 400.
          * @param {boolean} [scheduled] Scheduled keeps only issues that carry a date — a start, a due date or both. This is the timeline\&#39;s slice of the board: pass scheduled&#x3D;true to get exactly the rows a gantt has somewhere to draw, instead of fetching every issue and discarding the undated ones client-side.
+         * @param {string} [workflowId] WorkflowID optionally filters durable stage checkpoints to one exact workflow id.
+         * @param {string} [opportunityId] OpportunityID optionally filters durable stage checkpoints to one exact opportunity id.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getTaskBoard: async (key?: string, status?: string, kind?: string, repo?: string, label?: string, source?: string, scheduled?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getTaskBoard: async (key?: string, status?: string, kind?: string, repo?: string, label?: string, source?: string, scheduled?: boolean, workflowId?: string, opportunityId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/task/board`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -139,6 +141,14 @@ export const TaskApiAxiosParamCreator = function (configuration?: Configuration)
 
             if (scheduled !== undefined) {
                 localVarQueryParameter['scheduled'] = scheduled;
+            }
+
+            if (workflowId !== undefined) {
+                localVarQueryParameter['workflow_id'] = workflowId;
+            }
+
+            if (opportunityId !== undefined) {
+                localVarQueryParameter['opportunity_id'] = opportunityId;
             }
 
 
@@ -351,10 +361,12 @@ export const TaskApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {string} [label] Label keeps only issues carrying that label, compared case-insensitively.  This is how a board narrows to something SMALLER than a repository — the one mechanism for it. An estate whose apps are directories inside one repository (hanzoai/cloud carries ~140 of them) has no repository per app to address, so the app is a label: &#x60;label&#x3D;app/meet&#x60; is the meet board. Nothing is provisioned to make one exist; a board is the query.
          * @param {string} [source] Source keeps only issues opened from that surface: team, git, crm, helpdesk, cms or agent. An unknown value is refused with 400.
          * @param {boolean} [scheduled] Scheduled keeps only issues that carry a date — a start, a due date or both. This is the timeline\&#39;s slice of the board: pass scheduled&#x3D;true to get exactly the rows a gantt has somewhere to draw, instead of fetching every issue and discarding the undated ones client-side.
+         * @param {string} [workflowId] WorkflowID optionally filters durable stage checkpoints to one exact workflow id.
+         * @param {string} [opportunityId] OpportunityID optionally filters durable stage checkpoints to one exact opportunity id.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getTaskProjectsByKeyIssues: async (key: string, status?: string, kind?: string, repo?: string, label?: string, source?: string, scheduled?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getTaskProjectsByKeyIssues: async (key: string, status?: string, kind?: string, repo?: string, label?: string, source?: string, scheduled?: boolean, workflowId?: string, opportunityId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'key' is not null or undefined
             assertParamExists('getTaskProjectsByKeyIssues', 'key', key)
             const localVarPath = `/v1/task/projects/{key}/issues`
@@ -396,6 +408,14 @@ export const TaskApiAxiosParamCreator = function (configuration?: Configuration)
 
             if (scheduled !== undefined) {
                 localVarQueryParameter['scheduled'] = scheduled;
+            }
+
+            if (workflowId !== undefined) {
+                localVarQueryParameter['workflow_id'] = workflowId;
+            }
+
+            if (opportunityId !== undefined) {
+                localVarQueryParameter['opportunity_id'] = opportunityId;
             }
 
 
@@ -618,10 +638,11 @@ export const TaskApiAxiosParamCreator = function (configuration?: Configuration)
          * @summary Opens a work item on the board, filed as YOU, where the repository lives: an issue on the deployment\'s forge, or on GitHub for a repository the forge mirrors from there or does not hold at all.
          * @param {string} key Key is the board — the repository name, from the path. &#x60;owner/name&#x60;, or &#x60;github.com/owner/name&#x60;, names a repository on GitHub that no board on the forge stands for.
          * @param {TaskNewIssue} taskNewIssue 
+         * @param {string} [idempotencyKey] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        postTaskProjectsByKeyIssues: async (key: string, taskNewIssue: TaskNewIssue, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        postTaskProjectsByKeyIssues: async (key: string, taskNewIssue: TaskNewIssue, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'key' is not null or undefined
             assertParamExists('postTaskProjectsByKeyIssues', 'key', key)
             // verify required parameter 'taskNewIssue' is not null or undefined
@@ -647,6 +668,9 @@ export const TaskApiAxiosParamCreator = function (configuration?: Configuration)
     
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
+            if (idempotencyKey != null) {
+                localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
+            }
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -732,11 +756,13 @@ export const TaskApiFp = function(configuration?: Configuration) {
          * @param {string} [label] Label keeps only issues carrying that label, compared case-insensitively.  This is how a board narrows to something SMALLER than a repository — the one mechanism for it. An estate whose apps are directories inside one repository (hanzoai/cloud carries ~140 of them) has no repository per app to address, so the app is a label: &#x60;label&#x3D;app/meet&#x60; is the meet board. Nothing is provisioned to make one exist; a board is the query.
          * @param {string} [source] Source keeps only issues opened from that surface: team, git, crm, helpdesk, cms or agent. An unknown value is refused with 400.
          * @param {boolean} [scheduled] Scheduled keeps only issues that carry a date — a start, a due date or both. This is the timeline\&#39;s slice of the board: pass scheduled&#x3D;true to get exactly the rows a gantt has somewhere to draw, instead of fetching every issue and discarding the undated ones client-side.
+         * @param {string} [workflowId] WorkflowID optionally filters durable stage checkpoints to one exact workflow id.
+         * @param {string} [opportunityId] OpportunityID optionally filters durable stage checkpoints to one exact opportunity id.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getTaskBoard(key?: string, status?: string, kind?: string, repo?: string, label?: string, source?: string, scheduled?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<TaskIssueView>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getTaskBoard(key, status, kind, repo, label, source, scheduled, options);
+        async getTaskBoard(key?: string, status?: string, kind?: string, repo?: string, label?: string, source?: string, scheduled?: boolean, workflowId?: string, opportunityId?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<TaskIssueView>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTaskBoard(key, status, kind, repo, label, source, scheduled, workflowId, opportunityId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TaskApi.getTaskBoard']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -810,11 +836,13 @@ export const TaskApiFp = function(configuration?: Configuration) {
          * @param {string} [label] Label keeps only issues carrying that label, compared case-insensitively.  This is how a board narrows to something SMALLER than a repository — the one mechanism for it. An estate whose apps are directories inside one repository (hanzoai/cloud carries ~140 of them) has no repository per app to address, so the app is a label: &#x60;label&#x3D;app/meet&#x60; is the meet board. Nothing is provisioned to make one exist; a board is the query.
          * @param {string} [source] Source keeps only issues opened from that surface: team, git, crm, helpdesk, cms or agent. An unknown value is refused with 400.
          * @param {boolean} [scheduled] Scheduled keeps only issues that carry a date — a start, a due date or both. This is the timeline\&#39;s slice of the board: pass scheduled&#x3D;true to get exactly the rows a gantt has somewhere to draw, instead of fetching every issue and discarding the undated ones client-side.
+         * @param {string} [workflowId] WorkflowID optionally filters durable stage checkpoints to one exact workflow id.
+         * @param {string} [opportunityId] OpportunityID optionally filters durable stage checkpoints to one exact opportunity id.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getTaskProjectsByKeyIssues(key: string, status?: string, kind?: string, repo?: string, label?: string, source?: string, scheduled?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<TaskIssueView>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getTaskProjectsByKeyIssues(key, status, kind, repo, label, source, scheduled, options);
+        async getTaskProjectsByKeyIssues(key: string, status?: string, kind?: string, repo?: string, label?: string, source?: string, scheduled?: boolean, workflowId?: string, opportunityId?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<TaskIssueView>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTaskProjectsByKeyIssues(key, status, kind, repo, label, source, scheduled, workflowId, opportunityId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TaskApi.getTaskProjectsByKeyIssues']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -892,11 +920,12 @@ export const TaskApiFp = function(configuration?: Configuration) {
          * @summary Opens a work item on the board, filed as YOU, where the repository lives: an issue on the deployment\'s forge, or on GitHub for a repository the forge mirrors from there or does not hold at all.
          * @param {string} key Key is the board — the repository name, from the path. &#x60;owner/name&#x60;, or &#x60;github.com/owner/name&#x60;, names a repository on GitHub that no board on the forge stands for.
          * @param {TaskNewIssue} taskNewIssue 
+         * @param {string} [idempotencyKey] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async postTaskProjectsByKeyIssues(key: string, taskNewIssue: TaskNewIssue, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TaskIssueView>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.postTaskProjectsByKeyIssues(key, taskNewIssue, options);
+        async postTaskProjectsByKeyIssues(key: string, taskNewIssue: TaskNewIssue, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TaskIssueView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postTaskProjectsByKeyIssues(key, taskNewIssue, idempotencyKey, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TaskApi.postTaskProjectsByKeyIssues']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -943,7 +972,7 @@ export const TaskApiFactory = function (configuration?: Configuration, basePath?
          * @throws {RequiredError}
          */
         getTaskBoard(requestParameters: TaskApiGetTaskBoardRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<Array<TaskIssueView>> {
-            return localVarFp.getTaskBoard(requestParameters.key, requestParameters.status, requestParameters.kind, requestParameters.repo, requestParameters.label, requestParameters.source, requestParameters.scheduled, options).then((request) => request(axios, basePath));
+            return localVarFp.getTaskBoard(requestParameters.key, requestParameters.status, requestParameters.kind, requestParameters.repo, requestParameters.label, requestParameters.source, requestParameters.scheduled, requestParameters.workflowId, requestParameters.opportunityId, options).then((request) => request(axios, basePath));
         },
         /**
          * Summarises one channel\'s work.  The channel is opaque here and is deliberately not resolved: this package cannot say whether a channel exists — apps/team owns that document — so an unknown channel answers an EMPTY board rather than a 404. That is the honest answer and the useful one: a channel that has never had an item filed in it and a channel id that was mistyped both have no work, and inventing a distinction would require this surface to hold a second copy of the channel list (HIP-0523 §2 forbids it, and it would drift the first time a channel was renamed).  Tenancy is the validated principal\'s org and nothing else, so a caller cannot read another tenant\'s channel by naming its channel.
@@ -992,7 +1021,7 @@ export const TaskApiFactory = function (configuration?: Configuration, basePath?
          * @throws {RequiredError}
          */
         getTaskProjectsByKeyIssues(requestParameters: TaskApiGetTaskProjectsByKeyIssuesRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<TaskIssueView>> {
-            return localVarFp.getTaskProjectsByKeyIssues(requestParameters.key, requestParameters.status, requestParameters.kind, requestParameters.repo, requestParameters.label, requestParameters.source, requestParameters.scheduled, options).then((request) => request(axios, basePath));
+            return localVarFp.getTaskProjectsByKeyIssues(requestParameters.key, requestParameters.status, requestParameters.kind, requestParameters.repo, requestParameters.label, requestParameters.source, requestParameters.scheduled, requestParameters.workflowId, requestParameters.opportunityId, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns ONE work item in full — its description included.  The list reads answer a board, and a board is a summary: the description is where the actual content of a work item lives — what an issue asks for, what an epic\'s acceptance criteria are — and no read on this surface returned it. The address is the one PATCH already accepts, so an item you can move is now an item you can read.  It reads the forge directly rather than filtering the org fan-out, then falls back to the index for a board the forge has never heard of — the same order, and the same reason, as GetProject: a row is one kind of thing however it came to exist, so a caller does not have to know which store it is in to fetch it.
@@ -1051,7 +1080,7 @@ export const TaskApiFactory = function (configuration?: Configuration, basePath?
          * @throws {RequiredError}
          */
         postTaskProjectsByKeyIssues(requestParameters: TaskApiPostTaskProjectsByKeyIssuesRequest, options?: RawAxiosRequestConfig): AxiosPromise<TaskIssueView> {
-            return localVarFp.postTaskProjectsByKeyIssues(requestParameters.key, requestParameters.taskNewIssue, options).then((request) => request(axios, basePath));
+            return localVarFp.postTaskProjectsByKeyIssues(requestParameters.key, requestParameters.taskNewIssue, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
         },
         /**
          * Takes an issue: it becomes yours and it moves to in_progress.  The holder is the CALLER, never an argument. \"Assign this to someone else\" is a different act with different authority, and it already exists as a PATCH; conflating them would let anyone hand work to anyone by naming them.  Claiming something already held by someone else is refused rather than silently taken — two agents on one issue is the failure this prevents, and a claim that quietly wins a race is worse than one that says no.
@@ -1134,6 +1163,20 @@ export interface TaskApiGetTaskBoardRequest {
      * @memberof TaskApiGetTaskBoard
      */
     readonly scheduled?: boolean
+
+    /**
+     * WorkflowID optionally filters durable stage checkpoints to one exact workflow id.
+     * @type {string}
+     * @memberof TaskApiGetTaskBoard
+     */
+    readonly workflowId?: string
+
+    /**
+     * OpportunityID optionally filters durable stage checkpoints to one exact opportunity id.
+     * @type {string}
+     * @memberof TaskApiGetTaskBoard
+     */
+    readonly opportunityId?: string
 }
 
 /**
@@ -1288,6 +1331,20 @@ export interface TaskApiGetTaskProjectsByKeyIssuesRequest {
      * @memberof TaskApiGetTaskProjectsByKeyIssues
      */
     readonly scheduled?: boolean
+
+    /**
+     * WorkflowID optionally filters durable stage checkpoints to one exact workflow id.
+     * @type {string}
+     * @memberof TaskApiGetTaskProjectsByKeyIssues
+     */
+    readonly workflowId?: string
+
+    /**
+     * OpportunityID optionally filters durable stage checkpoints to one exact opportunity id.
+     * @type {string}
+     * @memberof TaskApiGetTaskProjectsByKeyIssues
+     */
+    readonly opportunityId?: string
 }
 
 /**
@@ -1393,6 +1450,13 @@ export interface TaskApiPostTaskProjectsByKeyIssuesRequest {
      * @memberof TaskApiPostTaskProjectsByKeyIssues
      */
     readonly taskNewIssue: TaskNewIssue
+
+    /**
+     * 
+     * @type {string}
+     * @memberof TaskApiPostTaskProjectsByKeyIssues
+     */
+    readonly idempotencyKey?: string
 }
 
 /**
@@ -1444,7 +1508,7 @@ export class TaskApi extends BaseAPI {
      * @memberof TaskApi
      */
     public getTaskBoard(requestParameters: TaskApiGetTaskBoardRequest = {}, options?: RawAxiosRequestConfig) {
-        return TaskApiFp(this.configuration).getTaskBoard(requestParameters.key, requestParameters.status, requestParameters.kind, requestParameters.repo, requestParameters.label, requestParameters.source, requestParameters.scheduled, options).then((request) => request(this.axios, this.basePath));
+        return TaskApiFp(this.configuration).getTaskBoard(requestParameters.key, requestParameters.status, requestParameters.kind, requestParameters.repo, requestParameters.label, requestParameters.source, requestParameters.scheduled, requestParameters.workflowId, requestParameters.opportunityId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1503,7 +1567,7 @@ export class TaskApi extends BaseAPI {
      * @memberof TaskApi
      */
     public getTaskProjectsByKeyIssues(requestParameters: TaskApiGetTaskProjectsByKeyIssuesRequest, options?: RawAxiosRequestConfig) {
-        return TaskApiFp(this.configuration).getTaskProjectsByKeyIssues(requestParameters.key, requestParameters.status, requestParameters.kind, requestParameters.repo, requestParameters.label, requestParameters.source, requestParameters.scheduled, options).then((request) => request(this.axios, this.basePath));
+        return TaskApiFp(this.configuration).getTaskProjectsByKeyIssues(requestParameters.key, requestParameters.status, requestParameters.kind, requestParameters.repo, requestParameters.label, requestParameters.source, requestParameters.scheduled, requestParameters.workflowId, requestParameters.opportunityId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1574,7 +1638,7 @@ export class TaskApi extends BaseAPI {
      * @memberof TaskApi
      */
     public postTaskProjectsByKeyIssues(requestParameters: TaskApiPostTaskProjectsByKeyIssuesRequest, options?: RawAxiosRequestConfig) {
-        return TaskApiFp(this.configuration).postTaskProjectsByKeyIssues(requestParameters.key, requestParameters.taskNewIssue, options).then((request) => request(this.axios, this.basePath));
+        return TaskApiFp(this.configuration).postTaskProjectsByKeyIssues(requestParameters.key, requestParameters.taskNewIssue, requestParameters.idempotencyKey, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

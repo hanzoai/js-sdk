@@ -27,7 +27,7 @@ export interface SandboxSandboxIn {
      */
     'class'?: string;
     /**
-     * Cluster names one of the org\'s attached clusters to run the sandbox on — the fleet-local name it was registered under. Empty runs on the home cluster. The named cluster must carry the sandbox namespace and the visor runtime class; a name the org has not attached is 404.
+     * Cluster names one of the org\'s attached clusters to run the sandbox on — the fleet-local name it was registered under. Empty runs on the home cluster. The named cluster must carry the sandbox namespace and the required Kata runtime class. An unknown cluster returns 404.
      * @type {string}
      * @memberof SandboxSandboxIn
      */
@@ -39,13 +39,19 @@ export interface SandboxSandboxIn {
      */
     'image'?: string;
     /**
+     * Network selects the sandbox\'s networking mode: \"\" for the standard isolated sandbox, or \"zt\" for a native Hanzo Zero Trust dark microVM mediated by an ephemeral zt-tunnel sidecar. Empty falls back to the deployment default.
+     * @type {string}
+     * @memberof SandboxSandboxIn
+     */
+    'network'?: string;
+    /**
      * Project binds the sandbox to one of the org\'s projects. Required for a dev or desktop class, which are single-attach per project; an exec sandbox carries none.
      * @type {string}
      * @memberof SandboxSandboxIn
      */
     'project'?: string;
     /**
-     * Runtime asks for an isolation: runc, visor, kata-clh or kata-fc. It is a REQUEST, not a guarantee — the sandbox that comes back carries the runtime it was actually given, which is the field to read.
+     * Runtime must match the lease class if set. Leases use kata-clh unless kata-fc is enabled for scratch. Zero Trust leases always use kata-clh.
      * @type {string}
      * @memberof SandboxSandboxIn
      */
@@ -56,5 +62,11 @@ export interface SandboxSandboxIn {
      * @memberof SandboxSandboxIn
      */
     'ttlSec'?: number;
+    /**
+     * ZTServices lists the org-scoped .zt service names (for example \"api.myorg\" or \"api.myorg.zt\") the sandbox is permitted to dial through its zt-tunnel sidecar. Refused when network is not \"zt\".
+     * @type {Array<string>}
+     * @memberof SandboxSandboxIn
+     */
+    'ztServices'?: Array<string>;
 }
 

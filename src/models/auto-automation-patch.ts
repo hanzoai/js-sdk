@@ -27,6 +27,12 @@ import type { AutoSchedule } from './auto-schedule';
  */
 export interface AutoAutomationPatch {
     /**
+     * Dir replaces the granted folder on the target; null clears it.
+     * @type {string}
+     * @memberof AutoAutomationPatch
+     */
+    'dir'?: string;
+    /**
      * Enabled arms or disarms its schedule.
      * @type {boolean}
      * @memberof AutoAutomationPatch
@@ -86,6 +92,18 @@ export interface AutoAutomationPatch {
      * @memberof AutoAutomationPatch
      */
     'project'?: string;
+    /**
+     * ReadOnly toggles read-only workspace mode; null clears it to false.
+     * @type {boolean}
+     * @memberof AutoAutomationPatch
+     */
+    'readOnly'?: boolean;
+    /**
+     * Sandbox replaces the execution sandbox policy; null or \"\" clears it.
+     * @type {string}
+     * @memberof AutoAutomationPatch
+     */
+    'sandbox'?: string;
     /**
      * 
      * @type {AutoSchedule}

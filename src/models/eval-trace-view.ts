@@ -13,6 +13,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { EvalRunRef } from './eval-run-ref';
 
 /**
  * 
@@ -92,6 +95,12 @@ export interface EvalTraceView {
      * @memberof EvalTraceView
      */
     'runName'?: string;
+    /**
+     * Ref is the shared typed execution reference linking this trace across science planes.
+     * @type {EvalRunRef}
+     * @memberof EvalTraceView
+     */
+    'runRef'?: EvalRunRef;
     /**
      * SessionID groups the calls of one run.
      * @type {string}

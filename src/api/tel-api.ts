@@ -126,12 +126,13 @@ export const TelApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Lists the calls this org has placed or received, newest first. Like the message list beside it, these are our own records rather than the carrier\'s.
+         * Lists the calls this org has placed or received, newest first. Like the message list beside it, these are our own records rather than the carrier\'s.  `clientRef` lists only the calls placed under that reference, inside this org: one that was never placed answers an empty list, which is how a caller whose answer was lost learns the call was not made.
          * @summary Lists the calls this org has placed or received, newest first.
+         * @param {string} [clientRef] ClientRef lists only the records made under this clientRef. Absent lists all.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getTelCalls: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getTelCalls: async (clientRef?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/tel/calls`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -148,6 +149,10 @@ export const TelApiAxiosParamCreator = function (configuration?: Configuration) 
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
+            if (clientRef !== undefined) {
+                localVarQueryParameter['ClientRef'] = clientRef;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -160,12 +165,13 @@ export const TelApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Lists the messages this org has sent or received, newest first. Records from our own store, not the carrier\'s — so it is what this platform did on the org\'s behalf, which is the set an audit or a bill has to agree with.
+         * Lists the messages this org has sent or received, newest first. Records from our own store, not the carrier\'s — so it is what this platform did on the org\'s behalf, which is the set an audit or a bill has to agree with.  `clientRef` lists only the messages sent under that reference, inside this org.
          * @summary Lists the messages this org has sent or received, newest first.
+         * @param {string} [clientRef] ClientRef lists only the records made under this clientRef. Absent lists all.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getTelMessages: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getTelMessages: async (clientRef?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/tel/messages`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -181,6 +187,10 @@ export const TelApiAxiosParamCreator = function (configuration?: Configuration) 
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (clientRef !== undefined) {
+                localVarQueryParameter['ClientRef'] = clientRef;
+            }
 
 
     
@@ -316,13 +326,14 @@ export const TelApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Dials. An `agent` names a Hanzo assistant to answer it; the call is refused up front when no assistant plane is configured, because a call that connects to silence has already cost the person who answered it.
+         * Dials. An `agent` names a Hanzo assistant to answer it; the call is refused up front when no assistant plane is configured, because a call that connects to silence has already cost the person who answered it.  Send an Idempotency-Key to make a retry the same call: dialled once, and a repeat answers the first call. The same key with another request is 409. A key whose first call stopped before it finished answers 409 with code idempotency_key_stuck: find out whether the call was placed before sending it again under a new key. A key is at most 128 characters of UTF-8. Send a `clientRef` to find the call again by your own reference.
          * @summary Dials.
          * @param {TelCallInput} telCallInput 
+         * @param {string} [idempotencyKey] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        postTelCalls: async (telCallInput: TelCallInput, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        postTelCalls: async (telCallInput: TelCallInput, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'telCallInput' is not null or undefined
             assertParamExists('postTelCalls', 'telCallInput', telCallInput)
             const localVarPath = `/v1/tel/calls`;
@@ -345,6 +356,9 @@ export const TelApiAxiosParamCreator = function (configuration?: Configuration) 
     
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
+            if (idempotencyKey != null) {
+                localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
+            }
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -356,13 +370,14 @@ export const TelApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Sends a message from one of this org\'s own numbers.  `from` must be a number the org HOLDS, checked against the store rather than taken on trust — a caller that could send from any number could impersonate one, and the carrier would deliver it. `to` is required, and the body needs text or media, because a message with neither is delivered as nothing and billed as something.
+         * Sends a message from one of this org\'s own numbers.  `from` must be a number the org HOLDS, checked against the store rather than taken on trust — a caller that could send from any number could impersonate one, and the carrier would deliver it. `to` is required, and the body needs text or media, because a message with neither is delivered as nothing and billed as something.  Send an Idempotency-Key to make a retry the same message: sent once, and a repeat answers the first. The same key with another message is 409. A key whose first send stopped before it finished answers 409 with code idempotency_key_stuck: find out whether the message arrived before sending it again under a new key. A key is at most 128 characters of UTF-8. Send a `clientRef` to find the message again by your own reference.
          * @summary Sends a message from one of this org\'s own numbers.
          * @param {TelMessageInput} telMessageInput 
+         * @param {string} [idempotencyKey] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        postTelMessages: async (telMessageInput: TelMessageInput, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        postTelMessages: async (telMessageInput: TelMessageInput, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'telMessageInput' is not null or undefined
             assertParamExists('postTelMessages', 'telMessageInput', telMessageInput)
             const localVarPath = `/v1/tel/messages`;
@@ -385,6 +400,9 @@ export const TelApiAxiosParamCreator = function (configuration?: Configuration) 
     
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
+            if (idempotencyKey != null) {
+                localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
+            }
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -472,25 +490,27 @@ export const TelApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Lists the calls this org has placed or received, newest first. Like the message list beside it, these are our own records rather than the carrier\'s.
+         * Lists the calls this org has placed or received, newest first. Like the message list beside it, these are our own records rather than the carrier\'s.  `clientRef` lists only the calls placed under that reference, inside this org: one that was never placed answers an empty list, which is how a caller whose answer was lost learns the call was not made.
          * @summary Lists the calls this org has placed or received, newest first.
+         * @param {string} [clientRef] ClientRef lists only the records made under this clientRef. Absent lists all.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getTelCalls(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TelCallList>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getTelCalls(options);
+        async getTelCalls(clientRef?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TelCallList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTelCalls(clientRef, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TelApi.getTelCalls']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Lists the messages this org has sent or received, newest first. Records from our own store, not the carrier\'s — so it is what this platform did on the org\'s behalf, which is the set an audit or a bill has to agree with.
+         * Lists the messages this org has sent or received, newest first. Records from our own store, not the carrier\'s — so it is what this platform did on the org\'s behalf, which is the set an audit or a bill has to agree with.  `clientRef` lists only the messages sent under that reference, inside this org.
          * @summary Lists the messages this org has sent or received, newest first.
+         * @param {string} [clientRef] ClientRef lists only the records made under this clientRef. Absent lists all.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getTelMessages(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TelMessageList>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getTelMessages(options);
+        async getTelMessages(clientRef?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TelMessageList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTelMessages(clientRef, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TelApi.getTelMessages']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -536,27 +556,29 @@ export const TelApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Dials. An `agent` names a Hanzo assistant to answer it; the call is refused up front when no assistant plane is configured, because a call that connects to silence has already cost the person who answered it.
+         * Dials. An `agent` names a Hanzo assistant to answer it; the call is refused up front when no assistant plane is configured, because a call that connects to silence has already cost the person who answered it.  Send an Idempotency-Key to make a retry the same call: dialled once, and a repeat answers the first call. The same key with another request is 409. A key whose first call stopped before it finished answers 409 with code idempotency_key_stuck: find out whether the call was placed before sending it again under a new key. A key is at most 128 characters of UTF-8. Send a `clientRef` to find the call again by your own reference.
          * @summary Dials.
          * @param {TelCallInput} telCallInput 
+         * @param {string} [idempotencyKey] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async postTelCalls(telCallInput: TelCallInput, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TelCall>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.postTelCalls(telCallInput, options);
+        async postTelCalls(telCallInput: TelCallInput, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TelCall>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postTelCalls(telCallInput, idempotencyKey, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TelApi.postTelCalls']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Sends a message from one of this org\'s own numbers.  `from` must be a number the org HOLDS, checked against the store rather than taken on trust — a caller that could send from any number could impersonate one, and the carrier would deliver it. `to` is required, and the body needs text or media, because a message with neither is delivered as nothing and billed as something.
+         * Sends a message from one of this org\'s own numbers.  `from` must be a number the org HOLDS, checked against the store rather than taken on trust — a caller that could send from any number could impersonate one, and the carrier would deliver it. `to` is required, and the body needs text or media, because a message with neither is delivered as nothing and billed as something.  Send an Idempotency-Key to make a retry the same message: sent once, and a repeat answers the first. The same key with another message is 409. A key whose first send stopped before it finished answers 409 with code idempotency_key_stuck: find out whether the message arrived before sending it again under a new key. A key is at most 128 characters of UTF-8. Send a `clientRef` to find the message again by your own reference.
          * @summary Sends a message from one of this org\'s own numbers.
          * @param {TelMessageInput} telMessageInput 
+         * @param {string} [idempotencyKey] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async postTelMessages(telMessageInput: TelMessageInput, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TelSMS>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.postTelMessages(telMessageInput, options);
+        async postTelMessages(telMessageInput: TelMessageInput, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TelSMS>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postTelMessages(telMessageInput, idempotencyKey, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TelApi.postTelMessages']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -605,22 +627,24 @@ export const TelApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.deleteTelNumbersById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Lists the calls this org has placed or received, newest first. Like the message list beside it, these are our own records rather than the carrier\'s.
+         * Lists the calls this org has placed or received, newest first. Like the message list beside it, these are our own records rather than the carrier\'s.  `clientRef` lists only the calls placed under that reference, inside this org: one that was never placed answers an empty list, which is how a caller whose answer was lost learns the call was not made.
          * @summary Lists the calls this org has placed or received, newest first.
+         * @param {TelApiGetTelCallsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getTelCalls(options?: RawAxiosRequestConfig): AxiosPromise<TelCallList> {
-            return localVarFp.getTelCalls(options).then((request) => request(axios, basePath));
+        getTelCalls(requestParameters: TelApiGetTelCallsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<TelCallList> {
+            return localVarFp.getTelCalls(requestParameters.clientRef, options).then((request) => request(axios, basePath));
         },
         /**
-         * Lists the messages this org has sent or received, newest first. Records from our own store, not the carrier\'s — so it is what this platform did on the org\'s behalf, which is the set an audit or a bill has to agree with.
+         * Lists the messages this org has sent or received, newest first. Records from our own store, not the carrier\'s — so it is what this platform did on the org\'s behalf, which is the set an audit or a bill has to agree with.  `clientRef` lists only the messages sent under that reference, inside this org.
          * @summary Lists the messages this org has sent or received, newest first.
+         * @param {TelApiGetTelMessagesRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getTelMessages(options?: RawAxiosRequestConfig): AxiosPromise<TelMessageList> {
-            return localVarFp.getTelMessages(options).then((request) => request(axios, basePath));
+        getTelMessages(requestParameters: TelApiGetTelMessagesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<TelMessageList> {
+            return localVarFp.getTelMessages(requestParameters.clientRef, options).then((request) => request(axios, basePath));
         },
         /**
          * Lists the phone numbers this org HOLDS — the ones it has bought and not released. Distinct from the availability search one path down (`/numbers/available`), which asks the carrier what could be bought: this answers only from our own store, so it is what an org owns rather than what it could own.
@@ -651,24 +675,24 @@ export const TelApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.getTelSummary(options).then((request) => request(axios, basePath));
         },
         /**
-         * Dials. An `agent` names a Hanzo assistant to answer it; the call is refused up front when no assistant plane is configured, because a call that connects to silence has already cost the person who answered it.
+         * Dials. An `agent` names a Hanzo assistant to answer it; the call is refused up front when no assistant plane is configured, because a call that connects to silence has already cost the person who answered it.  Send an Idempotency-Key to make a retry the same call: dialled once, and a repeat answers the first call. The same key with another request is 409. A key whose first call stopped before it finished answers 409 with code idempotency_key_stuck: find out whether the call was placed before sending it again under a new key. A key is at most 128 characters of UTF-8. Send a `clientRef` to find the call again by your own reference.
          * @summary Dials.
          * @param {TelApiPostTelCallsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         postTelCalls(requestParameters: TelApiPostTelCallsRequest, options?: RawAxiosRequestConfig): AxiosPromise<TelCall> {
-            return localVarFp.postTelCalls(requestParameters.telCallInput, options).then((request) => request(axios, basePath));
+            return localVarFp.postTelCalls(requestParameters.telCallInput, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
         },
         /**
-         * Sends a message from one of this org\'s own numbers.  `from` must be a number the org HOLDS, checked against the store rather than taken on trust — a caller that could send from any number could impersonate one, and the carrier would deliver it. `to` is required, and the body needs text or media, because a message with neither is delivered as nothing and billed as something.
+         * Sends a message from one of this org\'s own numbers.  `from` must be a number the org HOLDS, checked against the store rather than taken on trust — a caller that could send from any number could impersonate one, and the carrier would deliver it. `to` is required, and the body needs text or media, because a message with neither is delivered as nothing and billed as something.  Send an Idempotency-Key to make a retry the same message: sent once, and a repeat answers the first. The same key with another message is 409. A key whose first send stopped before it finished answers 409 with code idempotency_key_stuck: find out whether the message arrived before sending it again under a new key. A key is at most 128 characters of UTF-8. Send a `clientRef` to find the message again by your own reference.
          * @summary Sends a message from one of this org\'s own numbers.
          * @param {TelApiPostTelMessagesRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         postTelMessages(requestParameters: TelApiPostTelMessagesRequest, options?: RawAxiosRequestConfig): AxiosPromise<TelSMS> {
-            return localVarFp.postTelMessages(requestParameters.telMessageInput, options).then((request) => request(axios, basePath));
+            return localVarFp.postTelMessages(requestParameters.telMessageInput, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
         },
         /**
          * Provisions with the carrier FIRST and records second. The other order records a holding that may not exist, and a number the platform believes it owns but cannot use is worse than one it failed to buy.
@@ -709,6 +733,34 @@ export interface TelApiDeleteTelNumbersByIdRequest {
      * @memberof TelApiDeleteTelNumbersById
      */
     readonly id: string
+}
+
+/**
+ * Request parameters for getTelCalls operation in TelApi.
+ * @export
+ * @interface TelApiGetTelCallsRequest
+ */
+export interface TelApiGetTelCallsRequest {
+    /**
+     * ClientRef lists only the records made under this clientRef. Absent lists all.
+     * @type {string}
+     * @memberof TelApiGetTelCalls
+     */
+    readonly clientRef?: string
+}
+
+/**
+ * Request parameters for getTelMessages operation in TelApi.
+ * @export
+ * @interface TelApiGetTelMessagesRequest
+ */
+export interface TelApiGetTelMessagesRequest {
+    /**
+     * ClientRef lists only the records made under this clientRef. Absent lists all.
+     * @type {string}
+     * @memberof TelApiGetTelMessages
+     */
+    readonly clientRef?: string
 }
 
 /**
@@ -758,6 +810,13 @@ export interface TelApiPostTelCallsRequest {
      * @memberof TelApiPostTelCalls
      */
     readonly telCallInput: TelCallInput
+
+    /**
+     * 
+     * @type {string}
+     * @memberof TelApiPostTelCalls
+     */
+    readonly idempotencyKey?: string
 }
 
 /**
@@ -772,6 +831,13 @@ export interface TelApiPostTelMessagesRequest {
      * @memberof TelApiPostTelMessages
      */
     readonly telMessageInput: TelMessageInput
+
+    /**
+     * 
+     * @type {string}
+     * @memberof TelApiPostTelMessages
+     */
+    readonly idempotencyKey?: string
 }
 
 /**
@@ -820,25 +886,27 @@ export class TelApi extends BaseAPI {
     }
 
     /**
-     * Lists the calls this org has placed or received, newest first. Like the message list beside it, these are our own records rather than the carrier\'s.
+     * Lists the calls this org has placed or received, newest first. Like the message list beside it, these are our own records rather than the carrier\'s.  `clientRef` lists only the calls placed under that reference, inside this org: one that was never placed answers an empty list, which is how a caller whose answer was lost learns the call was not made.
      * @summary Lists the calls this org has placed or received, newest first.
+     * @param {TelApiGetTelCallsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof TelApi
      */
-    public getTelCalls(options?: RawAxiosRequestConfig) {
-        return TelApiFp(this.configuration).getTelCalls(options).then((request) => request(this.axios, this.basePath));
+    public getTelCalls(requestParameters: TelApiGetTelCallsRequest = {}, options?: RawAxiosRequestConfig) {
+        return TelApiFp(this.configuration).getTelCalls(requestParameters.clientRef, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * Lists the messages this org has sent or received, newest first. Records from our own store, not the carrier\'s — so it is what this platform did on the org\'s behalf, which is the set an audit or a bill has to agree with.
+     * Lists the messages this org has sent or received, newest first. Records from our own store, not the carrier\'s — so it is what this platform did on the org\'s behalf, which is the set an audit or a bill has to agree with.  `clientRef` lists only the messages sent under that reference, inside this org.
      * @summary Lists the messages this org has sent or received, newest first.
+     * @param {TelApiGetTelMessagesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof TelApi
      */
-    public getTelMessages(options?: RawAxiosRequestConfig) {
-        return TelApiFp(this.configuration).getTelMessages(options).then((request) => request(this.axios, this.basePath));
+    public getTelMessages(requestParameters: TelApiGetTelMessagesRequest = {}, options?: RawAxiosRequestConfig) {
+        return TelApiFp(this.configuration).getTelMessages(requestParameters.clientRef, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -876,7 +944,7 @@ export class TelApi extends BaseAPI {
     }
 
     /**
-     * Dials. An `agent` names a Hanzo assistant to answer it; the call is refused up front when no assistant plane is configured, because a call that connects to silence has already cost the person who answered it.
+     * Dials. An `agent` names a Hanzo assistant to answer it; the call is refused up front when no assistant plane is configured, because a call that connects to silence has already cost the person who answered it.  Send an Idempotency-Key to make a retry the same call: dialled once, and a repeat answers the first call. The same key with another request is 409. A key whose first call stopped before it finished answers 409 with code idempotency_key_stuck: find out whether the call was placed before sending it again under a new key. A key is at most 128 characters of UTF-8. Send a `clientRef` to find the call again by your own reference.
      * @summary Dials.
      * @param {TelApiPostTelCallsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -884,11 +952,11 @@ export class TelApi extends BaseAPI {
      * @memberof TelApi
      */
     public postTelCalls(requestParameters: TelApiPostTelCallsRequest, options?: RawAxiosRequestConfig) {
-        return TelApiFp(this.configuration).postTelCalls(requestParameters.telCallInput, options).then((request) => request(this.axios, this.basePath));
+        return TelApiFp(this.configuration).postTelCalls(requestParameters.telCallInput, requestParameters.idempotencyKey, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * Sends a message from one of this org\'s own numbers.  `from` must be a number the org HOLDS, checked against the store rather than taken on trust — a caller that could send from any number could impersonate one, and the carrier would deliver it. `to` is required, and the body needs text or media, because a message with neither is delivered as nothing and billed as something.
+     * Sends a message from one of this org\'s own numbers.  `from` must be a number the org HOLDS, checked against the store rather than taken on trust — a caller that could send from any number could impersonate one, and the carrier would deliver it. `to` is required, and the body needs text or media, because a message with neither is delivered as nothing and billed as something.  Send an Idempotency-Key to make a retry the same message: sent once, and a repeat answers the first. The same key with another message is 409. A key whose first send stopped before it finished answers 409 with code idempotency_key_stuck: find out whether the message arrived before sending it again under a new key. A key is at most 128 characters of UTF-8. Send a `clientRef` to find the message again by your own reference.
      * @summary Sends a message from one of this org\'s own numbers.
      * @param {TelApiPostTelMessagesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -896,7 +964,7 @@ export class TelApi extends BaseAPI {
      * @memberof TelApi
      */
     public postTelMessages(requestParameters: TelApiPostTelMessagesRequest, options?: RawAxiosRequestConfig) {
-        return TelApiFp(this.configuration).postTelMessages(requestParameters.telMessageInput, options).then((request) => request(this.axios, this.basePath));
+        return TelApiFp(this.configuration).postTelMessages(requestParameters.telMessageInput, requestParameters.idempotencyKey, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

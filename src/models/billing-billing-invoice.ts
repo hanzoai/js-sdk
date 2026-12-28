@@ -42,6 +42,12 @@ export interface BillingBillingInvoice {
      */
     'attemptCount'?: number;
     /**
+     * ClientRef is the caller\'s own reference stored on the invoice, if any. Appended after DiscountName for the ZAP wire.
+     * @type {string}
+     * @memberof BillingBillingInvoice
+     */
+    'clientRef'?: string;
+    /**
      * 
      * @type {string}
      * @memberof BillingBillingInvoice

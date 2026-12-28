@@ -31,6 +31,18 @@ export interface CaptableCaptableShareTransfer {
      * @type {any}
      * @memberof CaptableCaptableShareTransfer
      */
+    'date'?: any;
+    /**
+     * 
+     * @type {any}
+     * @memberof CaptableCaptableShareTransfer
+     */
+    'pricePerShare'?: any;
+    /**
+     * 
+     * @type {any}
+     * @memberof CaptableCaptableShareTransfer
+     */
     'quantity'?: any;
     /**
      * 

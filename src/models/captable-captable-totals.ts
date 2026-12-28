@@ -21,7 +21,19 @@
  */
 export interface CaptableCaptableTotals {
     /**
-     * FullyDilutedShares is outstandingShares plus grantedOptions.
+     * AvailableOptions is what the equity plans can still grant: each plan\'s reserve less its grants that are DRAFT, ACTIVE or EXERCISED, and less its EXPIRED or CANCELLED grants too unless the plan returns cancelled grants to the pool (RETURN_TO_POOL). It is not part of fullyDilutedShares.
+     * @type {number}
+     * @memberof CaptableCaptableTotals
+     */
+    'availableOptions'?: number;
+    /**
+     * ExercisedOptions is the shares of grants marked EXERCISED. They are no longer in grantedOptions; the shares they became are in outstandingShares once a certificate is issued for them.
+     * @type {number}
+     * @memberof CaptableCaptableTotals
+     */
+    'exercisedOptions'?: number;
+    /**
+     * FullyDilutedShares is outstandingShares plus grantedOptions. It counts what is issued and what is granted; the unissued pool (availableOptions) and the capital on unconverted SAFEs and notes are not in it.
      * @type {number}
      * @memberof CaptableCaptableTotals
      */
@@ -33,11 +45,17 @@ export interface CaptableCaptableTotals {
      */
     'grantedOptions'?: number;
     /**
-     * OutstandingShares is the sum of every issued share certificate.
+     * OutstandingShares is the sum of every share certificate on the table, whatever its status; delete a certificate to take it off.
      * @type {number}
      * @memberof CaptableCaptableTotals
      */
     'outstandingShares'?: number;
+    /**
+     * ReservedOptions is the shares the equity plans set aside.
+     * @type {number}
+     * @memberof CaptableCaptableTotals
+     */
+    'reservedOptions'?: number;
     /**
      * ShareClasses is how many share classes the company has authorized.
      * @type {number}

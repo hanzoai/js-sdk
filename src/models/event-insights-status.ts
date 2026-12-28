@@ -27,11 +27,53 @@ export interface EventInsightsStatus {
      */
     'engine'?: string;
     /**
-     * OK is always true — reaching this route is the liveness fact it reports.
+     * Error carries the human-readable failure or staleness reason when not OK.
+     * @type {string}
+     * @memberof EventInsightsStatus
+     */
+    'error'?: string;
+    /**
+     * Fresh reports whether the latest stored fact is within the freshness threshold (or the table is freshly empty).
+     * @type {boolean}
+     * @memberof EventInsightsStatus
+     */
+    'fresh'?: boolean;
+    /**
+     * LagSeconds is the elapsed seconds between now and LatestFactAt, present when the store answered the readiness query.
+     * @type {number}
+     * @memberof EventInsightsStatus
+     */
+    'lag_seconds'?: number;
+    /**
+     * LatestFactAt is the RFC3339 UTC timestamp of the newest stored fact, omitted when the table is empty or unreachable.
+     * @type {string}
+     * @memberof EventInsightsStatus
+     */
+    'latest_fact_at'?: string;
+    /**
+     * Live is always true — reaching this handler proves the process is serving.
+     * @type {boolean}
+     * @memberof EventInsightsStatus
+     */
+    'live'?: boolean;
+    /**
+     * OK is true when the requested check passed: always true for liveness, and true for readiness when storage is reachable and data is fresh (or empty).
      * @type {boolean}
      * @memberof EventInsightsStatus
      */
     'ok'?: boolean;
+    /**
+     * Ready reports whether the underlying analytics Datastore answered the bounded readiness query. False on readiness checks yields HTTP 503.
+     * @type {boolean}
+     * @memberof EventInsightsStatus
+     */
+    'ready'?: boolean;
+    /**
+     * Status summarizes the surface state: \"ok\" when healthy and fresh, \"degraded\" when stale or storage is unreachable.
+     * @type {string}
+     * @memberof EventInsightsStatus
+     */
+    'status'?: string;
     /**
      * Surface is the path prefix this status covers: /v1/event/insights.
      * @type {string}

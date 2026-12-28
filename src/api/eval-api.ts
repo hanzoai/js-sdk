@@ -399,11 +399,15 @@ export const EvalApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {string} [name] Name narrows to one score name.
          * @param {string} [runName] RunName narrows to the scores of one run.
          * @param {string} [traceId] TraceID narrows to the scores on one model call.
+         * @param {string} [runId] RunID narrows to scores linked to one shared execution run id.
+         * @param {string} [studyId] StudyID narrows to scores linked to one study id.
+         * @param {string} [benchmarkId] BenchmarkID narrows to scores linked to one benchmark id.
+         * @param {string} [candidateId] CandidateID narrows to scores linked to one evolution candidate id.
          * @param {number} [limit] Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getEvalScores: async (name?: string, runName?: string, traceId?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getEvalScores: async (name?: string, runName?: string, traceId?: string, runId?: string, studyId?: string, benchmarkId?: string, candidateId?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/eval/scores`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -432,6 +436,22 @@ export const EvalApiAxiosParamCreator = function (configuration?: Configuration)
                 localVarQueryParameter['traceId'] = traceId;
             }
 
+            if (runId !== undefined) {
+                localVarQueryParameter['runId'] = runId;
+            }
+
+            if (studyId !== undefined) {
+                localVarQueryParameter['studyId'] = studyId;
+            }
+
+            if (benchmarkId !== undefined) {
+                localVarQueryParameter['benchmarkId'] = benchmarkId;
+            }
+
+            if (candidateId !== undefined) {
+                localVarQueryParameter['candidateId'] = candidateId;
+            }
+
             if (limit !== undefined) {
                 localVarQueryParameter['limit'] = limit;
             }
@@ -453,11 +473,15 @@ export const EvalApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {string} [sessionId] SessionID narrows to one session, which for an evaluation is one run.
          * @param {string} [runName] RunName narrows to the calls one run made.
          * @param {string} [datasetName] Dataset narrows to the calls made against one dataset.
+         * @param {string} [runId] RunID narrows to traces linked to one shared execution run id.
+         * @param {string} [studyId] StudyID narrows to traces linked to one study id.
+         * @param {string} [benchmarkId] BenchmarkID narrows to traces linked to one benchmark id.
+         * @param {string} [candidateId] CandidateID narrows to traces linked to one evolution candidate id.
          * @param {number} [limit] Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getEvalTraces: async (sessionId?: string, runName?: string, datasetName?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getEvalTraces: async (sessionId?: string, runName?: string, datasetName?: string, runId?: string, studyId?: string, benchmarkId?: string, candidateId?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/eval/traces`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -484,6 +508,22 @@ export const EvalApiAxiosParamCreator = function (configuration?: Configuration)
 
             if (datasetName !== undefined) {
                 localVarQueryParameter['datasetName'] = datasetName;
+            }
+
+            if (runId !== undefined) {
+                localVarQueryParameter['runId'] = runId;
+            }
+
+            if (studyId !== undefined) {
+                localVarQueryParameter['studyId'] = studyId;
+            }
+
+            if (benchmarkId !== undefined) {
+                localVarQueryParameter['benchmarkId'] = benchmarkId;
+            }
+
+            if (candidateId !== undefined) {
+                localVarQueryParameter['candidateId'] = candidateId;
             }
 
             if (limit !== undefined) {
@@ -872,12 +912,16 @@ export const EvalApiFp = function(configuration?: Configuration) {
          * @param {string} [name] Name narrows to one score name.
          * @param {string} [runName] RunName narrows to the scores of one run.
          * @param {string} [traceId] TraceID narrows to the scores on one model call.
+         * @param {string} [runId] RunID narrows to scores linked to one shared execution run id.
+         * @param {string} [studyId] StudyID narrows to scores linked to one study id.
+         * @param {string} [benchmarkId] BenchmarkID narrows to scores linked to one benchmark id.
+         * @param {string} [candidateId] CandidateID narrows to scores linked to one evolution candidate id.
          * @param {number} [limit] Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getEvalScores(name?: string, runName?: string, traceId?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EvalScoreList>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getEvalScores(name, runName, traceId, limit, options);
+        async getEvalScores(name?: string, runName?: string, traceId?: string, runId?: string, studyId?: string, benchmarkId?: string, candidateId?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EvalScoreList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEvalScores(name, runName, traceId, runId, studyId, benchmarkId, candidateId, limit, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['EvalApi.getEvalScores']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -888,12 +932,16 @@ export const EvalApiFp = function(configuration?: Configuration) {
          * @param {string} [sessionId] SessionID narrows to one session, which for an evaluation is one run.
          * @param {string} [runName] RunName narrows to the calls one run made.
          * @param {string} [datasetName] Dataset narrows to the calls made against one dataset.
+         * @param {string} [runId] RunID narrows to traces linked to one shared execution run id.
+         * @param {string} [studyId] StudyID narrows to traces linked to one study id.
+         * @param {string} [benchmarkId] BenchmarkID narrows to traces linked to one benchmark id.
+         * @param {string} [candidateId] CandidateID narrows to traces linked to one evolution candidate id.
          * @param {number} [limit] Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getEvalTraces(sessionId?: string, runName?: string, datasetName?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EvalTraceList>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getEvalTraces(sessionId, runName, datasetName, limit, options);
+        async getEvalTraces(sessionId?: string, runName?: string, datasetName?: string, runId?: string, studyId?: string, benchmarkId?: string, candidateId?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EvalTraceList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEvalTraces(sessionId, runName, datasetName, runId, studyId, benchmarkId, candidateId, limit, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['EvalApi.getEvalTraces']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -1076,7 +1124,7 @@ export const EvalApiFactory = function (configuration?: Configuration, basePath?
          * @throws {RequiredError}
          */
         getEvalScores(requestParameters: EvalApiGetEvalScoresRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<EvalScoreList> {
-            return localVarFp.getEvalScores(requestParameters.name, requestParameters.runName, requestParameters.traceId, requestParameters.limit, options).then((request) => request(axios, basePath));
+            return localVarFp.getEvalScores(requestParameters.name, requestParameters.runName, requestParameters.traceId, requestParameters.runId, requestParameters.studyId, requestParameters.benchmarkId, requestParameters.candidateId, requestParameters.limit, options).then((request) => request(axios, basePath));
         },
         /**
          * Is the traces behind your evaluations — one per model call an evaluation made, carrying its input, output, model and timing — narrowed by any of sessionId, runName and datasetName.  Scoped by org AND by project: the project is the caller\'s server-minted scope, not a parameter, so it cannot be widened by asking. Requires a validated principal; 401 without one. Traces live in the datastore, so a deployment with none wired answers 503 rather than an empty page.
@@ -1086,7 +1134,7 @@ export const EvalApiFactory = function (configuration?: Configuration, basePath?
          * @throws {RequiredError}
          */
         getEvalTraces(requestParameters: EvalApiGetEvalTracesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<EvalTraceList> {
-            return localVarFp.getEvalTraces(requestParameters.sessionId, requestParameters.runName, requestParameters.datasetName, requestParameters.limit, options).then((request) => request(axios, basePath));
+            return localVarFp.getEvalTraces(requestParameters.sessionId, requestParameters.runName, requestParameters.datasetName, requestParameters.runId, requestParameters.studyId, requestParameters.benchmarkId, requestParameters.candidateId, requestParameters.limit, options).then((request) => request(axios, basePath));
         },
         /**
          * Writes a dataset — the named set of graded examples a run scores a model against — under the caller\'s org and answers 201 with it.  The NAME is the key, not an id: posting a name the org already has updates that dataset\'s description and metadata and keeps its original creation time, so this is create-or-edit and never a duplicate. Its items are untouched.  Requires a validated principal; 401 without one. The org comes from the validated owner claim, never from a client X-Org-Id, so a dataset can only ever be written under the caller\'s own tenant. A description over 64 KiB is 400.
@@ -1312,6 +1360,34 @@ export interface EvalApiGetEvalScoresRequest {
     readonly traceId?: string
 
     /**
+     * RunID narrows to scores linked to one shared execution run id.
+     * @type {string}
+     * @memberof EvalApiGetEvalScores
+     */
+    readonly runId?: string
+
+    /**
+     * StudyID narrows to scores linked to one study id.
+     * @type {string}
+     * @memberof EvalApiGetEvalScores
+     */
+    readonly studyId?: string
+
+    /**
+     * BenchmarkID narrows to scores linked to one benchmark id.
+     * @type {string}
+     * @memberof EvalApiGetEvalScores
+     */
+    readonly benchmarkId?: string
+
+    /**
+     * CandidateID narrows to scores linked to one evolution candidate id.
+     * @type {string}
+     * @memberof EvalApiGetEvalScores
+     */
+    readonly candidateId?: string
+
+    /**
      * Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
      * @type {number}
      * @memberof EvalApiGetEvalScores
@@ -1345,6 +1421,34 @@ export interface EvalApiGetEvalTracesRequest {
      * @memberof EvalApiGetEvalTraces
      */
     readonly datasetName?: string
+
+    /**
+     * RunID narrows to traces linked to one shared execution run id.
+     * @type {string}
+     * @memberof EvalApiGetEvalTraces
+     */
+    readonly runId?: string
+
+    /**
+     * StudyID narrows to traces linked to one study id.
+     * @type {string}
+     * @memberof EvalApiGetEvalTraces
+     */
+    readonly studyId?: string
+
+    /**
+     * BenchmarkID narrows to traces linked to one benchmark id.
+     * @type {string}
+     * @memberof EvalApiGetEvalTraces
+     */
+    readonly benchmarkId?: string
+
+    /**
+     * CandidateID narrows to traces linked to one evolution candidate id.
+     * @type {string}
+     * @memberof EvalApiGetEvalTraces
+     */
+    readonly candidateId?: string
 
     /**
      * Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
@@ -1564,7 +1668,7 @@ export class EvalApi extends BaseAPI {
      * @memberof EvalApi
      */
     public getEvalScores(requestParameters: EvalApiGetEvalScoresRequest = {}, options?: RawAxiosRequestConfig) {
-        return EvalApiFp(this.configuration).getEvalScores(requestParameters.name, requestParameters.runName, requestParameters.traceId, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+        return EvalApiFp(this.configuration).getEvalScores(requestParameters.name, requestParameters.runName, requestParameters.traceId, requestParameters.runId, requestParameters.studyId, requestParameters.benchmarkId, requestParameters.candidateId, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1576,7 +1680,7 @@ export class EvalApi extends BaseAPI {
      * @memberof EvalApi
      */
     public getEvalTraces(requestParameters: EvalApiGetEvalTracesRequest = {}, options?: RawAxiosRequestConfig) {
-        return EvalApiFp(this.configuration).getEvalTraces(requestParameters.sessionId, requestParameters.runName, requestParameters.datasetName, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+        return EvalApiFp(this.configuration).getEvalTraces(requestParameters.sessionId, requestParameters.runName, requestParameters.datasetName, requestParameters.runId, requestParameters.studyId, requestParameters.benchmarkId, requestParameters.candidateId, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

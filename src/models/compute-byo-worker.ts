@@ -36,6 +36,18 @@ export interface ComputeByoWorker {
      */
     'arch'?: string;
     /**
+     * Busy reports whether this linked machine is currently occupied (for example holding a local research GPU lock or running above its GPU utilization ceiling) and will defer idle-only work until free.
+     * @type {boolean}
+     * @memberof ComputeByoWorker
+     */
+    'busy'?: boolean;
+    /**
+     * BusyReason names why Busy is true (e.g. \"local_gpu_lock_held\" or \"gpu_utilization_high\"); omitted when the node is idle.
+     * @type {string}
+     * @memberof ComputeByoWorker
+     */
+    'busyReason'?: string;
+    /**
      * Capabilities is what this worker offers the org: \"studio.render\" when the node can render, \"engine.serve\" when it serves a model endpoint. A node advertises one only once it can honour it, so an absent list means a node that has dialed in but is not ready to serve any of them yet.
      * @type {Array<string>}
      * @memberof ComputeByoWorker

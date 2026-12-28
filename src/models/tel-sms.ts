@@ -21,6 +21,12 @@
  */
 export interface TelSMS {
     /**
+     * ClientRef is the caller\'s own reference for this message, kept as given and listed by (GET /v1/tel/messages?clientRef=). It is the org\'s alone.
+     * @type {string}
+     * @memberof TelSMS
+     */
+    'clientRef'?: string;
+    /**
      * From is the sending number in E.164, and must be one this org holds.
      * @type {string}
      * @memberof TelSMS

@@ -75,7 +75,7 @@ export interface IamInvitation {
      */
     'generated'?: boolean;
     /**
-     * Persisted fields
+     * 
      * @type {string}
      * @memberof IamInvitation
      */
@@ -110,6 +110,12 @@ export interface IamInvitation {
      * @memberof IamInvitation
      */
     'quota'?: number;
+    /**
+     * Role is the role a redeemer arrives holding in Owner: \"member\" (or empty) or \"admin\". An admin role is written only by a caller users.Admin lets grant org-admin there, and redeeming applies it: an account that signs up through it is its org\'s admin, and one that accepts it holds an admin membership.
+     * @type {string}
+     * @memberof IamInvitation
+     */
+    'role'?: string;
     /**
      * SentTime is when an email about this invitation last went to its pinned address (RFC 3339), \"\" when none has. It paces resends, so the send endpoint cannot be used to mail one address over and over.
      * @type {string}

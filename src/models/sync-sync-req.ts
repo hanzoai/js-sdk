@@ -36,7 +36,7 @@ export interface SyncSyncReq {
      */
     'direction'?: string;
     /**
-     * Kind is what is being synced. Only \"git\" today, which is also the default.
+     * Kind is what is being synced: \"git\" (default), \"collab\" (issues, PRs/MRs, thread comments, and CI commit statuses), or \"ci\" (CI commit statuses only).
      * @type {string}
      * @memberof SyncSyncReq
      */

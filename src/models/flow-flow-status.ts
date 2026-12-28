@@ -21,16 +21,28 @@
  */
 export interface FlowFlowStatus {
     /**
-     * Reachable is true when the flow service answered its health probe.
+     * Durable is true when the org\'s flow and run store is open.
      * @type {boolean}
      * @memberof FlowFlowStatus
      */
-    'reachable'?: boolean;
+    'durable'?: boolean;
     /**
-     * Version is the flow service\'s own version, present only when reachable.
+     * Engine is the executor every run goes through.
      * @type {string}
      * @memberof FlowFlowStatus
      */
-    'version'?: string;
+    'engine'?: string;
+    /**
+     * Scheduler is true when the shared embedded hanzoai/tasks scheduler is attached.
+     * @type {boolean}
+     * @memberof FlowFlowStatus
+     */
+    'scheduler'?: boolean;
+    /**
+     * Schema is the graph document the engine runs.
+     * @type {string}
+     * @memberof FlowFlowStatus
+     */
+    'schema'?: string;
 }
 

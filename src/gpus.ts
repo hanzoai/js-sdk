@@ -1,4 +1,4 @@
-// gpus — strictly typed client for /v1/gpus and /v1/research/dispatch with Zoo/Science lineage & progress.
+// gpus — /v1/gpus inventory and queue with Zoo/Science lineage and progress. Runs start on client.science.runs.
 
 import { value, type Call } from './answer';
 
@@ -102,59 +102,6 @@ export interface GpuQueueOut {
   data?: GpuJob[];
 }
 
-export interface GpuRunBody {
-  id?: string;
-  type?: string;
-  gpu?: string;
-  device_id?: string;
-  command?: string | string[];
-  input?: Record<string, unknown>;
-  backend?: string;
-  memory_gb?: number;
-  timeout_seconds?: number;
-  attempts?: number;
-  when_idle_only?: boolean;
-  zoo_family?: string;
-  species?: string;
-  study_id?: string;
-  experiment_id?: string;
-  hypothesis_id?: string;
-  lineage_id?: string;
-  science_run_id?: string;
-}
-
-export interface ResearchDispatchBody {
-  kind: 'build' | 'test' | 'train' | 'bench';
-  repo: string;
-  ref?: string;
-  command: string;
-  study_id?: string;
-  experiment_id?: string;
-  zoo_family?: string;
-  species?: string;
-  lineage_id?: string;
-  hypothesis_id?: string;
-  budget_micro_usd?: number;
-  timeout_seconds?: number;
-  idempotency_key?: string;
-}
-
-export interface ResearchDispatchReceipt {
-  id: string;
-  scheduler_id: string;
-  ledger_receipt_id: string;
-  ledger_receipt_sha256: string;
-  status: string;
-  budget_micro_usd?: number;
-  timeout_seconds?: number;
-  deduplicated?: boolean;
-  zoo_family?: string;
-  species?: string;
-  lineage_id?: string;
-  hypothesis_id?: string;
-  progress?: GpuProgress;
-}
-
 function asTyped<T>(body: unknown): T {
   return body as T;
 }
@@ -213,43 +160,9 @@ export class Gpus {
     return value(reply, asTyped<GpuJob>);
   }
 
-  /** POST /v1/gpus/run or POST /v1/gpus/:id/run */
-  async run(body: GpuRunBody): Promise<GpuJob> {
-    const target = body.gpu?.trim();
-    const path = target ? `/v1/gpus/${encodeURIComponent(target)}/run` : '/v1/gpus/run';
-    const normalized: GpuRunBody = {
-      ...body,
-      ...(body.zoo_family ? { zoo_family: body.zoo_family.trim().toLowerCase() } : {}),
-      ...(body.species ? { species: body.species.trim().toLowerCase() } : {}),
-    };
-    const reply = await this.call('POST', path, { body: normalized });
-    return value(reply, asTyped<GpuJob>);
-  }
-
   /** DELETE /v1/gpus/queue/:id */
   async cancel(jobId: string): Promise<unknown> {
     const reply = await this.call('DELETE', `/v1/gpus/queue/${seg(jobId, 'job id')}`);
-    return value(reply, asTyped<unknown>);
-  }
-
-  /** POST /v1/research/dispatch */
-  async dispatchResearch(body: ResearchDispatchBody): Promise<ResearchDispatchReceipt> {
-    const normalized: ResearchDispatchBody = {
-      ...body,
-      ...(body.zoo_family ? { zoo_family: body.zoo_family.trim().toLowerCase() } : {}),
-      ...(body.species ? { species: body.species.trim().toLowerCase() } : {}),
-    };
-    const reply = await this.call('POST', '/v1/research/dispatch', { body: normalized });
-    return value(reply, asTyped<ResearchDispatchReceipt>);
-  }
-
-  /** POST /v1/research/dispatch/:id/cancel */
-  async cancelResearch(dispatchId: string, reason?: string): Promise<unknown> {
-    const reply = await this.call(
-      'POST',
-      `/v1/research/dispatch/${seg(dispatchId, 'dispatch id')}/cancel`,
-      { body: reason ? { reason } : {} },
-    );
     return value(reply, asTyped<unknown>);
   }
 }

@@ -54,6 +54,8 @@ import type { BillingCheckoutView } from '../models';
 // @ts-ignore
 import type { BillingCollected } from '../models';
 // @ts-ignore
+import type { BillingCommerceBalance } from '../models';
+// @ts-ignore
 import type { BillingCompleteIn } from '../models';
 // @ts-ignore
 import type { BillingCreditBalance } from '../models';
@@ -63,6 +65,8 @@ import type { BillingCreditGrants } from '../models';
 import type { BillingCryptoAsset } from '../models';
 // @ts-ignore
 import type { BillingCryptoDeposit } from '../models';
+// @ts-ignore
+import type { BillingCryptoDeposits } from '../models';
 // @ts-ignore
 import type { BillingCryptoOptions } from '../models';
 // @ts-ignore
@@ -88,6 +92,8 @@ import type { BillingInvoiceRef } from '../models';
 // @ts-ignore
 import type { BillingInvoices } from '../models';
 // @ts-ignore
+import type { BillingLinkBody } from '../models';
+// @ts-ignore
 import type { BillingMode } from '../models';
 // @ts-ignore
 import type { BillingModeIn } from '../models';
@@ -97,6 +103,8 @@ import type { BillingPayPalOrderOut } from '../models';
 import type { BillingPayout } from '../models';
 // @ts-ignore
 import type { BillingPaypalOrderIn } from '../models';
+// @ts-ignore
+import type { BillingPlanLinkState } from '../models';
 // @ts-ignore
 import type { BillingPriceQuote } from '../models';
 // @ts-ignore
@@ -139,6 +147,10 @@ import type { BillingTopupIntentState } from '../models';
 import type { BillingTransaction } from '../models';
 // @ts-ignore
 import type { BillingTransactions } from '../models';
+// @ts-ignore
+import type { BillingTransferIn } from '../models';
+// @ts-ignore
+import type { BillingTransferred } from '../models';
 // @ts-ignore
 import type { BillingUsageReceipt } from '../models';
 // @ts-ignore
@@ -564,8 +576,8 @@ export const BillingApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * Answers the spendable prepaid balance of the wallet this caller bills from — the same wallet the AI prepaid gate reads before admitting a paid request, the edge meter debits, and a top-up credits.  The wallet is an ADDRESS, not an org: `account` echoes the key resolved within the ledger — the org\'s shared pool for a tenant org, a personal account for a member of the shared signup org. The echo is the point. A browser could only GUESS its own payer by decoding its own token, and a guess that disagrees with the server is how money lands in an account the gate never reads.  `balance`, `holds` and `available` are whole USD cents, ROUNDED from the ledger\'s exact 18-decimal value. On the co-resident ledger `holds` is 0 and `available` equals `balance`: the gate\'s reservations live in its own pod and are never posted, so the settled balance IS the spendable one.  `cash`, `line` and `credit` say where `available` came from, and add up to it. `cash` is money the customer paid — a settled card payment or a recorded wire. `credit` is money Hanzo minted: signup and promotional credit, admin grants. `line` is what is left of the org\'s postpaid credit line (`creditLimit`), and `due` what the account owes on it: usage the line paid for, invoiced, and paid down first by the next payment. A debit draws cash, then the line, then credit; granted credit never pays what is due. The three line fields are absent when the ledger did not report them.  `prepaid` is `cash` plus `line`: what pays for a model of another maker (OpenAI, Anthropic, Google and the rest). Granted `credit` does not, unless the usage policy says so, so a picker that shows Top up on those models shows it when `prepaid` is 0 and never reads the credit rule itself; `GET /v1/ai/limits` `pays` is the policy\'s own answer, per class.  The ledger is the caller\'s own org, taken from the VALIDATED IAM owner claim and never from a client header. No validated principal is 401. A balance that cannot be READ is 502, never 0: unknown is not broke.
-         * @summary Prepaid credit the caller\'s org can still spend
+         * Answers the spendable prepaid balance of the wallet this caller bills from — the same wallet the AI prepaid gate reads before admitting a paid request, the edge meter debits, and a top-up or admin grant credits.  The wallet is an ADDRESS, not an org: `account` echoes the key resolved within the ledger — the org\'s shared pool for a tenant org, a personal account for a member of the shared signup org.  `balance`, `holds` and `available` are whole USD cents, floored from the ledger\'s exact 18-decimal value. `cash`, `line` and `credit` say where `available` came from, and add up to it; `prepaid` is `cash` plus `line`.  Scoped to the caller\'s own org from the validated IAM principal (401 without one). A balance that cannot be read is 502, never 0: unknown is not broke.
+         * @summary Answers the spendable prepaid balance of the wallet this caller bills from — the same wallet the AI prepaid gate reads before admitting a paid request, the edge meter debits, and a top-up or admin grant credits.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -810,6 +822,45 @@ export const BillingApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Lists the caller\'s recent crypto deposit intents, newest first.  Scoped to the validated caller\'s org and billing identity, so pending, confirming, and settled deposits appear immediately on the billing invoices screen before settlement emits an invoice PDF.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
+         * @summary Lists the caller\'s recent crypto deposit intents, newest first.
+         * @param {number} [limit] Limit caps the number of recent deposit intents returned (default 20, max 100).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getBillingCryptoDeposits: async (limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/billing/crypto/deposits`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Answers the terms to sign a USDC top-up against, for an agent or a person paying from a wallet: the treasury to pay, the networks and USDC contracts, the EIP-712 domain and types, the limits, and a nonce issued to the caller.  Sign TransferWithAuthorization {from, to: payTo, value, validAfter, validBefore, nonce} under one network\'s domain, then POST it here with the salt. The nonce is the caller\'s own: a payment signed against it credits the caller and cannot be presented by anyone else.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
          * @summary Answers the terms to sign a USDC top-up against, for an agent or a person paying from a wallet: the treasury to pay, the networks and USDC contracts, the EIP-712 domain and types, the limits, and a nonce issued to the caller.
          * @param {*} [options] Override http request option.
@@ -957,10 +1008,11 @@ export const BillingApiAxiosParamCreator = function (configuration?: Configurati
          * @param {string} [subscriptionId] 
          * @param {number} [limit] 
          * @param {string} [cursor] 
+         * @param {string} [clientRef] ClientRef narrows the listing to invoices raised under this caller reference within the org. Appended last for ZAP wire.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getBillingInvoices: async (subject?: string, status?: string, subscriptionId?: string, limit?: number, cursor?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getBillingInvoices: async (subject?: string, status?: string, subscriptionId?: string, limit?: number, cursor?: string, clientRef?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/billing/invoices`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -995,6 +1047,10 @@ export const BillingApiAxiosParamCreator = function (configuration?: Configurati
 
             if (cursor !== undefined) {
                 localVarQueryParameter['cursor'] = cursor;
+            }
+
+            if (clientRef !== undefined) {
+                localVarQueryParameter['clientRef'] = clientRef;
             }
 
 
@@ -1833,6 +1889,40 @@ export const BillingApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Answers the plan the org you act in borrows, and the plans you could lend it.  `link` is the plan this org uses, omitted when it uses none; `live` is false once the plan it was lent from has lapsed, and the link then confers nothing. Any member of the org may read it. `plans` is every live paid plan YOU hold — your own wallet in the shared signup org and each org you own — whoever else is in the org, with `org` naming the org one is already lent to. `canLink` and `canUnlink` say what you may do from here, by the rules the writes enforce: link a plan if you are an owner or admin of an org that may borrow, holds no live paid plan of its own and borrows none; end the link if you are an owner or admin of the org or hold the plan it is lent from.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
+         * @summary The plan this org borrows, and the plans you could lend it
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanLink: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/billing/link`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Issues a draft invoice: moves it to OPEN, assigns its number, and makes it collectible. It is the org admin\'s act; a member is refused 403.  Only a draft can be issued. An invoice already open, paid or void is refused with the state machine\'s own reason rather than being silently re-issued, which would mint a second number for one debt.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
          * @summary Issue a draft invoice, making it collectible
          * @param {string} id ID is the invoice id.
@@ -1870,6 +1960,46 @@ export const BillingApiAxiosParamCreator = function (configuration?: Configurati
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(billingInvoiceRef, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Uses a plan you hold on the org you act in.  The whole org is covered by it, and one plan is lent to at most one org. You must be an owner or admin of the org, and `from` must be one of your own `plans`: your own wallet in the shared signup org, or an org you own. The org keeps its own wallet and its own included allowance; a plan lent to it is never its to cancel. Refusals: 403 when you are not an owner or admin; 400 `no_plan_to_link` when `from` is not a live paid plan you hold; 400 `org_cannot_link` for the shared signup org, a held or reserved org, or the plan\'s own org; 409 `org_has_plan` when the org already holds a live paid plan of its own; 409 `plan_already_linked` when the plan is lent to another org; 409 `org_already_linked` when the org already uses one. It is on the audit trail.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
+         * @summary Use a plan you hold on this org
+         * @param {BillingLinkBody} billingLinkBody 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        linkPlan: async (billingLinkBody: BillingLinkBody, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'billingLinkBody' is not null or undefined
+            assertParamExists('linkPlan', 'billingLinkBody', billingLinkBody)
+            const localVarPath = `/v1/billing/link`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(billingLinkBody, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1958,6 +2088,82 @@ export const BillingApiAxiosParamCreator = function (configuration?: Configurati
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(billingCheckoutChange, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Updates the billing address or caller-supplied metadata on one saved payment method.  A saved method is a card or account VAULTED at the processor: what is stored here is the processor\'s token for it plus the last four digits and the expiry a customer recognises it by, never a card number.  The list is the caller\'s OWN — the wallet this request bills from, resolved server-side — so a query cannot widen it to another customer of the same org.  `/v1/billing/portal/methods` answers the same list under the name a hosted checkout addresses it by. One set of rows, two spellings; a card added at either is present at both.
+         * @summary Update billing details on a saved card or account
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchBillingMethodsById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('patchBillingMethodsById', 'id', id)
+            const localVarPath = `/v1/billing/methods/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Updates the billing address or caller-supplied metadata on one saved payment method.  A saved method is a card or account VAULTED at the processor: what is stored here is the processor\'s token for it plus the last four digits and the expiry a customer recognises it by, never a card number.  The list is the caller\'s OWN — the wallet this request bills from, resolved server-side — so a query cannot widen it to another customer of the same org.  `/v1/billing/portal/methods` answers the same list under the name a hosted checkout addresses it by. One set of rows, two spellings; a card added at either is present at both.
+         * @summary Update billing details on a saved card or account
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchBillingPortalMethodsById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('patchBillingPortalMethodsById', 'id', id)
+            const localVarPath = `/v1/billing/portal/methods/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -2295,6 +2501,44 @@ export const BillingApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Marks one saved payment method as the default instrument for renewals and auto-reload.  A saved method is a card or account VAULTED at the processor: what is stored here is the processor\'s token for it plus the last four digits and the expiry a customer recognises it by, never a card number.  The list is the caller\'s OWN — the wallet this request bills from, resolved server-side — so a query cannot widen it to another customer of the same org.  `/v1/billing/portal/methods` answers the same list under the name a hosted checkout addresses it by. One set of rows, two spellings; a card added at either is present at both.
+         * @summary Set one saved card or account as default
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postBillingMethodsByIdDefault: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postBillingMethodsByIdDefault', 'id', id)
+            const localVarPath = `/v1/billing/methods/{id}/default`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Moves this org between sandbox money and real money.  It decides whether a charge hits a real card, so it is the one posture change that is not self-service: the platform bar, never an org owner, because an org that could put itself in test mode could take priced work for free.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
          * @summary Moves this org between sandbox money and real money.
          * @param {BillingModeIn} billingModeIn 
@@ -2386,6 +2630,44 @@ export const BillingApiAxiosParamCreator = function (configuration?: Configurati
          */
         postBillingPortalMethods: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/billing/portal/methods`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Marks one saved payment method as the default instrument for renewals and auto-reload.  A saved method is a card or account VAULTED at the processor: what is stored here is the processor\'s token for it plus the last four digits and the expiry a customer recognises it by, never a card number.  The list is the caller\'s OWN — the wallet this request bills from, resolved server-side — so a query cannot widen it to another customer of the same org.  `/v1/billing/portal/methods` answers the same list under the name a hosted checkout addresses it by. One set of rows, two spellings; a card added at either is present at both.
+         * @summary Set one saved card or account as default
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postBillingPortalMethodsByIdDefault: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postBillingPortalMethodsByIdDefault', 'id', id)
+            const localVarPath = `/v1/billing/portal/methods/{id}/default`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -2805,6 +3087,46 @@ export const BillingApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Carries credit from one wallet to another, in one org\'s books or two, once per ref: the way a balance left where its owner no longer works is moved to where they do. The amount leaves the source and arrives exactly, as a transfer. Nothing is minted and nothing is revenue, and only credit moves; a wallet whose credit does not cover the amount is 400.  A repeat answers the first and posts nothing, and a ref already naming another amount or another pair of wallets is 409. A transfer that stopped between the books is finished by asking it again.  SuperAdmin only. Every transfer, and every refusal of one, is on the audit trail as billing.transferred, naming both ends, the amount, the ref and who attested it.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
+         * @summary Carries credit from one wallet to another, in one org\'s books or two, once per ref: the way a balance left where its owner no longer works is moved to where they do.
+         * @param {BillingTransferIn} billingTransferIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postBillingTransfer: async (billingTransferIn: BillingTransferIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'billingTransferIn' is not null or undefined
+            assertParamExists('postBillingTransfer', 'billingTransferIn', billingTransferIn)
+            const localVarPath = `/v1/billing/transfer`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(billingTransferIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Debits one act an application metered to the org it acts for, and answers the receipt.  The caller is an application acting as itself — an IAM client_credentials token — and the org is the one that token acts in: the application\'s own, or one that granted it membership, selected with X-Org-Id and named again in `org`. A person, an API key, an unauthenticated caller, and a body naming an org the token does not act in are all refused before anything is debited.  The debit lands in the same ledger every other meter writes, in the wallet GET /v1/billing/balance reports for the same caller. It is exactly-once on `id`: a retry answers the same receipt, and the same id for a different amount is 409. Recording does not gate — the work already happened — so a caller that must refuse unfunded work asks GET /v1/billing/balance and GET /v1/billing/alerts/authorize first.
          * @summary Debits one act an application metered to the org it acts for, and answers the receipt.
          * @param {BillingUsageReport} billingUsageReport 
@@ -3053,6 +3375,40 @@ export const BillingApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Stops using a linked plan.  Without a query it ends the link of the org you act in: an owner or admin of the org may, and so may the person who holds the account the plan is lent from. With `from=<account>` it ends the link that account\'s plan is lent through, from whatever org you act in — so someone removed from the borrowing org can still take their plan back — and `from` must be one of your own `plans`. Ending a link frees the plan to be lent again. Answers 404 when nothing is linked and 403 when it is not yours to end. It is on the audit trail.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
+         * @summary Stop using a linked plan
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        unlinkPlan: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/billing/link`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Voids a draft or issued invoice — the cancel. It is the org admin\'s act; a member is refused 403.  A paid invoice cannot be voided: money has moved, and the correction for that is a refund, not an erasure. The state machine refuses it and that refusal is the answer.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
          * @summary Void a draft or issued invoice
          * @param {string} id ID is the invoice id.
@@ -3241,12 +3597,12 @@ export const BillingApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Answers the spendable prepaid balance of the wallet this caller bills from — the same wallet the AI prepaid gate reads before admitting a paid request, the edge meter debits, and a top-up credits.  The wallet is an ADDRESS, not an org: `account` echoes the key resolved within the ledger — the org\'s shared pool for a tenant org, a personal account for a member of the shared signup org. The echo is the point. A browser could only GUESS its own payer by decoding its own token, and a guess that disagrees with the server is how money lands in an account the gate never reads.  `balance`, `holds` and `available` are whole USD cents, ROUNDED from the ledger\'s exact 18-decimal value. On the co-resident ledger `holds` is 0 and `available` equals `balance`: the gate\'s reservations live in its own pod and are never posted, so the settled balance IS the spendable one.  `cash`, `line` and `credit` say where `available` came from, and add up to it. `cash` is money the customer paid — a settled card payment or a recorded wire. `credit` is money Hanzo minted: signup and promotional credit, admin grants. `line` is what is left of the org\'s postpaid credit line (`creditLimit`), and `due` what the account owes on it: usage the line paid for, invoiced, and paid down first by the next payment. A debit draws cash, then the line, then credit; granted credit never pays what is due. The three line fields are absent when the ledger did not report them.  `prepaid` is `cash` plus `line`: what pays for a model of another maker (OpenAI, Anthropic, Google and the rest). Granted `credit` does not, unless the usage policy says so, so a picker that shows Top up on those models shows it when `prepaid` is 0 and never reads the credit rule itself; `GET /v1/ai/limits` `pays` is the policy\'s own answer, per class.  The ledger is the caller\'s own org, taken from the VALIDATED IAM owner claim and never from a client header. No validated principal is 401. A balance that cannot be READ is 502, never 0: unknown is not broke.
-         * @summary Prepaid credit the caller\'s org can still spend
+         * Answers the spendable prepaid balance of the wallet this caller bills from — the same wallet the AI prepaid gate reads before admitting a paid request, the edge meter debits, and a top-up or admin grant credits.  The wallet is an ADDRESS, not an org: `account` echoes the key resolved within the ledger — the org\'s shared pool for a tenant org, a personal account for a member of the shared signup org.  `balance`, `holds` and `available` are whole USD cents, floored from the ledger\'s exact 18-decimal value. `cash`, `line` and `credit` say where `available` came from, and add up to it; `prepaid` is `cash` plus `line`.  Scoped to the caller\'s own org from the validated IAM principal (401 without one). A balance that cannot be read is 502, never 0: unknown is not broke.
+         * @summary Answers the spendable prepaid balance of the wallet this caller bills from — the same wallet the AI prepaid gate reads before admitting a paid request, the edge meter debits, and a top-up or admin grant credits.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getBillingBalance(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async getBillingBalance(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BillingCommerceBalance>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getBillingBalance(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['BillingApi.getBillingBalance']?.[localVarOperationServerIndex]?.url;
@@ -3327,6 +3683,19 @@ export const BillingApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Lists the caller\'s recent crypto deposit intents, newest first.  Scoped to the validated caller\'s org and billing identity, so pending, confirming, and settled deposits appear immediately on the billing invoices screen before settlement emits an invoice PDF.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
+         * @summary Lists the caller\'s recent crypto deposit intents, newest first.
+         * @param {number} [limit] Limit caps the number of recent deposit intents returned (default 20, max 100).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getBillingCryptoDeposits(limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BillingCryptoDeposits>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getBillingCryptoDeposits(limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BillingApi.getBillingCryptoDeposits']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Answers the terms to sign a USDC top-up against, for an agent or a person paying from a wallet: the treasury to pay, the networks and USDC contracts, the EIP-712 domain and types, the limits, and a nonce issued to the caller.  Sign TransferWithAuthorization {from, to: payTo, value, validAfter, validBefore, nonce} under one network\'s domain, then POST it here with the salt. The nonce is the caller\'s own: a payment signed against it credits the caller and cannot be presented by anyone else.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
          * @summary Answers the terms to sign a USDC top-up against, for an agent or a person paying from a wallet: the treasury to pay, the networks and USDC contracts, the EIP-712 domain and types, the limits, and a nonce issued to the caller.
          * @param {*} [options] Override http request option.
@@ -3383,11 +3752,12 @@ export const BillingApiFp = function(configuration?: Configuration) {
          * @param {string} [subscriptionId] 
          * @param {number} [limit] 
          * @param {string} [cursor] 
+         * @param {string} [clientRef] ClientRef narrows the listing to invoices raised under this caller reference within the org. Appended last for ZAP wire.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getBillingInvoices(subject?: string, status?: string, subscriptionId?: string, limit?: number, cursor?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BillingInvoices>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getBillingInvoices(subject, status, subscriptionId, limit, cursor, options);
+        async getBillingInvoices(subject?: string, status?: string, subscriptionId?: string, limit?: number, cursor?: string, clientRef?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BillingInvoices>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getBillingInvoices(subject, status, subscriptionId, limit, cursor, clientRef, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['BillingApi.getBillingInvoices']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -3676,6 +4046,18 @@ export const BillingApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Answers the plan the org you act in borrows, and the plans you could lend it.  `link` is the plan this org uses, omitted when it uses none; `live` is false once the plan it was lent from has lapsed, and the link then confers nothing. Any member of the org may read it. `plans` is every live paid plan YOU hold — your own wallet in the shared signup org and each org you own — whoever else is in the org, with `org` naming the org one is already lent to. `canLink` and `canUnlink` say what you may do from here, by the rules the writes enforce: link a plan if you are an owner or admin of an org that may borrow, holds no live paid plan of its own and borrows none; end the link if you are an owner or admin of the org or hold the plan it is lent from.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
+         * @summary The plan this org borrows, and the plans you could lend it
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPlanLink(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BillingPlanLinkState>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPlanLink(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BillingApi.getPlanLink']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Issues a draft invoice: moves it to OPEN, assigns its number, and makes it collectible. It is the org admin\'s act; a member is refused 403.  Only a draft can be issued. An invoice already open, paid or void is refused with the state machine\'s own reason rather than being silently re-issued, which would mint a second number for one debt.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
          * @summary Issue a draft invoice, making it collectible
          * @param {string} id ID is the invoice id.
@@ -3687,6 +4069,19 @@ export const BillingApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.issueInvoice(id, billingInvoiceRef, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['BillingApi.issueInvoice']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Uses a plan you hold on the org you act in.  The whole org is covered by it, and one plan is lent to at most one org. You must be an owner or admin of the org, and `from` must be one of your own `plans`: your own wallet in the shared signup org, or an org you own. The org keeps its own wallet and its own included allowance; a plan lent to it is never its to cancel. Refusals: 403 when you are not an owner or admin; 400 `no_plan_to_link` when `from` is not a live paid plan you hold; 400 `org_cannot_link` for the shared signup org, a held or reserved org, or the plan\'s own org; 409 `org_has_plan` when the org already holds a live paid plan of its own; 409 `plan_already_linked` when the plan is lent to another org; 409 `org_already_linked` when the org already uses one. It is on the audit trail.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
+         * @summary Use a plan you hold on this org
+         * @param {BillingLinkBody} billingLinkBody 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async linkPlan(billingLinkBody: BillingLinkBody, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BillingPlanLinkState>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.linkPlan(billingLinkBody, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BillingApi.linkPlan']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -3715,6 +4110,32 @@ export const BillingApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.patchBillingCheckoutsById(id, billingCheckoutChange, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['BillingApi.patchBillingCheckoutsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Updates the billing address or caller-supplied metadata on one saved payment method.  A saved method is a card or account VAULTED at the processor: what is stored here is the processor\'s token for it plus the last four digits and the expiry a customer recognises it by, never a card number.  The list is the caller\'s OWN — the wallet this request bills from, resolved server-side — so a query cannot widen it to another customer of the same org.  `/v1/billing/portal/methods` answers the same list under the name a hosted checkout addresses it by. One set of rows, two spellings; a card added at either is present at both.
+         * @summary Update billing details on a saved card or account
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async patchBillingMethodsById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.patchBillingMethodsById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BillingApi.patchBillingMethodsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Updates the billing address or caller-supplied metadata on one saved payment method.  A saved method is a card or account VAULTED at the processor: what is stored here is the processor\'s token for it plus the last four digits and the expiry a customer recognises it by, never a card number.  The list is the caller\'s OWN — the wallet this request bills from, resolved server-side — so a query cannot widen it to another customer of the same org.  `/v1/billing/portal/methods` answers the same list under the name a hosted checkout addresses it by. One set of rows, two spellings; a card added at either is present at both.
+         * @summary Update billing details on a saved card or account
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async patchBillingPortalMethodsById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.patchBillingPortalMethodsById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BillingApi.patchBillingPortalMethodsById']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -3825,6 +4246,19 @@ export const BillingApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Marks one saved payment method as the default instrument for renewals and auto-reload.  A saved method is a card or account VAULTED at the processor: what is stored here is the processor\'s token for it plus the last four digits and the expiry a customer recognises it by, never a card number.  The list is the caller\'s OWN — the wallet this request bills from, resolved server-side — so a query cannot widen it to another customer of the same org.  `/v1/billing/portal/methods` answers the same list under the name a hosted checkout addresses it by. One set of rows, two spellings; a card added at either is present at both.
+         * @summary Set one saved card or account as default
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postBillingMethodsByIdDefault(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postBillingMethodsByIdDefault(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BillingApi.postBillingMethodsByIdDefault']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Moves this org between sandbox money and real money.  It decides whether a charge hits a real card, so it is the one posture change that is not self-service: the platform bar, never an org owner, because an org that could put itself in test mode could take priced work for free.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
          * @summary Moves this org between sandbox money and real money.
          * @param {BillingModeIn} billingModeIn 
@@ -3861,6 +4295,19 @@ export const BillingApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postBillingPortalMethods(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['BillingApi.postBillingPortalMethods']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Marks one saved payment method as the default instrument for renewals and auto-reload.  A saved method is a card or account VAULTED at the processor: what is stored here is the processor\'s token for it plus the last four digits and the expiry a customer recognises it by, never a card number.  The list is the caller\'s OWN — the wallet this request bills from, resolved server-side — so a query cannot widen it to another customer of the same org.  `/v1/billing/portal/methods` answers the same list under the name a hosted checkout addresses it by. One set of rows, two spellings; a card added at either is present at both.
+         * @summary Set one saved card or account as default
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postBillingPortalMethodsByIdDefault(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postBillingPortalMethodsByIdDefault(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BillingApi.postBillingPortalMethodsByIdDefault']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -3994,6 +4441,19 @@ export const BillingApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Carries credit from one wallet to another, in one org\'s books or two, once per ref: the way a balance left where its owner no longer works is moved to where they do. The amount leaves the source and arrives exactly, as a transfer. Nothing is minted and nothing is revenue, and only credit moves; a wallet whose credit does not cover the amount is 400.  A repeat answers the first and posts nothing, and a ref already naming another amount or another pair of wallets is 409. A transfer that stopped between the books is finished by asking it again.  SuperAdmin only. Every transfer, and every refusal of one, is on the audit trail as billing.transferred, naming both ends, the amount, the ref and who attested it.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
+         * @summary Carries credit from one wallet to another, in one org\'s books or two, once per ref: the way a balance left where its owner no longer works is moved to where they do.
+         * @param {BillingTransferIn} billingTransferIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postBillingTransfer(billingTransferIn: BillingTransferIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BillingTransferred>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postBillingTransfer(billingTransferIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BillingApi.postBillingTransfer']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Debits one act an application metered to the org it acts for, and answers the receipt.  The caller is an application acting as itself — an IAM client_credentials token — and the org is the one that token acts in: the application\'s own, or one that granted it membership, selected with X-Org-Id and named again in `org`. A person, an API key, an unauthenticated caller, and a body naming an org the token does not act in are all refused before anything is debited.  The debit lands in the same ledger every other meter writes, in the wallet GET /v1/billing/balance reports for the same caller. It is exactly-once on `id`: a retry answers the same receipt, and the same id for a different amount is 409. Recording does not gate — the work already happened — so a caller that must refuse unfunded work asks GET /v1/billing/balance and GET /v1/billing/alerts/authorize first.
          * @summary Debits one act an application metered to the org it acts for, and answers the receipt.
          * @param {BillingUsageReport} billingUsageReport 
@@ -4071,6 +4531,18 @@ export const BillingApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.resizeSubscription(id, billingResize, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['BillingApi.resizeSubscription']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Stops using a linked plan.  Without a query it ends the link of the org you act in: an owner or admin of the org may, and so may the person who holds the account the plan is lent from. With `from=<account>` it ends the link that account\'s plan is lent through, from whatever org you act in — so someone removed from the borrowing org can still take their plan back — and `from` must be one of your own `plans`. Ending a link frees the plan to be lent again. Answers 404 when nothing is linked and 403 when it is not yours to end. It is on the audit trail.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
+         * @summary Stop using a linked plan
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async unlinkPlan(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BillingPlanLinkState>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.unlinkPlan(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BillingApi.unlinkPlan']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -4196,12 +4668,12 @@ export const BillingApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getBillingAlertsAuthorize(requestParameters.project, requestParameters.service, requestParameters.amount, requestParameters.pv, options).then((request) => request(axios, basePath));
         },
         /**
-         * Answers the spendable prepaid balance of the wallet this caller bills from — the same wallet the AI prepaid gate reads before admitting a paid request, the edge meter debits, and a top-up credits.  The wallet is an ADDRESS, not an org: `account` echoes the key resolved within the ledger — the org\'s shared pool for a tenant org, a personal account for a member of the shared signup org. The echo is the point. A browser could only GUESS its own payer by decoding its own token, and a guess that disagrees with the server is how money lands in an account the gate never reads.  `balance`, `holds` and `available` are whole USD cents, ROUNDED from the ledger\'s exact 18-decimal value. On the co-resident ledger `holds` is 0 and `available` equals `balance`: the gate\'s reservations live in its own pod and are never posted, so the settled balance IS the spendable one.  `cash`, `line` and `credit` say where `available` came from, and add up to it. `cash` is money the customer paid — a settled card payment or a recorded wire. `credit` is money Hanzo minted: signup and promotional credit, admin grants. `line` is what is left of the org\'s postpaid credit line (`creditLimit`), and `due` what the account owes on it: usage the line paid for, invoiced, and paid down first by the next payment. A debit draws cash, then the line, then credit; granted credit never pays what is due. The three line fields are absent when the ledger did not report them.  `prepaid` is `cash` plus `line`: what pays for a model of another maker (OpenAI, Anthropic, Google and the rest). Granted `credit` does not, unless the usage policy says so, so a picker that shows Top up on those models shows it when `prepaid` is 0 and never reads the credit rule itself; `GET /v1/ai/limits` `pays` is the policy\'s own answer, per class.  The ledger is the caller\'s own org, taken from the VALIDATED IAM owner claim and never from a client header. No validated principal is 401. A balance that cannot be READ is 502, never 0: unknown is not broke.
-         * @summary Prepaid credit the caller\'s org can still spend
+         * Answers the spendable prepaid balance of the wallet this caller bills from — the same wallet the AI prepaid gate reads before admitting a paid request, the edge meter debits, and a top-up or admin grant credits.  The wallet is an ADDRESS, not an org: `account` echoes the key resolved within the ledger — the org\'s shared pool for a tenant org, a personal account for a member of the shared signup org.  `balance`, `holds` and `available` are whole USD cents, floored from the ledger\'s exact 18-decimal value. `cash`, `line` and `credit` say where `available` came from, and add up to it; `prepaid` is `cash` plus `line`.  Scoped to the caller\'s own org from the validated IAM principal (401 without one). A balance that cannot be read is 502, never 0: unknown is not broke.
+         * @summary Answers the spendable prepaid balance of the wallet this caller bills from — the same wallet the AI prepaid gate reads before admitting a paid request, the edge meter debits, and a top-up or admin grant credits.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getBillingBalance(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+        getBillingBalance(options?: RawAxiosRequestConfig): AxiosPromise<BillingCommerceBalance> {
             return localVarFp.getBillingBalance(options).then((request) => request(axios, basePath));
         },
         /**
@@ -4261,6 +4733,16 @@ export const BillingApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getBillingCryptoDepositById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
+         * Lists the caller\'s recent crypto deposit intents, newest first.  Scoped to the validated caller\'s org and billing identity, so pending, confirming, and settled deposits appear immediately on the billing invoices screen before settlement emits an invoice PDF.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
+         * @summary Lists the caller\'s recent crypto deposit intents, newest first.
+         * @param {BillingApiGetBillingCryptoDepositsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getBillingCryptoDeposits(requestParameters: BillingApiGetBillingCryptoDepositsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<BillingCryptoDeposits> {
+            return localVarFp.getBillingCryptoDeposits(requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Answers the terms to sign a USDC top-up against, for an agent or a person paying from a wallet: the treasury to pay, the networks and USDC contracts, the EIP-712 domain and types, the limits, and a nonce issued to the caller.  Sign TransferWithAuthorization {from, to: payTo, value, validAfter, validBefore, nonce} under one network\'s domain, then POST it here with the salt. The nonce is the caller\'s own: a payment signed against it credits the caller and cannot be presented by anyone else.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
          * @summary Answers the terms to sign a USDC top-up against, for an agent or a person paying from a wallet: the treasury to pay, the networks and USDC contracts, the EIP-712 domain and types, the limits, and a nonce issued to the caller.
          * @param {*} [options] Override http request option.
@@ -4305,7 +4787,7 @@ export const BillingApiFactory = function (configuration?: Configuration, basePa
          * @throws {RequiredError}
          */
         getBillingInvoices(requestParameters: BillingApiGetBillingInvoicesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<BillingInvoices> {
-            return localVarFp.getBillingInvoices(requestParameters.subject, requestParameters.status, requestParameters.subscriptionId, requestParameters.limit, requestParameters.cursor, options).then((request) => request(axios, basePath));
+            return localVarFp.getBillingInvoices(requestParameters.subject, requestParameters.status, requestParameters.subscriptionId, requestParameters.limit, requestParameters.cursor, requestParameters.clientRef, options).then((request) => request(axios, basePath));
         },
         /**
          * Answers the invoice as an attachment — `application/pdf` under a Content-Disposition naming the invoice number — rather than as a JSON value, which is why this one route is untyped where its five siblings are typed: a PDF is bytes with a filename, and the two headers are the whole contract.  The render is a PURE function of the invoice: one page, no timestamps and no random ids, so the same invoice renders the same bytes however often it is asked for and a retry after a dropped connection costs a re-render and nothing else.  The invoice is read from the caller\'s own org, taken from the VALIDATED IAM owner claim and never from a client header, and the lookup is scoped at the storage layer — so an id belonging to another customer resolves to nothing and answers 404 rather than being found and then refused.
@@ -4516,6 +4998,15 @@ export const BillingApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getInvoice(requestParameters.id, requestParameters.brand, options).then((request) => request(axios, basePath));
         },
         /**
+         * Answers the plan the org you act in borrows, and the plans you could lend it.  `link` is the plan this org uses, omitted when it uses none; `live` is false once the plan it was lent from has lapsed, and the link then confers nothing. Any member of the org may read it. `plans` is every live paid plan YOU hold — your own wallet in the shared signup org and each org you own — whoever else is in the org, with `org` naming the org one is already lent to. `canLink` and `canUnlink` say what you may do from here, by the rules the writes enforce: link a plan if you are an owner or admin of an org that may borrow, holds no live paid plan of its own and borrows none; end the link if you are an owner or admin of the org or hold the plan it is lent from.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
+         * @summary The plan this org borrows, and the plans you could lend it
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanLink(options?: RawAxiosRequestConfig): AxiosPromise<BillingPlanLinkState> {
+            return localVarFp.getPlanLink(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Issues a draft invoice: moves it to OPEN, assigns its number, and makes it collectible. It is the org admin\'s act; a member is refused 403.  Only a draft can be issued. An invoice already open, paid or void is refused with the state machine\'s own reason rather than being silently re-issued, which would mint a second number for one debt.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
          * @summary Issue a draft invoice, making it collectible
          * @param {BillingApiIssueInvoiceRequest} requestParameters Request parameters.
@@ -4524,6 +5015,16 @@ export const BillingApiFactory = function (configuration?: Configuration, basePa
          */
         issueInvoice(requestParameters: BillingApiIssueInvoiceRequest, options?: RawAxiosRequestConfig): AxiosPromise<BillingInvoice> {
             return localVarFp.issueInvoice(requestParameters.id, requestParameters.billingInvoiceRef, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Uses a plan you hold on the org you act in.  The whole org is covered by it, and one plan is lent to at most one org. You must be an owner or admin of the org, and `from` must be one of your own `plans`: your own wallet in the shared signup org, or an org you own. The org keeps its own wallet and its own included allowance; a plan lent to it is never its to cancel. Refusals: 403 when you are not an owner or admin; 400 `no_plan_to_link` when `from` is not a live paid plan you hold; 400 `org_cannot_link` for the shared signup org, a held or reserved org, or the plan\'s own org; 409 `org_has_plan` when the org already holds a live paid plan of its own; 409 `plan_already_linked` when the plan is lent to another org; 409 `org_already_linked` when the org already uses one. It is on the audit trail.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
+         * @summary Use a plan you hold on this org
+         * @param {BillingApiLinkPlanRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        linkPlan(requestParameters: BillingApiLinkPlanRequest, options?: RawAxiosRequestConfig): AxiosPromise<BillingPlanLinkState> {
+            return localVarFp.linkPlan(requestParameters.billingLinkBody, options).then((request) => request(axios, basePath));
         },
         /**
          * Changes one spend cap: raise or lower the ceiling, flip enforcement, retune the rate limit.  Only the fields the body carries move. Every mutable field is optional, and an absent one is PRESERVED rather than reset — so a change that flips enforcement cannot silently wipe the threshold it enforces.  A cap belonging to another org is a 404, not a 403: a guessed id must not become an oracle for what anyone else holds.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
@@ -4544,6 +5045,26 @@ export const BillingApiFactory = function (configuration?: Configuration, basePa
          */
         patchBillingCheckoutsById(requestParameters: BillingApiPatchBillingCheckoutsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<BillingCheckoutView> {
             return localVarFp.patchBillingCheckoutsById(requestParameters.id, requestParameters.billingCheckoutChange, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Updates the billing address or caller-supplied metadata on one saved payment method.  A saved method is a card or account VAULTED at the processor: what is stored here is the processor\'s token for it plus the last four digits and the expiry a customer recognises it by, never a card number.  The list is the caller\'s OWN — the wallet this request bills from, resolved server-side — so a query cannot widen it to another customer of the same org.  `/v1/billing/portal/methods` answers the same list under the name a hosted checkout addresses it by. One set of rows, two spellings; a card added at either is present at both.
+         * @summary Update billing details on a saved card or account
+         * @param {BillingApiPatchBillingMethodsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchBillingMethodsById(requestParameters: BillingApiPatchBillingMethodsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.patchBillingMethodsById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Updates the billing address or caller-supplied metadata on one saved payment method.  A saved method is a card or account VAULTED at the processor: what is stored here is the processor\'s token for it plus the last four digits and the expiry a customer recognises it by, never a card number.  The list is the caller\'s OWN — the wallet this request bills from, resolved server-side — so a query cannot widen it to another customer of the same org.  `/v1/billing/portal/methods` answers the same list under the name a hosted checkout addresses it by. One set of rows, two spellings; a card added at either is present at both.
+         * @summary Update billing details on a saved card or account
+         * @param {BillingApiPatchBillingPortalMethodsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchBillingPortalMethodsById(requestParameters: BillingApiPatchBillingPortalMethodsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.patchBillingPortalMethodsById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
          * Pays an open invoice with the buyer present. A paid or declined payment answers 200 with the invoice and, for a decline, the reason. A card the bank asks to authenticate answers 402 with what the buyer finishes (code, id, clientSecret, publishableKey, quote, message). Paying twice is one payment.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
@@ -4625,6 +5146,16 @@ export const BillingApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.postBillingMethods(options).then((request) => request(axios, basePath));
         },
         /**
+         * Marks one saved payment method as the default instrument for renewals and auto-reload.  A saved method is a card or account VAULTED at the processor: what is stored here is the processor\'s token for it plus the last four digits and the expiry a customer recognises it by, never a card number.  The list is the caller\'s OWN — the wallet this request bills from, resolved server-side — so a query cannot widen it to another customer of the same org.  `/v1/billing/portal/methods` answers the same list under the name a hosted checkout addresses it by. One set of rows, two spellings; a card added at either is present at both.
+         * @summary Set one saved card or account as default
+         * @param {BillingApiPostBillingMethodsByIdDefaultRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postBillingMethodsByIdDefault(requestParameters: BillingApiPostBillingMethodsByIdDefaultRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postBillingMethodsByIdDefault(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Moves this org between sandbox money and real money.  It decides whether a charge hits a real card, so it is the one posture change that is not self-service: the platform bar, never an org owner, because an org that could put itself in test mode could take priced work for free.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
          * @summary Moves this org between sandbox money and real money.
          * @param {BillingApiPostBillingModeRequest} requestParameters Request parameters.
@@ -4652,6 +5183,16 @@ export const BillingApiFactory = function (configuration?: Configuration, basePa
          */
         postBillingPortalMethods(options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.postBillingPortalMethods(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Marks one saved payment method as the default instrument for renewals and auto-reload.  A saved method is a card or account VAULTED at the processor: what is stored here is the processor\'s token for it plus the last four digits and the expiry a customer recognises it by, never a card number.  The list is the caller\'s OWN — the wallet this request bills from, resolved server-side — so a query cannot widen it to another customer of the same org.  `/v1/billing/portal/methods` answers the same list under the name a hosted checkout addresses it by. One set of rows, two spellings; a card added at either is present at both.
+         * @summary Set one saved card or account as default
+         * @param {BillingApiPostBillingPortalMethodsByIdDefaultRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postBillingPortalMethodsByIdDefault(requestParameters: BillingApiPostBillingPortalMethodsByIdDefaultRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postBillingPortalMethodsByIdDefault(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
          * Sweeps every org\'s auto-recharge and answers what it did.  PLATFORM AUTHORITY ONLY. It charges saved cards across every tenant, so an org owner reaching it could sweep-charge the estate; a caller without it is refused before anything is charged.  The answer explains a sweep that charged nobody as readily as one that charged: it names how many orgs were considered and how many needed charging, with a row each.
@@ -4751,6 +5292,16 @@ export const BillingApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.postBillingTopupToken(requestParameters.billingTopupIn, requestParameters.xIdempotencyKey, options).then((request) => request(axios, basePath));
         },
         /**
+         * Carries credit from one wallet to another, in one org\'s books or two, once per ref: the way a balance left where its owner no longer works is moved to where they do. The amount leaves the source and arrives exactly, as a transfer. Nothing is minted and nothing is revenue, and only credit moves; a wallet whose credit does not cover the amount is 400.  A repeat answers the first and posts nothing, and a ref already naming another amount or another pair of wallets is 409. A transfer that stopped between the books is finished by asking it again.  SuperAdmin only. Every transfer, and every refusal of one, is on the audit trail as billing.transferred, naming both ends, the amount, the ref and who attested it.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
+         * @summary Carries credit from one wallet to another, in one org\'s books or two, once per ref: the way a balance left where its owner no longer works is moved to where they do.
+         * @param {BillingApiPostBillingTransferRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postBillingTransfer(requestParameters: BillingApiPostBillingTransferRequest, options?: RawAxiosRequestConfig): AxiosPromise<BillingTransferred> {
+            return localVarFp.postBillingTransfer(requestParameters.billingTransferIn, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Debits one act an application metered to the org it acts for, and answers the receipt.  The caller is an application acting as itself — an IAM client_credentials token — and the org is the one that token acts in: the application\'s own, or one that granted it membership, selected with X-Org-Id and named again in `org`. A person, an API key, an unauthenticated caller, and a body naming an org the token does not act in are all refused before anything is debited.  The debit lands in the same ledger every other meter writes, in the wallet GET /v1/billing/balance reports for the same caller. It is exactly-once on `id`: a retry answers the same receipt, and the same id for a different amount is 409. Recording does not gate — the work already happened — so a caller that must refuse unfunded work asks GET /v1/billing/balance and GET /v1/billing/alerts/authorize first.
          * @summary Debits one act an application metered to the org it acts for, and answers the receipt.
          * @param {BillingApiPostBillingUsageRequest} requestParameters Request parameters.
@@ -4809,6 +5360,15 @@ export const BillingApiFactory = function (configuration?: Configuration, basePa
          */
         resizeSubscription(requestParameters: BillingApiResizeSubscriptionRequest, options?: RawAxiosRequestConfig): AxiosPromise<BillingSubscription> {
             return localVarFp.resizeSubscription(requestParameters.id, requestParameters.billingResize, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Stops using a linked plan.  Without a query it ends the link of the org you act in: an owner or admin of the org may, and so may the person who holds the account the plan is lent from. With `from=<account>` it ends the link that account\'s plan is lent through, from whatever org you act in — so someone removed from the borrowing org can still take their plan back — and `from` must be one of your own `plans`. Ending a link frees the plan to be lent again. Answers 404 when nothing is linked and 403 when it is not yours to end. It is on the audit trail.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
+         * @summary Stop using a linked plan
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        unlinkPlan(options?: RawAxiosRequestConfig): AxiosPromise<BillingPlanLinkState> {
+            return localVarFp.unlinkPlan(options).then((request) => request(axios, basePath));
         },
         /**
          * Voids a draft or issued invoice — the cancel. It is the org admin\'s act; a member is refused 403.  A paid invoice cannot be voided: money has moved, and the correction for that is a refund, not an erasure. The state machine refuses it and that refusal is the answer.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
@@ -5006,6 +5566,20 @@ export interface BillingApiGetBillingCryptoDepositByIdRequest {
 }
 
 /**
+ * Request parameters for getBillingCryptoDeposits operation in BillingApi.
+ * @export
+ * @interface BillingApiGetBillingCryptoDepositsRequest
+ */
+export interface BillingApiGetBillingCryptoDepositsRequest {
+    /**
+     * Limit caps the number of recent deposit intents returned (default 20, max 100).
+     * @type {number}
+     * @memberof BillingApiGetBillingCryptoDeposits
+     */
+    readonly limit?: number
+}
+
+/**
  * Request parameters for getBillingCryptoGatewayById operation in BillingApi.
  * @export
  * @interface BillingApiGetBillingCryptoGatewayByIdRequest
@@ -5059,6 +5633,13 @@ export interface BillingApiGetBillingInvoicesRequest {
      * @memberof BillingApiGetBillingInvoices
      */
     readonly cursor?: string
+
+    /**
+     * ClientRef narrows the listing to invoices raised under this caller reference within the org. Appended last for ZAP wire.
+     * @type {string}
+     * @memberof BillingApiGetBillingInvoices
+     */
+    readonly clientRef?: string
 }
 
 /**
@@ -5286,6 +5867,20 @@ export interface BillingApiIssueInvoiceRequest {
 }
 
 /**
+ * Request parameters for linkPlan operation in BillingApi.
+ * @export
+ * @interface BillingApiLinkPlanRequest
+ */
+export interface BillingApiLinkPlanRequest {
+    /**
+     * 
+     * @type {BillingLinkBody}
+     * @memberof BillingApiLinkPlan
+     */
+    readonly billingLinkBody: BillingLinkBody
+}
+
+/**
  * Request parameters for patchBillingAlertsById operation in BillingApi.
  * @export
  * @interface BillingApiPatchBillingAlertsByIdRequest
@@ -5325,6 +5920,34 @@ export interface BillingApiPatchBillingCheckoutsByIdRequest {
      * @memberof BillingApiPatchBillingCheckoutsById
      */
     readonly billingCheckoutChange: BillingCheckoutChange
+}
+
+/**
+ * Request parameters for patchBillingMethodsById operation in BillingApi.
+ * @export
+ * @interface BillingApiPatchBillingMethodsByIdRequest
+ */
+export interface BillingApiPatchBillingMethodsByIdRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof BillingApiPatchBillingMethodsById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for patchBillingPortalMethodsById operation in BillingApi.
+ * @export
+ * @interface BillingApiPatchBillingPortalMethodsByIdRequest
+ */
+export interface BillingApiPatchBillingPortalMethodsByIdRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof BillingApiPatchBillingPortalMethodsById
+     */
+    readonly id: string
 }
 
 /**
@@ -5454,6 +6077,20 @@ export interface BillingApiPostBillingInvoicesByIdAgentTokenRequest {
 }
 
 /**
+ * Request parameters for postBillingMethodsByIdDefault operation in BillingApi.
+ * @export
+ * @interface BillingApiPostBillingMethodsByIdDefaultRequest
+ */
+export interface BillingApiPostBillingMethodsByIdDefaultRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof BillingApiPostBillingMethodsByIdDefault
+     */
+    readonly id: string
+}
+
+/**
  * Request parameters for postBillingMode operation in BillingApi.
  * @export
  * @interface BillingApiPostBillingModeRequest
@@ -5486,6 +6123,20 @@ export interface BillingApiPostBillingPaypalOrderRequest {
      * @memberof BillingApiPostBillingPaypalOrder
      */
     readonly xIdempotencyKey?: string
+}
+
+/**
+ * Request parameters for postBillingPortalMethodsByIdDefault operation in BillingApi.
+ * @export
+ * @interface BillingApiPostBillingPortalMethodsByIdDefaultRequest
+ */
+export interface BillingApiPostBillingPortalMethodsByIdDefaultRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof BillingApiPostBillingPortalMethodsByIdDefault
+     */
+    readonly id: string
 }
 
 /**
@@ -5605,6 +6256,20 @@ export interface BillingApiPostBillingTopupTokenRequest {
      * @memberof BillingApiPostBillingTopupToken
      */
     readonly xIdempotencyKey?: string
+}
+
+/**
+ * Request parameters for postBillingTransfer operation in BillingApi.
+ * @export
+ * @interface BillingApiPostBillingTransferRequest
+ */
+export interface BillingApiPostBillingTransferRequest {
+    /**
+     * 
+     * @type {BillingTransferIn}
+     * @memberof BillingApiPostBillingTransfer
+     */
+    readonly billingTransferIn: BillingTransferIn
 }
 
 /**
@@ -5852,8 +6517,8 @@ export class BillingApi extends BaseAPI {
     }
 
     /**
-     * Answers the spendable prepaid balance of the wallet this caller bills from — the same wallet the AI prepaid gate reads before admitting a paid request, the edge meter debits, and a top-up credits.  The wallet is an ADDRESS, not an org: `account` echoes the key resolved within the ledger — the org\'s shared pool for a tenant org, a personal account for a member of the shared signup org. The echo is the point. A browser could only GUESS its own payer by decoding its own token, and a guess that disagrees with the server is how money lands in an account the gate never reads.  `balance`, `holds` and `available` are whole USD cents, ROUNDED from the ledger\'s exact 18-decimal value. On the co-resident ledger `holds` is 0 and `available` equals `balance`: the gate\'s reservations live in its own pod and are never posted, so the settled balance IS the spendable one.  `cash`, `line` and `credit` say where `available` came from, and add up to it. `cash` is money the customer paid — a settled card payment or a recorded wire. `credit` is money Hanzo minted: signup and promotional credit, admin grants. `line` is what is left of the org\'s postpaid credit line (`creditLimit`), and `due` what the account owes on it: usage the line paid for, invoiced, and paid down first by the next payment. A debit draws cash, then the line, then credit; granted credit never pays what is due. The three line fields are absent when the ledger did not report them.  `prepaid` is `cash` plus `line`: what pays for a model of another maker (OpenAI, Anthropic, Google and the rest). Granted `credit` does not, unless the usage policy says so, so a picker that shows Top up on those models shows it when `prepaid` is 0 and never reads the credit rule itself; `GET /v1/ai/limits` `pays` is the policy\'s own answer, per class.  The ledger is the caller\'s own org, taken from the VALIDATED IAM owner claim and never from a client header. No validated principal is 401. A balance that cannot be READ is 502, never 0: unknown is not broke.
-     * @summary Prepaid credit the caller\'s org can still spend
+     * Answers the spendable prepaid balance of the wallet this caller bills from — the same wallet the AI prepaid gate reads before admitting a paid request, the edge meter debits, and a top-up or admin grant credits.  The wallet is an ADDRESS, not an org: `account` echoes the key resolved within the ledger — the org\'s shared pool for a tenant org, a personal account for a member of the shared signup org.  `balance`, `holds` and `available` are whole USD cents, floored from the ledger\'s exact 18-decimal value. `cash`, `line` and `credit` say where `available` came from, and add up to it; `prepaid` is `cash` plus `line`.  Scoped to the caller\'s own org from the validated IAM principal (401 without one). A balance that cannot be read is 502, never 0: unknown is not broke.
+     * @summary Answers the spendable prepaid balance of the wallet this caller bills from — the same wallet the AI prepaid gate reads before admitting a paid request, the edge meter debits, and a top-up or admin grant credits.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof BillingApi
@@ -5931,6 +6596,18 @@ export class BillingApi extends BaseAPI {
     }
 
     /**
+     * Lists the caller\'s recent crypto deposit intents, newest first.  Scoped to the validated caller\'s org and billing identity, so pending, confirming, and settled deposits appear immediately on the billing invoices screen before settlement emits an invoice PDF.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
+     * @summary Lists the caller\'s recent crypto deposit intents, newest first.
+     * @param {BillingApiGetBillingCryptoDepositsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof BillingApi
+     */
+    public getBillingCryptoDeposits(requestParameters: BillingApiGetBillingCryptoDepositsRequest = {}, options?: RawAxiosRequestConfig) {
+        return BillingApiFp(this.configuration).getBillingCryptoDeposits(requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Answers the terms to sign a USDC top-up against, for an agent or a person paying from a wallet: the treasury to pay, the networks and USDC contracts, the EIP-712 domain and types, the limits, and a nonce issued to the caller.  Sign TransferWithAuthorization {from, to: payTo, value, validAfter, validBefore, nonce} under one network\'s domain, then POST it here with the salt. The nonce is the caller\'s own: a payment signed against it credits the caller and cannot be presented by anyone else.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
      * @summary Answers the terms to sign a USDC top-up against, for an agent or a person paying from a wallet: the treasury to pay, the networks and USDC contracts, the EIP-712 domain and types, the limits, and a nonce issued to the caller.
      * @param {*} [options] Override http request option.
@@ -5984,7 +6661,7 @@ export class BillingApi extends BaseAPI {
      * @memberof BillingApi
      */
     public getBillingInvoices(requestParameters: BillingApiGetBillingInvoicesRequest = {}, options?: RawAxiosRequestConfig) {
-        return BillingApiFp(this.configuration).getBillingInvoices(requestParameters.subject, requestParameters.status, requestParameters.subscriptionId, requestParameters.limit, requestParameters.cursor, options).then((request) => request(this.axios, this.basePath));
+        return BillingApiFp(this.configuration).getBillingInvoices(requestParameters.subject, requestParameters.status, requestParameters.subscriptionId, requestParameters.limit, requestParameters.cursor, requestParameters.clientRef, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -6240,6 +6917,17 @@ export class BillingApi extends BaseAPI {
     }
 
     /**
+     * Answers the plan the org you act in borrows, and the plans you could lend it.  `link` is the plan this org uses, omitted when it uses none; `live` is false once the plan it was lent from has lapsed, and the link then confers nothing. Any member of the org may read it. `plans` is every live paid plan YOU hold — your own wallet in the shared signup org and each org you own — whoever else is in the org, with `org` naming the org one is already lent to. `canLink` and `canUnlink` say what you may do from here, by the rules the writes enforce: link a plan if you are an owner or admin of an org that may borrow, holds no live paid plan of its own and borrows none; end the link if you are an owner or admin of the org or hold the plan it is lent from.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
+     * @summary The plan this org borrows, and the plans you could lend it
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof BillingApi
+     */
+    public getPlanLink(options?: RawAxiosRequestConfig) {
+        return BillingApiFp(this.configuration).getPlanLink(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Issues a draft invoice: moves it to OPEN, assigns its number, and makes it collectible. It is the org admin\'s act; a member is refused 403.  Only a draft can be issued. An invoice already open, paid or void is refused with the state machine\'s own reason rather than being silently re-issued, which would mint a second number for one debt.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
      * @summary Issue a draft invoice, making it collectible
      * @param {BillingApiIssueInvoiceRequest} requestParameters Request parameters.
@@ -6249,6 +6937,18 @@ export class BillingApi extends BaseAPI {
      */
     public issueInvoice(requestParameters: BillingApiIssueInvoiceRequest, options?: RawAxiosRequestConfig) {
         return BillingApiFp(this.configuration).issueInvoice(requestParameters.id, requestParameters.billingInvoiceRef, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Uses a plan you hold on the org you act in.  The whole org is covered by it, and one plan is lent to at most one org. You must be an owner or admin of the org, and `from` must be one of your own `plans`: your own wallet in the shared signup org, or an org you own. The org keeps its own wallet and its own included allowance; a plan lent to it is never its to cancel. Refusals: 403 when you are not an owner or admin; 400 `no_plan_to_link` when `from` is not a live paid plan you hold; 400 `org_cannot_link` for the shared signup org, a held or reserved org, or the plan\'s own org; 409 `org_has_plan` when the org already holds a live paid plan of its own; 409 `plan_already_linked` when the plan is lent to another org; 409 `org_already_linked` when the org already uses one. It is on the audit trail.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
+     * @summary Use a plan you hold on this org
+     * @param {BillingApiLinkPlanRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof BillingApi
+     */
+    public linkPlan(requestParameters: BillingApiLinkPlanRequest, options?: RawAxiosRequestConfig) {
+        return BillingApiFp(this.configuration).linkPlan(requestParameters.billingLinkBody, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -6273,6 +6973,30 @@ export class BillingApi extends BaseAPI {
      */
     public patchBillingCheckoutsById(requestParameters: BillingApiPatchBillingCheckoutsByIdRequest, options?: RawAxiosRequestConfig) {
         return BillingApiFp(this.configuration).patchBillingCheckoutsById(requestParameters.id, requestParameters.billingCheckoutChange, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Updates the billing address or caller-supplied metadata on one saved payment method.  A saved method is a card or account VAULTED at the processor: what is stored here is the processor\'s token for it plus the last four digits and the expiry a customer recognises it by, never a card number.  The list is the caller\'s OWN — the wallet this request bills from, resolved server-side — so a query cannot widen it to another customer of the same org.  `/v1/billing/portal/methods` answers the same list under the name a hosted checkout addresses it by. One set of rows, two spellings; a card added at either is present at both.
+     * @summary Update billing details on a saved card or account
+     * @param {BillingApiPatchBillingMethodsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof BillingApi
+     */
+    public patchBillingMethodsById(requestParameters: BillingApiPatchBillingMethodsByIdRequest, options?: RawAxiosRequestConfig) {
+        return BillingApiFp(this.configuration).patchBillingMethodsById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Updates the billing address or caller-supplied metadata on one saved payment method.  A saved method is a card or account VAULTED at the processor: what is stored here is the processor\'s token for it plus the last four digits and the expiry a customer recognises it by, never a card number.  The list is the caller\'s OWN — the wallet this request bills from, resolved server-side — so a query cannot widen it to another customer of the same org.  `/v1/billing/portal/methods` answers the same list under the name a hosted checkout addresses it by. One set of rows, two spellings; a card added at either is present at both.
+     * @summary Update billing details on a saved card or account
+     * @param {BillingApiPatchBillingPortalMethodsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof BillingApi
+     */
+    public patchBillingPortalMethodsById(requestParameters: BillingApiPatchBillingPortalMethodsByIdRequest, options?: RawAxiosRequestConfig) {
+        return BillingApiFp(this.configuration).patchBillingPortalMethodsById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -6371,6 +7095,18 @@ export class BillingApi extends BaseAPI {
     }
 
     /**
+     * Marks one saved payment method as the default instrument for renewals and auto-reload.  A saved method is a card or account VAULTED at the processor: what is stored here is the processor\'s token for it plus the last four digits and the expiry a customer recognises it by, never a card number.  The list is the caller\'s OWN — the wallet this request bills from, resolved server-side — so a query cannot widen it to another customer of the same org.  `/v1/billing/portal/methods` answers the same list under the name a hosted checkout addresses it by. One set of rows, two spellings; a card added at either is present at both.
+     * @summary Set one saved card or account as default
+     * @param {BillingApiPostBillingMethodsByIdDefaultRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof BillingApi
+     */
+    public postBillingMethodsByIdDefault(requestParameters: BillingApiPostBillingMethodsByIdDefaultRequest, options?: RawAxiosRequestConfig) {
+        return BillingApiFp(this.configuration).postBillingMethodsByIdDefault(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Moves this org between sandbox money and real money.  It decides whether a charge hits a real card, so it is the one posture change that is not self-service: the platform bar, never an org owner, because an org that could put itself in test mode could take priced work for free.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
      * @summary Moves this org between sandbox money and real money.
      * @param {BillingApiPostBillingModeRequest} requestParameters Request parameters.
@@ -6403,6 +7139,18 @@ export class BillingApi extends BaseAPI {
      */
     public postBillingPortalMethods(options?: RawAxiosRequestConfig) {
         return BillingApiFp(this.configuration).postBillingPortalMethods(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Marks one saved payment method as the default instrument for renewals and auto-reload.  A saved method is a card or account VAULTED at the processor: what is stored here is the processor\'s token for it plus the last four digits and the expiry a customer recognises it by, never a card number.  The list is the caller\'s OWN — the wallet this request bills from, resolved server-side — so a query cannot widen it to another customer of the same org.  `/v1/billing/portal/methods` answers the same list under the name a hosted checkout addresses it by. One set of rows, two spellings; a card added at either is present at both.
+     * @summary Set one saved card or account as default
+     * @param {BillingApiPostBillingPortalMethodsByIdDefaultRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof BillingApi
+     */
+    public postBillingPortalMethodsByIdDefault(requestParameters: BillingApiPostBillingPortalMethodsByIdDefaultRequest, options?: RawAxiosRequestConfig) {
+        return BillingApiFp(this.configuration).postBillingPortalMethodsByIdDefault(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -6523,6 +7271,18 @@ export class BillingApi extends BaseAPI {
     }
 
     /**
+     * Carries credit from one wallet to another, in one org\'s books or two, once per ref: the way a balance left where its owner no longer works is moved to where they do. The amount leaves the source and arrives exactly, as a transfer. Nothing is minted and nothing is revenue, and only credit moves; a wallet whose credit does not cover the amount is 400.  A repeat answers the first and posts nothing, and a ref already naming another amount or another pair of wallets is 409. A transfer that stopped between the books is finished by asking it again.  SuperAdmin only. Every transfer, and every refusal of one, is on the audit trail as billing.transferred, naming both ends, the amount, the ref and who attested it.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
+     * @summary Carries credit from one wallet to another, in one org\'s books or two, once per ref: the way a balance left where its owner no longer works is moved to where they do.
+     * @param {BillingApiPostBillingTransferRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof BillingApi
+     */
+    public postBillingTransfer(requestParameters: BillingApiPostBillingTransferRequest, options?: RawAxiosRequestConfig) {
+        return BillingApiFp(this.configuration).postBillingTransfer(requestParameters.billingTransferIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Debits one act an application metered to the org it acts for, and answers the receipt.  The caller is an application acting as itself — an IAM client_credentials token — and the org is the one that token acts in: the application\'s own, or one that granted it membership, selected with X-Org-Id and named again in `org`. A person, an API key, an unauthenticated caller, and a body naming an org the token does not act in are all refused before anything is debited.  The debit lands in the same ledger every other meter writes, in the wallet GET /v1/billing/balance reports for the same caller. It is exactly-once on `id`: a retry answers the same receipt, and the same id for a different amount is 409. Recording does not gate — the work already happened — so a caller that must refuse unfunded work asks GET /v1/billing/balance and GET /v1/billing/alerts/authorize first.
      * @summary Debits one act an application metered to the org it acts for, and answers the receipt.
      * @param {BillingApiPostBillingUsageRequest} requestParameters Request parameters.
@@ -6592,6 +7352,17 @@ export class BillingApi extends BaseAPI {
      */
     public resizeSubscription(requestParameters: BillingApiResizeSubscriptionRequest, options?: RawAxiosRequestConfig) {
         return BillingApiFp(this.configuration).resizeSubscription(requestParameters.id, requestParameters.billingResize, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Stops using a linked plan.  Without a query it ends the link of the org you act in: an owner or admin of the org may, and so may the person who holds the account the plan is lent from. With `from=<account>` it ends the link that account\'s plan is lent through, from whatever org you act in — so someone removed from the borrowing org can still take their plan back — and `from` must be one of your own `plans`. Ending a link frees the plan to be lent again. Answers 404 when nothing is linked and 403 when it is not yours to end. It is on the audit trail.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
+     * @summary Stop using a linked plan
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof BillingApi
+     */
+    public unlinkPlan(options?: RawAxiosRequestConfig) {
+        return BillingApiFp(this.configuration).unlinkPlan(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

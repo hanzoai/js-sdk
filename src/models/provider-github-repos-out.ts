@@ -24,7 +24,7 @@ import type { ProviderGithubRepoItem } from './provider-github-repo-item';
  */
 export interface ProviderGithubReposOut {
     /**
-     * Connected is whether this answer is the caller\'s OWN GitHub. False with repositories is an org admin seeing the org\'s installations; false with none is the cue to connect.
+     * Connected is true when the caller has connected their own GitHub account OR when an org admin\'s organization holds at least one active connected GitHub App installation (even if that installation currently has zero repositories). False is the console\'s cue to ask the caller to connect.
      * @type {boolean}
      * @memberof ProviderGithubReposOut
      */

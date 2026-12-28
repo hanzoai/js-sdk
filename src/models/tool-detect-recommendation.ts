@@ -39,7 +39,7 @@ export interface ToolDetectRecommendation {
      */
     'name'?: string;
     /**
-     * Probability is the calibrated relevance probability in [0, 1] assigned to this candidate for the prompt.
+     * Probability is how likely the candidate fits the prompt, in [0, 1]; 0.8 or more means it clearly does.
      * @type {number}
      * @memberof ToolDetectRecommendation
      */

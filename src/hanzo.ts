@@ -57,4 +57,5 @@ export * as plugins from './plugins';
 export * as sync from './sync';
 export * as autopilot from './autopilot';
 export * as gpus from './gpus';
+export * as science from './science';
 export * as zap from './zap';

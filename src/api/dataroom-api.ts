@@ -24,11 +24,23 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { DataroomDataroomAddDocument } from '../models';
 // @ts-ignore
+import type { DataroomDataroomAuditPage } from '../models';
+// @ts-ignore
 import type { DataroomDataroomCreate } from '../models';
 // @ts-ignore
 import type { DataroomDataroomDocumentOne } from '../models';
 // @ts-ignore
 import type { DataroomDataroomDocuments } from '../models';
+// @ts-ignore
+import type { DataroomDataroomDriveLinkIn } from '../models';
+// @ts-ignore
+import type { DataroomDataroomDriveLinkOut } from '../models';
+// @ts-ignore
+import type { DataroomDataroomDriveStatusOut } from '../models';
+// @ts-ignore
+import type { DataroomDataroomDriveSyncIn } from '../models';
+// @ts-ignore
+import type { DataroomDataroomDriveSyncOut } from '../models';
 // @ts-ignore
 import type { DataroomDataroomLinkCreate } from '../models';
 // @ts-ignore
@@ -156,6 +168,55 @@ export const DataroomApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
+         * Reads the caller org\'s audit trail, newest first: every action the owner took (rooms, documents, share links, Drive links and syncs, trust-centre decisions) and everything done through a share link — each session opened, each page read, each document opened or downloaded, and each refusal on the way, with the reason: an archived or expired link, an address the lists turned away, a wrong password, a document asked for through a link that does not reach it.  Each event carries who did it and when. An owner\'s actor is the validated user; a visitor\'s is the address they stated, which is unverified. A password that was tried is never recorded, only that it was wrong.  Read it a page at a time: `next` is the cursor of the following, older page and is empty on the last. `link` narrows it to one share link, which is how to see everyone who tried one. Events are only ever added: no route changes or removes one, and a retired link\'s events stay. The trail begins when the org\'s store first served this version — earlier sessions are counted by the analytics but were not logged here.  The trail is read in the caller\'s own tenant store only, so another org\'s events are unreachable. Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Reads the caller org\'s audit trail, newest first: every action the owner took (rooms, documents, share links, Drive links and syncs, trust-centre decisions) and everything done through a share link — each session opened, each page read, each document opened or downloaded, and each refusal on the way, with the reason: an archived or expired link, an address the lists turned away, a wrong password, a document asked for through a link that does not reach it.
+         * @param {string} [cursor] Cursor is the &#x60;next&#x60; of the previous page; omit it for the newest events.
+         * @param {number} [limit] Limit is the page size: 50 by default, 200 at most. A negative number is refused 400.
+         * @param {string} [link] Link narrows the trail to the events that went through one share link.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDataroomAudit: async (cursor?: string, limit?: number, link?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/dataroom/audit`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (cursor !== undefined) {
+                localVarQueryParameter['cursor'] = cursor;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (link !== undefined) {
+                localVarQueryParameter['link'] = link;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Returns every data room in the caller org\'s own store, newest first, with its short public id, name, description and timestamps.  Documents are not included — a room\'s contents come from reading the single room.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Returns every data room in the caller org\'s own store, newest first, with its short public id, name, description and timestamps.
          * @param {*} [options] Override http request option.
@@ -200,6 +261,44 @@ export const DataroomApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'id' is not null or undefined
             assertParamExists('getDataroomDataroomsById', 'id', id)
             const localVarPath = `/v1/dataroom/datarooms/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the Google Drive link metadata, Shared Drive URL, and sync status for one data room.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Returns the Google Drive link metadata, Shared Drive URL, and sync status for one data room.
+         * @param {string} id ID is the room to read. It is the path segment: the URL is the addressing authority, and the org it is resolved in comes from the caller\&#39;s principal, so an id from another tenant is simply not found.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDataroomDataroomsByIdDrive: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getDataroomDataroomsByIdDrive', 'id', id)
+            const localVarPath = `/v1/dataroom/datarooms/{id}/drive`
                 .replace(`{${"id"}}`, encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -300,7 +399,7 @@ export const DataroomApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Streams the stored file back under the type read from its BYTES — a raster image or a PDF renders in place, and anything else is served as application/octet-stream with an attachment disposition, so a stored file never executes as markup in this origin. Every response carries nosniff, which keeps the declared type binding.  Requires a validated principal that is a SuperAdmin or an admin of the org; 401 without one, 403 for a member who is neither, and the document is resolved in the caller\'s own tenant store, so another org\'s id is a 404. This is the OWNER\'s path and applies no link gate at all — the per-link password, email and download controls live on the viewer surface, not here. Bytes that cannot be fetched from object storage are 502, never a truncated or empty file.
+         * Streams the stored file back under the type read from its BYTES — a raster image or a PDF renders in place, and anything else is served as application/octet-stream with an attachment disposition, so a stored file never executes as markup in this origin. Every response carries nosniff, which keeps the declared type binding.  Requires a validated principal that is a SuperAdmin or an admin of the org; 401 without one, 403 for a member who is neither, and the document is resolved in the caller\'s own tenant store, so another org\'s id is a 404. This is the OWNER\'s path and applies no link gate at all — the per-link password, email and download controls live on the viewer surface, not here. Bytes that cannot be fetched from object storage are 502, never a truncated or empty file.  A single `Range: bytes=…` is honoured (206 with Content-Range; 416 past the end) and every answer says `Accept-Ranges: bytes`. `?download=1` serves the file as an attachment named for the document.
          * @summary Download a document\'s bytes as its owner
          * @param {string} id 
          * @param {*} [options] Override http request option.
@@ -338,7 +437,7 @@ export const DataroomApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Reports that the data room subsystem is up.  It answers before the bundle loads, holds no state and touches no store, so it stays true in exactly the situation an operator is probing for. It says nothing about whether a room can be OPENED — that is what the room operations answer — because a liveness probe that fails on a dependency takes a working process out of rotation.
+         * Reports that the data room subsystem is up.  It answers before the store opens, holds no state and touches no store, so it stays true in exactly the situation an operator is probing for. It says nothing about whether a room can be OPENED — that is what the room operations answer — because a liveness probe that fails on a dependency takes a working process out of rotation.
          * @summary Reports that the data room subsystem is up.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -478,7 +577,7 @@ export const DataroomApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Streams the file behind an item a trust centre publishes openly — a policy, a filled questionnaire, a knowledge-base attachment — under the type read from its bytes: a picture or a PDF renders in place, anything else downloads inert.  No principal and no link: these are the things an org states about itself, so they are served to anyone who asks. The narrowing is in the lookup rather than in a check: the item must be public, must not be retired, and must belong to a centre its owner has published, so an item released only on request is NOT FOUND here rather than refused — the same answer an id that never existed gets, which is what stops this reporting what the released-on-request tier holds.  Bytes that cannot be fetched from object storage are 502, never a truncated file.
+         * Streams the file behind an item a trust centre publishes openly — a policy, a filled questionnaire, a knowledge-base attachment — under the type read from its bytes: a picture or a PDF renders in place, anything else downloads inert.  No principal and no link: these are the things an org states about itself, so they are served to anyone who asks. The narrowing is in the lookup rather than in a check: the item must be public, must not be retired, and must belong to a centre its owner has published, so an item released only on request is NOT FOUND here rather than refused — the same answer an id that never existed gets, which is what stops this reporting what the released-on-request tier holds.  Bytes that cannot be fetched from object storage are 502, never a truncated file. A single `Range: bytes=…` is honoured, as on the owner\'s download.
          * @summary Read a public trust-centre item\'s bytes
          * @param {string} slug 
          * @param {string} item 
@@ -520,7 +619,7 @@ export const DataroomApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Answers the pre-auth face of a link to anyone holding its id: name and type, which gates apply (whether an address is required, whether a password is set), whether download is permitted, whether it has expired, and the name and description of the room behind it — or, for a single-document link, that document\'s name and page count.  No principal is involved: the owning org is resolved from the link id through dataroom\'s one cross-tenant routing table, and an unknown or archived link is a 404.  It is metadata only — a room\'s document list and every file stay behind the authenticate step. An expired link is REPORTED as expired here rather than refused, so a visitor learns why the next step will fail; nothing about the password beyond its existence is disclosed.
+         * Answers the pre-auth face of a link to anyone holding its id: what a page needs to draw its gate and nothing behind it. That is the link\'s id, name and type, whether an address is required (`emailProtected` — true for any link that names an address in its allow or deny list), whether a password is set (`hasPassword`), whether it has expired, whether download and the viewer watermark are on, and the name and description of the room behind it — or, for a single-document link, that document\'s name and page count. It never carries the password or its hash, an address list, a storage key or a timestamp.  No principal is involved: the owning org is resolved from the link id through dataroom\'s one cross-tenant routing table, and an unknown or archived link is a 404.  A link with no gate at all — no address, no password, not expired — is open to anyone who holds it, and for that link only the face also lists the room\'s documents and folder tree, which is exactly what authenticating would answer. Every other link keeps them behind the authenticate step. An expired link is REPORTED as expired here rather than refused, so a visitor learns why the next step will fail; nothing about the password beyond its existence is disclosed.
          * @summary What a share link\'s visitor sees before authenticating
          * @param {string} linkId 
          * @param {*} [options] Override http request option.
@@ -558,7 +657,7 @@ export const DataroomApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Streams a document\'s bytes to a visitor holding an open viewing session, under the type read from those bytes: a picture or a PDF renders in place, anything else downloads inert.  No principal: `?viewId=` from the authenticate step is the authorisation and must belong to this link, or the call is 403 — holding the link id alone gets no bytes. The document must be reachable THROUGH this link (a member of the room the link opens, or the single document the link names), so a visitor cannot walk to an unrelated document by guessing an id; anything else is a 404, as is an unknown or archived link. Bytes that cannot be fetched from object storage are 502.  `?download=1` additionally requires the link\'s `allowDownload` and is 403 when the owner did not permit it. Read that flag precisely: it gates the DOWNLOAD intent, not access to the bytes — without the parameter an authorised visitor is served the file for in-place viewing whether or not downloads are allowed.
+         * Streams a document\'s bytes to a visitor holding an open viewing session, under the type read from those bytes: a picture or a PDF renders in place, anything else downloads inert. That served `Content-Type` is the authority on what the file is; the `contentType` in the document list is what the uploader recorded.  No principal: `?viewId=` from the authenticate step is the authorisation and must belong to this link, or the call is 403 — holding the link id alone gets no bytes — and it stops working the moment the link is archived (404) or expires (403). The document must be reachable THROUGH this link (a member of the room the link opens, or the single document the link names), so a visitor cannot walk to an unrelated document by guessing an id; anything else is a 404, as is an unknown or archived link. Bytes that cannot be fetched from object storage are 502.  `?download=1` additionally requires the link\'s `allowDownload` and is 403 when the owner did not permit it, and when it is allowed the file comes as an attachment named for the document. Without the parameter an authorised visitor is served the file for in-place viewing, and the link\'s terms decide which bytes: where downloads are not allowed a file that can only be downloaded (anything but a PDF or a picture) is 403, and where the watermark is on a PDF is served stamped with the reader\'s address, the date and the link, for every read and every range of it — the stored bytes never leave — and a file that cannot carry a stamp is 403.  The stream is range-safe, which is what a PDF viewer needs: every answer says `Accept-Ranges: bytes`, a single `Range: bytes=…` is answered 206 with its `Content-Range`, a range that starts past the end is 416, and a malformed or multi-part range is ignored and the whole file is sent. Reading a file is written to the audit trail once per session, when its first byte is served whatever range asked for it; the ranges fetched after it are the same read.
          * @summary Read a document\'s bytes as an authorised link visitor
          * @param {string} linkId 
          * @param {string} documentId 
@@ -728,7 +827,95 @@ export const DataroomApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Takes the file ITSELF as the raw request body — not a JSON envelope, not multipart — stores it on the object-storage client, and records the metadata row, answering with the new document. `?name=` names it (default \"document\"), the request\'s Content-Type is recorded as the document\'s mime type, and `?numPages=` is optional. That recorded type is metadata the owner sees; what the file is later SERVED as is read from the bytes.  Requires a validated principal that is a SuperAdmin or an admin of the org; 401 without one, 403 for a member who is neither. An empty body is 400 and anything over 64 MiB is 413 — a data room holds decks and PDFs, not a media library.  The storage key is 128 random bits under the tenant\'s own key prefix, minted before the bytes are written: if the system\'s randomness is unavailable the upload fails 500 rather than fall back to a predictable key that could overwrite another document\'s bytes. A storage write that fails is 502 and no metadata row is recorded, so a document never exists without its file.
+         * Provisions a dedicated Google Shared Drive for the data room (falling back cleanly to a named Drive folder if the account cannot create Shared Drives) or links an existing Drive folder/Shared Drive, mirrors any existing dataroom folders and files up to Drive, and returns the Drive link metadata.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Provisions a dedicated Google Shared Drive for the data room (falling back cleanly to a named Drive folder if the account cannot create Shared Drives) or links an existing Drive folder/Shared Drive, mirrors any existing dataroom folders and files up to Drive, and returns the Drive link metadata.
+         * @param {string} id ID is the data room ID from the URL path.
+         * @param {DataroomDataroomDriveLinkIn} dataroomDataroomDriveLinkIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDataroomDataroomsByIdDriveLink: async (id: string, dataroomDataroomDriveLinkIn: DataroomDataroomDriveLinkIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postDataroomDataroomsByIdDriveLink', 'id', id)
+            // verify required parameter 'dataroomDataroomDriveLinkIn' is not null or undefined
+            assertParamExists('postDataroomDataroomsByIdDriveLink', 'dataroomDataroomDriveLinkIn', dataroomDataroomDriveLinkIn)
+            const localVarPath = `/v1/dataroom/datarooms/{id}/drive/link`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(dataroomDataroomDriveLinkIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Runs bidirectional folder-preserving sync between a data room and its linked Google Shared Drive or folder.  Pulling lists the full remote Drive folder tree, auto-exports Google Docs, Slides, and Sheets to PDF, stores bytes in object storage, and records dataroom memberships with preserved folder paths (skipping unchanged files idempotently). Pushing uploads local-only dataroom files up to Drive inside their matching subfolders.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Runs bidirectional folder-preserving sync between a data room and its linked Google Shared Drive or folder.
+         * @param {string} id ID is the data room ID from the URL path.
+         * @param {DataroomDataroomDriveSyncIn} dataroomDataroomDriveSyncIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDataroomDataroomsByIdDriveSync: async (id: string, dataroomDataroomDriveSyncIn: DataroomDataroomDriveSyncIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postDataroomDataroomsByIdDriveSync', 'id', id)
+            // verify required parameter 'dataroomDataroomDriveSyncIn' is not null or undefined
+            assertParamExists('postDataroomDataroomsByIdDriveSync', 'dataroomDataroomDriveSyncIn', dataroomDataroomDriveSyncIn)
+            const localVarPath = `/v1/dataroom/datarooms/{id}/drive/sync`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(dataroomDataroomDriveSyncIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Takes the file ITSELF as the raw request body — not a JSON envelope, not multipart — stores it on the object-storage client, and records the metadata row, answering with the new document. `?name=` names it (default \"document\"), the request\'s Content-Type is recorded as the document\'s mime type, and `?numPages=` is optional. That recorded type is metadata the owner sees; what the file is later SERVED as is read from the bytes.  Requires a validated principal that is a SuperAdmin or an admin of the org; 401 without one, 403 for a member who is neither. An empty body is 400 and anything over 64 MiB is 413 — a data room holds decks and PDFs, not a media library. A deployment\'s edge refuses a body over its own limit (16 MiB unless the operator raises it) before this route runs, so that is the ceiling a client meets first. A name or type the store cannot hold (a NUL byte, bytes that are not UTF-8) is 400, answered before anything is stored.  The storage key is 128 random bits under the tenant\'s own key prefix, minted before the bytes are written: if the system\'s randomness is unavailable the upload fails 500 rather than fall back to a predictable key that could overwrite another document\'s bytes. A storage write that fails is 502 and no metadata row is recorded, so a document never exists without its file; and if the row cannot be recorded the stored bytes are removed again. The document row holds the key and the byte count and nothing of the file.
          * @summary Upload a document\'s bytes and record it
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -762,7 +949,7 @@ export const DataroomApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Grants access: it mints a public share link over one data room (`dataroomId`) or one document (`documentId`) — one of the two is required — and answers with the link, whose `id` is the token a visitor opens it with.  This is how a party is let in. The controls are declared HERE and enforced on the viewer surface: `password` is hashed with bcrypt before storage and is never readable back, `emailProtected` (on by default) makes a visitor state an address, `allowList`/`denyList` narrow which addresses pass, `allowDownload` (off by default) governs downloads, and `expiresAt` closes the link. The target room or document must exist in the caller\'s own store or it is not found.  Creating a link also writes dataroom\'s ONE cross-tenant row: the link id to owning org mapping an anonymous visitor is routed through. That write is part of the operation — if it fails the call is 500 — so a link that no visitor could open is never handed back as usable.  The address a visitor later states is recorded UNVERIFIED, so a link gated only by email is openable by anyone the link reaches. Use a password for a link that must not travel.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Grants access: it mints a public share link over one data room (`dataroomId`) or one document (`documentId`) — one of the two is required — and answers with the link, whose `id` is the token a visitor opens it with.  This is how a party is let in. The controls are declared HERE and enforced on the viewer surface: `password` is hashed with bcrypt before storage and is never readable back, `emailProtected` (on by default) makes a visitor state an address, `allowList`/`denyList` narrow which addresses pass, `allowDownload` (off by default) governs downloads, and `expiresAt` closes the link. The target room or document must exist in the caller\'s own store or it is not found.  Creating a link also writes dataroom\'s ONE cross-tenant row: the link id to owning org mapping an anonymous visitor is routed through. That write is part of the operation — if it fails the call is 500 — so a link that no visitor could open is never handed back as usable.  The address a visitor later states is recorded UNVERIFIED, so a link gated only by email is openable by anyone the link reaches. Use a password for a link that must not travel.  A list that is not an array of strings is refused 400 and no link is made: a list that was silently dropped would admit everyone. A link that names an address in either list asks for an address whatever `emailProtected` says.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Grants access: it mints a public share link over one data room (`dataroomId`) or one document (`documentId`) — one of the two is required — and answers with the link, whose `id` is the token a visitor opens it with.
          * @param {DataroomDataroomLinkCreate} dataroomDataroomLinkCreate 
          * @param {*} [options] Override http request option.
@@ -795,6 +982,44 @@ export const DataroomApiAxiosParamCreator = function (configuration?: Configurat
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(dataroomDataroomLinkCreate, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Retires a share link: it stops opening at once, for a visitor who has not yet entered and for one who is already inside, and it leaves the list of live links.  The link is kept, not deleted. The views it collected still count in the analytics and the trail that names it still reads, so retiring a link never rewrites who was let in through it. Archiving a link that is already archived answers the same and records nothing a second time. A link id outside the caller\'s own tenant store is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Retires a share link: it stops opening at once, for a visitor who has not yet entered and for one who is already inside, and it leaves the list of live links.
+         * @param {string} linkId LinkID is the link to report on. It is the path segment, resolved in the caller\&#39;s own tenant store.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDataroomLinksByLinkidArchive: async (linkId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'linkId' is not null or undefined
+            assertParamExists('postDataroomLinksByLinkidArchive', 'linkId', linkId)
+            const localVarPath = `/v1/dataroom/links/{linkId}/archive`
+                .replace(`{${"linkId"}}`, encodeURIComponent(String(linkId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -886,7 +1111,7 @@ export const DataroomApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Answers a request by opening access: it mints a share link over what was asked for, addressed to the address that asked and closing at expiry, records the decision, and mails the asker.  The link is NEVER a public URL. It carries the asker\'s address on its allow list, so forwarding it to somebody else does not open it, and it expires. What the party then does with it — which document, which page, for how long — is recorded by the data room\'s own view tracking, which is where the access record for this release lives; there is no second log.  A request that was already answered is refused rather than answered twice, so a second click cannot mint a second link. Only an admin of the org may call it, and the request is resolved in that org\'s own store, so another org\'s request id is not found — which is also what stops one org deciding another\'s queue.  Mail is best effort and the grant does not depend on it: a deployment that sends no mail still records the grant and says so in `delivery`, so the approver knows to pass the address on themselves.
+         * Answers a request by opening access: it mints a share link over what was asked for, addressed to the address that asked and closing at expiry, records the decision, and mails the asker.  The link is NEVER a public URL. It carries the asker\'s address on its allow list, so forwarding it to somebody else does not open it, and it expires. What the party then does with it — which document, which page, for how long — is recorded by the data room\'s own view tracking and audit trail, which is where the access record for this release lives; the trust centre keeps no log of its own.  A request that was already answered is refused rather than answered twice, so a second click cannot mint a second link. Only an admin of the org may call it, and the request is resolved in that org\'s own store, so another org\'s request id is not found — which is also what stops one org deciding another\'s queue.  Mail is best effort and the grant does not depend on it: a deployment that sends no mail still records the grant and says so in `delivery`, so the approver knows to pass the address on themselves.
          * @summary Answers a request by opening access: it mints a share link over what was asked for, addressed to the address that asked and closing at expiry, records the decision, and mails the asker.
          * @param {string} id ID is the request to answer, taken from the path.
          * @param {DataroomTrustDecision} dataroomTrustDecision 
@@ -974,7 +1199,7 @@ export const DataroomApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Clears the link\'s access controls and answers with the viewing session — a `viewId`, whether download is permitted, and the documents behind the link — which every later viewer call is authorised by.  No principal: the visitor is whoever holds the link id, and the org is resolved from it. The gates run in a fixed order and each is a flat refusal, never a hint. An archived or unknown link is 404 and an expired one 403. A missing address on an email-protected link is 401. An address on the deny list is 403, checked BEFORE the allow list so deny always wins. An address the allow list does not admit is 403 — an EMPTY allow list admits everyone, so a link with no list enforces the email gate alone. A wrong or absent password is 401, decided against the stored bcrypt hash.  The address is taken as stated and recorded UNVERIFIED: it names a viewer for analytics and repeat visits from it reuse one viewer record, but it proves nothing about who is on the other end. A link gated only by email is openable by anyone the link reaches.
+         * Clears the link\'s access controls and answers with the viewing session — a `viewId`, whether download is permitted, and the documents behind the link — which every later viewer call is authorised by.  No principal: the visitor is whoever holds the link id, and the org is resolved from it. The gates run in a fixed order and each is a flat refusal, never a hint. An archived or unknown link is 404 and an expired one 403. An address that is given but is not an address is 400. A missing address on a link that asks for one — `emailProtected`, or any link that names an address in a list — is 401. An address on the deny list is 403, checked BEFORE the allow list so deny always wins. An address the allow list does not admit is 403 — an EMPTY allow list admits everyone, so a link with no list enforces the email gate alone. A wrong or absent password is 401, decided against the stored bcrypt hash, and last: an address the lists turn away is refused before the password is looked at.  The address is taken as stated and recorded UNVERIFIED: it names a viewer for analytics and repeat visits from it reuse one viewer record, but it proves nothing about who is on the other end. A link gated only by email is openable by anyone the link reaches.  Every attempt is written to the org\'s audit trail (GET /v1/dataroom/audit) with the address as stated and, for a refusal, the reason — never the password tried.
          * @summary Pass a share link\'s gates and open a viewing session
          * @param {string} linkId 
          * @param {*} [options] Override http request option.
@@ -1012,7 +1237,7 @@ export const DataroomApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Appends a single per-page analytics event — {viewId, pageNumber, documentId, versionNumber, duration} — and answers with its id. These events are what the owner\'s analytics count.  No principal: the `viewId` from the authenticate step IS the authorisation, and it must belong to THIS link or the call is 404, so a session opened on one link cannot write events onto another. `pageNumber` is required (400 without it); `documentId` falls back to the document the session was opened on, and `duration` is the caller\'s own dwell measure, summed per page by analytics.  Events are additive: the same page reported twice is two views, which is the metric\'s whole point.
+         * Appends a single per-page analytics event — {viewId, pageNumber, documentId, versionNumber, duration} — and answers with its id. These events are what the owner\'s analytics count.  No principal: the `viewId` from the authenticate step IS the authorisation, and it must belong to THIS link or the call is 404, so a session opened on one link cannot write events onto another. A session is only as live as its link: once the link is archived (404) or has expired (403) it reports nothing. `pageNumber` is required and counts from 1 (400 otherwise); `documentId` falls back to the document the link names, and `duration` is the caller\'s own dwell measure, summed per page by analytics.  Events are additive: the same page reported twice is two views, which is the metric\'s whole point.
          * @summary Record one page-view against an open viewing session
          * @param {string} linkId 
          * @param {*} [options] Override http request option.
@@ -1126,6 +1351,21 @@ export const DataroomApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Reads the caller org\'s audit trail, newest first: every action the owner took (rooms, documents, share links, Drive links and syncs, trust-centre decisions) and everything done through a share link — each session opened, each page read, each document opened or downloaded, and each refusal on the way, with the reason: an archived or expired link, an address the lists turned away, a wrong password, a document asked for through a link that does not reach it.  Each event carries who did it and when. An owner\'s actor is the validated user; a visitor\'s is the address they stated, which is unverified. A password that was tried is never recorded, only that it was wrong.  Read it a page at a time: `next` is the cursor of the following, older page and is empty on the last. `link` narrows it to one share link, which is how to see everyone who tried one. Events are only ever added: no route changes or removes one, and a retired link\'s events stay. The trail begins when the org\'s store first served this version — earlier sessions are counted by the analytics but were not logged here.  The trail is read in the caller\'s own tenant store only, so another org\'s events are unreachable. Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Reads the caller org\'s audit trail, newest first: every action the owner took (rooms, documents, share links, Drive links and syncs, trust-centre decisions) and everything done through a share link — each session opened, each page read, each document opened or downloaded, and each refusal on the way, with the reason: an archived or expired link, an address the lists turned away, a wrong password, a document asked for through a link that does not reach it.
+         * @param {string} [cursor] Cursor is the &#x60;next&#x60; of the previous page; omit it for the newest events.
+         * @param {number} [limit] Limit is the page size: 50 by default, 200 at most. A negative number is refused 400.
+         * @param {string} [link] Link narrows the trail to the events that went through one share link.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getDataroomAudit(cursor?: string, limit?: number, link?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DataroomDataroomAuditPage>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getDataroomAudit(cursor, limit, link, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DataroomApi.getDataroomAudit']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns every data room in the caller org\'s own store, newest first, with its short public id, name, description and timestamps.  Documents are not included — a room\'s contents come from reading the single room.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Returns every data room in the caller org\'s own store, newest first, with its short public id, name, description and timestamps.
          * @param {*} [options] Override http request option.
@@ -1148,6 +1388,19 @@ export const DataroomApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getDataroomDataroomsById(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DataroomApi.getDataroomDataroomsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the Google Drive link metadata, Shared Drive URL, and sync status for one data room.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Returns the Google Drive link metadata, Shared Drive URL, and sync status for one data room.
+         * @param {string} id ID is the room to read. It is the path segment: the URL is the addressing authority, and the org it is resolved in comes from the caller\&#39;s principal, so an id from another tenant is simply not found.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getDataroomDataroomsByIdDrive(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DataroomDataroomDriveStatusOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getDataroomDataroomsByIdDrive(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DataroomApi.getDataroomDataroomsByIdDrive']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1176,7 +1429,7 @@ export const DataroomApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Streams the stored file back under the type read from its BYTES — a raster image or a PDF renders in place, and anything else is served as application/octet-stream with an attachment disposition, so a stored file never executes as markup in this origin. Every response carries nosniff, which keeps the declared type binding.  Requires a validated principal that is a SuperAdmin or an admin of the org; 401 without one, 403 for a member who is neither, and the document is resolved in the caller\'s own tenant store, so another org\'s id is a 404. This is the OWNER\'s path and applies no link gate at all — the per-link password, email and download controls live on the viewer surface, not here. Bytes that cannot be fetched from object storage are 502, never a truncated or empty file.
+         * Streams the stored file back under the type read from its BYTES — a raster image or a PDF renders in place, and anything else is served as application/octet-stream with an attachment disposition, so a stored file never executes as markup in this origin. Every response carries nosniff, which keeps the declared type binding.  Requires a validated principal that is a SuperAdmin or an admin of the org; 401 without one, 403 for a member who is neither, and the document is resolved in the caller\'s own tenant store, so another org\'s id is a 404. This is the OWNER\'s path and applies no link gate at all — the per-link password, email and download controls live on the viewer surface, not here. Bytes that cannot be fetched from object storage are 502, never a truncated or empty file.  A single `Range: bytes=…` is honoured (206 with Content-Range; 416 past the end) and every answer says `Accept-Ranges: bytes`. `?download=1` serves the file as an attachment named for the document.
          * @summary Download a document\'s bytes as its owner
          * @param {string} id 
          * @param {*} [options] Override http request option.
@@ -1189,7 +1442,7 @@ export const DataroomApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Reports that the data room subsystem is up.  It answers before the bundle loads, holds no state and touches no store, so it stays true in exactly the situation an operator is probing for. It says nothing about whether a room can be OPENED — that is what the room operations answer — because a liveness probe that fails on a dependency takes a working process out of rotation.
+         * Reports that the data room subsystem is up.  It answers before the store opens, holds no state and touches no store, so it stays true in exactly the situation an operator is probing for. It says nothing about whether a room can be OPENED — that is what the room operations answer — because a liveness probe that fails on a dependency takes a working process out of rotation.
          * @summary Reports that the data room subsystem is up.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1238,7 +1491,7 @@ export const DataroomApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Streams the file behind an item a trust centre publishes openly — a policy, a filled questionnaire, a knowledge-base attachment — under the type read from its bytes: a picture or a PDF renders in place, anything else downloads inert.  No principal and no link: these are the things an org states about itself, so they are served to anyone who asks. The narrowing is in the lookup rather than in a check: the item must be public, must not be retired, and must belong to a centre its owner has published, so an item released only on request is NOT FOUND here rather than refused — the same answer an id that never existed gets, which is what stops this reporting what the released-on-request tier holds.  Bytes that cannot be fetched from object storage are 502, never a truncated file.
+         * Streams the file behind an item a trust centre publishes openly — a policy, a filled questionnaire, a knowledge-base attachment — under the type read from its bytes: a picture or a PDF renders in place, anything else downloads inert.  No principal and no link: these are the things an org states about itself, so they are served to anyone who asks. The narrowing is in the lookup rather than in a check: the item must be public, must not be retired, and must belong to a centre its owner has published, so an item released only on request is NOT FOUND here rather than refused — the same answer an id that never existed gets, which is what stops this reporting what the released-on-request tier holds.  Bytes that cannot be fetched from object storage are 502, never a truncated file. A single `Range: bytes=…` is honoured, as on the owner\'s download.
          * @summary Read a public trust-centre item\'s bytes
          * @param {string} slug 
          * @param {string} item 
@@ -1252,7 +1505,7 @@ export const DataroomApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Answers the pre-auth face of a link to anyone holding its id: name and type, which gates apply (whether an address is required, whether a password is set), whether download is permitted, whether it has expired, and the name and description of the room behind it — or, for a single-document link, that document\'s name and page count.  No principal is involved: the owning org is resolved from the link id through dataroom\'s one cross-tenant routing table, and an unknown or archived link is a 404.  It is metadata only — a room\'s document list and every file stay behind the authenticate step. An expired link is REPORTED as expired here rather than refused, so a visitor learns why the next step will fail; nothing about the password beyond its existence is disclosed.
+         * Answers the pre-auth face of a link to anyone holding its id: what a page needs to draw its gate and nothing behind it. That is the link\'s id, name and type, whether an address is required (`emailProtected` — true for any link that names an address in its allow or deny list), whether a password is set (`hasPassword`), whether it has expired, whether download and the viewer watermark are on, and the name and description of the room behind it — or, for a single-document link, that document\'s name and page count. It never carries the password or its hash, an address list, a storage key or a timestamp.  No principal is involved: the owning org is resolved from the link id through dataroom\'s one cross-tenant routing table, and an unknown or archived link is a 404.  A link with no gate at all — no address, no password, not expired — is open to anyone who holds it, and for that link only the face also lists the room\'s documents and folder tree, which is exactly what authenticating would answer. Every other link keeps them behind the authenticate step. An expired link is REPORTED as expired here rather than refused, so a visitor learns why the next step will fail; nothing about the password beyond its existence is disclosed.
          * @summary What a share link\'s visitor sees before authenticating
          * @param {string} linkId 
          * @param {*} [options] Override http request option.
@@ -1265,7 +1518,7 @@ export const DataroomApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Streams a document\'s bytes to a visitor holding an open viewing session, under the type read from those bytes: a picture or a PDF renders in place, anything else downloads inert.  No principal: `?viewId=` from the authenticate step is the authorisation and must belong to this link, or the call is 403 — holding the link id alone gets no bytes. The document must be reachable THROUGH this link (a member of the room the link opens, or the single document the link names), so a visitor cannot walk to an unrelated document by guessing an id; anything else is a 404, as is an unknown or archived link. Bytes that cannot be fetched from object storage are 502.  `?download=1` additionally requires the link\'s `allowDownload` and is 403 when the owner did not permit it. Read that flag precisely: it gates the DOWNLOAD intent, not access to the bytes — without the parameter an authorised visitor is served the file for in-place viewing whether or not downloads are allowed.
+         * Streams a document\'s bytes to a visitor holding an open viewing session, under the type read from those bytes: a picture or a PDF renders in place, anything else downloads inert. That served `Content-Type` is the authority on what the file is; the `contentType` in the document list is what the uploader recorded.  No principal: `?viewId=` from the authenticate step is the authorisation and must belong to this link, or the call is 403 — holding the link id alone gets no bytes — and it stops working the moment the link is archived (404) or expires (403). The document must be reachable THROUGH this link (a member of the room the link opens, or the single document the link names), so a visitor cannot walk to an unrelated document by guessing an id; anything else is a 404, as is an unknown or archived link. Bytes that cannot be fetched from object storage are 502.  `?download=1` additionally requires the link\'s `allowDownload` and is 403 when the owner did not permit it, and when it is allowed the file comes as an attachment named for the document. Without the parameter an authorised visitor is served the file for in-place viewing, and the link\'s terms decide which bytes: where downloads are not allowed a file that can only be downloaded (anything but a PDF or a picture) is 403, and where the watermark is on a PDF is served stamped with the reader\'s address, the date and the link, for every read and every range of it — the stored bytes never leave — and a file that cannot carry a stamp is 403.  The stream is range-safe, which is what a PDF viewer needs: every answer says `Accept-Ranges: bytes`, a single `Range: bytes=…` is answered 206 with its `Content-Range`, a range that starts past the end is 416, and a malformed or multi-part range is ignored and the whole file is sent. Reading a file is written to the audit trail once per session, when its first byte is served whatever range asked for it; the ranges fetched after it are the same read.
          * @summary Read a document\'s bytes as an authorised link visitor
          * @param {string} linkId 
          * @param {string} documentId 
@@ -1320,7 +1573,35 @@ export const DataroomApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Takes the file ITSELF as the raw request body — not a JSON envelope, not multipart — stores it on the object-storage client, and records the metadata row, answering with the new document. `?name=` names it (default \"document\"), the request\'s Content-Type is recorded as the document\'s mime type, and `?numPages=` is optional. That recorded type is metadata the owner sees; what the file is later SERVED as is read from the bytes.  Requires a validated principal that is a SuperAdmin or an admin of the org; 401 without one, 403 for a member who is neither. An empty body is 400 and anything over 64 MiB is 413 — a data room holds decks and PDFs, not a media library.  The storage key is 128 random bits under the tenant\'s own key prefix, minted before the bytes are written: if the system\'s randomness is unavailable the upload fails 500 rather than fall back to a predictable key that could overwrite another document\'s bytes. A storage write that fails is 502 and no metadata row is recorded, so a document never exists without its file.
+         * Provisions a dedicated Google Shared Drive for the data room (falling back cleanly to a named Drive folder if the account cannot create Shared Drives) or links an existing Drive folder/Shared Drive, mirrors any existing dataroom folders and files up to Drive, and returns the Drive link metadata.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Provisions a dedicated Google Shared Drive for the data room (falling back cleanly to a named Drive folder if the account cannot create Shared Drives) or links an existing Drive folder/Shared Drive, mirrors any existing dataroom folders and files up to Drive, and returns the Drive link metadata.
+         * @param {string} id ID is the data room ID from the URL path.
+         * @param {DataroomDataroomDriveLinkIn} dataroomDataroomDriveLinkIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postDataroomDataroomsByIdDriveLink(id: string, dataroomDataroomDriveLinkIn: DataroomDataroomDriveLinkIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DataroomDataroomDriveLinkOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postDataroomDataroomsByIdDriveLink(id, dataroomDataroomDriveLinkIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DataroomApi.postDataroomDataroomsByIdDriveLink']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Runs bidirectional folder-preserving sync between a data room and its linked Google Shared Drive or folder.  Pulling lists the full remote Drive folder tree, auto-exports Google Docs, Slides, and Sheets to PDF, stores bytes in object storage, and records dataroom memberships with preserved folder paths (skipping unchanged files idempotently). Pushing uploads local-only dataroom files up to Drive inside their matching subfolders.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Runs bidirectional folder-preserving sync between a data room and its linked Google Shared Drive or folder.
+         * @param {string} id ID is the data room ID from the URL path.
+         * @param {DataroomDataroomDriveSyncIn} dataroomDataroomDriveSyncIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postDataroomDataroomsByIdDriveSync(id: string, dataroomDataroomDriveSyncIn: DataroomDataroomDriveSyncIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DataroomDataroomDriveSyncOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postDataroomDataroomsByIdDriveSync(id, dataroomDataroomDriveSyncIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DataroomApi.postDataroomDataroomsByIdDriveSync']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Takes the file ITSELF as the raw request body — not a JSON envelope, not multipart — stores it on the object-storage client, and records the metadata row, answering with the new document. `?name=` names it (default \"document\"), the request\'s Content-Type is recorded as the document\'s mime type, and `?numPages=` is optional. That recorded type is metadata the owner sees; what the file is later SERVED as is read from the bytes.  Requires a validated principal that is a SuperAdmin or an admin of the org; 401 without one, 403 for a member who is neither. An empty body is 400 and anything over 64 MiB is 413 — a data room holds decks and PDFs, not a media library. A deployment\'s edge refuses a body over its own limit (16 MiB unless the operator raises it) before this route runs, so that is the ceiling a client meets first. A name or type the store cannot hold (a NUL byte, bytes that are not UTF-8) is 400, answered before anything is stored.  The storage key is 128 random bits under the tenant\'s own key prefix, minted before the bytes are written: if the system\'s randomness is unavailable the upload fails 500 rather than fall back to a predictable key that could overwrite another document\'s bytes. A storage write that fails is 502 and no metadata row is recorded, so a document never exists without its file; and if the row cannot be recorded the stored bytes are removed again. The document row holds the key and the byte count and nothing of the file.
          * @summary Upload a document\'s bytes and record it
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1332,7 +1613,7 @@ export const DataroomApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Grants access: it mints a public share link over one data room (`dataroomId`) or one document (`documentId`) — one of the two is required — and answers with the link, whose `id` is the token a visitor opens it with.  This is how a party is let in. The controls are declared HERE and enforced on the viewer surface: `password` is hashed with bcrypt before storage and is never readable back, `emailProtected` (on by default) makes a visitor state an address, `allowList`/`denyList` narrow which addresses pass, `allowDownload` (off by default) governs downloads, and `expiresAt` closes the link. The target room or document must exist in the caller\'s own store or it is not found.  Creating a link also writes dataroom\'s ONE cross-tenant row: the link id to owning org mapping an anonymous visitor is routed through. That write is part of the operation — if it fails the call is 500 — so a link that no visitor could open is never handed back as usable.  The address a visitor later states is recorded UNVERIFIED, so a link gated only by email is openable by anyone the link reaches. Use a password for a link that must not travel.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Grants access: it mints a public share link over one data room (`dataroomId`) or one document (`documentId`) — one of the two is required — and answers with the link, whose `id` is the token a visitor opens it with.  This is how a party is let in. The controls are declared HERE and enforced on the viewer surface: `password` is hashed with bcrypt before storage and is never readable back, `emailProtected` (on by default) makes a visitor state an address, `allowList`/`denyList` narrow which addresses pass, `allowDownload` (off by default) governs downloads, and `expiresAt` closes the link. The target room or document must exist in the caller\'s own store or it is not found.  Creating a link also writes dataroom\'s ONE cross-tenant row: the link id to owning org mapping an anonymous visitor is routed through. That write is part of the operation — if it fails the call is 500 — so a link that no visitor could open is never handed back as usable.  The address a visitor later states is recorded UNVERIFIED, so a link gated only by email is openable by anyone the link reaches. Use a password for a link that must not travel.  A list that is not an array of strings is refused 400 and no link is made: a list that was silently dropped would admit everyone. A link that names an address in either list asks for an address whatever `emailProtected` says.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Grants access: it mints a public share link over one data room (`dataroomId`) or one document (`documentId`) — one of the two is required — and answers with the link, whose `id` is the token a visitor opens it with.
          * @param {DataroomDataroomLinkCreate} dataroomDataroomLinkCreate 
          * @param {*} [options] Override http request option.
@@ -1342,6 +1623,19 @@ export const DataroomApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postDataroomLinks(dataroomDataroomLinkCreate, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DataroomApi.postDataroomLinks']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Retires a share link: it stops opening at once, for a visitor who has not yet entered and for one who is already inside, and it leaves the list of live links.  The link is kept, not deleted. The views it collected still count in the analytics and the trail that names it still reads, so retiring a link never rewrites who was let in through it. Archiving a link that is already archived answers the same and records nothing a second time. A link id outside the caller\'s own tenant store is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Retires a share link: it stops opening at once, for a visitor who has not yet entered and for one who is already inside, and it leaves the list of live links.
+         * @param {string} linkId LinkID is the link to report on. It is the path segment, resolved in the caller\&#39;s own tenant store.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postDataroomLinksByLinkidArchive(linkId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DataroomDataroomLinkOne>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postDataroomLinksByLinkidArchive(linkId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DataroomApi.postDataroomLinksByLinkidArchive']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1372,7 +1666,7 @@ export const DataroomApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Answers a request by opening access: it mints a share link over what was asked for, addressed to the address that asked and closing at expiry, records the decision, and mails the asker.  The link is NEVER a public URL. It carries the asker\'s address on its allow list, so forwarding it to somebody else does not open it, and it expires. What the party then does with it — which document, which page, for how long — is recorded by the data room\'s own view tracking, which is where the access record for this release lives; there is no second log.  A request that was already answered is refused rather than answered twice, so a second click cannot mint a second link. Only an admin of the org may call it, and the request is resolved in that org\'s own store, so another org\'s request id is not found — which is also what stops one org deciding another\'s queue.  Mail is best effort and the grant does not depend on it: a deployment that sends no mail still records the grant and says so in `delivery`, so the approver knows to pass the address on themselves.
+         * Answers a request by opening access: it mints a share link over what was asked for, addressed to the address that asked and closing at expiry, records the decision, and mails the asker.  The link is NEVER a public URL. It carries the asker\'s address on its allow list, so forwarding it to somebody else does not open it, and it expires. What the party then does with it — which document, which page, for how long — is recorded by the data room\'s own view tracking and audit trail, which is where the access record for this release lives; the trust centre keeps no log of its own.  A request that was already answered is refused rather than answered twice, so a second click cannot mint a second link. Only an admin of the org may call it, and the request is resolved in that org\'s own store, so another org\'s request id is not found — which is also what stops one org deciding another\'s queue.  Mail is best effort and the grant does not depend on it: a deployment that sends no mail still records the grant and says so in `delivery`, so the approver knows to pass the address on themselves.
          * @summary Answers a request by opening access: it mints a share link over what was asked for, addressed to the address that asked and closing at expiry, records the decision, and mails the asker.
          * @param {string} id ID is the request to answer, taken from the path.
          * @param {DataroomTrustDecision} dataroomTrustDecision 
@@ -1400,7 +1694,7 @@ export const DataroomApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Clears the link\'s access controls and answers with the viewing session — a `viewId`, whether download is permitted, and the documents behind the link — which every later viewer call is authorised by.  No principal: the visitor is whoever holds the link id, and the org is resolved from it. The gates run in a fixed order and each is a flat refusal, never a hint. An archived or unknown link is 404 and an expired one 403. A missing address on an email-protected link is 401. An address on the deny list is 403, checked BEFORE the allow list so deny always wins. An address the allow list does not admit is 403 — an EMPTY allow list admits everyone, so a link with no list enforces the email gate alone. A wrong or absent password is 401, decided against the stored bcrypt hash.  The address is taken as stated and recorded UNVERIFIED: it names a viewer for analytics and repeat visits from it reuse one viewer record, but it proves nothing about who is on the other end. A link gated only by email is openable by anyone the link reaches.
+         * Clears the link\'s access controls and answers with the viewing session — a `viewId`, whether download is permitted, and the documents behind the link — which every later viewer call is authorised by.  No principal: the visitor is whoever holds the link id, and the org is resolved from it. The gates run in a fixed order and each is a flat refusal, never a hint. An archived or unknown link is 404 and an expired one 403. An address that is given but is not an address is 400. A missing address on a link that asks for one — `emailProtected`, or any link that names an address in a list — is 401. An address on the deny list is 403, checked BEFORE the allow list so deny always wins. An address the allow list does not admit is 403 — an EMPTY allow list admits everyone, so a link with no list enforces the email gate alone. A wrong or absent password is 401, decided against the stored bcrypt hash, and last: an address the lists turn away is refused before the password is looked at.  The address is taken as stated and recorded UNVERIFIED: it names a viewer for analytics and repeat visits from it reuse one viewer record, but it proves nothing about who is on the other end. A link gated only by email is openable by anyone the link reaches.  Every attempt is written to the org\'s audit trail (GET /v1/dataroom/audit) with the address as stated and, for a refusal, the reason — never the password tried.
          * @summary Pass a share link\'s gates and open a viewing session
          * @param {string} linkId 
          * @param {*} [options] Override http request option.
@@ -1413,7 +1707,7 @@ export const DataroomApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Appends a single per-page analytics event — {viewId, pageNumber, documentId, versionNumber, duration} — and answers with its id. These events are what the owner\'s analytics count.  No principal: the `viewId` from the authenticate step IS the authorisation, and it must belong to THIS link or the call is 404, so a session opened on one link cannot write events onto another. `pageNumber` is required (400 without it); `documentId` falls back to the document the session was opened on, and `duration` is the caller\'s own dwell measure, summed per page by analytics.  Events are additive: the same page reported twice is two views, which is the metric\'s whole point.
+         * Appends a single per-page analytics event — {viewId, pageNumber, documentId, versionNumber, duration} — and answers with its id. These events are what the owner\'s analytics count.  No principal: the `viewId` from the authenticate step IS the authorisation, and it must belong to THIS link or the call is 404, so a session opened on one link cannot write events onto another. A session is only as live as its link: once the link is archived (404) or has expired (403) it reports nothing. `pageNumber` is required and counts from 1 (400 otherwise); `documentId` falls back to the document the link names, and `duration` is the caller\'s own dwell measure, summed per page by analytics.  Events are additive: the same page reported twice is two views, which is the metric\'s whole point.
          * @summary Record one page-view against an open viewing session
          * @param {string} linkId 
          * @param {*} [options] Override http request option.
@@ -1469,6 +1763,16 @@ export const DataroomApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.getDataroomAnalyticsLinkByLinkid(requestParameters.linkId, options).then((request) => request(axios, basePath));
         },
         /**
+         * Reads the caller org\'s audit trail, newest first: every action the owner took (rooms, documents, share links, Drive links and syncs, trust-centre decisions) and everything done through a share link — each session opened, each page read, each document opened or downloaded, and each refusal on the way, with the reason: an archived or expired link, an address the lists turned away, a wrong password, a document asked for through a link that does not reach it.  Each event carries who did it and when. An owner\'s actor is the validated user; a visitor\'s is the address they stated, which is unverified. A password that was tried is never recorded, only that it was wrong.  Read it a page at a time: `next` is the cursor of the following, older page and is empty on the last. `link` narrows it to one share link, which is how to see everyone who tried one. Events are only ever added: no route changes or removes one, and a retired link\'s events stay. The trail begins when the org\'s store first served this version — earlier sessions are counted by the analytics but were not logged here.  The trail is read in the caller\'s own tenant store only, so another org\'s events are unreachable. Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Reads the caller org\'s audit trail, newest first: every action the owner took (rooms, documents, share links, Drive links and syncs, trust-centre decisions) and everything done through a share link — each session opened, each page read, each document opened or downloaded, and each refusal on the way, with the reason: an archived or expired link, an address the lists turned away, a wrong password, a document asked for through a link that does not reach it.
+         * @param {DataroomApiGetDataroomAuditRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDataroomAudit(requestParameters: DataroomApiGetDataroomAuditRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<DataroomDataroomAuditPage> {
+            return localVarFp.getDataroomAudit(requestParameters.cursor, requestParameters.limit, requestParameters.link, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns every data room in the caller org\'s own store, newest first, with its short public id, name, description and timestamps.  Documents are not included — a room\'s contents come from reading the single room.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Returns every data room in the caller org\'s own store, newest first, with its short public id, name, description and timestamps.
          * @param {*} [options] Override http request option.
@@ -1486,6 +1790,16 @@ export const DataroomApiFactory = function (configuration?: Configuration, baseP
          */
         getDataroomDataroomsById(requestParameters: DataroomApiGetDataroomDataroomsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<DataroomDataroomRoomDetailOne> {
             return localVarFp.getDataroomDataroomsById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the Google Drive link metadata, Shared Drive URL, and sync status for one data room.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Returns the Google Drive link metadata, Shared Drive URL, and sync status for one data room.
+         * @param {DataroomApiGetDataroomDataroomsByIdDriveRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDataroomDataroomsByIdDrive(requestParameters: DataroomApiGetDataroomDataroomsByIdDriveRequest, options?: RawAxiosRequestConfig): AxiosPromise<DataroomDataroomDriveStatusOut> {
+            return localVarFp.getDataroomDataroomsByIdDrive(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns every document in the caller org\'s own store, newest first — name, opaque storage key, content type, page count, size and timestamps.  Tenant isolation is the per-org store itself: there is one SQLite file per org and the org is never a parameter, so no input the caller controls can address another tenant\'s documents. Metadata only — the bytes come from the file route.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
@@ -1507,7 +1821,7 @@ export const DataroomApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.getDataroomDocumentsById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Streams the stored file back under the type read from its BYTES — a raster image or a PDF renders in place, and anything else is served as application/octet-stream with an attachment disposition, so a stored file never executes as markup in this origin. Every response carries nosniff, which keeps the declared type binding.  Requires a validated principal that is a SuperAdmin or an admin of the org; 401 without one, 403 for a member who is neither, and the document is resolved in the caller\'s own tenant store, so another org\'s id is a 404. This is the OWNER\'s path and applies no link gate at all — the per-link password, email and download controls live on the viewer surface, not here. Bytes that cannot be fetched from object storage are 502, never a truncated or empty file.
+         * Streams the stored file back under the type read from its BYTES — a raster image or a PDF renders in place, and anything else is served as application/octet-stream with an attachment disposition, so a stored file never executes as markup in this origin. Every response carries nosniff, which keeps the declared type binding.  Requires a validated principal that is a SuperAdmin or an admin of the org; 401 without one, 403 for a member who is neither, and the document is resolved in the caller\'s own tenant store, so another org\'s id is a 404. This is the OWNER\'s path and applies no link gate at all — the per-link password, email and download controls live on the viewer surface, not here. Bytes that cannot be fetched from object storage are 502, never a truncated or empty file.  A single `Range: bytes=…` is honoured (206 with Content-Range; 416 past the end) and every answer says `Accept-Ranges: bytes`. `?download=1` serves the file as an attachment named for the document.
          * @summary Download a document\'s bytes as its owner
          * @param {DataroomApiGetDataroomDocumentsByIdFileRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1517,7 +1831,7 @@ export const DataroomApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.getDataroomDocumentsByIdFile(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Reports that the data room subsystem is up.  It answers before the bundle loads, holds no state and touches no store, so it stays true in exactly the situation an operator is probing for. It says nothing about whether a room can be OPENED — that is what the room operations answer — because a liveness probe that fails on a dependency takes a working process out of rotation.
+         * Reports that the data room subsystem is up.  It answers before the store opens, holds no state and touches no store, so it stays true in exactly the situation an operator is probing for. It says nothing about whether a room can be OPENED — that is what the room operations answer — because a liveness probe that fails on a dependency takes a working process out of rotation.
          * @summary Reports that the data room subsystem is up.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1554,7 +1868,7 @@ export const DataroomApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.getDataroomTrustCenterBySlug(requestParameters.slug, options).then((request) => request(axios, basePath));
         },
         /**
-         * Streams the file behind an item a trust centre publishes openly — a policy, a filled questionnaire, a knowledge-base attachment — under the type read from its bytes: a picture or a PDF renders in place, anything else downloads inert.  No principal and no link: these are the things an org states about itself, so they are served to anyone who asks. The narrowing is in the lookup rather than in a check: the item must be public, must not be retired, and must belong to a centre its owner has published, so an item released only on request is NOT FOUND here rather than refused — the same answer an id that never existed gets, which is what stops this reporting what the released-on-request tier holds.  Bytes that cannot be fetched from object storage are 502, never a truncated file.
+         * Streams the file behind an item a trust centre publishes openly — a policy, a filled questionnaire, a knowledge-base attachment — under the type read from its bytes: a picture or a PDF renders in place, anything else downloads inert.  No principal and no link: these are the things an org states about itself, so they are served to anyone who asks. The narrowing is in the lookup rather than in a check: the item must be public, must not be retired, and must belong to a centre its owner has published, so an item released only on request is NOT FOUND here rather than refused — the same answer an id that never existed gets, which is what stops this reporting what the released-on-request tier holds.  Bytes that cannot be fetched from object storage are 502, never a truncated file. A single `Range: bytes=…` is honoured, as on the owner\'s download.
          * @summary Read a public trust-centre item\'s bytes
          * @param {DataroomApiGetDataroomTrustCenterBySlugFileByItemRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1564,7 +1878,7 @@ export const DataroomApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.getDataroomTrustCenterBySlugFileByItem(requestParameters.slug, requestParameters.item, options).then((request) => request(axios, basePath));
         },
         /**
-         * Answers the pre-auth face of a link to anyone holding its id: name and type, which gates apply (whether an address is required, whether a password is set), whether download is permitted, whether it has expired, and the name and description of the room behind it — or, for a single-document link, that document\'s name and page count.  No principal is involved: the owning org is resolved from the link id through dataroom\'s one cross-tenant routing table, and an unknown or archived link is a 404.  It is metadata only — a room\'s document list and every file stay behind the authenticate step. An expired link is REPORTED as expired here rather than refused, so a visitor learns why the next step will fail; nothing about the password beyond its existence is disclosed.
+         * Answers the pre-auth face of a link to anyone holding its id: what a page needs to draw its gate and nothing behind it. That is the link\'s id, name and type, whether an address is required (`emailProtected` — true for any link that names an address in its allow or deny list), whether a password is set (`hasPassword`), whether it has expired, whether download and the viewer watermark are on, and the name and description of the room behind it — or, for a single-document link, that document\'s name and page count. It never carries the password or its hash, an address list, a storage key or a timestamp.  No principal is involved: the owning org is resolved from the link id through dataroom\'s one cross-tenant routing table, and an unknown or archived link is a 404.  A link with no gate at all — no address, no password, not expired — is open to anyone who holds it, and for that link only the face also lists the room\'s documents and folder tree, which is exactly what authenticating would answer. Every other link keeps them behind the authenticate step. An expired link is REPORTED as expired here rather than refused, so a visitor learns why the next step will fail; nothing about the password beyond its existence is disclosed.
          * @summary What a share link\'s visitor sees before authenticating
          * @param {DataroomApiGetDataroomViewByLinkidRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1574,7 +1888,7 @@ export const DataroomApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.getDataroomViewByLinkid(requestParameters.linkId, options).then((request) => request(axios, basePath));
         },
         /**
-         * Streams a document\'s bytes to a visitor holding an open viewing session, under the type read from those bytes: a picture or a PDF renders in place, anything else downloads inert.  No principal: `?viewId=` from the authenticate step is the authorisation and must belong to this link, or the call is 403 — holding the link id alone gets no bytes. The document must be reachable THROUGH this link (a member of the room the link opens, or the single document the link names), so a visitor cannot walk to an unrelated document by guessing an id; anything else is a 404, as is an unknown or archived link. Bytes that cannot be fetched from object storage are 502.  `?download=1` additionally requires the link\'s `allowDownload` and is 403 when the owner did not permit it. Read that flag precisely: it gates the DOWNLOAD intent, not access to the bytes — without the parameter an authorised visitor is served the file for in-place viewing whether or not downloads are allowed.
+         * Streams a document\'s bytes to a visitor holding an open viewing session, under the type read from those bytes: a picture or a PDF renders in place, anything else downloads inert. That served `Content-Type` is the authority on what the file is; the `contentType` in the document list is what the uploader recorded.  No principal: `?viewId=` from the authenticate step is the authorisation and must belong to this link, or the call is 403 — holding the link id alone gets no bytes — and it stops working the moment the link is archived (404) or expires (403). The document must be reachable THROUGH this link (a member of the room the link opens, or the single document the link names), so a visitor cannot walk to an unrelated document by guessing an id; anything else is a 404, as is an unknown or archived link. Bytes that cannot be fetched from object storage are 502.  `?download=1` additionally requires the link\'s `allowDownload` and is 403 when the owner did not permit it, and when it is allowed the file comes as an attachment named for the document. Without the parameter an authorised visitor is served the file for in-place viewing, and the link\'s terms decide which bytes: where downloads are not allowed a file that can only be downloaded (anything but a PDF or a picture) is 403, and where the watermark is on a PDF is served stamped with the reader\'s address, the date and the link, for every read and every range of it — the stored bytes never leave — and a file that cannot carry a stamp is 403.  The stream is range-safe, which is what a PDF viewer needs: every answer says `Accept-Ranges: bytes`, a single `Range: bytes=…` is answered 206 with its `Content-Range`, a range that starts past the end is 416, and a malformed or multi-part range is ignored and the whole file is sent. Reading a file is written to the audit trail once per session, when its first byte is served whatever range asked for it; the ranges fetched after it are the same read.
          * @summary Read a document\'s bytes as an authorised link visitor
          * @param {DataroomApiGetDataroomViewByLinkidDocumentByDocumentidFileRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1614,7 +1928,27 @@ export const DataroomApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.postDataroomDataroomsByIdDocuments(requestParameters.id, requestParameters.dataroomDataroomAddDocument, options).then((request) => request(axios, basePath));
         },
         /**
-         * Takes the file ITSELF as the raw request body — not a JSON envelope, not multipart — stores it on the object-storage client, and records the metadata row, answering with the new document. `?name=` names it (default \"document\"), the request\'s Content-Type is recorded as the document\'s mime type, and `?numPages=` is optional. That recorded type is metadata the owner sees; what the file is later SERVED as is read from the bytes.  Requires a validated principal that is a SuperAdmin or an admin of the org; 401 without one, 403 for a member who is neither. An empty body is 400 and anything over 64 MiB is 413 — a data room holds decks and PDFs, not a media library.  The storage key is 128 random bits under the tenant\'s own key prefix, minted before the bytes are written: if the system\'s randomness is unavailable the upload fails 500 rather than fall back to a predictable key that could overwrite another document\'s bytes. A storage write that fails is 502 and no metadata row is recorded, so a document never exists without its file.
+         * Provisions a dedicated Google Shared Drive for the data room (falling back cleanly to a named Drive folder if the account cannot create Shared Drives) or links an existing Drive folder/Shared Drive, mirrors any existing dataroom folders and files up to Drive, and returns the Drive link metadata.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Provisions a dedicated Google Shared Drive for the data room (falling back cleanly to a named Drive folder if the account cannot create Shared Drives) or links an existing Drive folder/Shared Drive, mirrors any existing dataroom folders and files up to Drive, and returns the Drive link metadata.
+         * @param {DataroomApiPostDataroomDataroomsByIdDriveLinkRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDataroomDataroomsByIdDriveLink(requestParameters: DataroomApiPostDataroomDataroomsByIdDriveLinkRequest, options?: RawAxiosRequestConfig): AxiosPromise<DataroomDataroomDriveLinkOut> {
+            return localVarFp.postDataroomDataroomsByIdDriveLink(requestParameters.id, requestParameters.dataroomDataroomDriveLinkIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Runs bidirectional folder-preserving sync between a data room and its linked Google Shared Drive or folder.  Pulling lists the full remote Drive folder tree, auto-exports Google Docs, Slides, and Sheets to PDF, stores bytes in object storage, and records dataroom memberships with preserved folder paths (skipping unchanged files idempotently). Pushing uploads local-only dataroom files up to Drive inside their matching subfolders.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Runs bidirectional folder-preserving sync between a data room and its linked Google Shared Drive or folder.
+         * @param {DataroomApiPostDataroomDataroomsByIdDriveSyncRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDataroomDataroomsByIdDriveSync(requestParameters: DataroomApiPostDataroomDataroomsByIdDriveSyncRequest, options?: RawAxiosRequestConfig): AxiosPromise<DataroomDataroomDriveSyncOut> {
+            return localVarFp.postDataroomDataroomsByIdDriveSync(requestParameters.id, requestParameters.dataroomDataroomDriveSyncIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Takes the file ITSELF as the raw request body — not a JSON envelope, not multipart — stores it on the object-storage client, and records the metadata row, answering with the new document. `?name=` names it (default \"document\"), the request\'s Content-Type is recorded as the document\'s mime type, and `?numPages=` is optional. That recorded type is metadata the owner sees; what the file is later SERVED as is read from the bytes.  Requires a validated principal that is a SuperAdmin or an admin of the org; 401 without one, 403 for a member who is neither. An empty body is 400 and anything over 64 MiB is 413 — a data room holds decks and PDFs, not a media library. A deployment\'s edge refuses a body over its own limit (16 MiB unless the operator raises it) before this route runs, so that is the ceiling a client meets first. A name or type the store cannot hold (a NUL byte, bytes that are not UTF-8) is 400, answered before anything is stored.  The storage key is 128 random bits under the tenant\'s own key prefix, minted before the bytes are written: if the system\'s randomness is unavailable the upload fails 500 rather than fall back to a predictable key that could overwrite another document\'s bytes. A storage write that fails is 502 and no metadata row is recorded, so a document never exists without its file; and if the row cannot be recorded the stored bytes are removed again. The document row holds the key and the byte count and nothing of the file.
          * @summary Upload a document\'s bytes and record it
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1623,7 +1957,7 @@ export const DataroomApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.postDataroomDocuments(options).then((request) => request(axios, basePath));
         },
         /**
-         * Grants access: it mints a public share link over one data room (`dataroomId`) or one document (`documentId`) — one of the two is required — and answers with the link, whose `id` is the token a visitor opens it with.  This is how a party is let in. The controls are declared HERE and enforced on the viewer surface: `password` is hashed with bcrypt before storage and is never readable back, `emailProtected` (on by default) makes a visitor state an address, `allowList`/`denyList` narrow which addresses pass, `allowDownload` (off by default) governs downloads, and `expiresAt` closes the link. The target room or document must exist in the caller\'s own store or it is not found.  Creating a link also writes dataroom\'s ONE cross-tenant row: the link id to owning org mapping an anonymous visitor is routed through. That write is part of the operation — if it fails the call is 500 — so a link that no visitor could open is never handed back as usable.  The address a visitor later states is recorded UNVERIFIED, so a link gated only by email is openable by anyone the link reaches. Use a password for a link that must not travel.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Grants access: it mints a public share link over one data room (`dataroomId`) or one document (`documentId`) — one of the two is required — and answers with the link, whose `id` is the token a visitor opens it with.  This is how a party is let in. The controls are declared HERE and enforced on the viewer surface: `password` is hashed with bcrypt before storage and is never readable back, `emailProtected` (on by default) makes a visitor state an address, `allowList`/`denyList` narrow which addresses pass, `allowDownload` (off by default) governs downloads, and `expiresAt` closes the link. The target room or document must exist in the caller\'s own store or it is not found.  Creating a link also writes dataroom\'s ONE cross-tenant row: the link id to owning org mapping an anonymous visitor is routed through. That write is part of the operation — if it fails the call is 500 — so a link that no visitor could open is never handed back as usable.  The address a visitor later states is recorded UNVERIFIED, so a link gated only by email is openable by anyone the link reaches. Use a password for a link that must not travel.  A list that is not an array of strings is refused 400 and no link is made: a list that was silently dropped would admit everyone. A link that names an address in either list asks for an address whatever `emailProtected` says.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Grants access: it mints a public share link over one data room (`dataroomId`) or one document (`documentId`) — one of the two is required — and answers with the link, whose `id` is the token a visitor opens it with.
          * @param {DataroomApiPostDataroomLinksRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1631,6 +1965,16 @@ export const DataroomApiFactory = function (configuration?: Configuration, baseP
          */
         postDataroomLinks(requestParameters: DataroomApiPostDataroomLinksRequest, options?: RawAxiosRequestConfig): AxiosPromise<DataroomDataroomLinkOne> {
             return localVarFp.postDataroomLinks(requestParameters.dataroomDataroomLinkCreate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Retires a share link: it stops opening at once, for a visitor who has not yet entered and for one who is already inside, and it leaves the list of live links.  The link is kept, not deleted. The views it collected still count in the analytics and the trail that names it still reads, so retiring a link never rewrites who was let in through it. Archiving a link that is already archived answers the same and records nothing a second time. A link id outside the caller\'s own tenant store is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Retires a share link: it stops opening at once, for a visitor who has not yet entered and for one who is already inside, and it leaves the list of live links.
+         * @param {DataroomApiPostDataroomLinksByLinkidArchiveRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDataroomLinksByLinkidArchive(requestParameters: DataroomApiPostDataroomLinksByLinkidArchiveRequest, options?: RawAxiosRequestConfig): AxiosPromise<DataroomDataroomLinkOne> {
+            return localVarFp.postDataroomLinksByLinkidArchive(requestParameters.linkId, options).then((request) => request(axios, basePath));
         },
         /**
          * Puts an item on the caller org\'s trust centre and answers with it.  The item is GATED unless it says otherwise, so a kind nobody has thought of yet arrives private and someone has to release it deliberately — that default is what keeps an auditor\'s report from becoming readable because a field went unset. An item whose attester is \"auditor\" cannot be public at all: the database refuses the pair, so no path through this API can publish one.  A file is optional and is uploaded FIRST, through POST /v1/dataroom/documents, then named here — the data room is the one place bytes enter, so a trust centre document is an ordinary data-room document and inherits its storage, its grants and its page-by-page access record. A gated item that has a file is added to the org\'s release room, which is what lets a party be granted the whole gated tier in one link.  Only an admin of the org may call it.
@@ -1653,7 +1997,7 @@ export const DataroomApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.postDataroomTrustCenterBySlugRequests(requestParameters.slug, requestParameters.dataroomTrustAsk, options).then((request) => request(axios, basePath));
         },
         /**
-         * Answers a request by opening access: it mints a share link over what was asked for, addressed to the address that asked and closing at expiry, records the decision, and mails the asker.  The link is NEVER a public URL. It carries the asker\'s address on its allow list, so forwarding it to somebody else does not open it, and it expires. What the party then does with it — which document, which page, for how long — is recorded by the data room\'s own view tracking, which is where the access record for this release lives; there is no second log.  A request that was already answered is refused rather than answered twice, so a second click cannot mint a second link. Only an admin of the org may call it, and the request is resolved in that org\'s own store, so another org\'s request id is not found — which is also what stops one org deciding another\'s queue.  Mail is best effort and the grant does not depend on it: a deployment that sends no mail still records the grant and says so in `delivery`, so the approver knows to pass the address on themselves.
+         * Answers a request by opening access: it mints a share link over what was asked for, addressed to the address that asked and closing at expiry, records the decision, and mails the asker.  The link is NEVER a public URL. It carries the asker\'s address on its allow list, so forwarding it to somebody else does not open it, and it expires. What the party then does with it — which document, which page, for how long — is recorded by the data room\'s own view tracking and audit trail, which is where the access record for this release lives; the trust centre keeps no log of its own.  A request that was already answered is refused rather than answered twice, so a second click cannot mint a second link. Only an admin of the org may call it, and the request is resolved in that org\'s own store, so another org\'s request id is not found — which is also what stops one org deciding another\'s queue.  Mail is best effort and the grant does not depend on it: a deployment that sends no mail still records the grant and says so in `delivery`, so the approver knows to pass the address on themselves.
          * @summary Answers a request by opening access: it mints a share link over what was asked for, addressed to the address that asked and closing at expiry, records the decision, and mails the asker.
          * @param {DataroomApiPostDataroomTrustRequestsByIdGrantRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1673,7 +2017,7 @@ export const DataroomApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.postDataroomTrustRequestsByIdRefuse(requestParameters.id, requestParameters.dataroomTrustDecision, options).then((request) => request(axios, basePath));
         },
         /**
-         * Clears the link\'s access controls and answers with the viewing session — a `viewId`, whether download is permitted, and the documents behind the link — which every later viewer call is authorised by.  No principal: the visitor is whoever holds the link id, and the org is resolved from it. The gates run in a fixed order and each is a flat refusal, never a hint. An archived or unknown link is 404 and an expired one 403. A missing address on an email-protected link is 401. An address on the deny list is 403, checked BEFORE the allow list so deny always wins. An address the allow list does not admit is 403 — an EMPTY allow list admits everyone, so a link with no list enforces the email gate alone. A wrong or absent password is 401, decided against the stored bcrypt hash.  The address is taken as stated and recorded UNVERIFIED: it names a viewer for analytics and repeat visits from it reuse one viewer record, but it proves nothing about who is on the other end. A link gated only by email is openable by anyone the link reaches.
+         * Clears the link\'s access controls and answers with the viewing session — a `viewId`, whether download is permitted, and the documents behind the link — which every later viewer call is authorised by.  No principal: the visitor is whoever holds the link id, and the org is resolved from it. The gates run in a fixed order and each is a flat refusal, never a hint. An archived or unknown link is 404 and an expired one 403. An address that is given but is not an address is 400. A missing address on a link that asks for one — `emailProtected`, or any link that names an address in a list — is 401. An address on the deny list is 403, checked BEFORE the allow list so deny always wins. An address the allow list does not admit is 403 — an EMPTY allow list admits everyone, so a link with no list enforces the email gate alone. A wrong or absent password is 401, decided against the stored bcrypt hash, and last: an address the lists turn away is refused before the password is looked at.  The address is taken as stated and recorded UNVERIFIED: it names a viewer for analytics and repeat visits from it reuse one viewer record, but it proves nothing about who is on the other end. A link gated only by email is openable by anyone the link reaches.  Every attempt is written to the org\'s audit trail (GET /v1/dataroom/audit) with the address as stated and, for a refusal, the reason — never the password tried.
          * @summary Pass a share link\'s gates and open a viewing session
          * @param {DataroomApiPostDataroomViewByLinkidAuthenticateRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1683,7 +2027,7 @@ export const DataroomApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.postDataroomViewByLinkidAuthenticate(requestParameters.linkId, options).then((request) => request(axios, basePath));
         },
         /**
-         * Appends a single per-page analytics event — {viewId, pageNumber, documentId, versionNumber, duration} — and answers with its id. These events are what the owner\'s analytics count.  No principal: the `viewId` from the authenticate step IS the authorisation, and it must belong to THIS link or the call is 404, so a session opened on one link cannot write events onto another. `pageNumber` is required (400 without it); `documentId` falls back to the document the session was opened on, and `duration` is the caller\'s own dwell measure, summed per page by analytics.  Events are additive: the same page reported twice is two views, which is the metric\'s whole point.
+         * Appends a single per-page analytics event — {viewId, pageNumber, documentId, versionNumber, duration} — and answers with its id. These events are what the owner\'s analytics count.  No principal: the `viewId` from the authenticate step IS the authorisation, and it must belong to THIS link or the call is 404, so a session opened on one link cannot write events onto another. A session is only as live as its link: once the link is archived (404) or has expired (403) it reports nothing. `pageNumber` is required and counts from 1 (400 otherwise); `documentId` falls back to the document the link names, and `duration` is the caller\'s own dwell measure, summed per page by analytics.  Events are additive: the same page reported twice is two views, which is the metric\'s whole point.
          * @summary Record one page-view against an open viewing session
          * @param {DataroomApiPostDataroomViewByLinkidPageviewRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1734,6 +2078,34 @@ export interface DataroomApiGetDataroomAnalyticsLinkByLinkidRequest {
 }
 
 /**
+ * Request parameters for getDataroomAudit operation in DataroomApi.
+ * @export
+ * @interface DataroomApiGetDataroomAuditRequest
+ */
+export interface DataroomApiGetDataroomAuditRequest {
+    /**
+     * Cursor is the &#x60;next&#x60; of the previous page; omit it for the newest events.
+     * @type {string}
+     * @memberof DataroomApiGetDataroomAudit
+     */
+    readonly cursor?: string
+
+    /**
+     * Limit is the page size: 50 by default, 200 at most. A negative number is refused 400.
+     * @type {number}
+     * @memberof DataroomApiGetDataroomAudit
+     */
+    readonly limit?: number
+
+    /**
+     * Link narrows the trail to the events that went through one share link.
+     * @type {string}
+     * @memberof DataroomApiGetDataroomAudit
+     */
+    readonly link?: string
+}
+
+/**
  * Request parameters for getDataroomDataroomsById operation in DataroomApi.
  * @export
  * @interface DataroomApiGetDataroomDataroomsByIdRequest
@@ -1743,6 +2115,20 @@ export interface DataroomApiGetDataroomDataroomsByIdRequest {
      * ID is the room to read. It is the path segment: the URL is the addressing authority, and the org it is resolved in comes from the caller\&#39;s principal, so an id from another tenant is simply not found.
      * @type {string}
      * @memberof DataroomApiGetDataroomDataroomsById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getDataroomDataroomsByIdDrive operation in DataroomApi.
+ * @export
+ * @interface DataroomApiGetDataroomDataroomsByIdDriveRequest
+ */
+export interface DataroomApiGetDataroomDataroomsByIdDriveRequest {
+    /**
+     * ID is the room to read. It is the path segment: the URL is the addressing authority, and the org it is resolved in comes from the caller\&#39;s principal, so an id from another tenant is simply not found.
+     * @type {string}
+     * @memberof DataroomApiGetDataroomDataroomsByIdDrive
      */
     readonly id: string
 }
@@ -1902,6 +2288,48 @@ export interface DataroomApiPostDataroomDataroomsByIdDocumentsRequest {
 }
 
 /**
+ * Request parameters for postDataroomDataroomsByIdDriveLink operation in DataroomApi.
+ * @export
+ * @interface DataroomApiPostDataroomDataroomsByIdDriveLinkRequest
+ */
+export interface DataroomApiPostDataroomDataroomsByIdDriveLinkRequest {
+    /**
+     * ID is the data room ID from the URL path.
+     * @type {string}
+     * @memberof DataroomApiPostDataroomDataroomsByIdDriveLink
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {DataroomDataroomDriveLinkIn}
+     * @memberof DataroomApiPostDataroomDataroomsByIdDriveLink
+     */
+    readonly dataroomDataroomDriveLinkIn: DataroomDataroomDriveLinkIn
+}
+
+/**
+ * Request parameters for postDataroomDataroomsByIdDriveSync operation in DataroomApi.
+ * @export
+ * @interface DataroomApiPostDataroomDataroomsByIdDriveSyncRequest
+ */
+export interface DataroomApiPostDataroomDataroomsByIdDriveSyncRequest {
+    /**
+     * ID is the data room ID from the URL path.
+     * @type {string}
+     * @memberof DataroomApiPostDataroomDataroomsByIdDriveSync
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {DataroomDataroomDriveSyncIn}
+     * @memberof DataroomApiPostDataroomDataroomsByIdDriveSync
+     */
+    readonly dataroomDataroomDriveSyncIn: DataroomDataroomDriveSyncIn
+}
+
+/**
  * Request parameters for postDataroomLinks operation in DataroomApi.
  * @export
  * @interface DataroomApiPostDataroomLinksRequest
@@ -1913,6 +2341,20 @@ export interface DataroomApiPostDataroomLinksRequest {
      * @memberof DataroomApiPostDataroomLinks
      */
     readonly dataroomDataroomLinkCreate: DataroomDataroomLinkCreate
+}
+
+/**
+ * Request parameters for postDataroomLinksByLinkidArchive operation in DataroomApi.
+ * @export
+ * @interface DataroomApiPostDataroomLinksByLinkidArchiveRequest
+ */
+export interface DataroomApiPostDataroomLinksByLinkidArchiveRequest {
+    /**
+     * LinkID is the link to report on. It is the path segment, resolved in the caller\&#39;s own tenant store.
+     * @type {string}
+     * @memberof DataroomApiPostDataroomLinksByLinkidArchive
+     */
+    readonly linkId: string
 }
 
 /**
@@ -2066,6 +2508,18 @@ export class DataroomApi extends BaseAPI {
     }
 
     /**
+     * Reads the caller org\'s audit trail, newest first: every action the owner took (rooms, documents, share links, Drive links and syncs, trust-centre decisions) and everything done through a share link — each session opened, each page read, each document opened or downloaded, and each refusal on the way, with the reason: an archived or expired link, an address the lists turned away, a wrong password, a document asked for through a link that does not reach it.  Each event carries who did it and when. An owner\'s actor is the validated user; a visitor\'s is the address they stated, which is unverified. A password that was tried is never recorded, only that it was wrong.  Read it a page at a time: `next` is the cursor of the following, older page and is empty on the last. `link` narrows it to one share link, which is how to see everyone who tried one. Events are only ever added: no route changes or removes one, and a retired link\'s events stay. The trail begins when the org\'s store first served this version — earlier sessions are counted by the analytics but were not logged here.  The trail is read in the caller\'s own tenant store only, so another org\'s events are unreachable. Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+     * @summary Reads the caller org\'s audit trail, newest first: every action the owner took (rooms, documents, share links, Drive links and syncs, trust-centre decisions) and everything done through a share link — each session opened, each page read, each document opened or downloaded, and each refusal on the way, with the reason: an archived or expired link, an address the lists turned away, a wrong password, a document asked for through a link that does not reach it.
+     * @param {DataroomApiGetDataroomAuditRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DataroomApi
+     */
+    public getDataroomAudit(requestParameters: DataroomApiGetDataroomAuditRequest = {}, options?: RawAxiosRequestConfig) {
+        return DataroomApiFp(this.configuration).getDataroomAudit(requestParameters.cursor, requestParameters.limit, requestParameters.link, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns every data room in the caller org\'s own store, newest first, with its short public id, name, description and timestamps.  Documents are not included — a room\'s contents come from reading the single room.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
      * @summary Returns every data room in the caller org\'s own store, newest first, with its short public id, name, description and timestamps.
      * @param {*} [options] Override http request option.
@@ -2086,6 +2540,18 @@ export class DataroomApi extends BaseAPI {
      */
     public getDataroomDataroomsById(requestParameters: DataroomApiGetDataroomDataroomsByIdRequest, options?: RawAxiosRequestConfig) {
         return DataroomApiFp(this.configuration).getDataroomDataroomsById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the Google Drive link metadata, Shared Drive URL, and sync status for one data room.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+     * @summary Returns the Google Drive link metadata, Shared Drive URL, and sync status for one data room.
+     * @param {DataroomApiGetDataroomDataroomsByIdDriveRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DataroomApi
+     */
+    public getDataroomDataroomsByIdDrive(requestParameters: DataroomApiGetDataroomDataroomsByIdDriveRequest, options?: RawAxiosRequestConfig) {
+        return DataroomApiFp(this.configuration).getDataroomDataroomsByIdDrive(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2112,7 +2578,7 @@ export class DataroomApi extends BaseAPI {
     }
 
     /**
-     * Streams the stored file back under the type read from its BYTES — a raster image or a PDF renders in place, and anything else is served as application/octet-stream with an attachment disposition, so a stored file never executes as markup in this origin. Every response carries nosniff, which keeps the declared type binding.  Requires a validated principal that is a SuperAdmin or an admin of the org; 401 without one, 403 for a member who is neither, and the document is resolved in the caller\'s own tenant store, so another org\'s id is a 404. This is the OWNER\'s path and applies no link gate at all — the per-link password, email and download controls live on the viewer surface, not here. Bytes that cannot be fetched from object storage are 502, never a truncated or empty file.
+     * Streams the stored file back under the type read from its BYTES — a raster image or a PDF renders in place, and anything else is served as application/octet-stream with an attachment disposition, so a stored file never executes as markup in this origin. Every response carries nosniff, which keeps the declared type binding.  Requires a validated principal that is a SuperAdmin or an admin of the org; 401 without one, 403 for a member who is neither, and the document is resolved in the caller\'s own tenant store, so another org\'s id is a 404. This is the OWNER\'s path and applies no link gate at all — the per-link password, email and download controls live on the viewer surface, not here. Bytes that cannot be fetched from object storage are 502, never a truncated or empty file.  A single `Range: bytes=…` is honoured (206 with Content-Range; 416 past the end) and every answer says `Accept-Ranges: bytes`. `?download=1` serves the file as an attachment named for the document.
      * @summary Download a document\'s bytes as its owner
      * @param {DataroomApiGetDataroomDocumentsByIdFileRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2124,7 +2590,7 @@ export class DataroomApi extends BaseAPI {
     }
 
     /**
-     * Reports that the data room subsystem is up.  It answers before the bundle loads, holds no state and touches no store, so it stays true in exactly the situation an operator is probing for. It says nothing about whether a room can be OPENED — that is what the room operations answer — because a liveness probe that fails on a dependency takes a working process out of rotation.
+     * Reports that the data room subsystem is up.  It answers before the store opens, holds no state and touches no store, so it stays true in exactly the situation an operator is probing for. It says nothing about whether a room can be OPENED — that is what the room operations answer — because a liveness probe that fails on a dependency takes a working process out of rotation.
      * @summary Reports that the data room subsystem is up.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2169,7 +2635,7 @@ export class DataroomApi extends BaseAPI {
     }
 
     /**
-     * Streams the file behind an item a trust centre publishes openly — a policy, a filled questionnaire, a knowledge-base attachment — under the type read from its bytes: a picture or a PDF renders in place, anything else downloads inert.  No principal and no link: these are the things an org states about itself, so they are served to anyone who asks. The narrowing is in the lookup rather than in a check: the item must be public, must not be retired, and must belong to a centre its owner has published, so an item released only on request is NOT FOUND here rather than refused — the same answer an id that never existed gets, which is what stops this reporting what the released-on-request tier holds.  Bytes that cannot be fetched from object storage are 502, never a truncated file.
+     * Streams the file behind an item a trust centre publishes openly — a policy, a filled questionnaire, a knowledge-base attachment — under the type read from its bytes: a picture or a PDF renders in place, anything else downloads inert.  No principal and no link: these are the things an org states about itself, so they are served to anyone who asks. The narrowing is in the lookup rather than in a check: the item must be public, must not be retired, and must belong to a centre its owner has published, so an item released only on request is NOT FOUND here rather than refused — the same answer an id that never existed gets, which is what stops this reporting what the released-on-request tier holds.  Bytes that cannot be fetched from object storage are 502, never a truncated file. A single `Range: bytes=…` is honoured, as on the owner\'s download.
      * @summary Read a public trust-centre item\'s bytes
      * @param {DataroomApiGetDataroomTrustCenterBySlugFileByItemRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2181,7 +2647,7 @@ export class DataroomApi extends BaseAPI {
     }
 
     /**
-     * Answers the pre-auth face of a link to anyone holding its id: name and type, which gates apply (whether an address is required, whether a password is set), whether download is permitted, whether it has expired, and the name and description of the room behind it — or, for a single-document link, that document\'s name and page count.  No principal is involved: the owning org is resolved from the link id through dataroom\'s one cross-tenant routing table, and an unknown or archived link is a 404.  It is metadata only — a room\'s document list and every file stay behind the authenticate step. An expired link is REPORTED as expired here rather than refused, so a visitor learns why the next step will fail; nothing about the password beyond its existence is disclosed.
+     * Answers the pre-auth face of a link to anyone holding its id: what a page needs to draw its gate and nothing behind it. That is the link\'s id, name and type, whether an address is required (`emailProtected` — true for any link that names an address in its allow or deny list), whether a password is set (`hasPassword`), whether it has expired, whether download and the viewer watermark are on, and the name and description of the room behind it — or, for a single-document link, that document\'s name and page count. It never carries the password or its hash, an address list, a storage key or a timestamp.  No principal is involved: the owning org is resolved from the link id through dataroom\'s one cross-tenant routing table, and an unknown or archived link is a 404.  A link with no gate at all — no address, no password, not expired — is open to anyone who holds it, and for that link only the face also lists the room\'s documents and folder tree, which is exactly what authenticating would answer. Every other link keeps them behind the authenticate step. An expired link is REPORTED as expired here rather than refused, so a visitor learns why the next step will fail; nothing about the password beyond its existence is disclosed.
      * @summary What a share link\'s visitor sees before authenticating
      * @param {DataroomApiGetDataroomViewByLinkidRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2193,7 +2659,7 @@ export class DataroomApi extends BaseAPI {
     }
 
     /**
-     * Streams a document\'s bytes to a visitor holding an open viewing session, under the type read from those bytes: a picture or a PDF renders in place, anything else downloads inert.  No principal: `?viewId=` from the authenticate step is the authorisation and must belong to this link, or the call is 403 — holding the link id alone gets no bytes. The document must be reachable THROUGH this link (a member of the room the link opens, or the single document the link names), so a visitor cannot walk to an unrelated document by guessing an id; anything else is a 404, as is an unknown or archived link. Bytes that cannot be fetched from object storage are 502.  `?download=1` additionally requires the link\'s `allowDownload` and is 403 when the owner did not permit it. Read that flag precisely: it gates the DOWNLOAD intent, not access to the bytes — without the parameter an authorised visitor is served the file for in-place viewing whether or not downloads are allowed.
+     * Streams a document\'s bytes to a visitor holding an open viewing session, under the type read from those bytes: a picture or a PDF renders in place, anything else downloads inert. That served `Content-Type` is the authority on what the file is; the `contentType` in the document list is what the uploader recorded.  No principal: `?viewId=` from the authenticate step is the authorisation and must belong to this link, or the call is 403 — holding the link id alone gets no bytes — and it stops working the moment the link is archived (404) or expires (403). The document must be reachable THROUGH this link (a member of the room the link opens, or the single document the link names), so a visitor cannot walk to an unrelated document by guessing an id; anything else is a 404, as is an unknown or archived link. Bytes that cannot be fetched from object storage are 502.  `?download=1` additionally requires the link\'s `allowDownload` and is 403 when the owner did not permit it, and when it is allowed the file comes as an attachment named for the document. Without the parameter an authorised visitor is served the file for in-place viewing, and the link\'s terms decide which bytes: where downloads are not allowed a file that can only be downloaded (anything but a PDF or a picture) is 403, and where the watermark is on a PDF is served stamped with the reader\'s address, the date and the link, for every read and every range of it — the stored bytes never leave — and a file that cannot carry a stamp is 403.  The stream is range-safe, which is what a PDF viewer needs: every answer says `Accept-Ranges: bytes`, a single `Range: bytes=…` is answered 206 with its `Content-Range`, a range that starts past the end is 416, and a malformed or multi-part range is ignored and the whole file is sent. Reading a file is written to the audit trail once per session, when its first byte is served whatever range asked for it; the ranges fetched after it are the same read.
      * @summary Read a document\'s bytes as an authorised link visitor
      * @param {DataroomApiGetDataroomViewByLinkidDocumentByDocumentidFileRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2241,7 +2707,31 @@ export class DataroomApi extends BaseAPI {
     }
 
     /**
-     * Takes the file ITSELF as the raw request body — not a JSON envelope, not multipart — stores it on the object-storage client, and records the metadata row, answering with the new document. `?name=` names it (default \"document\"), the request\'s Content-Type is recorded as the document\'s mime type, and `?numPages=` is optional. That recorded type is metadata the owner sees; what the file is later SERVED as is read from the bytes.  Requires a validated principal that is a SuperAdmin or an admin of the org; 401 without one, 403 for a member who is neither. An empty body is 400 and anything over 64 MiB is 413 — a data room holds decks and PDFs, not a media library.  The storage key is 128 random bits under the tenant\'s own key prefix, minted before the bytes are written: if the system\'s randomness is unavailable the upload fails 500 rather than fall back to a predictable key that could overwrite another document\'s bytes. A storage write that fails is 502 and no metadata row is recorded, so a document never exists without its file.
+     * Provisions a dedicated Google Shared Drive for the data room (falling back cleanly to a named Drive folder if the account cannot create Shared Drives) or links an existing Drive folder/Shared Drive, mirrors any existing dataroom folders and files up to Drive, and returns the Drive link metadata.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+     * @summary Provisions a dedicated Google Shared Drive for the data room (falling back cleanly to a named Drive folder if the account cannot create Shared Drives) or links an existing Drive folder/Shared Drive, mirrors any existing dataroom folders and files up to Drive, and returns the Drive link metadata.
+     * @param {DataroomApiPostDataroomDataroomsByIdDriveLinkRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DataroomApi
+     */
+    public postDataroomDataroomsByIdDriveLink(requestParameters: DataroomApiPostDataroomDataroomsByIdDriveLinkRequest, options?: RawAxiosRequestConfig) {
+        return DataroomApiFp(this.configuration).postDataroomDataroomsByIdDriveLink(requestParameters.id, requestParameters.dataroomDataroomDriveLinkIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Runs bidirectional folder-preserving sync between a data room and its linked Google Shared Drive or folder.  Pulling lists the full remote Drive folder tree, auto-exports Google Docs, Slides, and Sheets to PDF, stores bytes in object storage, and records dataroom memberships with preserved folder paths (skipping unchanged files idempotently). Pushing uploads local-only dataroom files up to Drive inside their matching subfolders.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+     * @summary Runs bidirectional folder-preserving sync between a data room and its linked Google Shared Drive or folder.
+     * @param {DataroomApiPostDataroomDataroomsByIdDriveSyncRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DataroomApi
+     */
+    public postDataroomDataroomsByIdDriveSync(requestParameters: DataroomApiPostDataroomDataroomsByIdDriveSyncRequest, options?: RawAxiosRequestConfig) {
+        return DataroomApiFp(this.configuration).postDataroomDataroomsByIdDriveSync(requestParameters.id, requestParameters.dataroomDataroomDriveSyncIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Takes the file ITSELF as the raw request body — not a JSON envelope, not multipart — stores it on the object-storage client, and records the metadata row, answering with the new document. `?name=` names it (default \"document\"), the request\'s Content-Type is recorded as the document\'s mime type, and `?numPages=` is optional. That recorded type is metadata the owner sees; what the file is later SERVED as is read from the bytes.  Requires a validated principal that is a SuperAdmin or an admin of the org; 401 without one, 403 for a member who is neither. An empty body is 400 and anything over 64 MiB is 413 — a data room holds decks and PDFs, not a media library. A deployment\'s edge refuses a body over its own limit (16 MiB unless the operator raises it) before this route runs, so that is the ceiling a client meets first. A name or type the store cannot hold (a NUL byte, bytes that are not UTF-8) is 400, answered before anything is stored.  The storage key is 128 random bits under the tenant\'s own key prefix, minted before the bytes are written: if the system\'s randomness is unavailable the upload fails 500 rather than fall back to a predictable key that could overwrite another document\'s bytes. A storage write that fails is 502 and no metadata row is recorded, so a document never exists without its file; and if the row cannot be recorded the stored bytes are removed again. The document row holds the key and the byte count and nothing of the file.
      * @summary Upload a document\'s bytes and record it
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2252,7 +2742,7 @@ export class DataroomApi extends BaseAPI {
     }
 
     /**
-     * Grants access: it mints a public share link over one data room (`dataroomId`) or one document (`documentId`) — one of the two is required — and answers with the link, whose `id` is the token a visitor opens it with.  This is how a party is let in. The controls are declared HERE and enforced on the viewer surface: `password` is hashed with bcrypt before storage and is never readable back, `emailProtected` (on by default) makes a visitor state an address, `allowList`/`denyList` narrow which addresses pass, `allowDownload` (off by default) governs downloads, and `expiresAt` closes the link. The target room or document must exist in the caller\'s own store or it is not found.  Creating a link also writes dataroom\'s ONE cross-tenant row: the link id to owning org mapping an anonymous visitor is routed through. That write is part of the operation — if it fails the call is 500 — so a link that no visitor could open is never handed back as usable.  The address a visitor later states is recorded UNVERIFIED, so a link gated only by email is openable by anyone the link reaches. Use a password for a link that must not travel.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+     * Grants access: it mints a public share link over one data room (`dataroomId`) or one document (`documentId`) — one of the two is required — and answers with the link, whose `id` is the token a visitor opens it with.  This is how a party is let in. The controls are declared HERE and enforced on the viewer surface: `password` is hashed with bcrypt before storage and is never readable back, `emailProtected` (on by default) makes a visitor state an address, `allowList`/`denyList` narrow which addresses pass, `allowDownload` (off by default) governs downloads, and `expiresAt` closes the link. The target room or document must exist in the caller\'s own store or it is not found.  Creating a link also writes dataroom\'s ONE cross-tenant row: the link id to owning org mapping an anonymous visitor is routed through. That write is part of the operation — if it fails the call is 500 — so a link that no visitor could open is never handed back as usable.  The address a visitor later states is recorded UNVERIFIED, so a link gated only by email is openable by anyone the link reaches. Use a password for a link that must not travel.  A list that is not an array of strings is refused 400 and no link is made: a list that was silently dropped would admit everyone. A link that names an address in either list asks for an address whatever `emailProtected` says.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
      * @summary Grants access: it mints a public share link over one data room (`dataroomId`) or one document (`documentId`) — one of the two is required — and answers with the link, whose `id` is the token a visitor opens it with.
      * @param {DataroomApiPostDataroomLinksRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2261,6 +2751,18 @@ export class DataroomApi extends BaseAPI {
      */
     public postDataroomLinks(requestParameters: DataroomApiPostDataroomLinksRequest, options?: RawAxiosRequestConfig) {
         return DataroomApiFp(this.configuration).postDataroomLinks(requestParameters.dataroomDataroomLinkCreate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Retires a share link: it stops opening at once, for a visitor who has not yet entered and for one who is already inside, and it leaves the list of live links.  The link is kept, not deleted. The views it collected still count in the analytics and the trail that names it still reads, so retiring a link never rewrites who was let in through it. Archiving a link that is already archived answers the same and records nothing a second time. A link id outside the caller\'s own tenant store is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+     * @summary Retires a share link: it stops opening at once, for a visitor who has not yet entered and for one who is already inside, and it leaves the list of live links.
+     * @param {DataroomApiPostDataroomLinksByLinkidArchiveRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DataroomApi
+     */
+    public postDataroomLinksByLinkidArchive(requestParameters: DataroomApiPostDataroomLinksByLinkidArchiveRequest, options?: RawAxiosRequestConfig) {
+        return DataroomApiFp(this.configuration).postDataroomLinksByLinkidArchive(requestParameters.linkId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2288,7 +2790,7 @@ export class DataroomApi extends BaseAPI {
     }
 
     /**
-     * Answers a request by opening access: it mints a share link over what was asked for, addressed to the address that asked and closing at expiry, records the decision, and mails the asker.  The link is NEVER a public URL. It carries the asker\'s address on its allow list, so forwarding it to somebody else does not open it, and it expires. What the party then does with it — which document, which page, for how long — is recorded by the data room\'s own view tracking, which is where the access record for this release lives; there is no second log.  A request that was already answered is refused rather than answered twice, so a second click cannot mint a second link. Only an admin of the org may call it, and the request is resolved in that org\'s own store, so another org\'s request id is not found — which is also what stops one org deciding another\'s queue.  Mail is best effort and the grant does not depend on it: a deployment that sends no mail still records the grant and says so in `delivery`, so the approver knows to pass the address on themselves.
+     * Answers a request by opening access: it mints a share link over what was asked for, addressed to the address that asked and closing at expiry, records the decision, and mails the asker.  The link is NEVER a public URL. It carries the asker\'s address on its allow list, so forwarding it to somebody else does not open it, and it expires. What the party then does with it — which document, which page, for how long — is recorded by the data room\'s own view tracking and audit trail, which is where the access record for this release lives; the trust centre keeps no log of its own.  A request that was already answered is refused rather than answered twice, so a second click cannot mint a second link. Only an admin of the org may call it, and the request is resolved in that org\'s own store, so another org\'s request id is not found — which is also what stops one org deciding another\'s queue.  Mail is best effort and the grant does not depend on it: a deployment that sends no mail still records the grant and says so in `delivery`, so the approver knows to pass the address on themselves.
      * @summary Answers a request by opening access: it mints a share link over what was asked for, addressed to the address that asked and closing at expiry, records the decision, and mails the asker.
      * @param {DataroomApiPostDataroomTrustRequestsByIdGrantRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2312,7 +2814,7 @@ export class DataroomApi extends BaseAPI {
     }
 
     /**
-     * Clears the link\'s access controls and answers with the viewing session — a `viewId`, whether download is permitted, and the documents behind the link — which every later viewer call is authorised by.  No principal: the visitor is whoever holds the link id, and the org is resolved from it. The gates run in a fixed order and each is a flat refusal, never a hint. An archived or unknown link is 404 and an expired one 403. A missing address on an email-protected link is 401. An address on the deny list is 403, checked BEFORE the allow list so deny always wins. An address the allow list does not admit is 403 — an EMPTY allow list admits everyone, so a link with no list enforces the email gate alone. A wrong or absent password is 401, decided against the stored bcrypt hash.  The address is taken as stated and recorded UNVERIFIED: it names a viewer for analytics and repeat visits from it reuse one viewer record, but it proves nothing about who is on the other end. A link gated only by email is openable by anyone the link reaches.
+     * Clears the link\'s access controls and answers with the viewing session — a `viewId`, whether download is permitted, and the documents behind the link — which every later viewer call is authorised by.  No principal: the visitor is whoever holds the link id, and the org is resolved from it. The gates run in a fixed order and each is a flat refusal, never a hint. An archived or unknown link is 404 and an expired one 403. An address that is given but is not an address is 400. A missing address on a link that asks for one — `emailProtected`, or any link that names an address in a list — is 401. An address on the deny list is 403, checked BEFORE the allow list so deny always wins. An address the allow list does not admit is 403 — an EMPTY allow list admits everyone, so a link with no list enforces the email gate alone. A wrong or absent password is 401, decided against the stored bcrypt hash, and last: an address the lists turn away is refused before the password is looked at.  The address is taken as stated and recorded UNVERIFIED: it names a viewer for analytics and repeat visits from it reuse one viewer record, but it proves nothing about who is on the other end. A link gated only by email is openable by anyone the link reaches.  Every attempt is written to the org\'s audit trail (GET /v1/dataroom/audit) with the address as stated and, for a refusal, the reason — never the password tried.
      * @summary Pass a share link\'s gates and open a viewing session
      * @param {DataroomApiPostDataroomViewByLinkidAuthenticateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2324,7 +2826,7 @@ export class DataroomApi extends BaseAPI {
     }
 
     /**
-     * Appends a single per-page analytics event — {viewId, pageNumber, documentId, versionNumber, duration} — and answers with its id. These events are what the owner\'s analytics count.  No principal: the `viewId` from the authenticate step IS the authorisation, and it must belong to THIS link or the call is 404, so a session opened on one link cannot write events onto another. `pageNumber` is required (400 without it); `documentId` falls back to the document the session was opened on, and `duration` is the caller\'s own dwell measure, summed per page by analytics.  Events are additive: the same page reported twice is two views, which is the metric\'s whole point.
+     * Appends a single per-page analytics event — {viewId, pageNumber, documentId, versionNumber, duration} — and answers with its id. These events are what the owner\'s analytics count.  No principal: the `viewId` from the authenticate step IS the authorisation, and it must belong to THIS link or the call is 404, so a session opened on one link cannot write events onto another. A session is only as live as its link: once the link is archived (404) or has expired (403) it reports nothing. `pageNumber` is required and counts from 1 (400 otherwise); `documentId` falls back to the document the link names, and `duration` is the caller\'s own dwell measure, summed per page by analytics.  Events are additive: the same page reported twice is two views, which is the metric\'s whole point.
      * @summary Record one page-view against an open viewing session
      * @param {DataroomApiPostDataroomViewByLinkidPageviewRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.

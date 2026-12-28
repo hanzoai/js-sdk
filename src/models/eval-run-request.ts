@@ -16,6 +16,9 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { EvalJudgeSpec } from './eval-judge-spec';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { EvalRunRef } from './eval-run-ref';
 
 /**
  * 
@@ -53,5 +56,11 @@ export interface EvalRunRequest {
      * @memberof EvalRunRequest
      */
     'runName'?: string;
+    /**
+     * Ref optionally binds every trace and score emitted by this run to a shared typed execution reference (run_id, study_id, benchmark_id, candidate_id).
+     * @type {EvalRunRef}
+     * @memberof EvalRunRequest
+     */
+    'runRef'?: EvalRunRef;
 }
 

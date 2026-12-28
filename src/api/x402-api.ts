@@ -24,6 +24,10 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { ProblemDetails } from '../models';
 // @ts-ignore
+import type { X402PriceTable } from '../models';
+// @ts-ignore
+import type { X402Quoted } from '../models';
+// @ts-ignore
 import type { X402Receipt } from '../models';
 // @ts-ignore
 import type { X402SettlementList } from '../models';
@@ -33,6 +37,70 @@ import type { X402SettlementList } from '../models';
  */
 export const X402ApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * Lists the flat fees this deployment sells per request over x402: one function invoke, one agent run, one provisioned resource of each kind. Each row is the route\'s own fee knob, paid into the platform\'s wallet, and carries the exact terms that route\'s 402 challenge states, so a client can sign before it is refused.  A payment is made on the route itself: the client calls it with the signed PAYMENT-SIGNATURE header, is served once, and reads the receipt on PAYMENT-RESPONSE. The payer must be signed in, and the payment is drawn from its Hanzo wallet, which must cover the fee. The payment is settled only once the call is done and billable, so a call that fails costs nothing. A fee whose knob is zero is free and is not listed; with no platform wallet configured the table is empty.
+         * @summary Lists the flat fees this deployment sells per request over x402: one function invoke, one agent run, one provisioned resource of each kind.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getX402Prices: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/x402/prices`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Answers one fee\'s x402 challenge: always 402, with the PAYMENT-REQUIRED header the fee\'s route sends an unfunded caller, and the same row the price table lists as the body.  It sells nothing itself. A payment sent here is never settled; it is made on the route the row names, where it buys one call. An unknown product, or one not sold here, is 404.
+         * @summary Answers one fee\'s x402 challenge: always 402, with the PAYMENT-REQUIRED header the fee\'s route sends an unfunded caller, and the same row the price table lists as the body.
+         * @param {string} product Product is the fee\&#39;s product name, e.g. function.invoke or provision.sql.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getX402PricesByProduct: async (product: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'product' is not null or undefined
+            assertParamExists('getX402PricesByProduct', 'product', product)
+            const localVarPath = `/v1/x402/prices/{product}`
+                .replace(`{${"product"}}`, encodeURIComponent(String(product)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * Lists the caller\'s x402 receipts, newest first: as payer, what its wallet paid; as payee, what its org was paid — each settled payment with what it bought, both parties, the exact amount and when. A payer is the caller\'s own account, which for a SuperAdmin inspecting another org is still its own and for a member of the signup org is their own wallet, never the org\'s; a payee is the caller\'s own org. An unsettled claim is not a receipt and is never listed.
          * @summary Lists the caller\'s x402 receipts, newest first: as payer, what its wallet paid; as payee, what its org was paid — each settled payment with what it bought, both parties, the exact amount and when.
@@ -126,6 +194,31 @@ export const X402ApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = X402ApiAxiosParamCreator(configuration)
     return {
         /**
+         * Lists the flat fees this deployment sells per request over x402: one function invoke, one agent run, one provisioned resource of each kind. Each row is the route\'s own fee knob, paid into the platform\'s wallet, and carries the exact terms that route\'s 402 challenge states, so a client can sign before it is refused.  A payment is made on the route itself: the client calls it with the signed PAYMENT-SIGNATURE header, is served once, and reads the receipt on PAYMENT-RESPONSE. The payer must be signed in, and the payment is drawn from its Hanzo wallet, which must cover the fee. The payment is settled only once the call is done and billable, so a call that fails costs nothing. A fee whose knob is zero is free and is not listed; with no platform wallet configured the table is empty.
+         * @summary Lists the flat fees this deployment sells per request over x402: one function invoke, one agent run, one provisioned resource of each kind.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getX402Prices(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<X402PriceTable>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getX402Prices(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['X402Api.getX402Prices']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Answers one fee\'s x402 challenge: always 402, with the PAYMENT-REQUIRED header the fee\'s route sends an unfunded caller, and the same row the price table lists as the body.  It sells nothing itself. A payment sent here is never settled; it is made on the route the row names, where it buys one call. An unknown product, or one not sold here, is 404.
+         * @summary Answers one fee\'s x402 challenge: always 402, with the PAYMENT-REQUIRED header the fee\'s route sends an unfunded caller, and the same row the price table lists as the body.
+         * @param {string} product Product is the fee\&#39;s product name, e.g. function.invoke or provision.sql.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getX402PricesByProduct(product: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProblemDetails>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getX402PricesByProduct(product, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['X402Api.getX402PricesByProduct']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Lists the caller\'s x402 receipts, newest first: as payer, what its wallet paid; as payee, what its org was paid — each settled payment with what it bought, both parties, the exact amount and when. A payer is the caller\'s own account, which for a SuperAdmin inspecting another org is still its own and for a member of the signup org is their own wallet, never the org\'s; a payee is the caller\'s own org. An unsettled claim is not a receipt and is never listed.
          * @summary Lists the caller\'s x402 receipts, newest first: as payer, what its wallet paid; as payee, what its org was paid — each settled payment with what it bought, both parties, the exact amount and when.
          * @param {string} [role] Role is payer — what the caller\&#39;s org paid — or payee — what it was paid. Payer when empty.
@@ -163,6 +256,25 @@ export const X402ApiFactory = function (configuration?: Configuration, basePath?
     const localVarFp = X402ApiFp(configuration)
     return {
         /**
+         * Lists the flat fees this deployment sells per request over x402: one function invoke, one agent run, one provisioned resource of each kind. Each row is the route\'s own fee knob, paid into the platform\'s wallet, and carries the exact terms that route\'s 402 challenge states, so a client can sign before it is refused.  A payment is made on the route itself: the client calls it with the signed PAYMENT-SIGNATURE header, is served once, and reads the receipt on PAYMENT-RESPONSE. The payer must be signed in, and the payment is drawn from its Hanzo wallet, which must cover the fee. The payment is settled only once the call is done and billable, so a call that fails costs nothing. A fee whose knob is zero is free and is not listed; with no platform wallet configured the table is empty.
+         * @summary Lists the flat fees this deployment sells per request over x402: one function invoke, one agent run, one provisioned resource of each kind.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getX402Prices(options?: RawAxiosRequestConfig): AxiosPromise<X402PriceTable> {
+            return localVarFp.getX402Prices(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Answers one fee\'s x402 challenge: always 402, with the PAYMENT-REQUIRED header the fee\'s route sends an unfunded caller, and the same row the price table lists as the body.  It sells nothing itself. A payment sent here is never settled; it is made on the route the row names, where it buys one call. An unknown product, or one not sold here, is 404.
+         * @summary Answers one fee\'s x402 challenge: always 402, with the PAYMENT-REQUIRED header the fee\'s route sends an unfunded caller, and the same row the price table lists as the body.
+         * @param {X402ApiGetX402PricesByProductRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getX402PricesByProduct(requestParameters: X402ApiGetX402PricesByProductRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProblemDetails> {
+            return localVarFp.getX402PricesByProduct(requestParameters.product, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Lists the caller\'s x402 receipts, newest first: as payer, what its wallet paid; as payee, what its org was paid — each settled payment with what it bought, both parties, the exact amount and when. A payer is the caller\'s own account, which for a SuperAdmin inspecting another org is still its own and for a member of the signup org is their own wallet, never the org\'s; a payee is the caller\'s own org. An unsettled claim is not a receipt and is never listed.
          * @summary Lists the caller\'s x402 receipts, newest first: as payer, what its wallet paid; as payee, what its org was paid — each settled payment with what it bought, both parties, the exact amount and when.
          * @param {X402ApiGetX402SettlementsRequest} requestParameters Request parameters.
@@ -184,6 +296,20 @@ export const X402ApiFactory = function (configuration?: Configuration, basePath?
         },
     };
 };
+
+/**
+ * Request parameters for getX402PricesByProduct operation in X402Api.
+ * @export
+ * @interface X402ApiGetX402PricesByProductRequest
+ */
+export interface X402ApiGetX402PricesByProductRequest {
+    /**
+     * Product is the fee\&#39;s product name, e.g. function.invoke or provision.sql.
+     * @type {string}
+     * @memberof X402ApiGetX402PricesByProduct
+     */
+    readonly product: string
+}
 
 /**
  * Request parameters for getX402Settlements operation in X402Api.
@@ -227,6 +353,29 @@ export interface X402ApiGetX402SettlementsByIdRequest {
  * @extends {BaseAPI}
  */
 export class X402Api extends BaseAPI {
+    /**
+     * Lists the flat fees this deployment sells per request over x402: one function invoke, one agent run, one provisioned resource of each kind. Each row is the route\'s own fee knob, paid into the platform\'s wallet, and carries the exact terms that route\'s 402 challenge states, so a client can sign before it is refused.  A payment is made on the route itself: the client calls it with the signed PAYMENT-SIGNATURE header, is served once, and reads the receipt on PAYMENT-RESPONSE. The payer must be signed in, and the payment is drawn from its Hanzo wallet, which must cover the fee. The payment is settled only once the call is done and billable, so a call that fails costs nothing. A fee whose knob is zero is free and is not listed; with no platform wallet configured the table is empty.
+     * @summary Lists the flat fees this deployment sells per request over x402: one function invoke, one agent run, one provisioned resource of each kind.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof X402Api
+     */
+    public getX402Prices(options?: RawAxiosRequestConfig) {
+        return X402ApiFp(this.configuration).getX402Prices(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Answers one fee\'s x402 challenge: always 402, with the PAYMENT-REQUIRED header the fee\'s route sends an unfunded caller, and the same row the price table lists as the body.  It sells nothing itself. A payment sent here is never settled; it is made on the route the row names, where it buys one call. An unknown product, or one not sold here, is 404.
+     * @summary Answers one fee\'s x402 challenge: always 402, with the PAYMENT-REQUIRED header the fee\'s route sends an unfunded caller, and the same row the price table lists as the body.
+     * @param {X402ApiGetX402PricesByProductRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof X402Api
+     */
+    public getX402PricesByProduct(requestParameters: X402ApiGetX402PricesByProductRequest, options?: RawAxiosRequestConfig) {
+        return X402ApiFp(this.configuration).getX402PricesByProduct(requestParameters.product, options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * Lists the caller\'s x402 receipts, newest first: as payer, what its wallet paid; as payee, what its org was paid — each settled payment with what it bought, both parties, the exact amount and when. A payer is the caller\'s own account, which for a SuperAdmin inspecting another org is still its own and for a member of the signup org is their own wallet, never the org\'s; a payee is the caller\'s own org. An unsettled claim is not a receipt and is never listed.
      * @summary Lists the caller\'s x402 receipts, newest first: as payer, what its wallet paid; as payee, what its org was paid — each settled payment with what it bought, both parties, the exact amount and when.

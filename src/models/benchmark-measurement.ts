@@ -15,6 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { BenchmarkRunDispatch } from './benchmark-run-dispatch';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { BenchmarkRunPoint } from './benchmark-run-point';
 
 /**
@@ -30,6 +33,12 @@ export interface BenchmarkMeasurement {
      */
     'benchmark'?: string;
     /**
+     * Dispatch holds the Factory runner acknowledgement when this request dispatched an execution. Absent when served from held attempts or when no executor is configured.
+     * @type {BenchmarkRunDispatch}
+     * @memberof BenchmarkMeasurement
+     */
+    'dispatch'?: BenchmarkRunDispatch;
+    /**
      * Harness is the harness that measures this benchmark for the arena, by repository. Empty when none does, and then a measurement arrives only as a published run\'s items imported through POST /v1/benchmark/attempts.
      * @type {string}
      * @memberof BenchmarkMeasurement
@@ -42,7 +51,7 @@ export interface BenchmarkMeasurement {
      */
     'latest'?: BenchmarkRunPoint;
     /**
-     * Note says in a sentence what the answer means: a held measurement served rather than spent again, or nothing queued and why.
+     * Note says in a sentence what the answer means: a held measurement served rather than spent again, a dispatched Factory job, or nothing queued and why.
      * @type {string}
      * @memberof BenchmarkMeasurement
      */

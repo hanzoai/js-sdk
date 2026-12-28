@@ -1285,7 +1285,7 @@ export const SocialApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
-         * Seals the apps in the body. A network left out is unchanged.
+         * Seals the apps in the body. A network left out is unchanged.  Pass a JSON object with an \"apps\" array of provider credentials. Empty clientId clears the app; omitting clientSecret preserves the sealed secret.
          * @summary Seals the apps in the body.
          * @param {SocialOrgAppsWrite} socialOrgAppsWrite 
          * @param {*} [options] Override http request option.
@@ -1777,7 +1777,7 @@ export const SocialApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Seals the apps in the body. A network left out is unchanged.
+         * Seals the apps in the body. A network left out is unchanged.  Pass a JSON object with an \"apps\" array of provider credentials. Empty clientId clears the app; omitting clientSecret preserves the sealed secret.
          * @summary Seals the apps in the body.
          * @param {SocialOrgAppsWrite} socialOrgAppsWrite 
          * @param {*} [options] Override http request option.
@@ -2109,7 +2109,7 @@ export const SocialApiFactory = function (configuration?: Configuration, basePat
             return localVarFp.putSocialAccountsById(requestParameters.id, requestParameters.socialSocialAccountWrite, options).then((request) => request(axios, basePath));
         },
         /**
-         * Seals the apps in the body. A network left out is unchanged.
+         * Seals the apps in the body. A network left out is unchanged.  Pass a JSON object with an \"apps\" array of provider credentials. Empty clientId clears the app; omitting clientSecret preserves the sealed secret.
          * @summary Seals the apps in the body.
          * @param {SocialApiPutSocialCredentialsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -2970,7 +2970,7 @@ export class SocialApi extends BaseAPI {
     }
 
     /**
-     * Seals the apps in the body. A network left out is unchanged.
+     * Seals the apps in the body. A network left out is unchanged.  Pass a JSON object with an \"apps\" array of provider credentials. Empty clientId clears the app; omitting clientSecret preserves the sealed secret.
      * @summary Seals the apps in the body.
      * @param {SocialApiPutSocialCredentialsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.

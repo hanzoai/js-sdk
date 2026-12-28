@@ -23,6 +23,7 @@ import { Kb } from './kb';
 import { Plugins } from './plugins';
 import { Policy } from './policy';
 import { Post } from './post';
+import { Science } from './science';
 import { Search } from './search';
 import { Sync } from './sync';
 import { Zoo } from './zoo';
@@ -87,6 +88,7 @@ export class Client {
   readonly sync: Sync;
   readonly autopilot: Autopilot;
   readonly gpus: Gpus;
+  readonly science: Science;
 
   private readonly id: string;
   private readonly secret: string;
@@ -120,6 +122,7 @@ export class Client {
     this.sync = new Sync(call);
     this.autopilot = new Autopilot(call);
     this.gpus = new Gpus(call);
+    this.science = new Science(call);
   }
 
   /**

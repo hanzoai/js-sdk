@@ -33,6 +33,12 @@ export interface MarketingBeta {
      */
     'actions'?: Array<MarketingBetaAction>;
     /**
+     * AdmittedAt is when the caller was admitted to the beta cohort, RFC 3339 in UTC.
+     * @type {string}
+     * @memberof MarketingBeta
+     */
+    'admittedAt'?: string;
+    /**
      * Answers are the application\'s answers.
      * @type {Array<MarketingBetaAnswer>}
      * @memberof MarketingBeta
@@ -45,11 +51,53 @@ export interface MarketingBeta {
      */
     'applied'?: boolean;
     /**
+     * AppliedAt is when the caller applied to the beta cohort, RFC 3339 in UTC.
+     * @type {string}
+     * @memberof MarketingBeta
+     */
+    'appliedAt'?: string;
+    /**
+     * AvailableSlots is the server-computed number of unlock slots available to spend right now.
+     * @type {number}
+     * @memberof MarketingBeta
+     */
+    'availableSlots'?: number;
+    /**
      * Betas are the ids of the unreleased products asked for.
      * @type {Array<string>}
      * @memberof MarketingBeta
      */
     'betas'?: Array<string>;
+    /**
+     * Chipset names the applicant\'s processor or accelerator chipset.
+     * @type {string}
+     * @memberof MarketingBeta
+     */
+    'chipset'?: string;
+    /**
+     * ClusterCapacity describes the applicant\'s workstation or cluster scale.
+     * @type {string}
+     * @memberof MarketingBeta
+     */
+    'cluster_capacity'?: string;
+    /**
+     * Completed are the unlocked beta app ids the caller has marked tried or completed.
+     * @type {Array<string>}
+     * @memberof MarketingBeta
+     */
+    'completed'?: Array<string>;
+    /**
+     * DailyRate is how many additional beta apps accrue every 24 hours after the initial batch (default 1).
+     * @type {number}
+     * @memberof MarketingBeta
+     */
+    'dailyRate'?: number;
+    /**
+     * FirstBatchCompletedAt is the RFC 3339 UTC timestamp when the caller finished picking their initial batch.
+     * @type {string}
+     * @memberof MarketingBeta
+     */
+    'firstBatchCompletedAt'?: string;
     /**
      * GitHub is the GitHub login the account\'s stars are counted for.
      * @type {string}
@@ -57,11 +105,59 @@ export interface MarketingBeta {
      */
     'github'?: string;
     /**
+     * Hardware describes the applicant\'s primary compute hardware.
+     * @type {string}
+     * @memberof MarketingBeta
+     */
+    'hardware'?: string;
+    /**
+     * InitialPicks is how many beta apps an admitted user may unlock immediately (default 3).
+     * @type {number}
+     * @memberof MarketingBeta
+     */
+    'initialPicks'?: number;
+    /**
+     * IntendedUseCases describes the applicant\'s intended research or evaluation use cases.
+     * @type {string}
+     * @memberof MarketingBeta
+     */
+    'intended_use_cases'?: string;
+    /**
      * Lead is the reference the application was filed under as a lead.
      * @type {string}
      * @memberof MarketingBeta
      */
     'lead'?: string;
+    /**
+     * ManualApproved is true once an authorized SuperAdmin explicitly approves and selects the researcher.
+     * @type {boolean}
+     * @memberof MarketingBeta
+     */
+    'manualApproved'?: boolean;
+    /**
+     * ManualReviewRequired is true when the application requests any restricted proprietary track (mugen, satori, zen8).
+     * @type {boolean}
+     * @memberof MarketingBeta
+     */
+    'manualReviewRequired'?: boolean;
+    /**
+     * Memory describes the applicant\'s total system or GPU memory capacity.
+     * @type {string}
+     * @memberof MarketingBeta
+     */
+    'memory'?: string;
+    /**
+     * MemoryGB is the applicant\'s numeric system or GPU memory capacity in gigabytes.
+     * @type {number}
+     * @memberof MarketingBeta
+     */
+    'memory_gb'?: number;
+    /**
+     * NextUnlockAt is the RFC 3339 UTC timestamp when the next daily unlock slot accrues.
+     * @type {string}
+     * @memberof MarketingBeta
+     */
+    'nextUnlockAt'?: string;
     /**
      * Of is how many people are on the waitlist, as the board counts them.
      * @type {number}
@@ -87,11 +183,35 @@ export interface MarketingBeta {
      */
     'program'?: string;
     /**
+     * QueuePosition is the caller\'s 1-based FIFO position among pending applicants when status is \"pending\".
+     * @type {number}
+     * @memberof MarketingBeta
+     */
+    'queuePosition'?: number;
+    /**
      * Requested is when each of Betas was asked for, RFC 3339 in UTC, by id.
      * @type {{ [key: string]: string; }}
      * @memberof MarketingBeta
      */
     'requested'?: { [key: string]: string; };
+    /**
+     * RequestedTracks lists specific research or model tracks requested by the applicant.
+     * @type {Array<string>}
+     * @memberof MarketingBeta
+     */
+    'requested_tracks'?: Array<string>;
+    /**
+     * ResearchInterests lists the applicant\'s research interests and focus areas.
+     * @type {Array<string>}
+     * @memberof MarketingBeta
+     */
+    'research_interests'?: Array<string>;
+    /**
+     * RestrictedTracks lists restricted proprietary research tracks (mugen, satori, zen8) requested on this application.
+     * @type {Array<string>}
+     * @memberof MarketingBeta
+     */
+    'restrictedTracks'?: Array<string>;
     /**
      * Score is what the waitlist ranks the record by: Points, the account\'s referrals and its token usage (GET /v1/leaderboard/beta says how). 0 with no record, or when the board did not answer.
      * @type {number}
@@ -104,5 +224,23 @@ export interface MarketingBeta {
      * @memberof MarketingBeta
      */
     'since'?: string;
+    /**
+     * Status is the caller\'s controlled-beta admission state: \"none\", \"pending\", \"pending_manual_review\", or \"admitted\".
+     * @type {string}
+     * @memberof MarketingBeta
+     */
+    'status'?: string;
+    /**
+     * TotalApps is the total number of catalog apps in the progressive beta program (99).
+     * @type {number}
+     * @memberof MarketingBeta
+     */
+    'totalApps'?: number;
+    /**
+     * Unlocked are the catalog app ids the caller has unlocked in the progressive beta.
+     * @type {Array<string>}
+     * @memberof MarketingBeta
+     */
+    'unlocked'?: Array<string>;
 }
 

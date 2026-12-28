@@ -168,7 +168,7 @@ export interface IamCreateOrganizationInput {
      */
     'hasPrivilegeConsent'?: boolean;
     /**
-     * Persisted fields
+     * 
      * @type {string}
      * @memberof IamCreateOrganizationInput
      */

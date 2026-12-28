@@ -33,22 +33,34 @@ export interface FlowFlowUpdate {
      */
     'description'?: string;
     /**
-     * Locked freezes or unfreezes the workflow against edits when present.
+     * Enabled activates or deactivates the flow and arms/disarms its durable schedule when present.
+     * @type {boolean}
+     * @memberof FlowFlowUpdate
+     */
+    'enabled'?: boolean;
+    /**
+     * Flow is the flow\'s id, taken from the path.
+     * @type {string}
+     * @memberof FlowFlowUpdate
+     */
+    'flow'?: string;
+    /**
+     * Locked freezes or unfreezes the flow against edits when present.
      * @type {boolean}
      * @memberof FlowFlowUpdate
      */
     'locked'?: boolean;
     /**
-     * Name renames the workflow when present.
+     * Name renames the flow when present.
      * @type {string}
      * @memberof FlowFlowUpdate
      */
     'name'?: string;
     /**
-     * Workflow is the workflow\'s UUID, taken from the path.
+     * Schedule sets or clears the top-level cron schedule when present.
      * @type {string}
      * @memberof FlowFlowUpdate
      */
-    'workflow'?: string;
+    'schedule'?: string;
 }
 

@@ -33,6 +33,12 @@ export interface AiReceipt {
      */
     'fallback'?: string;
     /**
+     * 
+     * @type {string}
+     * @memberof AiReceipt
+     */
+    'jin_shadow'?: string;
+    /**
      * PaidBy is plan, credits or free (X-Hanzo-Paid-By); absent when the answer named no payer, as a free model\'s does.
      * @type {string}
      * @memberof AiReceipt

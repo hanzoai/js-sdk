@@ -15,6 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { DataroomDataroomDriveInfo } from './dataroom-dataroom-drive-info';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { DataroomDataroomFolderNode } from './dataroom-dataroom-folder-node';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { DataroomDataroomMember } from './dataroom-dataroom-member';
 
 /**
@@ -41,6 +47,18 @@ export interface DataroomDataroomRoomDetail {
      * @memberof DataroomDataroomRoomDetail
      */
     'documents'?: Array<DataroomDataroomMember>;
+    /**
+     * Drive is the linked Google Shared Drive or folder metadata, omitted when unlinked.
+     * @type {DataroomDataroomDriveInfo}
+     * @memberof DataroomDataroomRoomDetail
+     */
+    'drive'?: DataroomDataroomDriveInfo;
+    /**
+     * Folders is the hierarchical folder tree built from document folder paths, omitted for flat rooms.
+     * @type {Array<DataroomDataroomFolderNode>}
+     * @memberof DataroomDataroomRoomDetail
+     */
+    'folders'?: Array<DataroomDataroomFolderNode>;
     /**
      * ID is the room id.
      * @type {string}

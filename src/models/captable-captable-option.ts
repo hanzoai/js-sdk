@@ -93,11 +93,17 @@ export interface CaptableCaptableOption {
      */
     'status'?: string;
     /**
-     * Type is the grant kind, ISO or NSO.
+     * Type is the grant kind: ISO, NSO or RSU.
      * @type {string}
      * @memberof CaptableCaptableOption
      */
     'type'?: string;
+    /**
+     * Vested is how many of the grant\'s shares have vested today (UTC): monthly from the vesting start date over vestingYears, with nothing before the cliff. A grant with no vesting term is fully vested; one whose start date cannot be read has vested nothing.
+     * @type {number}
+     * @memberof CaptableCaptableOption
+     */
+    'vested'?: number;
     /**
      * VestingYears is the total vesting period in years.
      * @type {number}

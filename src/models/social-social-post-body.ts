@@ -33,6 +33,12 @@ export interface SocialSocialPostBody {
      */
     'content'?: string;
     /**
+     * IdempotencyKey makes the create safe to repeat: a second create with the same key in this org returns the post the first one made and sends nothing.  Example: \"campaign-42/x\"
+     * @type {string}
+     * @memberof SocialSocialPostBody
+     */
+    'idempotencyKey'?: string;
+    /**
      * Media is the post\'s attached media as URLs, at most 10, each bounded at 1024 characters. Blank entries are dropped. Omitting it CLEARS any stored media.
      * @type {Array<string>}
      * @memberof SocialSocialPostBody
@@ -45,7 +51,7 @@ export interface SocialSocialPostBody {
      */
     'scheduleAt'?: number;
     /**
-     * Status is the post\'s lifecycle state: draft, scheduled, published or failed. Omitted means draft. The transient publishing claim is never settable here — accepting it from a request would let a caller wedge or replay the guard that stops two publishers double-posting the same row.
+     * Status is draft or scheduled. Omitted means draft. Every later state — submitted, published, failed, rejected — is the provider\'s answer and is never settable here, and neither is the transient publishing claim that stops two publishers double-posting the same row.
      * @type {string}
      * @memberof SocialSocialPostBody
      */

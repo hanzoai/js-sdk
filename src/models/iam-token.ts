@@ -99,13 +99,19 @@ export interface IamToken {
      */
     'denied'?: boolean;
     /**
+     * Device records that this grant was established by an RFC 8628 approval. Its tokens name the approver\'s tenancy without any reserved org, because the approval is one click on a code anybody can start. Carried across rotation, like PublicGrant.
+     * @type {boolean}
+     * @memberof IamToken
+     */
+    'device'?: boolean;
+    /**
      * 
      * @type {number}
      * @memberof IamToken
      */
     'expiresIn'?: number;
     /**
-     * Persisted fields
+     * 
      * @type {string}
      * @memberof IamToken
      */

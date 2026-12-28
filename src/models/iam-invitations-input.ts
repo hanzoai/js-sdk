@@ -87,6 +87,12 @@ export interface IamInvitationsInput {
      */
     'quota'?: number;
     /**
+     * Role is the role a redeemer arrives holding: \"member\" (the default) or \"admin\". An invitation carries admin only when its writer may make an admin of the org (users.Admin), and every edit of one asks again.
+     * @type {string}
+     * @memberof IamInvitationsInput
+     */
+    'role'?: string;
+    /**
      * 
      * @type {string}
      * @memberof IamInvitationsInput

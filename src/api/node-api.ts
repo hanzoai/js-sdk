@@ -22,6 +22,10 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
+import type { NodeCallNodeIn } from '../models';
+// @ts-ignore
+import type { NodeInvokeView } from '../models';
+// @ts-ignore
 import type { NodeNodesView } from '../models';
 // @ts-ignore
 import type { ProblemDetails } from '../models';
@@ -93,6 +97,50 @@ export const NodeApiAxiosParamCreator = function (configuration?: Configuration)
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Asks one of the caller org\'s connected machines to execute a declared command (such as computer control, browser proxy, or local MCP tool call) and returns the node\'s JSON answer. Projected into POST /v1/mcp so mobile apps, cloud agents, and third-party MCP clients can control linked machines securely under the caller\'s IAM-validated organization.
+         * @summary Asks one of the caller org\'s connected machines to execute a declared command (such as computer control, browser proxy, or local MCP tool call) and returns the node\'s JSON answer.
+         * @param {string} id ID is the connected node\&#39;s identifier within the caller\&#39;s org (from GET /v1/node).
+         * @param {NodeCallNodeIn} nodeCallNodeIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNodeByIdCall: async (id: string, nodeCallNodeIn: NodeCallNodeIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postNodeByIdCall', 'id', id)
+            // verify required parameter 'nodeCallNodeIn' is not null or undefined
+            assertParamExists('postNodeByIdCall', 'nodeCallNodeIn', nodeCallNodeIn)
+            const localVarPath = `/v1/node/{id}/call`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(nodeCallNodeIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -206,6 +254,20 @@ export const NodeApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Asks one of the caller org\'s connected machines to execute a declared command (such as computer control, browser proxy, or local MCP tool call) and returns the node\'s JSON answer. Projected into POST /v1/mcp so mobile apps, cloud agents, and third-party MCP clients can control linked machines securely under the caller\'s IAM-validated organization.
+         * @summary Asks one of the caller org\'s connected machines to execute a declared command (such as computer control, browser proxy, or local MCP tool call) and returns the node\'s JSON answer.
+         * @param {string} id ID is the connected node\&#39;s identifier within the caller\&#39;s org (from GET /v1/node).
+         * @param {NodeCallNodeIn} nodeCallNodeIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postNodeByIdCall(id: string, nodeCallNodeIn: NodeCallNodeIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NodeInvokeView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postNodeByIdCall(id, nodeCallNodeIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NodeApi.postNodeByIdCall']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Sends {command, params, timeoutMs, idempotencyKey} to the named node and answers with what the node returned: {ok, payload, code, message}, where payload is the node\'s own JSON passed through — cloud routes the call, it does not interpret the result. A reply that is not valid JSON becomes an empty payload rather than corrupting the response, which ok and code already qualify.  Neither the node nor the org is a body field: the node is the path and the org is the caller\'s validated identity, and a field for either would be a field somebody could set to a stranger\'s. A validated principal is required (401 without one), and a node id that belongs to another org answers exactly like one that does not exist — not found — so this cannot be used to probe another tenant\'s fleet.  Authorization happened ONCE, at the socket, on the replica holding that node — the only place that knows what the node declared it can do. A node attached to a different replica is reached through the peer forward and is authorized by the same code with the same session in hand, so a local node and a forwarded one cannot get different answers. The timeout defaults to 30s and is clamped to 5 minutes, so one request can never pin a node\'s socket open indefinitely.  system.run is rewritten before dispatch: its approval control fields are re-derived from the approval record and whatever the caller claimed is discarded, because a caller that could pre-approve itself is the whole thing approvals exist to prevent. No approval registry is wired today, so an invocation CLAIMING an approval is refused while an ordinary one is unaffected.  The one thing to get right: a refusal is a 403 carrying a DOMAIN body — {error, code, reason} — not the flat error envelope the rest of cloud returns, and the same body comes back whether the pre-flight sanitize refused it or the node\'s own gate did. Switch on `code`. The remaining failures are ordinary statuses: the node not answering in time is 504, and a node that disconnected or could not be reached is 502.
          * @summary Ask one of your connected machines to run a command, and get its answer back.
          * @param {string} id 
@@ -259,6 +321,16 @@ export const NodeApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.getNodeConnect(options).then((request) => request(axios, basePath));
         },
         /**
+         * Asks one of the caller org\'s connected machines to execute a declared command (such as computer control, browser proxy, or local MCP tool call) and returns the node\'s JSON answer. Projected into POST /v1/mcp so mobile apps, cloud agents, and third-party MCP clients can control linked machines securely under the caller\'s IAM-validated organization.
+         * @summary Asks one of the caller org\'s connected machines to execute a declared command (such as computer control, browser proxy, or local MCP tool call) and returns the node\'s JSON answer.
+         * @param {NodeApiPostNodeByIdCallRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNodeByIdCall(requestParameters: NodeApiPostNodeByIdCallRequest, options?: RawAxiosRequestConfig): AxiosPromise<NodeInvokeView> {
+            return localVarFp.postNodeByIdCall(requestParameters.id, requestParameters.nodeCallNodeIn, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Sends {command, params, timeoutMs, idempotencyKey} to the named node and answers with what the node returned: {ok, payload, code, message}, where payload is the node\'s own JSON passed through — cloud routes the call, it does not interpret the result. A reply that is not valid JSON becomes an empty payload rather than corrupting the response, which ok and code already qualify.  Neither the node nor the org is a body field: the node is the path and the org is the caller\'s validated identity, and a field for either would be a field somebody could set to a stranger\'s. A validated principal is required (401 without one), and a node id that belongs to another org answers exactly like one that does not exist — not found — so this cannot be used to probe another tenant\'s fleet.  Authorization happened ONCE, at the socket, on the replica holding that node — the only place that knows what the node declared it can do. A node attached to a different replica is reached through the peer forward and is authorized by the same code with the same session in hand, so a local node and a forwarded one cannot get different answers. The timeout defaults to 30s and is clamped to 5 minutes, so one request can never pin a node\'s socket open indefinitely.  system.run is rewritten before dispatch: its approval control fields are re-derived from the approval record and whatever the caller claimed is discarded, because a caller that could pre-approve itself is the whole thing approvals exist to prevent. No approval registry is wired today, so an invocation CLAIMING an approval is refused while an ordinary one is unaffected.  The one thing to get right: a refusal is a 403 carrying a DOMAIN body — {error, code, reason} — not the flat error envelope the rest of cloud returns, and the same body comes back whether the pre-flight sanitize refused it or the node\'s own gate did. Switch on `code`. The remaining failures are ordinary statuses: the node not answering in time is 504, and a node that disconnected or could not be reached is 502.
          * @summary Ask one of your connected machines to run a command, and get its answer back.
          * @param {NodeApiPostNodeByIdInvokeRequest} requestParameters Request parameters.
@@ -279,6 +351,27 @@ export const NodeApiFactory = function (configuration?: Configuration, basePath?
         },
     };
 };
+
+/**
+ * Request parameters for postNodeByIdCall operation in NodeApi.
+ * @export
+ * @interface NodeApiPostNodeByIdCallRequest
+ */
+export interface NodeApiPostNodeByIdCallRequest {
+    /**
+     * ID is the connected node\&#39;s identifier within the caller\&#39;s org (from GET /v1/node).
+     * @type {string}
+     * @memberof NodeApiPostNodeByIdCall
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {NodeCallNodeIn}
+     * @memberof NodeApiPostNodeByIdCall
+     */
+    readonly nodeCallNodeIn: NodeCallNodeIn
+}
 
 /**
  * Request parameters for postNodeByIdInvoke operation in NodeApi.
@@ -321,6 +414,18 @@ export class NodeApi extends BaseAPI {
      */
     public getNodeConnect(options?: RawAxiosRequestConfig) {
         return NodeApiFp(this.configuration).getNodeConnect(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Asks one of the caller org\'s connected machines to execute a declared command (such as computer control, browser proxy, or local MCP tool call) and returns the node\'s JSON answer. Projected into POST /v1/mcp so mobile apps, cloud agents, and third-party MCP clients can control linked machines securely under the caller\'s IAM-validated organization.
+     * @summary Asks one of the caller org\'s connected machines to execute a declared command (such as computer control, browser proxy, or local MCP tool call) and returns the node\'s JSON answer.
+     * @param {NodeApiPostNodeByIdCallRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NodeApi
+     */
+    public postNodeByIdCall(requestParameters: NodeApiPostNodeByIdCallRequest, options?: RawAxiosRequestConfig) {
+        return NodeApiFp(this.configuration).postNodeByIdCall(requestParameters.id, requestParameters.nodeCallNodeIn, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

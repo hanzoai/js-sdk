@@ -27,6 +27,12 @@ import type { LeaderboardBountyHunter } from './leaderboard-bounty-hunter';
  */
 export interface LeaderboardBountyBoard {
     /**
+     * Available is false when the standing\'s sources could not be read: Hunters is then empty because nothing could be confirmed, not because nobody has been rewarded.
+     * @type {boolean}
+     * @memberof LeaderboardBountyBoard
+     */
+    'available'?: boolean;
+    /**
      * Hunters are the top-ranked bug hunters and bounty contributors, best first.
      * @type {Array<LeaderboardBountyHunter>}
      * @memberof LeaderboardBountyBoard

@@ -39,7 +39,13 @@ export interface BillingTier {
      */
     'plan'?: string;
     /**
-     * PlanName is the display name of the served plan (\"Unlimited\"), \"\" with no plan. A plan only the plan authority knows has no catalog name, so a reader shows this, not the tier. Last, for the ZAP wire.
+     * PlanHolder is the canonical account claim (\"person:hanzo/james\", \"org:acme\") whose live paid subscription this org borrows through a plan link; absent when the subject uses its own books or holds no plan. Appended last for the ZAP wire.
+     * @type {string}
+     * @memberof BillingTier
+     */
+    'planHolder'?: string;
+    /**
+     * PlanName is the display name of the served plan (\"Unlimited\"), \"\" with no plan. A plan only the plan authority knows has no catalog name, so a reader shows this, not the tier.
      * @type {string}
      * @memberof BillingTier
      */

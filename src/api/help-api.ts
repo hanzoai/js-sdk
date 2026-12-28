@@ -28,6 +28,10 @@ import type { HelpHelpArticleList } from '../models';
 // @ts-ignore
 import type { HelpHelpCategoryList } from '../models';
 // @ts-ignore
+import type { HelpHelpFeedbackIntake } from '../models';
+// @ts-ignore
+import type { HelpHelpFeedbackReceipt } from '../models';
+// @ts-ignore
 import type { HelpHelpTicketFiled } from '../models';
 // @ts-ignore
 import type { HelpHelpTicketIntake } from '../models';
@@ -156,6 +160,46 @@ export const HelpApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
+         * Accepts user feedback, bug/billing reports, and automatic client exception captures from any Hanzo surface. It always emits a structured telemetry log record, files a support ticket into the public help center when installed, and attaches a CRM lead when an email is provided. Answers 201 with an opaque ID.
+         * @summary Accepts user feedback, bug/billing reports, and automatic client exception captures from any Hanzo surface.
+         * @param {HelpHelpFeedbackIntake} helpHelpFeedbackIntake 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postHelpFeedback: async (helpHelpFeedbackIntake: HelpHelpFeedbackIntake, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'helpHelpFeedbackIntake' is not null or undefined
+            assertParamExists('postHelpFeedback', 'helpHelpFeedbackIntake', helpHelpFeedbackIntake)
+            const localVarPath = `/v1/help/feedback`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(helpHelpFeedbackIntake, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Files a customer support ticket into the public help center. It creates the ticket (status Open, source portal) with the customer\'s message on the description, then records that same message as the opening entry of the ticket\'s conversation thread; the description carries it regardless, so failing to write that entry loses nothing. Answers 201 with an opaque reference.  A deployment with no help center answers 404, one whose center has not installed the Help model answers 503, and a body over 64 KiB answers 413 — in that order, which is the order the route has always decided them in.
          * @summary Files a customer support ticket into the public help center.
          * @param {HelpHelpTicketIntake} helpHelpTicketIntake 
@@ -245,6 +289,19 @@ export const HelpApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Accepts user feedback, bug/billing reports, and automatic client exception captures from any Hanzo surface. It always emits a structured telemetry log record, files a support ticket into the public help center when installed, and attaches a CRM lead when an email is provided. Answers 201 with an opaque ID.
+         * @summary Accepts user feedback, bug/billing reports, and automatic client exception captures from any Hanzo surface.
+         * @param {HelpHelpFeedbackIntake} helpHelpFeedbackIntake 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postHelpFeedback(helpHelpFeedbackIntake: HelpHelpFeedbackIntake, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<HelpHelpFeedbackReceipt>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postHelpFeedback(helpHelpFeedbackIntake, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['HelpApi.postHelpFeedback']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Files a customer support ticket into the public help center. It creates the ticket (status Open, source portal) with the customer\'s message on the description, then records that same message as the opening entry of the ticket\'s conversation thread; the description carries it regardless, so failing to write that entry loses nothing. Answers 201 with an opaque reference.  A deployment with no help center answers 404, one whose center has not installed the Help model answers 503, and a body over 64 KiB answers 413 — in that order, which is the order the route has always decided them in.
          * @summary Files a customer support ticket into the public help center.
          * @param {HelpHelpTicketIntake} helpHelpTicketIntake 
@@ -297,6 +354,16 @@ export const HelpApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.getHelpCategories(options).then((request) => request(axios, basePath));
         },
         /**
+         * Accepts user feedback, bug/billing reports, and automatic client exception captures from any Hanzo surface. It always emits a structured telemetry log record, files a support ticket into the public help center when installed, and attaches a CRM lead when an email is provided. Answers 201 with an opaque ID.
+         * @summary Accepts user feedback, bug/billing reports, and automatic client exception captures from any Hanzo surface.
+         * @param {HelpApiPostHelpFeedbackRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postHelpFeedback(requestParameters: HelpApiPostHelpFeedbackRequest, options?: RawAxiosRequestConfig): AxiosPromise<HelpHelpFeedbackReceipt> {
+            return localVarFp.postHelpFeedback(requestParameters.helpHelpFeedbackIntake, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Files a customer support ticket into the public help center. It creates the ticket (status Open, source portal) with the customer\'s message on the description, then records that same message as the opening entry of the ticket\'s conversation thread; the description carries it regardless, so failing to write that entry loses nothing. Answers 201 with an opaque reference.  A deployment with no help center answers 404, one whose center has not installed the Help model answers 503, and a body over 64 KiB answers 413 — in that order, which is the order the route has always decided them in.
          * @summary Files a customer support ticket into the public help center.
          * @param {HelpApiPostHelpTicketsRequest} requestParameters Request parameters.
@@ -342,6 +409,20 @@ export interface HelpApiGetHelpArticlesBySlugRequest {
      * @memberof HelpApiGetHelpArticlesBySlug
      */
     readonly slug: string
+}
+
+/**
+ * Request parameters for postHelpFeedback operation in HelpApi.
+ * @export
+ * @interface HelpApiPostHelpFeedbackRequest
+ */
+export interface HelpApiPostHelpFeedbackRequest {
+    /**
+     * 
+     * @type {HelpHelpFeedbackIntake}
+     * @memberof HelpApiPostHelpFeedback
+     */
+    readonly helpHelpFeedbackIntake: HelpHelpFeedbackIntake
 }
 
 /**
@@ -398,6 +479,18 @@ export class HelpApi extends BaseAPI {
      */
     public getHelpCategories(options?: RawAxiosRequestConfig) {
         return HelpApiFp(this.configuration).getHelpCategories(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Accepts user feedback, bug/billing reports, and automatic client exception captures from any Hanzo surface. It always emits a structured telemetry log record, files a support ticket into the public help center when installed, and attaches a CRM lead when an email is provided. Answers 201 with an opaque ID.
+     * @summary Accepts user feedback, bug/billing reports, and automatic client exception captures from any Hanzo surface.
+     * @param {HelpApiPostHelpFeedbackRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof HelpApi
+     */
+    public postHelpFeedback(requestParameters: HelpApiPostHelpFeedbackRequest, options?: RawAxiosRequestConfig) {
+        return HelpApiFp(this.configuration).postHelpFeedback(requestParameters.helpHelpFeedbackIntake, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

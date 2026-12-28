@@ -39,6 +39,18 @@ export interface AgentTargetView {
      */
     'createdAt'?: string;
     /**
+     * DeviceID is the /v1/devices record this machine is, as its heartbeat last named it: a device the machine\'s owner linked, checked against the device registry when it was first named. It is how a fleet view joins this row to that record. Several rows may name one device (a renamed host registers a new row); a view takes the newest by updatedAt. Absent when the machine names none.
+     * @type {string}
+     * @memberof AgentTargetView
+     */
+    'deviceId'?: string;
+    /**
+     * Folders are the folders on this machine the web may start runs in, as its owner granted them: a run may work in one or under one. A machine reads them on every heartbeat and drops any folder that is no longer here.
+     * @type {Array<string>}
+     * @memberof AgentTargetView
+     */
+    'folders'?: Array<string>;
+    /**
      * Host is the hostname sessions on this machine report, and it is a JOIN KEY, not a label: a session naming this host counts against the load below even when it names no target id, and a re-link of the same (org, host, owner) refreshes this row instead of creating a second. Empty means the machine is addressable only by ID.
      * @type {string}
      * @memberof AgentTargetView
@@ -50,6 +62,12 @@ export interface AgentTargetView {
      * @memberof AgentTargetView
      */
     'id'?: string;
+    /**
+     * InstructionsHash is the optional digest of the machine\'s active local instructions (such as AGENTS.md or CLAUDE.md), reported on register or heartbeat so the CLI and Console can verify instruction sync.
+     * @type {string}
+     * @memberof AgentTargetView
+     */
+    'instructionsHash'?: string;
     /**
      * Kind is what sort of destination this is, from a closed five: laptop | cloud | gpu | cluster | machine. A register that named none is a `machine`.
      * @type {string}
@@ -104,6 +122,12 @@ export interface AgentTargetView {
      * @memberof AgentTargetView
      */
     'status'?: string;
+    /**
+     * Terminal is where the machine\'s live terminal can be watched, an https URL. It is the machine\'s own fact, kept alive by the machine\'s heartbeat: present only while the machine is online and has restated it within the last 90 seconds, so it does not outlive the shell it points at, and it does not depend on any session surviving the session reaper. Shown only to the machine\'s owner (or an org admin); a colleague\'s machine never carries it.
+     * @type {string}
+     * @memberof AgentTargetView
+     */
+    'terminal'?: string;
     /**
      * UpdatedAt is the last write to the row, same format — which for a beating machine is its last heartbeat, since a heartbeat IS a write.
      * @type {string}

@@ -16,6 +16,9 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { GitLink } from './git-link';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { GitPackageRefView } from './git-package-ref-view';
 
 /**
  * 
@@ -84,6 +87,12 @@ export interface GitRepoView {
      */
     'org'?: string;
     /**
+     * Packages are the registry packages published from Upstream, as the estate\'s collector registered them (POST /v1/admin/git/metrics).
+     * @type {Array<GitPackageRefView>}
+     * @memberof GitRepoView
+     */
+    'packages'?: Array<GitPackageRefView>;
+    /**
      * Project is the optional sub-scope the repo lives in; absent for the org\'s default scope.
      * @type {string}
      * @memberof GitRepoView
@@ -113,5 +122,11 @@ export interface GitRepoView {
      * @memberof GitRepoView
      */
     'updatedAt'?: string;
+    /**
+     * Upstream is the GitHub repository this one follows, as github.com/<owner>/<repo>: what it is linked to, or what the forge mirrors it from. Absent for a repository with no GitHub source.
+     * @type {string}
+     * @memberof GitRepoView
+     */
+    'upstream'?: string;
 }
 

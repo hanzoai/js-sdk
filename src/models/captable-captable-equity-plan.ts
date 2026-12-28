@@ -39,7 +39,7 @@ export interface CaptableCaptableEquityPlan {
      */
     'createdAt'?: number;
     /**
-     * DefaultCancellatonBehavior is what happens to cancelled grants, RETIRE or RETURN_TO_POOL. The key is spelled as the cap-table wire spells it.
+     * DefaultCancellatonBehavior is what happens to cancelled grants: RETIRE, RETURN_TO_POOL, HOLD_AS_CAPITAL_STOCK or DEFINED_PER_PLAN_SECURITY. The key is spelled as the cap-table wire spells it.
      * @type {string}
      * @memberof CaptableCaptableEquityPlan
      */

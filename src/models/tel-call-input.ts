@@ -27,6 +27,12 @@ export interface TelCallInput {
      */
     'agent'?: string;
     /**
+     * ClientRef is your own reference for this call, kept as given: a short opaque string of at most 128 characters, returned on the call and found again with GET /v1/tel/calls?clientRef=. Optional.
+     * @type {string}
+     * @memberof TelCallInput
+     */
+    'clientRef'?: string;
+    /**
      * From is the number to call FROM, in E.164. It must be one this org holds.
      * @type {string}
      * @memberof TelCallInput

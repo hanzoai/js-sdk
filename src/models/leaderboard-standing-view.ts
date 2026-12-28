@@ -57,7 +57,7 @@ export interface LeaderboardStandingView {
      */
     'self'?: LeaderboardStandingSelf;
     /**
-     * Total is how many orgs are ranked: every org IAM holds that is not a held one.
+     * Total is how many orgs are ranked: every confirmed org IAM holds that is not a held one.
      * @type {number}
      * @memberof LeaderboardStandingView
      */

@@ -27,7 +27,7 @@ export interface AgentSessionPark {
      */
     'message'?: string;
     /**
-     * Reason is \"limit\" (the model API refused the run\'s calls for a usage limit) or \"payment\" (its payer refused them).
+     * Reason is \"limit\" (the model API refused the run\'s calls for a usage limit), \"payment\" (its payer refused them), \"fault\" (the model API failed them after the harness tried them again, and the run is tried again by itself) or \"restart\" (the pod driving the run was replaced, and it goes on at once on the next).
      * @type {string}
      * @memberof AgentSessionPark
      */

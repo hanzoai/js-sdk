@@ -42,6 +42,8 @@ import type { LinkRevokeResp } from '../models';
 // @ts-ignore
 import type { LinkRoutePlan } from '../models';
 // @ts-ignore
+import type { LinkShareLinkReq } from '../models';
+// @ts-ignore
 import type { LinkSummaryResp } from '../models';
 // @ts-ignore
 import type { ProblemDetails } from '../models';
@@ -90,12 +92,13 @@ export const LinkApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * Lists your linked accounts and the devices they sit on.  It answers the caller\'s own links plus a devices projection of the same rows folded per machine — the cross-machine \"AI Providers / Accounts\" view. A device is a projection, not a stored entity: its labels come from its most-recently-seen account, so there is no device to create and none to garbage-collect. Revoked links are INCLUDED rather than dropped, because a logged-out account keeps its usage history and audit trail. Scoped to the caller: a validated principal and a non-empty org, else 403.
+         * Lists your linked accounts and the devices they sit on.  It answers the caller\'s own links plus a devices projection of the same rows folded per machine — the cross-machine \"AI Providers / Accounts\" view. With `scope=team` or `scope=all`, it also includes active (`status=\'linked\'`) links in the same org whose `share_scope` is `team` or `org`, marking `owned: false` on teammates\' links. Private links of teammates and links from other orgs are never returned. Revoked own links are INCLUDED rather than dropped, because a logged-out account keeps its usage history and audit trail. Scoped to the caller: a validated principal and a non-empty org, else 403.
          * @summary Lists your linked accounts and the devices they sit on.
+         * @param {string} [scope] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getLink: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getLink: async (scope?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/link`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -111,6 +114,10 @@ export const LinkApiAxiosParamCreator = function (configuration?: Configuration)
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (scope !== undefined) {
+                localVarQueryParameter['scope'] = scope;
+            }
 
 
     
@@ -361,6 +368,50 @@ export const LinkApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
+         * Updates the opt-in sharing scope (`private`, `team`, or `org`) of one of the caller\'s own linked accounts.  Strictly owner-only: another user\'s or another org\'s id answers 404 so cross-scope probes cannot confirm existence. Sharing is opt-in and defaults to `private`.
+         * @summary Updates the opt-in sharing scope (`private`, `team`, or `org`) of one of the caller\'s own linked accounts.
+         * @param {string} id ID is the link to update, from the path. Scoped to the caller, so another user\&#39;s or org\&#39;s id is a 404.
+         * @param {LinkShareLinkReq} linkShareLinkReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchLinkByIdShare: async (id: string, linkShareLinkReq: LinkShareLinkReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('patchLinkByIdShare', 'id', id)
+            // verify required parameter 'linkShareLinkReq' is not null or undefined
+            assertParamExists('patchLinkByIdShare', 'linkShareLinkReq', linkShareLinkReq)
+            const localVarPath = `/v1/link/{id}/share`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(linkShareLinkReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Registers a signed-in AI provider account on a machine.  It records that a developer has signed into one provider account on one machine — a Claude Max or ChatGPT Plus subscription, a Hanzo key, a raw provider key — and answers 201 with the stored link. Re-reporting the same (machine, provider, account) UPDATES that link rather than creating a second, so a collector may call this on every heartbeat. machine and provider are required (400 otherwise), as is a valid kind, and every field is length-bounded. Scoped to the caller: a validated principal and a non-empty org, else 403, so a caller writes only their OWN accounts within their own org.
          * @summary Registers a signed-in AI provider account on a machine.
          * @param {LinkEnrollReq} linkEnrollReq 
@@ -502,13 +553,14 @@ export const LinkApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Lists your linked accounts and the devices they sit on.  It answers the caller\'s own links plus a devices projection of the same rows folded per machine — the cross-machine \"AI Providers / Accounts\" view. A device is a projection, not a stored entity: its labels come from its most-recently-seen account, so there is no device to create and none to garbage-collect. Revoked links are INCLUDED rather than dropped, because a logged-out account keeps its usage history and audit trail. Scoped to the caller: a validated principal and a non-empty org, else 403.
+         * Lists your linked accounts and the devices they sit on.  It answers the caller\'s own links plus a devices projection of the same rows folded per machine — the cross-machine \"AI Providers / Accounts\" view. With `scope=team` or `scope=all`, it also includes active (`status=\'linked\'`) links in the same org whose `share_scope` is `team` or `org`, marking `owned: false` on teammates\' links. Private links of teammates and links from other orgs are never returned. Revoked own links are INCLUDED rather than dropped, because a logged-out account keeps its usage history and audit trail. Scoped to the caller: a validated principal and a non-empty org, else 403.
          * @summary Lists your linked accounts and the devices they sit on.
+         * @param {string} [scope] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getLink(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LinkLinkList>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getLink(options);
+        async getLink(scope?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LinkLinkList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLink(scope, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LinkApi.getLink']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -593,6 +645,20 @@ export const LinkApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Updates the opt-in sharing scope (`private`, `team`, or `org`) of one of the caller\'s own linked accounts.  Strictly owner-only: another user\'s or another org\'s id answers 404 so cross-scope probes cannot confirm existence. Sharing is opt-in and defaults to `private`.
+         * @summary Updates the opt-in sharing scope (`private`, `team`, or `org`) of one of the caller\'s own linked accounts.
+         * @param {string} id ID is the link to update, from the path. Scoped to the caller, so another user\&#39;s or org\&#39;s id is a 404.
+         * @param {LinkShareLinkReq} linkShareLinkReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async patchLinkByIdShare(id: string, linkShareLinkReq: LinkShareLinkReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LinkLinkView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.patchLinkByIdShare(id, linkShareLinkReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LinkApi.patchLinkByIdShare']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Registers a signed-in AI provider account on a machine.  It records that a developer has signed into one provider account on one machine — a Claude Max or ChatGPT Plus subscription, a Hanzo key, a raw provider key — and answers 201 with the stored link. Re-reporting the same (machine, provider, account) UPDATES that link rather than creating a second, so a collector may call this on every heartbeat. machine and provider are required (400 otherwise), as is a valid kind, and every field is length-bounded. Scoped to the caller: a validated principal and a non-empty org, else 403, so a caller writes only their OWN accounts within their own org.
          * @summary Registers a signed-in AI provider account on a machine.
          * @param {LinkEnrollReq} linkEnrollReq 
@@ -652,13 +718,14 @@ export const LinkApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.deleteLinkById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Lists your linked accounts and the devices they sit on.  It answers the caller\'s own links plus a devices projection of the same rows folded per machine — the cross-machine \"AI Providers / Accounts\" view. A device is a projection, not a stored entity: its labels come from its most-recently-seen account, so there is no device to create and none to garbage-collect. Revoked links are INCLUDED rather than dropped, because a logged-out account keeps its usage history and audit trail. Scoped to the caller: a validated principal and a non-empty org, else 403.
+         * Lists your linked accounts and the devices they sit on.  It answers the caller\'s own links plus a devices projection of the same rows folded per machine — the cross-machine \"AI Providers / Accounts\" view. With `scope=team` or `scope=all`, it also includes active (`status=\'linked\'`) links in the same org whose `share_scope` is `team` or `org`, marking `owned: false` on teammates\' links. Private links of teammates and links from other orgs are never returned. Revoked own links are INCLUDED rather than dropped, because a logged-out account keeps its usage history and audit trail. Scoped to the caller: a validated principal and a non-empty org, else 403.
          * @summary Lists your linked accounts and the devices they sit on.
+         * @param {LinkApiGetLinkRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getLink(options?: RawAxiosRequestConfig): AxiosPromise<LinkLinkList> {
-            return localVarFp.getLink(options).then((request) => request(axios, basePath));
+        getLink(requestParameters: LinkApiGetLinkRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<LinkLinkList> {
+            return localVarFp.getLink(requestParameters.scope, options).then((request) => request(axios, basePath));
         },
         /**
          * Reads one linked account.  It answers a single link — its device, provider, account, plan, how it bills, its status and its latest usage snapshot. An id that does not exist, or belongs to another user or org, is the same 404: the scope is a bound predicate on the read, so a wrong id and a foreign id are indistinguishable and neither confirms the other\'s existence. The static paths on this collection — route, usage, devices — register before this one and win first-match, so a link whose id collided with one of those words could not be addressed here.
@@ -719,6 +786,16 @@ export const LinkApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.getLinkUsageSummary(requestParameters.range, options).then((request) => request(axios, basePath));
         },
         /**
+         * Updates the opt-in sharing scope (`private`, `team`, or `org`) of one of the caller\'s own linked accounts.  Strictly owner-only: another user\'s or another org\'s id answers 404 so cross-scope probes cannot confirm existence. Sharing is opt-in and defaults to `private`.
+         * @summary Updates the opt-in sharing scope (`private`, `team`, or `org`) of one of the caller\'s own linked accounts.
+         * @param {LinkApiPatchLinkByIdShareRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchLinkByIdShare(requestParameters: LinkApiPatchLinkByIdShareRequest, options?: RawAxiosRequestConfig): AxiosPromise<LinkLinkView> {
+            return localVarFp.patchLinkByIdShare(requestParameters.id, requestParameters.linkShareLinkReq, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Registers a signed-in AI provider account on a machine.  It records that a developer has signed into one provider account on one machine — a Claude Max or ChatGPT Plus subscription, a Hanzo key, a raw provider key — and answers 201 with the stored link. Re-reporting the same (machine, provider, account) UPDATES that link rather than creating a second, so a collector may call this on every heartbeat. machine and provider are required (400 otherwise), as is a valid kind, and every field is length-bounded. Scoped to the caller: a validated principal and a non-empty org, else 403, so a caller writes only their OWN accounts within their own org.
          * @summary Registers a signed-in AI provider account on a machine.
          * @param {LinkApiPostLinkRequest} requestParameters Request parameters.
@@ -763,6 +840,20 @@ export interface LinkApiDeleteLinkByIdRequest {
      * @memberof LinkApiDeleteLinkById
      */
     readonly id: string
+}
+
+/**
+ * Request parameters for getLink operation in LinkApi.
+ * @export
+ * @interface LinkApiGetLinkRequest
+ */
+export interface LinkApiGetLinkRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof LinkApiGetLink
+     */
+    readonly scope?: string
 }
 
 /**
@@ -843,6 +934,27 @@ export interface LinkApiGetLinkUsageSummaryRequest {
 }
 
 /**
+ * Request parameters for patchLinkByIdShare operation in LinkApi.
+ * @export
+ * @interface LinkApiPatchLinkByIdShareRequest
+ */
+export interface LinkApiPatchLinkByIdShareRequest {
+    /**
+     * ID is the link to update, from the path. Scoped to the caller, so another user\&#39;s or org\&#39;s id is a 404.
+     * @type {string}
+     * @memberof LinkApiPatchLinkByIdShare
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {LinkShareLinkReq}
+     * @memberof LinkApiPatchLinkByIdShare
+     */
+    readonly linkShareLinkReq: LinkShareLinkReq
+}
+
+/**
  * Request parameters for postLink operation in LinkApi.
  * @export
  * @interface LinkApiPostLinkRequest
@@ -904,14 +1016,15 @@ export class LinkApi extends BaseAPI {
     }
 
     /**
-     * Lists your linked accounts and the devices they sit on.  It answers the caller\'s own links plus a devices projection of the same rows folded per machine — the cross-machine \"AI Providers / Accounts\" view. A device is a projection, not a stored entity: its labels come from its most-recently-seen account, so there is no device to create and none to garbage-collect. Revoked links are INCLUDED rather than dropped, because a logged-out account keeps its usage history and audit trail. Scoped to the caller: a validated principal and a non-empty org, else 403.
+     * Lists your linked accounts and the devices they sit on.  It answers the caller\'s own links plus a devices projection of the same rows folded per machine — the cross-machine \"AI Providers / Accounts\" view. With `scope=team` or `scope=all`, it also includes active (`status=\'linked\'`) links in the same org whose `share_scope` is `team` or `org`, marking `owned: false` on teammates\' links. Private links of teammates and links from other orgs are never returned. Revoked own links are INCLUDED rather than dropped, because a logged-out account keeps its usage history and audit trail. Scoped to the caller: a validated principal and a non-empty org, else 403.
      * @summary Lists your linked accounts and the devices they sit on.
+     * @param {LinkApiGetLinkRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof LinkApi
      */
-    public getLink(options?: RawAxiosRequestConfig) {
-        return LinkApiFp(this.configuration).getLink(options).then((request) => request(this.axios, this.basePath));
+    public getLink(requestParameters: LinkApiGetLinkRequest = {}, options?: RawAxiosRequestConfig) {
+        return LinkApiFp(this.configuration).getLink(requestParameters.scope, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -982,6 +1095,18 @@ export class LinkApi extends BaseAPI {
      */
     public getLinkUsageSummary(requestParameters: LinkApiGetLinkUsageSummaryRequest = {}, options?: RawAxiosRequestConfig) {
         return LinkApiFp(this.configuration).getLinkUsageSummary(requestParameters.range, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Updates the opt-in sharing scope (`private`, `team`, or `org`) of one of the caller\'s own linked accounts.  Strictly owner-only: another user\'s or another org\'s id answers 404 so cross-scope probes cannot confirm existence. Sharing is opt-in and defaults to `private`.
+     * @summary Updates the opt-in sharing scope (`private`, `team`, or `org`) of one of the caller\'s own linked accounts.
+     * @param {LinkApiPatchLinkByIdShareRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LinkApi
+     */
+    public patchLinkByIdShare(requestParameters: LinkApiPatchLinkByIdShareRequest, options?: RawAxiosRequestConfig) {
+        return LinkApiFp(this.configuration).patchLinkByIdShare(requestParameters.id, requestParameters.linkShareLinkReq, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

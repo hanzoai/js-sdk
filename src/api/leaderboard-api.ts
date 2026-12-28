@@ -24,6 +24,20 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { LeaderboardActivityView } from '../models';
 // @ts-ignore
+import type { LeaderboardBenchmarkBoardOut } from '../models';
+// @ts-ignore
+import type { LeaderboardBenchmarkCardOut } from '../models';
+// @ts-ignore
+import type { LeaderboardBenchmarkChallengeIn } from '../models';
+// @ts-ignore
+import type { LeaderboardBenchmarkChallengeOut } from '../models';
+// @ts-ignore
+import type { LeaderboardBenchmarkSubmitIn } from '../models';
+// @ts-ignore
+import type { LeaderboardBenchmarkSubmitOut } from '../models';
+// @ts-ignore
+import type { LeaderboardBenchmarkSummaryOut } from '../models';
+// @ts-ignore
 import type { LeaderboardBetaBoard } from '../models';
 // @ts-ignore
 import type { LeaderboardBountyBoard } from '../models';
@@ -38,7 +52,13 @@ import type { LeaderboardOrgOptinReq } from '../models';
 // @ts-ignore
 import type { LeaderboardOrgOptinView } from '../models';
 // @ts-ignore
+import type { LeaderboardPayoutsOut } from '../models';
+// @ts-ignore
 import type { LeaderboardPulseView } from '../models';
+// @ts-ignore
+import type { LeaderboardResearchAllocationUpdate } from '../models';
+// @ts-ignore
+import type { LeaderboardResearchAllocationView } from '../models';
 // @ts-ignore
 import type { LeaderboardStandingView } from '../models';
 // @ts-ignore
@@ -162,6 +182,198 @@ export const LeaderboardApiAxiosParamCreator = function (configuration?: Configu
             };
         },
         /**
+         * Returns the signed-in caller\'s active open-research allocation split (defaulting to the DAO policy of 20% open research / 80% contributor payout).
+         * @summary Returns the signed-in caller\'s active open-research allocation split (defaulting to the DAO policy of 20% open research / 80% contributor payout).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardAllocation: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/leaderboard/allocation`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Public once the org opts into the public leaderboard (PUT /v1/leaderboard/optin or PUT /v1/leaderboard/optin/org). Name the handle or org slug with the .svg extension. theme=dark|light, style=flat|card, fields= and label= (at most 24 characters) choose the look. Cached hourly in-process and at the edge (stale-while-revalidate 24h) and answers 304 to a matching ETag; every word on it is escaped. An unlisted org and an unknown handle are the same 404. No credential is needed.
+         * @summary The README badge of a listed org\'s leaderboard rank, as an SVG
+         * @param {string} handle 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardBadgeByHandle: async (handle: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'handle' is not null or undefined
+            assertParamExists('getLeaderboardBadgeByHandle', 'handle', handle)
+            const localVarPath = `/v1/leaderboard/badge/{handle}`
+                .replace(`{${"handle"}}`, encodeURIComponent(String(handle)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the ranked Fastest Tokens/sec hardware leaderboard ordered by decode_tok_per_sec descending. Filters to verified signed-binary / TEE-attested runs by default so unverified builds cannot climb the official rankings.
+         * @summary Returns the ranked Fastest Tokens/sec hardware leaderboard ordered by decode_tok_per_sec descending.
+         * @param {string} [gpuVendor] 
+         * @param {string} [gpuArch] 
+         * @param {string} [model] 
+         * @param {string} [quant] 
+         * @param {string} [includeUnverified] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardBenchmarks: async (gpuVendor?: string, gpuArch?: string, model?: string, quant?: string, includeUnverified?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/leaderboard/benchmarks`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (gpuVendor !== undefined) {
+                localVarQueryParameter['gpu_vendor'] = gpuVendor;
+            }
+
+            if (gpuArch !== undefined) {
+                localVarQueryParameter['gpu_arch'] = gpuArch;
+            }
+
+            if (model !== undefined) {
+                localVarQueryParameter['model'] = model;
+            }
+
+            if (quant !== undefined) {
+                localVarQueryParameter['quant'] = quant;
+            }
+
+            if (includeUnverified !== undefined) {
+                localVarQueryParameter['include_unverified'] = includeUnverified;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one public shareable benchmark result card by id, including its global rank, hardware specs, trust tier, and public PoAI research-split summary.
+         * @summary Returns one public shareable benchmark result card by id, including its global rank, hardware specs, trust tier, and public PoAI research-split summary.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardBenchmarksById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getLeaderboardBenchmarksById', 'id', id)
+            const localVarPath = `/v1/leaderboard/benchmarks/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Aggregates verified (signed_binary / tee_attested) benchmark telemetry by (gpu_arch, gpu_name, runtime_backend, model, quant, engine_version), returning sample counts, median/max decode tok/s, median prefill tok/s, and median TTFT.
+         * @summary Aggregates verified (signed_binary / tee_attested) benchmark telemetry by (gpu_arch, gpu_name, runtime_backend, model, quant, engine_version), returning sample counts, median/max decode tok/s, median prefill tok/s, and median TTFT.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardBenchmarksSummary: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/leaderboard/benchmarks/summary`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Ranks everyone on the hanzo.ai/beta waitlist by one score: 1 per star on GitHub verified for the record and 1 per founder link followed, plus 1 per org that signed up with its referral code, plus 20 per such org that has made metered spend, plus 1 per 100,000 tokens the person used, all time. Ties go to the earlier application. Share clicks count for nothing.  Everyone who ever applied is on it. A form filed before the person had an account is a row of its own (no name, score 0, the day it was filed) until their account\'s record claims it, and the record then begins when the form did.  A row is named only for a person who opted into the public board (PUT /v1/leaderboard/optin); the caller always sees their own row named. Tokens are a range on every row and exact on a named row and the caller\'s. `tokens` and `referrals` say whether the warehouse and the referral service answered; a term that did not is left out of every score alike.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
          * @summary Ranks everyone on the hanzo.ai/beta waitlist by one score: 1 per star on GitHub verified for the record and 1 per founder link followed, plus 1 per org that signed up with its referral code, plus 20 per such org that has made metered spend, plus 1 per 100,000 tokens the person used, all time.
          * @param {number} [limit] Limit caps the rows, clamped to 1..100. Defaults to 25, which is also what a non-positive value takes.
@@ -201,7 +413,7 @@ export const LeaderboardApiAxiosParamCreator = function (configuration?: Configu
             };
         },
         /**
-         * Returns the ranked bug hunters and bounty contributors, and the recent bug and bounty awards.
+         * Returns the ranked bug hunters and bounty contributors, and the recent bug and bounty awards. It is public: no credential is needed, and a signed-in reader also gets their own standing. Only an org that listed itself is named, under the handle it chose, and only an org on the standing\'s line (confirmed, and not one the platform holds for itself) is ranked; every score is the standing\'s own. Nothing is typed in: every row is an award in the ledger.
          * @summary Returns the ranked bug hunters and bounty contributors, and the recent bug and bounty awards.
          * @param {number} [limit] Limit caps the hunter and award rows returned, clamped to 1..100. Defaults to 25.
          * @param {*} [options] Override http request option.
@@ -342,6 +554,40 @@ export const LeaderboardApiAxiosParamCreator = function (configuration?: Configu
             };
         },
         /**
+         * Returns the signed-in caller\'s settled PoAI benchmark/mining receipts and cumulative contributor vs open-research totals.
+         * @summary Returns the signed-in caller\'s settled PoAI benchmark/mining receipts and cumulative contributor vs open-research totals.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardPayouts: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/leaderboard/payouts`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Returns how fast the platform is being used and is spreading, as counts by day for thirty days and by hour for the last day: tokens used, orgs active, orgs signed up, orgs that came through a referral link, orgs using a model for the first time (with the models most tried), and how many different models were in use (variety). Every series is read from where cloud records it; one that cannot be read is left out and named in `missing`, and the ones nothing records today (orgs trying a product, shares) are always named there. Counts only: no org, no name. No credential is needed to read it.
          * @summary Returns how fast the platform is being used and is spreading, as counts by day for thirty days and by hour for the last day: tokens used, orgs active, orgs signed up, orgs that came through a referral link, orgs using a model for the first time (with the models most tried), and how many different models were in use (variety).
          * @param {*} [options] Override http request option.
@@ -403,6 +649,126 @@ export const LeaderboardApiAxiosParamCreator = function (configuration?: Configu
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Verifies an IAM-linked, challenge-bound useful-work benchmark submission, enforces Ed25519 device signature + official release SHA-256 + server wall-clock plausibility, ranks the GPU on the Fastest Tokens/sec leaderboard, and atomically settles the PoAI work receipt with the caller\'s open-research split.
+         * @summary Verifies an IAM-linked, challenge-bound useful-work benchmark submission, enforces Ed25519 device signature + official release SHA-256 + server wall-clock plausibility, ranks the GPU on the Fastest Tokens/sec leaderboard, and atomically settles the PoAI work receipt with the caller\'s open-research split.
+         * @param {LeaderboardBenchmarkSubmitIn} leaderboardBenchmarkSubmitIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postLeaderboardBenchmarks: async (leaderboardBenchmarkSubmitIn: LeaderboardBenchmarkSubmitIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'leaderboardBenchmarkSubmitIn' is not null or undefined
+            assertParamExists('postLeaderboardBenchmarks', 'leaderboardBenchmarkSubmitIn', leaderboardBenchmarkSubmitIn)
+            const localVarPath = `/v1/leaderboard/benchmarks`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(leaderboardBenchmarkSubmitIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Dispatches a single-use 60s-TTL real useful open-network work challenge (inference, open-research eval, or training step) for an authenticated contributor to execute on their linked Hanzo executable.
+         * @summary Dispatches a single-use 60s-TTL real useful open-network work challenge (inference, open-research eval, or training step) for an authenticated contributor to execute on their linked Hanzo executable.
+         * @param {LeaderboardBenchmarkChallengeIn} leaderboardBenchmarkChallengeIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postLeaderboardBenchmarksChallenge: async (leaderboardBenchmarkChallengeIn: LeaderboardBenchmarkChallengeIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'leaderboardBenchmarkChallengeIn' is not null or undefined
+            assertParamExists('postLeaderboardBenchmarksChallenge', 'leaderboardBenchmarkChallengeIn', leaderboardBenchmarkChallengeIn)
+            const localVarPath = `/v1/leaderboard/benchmarks/challenge`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(leaderboardBenchmarkChallengeIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Updates the signed-in caller\'s open-research allocation percentage (0..100%) applied to all subsequent verified PoAI work receipts.
+         * @summary Updates the signed-in caller\'s open-research allocation percentage (0..100%) applied to all subsequent verified PoAI work receipts.
+         * @param {LeaderboardResearchAllocationUpdate} leaderboardResearchAllocationUpdate 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putLeaderboardAllocation: async (leaderboardResearchAllocationUpdate: LeaderboardResearchAllocationUpdate, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'leaderboardResearchAllocationUpdate' is not null or undefined
+            assertParamExists('putLeaderboardAllocation', 'leaderboardResearchAllocationUpdate', leaderboardResearchAllocationUpdate)
+            const localVarPath = `/v1/leaderboard/allocation`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(leaderboardResearchAllocationUpdate, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -532,6 +898,74 @@ export const LeaderboardApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns the signed-in caller\'s active open-research allocation split (defaulting to the DAO policy of 20% open research / 80% contributor payout).
+         * @summary Returns the signed-in caller\'s active open-research allocation split (defaulting to the DAO policy of 20% open research / 80% contributor payout).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLeaderboardAllocation(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LeaderboardResearchAllocationView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLeaderboardAllocation(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LeaderboardApi.getLeaderboardAllocation']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Public once the org opts into the public leaderboard (PUT /v1/leaderboard/optin or PUT /v1/leaderboard/optin/org). Name the handle or org slug with the .svg extension. theme=dark|light, style=flat|card, fields= and label= (at most 24 characters) choose the look. Cached hourly in-process and at the edge (stale-while-revalidate 24h) and answers 304 to a matching ETag; every word on it is escaped. An unlisted org and an unknown handle are the same 404. No credential is needed.
+         * @summary The README badge of a listed org\'s leaderboard rank, as an SVG
+         * @param {string} handle 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLeaderboardBadgeByHandle(handle: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLeaderboardBadgeByHandle(handle, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LeaderboardApi.getLeaderboardBadgeByHandle']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the ranked Fastest Tokens/sec hardware leaderboard ordered by decode_tok_per_sec descending. Filters to verified signed-binary / TEE-attested runs by default so unverified builds cannot climb the official rankings.
+         * @summary Returns the ranked Fastest Tokens/sec hardware leaderboard ordered by decode_tok_per_sec descending.
+         * @param {string} [gpuVendor] 
+         * @param {string} [gpuArch] 
+         * @param {string} [model] 
+         * @param {string} [quant] 
+         * @param {string} [includeUnverified] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLeaderboardBenchmarks(gpuVendor?: string, gpuArch?: string, model?: string, quant?: string, includeUnverified?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LeaderboardBenchmarkBoardOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLeaderboardBenchmarks(gpuVendor, gpuArch, model, quant, includeUnverified, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LeaderboardApi.getLeaderboardBenchmarks']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one public shareable benchmark result card by id, including its global rank, hardware specs, trust tier, and public PoAI research-split summary.
+         * @summary Returns one public shareable benchmark result card by id, including its global rank, hardware specs, trust tier, and public PoAI research-split summary.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLeaderboardBenchmarksById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LeaderboardBenchmarkCardOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLeaderboardBenchmarksById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LeaderboardApi.getLeaderboardBenchmarksById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Aggregates verified (signed_binary / tee_attested) benchmark telemetry by (gpu_arch, gpu_name, runtime_backend, model, quant, engine_version), returning sample counts, median/max decode tok/s, median prefill tok/s, and median TTFT.
+         * @summary Aggregates verified (signed_binary / tee_attested) benchmark telemetry by (gpu_arch, gpu_name, runtime_backend, model, quant, engine_version), returning sample counts, median/max decode tok/s, median prefill tok/s, and median TTFT.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLeaderboardBenchmarksSummary(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LeaderboardBenchmarkSummaryOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLeaderboardBenchmarksSummary(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LeaderboardApi.getLeaderboardBenchmarksSummary']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Ranks everyone on the hanzo.ai/beta waitlist by one score: 1 per star on GitHub verified for the record and 1 per founder link followed, plus 1 per org that signed up with its referral code, plus 20 per such org that has made metered spend, plus 1 per 100,000 tokens the person used, all time. Ties go to the earlier application. Share clicks count for nothing.  Everyone who ever applied is on it. A form filed before the person had an account is a row of its own (no name, score 0, the day it was filed) until their account\'s record claims it, and the record then begins when the form did.  A row is named only for a person who opted into the public board (PUT /v1/leaderboard/optin); the caller always sees their own row named. Tokens are a range on every row and exact on a named row and the caller\'s. `tokens` and `referrals` say whether the warehouse and the referral service answered; a term that did not is left out of every score alike.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
          * @summary Ranks everyone on the hanzo.ai/beta waitlist by one score: 1 per star on GitHub verified for the record and 1 per founder link followed, plus 1 per org that signed up with its referral code, plus 20 per such org that has made metered spend, plus 1 per 100,000 tokens the person used, all time.
          * @param {number} [limit] Limit caps the rows, clamped to 1..100. Defaults to 25, which is also what a non-positive value takes.
@@ -545,7 +979,7 @@ export const LeaderboardApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns the ranked bug hunters and bounty contributors, and the recent bug and bounty awards.
+         * Returns the ranked bug hunters and bounty contributors, and the recent bug and bounty awards. It is public: no credential is needed, and a signed-in reader also gets their own standing. Only an org that listed itself is named, under the handle it chose, and only an org on the standing\'s line (confirmed, and not one the platform holds for itself) is ranked; every score is the standing\'s own. Nothing is typed in: every row is an award in the ledger.
          * @summary Returns the ranked bug hunters and bounty contributors, and the recent bug and bounty awards.
          * @param {number} [limit] Limit caps the hunter and award rows returned, clamped to 1..100. Defaults to 25.
          * @param {*} [options] Override http request option.
@@ -594,6 +1028,18 @@ export const LeaderboardApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns the signed-in caller\'s settled PoAI benchmark/mining receipts and cumulative contributor vs open-research totals.
+         * @summary Returns the signed-in caller\'s settled PoAI benchmark/mining receipts and cumulative contributor vs open-research totals.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLeaderboardPayouts(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LeaderboardPayoutsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLeaderboardPayouts(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LeaderboardApi.getLeaderboardPayouts']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns how fast the platform is being used and is spreading, as counts by day for thirty days and by hour for the last day: tokens used, orgs active, orgs signed up, orgs that came through a referral link, orgs using a model for the first time (with the models most tried), and how many different models were in use (variety). Every series is read from where cloud records it; one that cannot be read is left out and named in `missing`, and the ones nothing records today (orgs trying a product, shares) are always named there. Counts only: no org, no name. No credential is needed to read it.
          * @summary Returns how fast the platform is being used and is spreading, as counts by day for thirty days and by hour for the last day: tokens used, orgs active, orgs signed up, orgs that came through a referral link, orgs using a model for the first time (with the models most tried), and how many different models were in use (variety).
          * @param {*} [options] Override http request option.
@@ -615,6 +1061,45 @@ export const LeaderboardApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getLeaderboardStanding(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LeaderboardApi.getLeaderboardStanding']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Verifies an IAM-linked, challenge-bound useful-work benchmark submission, enforces Ed25519 device signature + official release SHA-256 + server wall-clock plausibility, ranks the GPU on the Fastest Tokens/sec leaderboard, and atomically settles the PoAI work receipt with the caller\'s open-research split.
+         * @summary Verifies an IAM-linked, challenge-bound useful-work benchmark submission, enforces Ed25519 device signature + official release SHA-256 + server wall-clock plausibility, ranks the GPU on the Fastest Tokens/sec leaderboard, and atomically settles the PoAI work receipt with the caller\'s open-research split.
+         * @param {LeaderboardBenchmarkSubmitIn} leaderboardBenchmarkSubmitIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postLeaderboardBenchmarks(leaderboardBenchmarkSubmitIn: LeaderboardBenchmarkSubmitIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LeaderboardBenchmarkSubmitOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postLeaderboardBenchmarks(leaderboardBenchmarkSubmitIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LeaderboardApi.postLeaderboardBenchmarks']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Dispatches a single-use 60s-TTL real useful open-network work challenge (inference, open-research eval, or training step) for an authenticated contributor to execute on their linked Hanzo executable.
+         * @summary Dispatches a single-use 60s-TTL real useful open-network work challenge (inference, open-research eval, or training step) for an authenticated contributor to execute on their linked Hanzo executable.
+         * @param {LeaderboardBenchmarkChallengeIn} leaderboardBenchmarkChallengeIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postLeaderboardBenchmarksChallenge(leaderboardBenchmarkChallengeIn: LeaderboardBenchmarkChallengeIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LeaderboardBenchmarkChallengeOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postLeaderboardBenchmarksChallenge(leaderboardBenchmarkChallengeIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LeaderboardApi.postLeaderboardBenchmarksChallenge']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Updates the signed-in caller\'s open-research allocation percentage (0..100%) applied to all subsequent verified PoAI work receipts.
+         * @summary Updates the signed-in caller\'s open-research allocation percentage (0..100%) applied to all subsequent verified PoAI work receipts.
+         * @param {LeaderboardResearchAllocationUpdate} leaderboardResearchAllocationUpdate 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async putLeaderboardAllocation(leaderboardResearchAllocationUpdate: LeaderboardResearchAllocationUpdate, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LeaderboardResearchAllocationView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.putLeaderboardAllocation(leaderboardResearchAllocationUpdate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LeaderboardApi.putLeaderboardAllocation']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -674,6 +1159,54 @@ export const LeaderboardApiFactory = function (configuration?: Configuration, ba
             return localVarFp.getLeaderboardActivity(requestParameters.subject, requestParameters.id, requestParameters.from, requestParameters.to, options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns the signed-in caller\'s active open-research allocation split (defaulting to the DAO policy of 20% open research / 80% contributor payout).
+         * @summary Returns the signed-in caller\'s active open-research allocation split (defaulting to the DAO policy of 20% open research / 80% contributor payout).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardAllocation(options?: RawAxiosRequestConfig): AxiosPromise<LeaderboardResearchAllocationView> {
+            return localVarFp.getLeaderboardAllocation(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Public once the org opts into the public leaderboard (PUT /v1/leaderboard/optin or PUT /v1/leaderboard/optin/org). Name the handle or org slug with the .svg extension. theme=dark|light, style=flat|card, fields= and label= (at most 24 characters) choose the look. Cached hourly in-process and at the edge (stale-while-revalidate 24h) and answers 304 to a matching ETag; every word on it is escaped. An unlisted org and an unknown handle are the same 404. No credential is needed.
+         * @summary The README badge of a listed org\'s leaderboard rank, as an SVG
+         * @param {LeaderboardApiGetLeaderboardBadgeByHandleRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardBadgeByHandle(requestParameters: LeaderboardApiGetLeaderboardBadgeByHandleRequest, options?: RawAxiosRequestConfig): AxiosPromise<File> {
+            return localVarFp.getLeaderboardBadgeByHandle(requestParameters.handle, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the ranked Fastest Tokens/sec hardware leaderboard ordered by decode_tok_per_sec descending. Filters to verified signed-binary / TEE-attested runs by default so unverified builds cannot climb the official rankings.
+         * @summary Returns the ranked Fastest Tokens/sec hardware leaderboard ordered by decode_tok_per_sec descending.
+         * @param {LeaderboardApiGetLeaderboardBenchmarksRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardBenchmarks(requestParameters: LeaderboardApiGetLeaderboardBenchmarksRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<LeaderboardBenchmarkBoardOut> {
+            return localVarFp.getLeaderboardBenchmarks(requestParameters.gpuVendor, requestParameters.gpuArch, requestParameters.model, requestParameters.quant, requestParameters.includeUnverified, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one public shareable benchmark result card by id, including its global rank, hardware specs, trust tier, and public PoAI research-split summary.
+         * @summary Returns one public shareable benchmark result card by id, including its global rank, hardware specs, trust tier, and public PoAI research-split summary.
+         * @param {LeaderboardApiGetLeaderboardBenchmarksByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardBenchmarksById(requestParameters: LeaderboardApiGetLeaderboardBenchmarksByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<LeaderboardBenchmarkCardOut> {
+            return localVarFp.getLeaderboardBenchmarksById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Aggregates verified (signed_binary / tee_attested) benchmark telemetry by (gpu_arch, gpu_name, runtime_backend, model, quant, engine_version), returning sample counts, median/max decode tok/s, median prefill tok/s, and median TTFT.
+         * @summary Aggregates verified (signed_binary / tee_attested) benchmark telemetry by (gpu_arch, gpu_name, runtime_backend, model, quant, engine_version), returning sample counts, median/max decode tok/s, median prefill tok/s, and median TTFT.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardBenchmarksSummary(options?: RawAxiosRequestConfig): AxiosPromise<LeaderboardBenchmarkSummaryOut> {
+            return localVarFp.getLeaderboardBenchmarksSummary(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Ranks everyone on the hanzo.ai/beta waitlist by one score: 1 per star on GitHub verified for the record and 1 per founder link followed, plus 1 per org that signed up with its referral code, plus 20 per such org that has made metered spend, plus 1 per 100,000 tokens the person used, all time. Ties go to the earlier application. Share clicks count for nothing.  Everyone who ever applied is on it. A form filed before the person had an account is a row of its own (no name, score 0, the day it was filed) until their account\'s record claims it, and the record then begins when the form did.  A row is named only for a person who opted into the public board (PUT /v1/leaderboard/optin); the caller always sees their own row named. Tokens are a range on every row and exact on a named row and the caller\'s. `tokens` and `referrals` say whether the warehouse and the referral service answered; a term that did not is left out of every score alike.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
          * @summary Ranks everyone on the hanzo.ai/beta waitlist by one score: 1 per star on GitHub verified for the record and 1 per founder link followed, plus 1 per org that signed up with its referral code, plus 20 per such org that has made metered spend, plus 1 per 100,000 tokens the person used, all time.
          * @param {LeaderboardApiGetLeaderboardBetaRequest} requestParameters Request parameters.
@@ -684,7 +1217,7 @@ export const LeaderboardApiFactory = function (configuration?: Configuration, ba
             return localVarFp.getLeaderboardBeta(requestParameters.limit, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns the ranked bug hunters and bounty contributors, and the recent bug and bounty awards.
+         * Returns the ranked bug hunters and bounty contributors, and the recent bug and bounty awards. It is public: no credential is needed, and a signed-in reader also gets their own standing. Only an org that listed itself is named, under the handle it chose, and only an org on the standing\'s line (confirmed, and not one the platform holds for itself) is ranked; every score is the standing\'s own. Nothing is typed in: every row is an award in the ledger.
          * @summary Returns the ranked bug hunters and bounty contributors, and the recent bug and bounty awards.
          * @param {LeaderboardApiGetLeaderboardBountyRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -721,6 +1254,15 @@ export const LeaderboardApiFactory = function (configuration?: Configuration, ba
             return localVarFp.getLeaderboardOptin(options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns the signed-in caller\'s settled PoAI benchmark/mining receipts and cumulative contributor vs open-research totals.
+         * @summary Returns the signed-in caller\'s settled PoAI benchmark/mining receipts and cumulative contributor vs open-research totals.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardPayouts(options?: RawAxiosRequestConfig): AxiosPromise<LeaderboardPayoutsOut> {
+            return localVarFp.getLeaderboardPayouts(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns how fast the platform is being used and is spreading, as counts by day for thirty days and by hour for the last day: tokens used, orgs active, orgs signed up, orgs that came through a referral link, orgs using a model for the first time (with the models most tried), and how many different models were in use (variety). Every series is read from where cloud records it; one that cannot be read is left out and named in `missing`, and the ones nothing records today (orgs trying a product, shares) are always named there. Counts only: no org, no name. No credential is needed to read it.
          * @summary Returns how fast the platform is being used and is spreading, as counts by day for thirty days and by hour for the last day: tokens used, orgs active, orgs signed up, orgs that came through a referral link, orgs using a model for the first time (with the models most tried), and how many different models were in use (variety).
          * @param {*} [options] Override http request option.
@@ -737,6 +1279,36 @@ export const LeaderboardApiFactory = function (configuration?: Configuration, ba
          */
         getLeaderboardStanding(options?: RawAxiosRequestConfig): AxiosPromise<LeaderboardStandingView> {
             return localVarFp.getLeaderboardStanding(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Verifies an IAM-linked, challenge-bound useful-work benchmark submission, enforces Ed25519 device signature + official release SHA-256 + server wall-clock plausibility, ranks the GPU on the Fastest Tokens/sec leaderboard, and atomically settles the PoAI work receipt with the caller\'s open-research split.
+         * @summary Verifies an IAM-linked, challenge-bound useful-work benchmark submission, enforces Ed25519 device signature + official release SHA-256 + server wall-clock plausibility, ranks the GPU on the Fastest Tokens/sec leaderboard, and atomically settles the PoAI work receipt with the caller\'s open-research split.
+         * @param {LeaderboardApiPostLeaderboardBenchmarksRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postLeaderboardBenchmarks(requestParameters: LeaderboardApiPostLeaderboardBenchmarksRequest, options?: RawAxiosRequestConfig): AxiosPromise<LeaderboardBenchmarkSubmitOut> {
+            return localVarFp.postLeaderboardBenchmarks(requestParameters.leaderboardBenchmarkSubmitIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Dispatches a single-use 60s-TTL real useful open-network work challenge (inference, open-research eval, or training step) for an authenticated contributor to execute on their linked Hanzo executable.
+         * @summary Dispatches a single-use 60s-TTL real useful open-network work challenge (inference, open-research eval, or training step) for an authenticated contributor to execute on their linked Hanzo executable.
+         * @param {LeaderboardApiPostLeaderboardBenchmarksChallengeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postLeaderboardBenchmarksChallenge(requestParameters: LeaderboardApiPostLeaderboardBenchmarksChallengeRequest, options?: RawAxiosRequestConfig): AxiosPromise<LeaderboardBenchmarkChallengeOut> {
+            return localVarFp.postLeaderboardBenchmarksChallenge(requestParameters.leaderboardBenchmarkChallengeIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Updates the signed-in caller\'s open-research allocation percentage (0..100%) applied to all subsequent verified PoAI work receipts.
+         * @summary Updates the signed-in caller\'s open-research allocation percentage (0..100%) applied to all subsequent verified PoAI work receipts.
+         * @param {LeaderboardApiPutLeaderboardAllocationRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putLeaderboardAllocation(requestParameters: LeaderboardApiPutLeaderboardAllocationRequest, options?: RawAxiosRequestConfig): AxiosPromise<LeaderboardResearchAllocationView> {
+            return localVarFp.putLeaderboardAllocation(requestParameters.leaderboardResearchAllocationUpdate, options).then((request) => request(axios, basePath));
         },
         /**
          * Sets the CALLER\'s own public-listing preference on the leaderboard. Self only: the row written is keyed by the caller\'s validated ledger identity, so this can never edit another member\'s visibility whatever the request says. A caller opting in with no handle is given their username, so a listed row never renders as \"Anonymous\" to its own owner.
@@ -832,6 +1404,83 @@ export interface LeaderboardApiGetLeaderboardActivityRequest {
 }
 
 /**
+ * Request parameters for getLeaderboardBadgeByHandle operation in LeaderboardApi.
+ * @export
+ * @interface LeaderboardApiGetLeaderboardBadgeByHandleRequest
+ */
+export interface LeaderboardApiGetLeaderboardBadgeByHandleRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof LeaderboardApiGetLeaderboardBadgeByHandle
+     */
+    readonly handle: string
+}
+
+/**
+ * Request parameters for getLeaderboardBenchmarks operation in LeaderboardApi.
+ * @export
+ * @interface LeaderboardApiGetLeaderboardBenchmarksRequest
+ */
+export interface LeaderboardApiGetLeaderboardBenchmarksRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof LeaderboardApiGetLeaderboardBenchmarks
+     */
+    readonly gpuVendor?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof LeaderboardApiGetLeaderboardBenchmarks
+     */
+    readonly gpuArch?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof LeaderboardApiGetLeaderboardBenchmarks
+     */
+    readonly model?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof LeaderboardApiGetLeaderboardBenchmarks
+     */
+    readonly quant?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof LeaderboardApiGetLeaderboardBenchmarks
+     */
+    readonly includeUnverified?: string
+
+    /**
+     * 
+     * @type {number}
+     * @memberof LeaderboardApiGetLeaderboardBenchmarks
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getLeaderboardBenchmarksById operation in LeaderboardApi.
+ * @export
+ * @interface LeaderboardApiGetLeaderboardBenchmarksByIdRequest
+ */
+export interface LeaderboardApiGetLeaderboardBenchmarksByIdRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof LeaderboardApiGetLeaderboardBenchmarksById
+     */
+    readonly id: string
+}
+
+/**
  * Request parameters for getLeaderboardBeta operation in LeaderboardApi.
  * @export
  * @interface LeaderboardApiGetLeaderboardBetaRequest
@@ -857,6 +1506,48 @@ export interface LeaderboardApiGetLeaderboardBountyRequest {
      * @memberof LeaderboardApiGetLeaderboardBounty
      */
     readonly limit?: number
+}
+
+/**
+ * Request parameters for postLeaderboardBenchmarks operation in LeaderboardApi.
+ * @export
+ * @interface LeaderboardApiPostLeaderboardBenchmarksRequest
+ */
+export interface LeaderboardApiPostLeaderboardBenchmarksRequest {
+    /**
+     * 
+     * @type {LeaderboardBenchmarkSubmitIn}
+     * @memberof LeaderboardApiPostLeaderboardBenchmarks
+     */
+    readonly leaderboardBenchmarkSubmitIn: LeaderboardBenchmarkSubmitIn
+}
+
+/**
+ * Request parameters for postLeaderboardBenchmarksChallenge operation in LeaderboardApi.
+ * @export
+ * @interface LeaderboardApiPostLeaderboardBenchmarksChallengeRequest
+ */
+export interface LeaderboardApiPostLeaderboardBenchmarksChallengeRequest {
+    /**
+     * 
+     * @type {LeaderboardBenchmarkChallengeIn}
+     * @memberof LeaderboardApiPostLeaderboardBenchmarksChallenge
+     */
+    readonly leaderboardBenchmarkChallengeIn: LeaderboardBenchmarkChallengeIn
+}
+
+/**
+ * Request parameters for putLeaderboardAllocation operation in LeaderboardApi.
+ * @export
+ * @interface LeaderboardApiPutLeaderboardAllocationRequest
+ */
+export interface LeaderboardApiPutLeaderboardAllocationRequest {
+    /**
+     * 
+     * @type {LeaderboardResearchAllocationUpdate}
+     * @memberof LeaderboardApiPutLeaderboardAllocation
+     */
+    readonly leaderboardResearchAllocationUpdate: LeaderboardResearchAllocationUpdate
 }
 
 /**
@@ -919,6 +1610,64 @@ export class LeaderboardApi extends BaseAPI {
     }
 
     /**
+     * Returns the signed-in caller\'s active open-research allocation split (defaulting to the DAO policy of 20% open research / 80% contributor payout).
+     * @summary Returns the signed-in caller\'s active open-research allocation split (defaulting to the DAO policy of 20% open research / 80% contributor payout).
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LeaderboardApi
+     */
+    public getLeaderboardAllocation(options?: RawAxiosRequestConfig) {
+        return LeaderboardApiFp(this.configuration).getLeaderboardAllocation(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Public once the org opts into the public leaderboard (PUT /v1/leaderboard/optin or PUT /v1/leaderboard/optin/org). Name the handle or org slug with the .svg extension. theme=dark|light, style=flat|card, fields= and label= (at most 24 characters) choose the look. Cached hourly in-process and at the edge (stale-while-revalidate 24h) and answers 304 to a matching ETag; every word on it is escaped. An unlisted org and an unknown handle are the same 404. No credential is needed.
+     * @summary The README badge of a listed org\'s leaderboard rank, as an SVG
+     * @param {LeaderboardApiGetLeaderboardBadgeByHandleRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LeaderboardApi
+     */
+    public getLeaderboardBadgeByHandle(requestParameters: LeaderboardApiGetLeaderboardBadgeByHandleRequest, options?: RawAxiosRequestConfig) {
+        return LeaderboardApiFp(this.configuration).getLeaderboardBadgeByHandle(requestParameters.handle, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the ranked Fastest Tokens/sec hardware leaderboard ordered by decode_tok_per_sec descending. Filters to verified signed-binary / TEE-attested runs by default so unverified builds cannot climb the official rankings.
+     * @summary Returns the ranked Fastest Tokens/sec hardware leaderboard ordered by decode_tok_per_sec descending.
+     * @param {LeaderboardApiGetLeaderboardBenchmarksRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LeaderboardApi
+     */
+    public getLeaderboardBenchmarks(requestParameters: LeaderboardApiGetLeaderboardBenchmarksRequest = {}, options?: RawAxiosRequestConfig) {
+        return LeaderboardApiFp(this.configuration).getLeaderboardBenchmarks(requestParameters.gpuVendor, requestParameters.gpuArch, requestParameters.model, requestParameters.quant, requestParameters.includeUnverified, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one public shareable benchmark result card by id, including its global rank, hardware specs, trust tier, and public PoAI research-split summary.
+     * @summary Returns one public shareable benchmark result card by id, including its global rank, hardware specs, trust tier, and public PoAI research-split summary.
+     * @param {LeaderboardApiGetLeaderboardBenchmarksByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LeaderboardApi
+     */
+    public getLeaderboardBenchmarksById(requestParameters: LeaderboardApiGetLeaderboardBenchmarksByIdRequest, options?: RawAxiosRequestConfig) {
+        return LeaderboardApiFp(this.configuration).getLeaderboardBenchmarksById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Aggregates verified (signed_binary / tee_attested) benchmark telemetry by (gpu_arch, gpu_name, runtime_backend, model, quant, engine_version), returning sample counts, median/max decode tok/s, median prefill tok/s, and median TTFT.
+     * @summary Aggregates verified (signed_binary / tee_attested) benchmark telemetry by (gpu_arch, gpu_name, runtime_backend, model, quant, engine_version), returning sample counts, median/max decode tok/s, median prefill tok/s, and median TTFT.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LeaderboardApi
+     */
+    public getLeaderboardBenchmarksSummary(options?: RawAxiosRequestConfig) {
+        return LeaderboardApiFp(this.configuration).getLeaderboardBenchmarksSummary(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Ranks everyone on the hanzo.ai/beta waitlist by one score: 1 per star on GitHub verified for the record and 1 per founder link followed, plus 1 per org that signed up with its referral code, plus 20 per such org that has made metered spend, plus 1 per 100,000 tokens the person used, all time. Ties go to the earlier application. Share clicks count for nothing.  Everyone who ever applied is on it. A form filed before the person had an account is a row of its own (no name, score 0, the day it was filed) until their account\'s record claims it, and the record then begins when the form did.  A row is named only for a person who opted into the public board (PUT /v1/leaderboard/optin); the caller always sees their own row named. Tokens are a range on every row and exact on a named row and the caller\'s. `tokens` and `referrals` say whether the warehouse and the referral service answered; a term that did not is left out of every score alike.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
      * @summary Ranks everyone on the hanzo.ai/beta waitlist by one score: 1 per star on GitHub verified for the record and 1 per founder link followed, plus 1 per org that signed up with its referral code, plus 20 per such org that has made metered spend, plus 1 per 100,000 tokens the person used, all time.
      * @param {LeaderboardApiGetLeaderboardBetaRequest} requestParameters Request parameters.
@@ -931,7 +1680,7 @@ export class LeaderboardApi extends BaseAPI {
     }
 
     /**
-     * Returns the ranked bug hunters and bounty contributors, and the recent bug and bounty awards.
+     * Returns the ranked bug hunters and bounty contributors, and the recent bug and bounty awards. It is public: no credential is needed, and a signed-in reader also gets their own standing. Only an org that listed itself is named, under the handle it chose, and only an org on the standing\'s line (confirmed, and not one the platform holds for itself) is ranked; every score is the standing\'s own. Nothing is typed in: every row is an award in the ledger.
      * @summary Returns the ranked bug hunters and bounty contributors, and the recent bug and bounty awards.
      * @param {LeaderboardApiGetLeaderboardBountyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -976,6 +1725,17 @@ export class LeaderboardApi extends BaseAPI {
     }
 
     /**
+     * Returns the signed-in caller\'s settled PoAI benchmark/mining receipts and cumulative contributor vs open-research totals.
+     * @summary Returns the signed-in caller\'s settled PoAI benchmark/mining receipts and cumulative contributor vs open-research totals.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LeaderboardApi
+     */
+    public getLeaderboardPayouts(options?: RawAxiosRequestConfig) {
+        return LeaderboardApiFp(this.configuration).getLeaderboardPayouts(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns how fast the platform is being used and is spreading, as counts by day for thirty days and by hour for the last day: tokens used, orgs active, orgs signed up, orgs that came through a referral link, orgs using a model for the first time (with the models most tried), and how many different models were in use (variety). Every series is read from where cloud records it; one that cannot be read is left out and named in `missing`, and the ones nothing records today (orgs trying a product, shares) are always named there. Counts only: no org, no name. No credential is needed to read it.
      * @summary Returns how fast the platform is being used and is spreading, as counts by day for thirty days and by hour for the last day: tokens used, orgs active, orgs signed up, orgs that came through a referral link, orgs using a model for the first time (with the models most tried), and how many different models were in use (variety).
      * @param {*} [options] Override http request option.
@@ -995,6 +1755,42 @@ export class LeaderboardApi extends BaseAPI {
      */
     public getLeaderboardStanding(options?: RawAxiosRequestConfig) {
         return LeaderboardApiFp(this.configuration).getLeaderboardStanding(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Verifies an IAM-linked, challenge-bound useful-work benchmark submission, enforces Ed25519 device signature + official release SHA-256 + server wall-clock plausibility, ranks the GPU on the Fastest Tokens/sec leaderboard, and atomically settles the PoAI work receipt with the caller\'s open-research split.
+     * @summary Verifies an IAM-linked, challenge-bound useful-work benchmark submission, enforces Ed25519 device signature + official release SHA-256 + server wall-clock plausibility, ranks the GPU on the Fastest Tokens/sec leaderboard, and atomically settles the PoAI work receipt with the caller\'s open-research split.
+     * @param {LeaderboardApiPostLeaderboardBenchmarksRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LeaderboardApi
+     */
+    public postLeaderboardBenchmarks(requestParameters: LeaderboardApiPostLeaderboardBenchmarksRequest, options?: RawAxiosRequestConfig) {
+        return LeaderboardApiFp(this.configuration).postLeaderboardBenchmarks(requestParameters.leaderboardBenchmarkSubmitIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Dispatches a single-use 60s-TTL real useful open-network work challenge (inference, open-research eval, or training step) for an authenticated contributor to execute on their linked Hanzo executable.
+     * @summary Dispatches a single-use 60s-TTL real useful open-network work challenge (inference, open-research eval, or training step) for an authenticated contributor to execute on their linked Hanzo executable.
+     * @param {LeaderboardApiPostLeaderboardBenchmarksChallengeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LeaderboardApi
+     */
+    public postLeaderboardBenchmarksChallenge(requestParameters: LeaderboardApiPostLeaderboardBenchmarksChallengeRequest, options?: RawAxiosRequestConfig) {
+        return LeaderboardApiFp(this.configuration).postLeaderboardBenchmarksChallenge(requestParameters.leaderboardBenchmarkChallengeIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Updates the signed-in caller\'s open-research allocation percentage (0..100%) applied to all subsequent verified PoAI work receipts.
+     * @summary Updates the signed-in caller\'s open-research allocation percentage (0..100%) applied to all subsequent verified PoAI work receipts.
+     * @param {LeaderboardApiPutLeaderboardAllocationRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LeaderboardApi
+     */
+    public putLeaderboardAllocation(requestParameters: LeaderboardApiPutLeaderboardAllocationRequest, options?: RawAxiosRequestConfig) {
+        return LeaderboardApiFp(this.configuration).putLeaderboardAllocation(requestParameters.leaderboardResearchAllocationUpdate, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

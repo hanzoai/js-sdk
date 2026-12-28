@@ -22,6 +22,8 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
+import type { AutoAckInboxCardIn } from '../models';
+// @ts-ignore
 import type { AutoAutomation } from '../models';
 // @ts-ignore
 import type { AutoAutomationIn } from '../models';
@@ -36,9 +38,17 @@ import type { AutoAutomationRunPage } from '../models';
 // @ts-ignore
 import type { AutoCatalog } from '../models';
 // @ts-ignore
+import type { AutoConsumeInboxApprovalIn } from '../models';
+// @ts-ignore
 import type { AutoCreateFlowReq } from '../models';
 // @ts-ignore
+import type { AutoCreateInboxCardIn } from '../models';
+// @ts-ignore
 import type { AutoCreateVersionIn } from '../models';
+// @ts-ignore
+import type { AutoDecideInboxCardIn } from '../models';
+// @ts-ignore
+import type { AutoDecisionOutcome } from '../models';
 // @ts-ignore
 import type { AutoFlow } from '../models';
 // @ts-ignore
@@ -47,6 +57,14 @@ import type { AutoFlowPage } from '../models';
 import type { AutoFlowRun } from '../models';
 // @ts-ignore
 import type { AutoFlowVersion } from '../models';
+// @ts-ignore
+import type { AutoHomeSummary } from '../models';
+// @ts-ignore
+import type { AutoInboxApprovalConsumeReceipt } from '../models';
+// @ts-ignore
+import type { AutoInboxCard } from '../models';
+// @ts-ignore
+import type { AutoInboxList } from '../models';
 // @ts-ignore
 import type { AutoJob } from '../models';
 // @ts-ignore
@@ -67,6 +85,8 @@ import type { AutoRunResp } from '../models';
 import type { AutoRunStarted } from '../models';
 // @ts-ignore
 import type { AutoStarterPage } from '../models';
+// @ts-ignore
+import type { AutoTaskContinuationView } from '../models';
 // @ts-ignore
 import type { AutoVersionPage } from '../models';
 // @ts-ignore
@@ -429,6 +449,210 @@ export const AutoApiAxiosParamCreator = function (configuration?: Configuration)
             if (limit !== undefined) {
                 localVarQueryParameter['limit'] = limit;
             }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the continuously synthesized Home Pulse summary: real Needs You / Working / Completed counters, prioritized Inbox attention cards, and Activity / Briefing / Schedule summaries scoped to the authenticated principal\'s authorized organizations and workspace.
+         * @summary Returns the continuously synthesized Home Pulse summary: real Needs You / Working / Completed counters, prioritized Inbox attention cards, and Activity / Briefing / Schedule summaries scoped to the authenticated principal\'s authorized organizations and workspace.
+         * @param {string} [org] Org optionally narrows the summary to one organization in the caller\&#39;s authorized org set.
+         * @param {string} [workspace] Workspace optionally narrows Inbox cards and task continuations to one workspace/project.
+         * @param {number} [limit] Limit caps the number of prioritized Inbox cards returned (default 50, max 200).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutoHome: async (org?: string, workspace?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/auto/home`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (workspace !== undefined) {
+                localVarQueryParameter['workspace'] = workspace;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists prioritized Inbox attention cards (decision, todo, read) scoped to the authenticated principal\'s authorized organizations.
+         * @summary Lists prioritized Inbox attention cards (decision, todo, read) scoped to the authenticated principal\'s authorized organizations.
+         * @param {string} [org] Org optionally narrows cards to one organization in the caller\&#39;s authorized org set.
+         * @param {string} [type] Type filters by card kind: decision, todo, or read.
+         * @param {string} [status] Status filters by attention state: needs_you, held, or answered.
+         * @param {string} [workspace] Workspace filters by workspace or project scope.
+         * @param {string} [agent] Agent filters by originating agent name.
+         * @param {string} [sessionId] SessionID filters by originating agent session id.
+         * @param {string} [taskId] TaskID filters by task id.
+         * @param {string} [workflowRunId] WorkflowRunID filters by durable workflow run id.
+         * @param {number} [limit] Limit caps the number of cards returned (default 100, max 500).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutoInbox: async (org?: string, type?: string, status?: string, workspace?: string, agent?: string, sessionId?: string, taskId?: string, workflowRunId?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/auto/inbox`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (type !== undefined) {
+                localVarQueryParameter['type'] = type;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (workspace !== undefined) {
+                localVarQueryParameter['workspace'] = workspace;
+            }
+
+            if (agent !== undefined) {
+                localVarQueryParameter['agent'] = agent;
+            }
+
+            if (sessionId !== undefined) {
+                localVarQueryParameter['sessionId'] = sessionId;
+            }
+
+            if (taskId !== undefined) {
+                localVarQueryParameter['taskId'] = taskId;
+            }
+
+            if (workflowRunId !== undefined) {
+                localVarQueryParameter['workflowRunId'] = workflowRunId;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reads one Inbox card by ID within the caller\'s acting organization.
+         * @summary Reads one Inbox card by ID within the caller\'s acting organization.
+         * @param {string} id ID is the card identifier from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutoInboxById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getAutoInboxById', 'id', id)
+            const localVarPath = `/v1/auto/inbox/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reads the durable pause/resume continuation state for a task within the caller\'s acting organization.
+         * @summary Reads the durable pause/resume continuation state for a task within the caller\'s acting organization.
+         * @param {string} taskId TaskID is the task identifier from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutoInboxTasksByTaskid: async (taskId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'taskId' is not null or undefined
+            assertParamExists('getAutoInboxTasksByTaskid', 'taskId', taskId)
+            const localVarPath = `/v1/auto/inbox/tasks/{taskId}`
+                .replace(`{${"taskId"}}`, encodeURIComponent(String(taskId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -1211,7 +1435,223 @@ export const AutoApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * Executes one provider action in-process and answers the outcome. The caller\'s resolved credential travels in `auth`, delivered to the action verbatim — the runtime resolves no credential itself. An action that ran and failed (or an action name the provider does not have) answers ok:false with the failure message, not an HTTP error; an unknown provider is 404 and a missing action 422.
+         * Creates a decision, todo, or read card in Inbox. When type is decision, it validates exact non-wildcard non-prod scope, writes an authoritative approval record in automations_approvals, and durably pauses the task with its continuation payload.
+         * @summary Creates a decision, todo, or read card in Inbox.
+         * @param {AutoCreateInboxCardIn} autoCreateInboxCardIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoInbox: async (autoCreateInboxCardIn: AutoCreateInboxCardIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'autoCreateInboxCardIn' is not null or undefined
+            assertParamExists('postAutoInbox', 'autoCreateInboxCardIn', autoCreateInboxCardIn)
+            const localVarPath = `/v1/auto/inbox`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoCreateInboxCardIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Authorizes a decision card, atomically transitions the underlying automations_approvals record, resumes the paused task exactly once, dispatches one scoped sandbox Factory build, and posts a read card carrying the Factory build receipt back into Inbox. Duplicate and concurrent Approve requests are idempotent and return the same resolution without re-triggering a second build.
+         * @summary Authorizes a decision card, atomically transitions the underlying automations_approvals record, resumes the paused task exactly once, dispatches one scoped sandbox Factory build, and posts a read card carrying the Factory build receipt back into Inbox.
+         * @param {string} id ID is the decision card identifier from the URL path.
+         * @param {AutoDecideInboxCardIn} autoDecideInboxCardIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoInboxByIdApprove: async (id: string, autoDecideInboxCardIn: AutoDecideInboxCardIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postAutoInboxByIdApprove', 'id', id)
+            // verify required parameter 'autoDecideInboxCardIn' is not null or undefined
+            assertParamExists('postAutoInboxByIdApprove', 'autoDecideInboxCardIn', autoDecideInboxCardIn)
+            const localVarPath = `/v1/auto/inbox/{id}/approve`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoDecideInboxCardIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Atomically verifies and consumes an approved HIP-1452 approval record in automations_approvals (approved -> consumed) for a single downstream side-effect execution. It enforces acting-org ownership (403 on cross-org), exact action scope match (403), constant-time paramsDigest and policyVersion binding (409), non-self-approval integrity (409), non-expiry (410 Gone), and single-use consumption (409 Conflict on replay or concurrent race losers).
+         * @summary Atomically verifies and consumes an approved HIP-1452 approval record in automations_approvals (approved -> consumed) for a single downstream side-effect execution.
+         * @param {string} id ID is the decision card ID (card_...) or authoritative approval ID (appr_...) from the URL path.
+         * @param {AutoConsumeInboxApprovalIn} autoConsumeInboxApprovalIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoInboxByIdConsume: async (id: string, autoConsumeInboxApprovalIn: AutoConsumeInboxApprovalIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postAutoInboxByIdConsume', 'id', id)
+            // verify required parameter 'autoConsumeInboxApprovalIn' is not null or undefined
+            assertParamExists('postAutoInboxByIdConsume', 'autoConsumeInboxApprovalIn', autoConsumeInboxApprovalIn)
+            const localVarPath = `/v1/auto/inbox/{id}/consume`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoConsumeInboxApprovalIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Denies a decision card, transitions the authoritative approval record to denied, and leaves the paused task held with zero Factory builds dispatched. Duplicate Deny requests are idempotent.
+         * @summary Denies a decision card, transitions the authoritative approval record to denied, and leaves the paused task held with zero Factory builds dispatched.
+         * @param {string} id ID is the decision card identifier from the URL path.
+         * @param {AutoDecideInboxCardIn} autoDecideInboxCardIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoInboxByIdDeny: async (id: string, autoDecideInboxCardIn: AutoDecideInboxCardIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postAutoInboxByIdDeny', 'id', id)
+            // verify required parameter 'autoDecideInboxCardIn' is not null or undefined
+            assertParamExists('postAutoInboxByIdDeny', 'autoDecideInboxCardIn', autoDecideInboxCardIn)
+            const localVarPath = `/v1/auto/inbox/{id}/deny`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoDecideInboxCardIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Marks a read card as read (distinct from approval) or completes a todo card. Calling this on a decision card is refused with 409 Conflict.
+         * @summary Marks a read card as read (distinct from approval) or completes a todo card.
+         * @param {string} id ID is the card identifier from the URL path.
+         * @param {AutoAckInboxCardIn} autoAckInboxCardIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoInboxByIdRead: async (id: string, autoAckInboxCardIn: AutoAckInboxCardIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postAutoInboxByIdRead', 'id', id)
+            // verify required parameter 'autoAckInboxCardIn' is not null or undefined
+            assertParamExists('postAutoInboxByIdRead', 'autoAckInboxCardIn', autoAckInboxCardIn)
+            const localVarPath = `/v1/auto/inbox/{id}/read`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoAckInboxCardIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Executes one provider action in-process and answers the outcome. The caller\'s resolved credential travels in `auth`, delivered to the action verbatim — the runtime resolves no credential itself. An action that ran and failed (or an action name the provider does not have) answers ok:false with the failure message, not an HTTP error; an unknown provider is 404, a known connector with no program here 422, and a missing action 422.
          * @summary Executes one provider action in-process and answers the outcome.
          * @param {string} id ID is the provider to run, from the path.
          * @param {AutoRunIn} autoRunIn 
@@ -1255,8 +1695,8 @@ export const AutoApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * Delivers the durable `resume` signal to a run parked on a `wait_for_approval` waitpoint and answers `{resumed:true}` once the engine has taken it.  The body is an ARBITRARY JSON value — object, array, string, number — delivered VERBATIM into the workflow as that waitpoint\'s output, so it is what the steps after the approval read as their input. An empty body resumes with no payload. That open shape is why this route is not a typed op: an operation\'s input can carry the payload or the run address, never both.  Org-scoped and fails closed: a validated principal is required (401 without one), the run is read under the caller\'s OWN org so another tenant\'s run id is a 404, a body that is not JSON is a 400, and a payload over the size limit is a 413 — it becomes durable engine state, so it is bounded here rather than after it lands. The resume is audited as `automations.run.resume`.
-         * @summary Release a run waiting at an approval step, with the approval payload
+         * Decides the approval request a run is parked on at a `wait_for_approval` waitpoint. Only a PERSON on their own sign-in who is an admin of the run\'s org may decide it (or the one person the step names, who must still be an admin), and never the run\'s own identity: the person it was made as (also when made with an API key of theirs), whoever pressed Run, or the person of its flow. An application, an API key, an id_token, a delegated run token, a support session and a SuperAdmin switched into the org are refused, as is the requester (403); a caller who may not see the run, a key or an ordinary member among them, is told it does not exist (404). A run an application requested opens no approval: it fails.  Without `approval` and `digest` an authorized caller is answered 428 with the request: its operation, target, its canonical parameters (the step\'s input and the steps that run after it, from the run\'s own snapshot, rendered with its trigger payload and earlier outputs), their sha256 digest, expiry and policy version, and nothing is decided. Decide it by presenting what was shown: `?approval=<id>&digest=<paramsDigest>`, with `&decision=deny` to refuse. A digest that is not the request\'s is 409, a request past its expiry is 410, and one already decided or made under another policy version is 409: the first decision wins and nothing later changes it. Answers `{resumed, decision, approval}` once the engine has taken the decision.  The body is an ARBITRARY JSON value — object, array, string, number — and is the approver\'s note, delivered into the workflow as `payload` of the waitpoint\'s output beside `approved`, `by` and `approval`. It decides nothing. That open shape is why this route is not a typed op: an operation\'s input can carry the payload or the run address, never both.  Org-scoped and fails closed: a validated principal is required (401 without one), the run is read under the caller\'s OWN org so another org\'s run id is a 404, a body that is not JSON is a 400, and a payload over the size limit is a 413 — it becomes durable engine state, so it is bounded here rather than after it lands. Every decision, and every refusal, is audited as `automations.run.approval.*`.
+         * @summary Decide a run waiting at an approval step: approve it or deny it
          * @param {string} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1420,6 +1860,68 @@ export const AutoApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getAutoFlowsByIdVersions(id, limit, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AutoApi.getAutoFlowsByIdVersions']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the continuously synthesized Home Pulse summary: real Needs You / Working / Completed counters, prioritized Inbox attention cards, and Activity / Briefing / Schedule summaries scoped to the authenticated principal\'s authorized organizations and workspace.
+         * @summary Returns the continuously synthesized Home Pulse summary: real Needs You / Working / Completed counters, prioritized Inbox attention cards, and Activity / Briefing / Schedule summaries scoped to the authenticated principal\'s authorized organizations and workspace.
+         * @param {string} [org] Org optionally narrows the summary to one organization in the caller\&#39;s authorized org set.
+         * @param {string} [workspace] Workspace optionally narrows Inbox cards and task continuations to one workspace/project.
+         * @param {number} [limit] Limit caps the number of prioritized Inbox cards returned (default 50, max 200).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAutoHome(org?: string, workspace?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoHomeSummary>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAutoHome(org, workspace, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.getAutoHome']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists prioritized Inbox attention cards (decision, todo, read) scoped to the authenticated principal\'s authorized organizations.
+         * @summary Lists prioritized Inbox attention cards (decision, todo, read) scoped to the authenticated principal\'s authorized organizations.
+         * @param {string} [org] Org optionally narrows cards to one organization in the caller\&#39;s authorized org set.
+         * @param {string} [type] Type filters by card kind: decision, todo, or read.
+         * @param {string} [status] Status filters by attention state: needs_you, held, or answered.
+         * @param {string} [workspace] Workspace filters by workspace or project scope.
+         * @param {string} [agent] Agent filters by originating agent name.
+         * @param {string} [sessionId] SessionID filters by originating agent session id.
+         * @param {string} [taskId] TaskID filters by task id.
+         * @param {string} [workflowRunId] WorkflowRunID filters by durable workflow run id.
+         * @param {number} [limit] Limit caps the number of cards returned (default 100, max 500).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAutoInbox(org?: string, type?: string, status?: string, workspace?: string, agent?: string, sessionId?: string, taskId?: string, workflowRunId?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoInboxList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAutoInbox(org, type, status, workspace, agent, sessionId, taskId, workflowRunId, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.getAutoInbox']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reads one Inbox card by ID within the caller\'s acting organization.
+         * @summary Reads one Inbox card by ID within the caller\'s acting organization.
+         * @param {string} id ID is the card identifier from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAutoInboxById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoInboxCard>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAutoInboxById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.getAutoInboxById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reads the durable pause/resume continuation state for a task within the caller\'s acting organization.
+         * @summary Reads the durable pause/resume continuation state for a task within the caller\'s acting organization.
+         * @param {string} taskId TaskID is the task identifier from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAutoInboxTasksByTaskid(taskId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoTaskContinuationView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAutoInboxTasksByTaskid(taskId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.getAutoInboxTasksByTaskid']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1677,7 +2179,76 @@ export const AutoApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Executes one provider action in-process and answers the outcome. The caller\'s resolved credential travels in `auth`, delivered to the action verbatim — the runtime resolves no credential itself. An action that ran and failed (or an action name the provider does not have) answers ok:false with the failure message, not an HTTP error; an unknown provider is 404 and a missing action 422.
+         * Creates a decision, todo, or read card in Inbox. When type is decision, it validates exact non-wildcard non-prod scope, writes an authoritative approval record in automations_approvals, and durably pauses the task with its continuation payload.
+         * @summary Creates a decision, todo, or read card in Inbox.
+         * @param {AutoCreateInboxCardIn} autoCreateInboxCardIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postAutoInbox(autoCreateInboxCardIn: AutoCreateInboxCardIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoInboxCard>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postAutoInbox(autoCreateInboxCardIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postAutoInbox']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Authorizes a decision card, atomically transitions the underlying automations_approvals record, resumes the paused task exactly once, dispatches one scoped sandbox Factory build, and posts a read card carrying the Factory build receipt back into Inbox. Duplicate and concurrent Approve requests are idempotent and return the same resolution without re-triggering a second build.
+         * @summary Authorizes a decision card, atomically transitions the underlying automations_approvals record, resumes the paused task exactly once, dispatches one scoped sandbox Factory build, and posts a read card carrying the Factory build receipt back into Inbox.
+         * @param {string} id ID is the decision card identifier from the URL path.
+         * @param {AutoDecideInboxCardIn} autoDecideInboxCardIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postAutoInboxByIdApprove(id: string, autoDecideInboxCardIn: AutoDecideInboxCardIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoDecisionOutcome>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postAutoInboxByIdApprove(id, autoDecideInboxCardIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postAutoInboxByIdApprove']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Atomically verifies and consumes an approved HIP-1452 approval record in automations_approvals (approved -> consumed) for a single downstream side-effect execution. It enforces acting-org ownership (403 on cross-org), exact action scope match (403), constant-time paramsDigest and policyVersion binding (409), non-self-approval integrity (409), non-expiry (410 Gone), and single-use consumption (409 Conflict on replay or concurrent race losers).
+         * @summary Atomically verifies and consumes an approved HIP-1452 approval record in automations_approvals (approved -> consumed) for a single downstream side-effect execution.
+         * @param {string} id ID is the decision card ID (card_...) or authoritative approval ID (appr_...) from the URL path.
+         * @param {AutoConsumeInboxApprovalIn} autoConsumeInboxApprovalIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postAutoInboxByIdConsume(id: string, autoConsumeInboxApprovalIn: AutoConsumeInboxApprovalIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoInboxApprovalConsumeReceipt>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postAutoInboxByIdConsume(id, autoConsumeInboxApprovalIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postAutoInboxByIdConsume']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Denies a decision card, transitions the authoritative approval record to denied, and leaves the paused task held with zero Factory builds dispatched. Duplicate Deny requests are idempotent.
+         * @summary Denies a decision card, transitions the authoritative approval record to denied, and leaves the paused task held with zero Factory builds dispatched.
+         * @param {string} id ID is the decision card identifier from the URL path.
+         * @param {AutoDecideInboxCardIn} autoDecideInboxCardIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postAutoInboxByIdDeny(id: string, autoDecideInboxCardIn: AutoDecideInboxCardIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoDecisionOutcome>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postAutoInboxByIdDeny(id, autoDecideInboxCardIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postAutoInboxByIdDeny']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Marks a read card as read (distinct from approval) or completes a todo card. Calling this on a decision card is refused with 409 Conflict.
+         * @summary Marks a read card as read (distinct from approval) or completes a todo card.
+         * @param {string} id ID is the card identifier from the URL path.
+         * @param {AutoAckInboxCardIn} autoAckInboxCardIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postAutoInboxByIdRead(id: string, autoAckInboxCardIn: AutoAckInboxCardIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoInboxCard>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postAutoInboxByIdRead(id, autoAckInboxCardIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postAutoInboxByIdRead']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Executes one provider action in-process and answers the outcome. The caller\'s resolved credential travels in `auth`, delivered to the action verbatim — the runtime resolves no credential itself. An action that ran and failed (or an action name the provider does not have) answers ok:false with the failure message, not an HTTP error; an unknown provider is 404, a known connector with no program here 422, and a missing action 422.
          * @summary Executes one provider action in-process and answers the outcome.
          * @param {string} id ID is the provider to run, from the path.
          * @param {AutoRunIn} autoRunIn 
@@ -1691,8 +2262,8 @@ export const AutoApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Delivers the durable `resume` signal to a run parked on a `wait_for_approval` waitpoint and answers `{resumed:true}` once the engine has taken it.  The body is an ARBITRARY JSON value — object, array, string, number — delivered VERBATIM into the workflow as that waitpoint\'s output, so it is what the steps after the approval read as their input. An empty body resumes with no payload. That open shape is why this route is not a typed op: an operation\'s input can carry the payload or the run address, never both.  Org-scoped and fails closed: a validated principal is required (401 without one), the run is read under the caller\'s OWN org so another tenant\'s run id is a 404, a body that is not JSON is a 400, and a payload over the size limit is a 413 — it becomes durable engine state, so it is bounded here rather than after it lands. The resume is audited as `automations.run.resume`.
-         * @summary Release a run waiting at an approval step, with the approval payload
+         * Decides the approval request a run is parked on at a `wait_for_approval` waitpoint. Only a PERSON on their own sign-in who is an admin of the run\'s org may decide it (or the one person the step names, who must still be an admin), and never the run\'s own identity: the person it was made as (also when made with an API key of theirs), whoever pressed Run, or the person of its flow. An application, an API key, an id_token, a delegated run token, a support session and a SuperAdmin switched into the org are refused, as is the requester (403); a caller who may not see the run, a key or an ordinary member among them, is told it does not exist (404). A run an application requested opens no approval: it fails.  Without `approval` and `digest` an authorized caller is answered 428 with the request: its operation, target, its canonical parameters (the step\'s input and the steps that run after it, from the run\'s own snapshot, rendered with its trigger payload and earlier outputs), their sha256 digest, expiry and policy version, and nothing is decided. Decide it by presenting what was shown: `?approval=<id>&digest=<paramsDigest>`, with `&decision=deny` to refuse. A digest that is not the request\'s is 409, a request past its expiry is 410, and one already decided or made under another policy version is 409: the first decision wins and nothing later changes it. Answers `{resumed, decision, approval}` once the engine has taken the decision.  The body is an ARBITRARY JSON value — object, array, string, number — and is the approver\'s note, delivered into the workflow as `payload` of the waitpoint\'s output beside `approved`, `by` and `approval`. It decides nothing. That open shape is why this route is not a typed op: an operation\'s input can carry the payload or the run address, never both.  Org-scoped and fails closed: a validated principal is required (401 without one), the run is read under the caller\'s OWN org so another org\'s run id is a 404, a body that is not JSON is a 400, and a payload over the size limit is a 413 — it becomes durable engine state, so it is bounded here rather than after it lands. Every decision, and every refusal, is audited as `automations.run.approval.*`.
+         * @summary Decide a run waiting at an approval step: approve it or deny it
          * @param {string} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1801,6 +2372,46 @@ export const AutoApiFactory = function (configuration?: Configuration, basePath?
          */
         getAutoFlowsByIdVersions(requestParameters: AutoApiGetAutoFlowsByIdVersionsRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoVersionPage> {
             return localVarFp.getAutoFlowsByIdVersions(requestParameters.id, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the continuously synthesized Home Pulse summary: real Needs You / Working / Completed counters, prioritized Inbox attention cards, and Activity / Briefing / Schedule summaries scoped to the authenticated principal\'s authorized organizations and workspace.
+         * @summary Returns the continuously synthesized Home Pulse summary: real Needs You / Working / Completed counters, prioritized Inbox attention cards, and Activity / Briefing / Schedule summaries scoped to the authenticated principal\'s authorized organizations and workspace.
+         * @param {AutoApiGetAutoHomeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutoHome(requestParameters: AutoApiGetAutoHomeRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<AutoHomeSummary> {
+            return localVarFp.getAutoHome(requestParameters.org, requestParameters.workspace, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists prioritized Inbox attention cards (decision, todo, read) scoped to the authenticated principal\'s authorized organizations.
+         * @summary Lists prioritized Inbox attention cards (decision, todo, read) scoped to the authenticated principal\'s authorized organizations.
+         * @param {AutoApiGetAutoInboxRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutoInbox(requestParameters: AutoApiGetAutoInboxRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<AutoInboxList> {
+            return localVarFp.getAutoInbox(requestParameters.org, requestParameters.type, requestParameters.status, requestParameters.workspace, requestParameters.agent, requestParameters.sessionId, requestParameters.taskId, requestParameters.workflowRunId, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reads one Inbox card by ID within the caller\'s acting organization.
+         * @summary Reads one Inbox card by ID within the caller\'s acting organization.
+         * @param {AutoApiGetAutoInboxByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutoInboxById(requestParameters: AutoApiGetAutoInboxByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoInboxCard> {
+            return localVarFp.getAutoInboxById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reads the durable pause/resume continuation state for a task within the caller\'s acting organization.
+         * @summary Reads the durable pause/resume continuation state for a task within the caller\'s acting organization.
+         * @param {AutoApiGetAutoInboxTasksByTaskidRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutoInboxTasksByTaskid(requestParameters: AutoApiGetAutoInboxTasksByTaskidRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoTaskContinuationView> {
+            return localVarFp.getAutoInboxTasksByTaskid(requestParameters.taskId, options).then((request) => request(axios, basePath));
         },
         /**
          * Lists everything of yours that runs without you watching, across every product: each run of your automations and workflows, and every Studio render, long video or other background run a product recorded for you. Each is in one of five states — scheduled, running, succeeded, failed, cancelled — with what it made (Library item ids) and what it cost when that is known. Another member\'s jobs are never listed.
@@ -1991,7 +2602,57 @@ export const AutoApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.postAutoHooksBySourceByEvent(requestParameters.source, requestParameters.event, options).then((request) => request(axios, basePath));
         },
         /**
-         * Executes one provider action in-process and answers the outcome. The caller\'s resolved credential travels in `auth`, delivered to the action verbatim — the runtime resolves no credential itself. An action that ran and failed (or an action name the provider does not have) answers ok:false with the failure message, not an HTTP error; an unknown provider is 404 and a missing action 422.
+         * Creates a decision, todo, or read card in Inbox. When type is decision, it validates exact non-wildcard non-prod scope, writes an authoritative approval record in automations_approvals, and durably pauses the task with its continuation payload.
+         * @summary Creates a decision, todo, or read card in Inbox.
+         * @param {AutoApiPostAutoInboxRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoInbox(requestParameters: AutoApiPostAutoInboxRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoInboxCard> {
+            return localVarFp.postAutoInbox(requestParameters.autoCreateInboxCardIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Authorizes a decision card, atomically transitions the underlying automations_approvals record, resumes the paused task exactly once, dispatches one scoped sandbox Factory build, and posts a read card carrying the Factory build receipt back into Inbox. Duplicate and concurrent Approve requests are idempotent and return the same resolution without re-triggering a second build.
+         * @summary Authorizes a decision card, atomically transitions the underlying automations_approvals record, resumes the paused task exactly once, dispatches one scoped sandbox Factory build, and posts a read card carrying the Factory build receipt back into Inbox.
+         * @param {AutoApiPostAutoInboxByIdApproveRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoInboxByIdApprove(requestParameters: AutoApiPostAutoInboxByIdApproveRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoDecisionOutcome> {
+            return localVarFp.postAutoInboxByIdApprove(requestParameters.id, requestParameters.autoDecideInboxCardIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Atomically verifies and consumes an approved HIP-1452 approval record in automations_approvals (approved -> consumed) for a single downstream side-effect execution. It enforces acting-org ownership (403 on cross-org), exact action scope match (403), constant-time paramsDigest and policyVersion binding (409), non-self-approval integrity (409), non-expiry (410 Gone), and single-use consumption (409 Conflict on replay or concurrent race losers).
+         * @summary Atomically verifies and consumes an approved HIP-1452 approval record in automations_approvals (approved -> consumed) for a single downstream side-effect execution.
+         * @param {AutoApiPostAutoInboxByIdConsumeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoInboxByIdConsume(requestParameters: AutoApiPostAutoInboxByIdConsumeRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoInboxApprovalConsumeReceipt> {
+            return localVarFp.postAutoInboxByIdConsume(requestParameters.id, requestParameters.autoConsumeInboxApprovalIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Denies a decision card, transitions the authoritative approval record to denied, and leaves the paused task held with zero Factory builds dispatched. Duplicate Deny requests are idempotent.
+         * @summary Denies a decision card, transitions the authoritative approval record to denied, and leaves the paused task held with zero Factory builds dispatched.
+         * @param {AutoApiPostAutoInboxByIdDenyRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoInboxByIdDeny(requestParameters: AutoApiPostAutoInboxByIdDenyRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoDecisionOutcome> {
+            return localVarFp.postAutoInboxByIdDeny(requestParameters.id, requestParameters.autoDecideInboxCardIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Marks a read card as read (distinct from approval) or completes a todo card. Calling this on a decision card is refused with 409 Conflict.
+         * @summary Marks a read card as read (distinct from approval) or completes a todo card.
+         * @param {AutoApiPostAutoInboxByIdReadRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoInboxByIdRead(requestParameters: AutoApiPostAutoInboxByIdReadRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoInboxCard> {
+            return localVarFp.postAutoInboxByIdRead(requestParameters.id, requestParameters.autoAckInboxCardIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Executes one provider action in-process and answers the outcome. The caller\'s resolved credential travels in `auth`, delivered to the action verbatim — the runtime resolves no credential itself. An action that ran and failed (or an action name the provider does not have) answers ok:false with the failure message, not an HTTP error; an unknown provider is 404, a known connector with no program here 422, and a missing action 422.
          * @summary Executes one provider action in-process and answers the outcome.
          * @param {AutoApiPostAutoProviderByIdRunRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -2001,8 +2662,8 @@ export const AutoApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.postAutoProviderByIdRun(requestParameters.id, requestParameters.autoRunIn, options).then((request) => request(axios, basePath));
         },
         /**
-         * Delivers the durable `resume` signal to a run parked on a `wait_for_approval` waitpoint and answers `{resumed:true}` once the engine has taken it.  The body is an ARBITRARY JSON value — object, array, string, number — delivered VERBATIM into the workflow as that waitpoint\'s output, so it is what the steps after the approval read as their input. An empty body resumes with no payload. That open shape is why this route is not a typed op: an operation\'s input can carry the payload or the run address, never both.  Org-scoped and fails closed: a validated principal is required (401 without one), the run is read under the caller\'s OWN org so another tenant\'s run id is a 404, a body that is not JSON is a 400, and a payload over the size limit is a 413 — it becomes durable engine state, so it is bounded here rather than after it lands. The resume is audited as `automations.run.resume`.
-         * @summary Release a run waiting at an approval step, with the approval payload
+         * Decides the approval request a run is parked on at a `wait_for_approval` waitpoint. Only a PERSON on their own sign-in who is an admin of the run\'s org may decide it (or the one person the step names, who must still be an admin), and never the run\'s own identity: the person it was made as (also when made with an API key of theirs), whoever pressed Run, or the person of its flow. An application, an API key, an id_token, a delegated run token, a support session and a SuperAdmin switched into the org are refused, as is the requester (403); a caller who may not see the run, a key or an ordinary member among them, is told it does not exist (404). A run an application requested opens no approval: it fails.  Without `approval` and `digest` an authorized caller is answered 428 with the request: its operation, target, its canonical parameters (the step\'s input and the steps that run after it, from the run\'s own snapshot, rendered with its trigger payload and earlier outputs), their sha256 digest, expiry and policy version, and nothing is decided. Decide it by presenting what was shown: `?approval=<id>&digest=<paramsDigest>`, with `&decision=deny` to refuse. A digest that is not the request\'s is 409, a request past its expiry is 410, and one already decided or made under another policy version is 409: the first decision wins and nothing later changes it. Answers `{resumed, decision, approval}` once the engine has taken the decision.  The body is an ARBITRARY JSON value — object, array, string, number — and is the approver\'s note, delivered into the workflow as `payload` of the waitpoint\'s output beside `approved`, `by` and `approval`. It decides nothing. That open shape is why this route is not a typed op: an operation\'s input can carry the payload or the run address, never both.  Org-scoped and fails closed: a validated principal is required (401 without one), the run is read under the caller\'s OWN org so another org\'s run id is a 404, a body that is not JSON is a 400, and a payload over the size limit is a 413 — it becomes durable engine state, so it is bounded here rather than after it lands. Every decision, and every refusal, is audited as `automations.run.approval.*`.
+         * @summary Decide a run waiting at an approval step: approve it or deny it
          * @param {AutoApiPostAutoRunsByIdResumeRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2151,6 +2812,132 @@ export interface AutoApiGetAutoFlowsByIdVersionsRequest {
      * @memberof AutoApiGetAutoFlowsByIdVersions
      */
     readonly limit?: number
+}
+
+/**
+ * Request parameters for getAutoHome operation in AutoApi.
+ * @export
+ * @interface AutoApiGetAutoHomeRequest
+ */
+export interface AutoApiGetAutoHomeRequest {
+    /**
+     * Org optionally narrows the summary to one organization in the caller\&#39;s authorized org set.
+     * @type {string}
+     * @memberof AutoApiGetAutoHome
+     */
+    readonly org?: string
+
+    /**
+     * Workspace optionally narrows Inbox cards and task continuations to one workspace/project.
+     * @type {string}
+     * @memberof AutoApiGetAutoHome
+     */
+    readonly workspace?: string
+
+    /**
+     * Limit caps the number of prioritized Inbox cards returned (default 50, max 200).
+     * @type {number}
+     * @memberof AutoApiGetAutoHome
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getAutoInbox operation in AutoApi.
+ * @export
+ * @interface AutoApiGetAutoInboxRequest
+ */
+export interface AutoApiGetAutoInboxRequest {
+    /**
+     * Org optionally narrows cards to one organization in the caller\&#39;s authorized org set.
+     * @type {string}
+     * @memberof AutoApiGetAutoInbox
+     */
+    readonly org?: string
+
+    /**
+     * Type filters by card kind: decision, todo, or read.
+     * @type {string}
+     * @memberof AutoApiGetAutoInbox
+     */
+    readonly type?: string
+
+    /**
+     * Status filters by attention state: needs_you, held, or answered.
+     * @type {string}
+     * @memberof AutoApiGetAutoInbox
+     */
+    readonly status?: string
+
+    /**
+     * Workspace filters by workspace or project scope.
+     * @type {string}
+     * @memberof AutoApiGetAutoInbox
+     */
+    readonly workspace?: string
+
+    /**
+     * Agent filters by originating agent name.
+     * @type {string}
+     * @memberof AutoApiGetAutoInbox
+     */
+    readonly agent?: string
+
+    /**
+     * SessionID filters by originating agent session id.
+     * @type {string}
+     * @memberof AutoApiGetAutoInbox
+     */
+    readonly sessionId?: string
+
+    /**
+     * TaskID filters by task id.
+     * @type {string}
+     * @memberof AutoApiGetAutoInbox
+     */
+    readonly taskId?: string
+
+    /**
+     * WorkflowRunID filters by durable workflow run id.
+     * @type {string}
+     * @memberof AutoApiGetAutoInbox
+     */
+    readonly workflowRunId?: string
+
+    /**
+     * Limit caps the number of cards returned (default 100, max 500).
+     * @type {number}
+     * @memberof AutoApiGetAutoInbox
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getAutoInboxById operation in AutoApi.
+ * @export
+ * @interface AutoApiGetAutoInboxByIdRequest
+ */
+export interface AutoApiGetAutoInboxByIdRequest {
+    /**
+     * ID is the card identifier from the URL path.
+     * @type {string}
+     * @memberof AutoApiGetAutoInboxById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getAutoInboxTasksByTaskid operation in AutoApi.
+ * @export
+ * @interface AutoApiGetAutoInboxTasksByTaskidRequest
+ */
+export interface AutoApiGetAutoInboxTasksByTaskidRequest {
+    /**
+     * TaskID is the task identifier from the URL path.
+     * @type {string}
+     * @memberof AutoApiGetAutoInboxTasksByTaskid
+     */
+    readonly taskId: string
 }
 
 /**
@@ -2455,6 +3242,104 @@ export interface AutoApiPostAutoHooksBySourceByEventRequest {
 }
 
 /**
+ * Request parameters for postAutoInbox operation in AutoApi.
+ * @export
+ * @interface AutoApiPostAutoInboxRequest
+ */
+export interface AutoApiPostAutoInboxRequest {
+    /**
+     * 
+     * @type {AutoCreateInboxCardIn}
+     * @memberof AutoApiPostAutoInbox
+     */
+    readonly autoCreateInboxCardIn: AutoCreateInboxCardIn
+}
+
+/**
+ * Request parameters for postAutoInboxByIdApprove operation in AutoApi.
+ * @export
+ * @interface AutoApiPostAutoInboxByIdApproveRequest
+ */
+export interface AutoApiPostAutoInboxByIdApproveRequest {
+    /**
+     * ID is the decision card identifier from the URL path.
+     * @type {string}
+     * @memberof AutoApiPostAutoInboxByIdApprove
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {AutoDecideInboxCardIn}
+     * @memberof AutoApiPostAutoInboxByIdApprove
+     */
+    readonly autoDecideInboxCardIn: AutoDecideInboxCardIn
+}
+
+/**
+ * Request parameters for postAutoInboxByIdConsume operation in AutoApi.
+ * @export
+ * @interface AutoApiPostAutoInboxByIdConsumeRequest
+ */
+export interface AutoApiPostAutoInboxByIdConsumeRequest {
+    /**
+     * ID is the decision card ID (card_...) or authoritative approval ID (appr_...) from the URL path.
+     * @type {string}
+     * @memberof AutoApiPostAutoInboxByIdConsume
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {AutoConsumeInboxApprovalIn}
+     * @memberof AutoApiPostAutoInboxByIdConsume
+     */
+    readonly autoConsumeInboxApprovalIn: AutoConsumeInboxApprovalIn
+}
+
+/**
+ * Request parameters for postAutoInboxByIdDeny operation in AutoApi.
+ * @export
+ * @interface AutoApiPostAutoInboxByIdDenyRequest
+ */
+export interface AutoApiPostAutoInboxByIdDenyRequest {
+    /**
+     * ID is the decision card identifier from the URL path.
+     * @type {string}
+     * @memberof AutoApiPostAutoInboxByIdDeny
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {AutoDecideInboxCardIn}
+     * @memberof AutoApiPostAutoInboxByIdDeny
+     */
+    readonly autoDecideInboxCardIn: AutoDecideInboxCardIn
+}
+
+/**
+ * Request parameters for postAutoInboxByIdRead operation in AutoApi.
+ * @export
+ * @interface AutoApiPostAutoInboxByIdReadRequest
+ */
+export interface AutoApiPostAutoInboxByIdReadRequest {
+    /**
+     * ID is the card identifier from the URL path.
+     * @type {string}
+     * @memberof AutoApiPostAutoInboxByIdRead
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {AutoAckInboxCardIn}
+     * @memberof AutoApiPostAutoInboxByIdRead
+     */
+    readonly autoAckInboxCardIn: AutoAckInboxCardIn
+}
+
+/**
  * Request parameters for postAutoProviderByIdRun operation in AutoApi.
  * @export
  * @interface AutoApiPostAutoProviderByIdRunRequest
@@ -2601,6 +3486,54 @@ export class AutoApi extends BaseAPI {
      */
     public getAutoFlowsByIdVersions(requestParameters: AutoApiGetAutoFlowsByIdVersionsRequest, options?: RawAxiosRequestConfig) {
         return AutoApiFp(this.configuration).getAutoFlowsByIdVersions(requestParameters.id, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the continuously synthesized Home Pulse summary: real Needs You / Working / Completed counters, prioritized Inbox attention cards, and Activity / Briefing / Schedule summaries scoped to the authenticated principal\'s authorized organizations and workspace.
+     * @summary Returns the continuously synthesized Home Pulse summary: real Needs You / Working / Completed counters, prioritized Inbox attention cards, and Activity / Briefing / Schedule summaries scoped to the authenticated principal\'s authorized organizations and workspace.
+     * @param {AutoApiGetAutoHomeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public getAutoHome(requestParameters: AutoApiGetAutoHomeRequest = {}, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).getAutoHome(requestParameters.org, requestParameters.workspace, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists prioritized Inbox attention cards (decision, todo, read) scoped to the authenticated principal\'s authorized organizations.
+     * @summary Lists prioritized Inbox attention cards (decision, todo, read) scoped to the authenticated principal\'s authorized organizations.
+     * @param {AutoApiGetAutoInboxRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public getAutoInbox(requestParameters: AutoApiGetAutoInboxRequest = {}, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).getAutoInbox(requestParameters.org, requestParameters.type, requestParameters.status, requestParameters.workspace, requestParameters.agent, requestParameters.sessionId, requestParameters.taskId, requestParameters.workflowRunId, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reads one Inbox card by ID within the caller\'s acting organization.
+     * @summary Reads one Inbox card by ID within the caller\'s acting organization.
+     * @param {AutoApiGetAutoInboxByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public getAutoInboxById(requestParameters: AutoApiGetAutoInboxByIdRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).getAutoInboxById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reads the durable pause/resume continuation state for a task within the caller\'s acting organization.
+     * @summary Reads the durable pause/resume continuation state for a task within the caller\'s acting organization.
+     * @param {AutoApiGetAutoInboxTasksByTaskidRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public getAutoInboxTasksByTaskid(requestParameters: AutoApiGetAutoInboxTasksByTaskidRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).getAutoInboxTasksByTaskid(requestParameters.taskId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2830,7 +3763,67 @@ export class AutoApi extends BaseAPI {
     }
 
     /**
-     * Executes one provider action in-process and answers the outcome. The caller\'s resolved credential travels in `auth`, delivered to the action verbatim — the runtime resolves no credential itself. An action that ran and failed (or an action name the provider does not have) answers ok:false with the failure message, not an HTTP error; an unknown provider is 404 and a missing action 422.
+     * Creates a decision, todo, or read card in Inbox. When type is decision, it validates exact non-wildcard non-prod scope, writes an authoritative approval record in automations_approvals, and durably pauses the task with its continuation payload.
+     * @summary Creates a decision, todo, or read card in Inbox.
+     * @param {AutoApiPostAutoInboxRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postAutoInbox(requestParameters: AutoApiPostAutoInboxRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postAutoInbox(requestParameters.autoCreateInboxCardIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Authorizes a decision card, atomically transitions the underlying automations_approvals record, resumes the paused task exactly once, dispatches one scoped sandbox Factory build, and posts a read card carrying the Factory build receipt back into Inbox. Duplicate and concurrent Approve requests are idempotent and return the same resolution without re-triggering a second build.
+     * @summary Authorizes a decision card, atomically transitions the underlying automations_approvals record, resumes the paused task exactly once, dispatches one scoped sandbox Factory build, and posts a read card carrying the Factory build receipt back into Inbox.
+     * @param {AutoApiPostAutoInboxByIdApproveRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postAutoInboxByIdApprove(requestParameters: AutoApiPostAutoInboxByIdApproveRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postAutoInboxByIdApprove(requestParameters.id, requestParameters.autoDecideInboxCardIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Atomically verifies and consumes an approved HIP-1452 approval record in automations_approvals (approved -> consumed) for a single downstream side-effect execution. It enforces acting-org ownership (403 on cross-org), exact action scope match (403), constant-time paramsDigest and policyVersion binding (409), non-self-approval integrity (409), non-expiry (410 Gone), and single-use consumption (409 Conflict on replay or concurrent race losers).
+     * @summary Atomically verifies and consumes an approved HIP-1452 approval record in automations_approvals (approved -> consumed) for a single downstream side-effect execution.
+     * @param {AutoApiPostAutoInboxByIdConsumeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postAutoInboxByIdConsume(requestParameters: AutoApiPostAutoInboxByIdConsumeRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postAutoInboxByIdConsume(requestParameters.id, requestParameters.autoConsumeInboxApprovalIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Denies a decision card, transitions the authoritative approval record to denied, and leaves the paused task held with zero Factory builds dispatched. Duplicate Deny requests are idempotent.
+     * @summary Denies a decision card, transitions the authoritative approval record to denied, and leaves the paused task held with zero Factory builds dispatched.
+     * @param {AutoApiPostAutoInboxByIdDenyRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postAutoInboxByIdDeny(requestParameters: AutoApiPostAutoInboxByIdDenyRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postAutoInboxByIdDeny(requestParameters.id, requestParameters.autoDecideInboxCardIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Marks a read card as read (distinct from approval) or completes a todo card. Calling this on a decision card is refused with 409 Conflict.
+     * @summary Marks a read card as read (distinct from approval) or completes a todo card.
+     * @param {AutoApiPostAutoInboxByIdReadRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postAutoInboxByIdRead(requestParameters: AutoApiPostAutoInboxByIdReadRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postAutoInboxByIdRead(requestParameters.id, requestParameters.autoAckInboxCardIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Executes one provider action in-process and answers the outcome. The caller\'s resolved credential travels in `auth`, delivered to the action verbatim — the runtime resolves no credential itself. An action that ran and failed (or an action name the provider does not have) answers ok:false with the failure message, not an HTTP error; an unknown provider is 404, a known connector with no program here 422, and a missing action 422.
      * @summary Executes one provider action in-process and answers the outcome.
      * @param {AutoApiPostAutoProviderByIdRunRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2842,8 +3835,8 @@ export class AutoApi extends BaseAPI {
     }
 
     /**
-     * Delivers the durable `resume` signal to a run parked on a `wait_for_approval` waitpoint and answers `{resumed:true}` once the engine has taken it.  The body is an ARBITRARY JSON value — object, array, string, number — delivered VERBATIM into the workflow as that waitpoint\'s output, so it is what the steps after the approval read as their input. An empty body resumes with no payload. That open shape is why this route is not a typed op: an operation\'s input can carry the payload or the run address, never both.  Org-scoped and fails closed: a validated principal is required (401 without one), the run is read under the caller\'s OWN org so another tenant\'s run id is a 404, a body that is not JSON is a 400, and a payload over the size limit is a 413 — it becomes durable engine state, so it is bounded here rather than after it lands. The resume is audited as `automations.run.resume`.
-     * @summary Release a run waiting at an approval step, with the approval payload
+     * Decides the approval request a run is parked on at a `wait_for_approval` waitpoint. Only a PERSON on their own sign-in who is an admin of the run\'s org may decide it (or the one person the step names, who must still be an admin), and never the run\'s own identity: the person it was made as (also when made with an API key of theirs), whoever pressed Run, or the person of its flow. An application, an API key, an id_token, a delegated run token, a support session and a SuperAdmin switched into the org are refused, as is the requester (403); a caller who may not see the run, a key or an ordinary member among them, is told it does not exist (404). A run an application requested opens no approval: it fails.  Without `approval` and `digest` an authorized caller is answered 428 with the request: its operation, target, its canonical parameters (the step\'s input and the steps that run after it, from the run\'s own snapshot, rendered with its trigger payload and earlier outputs), their sha256 digest, expiry and policy version, and nothing is decided. Decide it by presenting what was shown: `?approval=<id>&digest=<paramsDigest>`, with `&decision=deny` to refuse. A digest that is not the request\'s is 409, a request past its expiry is 410, and one already decided or made under another policy version is 409: the first decision wins and nothing later changes it. Answers `{resumed, decision, approval}` once the engine has taken the decision.  The body is an ARBITRARY JSON value — object, array, string, number — and is the approver\'s note, delivered into the workflow as `payload` of the waitpoint\'s output beside `approved`, `by` and `approval`. It decides nothing. That open shape is why this route is not a typed op: an operation\'s input can carry the payload or the run address, never both.  Org-scoped and fails closed: a validated principal is required (401 without one), the run is read under the caller\'s OWN org so another org\'s run id is a 404, a body that is not JSON is a 400, and a payload over the size limit is a 413 — it becomes durable engine state, so it is bounded here rather than after it lands. Every decision, and every refusal, is audited as `automations.run.approval.*`.
+     * @summary Decide a run waiting at an approval step: approve it or deny it
      * @param {AutoApiPostAutoRunsByIdResumeRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

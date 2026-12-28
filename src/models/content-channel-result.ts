@@ -33,7 +33,7 @@ export interface ContentChannelResult {
      */
     'error'?: string;
     /**
-     * social post id, when it went out
+     * social\'s post id, while social holds the post
      * @type {string}
      * @memberof ContentChannelResult
      */
@@ -45,7 +45,7 @@ export interface ContentChannelResult {
      */
     'provider'?: string;
     /**
-     * \"distributed\" | \"scheduled\" | \"failed\"
+     * \"distributed\" (published) | \"submitted\" | \"scheduled\" | \"publishing\" (not yet settled, not on record) | \"failed\" | \"rejected\"
      * @type {string}
      * @memberof ContentChannelResult
      */

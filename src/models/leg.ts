@@ -38,5 +38,11 @@ export interface Leg {
      * @memberof Leg
      */
     'debit'?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof Leg
+     */
+    'party'?: string;
 }
 

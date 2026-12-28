@@ -26,7 +26,13 @@ import type { KmsKmsConfig } from '../models';
 // @ts-ignore
 import type { KmsKmsHealth } from '../models';
 // @ts-ignore
+import type { KmsKmsImportKeyIn } from '../models';
+// @ts-ignore
+import type { KmsKmsKeyMetadata } from '../models';
+// @ts-ignore
 import type { KmsKmsLogin } from '../models';
+// @ts-ignore
+import type { KmsKmsPublicKey } from '../models';
 // @ts-ignore
 import type { KmsKmsPut } from '../models';
 // @ts-ignore
@@ -36,9 +42,17 @@ import type { KmsKmsSecret } from '../models';
 // @ts-ignore
 import type { KmsKmsSecrets } from '../models';
 // @ts-ignore
+import type { KmsKmsSignIn } from '../models';
+// @ts-ignore
+import type { KmsKmsSignReceipt } from '../models';
+// @ts-ignore
 import type { KmsKmsStored } from '../models';
 // @ts-ignore
 import type { KmsKmsToken } from '../models';
+// @ts-ignore
+import type { KmsKmsVerifyIn } from '../models';
+// @ts-ignore
+import type { KmsKmsVerifyOut } from '../models';
 // @ts-ignore
 import type { ProblemDetails } from '../models';
 /**
@@ -138,6 +152,44 @@ export const KmsApiAxiosParamCreator = function (configuration?: Configuration) 
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the public key, algorithm, and version for a non-exportable signing key in your org.  Zero private key material is touched or returned. Publish and verification pipelines fetch the public half here to verify release signatures offline.
+         * @summary Returns the public key, algorithm, and version for a non-exportable signing key in your org.
+         * @param {string} keyRef KeyRef is the non-exportable signing key identifier in the caller\&#39;s org.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getKmsKeysByKeyrefPublic: async (keyRef: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'keyRef' is not null or undefined
+            assertParamExists('getKmsKeysByKeyrefPublic', 'keyRef', keyRef)
+            const localVarPath = `/v1/kms/keys/{keyRef}/public`
+                .replace(`{${"keyRef"}}`, encodeURIComponent(String(keyRef)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -284,6 +336,46 @@ export const KmsApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
+         * Imports an existing private signing key into non-exportable KMS custody (`signing-keys/_*`) for seamless key custody migration.  Strictly SuperAdmin-only (`owner == \"admin\"` IAM predicate via `cloud.Super`, requiring an authenticated access token holder): customer org admins and non-SuperAdmin members are refused with HTTP 403. Private material is decrypted in-memory when encrypted (for example an encrypted Tauri minisign key), sealed immediately under a per-key AES-256-GCM DEK with AAD binding, and zeroized before returning.  Write-only: the response returns ONLY public key metadata (`key_id`, `key_version`, `algorithm`, `public_key`, `fingerprint`, `allowed_callers`) and NEVER returns private key bytes. Any `/v1/kms/secrets` read, write, or delete targeting `signing-keys/_*` remains refused with HTTP 403.
+         * @summary Imports an existing private signing key into non-exportable KMS custody (`signing-keys/_*`) for seamless key custody migration.
+         * @param {KmsKmsImportKeyIn} kmsKmsImportKeyIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKmsKeysImport: async (kmsKmsImportKeyIn: KmsKmsImportKeyIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'kmsKmsImportKeyIn' is not null or undefined
+            assertParamExists('postKmsKeysImport', 'kmsKmsImportKeyIn', kmsKmsImportKeyIn)
+            const localVarPath = `/v1/kms/keys/import`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(kmsKmsImportKeyIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Stores or replaces one secret in your org.  Upserts one secret under the caller\'s own org. The value is sealed before it is written — a fresh per-secret data key, itself wrapped by the master key — so plaintext never reaches disk. The receipt confirms the name and environment that were written and does not echo the value.  `env` is REQUIRED on a write and has no default, which is the rule most easily got wrong here: reads and deletes still fall back to the default environment for older callers, but a write must not, because the environment is part of the storage key. A silently defaulted write lands in a bucket the readers that resolve project, environment and path never look in, and the stale value keeps being served — so the write fails loudly instead.  `name` is required, `path` is an optional subpath beneath the org root, and the org is taken from the validated claim rather than the body. A `path` that starts with `/orgs/` is refused with a 400 that names where it would have landed: the root is already `/orgs/<org>`, so `/orgs/hanzo` written in org admin is stored at `/orgs/admin/orgs/hanzo`, which no reader of org hanzo looks in. The org is chosen with the credential (the CLI\'s `--as`).  Opens only for SuperAdmin holding an access token, audited, or for a holder a declared WRITE grant covers at this exact path, key and environment. Org admin confers nothing here. Fail-closed admission, in order: a validated member, well-formed org, master key present, well-formed input, then the grant — 401/403, 400, 503, 400 and 403, all decided before any record is touched.  A value this deployment seals on the org\'s behalf — an MCP server\'s credential, a wallet\'s signing key, a delivery provider\'s token — is written by the app that holds it, through that app\'s own operation, and is never replaced here for membership or org admin, whatever the grant declaration says about enforcement.
          * @summary Stores or replaces one secret in your org.
          * @param {KmsKmsPut} kmsKmsPut 
@@ -317,6 +409,86 @@ export const KmsApiAxiosParamCreator = function (configuration?: Configuration) 
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(kmsKmsPut, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Signs an attestation-bound artifact digest using a non-exportable signing key in your org.  Private signing keys never leave KMS: CI and release services submit immutable artifact and provenance digests (`artifact_sha256`, `repo_id`, `commit_sha`, `provenance_digest`) with a short-lived authenticated IAM/OIDC workload token, and receive an immutable SignReceipt after policy and tamper-evident audit enforcement pass.  Admission is strictly fail-closed: the caller must be a SuperAdmin holding an access token, hold a declared `sign` grant for `/signing-keys/<key_ref>@signing`, or be explicitly listed in the key\'s `allowed_callers` policy. Every allowed and denied signing attempt is appended to the audit trail before any signature leaves the process.
+         * @summary Signs an attestation-bound artifact digest using a non-exportable signing key in your org.
+         * @param {KmsKmsSignIn} kmsKmsSignIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKmsSign: async (kmsKmsSignIn: KmsKmsSignIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'kmsKmsSignIn' is not null or undefined
+            assertParamExists('postKmsSign', 'kmsKmsSignIn', kmsKmsSignIn)
+            const localVarPath = `/v1/kms/sign`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(kmsKmsSignIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Verifies an artifact signature against a non-exportable key\'s public half in your org with zero private key access.  Publish and verification stages call this endpoint to confirm that a signed artifact digest and attestation bindings match the org\'s public key before publishing artifacts.
+         * @summary Verifies an artifact signature against a non-exportable key\'s public half in your org with zero private key access.
+         * @param {KmsKmsVerifyIn} kmsKmsVerifyIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKmsVerify: async (kmsKmsVerifyIn: KmsKmsVerifyIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'kmsKmsVerifyIn' is not null or undefined
+            assertParamExists('postKmsVerify', 'kmsKmsVerifyIn', kmsKmsVerifyIn)
+            const localVarPath = `/v1/kms/verify`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(kmsKmsVerifyIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -372,6 +544,19 @@ export const KmsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns the public key, algorithm, and version for a non-exportable signing key in your org.  Zero private key material is touched or returned. Publish and verification pipelines fetch the public half here to verify release signatures offline.
+         * @summary Returns the public key, algorithm, and version for a non-exportable signing key in your org.
+         * @param {string} keyRef KeyRef is the non-exportable signing key identifier in the caller\&#39;s org.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getKmsKeysByKeyrefPublic(keyRef: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KmsKmsPublicKey>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getKmsKeysByKeyrefPublic(keyRef, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KmsApi.getKmsKeysByKeyrefPublic']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Lists the secrets your org holds, without their values.  Returns the METADATA of the caller\'s own secrets: each one\'s name, path, environment and sealing scheme. No value and no ciphertext is included — this operation exists to enumerate what is held, and reading a value is a separate, per-secret call.  Scoped to the caller\'s own org and nothing else, structurally: there is no org in the path, the store root is derived from the validated org claim, and a caller therefore has no way to name another tenant\'s namespace. `path` narrows to a subpath and `env` selects the environment; both are also accepted under the operator\'s spellings, `secretPath` and `environment`. An omitted `env` means every environment and an omitted `path` means the whole org, because a default here reported a populated store as empty.  Who sees what: a SuperAdmin holding an access token (audited) sees every name, and so does an admin of the org holding their own access token, outside the brand and platform orgs, whose stores are the platform\'s. Any other caller sees only the names a declared grant lets it read or write, and is refused with a 403 when none of its grants lies inside the subtree asked about. Membership alone shows nothing.  Admission is fail-closed and in order: a validated member, an org that is a DNS-1123 label, a store holding a master key, well-formed input, then who may list — 403, 400, 503, 400 and 403 respectively, all decided before any record is touched.
          * @summary Lists the secrets your org holds, without their values.
          * @param {string} [env] Env selects the environment, which is part of a secret\&#39;s storage key. OMITTED means EVERY environment — this is the enumeration surface, so it must be able to answer \&quot;what is in here\&quot; without being told where to look.
@@ -415,6 +600,19 @@ export const KmsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Imports an existing private signing key into non-exportable KMS custody (`signing-keys/_*`) for seamless key custody migration.  Strictly SuperAdmin-only (`owner == \"admin\"` IAM predicate via `cloud.Super`, requiring an authenticated access token holder): customer org admins and non-SuperAdmin members are refused with HTTP 403. Private material is decrypted in-memory when encrypted (for example an encrypted Tauri minisign key), sealed immediately under a per-key AES-256-GCM DEK with AAD binding, and zeroized before returning.  Write-only: the response returns ONLY public key metadata (`key_id`, `key_version`, `algorithm`, `public_key`, `fingerprint`, `allowed_callers`) and NEVER returns private key bytes. Any `/v1/kms/secrets` read, write, or delete targeting `signing-keys/_*` remains refused with HTTP 403.
+         * @summary Imports an existing private signing key into non-exportable KMS custody (`signing-keys/_*`) for seamless key custody migration.
+         * @param {KmsKmsImportKeyIn} kmsKmsImportKeyIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postKmsKeysImport(kmsKmsImportKeyIn: KmsKmsImportKeyIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KmsKmsKeyMetadata>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postKmsKeysImport(kmsKmsImportKeyIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KmsApi.postKmsKeysImport']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Stores or replaces one secret in your org.  Upserts one secret under the caller\'s own org. The value is sealed before it is written — a fresh per-secret data key, itself wrapped by the master key — so plaintext never reaches disk. The receipt confirms the name and environment that were written and does not echo the value.  `env` is REQUIRED on a write and has no default, which is the rule most easily got wrong here: reads and deletes still fall back to the default environment for older callers, but a write must not, because the environment is part of the storage key. A silently defaulted write lands in a bucket the readers that resolve project, environment and path never look in, and the stale value keeps being served — so the write fails loudly instead.  `name` is required, `path` is an optional subpath beneath the org root, and the org is taken from the validated claim rather than the body. A `path` that starts with `/orgs/` is refused with a 400 that names where it would have landed: the root is already `/orgs/<org>`, so `/orgs/hanzo` written in org admin is stored at `/orgs/admin/orgs/hanzo`, which no reader of org hanzo looks in. The org is chosen with the credential (the CLI\'s `--as`).  Opens only for SuperAdmin holding an access token, audited, or for a holder a declared WRITE grant covers at this exact path, key and environment. Org admin confers nothing here. Fail-closed admission, in order: a validated member, well-formed org, master key present, well-formed input, then the grant — 401/403, 400, 503, 400 and 403, all decided before any record is touched.  A value this deployment seals on the org\'s behalf — an MCP server\'s credential, a wallet\'s signing key, a delivery provider\'s token — is written by the app that holds it, through that app\'s own operation, and is never replaced here for membership or org admin, whatever the grant declaration says about enforcement.
          * @summary Stores or replaces one secret in your org.
          * @param {KmsKmsPut} kmsKmsPut 
@@ -425,6 +623,32 @@ export const KmsApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postKmsSecrets(kmsKmsPut, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['KmsApi.postKmsSecrets']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Signs an attestation-bound artifact digest using a non-exportable signing key in your org.  Private signing keys never leave KMS: CI and release services submit immutable artifact and provenance digests (`artifact_sha256`, `repo_id`, `commit_sha`, `provenance_digest`) with a short-lived authenticated IAM/OIDC workload token, and receive an immutable SignReceipt after policy and tamper-evident audit enforcement pass.  Admission is strictly fail-closed: the caller must be a SuperAdmin holding an access token, hold a declared `sign` grant for `/signing-keys/<key_ref>@signing`, or be explicitly listed in the key\'s `allowed_callers` policy. Every allowed and denied signing attempt is appended to the audit trail before any signature leaves the process.
+         * @summary Signs an attestation-bound artifact digest using a non-exportable signing key in your org.
+         * @param {KmsKmsSignIn} kmsKmsSignIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postKmsSign(kmsKmsSignIn: KmsKmsSignIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KmsKmsSignReceipt>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postKmsSign(kmsKmsSignIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KmsApi.postKmsSign']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Verifies an artifact signature against a non-exportable key\'s public half in your org with zero private key access.  Publish and verification stages call this endpoint to confirm that a signed artifact digest and attestation bindings match the org\'s public key before publishing artifacts.
+         * @summary Verifies an artifact signature against a non-exportable key\'s public half in your org with zero private key access.
+         * @param {KmsKmsVerifyIn} kmsKmsVerifyIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postKmsVerify(kmsKmsVerifyIn: KmsKmsVerifyIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KmsKmsVerifyOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postKmsVerify(kmsKmsVerifyIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KmsApi.postKmsVerify']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -466,6 +690,16 @@ export const KmsApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.getKmsHealth(options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns the public key, algorithm, and version for a non-exportable signing key in your org.  Zero private key material is touched or returned. Publish and verification pipelines fetch the public half here to verify release signatures offline.
+         * @summary Returns the public key, algorithm, and version for a non-exportable signing key in your org.
+         * @param {KmsApiGetKmsKeysByKeyrefPublicRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getKmsKeysByKeyrefPublic(requestParameters: KmsApiGetKmsKeysByKeyrefPublicRequest, options?: RawAxiosRequestConfig): AxiosPromise<KmsKmsPublicKey> {
+            return localVarFp.getKmsKeysByKeyrefPublic(requestParameters.keyRef, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Lists the secrets your org holds, without their values.  Returns the METADATA of the caller\'s own secrets: each one\'s name, path, environment and sealing scheme. No value and no ciphertext is included — this operation exists to enumerate what is held, and reading a value is a separate, per-secret call.  Scoped to the caller\'s own org and nothing else, structurally: there is no org in the path, the store root is derived from the validated org claim, and a caller therefore has no way to name another tenant\'s namespace. `path` narrows to a subpath and `env` selects the environment; both are also accepted under the operator\'s spellings, `secretPath` and `environment`. An omitted `env` means every environment and an omitted `path` means the whole org, because a default here reported a populated store as empty.  Who sees what: a SuperAdmin holding an access token (audited) sees every name, and so does an admin of the org holding their own access token, outside the brand and platform orgs, whose stores are the platform\'s. Any other caller sees only the names a declared grant lets it read or write, and is refused with a 403 when none of its grants lies inside the subtree asked about. Membership alone shows nothing.  Admission is fail-closed and in order: a validated member, an org that is a DNS-1123 label, a store holding a master key, well-formed input, then who may list — 403, 400, 503, 400 and 403 respectively, all decided before any record is touched.
          * @summary Lists the secrets your org holds, without their values.
          * @param {KmsApiGetKmsSecretsRequest} requestParameters Request parameters.
@@ -496,6 +730,16 @@ export const KmsApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postKmsAuthLogin(requestParameters.kmsKmsLogin, options).then((request) => request(axios, basePath));
         },
         /**
+         * Imports an existing private signing key into non-exportable KMS custody (`signing-keys/_*`) for seamless key custody migration.  Strictly SuperAdmin-only (`owner == \"admin\"` IAM predicate via `cloud.Super`, requiring an authenticated access token holder): customer org admins and non-SuperAdmin members are refused with HTTP 403. Private material is decrypted in-memory when encrypted (for example an encrypted Tauri minisign key), sealed immediately under a per-key AES-256-GCM DEK with AAD binding, and zeroized before returning.  Write-only: the response returns ONLY public key metadata (`key_id`, `key_version`, `algorithm`, `public_key`, `fingerprint`, `allowed_callers`) and NEVER returns private key bytes. Any `/v1/kms/secrets` read, write, or delete targeting `signing-keys/_*` remains refused with HTTP 403.
+         * @summary Imports an existing private signing key into non-exportable KMS custody (`signing-keys/_*`) for seamless key custody migration.
+         * @param {KmsApiPostKmsKeysImportRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKmsKeysImport(requestParameters: KmsApiPostKmsKeysImportRequest, options?: RawAxiosRequestConfig): AxiosPromise<KmsKmsKeyMetadata> {
+            return localVarFp.postKmsKeysImport(requestParameters.kmsKmsImportKeyIn, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Stores or replaces one secret in your org.  Upserts one secret under the caller\'s own org. The value is sealed before it is written — a fresh per-secret data key, itself wrapped by the master key — so plaintext never reaches disk. The receipt confirms the name and environment that were written and does not echo the value.  `env` is REQUIRED on a write and has no default, which is the rule most easily got wrong here: reads and deletes still fall back to the default environment for older callers, but a write must not, because the environment is part of the storage key. A silently defaulted write lands in a bucket the readers that resolve project, environment and path never look in, and the stale value keeps being served — so the write fails loudly instead.  `name` is required, `path` is an optional subpath beneath the org root, and the org is taken from the validated claim rather than the body. A `path` that starts with `/orgs/` is refused with a 400 that names where it would have landed: the root is already `/orgs/<org>`, so `/orgs/hanzo` written in org admin is stored at `/orgs/admin/orgs/hanzo`, which no reader of org hanzo looks in. The org is chosen with the credential (the CLI\'s `--as`).  Opens only for SuperAdmin holding an access token, audited, or for a holder a declared WRITE grant covers at this exact path, key and environment. Org admin confers nothing here. Fail-closed admission, in order: a validated member, well-formed org, master key present, well-formed input, then the grant — 401/403, 400, 503, 400 and 403, all decided before any record is touched.  A value this deployment seals on the org\'s behalf — an MCP server\'s credential, a wallet\'s signing key, a delivery provider\'s token — is written by the app that holds it, through that app\'s own operation, and is never replaced here for membership or org admin, whatever the grant declaration says about enforcement.
          * @summary Stores or replaces one secret in your org.
          * @param {KmsApiPostKmsSecretsRequest} requestParameters Request parameters.
@@ -504,6 +748,26 @@ export const KmsApiFactory = function (configuration?: Configuration, basePath?:
          */
         postKmsSecrets(requestParameters: KmsApiPostKmsSecretsRequest, options?: RawAxiosRequestConfig): AxiosPromise<KmsKmsStored> {
             return localVarFp.postKmsSecrets(requestParameters.kmsKmsPut, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Signs an attestation-bound artifact digest using a non-exportable signing key in your org.  Private signing keys never leave KMS: CI and release services submit immutable artifact and provenance digests (`artifact_sha256`, `repo_id`, `commit_sha`, `provenance_digest`) with a short-lived authenticated IAM/OIDC workload token, and receive an immutable SignReceipt after policy and tamper-evident audit enforcement pass.  Admission is strictly fail-closed: the caller must be a SuperAdmin holding an access token, hold a declared `sign` grant for `/signing-keys/<key_ref>@signing`, or be explicitly listed in the key\'s `allowed_callers` policy. Every allowed and denied signing attempt is appended to the audit trail before any signature leaves the process.
+         * @summary Signs an attestation-bound artifact digest using a non-exportable signing key in your org.
+         * @param {KmsApiPostKmsSignRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKmsSign(requestParameters: KmsApiPostKmsSignRequest, options?: RawAxiosRequestConfig): AxiosPromise<KmsKmsSignReceipt> {
+            return localVarFp.postKmsSign(requestParameters.kmsKmsSignIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Verifies an artifact signature against a non-exportable key\'s public half in your org with zero private key access.  Publish and verification stages call this endpoint to confirm that a signed artifact digest and attestation bindings match the org\'s public key before publishing artifacts.
+         * @summary Verifies an artifact signature against a non-exportable key\'s public half in your org with zero private key access.
+         * @param {KmsApiPostKmsVerifyRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKmsVerify(requestParameters: KmsApiPostKmsVerifyRequest, options?: RawAxiosRequestConfig): AxiosPromise<KmsKmsVerifyOut> {
+            return localVarFp.postKmsVerify(requestParameters.kmsKmsVerifyIn, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -527,6 +791,20 @@ export interface KmsApiDeleteKmsSecretsByWildcard1Request {
      * @memberof KmsApiDeleteKmsSecretsByWildcard1
      */
     readonly env?: string
+}
+
+/**
+ * Request parameters for getKmsKeysByKeyrefPublic operation in KmsApi.
+ * @export
+ * @interface KmsApiGetKmsKeysByKeyrefPublicRequest
+ */
+export interface KmsApiGetKmsKeysByKeyrefPublicRequest {
+    /**
+     * KeyRef is the non-exportable signing key identifier in the caller\&#39;s org.
+     * @type {string}
+     * @memberof KmsApiGetKmsKeysByKeyrefPublic
+     */
+    readonly keyRef: string
 }
 
 /**
@@ -600,6 +878,20 @@ export interface KmsApiPostKmsAuthLoginRequest {
 }
 
 /**
+ * Request parameters for postKmsKeysImport operation in KmsApi.
+ * @export
+ * @interface KmsApiPostKmsKeysImportRequest
+ */
+export interface KmsApiPostKmsKeysImportRequest {
+    /**
+     * 
+     * @type {KmsKmsImportKeyIn}
+     * @memberof KmsApiPostKmsKeysImport
+     */
+    readonly kmsKmsImportKeyIn: KmsKmsImportKeyIn
+}
+
+/**
  * Request parameters for postKmsSecrets operation in KmsApi.
  * @export
  * @interface KmsApiPostKmsSecretsRequest
@@ -611,6 +903,34 @@ export interface KmsApiPostKmsSecretsRequest {
      * @memberof KmsApiPostKmsSecrets
      */
     readonly kmsKmsPut: KmsKmsPut
+}
+
+/**
+ * Request parameters for postKmsSign operation in KmsApi.
+ * @export
+ * @interface KmsApiPostKmsSignRequest
+ */
+export interface KmsApiPostKmsSignRequest {
+    /**
+     * 
+     * @type {KmsKmsSignIn}
+     * @memberof KmsApiPostKmsSign
+     */
+    readonly kmsKmsSignIn: KmsKmsSignIn
+}
+
+/**
+ * Request parameters for postKmsVerify operation in KmsApi.
+ * @export
+ * @interface KmsApiPostKmsVerifyRequest
+ */
+export interface KmsApiPostKmsVerifyRequest {
+    /**
+     * 
+     * @type {KmsKmsVerifyIn}
+     * @memberof KmsApiPostKmsVerify
+     */
+    readonly kmsKmsVerifyIn: KmsKmsVerifyIn
 }
 
 /**
@@ -655,6 +975,18 @@ export class KmsApi extends BaseAPI {
     }
 
     /**
+     * Returns the public key, algorithm, and version for a non-exportable signing key in your org.  Zero private key material is touched or returned. Publish and verification pipelines fetch the public half here to verify release signatures offline.
+     * @summary Returns the public key, algorithm, and version for a non-exportable signing key in your org.
+     * @param {KmsApiGetKmsKeysByKeyrefPublicRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KmsApi
+     */
+    public getKmsKeysByKeyrefPublic(requestParameters: KmsApiGetKmsKeysByKeyrefPublicRequest, options?: RawAxiosRequestConfig) {
+        return KmsApiFp(this.configuration).getKmsKeysByKeyrefPublic(requestParameters.keyRef, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Lists the secrets your org holds, without their values.  Returns the METADATA of the caller\'s own secrets: each one\'s name, path, environment and sealing scheme. No value and no ciphertext is included — this operation exists to enumerate what is held, and reading a value is a separate, per-secret call.  Scoped to the caller\'s own org and nothing else, structurally: there is no org in the path, the store root is derived from the validated org claim, and a caller therefore has no way to name another tenant\'s namespace. `path` narrows to a subpath and `env` selects the environment; both are also accepted under the operator\'s spellings, `secretPath` and `environment`. An omitted `env` means every environment and an omitted `path` means the whole org, because a default here reported a populated store as empty.  Who sees what: a SuperAdmin holding an access token (audited) sees every name, and so does an admin of the org holding their own access token, outside the brand and platform orgs, whose stores are the platform\'s. Any other caller sees only the names a declared grant lets it read or write, and is refused with a 403 when none of its grants lies inside the subtree asked about. Membership alone shows nothing.  Admission is fail-closed and in order: a validated member, an org that is a DNS-1123 label, a store holding a master key, well-formed input, then who may list — 403, 400, 503, 400 and 403 respectively, all decided before any record is touched.
      * @summary Lists the secrets your org holds, without their values.
      * @param {KmsApiGetKmsSecretsRequest} requestParameters Request parameters.
@@ -691,6 +1023,18 @@ export class KmsApi extends BaseAPI {
     }
 
     /**
+     * Imports an existing private signing key into non-exportable KMS custody (`signing-keys/_*`) for seamless key custody migration.  Strictly SuperAdmin-only (`owner == \"admin\"` IAM predicate via `cloud.Super`, requiring an authenticated access token holder): customer org admins and non-SuperAdmin members are refused with HTTP 403. Private material is decrypted in-memory when encrypted (for example an encrypted Tauri minisign key), sealed immediately under a per-key AES-256-GCM DEK with AAD binding, and zeroized before returning.  Write-only: the response returns ONLY public key metadata (`key_id`, `key_version`, `algorithm`, `public_key`, `fingerprint`, `allowed_callers`) and NEVER returns private key bytes. Any `/v1/kms/secrets` read, write, or delete targeting `signing-keys/_*` remains refused with HTTP 403.
+     * @summary Imports an existing private signing key into non-exportable KMS custody (`signing-keys/_*`) for seamless key custody migration.
+     * @param {KmsApiPostKmsKeysImportRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KmsApi
+     */
+    public postKmsKeysImport(requestParameters: KmsApiPostKmsKeysImportRequest, options?: RawAxiosRequestConfig) {
+        return KmsApiFp(this.configuration).postKmsKeysImport(requestParameters.kmsKmsImportKeyIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Stores or replaces one secret in your org.  Upserts one secret under the caller\'s own org. The value is sealed before it is written — a fresh per-secret data key, itself wrapped by the master key — so plaintext never reaches disk. The receipt confirms the name and environment that were written and does not echo the value.  `env` is REQUIRED on a write and has no default, which is the rule most easily got wrong here: reads and deletes still fall back to the default environment for older callers, but a write must not, because the environment is part of the storage key. A silently defaulted write lands in a bucket the readers that resolve project, environment and path never look in, and the stale value keeps being served — so the write fails loudly instead.  `name` is required, `path` is an optional subpath beneath the org root, and the org is taken from the validated claim rather than the body. A `path` that starts with `/orgs/` is refused with a 400 that names where it would have landed: the root is already `/orgs/<org>`, so `/orgs/hanzo` written in org admin is stored at `/orgs/admin/orgs/hanzo`, which no reader of org hanzo looks in. The org is chosen with the credential (the CLI\'s `--as`).  Opens only for SuperAdmin holding an access token, audited, or for a holder a declared WRITE grant covers at this exact path, key and environment. Org admin confers nothing here. Fail-closed admission, in order: a validated member, well-formed org, master key present, well-formed input, then the grant — 401/403, 400, 503, 400 and 403, all decided before any record is touched.  A value this deployment seals on the org\'s behalf — an MCP server\'s credential, a wallet\'s signing key, a delivery provider\'s token — is written by the app that holds it, through that app\'s own operation, and is never replaced here for membership or org admin, whatever the grant declaration says about enforcement.
      * @summary Stores or replaces one secret in your org.
      * @param {KmsApiPostKmsSecretsRequest} requestParameters Request parameters.
@@ -700,6 +1044,30 @@ export class KmsApi extends BaseAPI {
      */
     public postKmsSecrets(requestParameters: KmsApiPostKmsSecretsRequest, options?: RawAxiosRequestConfig) {
         return KmsApiFp(this.configuration).postKmsSecrets(requestParameters.kmsKmsPut, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Signs an attestation-bound artifact digest using a non-exportable signing key in your org.  Private signing keys never leave KMS: CI and release services submit immutable artifact and provenance digests (`artifact_sha256`, `repo_id`, `commit_sha`, `provenance_digest`) with a short-lived authenticated IAM/OIDC workload token, and receive an immutable SignReceipt after policy and tamper-evident audit enforcement pass.  Admission is strictly fail-closed: the caller must be a SuperAdmin holding an access token, hold a declared `sign` grant for `/signing-keys/<key_ref>@signing`, or be explicitly listed in the key\'s `allowed_callers` policy. Every allowed and denied signing attempt is appended to the audit trail before any signature leaves the process.
+     * @summary Signs an attestation-bound artifact digest using a non-exportable signing key in your org.
+     * @param {KmsApiPostKmsSignRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KmsApi
+     */
+    public postKmsSign(requestParameters: KmsApiPostKmsSignRequest, options?: RawAxiosRequestConfig) {
+        return KmsApiFp(this.configuration).postKmsSign(requestParameters.kmsKmsSignIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Verifies an artifact signature against a non-exportable key\'s public half in your org with zero private key access.  Publish and verification stages call this endpoint to confirm that a signed artifact digest and attestation bindings match the org\'s public key before publishing artifacts.
+     * @summary Verifies an artifact signature against a non-exportable key\'s public half in your org with zero private key access.
+     * @param {KmsApiPostKmsVerifyRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KmsApi
+     */
+    public postKmsVerify(requestParameters: KmsApiPostKmsVerifyRequest, options?: RawAxiosRequestConfig) {
+        return KmsApiFp(this.configuration).postKmsVerify(requestParameters.kmsKmsVerifyIn, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

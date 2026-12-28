@@ -48,11 +48,23 @@ export interface AutoAutomationRun {
      */
     'id'?: string;
     /**
+     * Mode is the execution mode the run used: plan or build.
+     * @type {string}
+     * @memberof AutoAutomationRun
+     */
+    'mode'?: string;
+    /**
      * Outputs are the Library items the run made: its answer, kept as a document. Never null.
      * @type {Array<string>}
      * @memberof AutoAutomationRun
      */
     'outputs'?: Array<string>;
+    /**
+     * PlanOnly is true when the run only proposed changes and executed none.
+     * @type {boolean}
+     * @memberof AutoAutomationRun
+     */
+    'planOnly'?: boolean;
     /**
      * Posts are where it went: one per account, its link or the platform\'s reason it did not go. Never null.
      * @type {Array<AutoPostResult>}

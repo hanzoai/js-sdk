@@ -13,6 +13,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { FlowFlowObject } from './flow-flow-object';
 
 /**
  * 
@@ -21,17 +24,83 @@
  */
 export interface FlowFlowRun {
     /**
-     * Input is the run\'s chat input value, handed to the graph\'s input node.
+     * Action names the exact authorized action when consuming a server approval.
+     * @type {string}
+     * @memberof FlowFlowRun
+     */
+    'action'?: string;
+    /**
+     * Approval is an alias for ApprovalID.
+     * @type {string}
+     * @memberof FlowFlowRun
+     */
+    'approval'?: string;
+    /**
+     * ApprovalID is the server-issued approval id to atomically consume before execution.
+     * @type {string}
+     * @memberof FlowFlowRun
+     */
+    'approval_id'?: string;
+    /**
+     * Flow is the id of the flow to run.
+     * @type {string}
+     * @memberof FlowFlowRun
+     */
+    'flow'?: string;
+    /**
+     * FlowIdempotencyKey optionally carries the flow-step idempotency key for reconciliation.
+     * @type {string}
+     * @memberof FlowFlowRun
+     */
+    'flow_idempotency_key'?: string;
+    /**
+     * IdempotencyKey optionally carries the stage-level idempotency key for reconciliation.
+     * @type {string}
+     * @memberof FlowFlowRun
+     */
+    'idempotency_key'?: string;
+    /**
+     * Input is the run\'s input value, handed to the graph\'s trigger node.
      * @type {string}
      * @memberof FlowFlowRun
      */
     'input'?: string;
     /**
-     * Session groups runs into one conversation; the product mints one when absent and returns it in the response.
+     * Object identifies the target record bound to the server approval.
+     * @type {FlowFlowObject}
+     * @memberof FlowFlowRun
+     */
+    'object'?: FlowFlowObject;
+    /**
+     * OpportunityID optionally links this run to a CRM opportunity for durable reconciliation.
+     * @type {string}
+     * @memberof FlowFlowRun
+     */
+    'opportunity_id'?: string;
+    /**
+     * OrgID optionally echoes the caller\'s org; tenant comes strictly from the validated principal and a mismatch is refused with 403.
+     * @type {string}
+     * @memberof FlowFlowRun
+     */
+    'org_id'?: string;
+    /**
+     * PersonID optionally links this run to a CRM person.
+     * @type {string}
+     * @memberof FlowFlowRun
+     */
+    'person_id'?: string;
+    /**
+     * Session groups runs into one conversation; one is minted when absent and returned in the response.
      * @type {string}
      * @memberof FlowFlowRun
      */
     'session'?: string;
+    /**
+     * Stage names the durable flow stage; at most one active or completed run is permitted per (org, flow, stage).
+     * @type {string}
+     * @memberof FlowFlowRun
+     */
+    'stage'?: string;
     /**
      * 
      * @type {any}
@@ -39,7 +108,7 @@ export interface FlowFlowRun {
      */
     'tweaks'?: any;
     /**
-     * Workflow is the UUID of the workflow to run.
+     * Workflow is an alias for Flow.
      * @type {string}
      * @memberof FlowFlowRun
      */

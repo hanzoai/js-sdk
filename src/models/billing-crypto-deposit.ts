@@ -45,6 +45,18 @@ export interface BillingCryptoDeposit {
      */
     'confirmations'?: number;
     /**
+     * Contract is the exact watched token contract/mint this intent accepts.
+     * @type {string}
+     * @memberof BillingCryptoDeposit
+     */
+    'contract'?: string;
+    /**
+     * CreatedAt is when the deposit intent was created (RFC3339).
+     * @type {string}
+     * @memberof BillingCryptoDeposit
+     */
+    'createdAt'?: string;
+    /**
      * CreditedCents is what the transfer this intent confirmed credited, in USD cents, once it succeeded. A later transfer to the same address is credited too, and shows in the balance rather than here.
      * @type {number}
      * @memberof BillingCryptoDeposit
@@ -56,6 +68,12 @@ export interface BillingCryptoDeposit {
      * @memberof BillingCryptoDeposit
      */
     'depositAddress'?: string;
+    /**
+     * ExpectedAmount is the quoted coin amount in whole units required to net AmountCents after SpreadBps.
+     * @type {string}
+     * @memberof BillingCryptoDeposit
+     */
+    'expectedAmount'?: string;
     /**
      * ExpiresAt is when this address stops being handed out again (RFC3339). A transfer that arrives after it is still credited.
      * @type {string}
@@ -81,6 +99,12 @@ export interface BillingCryptoDeposit {
      */
     'instructions'?: string;
     /**
+     * 
+     * @type {number}
+     * @memberof BillingCryptoDeposit
+     */
+    'logIndex'?: number;
+    /**
      * MinimumCents is the smallest deposit, in USD cents, that credits anything; less credits nothing. Absent when nothing is watching this asset now, and then nothing sent to it is credited.
      * @type {number}
      * @memberof BillingCryptoDeposit
@@ -99,6 +123,24 @@ export interface BillingCryptoDeposit {
      */
     'requiredConfirmations'?: number;
     /**
+     * SettlementState tracks progression: pending -> confirming -> credited -> swept (or expired).
+     * @type {string}
+     * @memberof BillingCryptoDeposit
+     */
+    'settlementState'?: string;
+    /**
+     * SpotRate is the live USD spot bid price quoted at deposit creation (8 decimal places).
+     * @type {string}
+     * @memberof BillingCryptoDeposit
+     */
+    'spotRate'?: string;
+    /**
+     * SpreadBps is the conversion spread in basis points applied to non-stablecoin deposits (100 = 1.0%).
+     * @type {number}
+     * @memberof BillingCryptoDeposit
+     */
+    'spreadBps'?: number;
+    /**
      * Status is pending until a transfer to the address is seen, confirming while the chain buries it, and succeeded once it is credited as cash in the payer\'s balance (GET /v1/billing/balance, cash).
      * @type {string}
      * @memberof BillingCryptoDeposit
@@ -111,10 +153,22 @@ export interface BillingCryptoDeposit {
      */
     'subscriptionId'?: string;
     /**
+     * SweptTxHash records the treasury sweep transaction hash once swept.
+     * @type {string}
+     * @memberof BillingCryptoDeposit
+     */
+    'sweptTxHash'?: string;
+    /**
      * Token is the asset to send; this intent credits that token alone.
      * @type {string}
      * @memberof BillingCryptoDeposit
      */
     'token'?: string;
+    /**
+     * TxHash and LogIndex identify the on-chain transfer event being confirmed or credited.
+     * @type {string}
+     * @memberof BillingCryptoDeposit
+     */
+    'txHash'?: string;
 }
 

@@ -27,11 +27,23 @@ export interface MarketingMailIn {
      */
     'body'?: string;
     /**
+     * InReplyTo is the Message-ID of the mail this one answers, `<id@host>`; the mail leaves in its thread, with In-Reply-To and References.
+     * @type {string}
+     * @memberof MarketingMailIn
+     */
+    'in_reply_to'?: string;
+    /**
      * Person is the CRM person the mail is written to. Empty, the mail goes on the timeline of the person the org holds for the address, if any.
      * @type {string}
      * @memberof MarketingMailIn
      */
     'person'?: string;
+    /**
+     * References are the Message-IDs before it in the thread, separated by spaces.
+     * @type {string}
+     * @memberof MarketingMailIn
+     */
+    'references'?: string;
     /**
      * Subject is the subject line, at most 200 characters on one line.
      * @type {string}

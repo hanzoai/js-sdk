@@ -48,11 +48,17 @@ import type { ProjectProjectsDomainsBind } from '../models';
 // @ts-ignore
 import type { ProjectProjectsFork } from '../models';
 // @ts-ignore
+import type { ProjectProjectsMove } from '../models';
+// @ts-ignore
+import type { ProjectProjectsMoved } from '../models';
+// @ts-ignore
 import type { ProjectProjectsObjects } from '../models';
 // @ts-ignore
 import type { ProjectProjectsProject } from '../models';
 // @ts-ignore
 import type { ProjectProjectsPublish } from '../models';
+// @ts-ignore
+import type { ProjectProjectsPurgeIn } from '../models';
 // @ts-ignore
 import type { ProjectProjectsRelease } from '../models';
 // @ts-ignore
@@ -606,7 +612,7 @@ export const ProjectApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * Returns the client-side pixels the SITE has connected (GA4, Google Ads, LinkedIn, Meta, Pinterest, Reddit, TikTok, X) with their NON-SECRET ids, so the hosted tag injects them first-party and stamps each browser event with the same event_id the server-side Conversions API uses — deduping the two. Resolved per site: by the publishable key on ?key= when it names a project, else by the request host, so hanzo.ai and hanzo.chat carry different tags under one org. WITHOUT a resolvable site it answers an empty set at 200 — a page never breaks on its tag config. `audience` says who is asking — `bot` (automation, a crawler, or a cloud provider\'s published address), `internal` (a member of the site\'s org, by the IAM bearer the page sends, or an address in the project\'s internal networks) or `person` — and the set answers for it: nothing for a bot, Google Analytics alone for the team. A site that reports to several Meta pixels names each (comma separated on the project\'s `meta`), and each is a tag of its own. `consent` is the visitor\'s rule for the third-party tags, decided per request from the country and US state Cloudflare attests: `eu` (the EU, the EEA, the UK and Switzerland, and any visitor no edge placed: before a choice Google Analytics runs cookieless under Consent Mode denied, Meta is held revoked, nothing else loads), `us_privacy` (a US state with a privacy law, or a US visitor with no attested state: everything runs, the visitor opts out of sale or sharing) or `global` (everywhere else: everything runs, with a notice); `defaults` is the categories granted before a choice, `refused` says the request carried Global Privacy Control or Do Not Track (no third party loads, in any region), and a choice\'s grants count when stored under a version from `floor` to `version`. The tag set is the same under every rule; the page gates it. The answer is per visitor and never cached by a shared cache. The site\'s own first-party stream is not governed by it.
+         * Returns the client-side pixels the SITE has connected (GA4, Google Ads, LinkedIn, Meta, OpenAI, Pinterest, Reddit, TikTok, X) with their NON-SECRET ids, so the hosted tag injects them first-party and stamps each browser event with the same event_id the server-side Conversions API uses — deduping the two. Resolved per site: by the publishable key on ?key= when it names a project, else by the request host, so hanzo.ai and hanzo.chat carry different tags under one org. WITHOUT a resolvable site it answers an empty set at 200 — a page never breaks on its tag config. `audience` says who is asking — `bot` (automation, a crawler, or a cloud provider\'s published address), `internal` (a member of the site\'s org, by the IAM bearer the page sends, or an address in the project\'s internal networks) or `person` — and the set answers for it: nothing for a bot, Google Analytics alone for the team. A site that reports to several Meta pixels names each (comma separated on the project\'s `meta`), and each is a tag of its own. `consent` is the visitor\'s rule for the third-party tags, decided per request from the country and US state Cloudflare attests: `eu` (the EU, the EEA, the UK and Switzerland, and any visitor no edge placed: before a choice Google Analytics runs cookieless under Consent Mode denied, Meta is held revoked, nothing else loads), `us_privacy` (a US state with a privacy law, or a US visitor with no attested state: everything runs, the visitor opts out of sale or sharing) or `global` (everywhere else: everything runs, with a notice); `defaults` is the categories granted before a choice, `refused` says the request carried Global Privacy Control or Do Not Track (no third party loads, in any region), and a choice\'s grants count when stored under a version from `floor` to `version`. The tag set is the same under every rule; the page gates it. The answer is per visitor and never cached by a shared cache. The site\'s own first-party stream is not governed by it.
          * @summary The site\'s browser tag set for the hosted tag — which pixels to inject, by publishable key
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -944,6 +950,50 @@ export const ProjectApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Takes a project from another org into yours, with its key and its event history.  The key does not change, so the site tag already on the page keeps working and its next event lands in your org. Events the site sent before the move are copied into your org\'s history under the same project; the originals stay in the org the project left. The copy only adds, so calling again copies whatever has arrived since and nothing twice. If the copy fails after the project moved the answer is 502 and the project is already yours: call again to finish.  You must be an admin of both orgs, asked of IAM now, with both in the organisations your sign-in carries, and acting as yourself rather than as an operator. Anything less is one refusal that says nothing about which. A project that has been published (releases, deployments, a live site or a custom domain) answers 409: its files stay under its old org\'s prefix, and that does not move. So does a slug your org already holds.
+         * @summary Takes a project from another org into yours, with its key and its event history.
+         * @param {string} slug Slug is the project to move, from the path: the slug it holds in the org it is leaving, and keeps in the one it joins.
+         * @param {ProjectProjectsMove} projectProjectsMove 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProjectBySlugMove: async (slug: string, projectProjectsMove: ProjectProjectsMove, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'slug' is not null or undefined
+            assertParamExists('postProjectBySlugMove', 'slug', slug)
+            // verify required parameter 'projectProjectsMove' is not null or undefined
+            assertParamExists('postProjectBySlugMove', 'projectProjectsMove', projectProjectsMove)
+            const localVarPath = `/v1/project/{slug}/move`
+                .replace(`{${"slug"}}`, encodeURIComponent(String(slug)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(projectProjectsMove, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Promotes a build output into a new release AND goes live with it — create+activate in one call, which is the 99% path.  It is exactly the two halves in sequence with no extra semantics, so the staged flow and the one-shot flow can never drift apart: `source` is promoted under the same org-relative rule and the same guards CreateRelease applies, then the site\'s pointer is flipped to it, the public host is claimed and the edge is purged. Idempotent on unchanged bytes — same manifest, same release id, no copy, and so nothing more stored. Free, behind the same storage gate.  Scope: a validated principal is required (401 without one) and the site is resolved within that principal\'s org, so another tenant\'s slug is a 404.
          * @summary Promotes a build output into a new release AND goes live with it — create+activate in one call, which is the 99% path.
          * @param {string} slug Slug is the site to publish, from the path.
@@ -988,15 +1038,18 @@ export const ProjectApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * Flushes the site\'s edge cache without redeploying anything.  It invalidates the edge cache-tag `site-<namespace>-<slug>` and stamps `lastPurgeAt` (unix seconds), and it NEVER writes or deletes the S3 origin — the live build keeps serving; only stale copies held at the edge drop, so the next request re-fetches the current artifact from origin. Idempotent, and an edge that is unconfigured or failing is not fatal: `lastPurgeAt` is still stamped and the answer is still the updated project.  Scope: a validated principal is required (401 without one) and the project is resolved within that principal\'s org, so another tenant\'s slug is a 404.
+         * Flushes the site\'s edge cache without redeploying anything.  When `paths` is omitted, it invalidates the edge cache-tag `site-<namespace>-<slug>` and purges the project\'s mutable entrypoint URLs (`/`, `/index.html`, `/404.html`, `/config.json`) on `liveUrl` and all verified custom domains. When `paths` is provided, it invalidates only those exact canonical route URLs on `liveUrl` and all verified custom domains without purging the whole site cache-tag. In both modes it stamps `lastPurgeAt` (unix seconds) and sets `edgePurged` to report whether the edge actually accepted the invalidation. It NEVER writes or deletes the S3 origin — the live build keeps serving; only stale copies held at the edge drop, so the next request re-fetches the current artifact from origin. Idempotent, and an edge that is unconfigured or failing is not fatal: `lastPurgeAt` is still stamped, `edgePurged` reports false, and the answer is still the updated project.  Scope: a validated principal is required (401 without one) and the project is resolved within that principal\'s org, so another tenant\'s slug is a 404.
          * @summary Flushes the site\'s edge cache without redeploying anything.
-         * @param {string} slug Slug is the project to act on, from the path. It is unique within the caller\&#39;s org and nowhere else, so another tenant\&#39;s slug is a 404.
+         * @param {string} slug Slug is the project\&#39;s org-unique handle, from the path.
+         * @param {ProjectProjectsPurgeIn} projectProjectsPurgeIn 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        postProjectBySlugPurge: async (slug: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        postProjectBySlugPurge: async (slug: string, projectProjectsPurgeIn: ProjectProjectsPurgeIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'slug' is not null or undefined
             assertParamExists('postProjectBySlugPurge', 'slug', slug)
+            // verify required parameter 'projectProjectsPurgeIn' is not null or undefined
+            assertParamExists('postProjectBySlugPurge', 'projectProjectsPurgeIn', projectProjectsPurgeIn)
             const localVarPath = `/v1/project/{slug}/purge`
                 .replace(`{${"slug"}}`, encodeURIComponent(String(slug)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -1016,9 +1069,12 @@ export const ProjectApiAxiosParamCreator = function (configuration?: Configurati
 
 
     
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(projectProjectsPurgeIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1462,7 +1518,7 @@ export const ProjectApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns the client-side pixels the SITE has connected (GA4, Google Ads, LinkedIn, Meta, Pinterest, Reddit, TikTok, X) with their NON-SECRET ids, so the hosted tag injects them first-party and stamps each browser event with the same event_id the server-side Conversions API uses — deduping the two. Resolved per site: by the publishable key on ?key= when it names a project, else by the request host, so hanzo.ai and hanzo.chat carry different tags under one org. WITHOUT a resolvable site it answers an empty set at 200 — a page never breaks on its tag config. `audience` says who is asking — `bot` (automation, a crawler, or a cloud provider\'s published address), `internal` (a member of the site\'s org, by the IAM bearer the page sends, or an address in the project\'s internal networks) or `person` — and the set answers for it: nothing for a bot, Google Analytics alone for the team. A site that reports to several Meta pixels names each (comma separated on the project\'s `meta`), and each is a tag of its own. `consent` is the visitor\'s rule for the third-party tags, decided per request from the country and US state Cloudflare attests: `eu` (the EU, the EEA, the UK and Switzerland, and any visitor no edge placed: before a choice Google Analytics runs cookieless under Consent Mode denied, Meta is held revoked, nothing else loads), `us_privacy` (a US state with a privacy law, or a US visitor with no attested state: everything runs, the visitor opts out of sale or sharing) or `global` (everywhere else: everything runs, with a notice); `defaults` is the categories granted before a choice, `refused` says the request carried Global Privacy Control or Do Not Track (no third party loads, in any region), and a choice\'s grants count when stored under a version from `floor` to `version`. The tag set is the same under every rule; the page gates it. The answer is per visitor and never cached by a shared cache. The site\'s own first-party stream is not governed by it.
+         * Returns the client-side pixels the SITE has connected (GA4, Google Ads, LinkedIn, Meta, OpenAI, Pinterest, Reddit, TikTok, X) with their NON-SECRET ids, so the hosted tag injects them first-party and stamps each browser event with the same event_id the server-side Conversions API uses — deduping the two. Resolved per site: by the publishable key on ?key= when it names a project, else by the request host, so hanzo.ai and hanzo.chat carry different tags under one org. WITHOUT a resolvable site it answers an empty set at 200 — a page never breaks on its tag config. `audience` says who is asking — `bot` (automation, a crawler, or a cloud provider\'s published address), `internal` (a member of the site\'s org, by the IAM bearer the page sends, or an address in the project\'s internal networks) or `person` — and the set answers for it: nothing for a bot, Google Analytics alone for the team. A site that reports to several Meta pixels names each (comma separated on the project\'s `meta`), and each is a tag of its own. `consent` is the visitor\'s rule for the third-party tags, decided per request from the country and US state Cloudflare attests: `eu` (the EU, the EEA, the UK and Switzerland, and any visitor no edge placed: before a choice Google Analytics runs cookieless under Consent Mode denied, Meta is held revoked, nothing else loads), `us_privacy` (a US state with a privacy law, or a US visitor with no attested state: everything runs, the visitor opts out of sale or sharing) or `global` (everywhere else: everything runs, with a notice); `defaults` is the categories granted before a choice, `refused` says the request carried Global Privacy Control or Do Not Track (no third party loads, in any region), and a choice\'s grants count when stored under a version from `floor` to `version`. The tag set is the same under every rule; the page gates it. The answer is per visitor and never cached by a shared cache. The site\'s own first-party stream is not governed by it.
          * @summary The site\'s browser tag set for the hosted tag — which pixels to inject, by publishable key
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1572,6 +1628,20 @@ export const ProjectApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Takes a project from another org into yours, with its key and its event history.  The key does not change, so the site tag already on the page keeps working and its next event lands in your org. Events the site sent before the move are copied into your org\'s history under the same project; the originals stay in the org the project left. The copy only adds, so calling again copies whatever has arrived since and nothing twice. If the copy fails after the project moved the answer is 502 and the project is already yours: call again to finish.  You must be an admin of both orgs, asked of IAM now, with both in the organisations your sign-in carries, and acting as yourself rather than as an operator. Anything less is one refusal that says nothing about which. A project that has been published (releases, deployments, a live site or a custom domain) answers 409: its files stay under its old org\'s prefix, and that does not move. So does a slug your org already holds.
+         * @summary Takes a project from another org into yours, with its key and its event history.
+         * @param {string} slug Slug is the project to move, from the path: the slug it holds in the org it is leaving, and keeps in the one it joins.
+         * @param {ProjectProjectsMove} projectProjectsMove 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProjectBySlugMove(slug: string, projectProjectsMove: ProjectProjectsMove, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectProjectsMoved>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProjectBySlugMove(slug, projectProjectsMove, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectApi.postProjectBySlugMove']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Promotes a build output into a new release AND goes live with it — create+activate in one call, which is the 99% path.  It is exactly the two halves in sequence with no extra semantics, so the staged flow and the one-shot flow can never drift apart: `source` is promoted under the same org-relative rule and the same guards CreateRelease applies, then the site\'s pointer is flipped to it, the public host is claimed and the edge is purged. Idempotent on unchanged bytes — same manifest, same release id, no copy, and so nothing more stored. Free, behind the same storage gate.  Scope: a validated principal is required (401 without one) and the site is resolved within that principal\'s org, so another tenant\'s slug is a 404.
          * @summary Promotes a build output into a new release AND goes live with it — create+activate in one call, which is the 99% path.
          * @param {string} slug Slug is the site to publish, from the path.
@@ -1586,14 +1656,15 @@ export const ProjectApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Flushes the site\'s edge cache without redeploying anything.  It invalidates the edge cache-tag `site-<namespace>-<slug>` and stamps `lastPurgeAt` (unix seconds), and it NEVER writes or deletes the S3 origin — the live build keeps serving; only stale copies held at the edge drop, so the next request re-fetches the current artifact from origin. Idempotent, and an edge that is unconfigured or failing is not fatal: `lastPurgeAt` is still stamped and the answer is still the updated project.  Scope: a validated principal is required (401 without one) and the project is resolved within that principal\'s org, so another tenant\'s slug is a 404.
+         * Flushes the site\'s edge cache without redeploying anything.  When `paths` is omitted, it invalidates the edge cache-tag `site-<namespace>-<slug>` and purges the project\'s mutable entrypoint URLs (`/`, `/index.html`, `/404.html`, `/config.json`) on `liveUrl` and all verified custom domains. When `paths` is provided, it invalidates only those exact canonical route URLs on `liveUrl` and all verified custom domains without purging the whole site cache-tag. In both modes it stamps `lastPurgeAt` (unix seconds) and sets `edgePurged` to report whether the edge actually accepted the invalidation. It NEVER writes or deletes the S3 origin — the live build keeps serving; only stale copies held at the edge drop, so the next request re-fetches the current artifact from origin. Idempotent, and an edge that is unconfigured or failing is not fatal: `lastPurgeAt` is still stamped, `edgePurged` reports false, and the answer is still the updated project.  Scope: a validated principal is required (401 without one) and the project is resolved within that principal\'s org, so another tenant\'s slug is a 404.
          * @summary Flushes the site\'s edge cache without redeploying anything.
-         * @param {string} slug Slug is the project to act on, from the path. It is unique within the caller\&#39;s org and nowhere else, so another tenant\&#39;s slug is a 404.
+         * @param {string} slug Slug is the project\&#39;s org-unique handle, from the path.
+         * @param {ProjectProjectsPurgeIn} projectProjectsPurgeIn 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async postProjectBySlugPurge(slug: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectProjectsProject>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.postProjectBySlugPurge(slug, options);
+        async postProjectBySlugPurge(slug: string, projectProjectsPurgeIn: ProjectProjectsPurgeIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectProjectsProject>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProjectBySlugPurge(slug, projectProjectsPurgeIn, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ProjectApi.postProjectBySlugPurge']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -1826,7 +1897,7 @@ export const ProjectApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getProjectSitesBySlug(requestParameters.slug, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns the client-side pixels the SITE has connected (GA4, Google Ads, LinkedIn, Meta, Pinterest, Reddit, TikTok, X) with their NON-SECRET ids, so the hosted tag injects them first-party and stamps each browser event with the same event_id the server-side Conversions API uses — deduping the two. Resolved per site: by the publishable key on ?key= when it names a project, else by the request host, so hanzo.ai and hanzo.chat carry different tags under one org. WITHOUT a resolvable site it answers an empty set at 200 — a page never breaks on its tag config. `audience` says who is asking — `bot` (automation, a crawler, or a cloud provider\'s published address), `internal` (a member of the site\'s org, by the IAM bearer the page sends, or an address in the project\'s internal networks) or `person` — and the set answers for it: nothing for a bot, Google Analytics alone for the team. A site that reports to several Meta pixels names each (comma separated on the project\'s `meta`), and each is a tag of its own. `consent` is the visitor\'s rule for the third-party tags, decided per request from the country and US state Cloudflare attests: `eu` (the EU, the EEA, the UK and Switzerland, and any visitor no edge placed: before a choice Google Analytics runs cookieless under Consent Mode denied, Meta is held revoked, nothing else loads), `us_privacy` (a US state with a privacy law, or a US visitor with no attested state: everything runs, the visitor opts out of sale or sharing) or `global` (everywhere else: everything runs, with a notice); `defaults` is the categories granted before a choice, `refused` says the request carried Global Privacy Control or Do Not Track (no third party loads, in any region), and a choice\'s grants count when stored under a version from `floor` to `version`. The tag set is the same under every rule; the page gates it. The answer is per visitor and never cached by a shared cache. The site\'s own first-party stream is not governed by it.
+         * Returns the client-side pixels the SITE has connected (GA4, Google Ads, LinkedIn, Meta, OpenAI, Pinterest, Reddit, TikTok, X) with their NON-SECRET ids, so the hosted tag injects them first-party and stamps each browser event with the same event_id the server-side Conversions API uses — deduping the two. Resolved per site: by the publishable key on ?key= when it names a project, else by the request host, so hanzo.ai and hanzo.chat carry different tags under one org. WITHOUT a resolvable site it answers an empty set at 200 — a page never breaks on its tag config. `audience` says who is asking — `bot` (automation, a crawler, or a cloud provider\'s published address), `internal` (a member of the site\'s org, by the IAM bearer the page sends, or an address in the project\'s internal networks) or `person` — and the set answers for it: nothing for a bot, Google Analytics alone for the team. A site that reports to several Meta pixels names each (comma separated on the project\'s `meta`), and each is a tag of its own. `consent` is the visitor\'s rule for the third-party tags, decided per request from the country and US state Cloudflare attests: `eu` (the EU, the EEA, the UK and Switzerland, and any visitor no edge placed: before a choice Google Analytics runs cookieless under Consent Mode denied, Meta is held revoked, nothing else loads), `us_privacy` (a US state with a privacy law, or a US visitor with no attested state: everything runs, the visitor opts out of sale or sharing) or `global` (everywhere else: everything runs, with a notice); `defaults` is the categories granted before a choice, `refused` says the request carried Global Privacy Control or Do Not Track (no third party loads, in any region), and a choice\'s grants count when stored under a version from `floor` to `version`. The tag set is the same under every rule; the page gates it. The answer is per visitor and never cached by a shared cache. The site\'s own first-party stream is not governed by it.
          * @summary The site\'s browser tag set for the hosted tag — which pixels to inject, by publishable key
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1905,6 +1976,16 @@ export const ProjectApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.postProjectBySlugDomainsByHostVerify(requestParameters.slug, requestParameters.host, options).then((request) => request(axios, basePath));
         },
         /**
+         * Takes a project from another org into yours, with its key and its event history.  The key does not change, so the site tag already on the page keeps working and its next event lands in your org. Events the site sent before the move are copied into your org\'s history under the same project; the originals stay in the org the project left. The copy only adds, so calling again copies whatever has arrived since and nothing twice. If the copy fails after the project moved the answer is 502 and the project is already yours: call again to finish.  You must be an admin of both orgs, asked of IAM now, with both in the organisations your sign-in carries, and acting as yourself rather than as an operator. Anything less is one refusal that says nothing about which. A project that has been published (releases, deployments, a live site or a custom domain) answers 409: its files stay under its old org\'s prefix, and that does not move. So does a slug your org already holds.
+         * @summary Takes a project from another org into yours, with its key and its event history.
+         * @param {ProjectApiPostProjectBySlugMoveRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProjectBySlugMove(requestParameters: ProjectApiPostProjectBySlugMoveRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectProjectsMoved> {
+            return localVarFp.postProjectBySlugMove(requestParameters.slug, requestParameters.projectProjectsMove, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Promotes a build output into a new release AND goes live with it — create+activate in one call, which is the 99% path.  It is exactly the two halves in sequence with no extra semantics, so the staged flow and the one-shot flow can never drift apart: `source` is promoted under the same org-relative rule and the same guards CreateRelease applies, then the site\'s pointer is flipped to it, the public host is claimed and the edge is purged. Idempotent on unchanged bytes — same manifest, same release id, no copy, and so nothing more stored. Free, behind the same storage gate.  Scope: a validated principal is required (401 without one) and the site is resolved within that principal\'s org, so another tenant\'s slug is a 404.
          * @summary Promotes a build output into a new release AND goes live with it — create+activate in one call, which is the 99% path.
          * @param {ProjectApiPostProjectBySlugPublishRequest} requestParameters Request parameters.
@@ -1915,14 +1996,14 @@ export const ProjectApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.postProjectBySlugPublish(requestParameters.slug, requestParameters.projectProjectsPublish, options).then((request) => request(axios, basePath));
         },
         /**
-         * Flushes the site\'s edge cache without redeploying anything.  It invalidates the edge cache-tag `site-<namespace>-<slug>` and stamps `lastPurgeAt` (unix seconds), and it NEVER writes or deletes the S3 origin — the live build keeps serving; only stale copies held at the edge drop, so the next request re-fetches the current artifact from origin. Idempotent, and an edge that is unconfigured or failing is not fatal: `lastPurgeAt` is still stamped and the answer is still the updated project.  Scope: a validated principal is required (401 without one) and the project is resolved within that principal\'s org, so another tenant\'s slug is a 404.
+         * Flushes the site\'s edge cache without redeploying anything.  When `paths` is omitted, it invalidates the edge cache-tag `site-<namespace>-<slug>` and purges the project\'s mutable entrypoint URLs (`/`, `/index.html`, `/404.html`, `/config.json`) on `liveUrl` and all verified custom domains. When `paths` is provided, it invalidates only those exact canonical route URLs on `liveUrl` and all verified custom domains without purging the whole site cache-tag. In both modes it stamps `lastPurgeAt` (unix seconds) and sets `edgePurged` to report whether the edge actually accepted the invalidation. It NEVER writes or deletes the S3 origin — the live build keeps serving; only stale copies held at the edge drop, so the next request re-fetches the current artifact from origin. Idempotent, and an edge that is unconfigured or failing is not fatal: `lastPurgeAt` is still stamped, `edgePurged` reports false, and the answer is still the updated project.  Scope: a validated principal is required (401 without one) and the project is resolved within that principal\'s org, so another tenant\'s slug is a 404.
          * @summary Flushes the site\'s edge cache without redeploying anything.
          * @param {ProjectApiPostProjectBySlugPurgeRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         postProjectBySlugPurge(requestParameters: ProjectApiPostProjectBySlugPurgeRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectProjectsProject> {
-            return localVarFp.postProjectBySlugPurge(requestParameters.slug, options).then((request) => request(axios, basePath));
+            return localVarFp.postProjectBySlugPurge(requestParameters.slug, requestParameters.projectProjectsPurgeIn, options).then((request) => request(axios, basePath));
         },
         /**
          * Promotes a build output into a new immutable release WITHOUT serving it — the staged half of publishing, for when you want to check a release before it goes live. Answers 201.  `source` is a path RELATIVE to your org\'s own storage space: the org segment is prepended server-side from the validated principal and the bucket is never in the request at all, so a server-side copy can only ever reach bytes your org already owns. The prefix is listed, content-addressed (SHA-256 over the sorted manifest of key/size/etag), and copied into an immutable `<org>/.releases/<slug>/<id>/` prefix; the row is written LAST, so a partial copy is unreachable rather than merely unlikely. Re-publishing an unchanged source is idempotent BY CONSTRUCTION — same bytes, same id, no copy at all.  The source must contain index.html at its root and stay under the same file and byte caps an artifact deploy does (413 past them); a source that changes mid-copy is a 409 and the release is abandoned. Each publish also reclaims releases past the retention depth, so a site\'s release space stays bounded. Creating a release is free. A retained release is stored bytes, so it counts toward the org\'s storage until retention reclaims it; the storage gate runs before any copy, refusing (402) an org past the free tier that cannot pay a month of what it holds.  Scope: a validated principal is required (401 without one) and the site is resolved within that principal\'s org, so another tenant\'s slug is a 404.
@@ -2310,6 +2391,27 @@ export interface ProjectApiPostProjectBySlugDomainsByHostVerifyRequest {
 }
 
 /**
+ * Request parameters for postProjectBySlugMove operation in ProjectApi.
+ * @export
+ * @interface ProjectApiPostProjectBySlugMoveRequest
+ */
+export interface ProjectApiPostProjectBySlugMoveRequest {
+    /**
+     * Slug is the project to move, from the path: the slug it holds in the org it is leaving, and keeps in the one it joins.
+     * @type {string}
+     * @memberof ProjectApiPostProjectBySlugMove
+     */
+    readonly slug: string
+
+    /**
+     * 
+     * @type {ProjectProjectsMove}
+     * @memberof ProjectApiPostProjectBySlugMove
+     */
+    readonly projectProjectsMove: ProjectProjectsMove
+}
+
+/**
  * Request parameters for postProjectBySlugPublish operation in ProjectApi.
  * @export
  * @interface ProjectApiPostProjectBySlugPublishRequest
@@ -2337,11 +2439,18 @@ export interface ProjectApiPostProjectBySlugPublishRequest {
  */
 export interface ProjectApiPostProjectBySlugPurgeRequest {
     /**
-     * Slug is the project to act on, from the path. It is unique within the caller\&#39;s org and nowhere else, so another tenant\&#39;s slug is a 404.
+     * Slug is the project\&#39;s org-unique handle, from the path.
      * @type {string}
      * @memberof ProjectApiPostProjectBySlugPurge
      */
     readonly slug: string
+
+    /**
+     * 
+     * @type {ProjectProjectsPurgeIn}
+     * @memberof ProjectApiPostProjectBySlugPurge
+     */
+    readonly projectProjectsPurgeIn: ProjectProjectsPurgeIn
 }
 
 /**
@@ -2615,7 +2724,7 @@ export class ProjectApi extends BaseAPI {
     }
 
     /**
-     * Returns the client-side pixels the SITE has connected (GA4, Google Ads, LinkedIn, Meta, Pinterest, Reddit, TikTok, X) with their NON-SECRET ids, so the hosted tag injects them first-party and stamps each browser event with the same event_id the server-side Conversions API uses — deduping the two. Resolved per site: by the publishable key on ?key= when it names a project, else by the request host, so hanzo.ai and hanzo.chat carry different tags under one org. WITHOUT a resolvable site it answers an empty set at 200 — a page never breaks on its tag config. `audience` says who is asking — `bot` (automation, a crawler, or a cloud provider\'s published address), `internal` (a member of the site\'s org, by the IAM bearer the page sends, or an address in the project\'s internal networks) or `person` — and the set answers for it: nothing for a bot, Google Analytics alone for the team. A site that reports to several Meta pixels names each (comma separated on the project\'s `meta`), and each is a tag of its own. `consent` is the visitor\'s rule for the third-party tags, decided per request from the country and US state Cloudflare attests: `eu` (the EU, the EEA, the UK and Switzerland, and any visitor no edge placed: before a choice Google Analytics runs cookieless under Consent Mode denied, Meta is held revoked, nothing else loads), `us_privacy` (a US state with a privacy law, or a US visitor with no attested state: everything runs, the visitor opts out of sale or sharing) or `global` (everywhere else: everything runs, with a notice); `defaults` is the categories granted before a choice, `refused` says the request carried Global Privacy Control or Do Not Track (no third party loads, in any region), and a choice\'s grants count when stored under a version from `floor` to `version`. The tag set is the same under every rule; the page gates it. The answer is per visitor and never cached by a shared cache. The site\'s own first-party stream is not governed by it.
+     * Returns the client-side pixels the SITE has connected (GA4, Google Ads, LinkedIn, Meta, OpenAI, Pinterest, Reddit, TikTok, X) with their NON-SECRET ids, so the hosted tag injects them first-party and stamps each browser event with the same event_id the server-side Conversions API uses — deduping the two. Resolved per site: by the publishable key on ?key= when it names a project, else by the request host, so hanzo.ai and hanzo.chat carry different tags under one org. WITHOUT a resolvable site it answers an empty set at 200 — a page never breaks on its tag config. `audience` says who is asking — `bot` (automation, a crawler, or a cloud provider\'s published address), `internal` (a member of the site\'s org, by the IAM bearer the page sends, or an address in the project\'s internal networks) or `person` — and the set answers for it: nothing for a bot, Google Analytics alone for the team. A site that reports to several Meta pixels names each (comma separated on the project\'s `meta`), and each is a tag of its own. `consent` is the visitor\'s rule for the third-party tags, decided per request from the country and US state Cloudflare attests: `eu` (the EU, the EEA, the UK and Switzerland, and any visitor no edge placed: before a choice Google Analytics runs cookieless under Consent Mode denied, Meta is held revoked, nothing else loads), `us_privacy` (a US state with a privacy law, or a US visitor with no attested state: everything runs, the visitor opts out of sale or sharing) or `global` (everywhere else: everything runs, with a notice); `defaults` is the categories granted before a choice, `refused` says the request carried Global Privacy Control or Do Not Track (no third party loads, in any region), and a choice\'s grants count when stored under a version from `floor` to `version`. The tag set is the same under every rule; the page gates it. The answer is per visitor and never cached by a shared cache. The site\'s own first-party stream is not governed by it.
      * @summary The site\'s browser tag set for the hosted tag — which pixels to inject, by publishable key
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2710,6 +2819,18 @@ export class ProjectApi extends BaseAPI {
     }
 
     /**
+     * Takes a project from another org into yours, with its key and its event history.  The key does not change, so the site tag already on the page keeps working and its next event lands in your org. Events the site sent before the move are copied into your org\'s history under the same project; the originals stay in the org the project left. The copy only adds, so calling again copies whatever has arrived since and nothing twice. If the copy fails after the project moved the answer is 502 and the project is already yours: call again to finish.  You must be an admin of both orgs, asked of IAM now, with both in the organisations your sign-in carries, and acting as yourself rather than as an operator. Anything less is one refusal that says nothing about which. A project that has been published (releases, deployments, a live site or a custom domain) answers 409: its files stay under its old org\'s prefix, and that does not move. So does a slug your org already holds.
+     * @summary Takes a project from another org into yours, with its key and its event history.
+     * @param {ProjectApiPostProjectBySlugMoveRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProjectApi
+     */
+    public postProjectBySlugMove(requestParameters: ProjectApiPostProjectBySlugMoveRequest, options?: RawAxiosRequestConfig) {
+        return ProjectApiFp(this.configuration).postProjectBySlugMove(requestParameters.slug, requestParameters.projectProjectsMove, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Promotes a build output into a new release AND goes live with it — create+activate in one call, which is the 99% path.  It is exactly the two halves in sequence with no extra semantics, so the staged flow and the one-shot flow can never drift apart: `source` is promoted under the same org-relative rule and the same guards CreateRelease applies, then the site\'s pointer is flipped to it, the public host is claimed and the edge is purged. Idempotent on unchanged bytes — same manifest, same release id, no copy, and so nothing more stored. Free, behind the same storage gate.  Scope: a validated principal is required (401 without one) and the site is resolved within that principal\'s org, so another tenant\'s slug is a 404.
      * @summary Promotes a build output into a new release AND goes live with it — create+activate in one call, which is the 99% path.
      * @param {ProjectApiPostProjectBySlugPublishRequest} requestParameters Request parameters.
@@ -2722,7 +2843,7 @@ export class ProjectApi extends BaseAPI {
     }
 
     /**
-     * Flushes the site\'s edge cache without redeploying anything.  It invalidates the edge cache-tag `site-<namespace>-<slug>` and stamps `lastPurgeAt` (unix seconds), and it NEVER writes or deletes the S3 origin — the live build keeps serving; only stale copies held at the edge drop, so the next request re-fetches the current artifact from origin. Idempotent, and an edge that is unconfigured or failing is not fatal: `lastPurgeAt` is still stamped and the answer is still the updated project.  Scope: a validated principal is required (401 without one) and the project is resolved within that principal\'s org, so another tenant\'s slug is a 404.
+     * Flushes the site\'s edge cache without redeploying anything.  When `paths` is omitted, it invalidates the edge cache-tag `site-<namespace>-<slug>` and purges the project\'s mutable entrypoint URLs (`/`, `/index.html`, `/404.html`, `/config.json`) on `liveUrl` and all verified custom domains. When `paths` is provided, it invalidates only those exact canonical route URLs on `liveUrl` and all verified custom domains without purging the whole site cache-tag. In both modes it stamps `lastPurgeAt` (unix seconds) and sets `edgePurged` to report whether the edge actually accepted the invalidation. It NEVER writes or deletes the S3 origin — the live build keeps serving; only stale copies held at the edge drop, so the next request re-fetches the current artifact from origin. Idempotent, and an edge that is unconfigured or failing is not fatal: `lastPurgeAt` is still stamped, `edgePurged` reports false, and the answer is still the updated project.  Scope: a validated principal is required (401 without one) and the project is resolved within that principal\'s org, so another tenant\'s slug is a 404.
      * @summary Flushes the site\'s edge cache without redeploying anything.
      * @param {ProjectApiPostProjectBySlugPurgeRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2730,7 +2851,7 @@ export class ProjectApi extends BaseAPI {
      * @memberof ProjectApi
      */
     public postProjectBySlugPurge(requestParameters: ProjectApiPostProjectBySlugPurgeRequest, options?: RawAxiosRequestConfig) {
-        return ProjectApiFp(this.configuration).postProjectBySlugPurge(requestParameters.slug, options).then((request) => request(this.axios, this.basePath));
+        return ProjectApiFp(this.configuration).postProjectBySlugPurge(requestParameters.slug, requestParameters.projectProjectsPurgeIn, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

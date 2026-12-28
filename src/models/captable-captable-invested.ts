@@ -39,6 +39,12 @@ export interface CaptableCaptableInvested {
      */
     'newShareId'?: string;
     /**
+     * SharesIssued is the whole share count issued by a priced round investment (0 for a non-priced round).
+     * @type {number}
+     * @memberof CaptableCaptableInvested
+     */
+    'sharesIssued'?: number;
+    /**
      * Success is true when the investment was recorded.
      * @type {boolean}
      * @memberof CaptableCaptableInvested

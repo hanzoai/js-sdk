@@ -24,6 +24,12 @@ import type { BillingDepositAddress } from './billing-deposit-address';
  */
 export interface BillingAgentNext {
     /**
+     * AddressTag is the destination tag/memo when required by the chain.
+     * @type {string}
+     * @memberof BillingAgentNext
+     */
+    'addressTag'?: string;
+    /**
      * Addresses are where to send the stablecoin, for send_deposit.
      * @type {Array<BillingDepositAddress>}
      * @memberof BillingAgentNext
@@ -35,6 +41,18 @@ export interface BillingAgentNext {
      * @memberof BillingAgentNext
      */
     'clientSecret'?: string;
+    /**
+     * DepositAddress is the crypto deposit destination for native/exchange rails.
+     * @type {string}
+     * @memberof BillingAgentNext
+     */
+    'depositAddress'?: string;
+    /**
+     * ExpectedAmount is the quoted coin amount to send.
+     * @type {string}
+     * @memberof BillingAgentNext
+     */
+    'expectedAmount'?: string;
     /**
      * IntentID is the payment the step belongs to.
      * @type {string}
@@ -48,11 +66,41 @@ export interface BillingAgentNext {
      */
     'message'?: string;
     /**
+     * Network is the blockchain network to send on (e.g. \"base\", \"bitcoin\").
+     * @type {string}
+     * @memberof BillingAgentNext
+     */
+    'network'?: string;
+    /**
      * PublishableKey is the public key the bank\'s step is taken with.
      * @type {string}
      * @memberof BillingAgentNext
      */
     'publishableKey'?: string;
+    /**
+     * SpotRate is the live USD spot bid quoted for non-stablecoin deposits.
+     * @type {string}
+     * @memberof BillingAgentNext
+     */
+    'spotRate'?: string;
+    /**
+     * SpreadBps is the conversion spread in basis points (100 = 1.0% on non-stablecoins).
+     * @type {number}
+     * @memberof BillingAgentNext
+     */
+    'spreadBps'?: number;
+    /**
+     * Status is the deposit step status (e.g. \"awaiting_payment\").
+     * @type {string}
+     * @memberof BillingAgentNext
+     */
+    'status'?: string;
+    /**
+     * Token is the crypto asset ticker to send (e.g. \"usdc\", \"btc\").
+     * @type {string}
+     * @memberof BillingAgentNext
+     */
+    'token'?: string;
     /**
      * Type is authenticate or send_deposit.
      * @type {string}

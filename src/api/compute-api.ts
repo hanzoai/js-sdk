@@ -44,6 +44,8 @@ import type { ComputeFleetBoard } from '../models';
 // @ts-ignore
 import type { ComputeGpuAlertList } from '../models';
 // @ts-ignore
+import type { ComputeGpuJob } from '../models';
+// @ts-ignore
 import type { ComputeGpuList } from '../models';
 // @ts-ignore
 import type { ComputeJobCancel } from '../models';
@@ -51,6 +53,10 @@ import type { ComputeJobCancel } from '../models';
 import type { ComputeJobCanceled } from '../models';
 // @ts-ignore
 import type { ComputeJobList } from '../models';
+// @ts-ignore
+import type { ComputeJobSubmit } from '../models';
+// @ts-ignore
+import type { ComputeJobSubmitted } from '../models';
 // @ts-ignore
 import type { ComputeMachineList } from '../models';
 // @ts-ignore
@@ -494,6 +500,44 @@ export const ComputeApiAxiosParamCreator = function (configuration?: Configurati
          */
         getComputeSizes: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/compute/sizes`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one job from the caller org\'s `gpu-jobs` queue by id, including its normalized status, claiming worker, `failureCause` when failed, and `result` JSON once completed — the poll companion to `submitFleetJob`.
+         * @summary Returns one job from the caller org\'s `gpu-jobs` queue by id, including its normalized status, claiming worker, `failureCause` when failed, and `result` JSON once completed — the poll companion to `submitFleetJob`.
+         * @param {string} id ID is the job (activity) id on the gpu-jobs namespace, bound from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFleetJob: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getFleetJob', 'id', id)
+            const localVarPath = `/v1/compute/fleet/jobs/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1073,8 +1117,8 @@ export const ComputeApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * Dispatches one verb against a bot the caller\'s org owns. `message` runs the bot\'s bound agent with the request body as the message and streams the agent\'s answer back VERBATIM — the upstream body, its content type and its status — so a message is a real agent run, recorded, billed and traced exactly like any other, under the caller\'s own identity rather than a fabricated one. `stop` and `pause` are the same single honest capability: they halt the runtime by unbinding the agent while LEAVING THE MACHINE UP, so the bot stops answering but keeps costing — rebind to resume, or delete the bot to tear it down. Stopping is idempotent; a bot with no binding still reports stopped.  Org-scoped and fails closed: a validated principal is required (401 without one) and the bot is addressed under the caller\'s OWN org, so another tenant\'s id is not reachable. An unknown action is a clean 400 naming the three it accepts, never a silent no-op, and messaging a bot with no bound agent is a 400.
-         * @summary Message a bot, or stop it, by naming the action in the path
+         * Dispatches one verb against a bot the caller\'s org owns. `message` runs the bot\'s bound agent with the request body as the message and streams the agent\'s answer back VERBATIM — the upstream body, its content type and its status — so a message is a real agent run, recorded, billed and traced exactly like any other, under the caller\'s own identity rather than a fabricated one.  `computer` drives the machine\'s GUI. Its body is `{\"action\":\"…\",\"args\":{…},\"approval\":true}`. The action vocabulary and the read/act split are hanzod\'s: reads (screenshot, screen_size, position, window lists, info, health…) are open; every act (click, type, key, scroll, drag, focus, batch, …) needs approval evidence — either `approval: true` or an `X-Hanzo-Approve: true` header — which is forwarded to hanzod along with the action. An unrecognised action is treated as an act and refused without approval. hanzod keeps the audit record; Cloud never logs screen pixels, typed text or credentials, and passes the upstream status, Content-Type and body back unchanged. The relay needs Visor\'s `POST /v1/machines/{owner}/{name}/computer`; where Visor does not serve it the route answers 503 rather than fabricating a transport. A machine that does not exist in the caller\'s org, or has no bound agent, is refused before any relay.  `stop` and `pause` are the same single honest capability: they halt the runtime by unbinding the agent while LEAVING THE MACHINE UP, so the bot stops answering but keeps costing — rebind to resume, or delete the bot to tear it down. Stopping is idempotent; a bot with no binding still reports stopped.  Org-scoped and fails closed: a validated principal is required (401 without one) and the bot is addressed under the caller\'s OWN org, so another tenant\'s id is not reachable. An unknown action is a clean 400 naming the four it accepts, never a silent no-op, and messaging a bot with no bound agent is a 400.
+         * @summary Message a bot, drive its machine, or stop it, by naming the action in the path
          * @param {string} id 
          * @param {string} action 
          * @param {*} [options] Override http request option.
@@ -1196,6 +1240,46 @@ export const ComputeApiAxiosParamCreator = function (configuration?: Configurati
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(computePoolScale, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Enqueues a job onto the caller org\'s `gpu-jobs` fleet queue — targeting a specific linked node (`gpu: \"dgx\"` → queue `gpu:dgx`) or broadcasting on `gpu-jobs` when `gpu` is omitted. `type` defaults to `research.bench` when omitted. Idempotent on `id`: re-submitting an existing job id returns that job without duplicating or resetting an active claim.
+         * @summary Enqueues a job onto the caller org\'s `gpu-jobs` fleet queue — targeting a specific linked node (`gpu: \"dgx\"` → queue `gpu:dgx`) or broadcasting on `gpu-jobs` when `gpu` is omitted.
+         * @param {ComputeJobSubmit} computeJobSubmit 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        submitFleetJob: async (computeJobSubmit: ComputeJobSubmit, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'computeJobSubmit' is not null or undefined
+            assertParamExists('submitFleetJob', 'computeJobSubmit', computeJobSubmit)
+            const localVarPath = `/v1/compute/fleet/jobs`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeJobSubmit, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1397,6 +1481,19 @@ export const ComputeApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns one job from the caller org\'s `gpu-jobs` queue by id, including its normalized status, claiming worker, `failureCause` when failed, and `result` JSON once completed — the poll companion to `submitFleetJob`.
+         * @summary Returns one job from the caller org\'s `gpu-jobs` queue by id, including its normalized status, claiming worker, `failureCause` when failed, and `result` JSON once completed — the poll companion to `submitFleetJob`.
+         * @param {string} id ID is the job (activity) id on the gpu-jobs namespace, bound from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getFleetJob(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeGpuJob>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getFleetJob(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.getFleetJob']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns one cluster\'s detail: node pools + worker nodes. Visor scopes the lookup to the org (a foreign or missing id resolves to not-found), so a tenant can never read another tenant\'s cluster by guessing an id.
          * @summary Returns one cluster\'s detail: node pools + worker nodes.
          * @param {string} id ID is the provider\&#39;s DOKS cluster id. Visor scopes the lookup to the caller\&#39;s org, so another tenant\&#39;s id resolves to not-found rather than their cluster.
@@ -1586,8 +1683,8 @@ export const ComputeApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Dispatches one verb against a bot the caller\'s org owns. `message` runs the bot\'s bound agent with the request body as the message and streams the agent\'s answer back VERBATIM — the upstream body, its content type and its status — so a message is a real agent run, recorded, billed and traced exactly like any other, under the caller\'s own identity rather than a fabricated one. `stop` and `pause` are the same single honest capability: they halt the runtime by unbinding the agent while LEAVING THE MACHINE UP, so the bot stops answering but keeps costing — rebind to resume, or delete the bot to tear it down. Stopping is idempotent; a bot with no binding still reports stopped.  Org-scoped and fails closed: a validated principal is required (401 without one) and the bot is addressed under the caller\'s OWN org, so another tenant\'s id is not reachable. An unknown action is a clean 400 naming the three it accepts, never a silent no-op, and messaging a bot with no bound agent is a 400.
-         * @summary Message a bot, or stop it, by naming the action in the path
+         * Dispatches one verb against a bot the caller\'s org owns. `message` runs the bot\'s bound agent with the request body as the message and streams the agent\'s answer back VERBATIM — the upstream body, its content type and its status — so a message is a real agent run, recorded, billed and traced exactly like any other, under the caller\'s own identity rather than a fabricated one.  `computer` drives the machine\'s GUI. Its body is `{\"action\":\"…\",\"args\":{…},\"approval\":true}`. The action vocabulary and the read/act split are hanzod\'s: reads (screenshot, screen_size, position, window lists, info, health…) are open; every act (click, type, key, scroll, drag, focus, batch, …) needs approval evidence — either `approval: true` or an `X-Hanzo-Approve: true` header — which is forwarded to hanzod along with the action. An unrecognised action is treated as an act and refused without approval. hanzod keeps the audit record; Cloud never logs screen pixels, typed text or credentials, and passes the upstream status, Content-Type and body back unchanged. The relay needs Visor\'s `POST /v1/machines/{owner}/{name}/computer`; where Visor does not serve it the route answers 503 rather than fabricating a transport. A machine that does not exist in the caller\'s org, or has no bound agent, is refused before any relay.  `stop` and `pause` are the same single honest capability: they halt the runtime by unbinding the agent while LEAVING THE MACHINE UP, so the bot stops answering but keeps costing — rebind to resume, or delete the bot to tear it down. Stopping is idempotent; a bot with no binding still reports stopped.  Org-scoped and fails closed: a validated principal is required (401 without one) and the bot is addressed under the caller\'s OWN org, so another tenant\'s id is not reachable. An unknown action is a clean 400 naming the four it accepts, never a silent no-op, and messaging a bot with no bound agent is a 400.
+         * @summary Message a bot, drive its machine, or stop it, by naming the action in the path
          * @param {string} id 
          * @param {string} action 
          * @param {*} [options] Override http request option.
@@ -1625,6 +1722,19 @@ export const ComputeApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.scaleNodePool(clusterId, poolId, computePoolScale, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ComputeApi.scaleNodePool']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Enqueues a job onto the caller org\'s `gpu-jobs` fleet queue — targeting a specific linked node (`gpu: \"dgx\"` → queue `gpu:dgx`) or broadcasting on `gpu-jobs` when `gpu` is omitted. `type` defaults to `research.bench` when omitted. Idempotent on `id`: re-submitting an existing job id returns that job without duplicating or resetting an active claim.
+         * @summary Enqueues a job onto the caller org\'s `gpu-jobs` fleet queue — targeting a specific linked node (`gpu: \"dgx\"` → queue `gpu:dgx`) or broadcasting on `gpu-jobs` when `gpu` is omitted.
+         * @param {ComputeJobSubmit} computeJobSubmit 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async submitFleetJob(computeJobSubmit: ComputeJobSubmit, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeJobSubmitted>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.submitFleetJob(computeJobSubmit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.submitFleetJob']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1757,6 +1867,16 @@ export const ComputeApiFactory = function (configuration?: Configuration, basePa
          */
         getComputeSizes(options?: RawAxiosRequestConfig): AxiosPromise<any> {
             return localVarFp.getComputeSizes(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one job from the caller org\'s `gpu-jobs` queue by id, including its normalized status, claiming worker, `failureCause` when failed, and `result` JSON once completed — the poll companion to `submitFleetJob`.
+         * @summary Returns one job from the caller org\'s `gpu-jobs` queue by id, including its normalized status, claiming worker, `failureCause` when failed, and `result` JSON once completed — the poll companion to `submitFleetJob`.
+         * @param {ComputeApiGetFleetJobRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFleetJob(requestParameters: ComputeApiGetFleetJobRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeGpuJob> {
+            return localVarFp.getFleetJob(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns one cluster\'s detail: node pools + worker nodes. Visor scopes the lookup to the org (a foreign or missing id resolves to not-found), so a tenant can never read another tenant\'s cluster by guessing an id.
@@ -1900,8 +2020,8 @@ export const ComputeApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.postComputeMachines(options).then((request) => request(axios, basePath));
         },
         /**
-         * Dispatches one verb against a bot the caller\'s org owns. `message` runs the bot\'s bound agent with the request body as the message and streams the agent\'s answer back VERBATIM — the upstream body, its content type and its status — so a message is a real agent run, recorded, billed and traced exactly like any other, under the caller\'s own identity rather than a fabricated one. `stop` and `pause` are the same single honest capability: they halt the runtime by unbinding the agent while LEAVING THE MACHINE UP, so the bot stops answering but keeps costing — rebind to resume, or delete the bot to tear it down. Stopping is idempotent; a bot with no binding still reports stopped.  Org-scoped and fails closed: a validated principal is required (401 without one) and the bot is addressed under the caller\'s OWN org, so another tenant\'s id is not reachable. An unknown action is a clean 400 naming the three it accepts, never a silent no-op, and messaging a bot with no bound agent is a 400.
-         * @summary Message a bot, or stop it, by naming the action in the path
+         * Dispatches one verb against a bot the caller\'s org owns. `message` runs the bot\'s bound agent with the request body as the message and streams the agent\'s answer back VERBATIM — the upstream body, its content type and its status — so a message is a real agent run, recorded, billed and traced exactly like any other, under the caller\'s own identity rather than a fabricated one.  `computer` drives the machine\'s GUI. Its body is `{\"action\":\"…\",\"args\":{…},\"approval\":true}`. The action vocabulary and the read/act split are hanzod\'s: reads (screenshot, screen_size, position, window lists, info, health…) are open; every act (click, type, key, scroll, drag, focus, batch, …) needs approval evidence — either `approval: true` or an `X-Hanzo-Approve: true` header — which is forwarded to hanzod along with the action. An unrecognised action is treated as an act and refused without approval. hanzod keeps the audit record; Cloud never logs screen pixels, typed text or credentials, and passes the upstream status, Content-Type and body back unchanged. The relay needs Visor\'s `POST /v1/machines/{owner}/{name}/computer`; where Visor does not serve it the route answers 503 rather than fabricating a transport. A machine that does not exist in the caller\'s org, or has no bound agent, is refused before any relay.  `stop` and `pause` are the same single honest capability: they halt the runtime by unbinding the agent while LEAVING THE MACHINE UP, so the bot stops answering but keeps costing — rebind to resume, or delete the bot to tear it down. Stopping is idempotent; a bot with no binding still reports stopped.  Org-scoped and fails closed: a validated principal is required (401 without one) and the bot is addressed under the caller\'s OWN org, so another tenant\'s id is not reachable. An unknown action is a clean 400 naming the four it accepts, never a silent no-op, and messaging a bot with no bound agent is a 400.
+         * @summary Message a bot, drive its machine, or stop it, by naming the action in the path
          * @param {ComputeApiPostComputeMachinesByIdByActionRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1928,6 +2048,16 @@ export const ComputeApiFactory = function (configuration?: Configuration, basePa
          */
         scaleNodePool(requestParameters: ComputeApiScaleNodePoolRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeNodePoolView> {
             return localVarFp.scaleNodePool(requestParameters.clusterId, requestParameters.poolId, requestParameters.computePoolScale, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Enqueues a job onto the caller org\'s `gpu-jobs` fleet queue — targeting a specific linked node (`gpu: \"dgx\"` → queue `gpu:dgx`) or broadcasting on `gpu-jobs` when `gpu` is omitted. `type` defaults to `research.bench` when omitted. Idempotent on `id`: re-submitting an existing job id returns that job without duplicating or resetting an active claim.
+         * @summary Enqueues a job onto the caller org\'s `gpu-jobs` fleet queue — targeting a specific linked node (`gpu: \"dgx\"` → queue `gpu:dgx`) or broadcasting on `gpu-jobs` when `gpu` is omitted.
+         * @param {ComputeApiSubmitFleetJobRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        submitFleetJob(requestParameters: ComputeApiSubmitFleetJobRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeJobSubmitted> {
+            return localVarFp.submitFleetJob(requestParameters.computeJobSubmit, options).then((request) => request(axios, basePath));
         },
         /**
          * Detaches the agent runtime from one of the caller org\'s machines. The machine stays — this halts the bot, it does not terminate the compute. Answers 204.
@@ -2104,6 +2234,20 @@ export interface ComputeApiDetachClusterRequest {
 }
 
 /**
+ * Request parameters for getFleetJob operation in ComputeApi.
+ * @export
+ * @interface ComputeApiGetFleetJobRequest
+ */
+export interface ComputeApiGetFleetJobRequest {
+    /**
+     * ID is the job (activity) id on the gpu-jobs namespace, bound from the URL path.
+     * @type {string}
+     * @memberof ComputeApiGetFleetJob
+     */
+    readonly id: string
+}
+
+/**
  * Request parameters for getKubernetesCluster operation in ComputeApi.
  * @export
  * @interface ComputeApiGetKubernetesClusterRequest
@@ -2272,6 +2416,20 @@ export interface ComputeApiScaleNodePoolRequest {
 }
 
 /**
+ * Request parameters for submitFleetJob operation in ComputeApi.
+ * @export
+ * @interface ComputeApiSubmitFleetJobRequest
+ */
+export interface ComputeApiSubmitFleetJobRequest {
+    /**
+     * 
+     * @type {ComputeJobSubmit}
+     * @memberof ComputeApiSubmitFleetJob
+     */
+    readonly computeJobSubmit: ComputeJobSubmit
+}
+
+/**
  * Request parameters for unbindMachineAgent operation in ComputeApi.
  * @export
  * @interface ComputeApiUnbindMachineAgentRequest
@@ -2420,6 +2578,18 @@ export class ComputeApi extends BaseAPI {
      */
     public getComputeSizes(options?: RawAxiosRequestConfig) {
         return ComputeApiFp(this.configuration).getComputeSizes(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one job from the caller org\'s `gpu-jobs` queue by id, including its normalized status, claiming worker, `failureCause` when failed, and `result` JSON once completed — the poll companion to `submitFleetJob`.
+     * @summary Returns one job from the caller org\'s `gpu-jobs` queue by id, including its normalized status, claiming worker, `failureCause` when failed, and `result` JSON once completed — the poll companion to `submitFleetJob`.
+     * @param {ComputeApiGetFleetJobRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public getFleetJob(requestParameters: ComputeApiGetFleetJobRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).getFleetJob(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2594,8 +2764,8 @@ export class ComputeApi extends BaseAPI {
     }
 
     /**
-     * Dispatches one verb against a bot the caller\'s org owns. `message` runs the bot\'s bound agent with the request body as the message and streams the agent\'s answer back VERBATIM — the upstream body, its content type and its status — so a message is a real agent run, recorded, billed and traced exactly like any other, under the caller\'s own identity rather than a fabricated one. `stop` and `pause` are the same single honest capability: they halt the runtime by unbinding the agent while LEAVING THE MACHINE UP, so the bot stops answering but keeps costing — rebind to resume, or delete the bot to tear it down. Stopping is idempotent; a bot with no binding still reports stopped.  Org-scoped and fails closed: a validated principal is required (401 without one) and the bot is addressed under the caller\'s OWN org, so another tenant\'s id is not reachable. An unknown action is a clean 400 naming the three it accepts, never a silent no-op, and messaging a bot with no bound agent is a 400.
-     * @summary Message a bot, or stop it, by naming the action in the path
+     * Dispatches one verb against a bot the caller\'s org owns. `message` runs the bot\'s bound agent with the request body as the message and streams the agent\'s answer back VERBATIM — the upstream body, its content type and its status — so a message is a real agent run, recorded, billed and traced exactly like any other, under the caller\'s own identity rather than a fabricated one.  `computer` drives the machine\'s GUI. Its body is `{\"action\":\"…\",\"args\":{…},\"approval\":true}`. The action vocabulary and the read/act split are hanzod\'s: reads (screenshot, screen_size, position, window lists, info, health…) are open; every act (click, type, key, scroll, drag, focus, batch, …) needs approval evidence — either `approval: true` or an `X-Hanzo-Approve: true` header — which is forwarded to hanzod along with the action. An unrecognised action is treated as an act and refused without approval. hanzod keeps the audit record; Cloud never logs screen pixels, typed text or credentials, and passes the upstream status, Content-Type and body back unchanged. The relay needs Visor\'s `POST /v1/machines/{owner}/{name}/computer`; where Visor does not serve it the route answers 503 rather than fabricating a transport. A machine that does not exist in the caller\'s org, or has no bound agent, is refused before any relay.  `stop` and `pause` are the same single honest capability: they halt the runtime by unbinding the agent while LEAVING THE MACHINE UP, so the bot stops answering but keeps costing — rebind to resume, or delete the bot to tear it down. Stopping is idempotent; a bot with no binding still reports stopped.  Org-scoped and fails closed: a validated principal is required (401 without one) and the bot is addressed under the caller\'s OWN org, so another tenant\'s id is not reachable. An unknown action is a clean 400 naming the four it accepts, never a silent no-op, and messaging a bot with no bound agent is a 400.
+     * @summary Message a bot, drive its machine, or stop it, by naming the action in the path
      * @param {ComputeApiPostComputeMachinesByIdByActionRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2627,6 +2797,18 @@ export class ComputeApi extends BaseAPI {
      */
     public scaleNodePool(requestParameters: ComputeApiScaleNodePoolRequest, options?: RawAxiosRequestConfig) {
         return ComputeApiFp(this.configuration).scaleNodePool(requestParameters.clusterId, requestParameters.poolId, requestParameters.computePoolScale, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Enqueues a job onto the caller org\'s `gpu-jobs` fleet queue — targeting a specific linked node (`gpu: \"dgx\"` → queue `gpu:dgx`) or broadcasting on `gpu-jobs` when `gpu` is omitted. `type` defaults to `research.bench` when omitted. Idempotent on `id`: re-submitting an existing job id returns that job without duplicating or resetting an active claim.
+     * @summary Enqueues a job onto the caller org\'s `gpu-jobs` fleet queue — targeting a specific linked node (`gpu: \"dgx\"` → queue `gpu:dgx`) or broadcasting on `gpu-jobs` when `gpu` is omitted.
+     * @param {ComputeApiSubmitFleetJobRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public submitFleetJob(requestParameters: ComputeApiSubmitFleetJobRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).submitFleetJob(requestParameters.computeJobSubmit, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

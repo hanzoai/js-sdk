@@ -39,6 +39,12 @@ export interface ExperimentAssignment {
      */
     'payload'?: any;
     /**
+     * PolicyVersion is the monotonic experiment policy version active when this assignment was evaluated and recorded as an immutable exposure fact.
+     * @type {number}
+     * @memberof ExperimentAssignment
+     */
+    'policyVersion'?: number;
+    /**
      * Subject is the unit that was bucketed.
      * @type {string}
      * @memberof ExperimentAssignment

@@ -45,7 +45,7 @@ export interface SocialSocialPostWrite {
      */
     'scheduleAt'?: number;
     /**
-     * Status is the post\'s lifecycle state: draft, scheduled, published or failed. Omitting it RESETS the post to draft.
+     * Status is draft or scheduled; omitting it RESETS the post to draft. A post that has already been sent cannot be edited (409): back on the schedule it would be sent a second time.
      * @type {string}
      * @memberof SocialSocialPostWrite
      */

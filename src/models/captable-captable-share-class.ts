@@ -93,7 +93,7 @@ export interface CaptableCaptableShareClass {
      */
     'pricePerShare'?: number;
     /**
-     * Seniority orders classes in a liquidation waterfall; higher is more senior.
+     * Seniority is the class\'s rank in the liquidation order. The cap table records it; it does not compute a waterfall.
      * @type {number}
      * @memberof CaptableCaptableShareClass
      */

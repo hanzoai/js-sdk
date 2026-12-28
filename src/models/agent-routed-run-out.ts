@@ -33,11 +33,23 @@ export interface AgentRoutedRunOut {
      */
     'branch'?: string;
     /**
-     * CloneURL is how to fetch the repository. It carries NO credential — the machine authenticates with the git identity it already holds — which is why this whole shape is safe to hand to a claimed runner.
+     * CloneURL is how to fetch the repository. It carries no credential: the machine authenticates with the git identity it already holds, or with DeployKey when the run has one.
      * @type {string}
      * @memberof AgentRoutedRunOut
      */
     'cloneUrl'?: string;
+    /**
+     * DeployKey is the run\'s own key to its repository, when the repository is one the machine cannot reach otherwise. It opens that one repository, is withdrawn when the run ends, and is for the machine to use for the run and not keep.
+     * @type {string}
+     * @memberof AgentRoutedRunOut
+     */
+    'deployKey'?: string;
+    /**
+     * Dir is the folder to work in, an absolute path inside one of the folders its owner granted (the target\'s `folders`). The cloud checked the grant; the machine checks the real path — symlinks and all — lies inside a folder it still holds before it runs anything there. Empty is the machine\'s own choice.
+     * @type {string}
+     * @memberof AgentRoutedRunOut
+     */
+    'dir'?: string;
     /**
      * Effort is how hard that model reasons: low, medium or high. Empty is the model\'s own default.
      * @type {string}
@@ -50,6 +62,12 @@ export interface AgentRoutedRunOut {
      * @memberof AgentRoutedRunOut
      */
     'instructions'?: string;
+    /**
+     * KnownHosts is the forge\'s host key, to check the connection DeployKey opens.
+     * @type {string}
+     * @memberof AgentRoutedRunOut
+     */
+    'knownHosts'?: string;
     /**
      * Model is the model the person asked the run\'s agent to think with, by the id GET /v1/models lists. Empty is the machine\'s own default.
      * @type {string}
@@ -69,11 +87,23 @@ export interface AgentRoutedRunOut {
      */
     'prompt'?: string;
     /**
+     * ReadOnly tells the machine this run may not write to the granted folder or checkout, commit, push or open a pull request: its answer is the run\'s terminal status, reported with changed:false. The harness refuses the run if it cannot honour it. This contains one run on the machine; it is not a security boundary against the machine\'s owner. Not to be confused with DeployKey being read-only.
+     * @type {boolean}
+     * @memberof AgentRoutedRunOut
+     */
+    'readOnly'?: boolean;
+    /**
      * Repo is the repository to work in and CloneURL is how to fetch it.
      * @type {string}
      * @memberof AgentRoutedRunOut
      */
     'repo'?: string;
+    /**
+     * Sandbox is the per-run sandbox policy the machine runner must enforce: \"read-only\", \"workspace-write\", or \"danger-full-access\". Empty uses the runner\'s default (or \"read-only\" when ReadOnly is true).
+     * @type {string}
+     * @memberof AgentRoutedRunOut
+     */
+    'sandbox'?: string;
     /**
      * SessionID is the live session opened at dispatch; the machine streams its turns into it.
      * @type {string}

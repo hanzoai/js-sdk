@@ -63,6 +63,12 @@ export interface LinkEnrollReq {
      */
     'provider'?: string;
     /**
+     * ShareScope optionally sets who in the org may view this link: `private` (default), `team`, or `org`. Omitting it defaults to `private` on first register and preserves the existing scope on heartbeat updates.
+     * @type {string}
+     * @memberof LinkEnrollReq
+     */
+    'share_scope'?: string;
+    /**
      * 
      * @type {any}
      * @memberof LinkEnrollReq

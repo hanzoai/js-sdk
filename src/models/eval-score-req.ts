@@ -13,6 +13,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { EvalRunRef } from './eval-run-ref';
 
 /**
  * 
@@ -56,6 +59,12 @@ export interface EvalScoreReq {
      * @memberof EvalScoreReq
      */
     'runName'?: string;
+    /**
+     * Ref optionally attaches the shared typed execution reference (run_id, study_id, benchmark_id, candidate_id, item_id, trace_id) to this score event.
+     * @type {EvalRunRef}
+     * @memberof EvalScoreReq
+     */
+    'runRef'?: EvalRunRef;
     /**
      * StringValue is the label of a CATEGORICAL score, which must be one the rubric allows.
      * @type {string}

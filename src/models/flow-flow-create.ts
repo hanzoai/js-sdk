@@ -27,16 +27,28 @@ export interface FlowFlowCreate {
      */
     'data'?: any;
     /**
-     * Description says what the workflow does.
+     * Description says what the flow does.
      * @type {string}
      * @memberof FlowFlowCreate
      */
     'description'?: string;
     /**
-     * Name is the workflow\'s display name, unique within the org\'s project (the product de-duplicates by suffixing).
+     * Enabled activates the flow on create and arms its durable schedule when a cron/schedule trigger is present.
+     * @type {boolean}
+     * @memberof FlowFlowCreate
+     */
+    'enabled'?: boolean;
+    /**
+     * Name is the flow\'s display name.
      * @type {string}
      * @memberof FlowFlowCreate
      */
     'name'?: string;
+    /**
+     * Schedule is an optional top-level 5-field cron expression (with optional CRON_TZ=<IANA> prefix).
+     * @type {string}
+     * @memberof FlowFlowCreate
+     */
+    'schedule'?: string;
 }
 

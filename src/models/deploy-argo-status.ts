@@ -18,6 +18,9 @@
 import type { DeployArgoHealth } from './deploy-argo-health';
 // May contain unused imports in some cases
 // @ts-ignore
+import type { DeployArgoHistory } from './deploy-argo-history';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { DeployArgoResourceStatus } from './deploy-argo-resource-status';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -38,6 +41,12 @@ export interface DeployArgoStatus {
      * @memberof DeployArgoStatus
      */
     'health'?: DeployArgoHealth;
+    /**
+     * History is the revisions the application was deployed at, OLDEST first as argocd orders it: what a sync may name to roll back to. Only the read of ONE application answers it — a CD row\'s deploy log and a site\'s kept releases; an App CR keeps none.
+     * @type {Array<DeployArgoHistory>}
+     * @memberof DeployArgoStatus
+     */
+    'history'?: Array<DeployArgoHistory>;
     /**
      * ReconciledAt is when the desired state was last compared against the cluster, RFC 3339. Empty for an App CR — the projection derives its verdict at read time and nothing records a comparison — and CD\'s own status.reconciledAt for a CD row.
      * @type {string}

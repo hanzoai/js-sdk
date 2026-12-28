@@ -21,10 +21,22 @@
  */
 export interface ProviderGoogleUserConnectIn {
     /**
+     * Mode optionally narrows requested permissions across selected services: \"full\" (default), \"readonly\" (read-only Drive, Gmail, and Calendar), or \"file\" (uses drive.file instead of full drive).
+     * @type {string}
+     * @memberof ProviderGoogleUserConnectIn
+     */
+    'mode'?: string;
+    /**
      * Return is the page the callback sends the person back to, with complete=google&grant=<id> (or error=google&reason=<why>) added to its query. It must name one of this deployment\'s return pages; anything else, or nothing, returns to the console\'s /connectors.
      * @type {string}
      * @memberof ProviderGoogleUserConnectIn
      */
     'return'?: string;
+    /**
+     * Services optionally selects which Google Workspace services to request: any subset of \"drive\", \"gmail\", and \"calendar\" (or specific scope suffixes such as \"drive.readonly\", \"drive.file\", \"gmail.send\"). Defaults to all three so one sign-in unlocks Drive, Gmail, and Calendar.
+     * @type {Array<string>}
+     * @memberof ProviderGoogleUserConnectIn
+     */
+    'services'?: Array<string>;
 }
 

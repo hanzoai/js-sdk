@@ -94,13 +94,11 @@ async function six(): Promise<void> {
 
   const jobs = await client.gpus.queue({ zoo_family: 'zen7', lineage_id: 'lin-zen7-v2g' });
   void jobs[0]?.progress?.pct;
-  const rcpt = await client.gpus.dispatchResearch({
-    kind: 'bench',
-    repo: 'hanzoai/cli',
-    command: 'cargo test',
-    zoo_family: 'zen7',
-    lineage_id: 'lin-zen7-v2g',
-  });
-  void rcpt.scheduler_id;
+  const made = await client.science.runs.create({ dispatch: true, kind: 'test', command: 'cargo test' });
+  const run = await client.science.runs.get(made.run_id);
+  void run.state;
+  await client.science.runs.cancel(made.run_id);
+  const machines = await client.science.machines.list();
+  void machines[0]?.device_id;
 }
 void six();

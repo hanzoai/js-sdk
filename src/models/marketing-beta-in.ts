@@ -36,16 +36,64 @@ export interface MarketingBetaIn {
      */
     'betas'?: Array<string>;
     /**
+     * Chipset names the applicant\'s processor or accelerator chipset (e.g., Apple M4 Max, NVIDIA B200, NVIDIA GB10, AMD Instinct).
+     * @type {string}
+     * @memberof MarketingBetaIn
+     */
+    'chipset'?: string;
+    /**
+     * ClusterCapacity describes workstation or cluster scale (e.g., single workstation, multi-GPU node, cluster scale).
+     * @type {string}
+     * @memberof MarketingBetaIn
+     */
+    'cluster_capacity'?: string;
+    /**
+     * Hardware describes the applicant\'s primary compute hardware (e.g., Apple Mac Studio, 8x NVIDIA H100).
+     * @type {string}
+     * @memberof MarketingBetaIn
+     */
+    'hardware'?: string;
+    /**
+     * IntendedUseCases describes the applicant\'s intended research or evaluation use cases.
+     * @type {string}
+     * @memberof MarketingBetaIn
+     */
+    'intended_use_cases'?: string;
+    /**
      * Lead is the reference the application was filed under as a lead (POST /v1/marketing/leads), so the record and the lead are one person\'s.
      * @type {string}
      * @memberof MarketingBetaIn
      */
     'lead'?: string;
     /**
-     * Program is the program applied to: beta, research or partner.
+     * Memory describes total system or GPU memory capacity (e.g., 128GB unified, 640GB VRAM).
+     * @type {string}
+     * @memberof MarketingBetaIn
+     */
+    'memory'?: string;
+    /**
+     * MemoryGB is the applicant\'s numeric system or GPU memory capacity in gigabytes.
+     * @type {number}
+     * @memberof MarketingBetaIn
+     */
+    'memory_gb'?: number;
+    /**
+     * Program is the program applied to: beta, research, partner, mugen, satori, or zen8.
      * @type {string}
      * @memberof MarketingBetaIn
      */
     'program'?: string;
+    /**
+     * RequestedTracks lists specific research or model tracks requested by the applicant (e.g., zen8, satori, mugen).
+     * @type {Array<string>}
+     * @memberof MarketingBetaIn
+     */
+    'requested_tracks'?: Array<string>;
+    /**
+     * ResearchInterests lists the applicant\'s research interests and focus areas.
+     * @type {Array<string>}
+     * @memberof MarketingBetaIn
+     */
+    'research_interests'?: Array<string>;
 }
 

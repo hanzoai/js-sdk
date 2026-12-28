@@ -24,6 +24,12 @@ import type { BillingInvoiceLine } from './billing-invoice-line';
  */
 export interface BillingRaiseIn {
     /**
+     * ClientRef is the caller\'s own reference for the invoice (at most 128 characters), stored on the invoice and matched by GET /v1/billing/invoices?clientRef=. Appended last for ZAP wire.
+     * @type {string}
+     * @memberof BillingRaiseIn
+     */
+    'clientRef'?: string;
+    /**
      * Currency is the ISO 4217 code, lower-cased. Empty means usd.
      * @type {string}
      * @memberof BillingRaiseIn
@@ -35,6 +41,12 @@ export interface BillingRaiseIn {
      * @memberof BillingRaiseIn
      */
     'customerEmail'?: string;
+    /**
+     * IdempotencyKey names this act. The same key with the same invoice answers the invoice first raised and raises nothing; the same key with another invoice is refused 409. Appended last for ZAP wire.
+     * @type {string}
+     * @memberof BillingRaiseIn
+     */
+    'idempotencyKey'?: string;
     /**
      * Lines are the charges. The invoice subtotal and amount due are COMPUTED from these — there is no total field to send, because a total that disagreed with its own lines would bill a number nobody could derive.
      * @type {Array<BillingInvoiceLine>}

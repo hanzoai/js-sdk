@@ -13,6 +13,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { EvalRunRef } from './eval-run-ref';
 
 /**
  * 
@@ -50,6 +53,12 @@ export interface EvalScoreView {
      * @memberof EvalScoreView
      */
     'runName'?: string;
+    /**
+     * Ref is the shared typed execution reference linking this score across science planes.
+     * @type {EvalRunRef}
+     * @memberof EvalScoreView
+     */
+    'runRef'?: EvalRunRef;
     /**
      * StringValue is the label of a CATEGORICAL score.
      * @type {string}

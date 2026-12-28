@@ -42,7 +42,7 @@ export interface ContentPublishResult {
      */
     'results'?: Array<ContentChannelResult>;
     /**
-     * Status is the ONE headline, drawn from: \"distributed\" (something is on record and went out now), \"scheduled\" (same, handed to the channel\'s own scheduler for later), \"failed\" (nothing is on record — this fan-out missed entirely and no earlier one landed), \"in_progress\" (another publisher holds the item, so this call posted NOTHING and the caller retries), and \"not_configured\" (no distribution edge is wired; a transition records it instead of failing). A partial fan-out is \"distributed\"/\"scheduled\", never \"failed\" — the per-channel truth is in Results.
+     * Status is the ONE headline, drawn from: \"distributed\" (something is on record and a provider answered it published), \"submitted\" (on record, accepted for delivery, outcome to come from the provider), \"scheduled\" (on record in social\'s scheduler for later), \"failed\" (nothing is on record — this fan-out missed entirely and no earlier one landed), \"in_progress\" (another publisher holds the item, so this call posted NOTHING and the caller retries), and \"not_configured\" (no distribution edge is wired; a transition records it instead of failing). A partial fan-out is \"distributed\"/\"scheduled\", never \"failed\" — the per-channel truth is in Results.
      * @type {string}
      * @memberof ContentPublishResult
      */

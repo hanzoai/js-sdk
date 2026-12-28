@@ -75,6 +75,12 @@ export interface LinkLinkView {
      */
     'os'?: string;
     /**
+     * Owned is true when the signed-in caller owns this link, and false for org-shared teammate links.
+     * @type {boolean}
+     * @memberof LinkLinkView
+     */
+    'owned'?: boolean;
+    /**
      * Plan is the provider plan label (e.g. \"Claude Max\").
      * @type {string}
      * @memberof LinkLinkView
@@ -86,6 +92,12 @@ export interface LinkLinkView {
      * @memberof LinkLinkView
      */
     'provider'?: string;
+    /**
+     * ShareScope controls opt-in visibility within the org: `private` (default, owner only), `team`, or `org`.
+     * @type {string}
+     * @memberof LinkLinkView
+     */
+    'share_scope'?: string;
     /**
      * Status is linked or revoked. Revoked rows are retained for history.
      * @type {string}

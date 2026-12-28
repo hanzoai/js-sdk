@@ -114,13 +114,14 @@ export const NotifyApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
-         * Delivers one transactional message by email or SMS through the caller org\'s own provider credential.  The channel comes from the body — sms or email — and the provider credential is read from KMS at orgs/<org>/notify/<service>/<key>, never from the environment. The org is the validated principal\'s, never a client-supplied value, so a caller can only ever send as their own tenant; an unauthenticated caller gets 401. Naming no provider picks the one whose credentials are actually configured (Twilio, then Plivo for SMS; Twilio Email, then SMTP for email) and fails closed when none is. Delivery is synchronous and per recipient: one recipient answers the bare {message_id,status} outcome, several answer the {items:[…]} envelope. A terminal provider failure is a 200 whose status is failed with the reason in error, never a transport error. sync=true is REQUIRED — an async dispatch answers 503, because the queue plane that would run it is owned elsewhere. The message body wins verbatim when present; otherwise template_id (or the event name) selects a built-in template rendered against template_vars.
+         * Delivers one transactional message by email or SMS through the caller org\'s own provider credential.  The channel comes from the body — sms or email — and the provider credential is read from KMS at orgs/<org>/notify/<service>/<key>, never from the environment. The org is the validated principal\'s, never a client-supplied value, so a caller can only ever send as their own tenant; an unauthenticated caller gets 401. Naming no provider picks the one whose credentials are actually configured (Twilio, then Plivo for SMS; Twilio Email, then SMTP for email) and fails closed when none is. Delivery is synchronous and per recipient: one recipient answers the bare {message_id,status} outcome, several answer the {items:[…]} envelope. A terminal provider failure is a 200 whose status is failed with the reason in error, never a transport error. sync=true is REQUIRED — an async dispatch answers 503, because the queue plane that would run it is owned elsewhere. The message body wins verbatim when present; otherwise template_id (or the event name) selects a built-in template rendered against template_vars.  An Idempotency-Key header makes a retry safe. The same key with the same message, in this org, answers what the first send answered and sends nothing; the same key with another message is 409, and so is a send under a key another send is still using. A key under which every recipient failed is given back, so it can send again. A key whose first send stopped before it finished answers 409 with code idempotency_key_stuck: find out whether the message arrived before sending it again under a new key. A key is at most 128 characters.
          * @summary Delivers one transactional message by email or SMS through the caller org\'s own provider credential.
          * @param {NotifyNotifySend} notifyNotifySend 
+         * @param {string} [idempotencyKey] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        postNotifySend: async (notifyNotifySend: NotifyNotifySend, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        postNotifySend: async (notifyNotifySend: NotifyNotifySend, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'notifyNotifySend' is not null or undefined
             assertParamExists('postNotifySend', 'notifyNotifySend', notifyNotifySend)
             const localVarPath = `/v1/notify/send`;
@@ -143,6 +144,9 @@ export const NotifyApiAxiosParamCreator = function (configuration?: Configuratio
     
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
+            if (idempotencyKey != null) {
+                localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
+            }
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -154,13 +158,14 @@ export const NotifyApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
-         * Delivers one transactional email through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to email, OVERRIDING whatever the body names — so a body that says sms still goes out as mail. The provider is the org\'s own email credential from KMS (Twilio Email, then SMTP), resolved for the validated principal\'s org; an unauthenticated caller gets 401. Subject is carried on the email channel only.
+         * Delivers one transactional email through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to email, OVERRIDING whatever the body names — so a body that says sms still goes out as mail. The provider is the org\'s own email credential from KMS (Twilio Email, then SMTP), resolved for the validated principal\'s org; an unauthenticated caller gets 401. Subject is carried on the email channel only.  An Idempotency-Key header makes a retry safe, as on the generic send: a repeat with the same key and message answers the first send and sends nothing.
          * @summary Delivers one transactional email through the caller org\'s own provider credential.
          * @param {NotifyNotifySend} notifyNotifySend 
+         * @param {string} [idempotencyKey] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        postNotifySendEmail: async (notifyNotifySend: NotifyNotifySend, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        postNotifySendEmail: async (notifyNotifySend: NotifyNotifySend, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'notifyNotifySend' is not null or undefined
             assertParamExists('postNotifySendEmail', 'notifyNotifySend', notifyNotifySend)
             const localVarPath = `/v1/notify/send/email`;
@@ -183,6 +188,9 @@ export const NotifyApiAxiosParamCreator = function (configuration?: Configuratio
     
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
+            if (idempotencyKey != null) {
+                localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
+            }
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -194,13 +202,14 @@ export const NotifyApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
-         * Delivers one transactional SMS through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to sms, OVERRIDING whatever the body names — so a body that says email still goes out as a text message. The provider is the org\'s own SMS credential from KMS (Twilio, then Plivo), resolved for the validated principal\'s org; an unauthenticated caller gets 401.
+         * Delivers one transactional SMS through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to sms, OVERRIDING whatever the body names — so a body that says email still goes out as a text message. The provider is the org\'s own SMS credential from KMS (Twilio, then Plivo), resolved for the validated principal\'s org; an unauthenticated caller gets 401.  An Idempotency-Key header makes a retry safe, as on the generic send: a repeat with the same key and message answers the first send and sends nothing.
          * @summary Delivers one transactional SMS through the caller org\'s own provider credential.
          * @param {NotifyNotifySend} notifyNotifySend 
+         * @param {string} [idempotencyKey] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        postNotifySendSms: async (notifyNotifySend: NotifyNotifySend, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        postNotifySendSms: async (notifyNotifySend: NotifyNotifySend, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'notifyNotifySend' is not null or undefined
             assertParamExists('postNotifySendSms', 'notifyNotifySend', notifyNotifySend)
             const localVarPath = `/v1/notify/send/sms`;
@@ -223,6 +232,9 @@ export const NotifyApiAxiosParamCreator = function (configuration?: Configuratio
     
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
+            if (idempotencyKey != null) {
+                localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
+            }
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -318,40 +330,43 @@ export const NotifyApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Delivers one transactional message by email or SMS through the caller org\'s own provider credential.  The channel comes from the body — sms or email — and the provider credential is read from KMS at orgs/<org>/notify/<service>/<key>, never from the environment. The org is the validated principal\'s, never a client-supplied value, so a caller can only ever send as their own tenant; an unauthenticated caller gets 401. Naming no provider picks the one whose credentials are actually configured (Twilio, then Plivo for SMS; Twilio Email, then SMTP for email) and fails closed when none is. Delivery is synchronous and per recipient: one recipient answers the bare {message_id,status} outcome, several answer the {items:[…]} envelope. A terminal provider failure is a 200 whose status is failed with the reason in error, never a transport error. sync=true is REQUIRED — an async dispatch answers 503, because the queue plane that would run it is owned elsewhere. The message body wins verbatim when present; otherwise template_id (or the event name) selects a built-in template rendered against template_vars.
+         * Delivers one transactional message by email or SMS through the caller org\'s own provider credential.  The channel comes from the body — sms or email — and the provider credential is read from KMS at orgs/<org>/notify/<service>/<key>, never from the environment. The org is the validated principal\'s, never a client-supplied value, so a caller can only ever send as their own tenant; an unauthenticated caller gets 401. Naming no provider picks the one whose credentials are actually configured (Twilio, then Plivo for SMS; Twilio Email, then SMTP for email) and fails closed when none is. Delivery is synchronous and per recipient: one recipient answers the bare {message_id,status} outcome, several answer the {items:[…]} envelope. A terminal provider failure is a 200 whose status is failed with the reason in error, never a transport error. sync=true is REQUIRED — an async dispatch answers 503, because the queue plane that would run it is owned elsewhere. The message body wins verbatim when present; otherwise template_id (or the event name) selects a built-in template rendered against template_vars.  An Idempotency-Key header makes a retry safe. The same key with the same message, in this org, answers what the first send answered and sends nothing; the same key with another message is 409, and so is a send under a key another send is still using. A key under which every recipient failed is given back, so it can send again. A key whose first send stopped before it finished answers 409 with code idempotency_key_stuck: find out whether the message arrived before sending it again under a new key. A key is at most 128 characters.
          * @summary Delivers one transactional message by email or SMS through the caller org\'s own provider credential.
          * @param {NotifyNotifySend} notifyNotifySend 
+         * @param {string} [idempotencyKey] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async postNotifySend(notifyNotifySend: NotifyNotifySend, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.postNotifySend(notifyNotifySend, options);
+        async postNotifySend(notifyNotifySend: NotifyNotifySend, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postNotifySend(notifyNotifySend, idempotencyKey, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['NotifyApi.postNotifySend']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Delivers one transactional email through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to email, OVERRIDING whatever the body names — so a body that says sms still goes out as mail. The provider is the org\'s own email credential from KMS (Twilio Email, then SMTP), resolved for the validated principal\'s org; an unauthenticated caller gets 401. Subject is carried on the email channel only.
+         * Delivers one transactional email through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to email, OVERRIDING whatever the body names — so a body that says sms still goes out as mail. The provider is the org\'s own email credential from KMS (Twilio Email, then SMTP), resolved for the validated principal\'s org; an unauthenticated caller gets 401. Subject is carried on the email channel only.  An Idempotency-Key header makes a retry safe, as on the generic send: a repeat with the same key and message answers the first send and sends nothing.
          * @summary Delivers one transactional email through the caller org\'s own provider credential.
          * @param {NotifyNotifySend} notifyNotifySend 
+         * @param {string} [idempotencyKey] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async postNotifySendEmail(notifyNotifySend: NotifyNotifySend, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.postNotifySendEmail(notifyNotifySend, options);
+        async postNotifySendEmail(notifyNotifySend: NotifyNotifySend, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postNotifySendEmail(notifyNotifySend, idempotencyKey, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['NotifyApi.postNotifySendEmail']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Delivers one transactional SMS through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to sms, OVERRIDING whatever the body names — so a body that says email still goes out as a text message. The provider is the org\'s own SMS credential from KMS (Twilio, then Plivo), resolved for the validated principal\'s org; an unauthenticated caller gets 401.
+         * Delivers one transactional SMS through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to sms, OVERRIDING whatever the body names — so a body that says email still goes out as a text message. The provider is the org\'s own SMS credential from KMS (Twilio, then Plivo), resolved for the validated principal\'s org; an unauthenticated caller gets 401.  An Idempotency-Key header makes a retry safe, as on the generic send: a repeat with the same key and message answers the first send and sends nothing.
          * @summary Delivers one transactional SMS through the caller org\'s own provider credential.
          * @param {NotifyNotifySend} notifyNotifySend 
+         * @param {string} [idempotencyKey] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async postNotifySendSms(notifyNotifySend: NotifyNotifySend, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.postNotifySendSms(notifyNotifySend, options);
+        async postNotifySendSms(notifyNotifySend: NotifyNotifySend, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postNotifySendSms(notifyNotifySend, idempotencyKey, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['NotifyApi.postNotifySendSms']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -401,34 +416,34 @@ export const NotifyApiFactory = function (configuration?: Configuration, basePat
             return localVarFp.getNotifyHealth(options).then((request) => request(axios, basePath));
         },
         /**
-         * Delivers one transactional message by email or SMS through the caller org\'s own provider credential.  The channel comes from the body — sms or email — and the provider credential is read from KMS at orgs/<org>/notify/<service>/<key>, never from the environment. The org is the validated principal\'s, never a client-supplied value, so a caller can only ever send as their own tenant; an unauthenticated caller gets 401. Naming no provider picks the one whose credentials are actually configured (Twilio, then Plivo for SMS; Twilio Email, then SMTP for email) and fails closed when none is. Delivery is synchronous and per recipient: one recipient answers the bare {message_id,status} outcome, several answer the {items:[…]} envelope. A terminal provider failure is a 200 whose status is failed with the reason in error, never a transport error. sync=true is REQUIRED — an async dispatch answers 503, because the queue plane that would run it is owned elsewhere. The message body wins verbatim when present; otherwise template_id (or the event name) selects a built-in template rendered against template_vars.
+         * Delivers one transactional message by email or SMS through the caller org\'s own provider credential.  The channel comes from the body — sms or email — and the provider credential is read from KMS at orgs/<org>/notify/<service>/<key>, never from the environment. The org is the validated principal\'s, never a client-supplied value, so a caller can only ever send as their own tenant; an unauthenticated caller gets 401. Naming no provider picks the one whose credentials are actually configured (Twilio, then Plivo for SMS; Twilio Email, then SMTP for email) and fails closed when none is. Delivery is synchronous and per recipient: one recipient answers the bare {message_id,status} outcome, several answer the {items:[…]} envelope. A terminal provider failure is a 200 whose status is failed with the reason in error, never a transport error. sync=true is REQUIRED — an async dispatch answers 503, because the queue plane that would run it is owned elsewhere. The message body wins verbatim when present; otherwise template_id (or the event name) selects a built-in template rendered against template_vars.  An Idempotency-Key header makes a retry safe. The same key with the same message, in this org, answers what the first send answered and sends nothing; the same key with another message is 409, and so is a send under a key another send is still using. A key under which every recipient failed is given back, so it can send again. A key whose first send stopped before it finished answers 409 with code idempotency_key_stuck: find out whether the message arrived before sending it again under a new key. A key is at most 128 characters.
          * @summary Delivers one transactional message by email or SMS through the caller org\'s own provider credential.
          * @param {NotifyApiPostNotifySendRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         postNotifySend(requestParameters: NotifyApiPostNotifySendRequest, options?: RawAxiosRequestConfig): AxiosPromise<any> {
-            return localVarFp.postNotifySend(requestParameters.notifyNotifySend, options).then((request) => request(axios, basePath));
+            return localVarFp.postNotifySend(requestParameters.notifyNotifySend, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
         },
         /**
-         * Delivers one transactional email through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to email, OVERRIDING whatever the body names — so a body that says sms still goes out as mail. The provider is the org\'s own email credential from KMS (Twilio Email, then SMTP), resolved for the validated principal\'s org; an unauthenticated caller gets 401. Subject is carried on the email channel only.
+         * Delivers one transactional email through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to email, OVERRIDING whatever the body names — so a body that says sms still goes out as mail. The provider is the org\'s own email credential from KMS (Twilio Email, then SMTP), resolved for the validated principal\'s org; an unauthenticated caller gets 401. Subject is carried on the email channel only.  An Idempotency-Key header makes a retry safe, as on the generic send: a repeat with the same key and message answers the first send and sends nothing.
          * @summary Delivers one transactional email through the caller org\'s own provider credential.
          * @param {NotifyApiPostNotifySendEmailRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         postNotifySendEmail(requestParameters: NotifyApiPostNotifySendEmailRequest, options?: RawAxiosRequestConfig): AxiosPromise<any> {
-            return localVarFp.postNotifySendEmail(requestParameters.notifyNotifySend, options).then((request) => request(axios, basePath));
+            return localVarFp.postNotifySendEmail(requestParameters.notifyNotifySend, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
         },
         /**
-         * Delivers one transactional SMS through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to sms, OVERRIDING whatever the body names — so a body that says email still goes out as a text message. The provider is the org\'s own SMS credential from KMS (Twilio, then Plivo), resolved for the validated principal\'s org; an unauthenticated caller gets 401.
+         * Delivers one transactional SMS through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to sms, OVERRIDING whatever the body names — so a body that says email still goes out as a text message. The provider is the org\'s own SMS credential from KMS (Twilio, then Plivo), resolved for the validated principal\'s org; an unauthenticated caller gets 401.  An Idempotency-Key header makes a retry safe, as on the generic send: a repeat with the same key and message answers the first send and sends nothing.
          * @summary Delivers one transactional SMS through the caller org\'s own provider credential.
          * @param {NotifyApiPostNotifySendSmsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         postNotifySendSms(requestParameters: NotifyApiPostNotifySendSmsRequest, options?: RawAxiosRequestConfig): AxiosPromise<any> {
-            return localVarFp.postNotifySendSms(requestParameters.notifyNotifySend, options).then((request) => request(axios, basePath));
+            return localVarFp.postNotifySendSms(requestParameters.notifyNotifySend, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
         },
         /**
          * Sets one of your org\'s notify provider credentials.  The value is sealed in KMS under your org and read by notify alone, at the moment it sends; no route answers it back, this one included. Setting a key that is already set replaces it, which is how a credential is rotated, and the next send uses the new value. The key must be one the provider reads — Twilio\'s account-sid, auth-token and from-number, say — and anything else is a 400 naming the keys it does read. An unknown provider is a 404.  Org admin only: a credential set here is what every message the org sends goes out with.
@@ -476,6 +491,13 @@ export interface NotifyApiPostNotifySendRequest {
      * @memberof NotifyApiPostNotifySend
      */
     readonly notifyNotifySend: NotifyNotifySend
+
+    /**
+     * 
+     * @type {string}
+     * @memberof NotifyApiPostNotifySend
+     */
+    readonly idempotencyKey?: string
 }
 
 /**
@@ -490,6 +512,13 @@ export interface NotifyApiPostNotifySendEmailRequest {
      * @memberof NotifyApiPostNotifySendEmail
      */
     readonly notifyNotifySend: NotifyNotifySend
+
+    /**
+     * 
+     * @type {string}
+     * @memberof NotifyApiPostNotifySendEmail
+     */
+    readonly idempotencyKey?: string
 }
 
 /**
@@ -504,6 +533,13 @@ export interface NotifyApiPostNotifySendSmsRequest {
      * @memberof NotifyApiPostNotifySendSms
      */
     readonly notifyNotifySend: NotifyNotifySend
+
+    /**
+     * 
+     * @type {string}
+     * @memberof NotifyApiPostNotifySendSms
+     */
+    readonly idempotencyKey?: string
 }
 
 /**
@@ -565,7 +601,7 @@ export class NotifyApi extends BaseAPI {
     }
 
     /**
-     * Delivers one transactional message by email or SMS through the caller org\'s own provider credential.  The channel comes from the body — sms or email — and the provider credential is read from KMS at orgs/<org>/notify/<service>/<key>, never from the environment. The org is the validated principal\'s, never a client-supplied value, so a caller can only ever send as their own tenant; an unauthenticated caller gets 401. Naming no provider picks the one whose credentials are actually configured (Twilio, then Plivo for SMS; Twilio Email, then SMTP for email) and fails closed when none is. Delivery is synchronous and per recipient: one recipient answers the bare {message_id,status} outcome, several answer the {items:[…]} envelope. A terminal provider failure is a 200 whose status is failed with the reason in error, never a transport error. sync=true is REQUIRED — an async dispatch answers 503, because the queue plane that would run it is owned elsewhere. The message body wins verbatim when present; otherwise template_id (or the event name) selects a built-in template rendered against template_vars.
+     * Delivers one transactional message by email or SMS through the caller org\'s own provider credential.  The channel comes from the body — sms or email — and the provider credential is read from KMS at orgs/<org>/notify/<service>/<key>, never from the environment. The org is the validated principal\'s, never a client-supplied value, so a caller can only ever send as their own tenant; an unauthenticated caller gets 401. Naming no provider picks the one whose credentials are actually configured (Twilio, then Plivo for SMS; Twilio Email, then SMTP for email) and fails closed when none is. Delivery is synchronous and per recipient: one recipient answers the bare {message_id,status} outcome, several answer the {items:[…]} envelope. A terminal provider failure is a 200 whose status is failed with the reason in error, never a transport error. sync=true is REQUIRED — an async dispatch answers 503, because the queue plane that would run it is owned elsewhere. The message body wins verbatim when present; otherwise template_id (or the event name) selects a built-in template rendered against template_vars.  An Idempotency-Key header makes a retry safe. The same key with the same message, in this org, answers what the first send answered and sends nothing; the same key with another message is 409, and so is a send under a key another send is still using. A key under which every recipient failed is given back, so it can send again. A key whose first send stopped before it finished answers 409 with code idempotency_key_stuck: find out whether the message arrived before sending it again under a new key. A key is at most 128 characters.
      * @summary Delivers one transactional message by email or SMS through the caller org\'s own provider credential.
      * @param {NotifyApiPostNotifySendRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -573,11 +609,11 @@ export class NotifyApi extends BaseAPI {
      * @memberof NotifyApi
      */
     public postNotifySend(requestParameters: NotifyApiPostNotifySendRequest, options?: RawAxiosRequestConfig) {
-        return NotifyApiFp(this.configuration).postNotifySend(requestParameters.notifyNotifySend, options).then((request) => request(this.axios, this.basePath));
+        return NotifyApiFp(this.configuration).postNotifySend(requestParameters.notifyNotifySend, requestParameters.idempotencyKey, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * Delivers one transactional email through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to email, OVERRIDING whatever the body names — so a body that says sms still goes out as mail. The provider is the org\'s own email credential from KMS (Twilio Email, then SMTP), resolved for the validated principal\'s org; an unauthenticated caller gets 401. Subject is carried on the email channel only.
+     * Delivers one transactional email through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to email, OVERRIDING whatever the body names — so a body that says sms still goes out as mail. The provider is the org\'s own email credential from KMS (Twilio Email, then SMTP), resolved for the validated principal\'s org; an unauthenticated caller gets 401. Subject is carried on the email channel only.  An Idempotency-Key header makes a retry safe, as on the generic send: a repeat with the same key and message answers the first send and sends nothing.
      * @summary Delivers one transactional email through the caller org\'s own provider credential.
      * @param {NotifyApiPostNotifySendEmailRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -585,11 +621,11 @@ export class NotifyApi extends BaseAPI {
      * @memberof NotifyApi
      */
     public postNotifySendEmail(requestParameters: NotifyApiPostNotifySendEmailRequest, options?: RawAxiosRequestConfig) {
-        return NotifyApiFp(this.configuration).postNotifySendEmail(requestParameters.notifyNotifySend, options).then((request) => request(this.axios, this.basePath));
+        return NotifyApiFp(this.configuration).postNotifySendEmail(requestParameters.notifyNotifySend, requestParameters.idempotencyKey, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * Delivers one transactional SMS through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to sms, OVERRIDING whatever the body names — so a body that says email still goes out as a text message. The provider is the org\'s own SMS credential from KMS (Twilio, then Plivo), resolved for the validated principal\'s org; an unauthenticated caller gets 401.
+     * Delivers one transactional SMS through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to sms, OVERRIDING whatever the body names — so a body that says email still goes out as a text message. The provider is the org\'s own SMS credential from KMS (Twilio, then Plivo), resolved for the validated principal\'s org; an unauthenticated caller gets 401.  An Idempotency-Key header makes a retry safe, as on the generic send: a repeat with the same key and message answers the first send and sends nothing.
      * @summary Delivers one transactional SMS through the caller org\'s own provider credential.
      * @param {NotifyApiPostNotifySendSmsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -597,7 +633,7 @@ export class NotifyApi extends BaseAPI {
      * @memberof NotifyApi
      */
     public postNotifySendSms(requestParameters: NotifyApiPostNotifySendSmsRequest, options?: RawAxiosRequestConfig) {
-        return NotifyApiFp(this.configuration).postNotifySendSms(requestParameters.notifyNotifySend, options).then((request) => request(this.axios, this.basePath));
+        return NotifyApiFp(this.configuration).postNotifySendSms(requestParameters.notifyNotifySend, requestParameters.idempotencyKey, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

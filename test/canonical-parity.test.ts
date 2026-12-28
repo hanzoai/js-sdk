@@ -1,5 +1,5 @@
 // canonical-parity — strictly typed unit + mock HTTP tests for /v1/post, /v1/plugins,
-// /v1/sync, /v1/autopilot, /v1/gpus, and /v1/research/dispatch.
+// /v1/sync, /v1/autopilot, /v1/gpus, and /v1/science.
 
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -102,23 +102,12 @@ function startMockServer(): {
           ],
         },
       ],
-      'POST /v1/gpus/dev_1%3A0/run': [200, { id: 'job_2', status: 'queued', gpu: 'dev_1:0', zoo_family: 'zen7', lineage_id: 'lin-zen7-v2g' }],
       'DELETE /v1/gpus/queue/job_2': [200, { id: 'job_2', status: 'canceled' }],
-      'POST /v1/research/dispatch': [
-        200,
-        {
-          id: 'disp_1',
-          scheduler_id: 'sched_1',
-          ledger_receipt_id: 'rcpt_1',
-          ledger_receipt_sha256: 'abc123',
-          status: 'queued',
-          zoo_family: 'zen7',
-          species: 'zen',
-          lineage_id: 'lin-zen7-v2g',
-          hypothesis_id: 'hyp_1',
-        },
-      ],
-      'POST /v1/research/dispatch/disp_1/cancel': [200, { id: 'disp_1', status: 'cancelled' }],
+      'POST /v1/science/runs': [201, { run_id: 'run_1', kind: 'test', dispatched: true, machine: 'dev_1' }],
+      'GET /v1/science/runs': [200, { runs: [{ run_id: 'run_1', job_id: 'job_1', state: 'queued' }] }],
+      'GET /v1/science/runs/run_1': [200, { run_id: 'run_1', job_id: 'job_1', state: 'running' }],
+      'POST /v1/science/runs/run_1/cancel': [200, { run_id: 'run_1', job_id: 'job_1' }],
+      'GET /v1/science/machines': [200, { machines: [{ device_id: 'dev_1', name: 'dgx', online: true, runs: [] }] }],
     };
 
     const hit = routes[`${req.method} ${url.pathname}`];
@@ -129,7 +118,7 @@ function startMockServer(): {
   return { server, calls };
 }
 
-test('canonical post, plugins, sync, autopilot, and gpus parity', async () => {
+test('canonical post, plugins, sync, autopilot, gpus, and science parity', async () => {
   const { server, calls } = startMockServer();
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   const addr = server.address();
@@ -178,7 +167,7 @@ test('canonical post, plugins, sync, autopilot, and gpus parity', async () => {
     assert.equal((await c.autopilot.runFlow('flw_1')).id, 'run_1');
     assert.equal((await c.autopilot.listRuns()).data[0]?.id, 'run_1');
 
-    // /v1/gpus + Zoo/Science lineage & progress + /v1/research/dispatch
+    // /v1/gpus + Zoo/Science lineage & progress + /v1/science
     assert.equal((await c.gpus.list({ backend: 'cuda', idle: true })).gpus[0]?.id, 'dev_1:0');
     assert.equal((await c.gpus.get('dev_1:0')).queue_depth, 1);
     const jobs = await c.gpus.queue({ zoo_family: 'Zen7', lineage_id: 'lin-zen7-v2g' });
@@ -189,28 +178,15 @@ test('canonical post, plugins, sync, autopilot, and gpus parity', async () => {
     assert.equal(jobs[0]?.progress?.total_steps, 400);
     assert.equal(jobs[0]?.progress?.phase, 'qat');
 
-    const submitted = await c.gpus.run({
-      gpu: 'dev_1:0',
-      command: ['hanzo-engine', 'distill'],
-      zoo_family: 'Zen7',
-      lineage_id: 'lin-zen7-v2g',
-    });
-    assert.equal(submitted.id, 'job_2');
     await c.gpus.cancel('job_2');
 
-    const rcpt = await c.gpus.dispatchResearch({
-      kind: 'bench',
-      repo: 'hanzoai/cli',
-      command: 'cargo test',
-      zoo_family: 'Zen7',
-      species: 'Zen',
-      lineage_id: 'lin-zen7-v2g',
-      hypothesis_id: 'hyp_1',
-    });
-    assert.equal(rcpt.id, 'disp_1');
-    assert.equal(rcpt.zoo_family, 'zen7');
-    assert.equal(rcpt.lineage_id, 'lin-zen7-v2g');
-    await c.gpus.cancelResearch('disp_1', 'done');
+    // /v1/science
+    const made = await c.science.runs.create({ dispatch: true, kind: 'test', target: 'dgx', command: 'make test' });
+    assert.equal(made.run_id, 'run_1');
+    assert.equal((await c.science.runs.list({ kind: 'test' })).runs[0]?.state, 'queued');
+    assert.equal((await c.science.runs.get('run_1')).state, 'running');
+    assert.equal((await c.science.runs.cancel('run_1', 'done')).job_id, 'job_1');
+    assert.equal((await c.science.machines.list())[0]?.name, 'dgx');
 
     const syncList = calls.find((x) => x.method === 'GET' && x.pathname === '/v1/sync');
     assert.equal(syncList?.query.refresh, 'true');

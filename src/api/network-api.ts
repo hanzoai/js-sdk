@@ -28,6 +28,28 @@ import type { NetworkIdentityList } from '../models';
 // @ts-ignore
 import type { NetworkIdentityView } from '../models';
 // @ts-ignore
+import type { NetworkInviteCheckIn } from '../models';
+// @ts-ignore
+import type { NetworkInviteVerdict } from '../models';
+// @ts-ignore
+import type { NetworkMeshCapacityView } from '../models';
+// @ts-ignore
+import type { NetworkMeshNodeIn } from '../models';
+// @ts-ignore
+import type { NetworkMeshNodeList } from '../models';
+// @ts-ignore
+import type { NetworkMeshNodeView } from '../models';
+// @ts-ignore
+import type { NetworkMeshPublishIn } from '../models';
+// @ts-ignore
+import type { NetworkMeshPublishList } from '../models';
+// @ts-ignore
+import type { NetworkMeshPublishView } from '../models';
+// @ts-ignore
+import type { NetworkMeshReconcileIn } from '../models';
+// @ts-ignore
+import type { NetworkMeshReconcileView } from '../models';
+// @ts-ignore
 import type { NetworkMeshServiceList } from '../models';
 // @ts-ignore
 import type { NetworkNetworkList } from '../models';
@@ -39,6 +61,10 @@ import type { NetworkPublishedView } from '../models';
 import type { NetworkRouterList } from '../models';
 // @ts-ignore
 import type { NetworkServiceIn } from '../models';
+// @ts-ignore
+import type { NetworkWaitlistEntry } from '../models';
+// @ts-ignore
+import type { NetworkWaitlistIn } from '../models';
 // @ts-ignore
 import type { ProblemDetails } from '../models';
 /**
@@ -59,6 +85,44 @@ export const NetworkApiAxiosParamCreator = function (configuration?: Configurati
             assertParamExists('deleteNetworkIdentitiesById', 'id', id)
             const localVarPath = `/v1/network/identities/{id}`
                 .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Removes a node from the caller organization\'s mesh pool and answers 204. A node belonging to another organization or absent from this organization returns 404. Requires organization admin authority (HIP-0527 §2).
+         * @summary Removes a node from the caller organization\'s mesh pool and answers 204.
+         * @param {string} nodeId NodeID is the node\&#39;s unique identifier within the caller\&#39;s organization, bound from the :nodeId path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteNetworkMeshNodesByNodeid: async (nodeId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'nodeId' is not null or undefined
+            assertParamExists('deleteNetworkMeshNodesByNodeid', 'nodeId', nodeId)
+            const localVarPath = `/v1/network/mesh/nodes/{nodeId}`
+                .replace(`{${"nodeId"}}`, encodeURIComponent(String(nodeId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -230,6 +294,146 @@ export const NetworkApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Returns the real measured capacity summary across the caller organization\'s currently online mesh nodes, grouped by execution class, trust tier, and failure domain. Never fabricates or hardcodes capacity values.
+         * @summary Returns the real measured capacity summary across the caller organization\'s currently online mesh nodes, grouped by execution class, trust tier, and failure domain.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNetworkMeshCapacity: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/network/mesh/capacity`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists all mesh nodes registered in the caller\'s organization, evaluating each node\'s live status against the heartbeat freshness TTL.
+         * @summary Lists all mesh nodes registered in the caller\'s organization, evaluating each node\'s live status against the heartbeat freshness TTL.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNetworkMeshNodes: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/network/mesh/nodes`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists the caller organization\'s published HIP-1473 mesh applications alongside live placement status (healthy, degraded, or insufficient_capacity) computed against current node heartbeats.
+         * @summary Lists the caller organization\'s published HIP-1473 mesh applications alongside live placement status (healthy, degraded, or insufficient_capacity) computed against current node heartbeats.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNetworkPublish: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/network/publish`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Inspects one published HIP-1473 mesh application, returning its normalized manifest, canonical SHA-256 digest, live replica placements, and durable failover receipt history. Another organization\'s application returns 404.
+         * @summary Inspects one published HIP-1473 mesh application, returning its normalized manifest, canonical SHA-256 digest, live replica placements, and durable failover receipt history.
+         * @param {string} app App is the DNS-label application name bound from the :app path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNetworkPublishByApp: async (app: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'app' is not null or undefined
+            assertParamExists('getNetworkPublishByApp', 'app', app)
+            const localVarPath = `/v1/network/publish/{app}`
+                .replace(`{${"app"}}`, encodeURIComponent(String(app)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Returns the Zero Trust routers the caller\'s org owns.  One row per real ZT edge-router tagged with the org\'s \"org-<org>\" role attribute, carrying the controller\'s own health signal: \"online\" when connected, \"disabled\" when administratively disabled, \"offline\" otherwise. region is filled only from a \"region-<slug>\" role attribute and omitted when the router carries none, so the column renders \"—\" rather than a guess.  The read degrades rather than erroring: a deployment with no ZT credential, and a controller that cannot be reached, both answer 200 with an empty list.
          * @summary Returns the Zero Trust routers the caller\'s org owns.
          * @param {*} [options] Override http request option.
@@ -338,6 +542,86 @@ export const NetworkApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Says whether an invite code is live: {\"valid\": true} or {\"valid\": false}, and nothing else. It never says why a code is not valid: a code that was never issued, one that is not shaped like a code, one that was revoked and one that has expired get the same status and the same body, and it says nothing of who issued a code. Verifying does not consume the code and does not spend it, and it needs no account. Nothing on the server enforces an invite until redemption exists; the operations that will need one will answer with the problem type invite_required.  A deployment that cannot hold invites, or has issued none yet, answers 503; then a caller past ten requests an hour is 429, a body over 4 KiB 413 and a missing code or a body that is not JSON 400, in that order. A caller that has missed five times in an hour is refused 429 until the window passes, whatever it asks, so the refusal says nothing about whether a code would have been valid, and Retry-After says when to come back. The limits are per network address (an IPv6 /64, with the /48 around it counted at sixteen times as much): clients behind one address share them, and so do callers whose address is unknown.
+         * @summary Says whether an invite code is live: {\"valid\": true} or {\"valid\": false}, and nothing else.
+         * @param {NetworkInviteCheckIn} networkInviteCheckIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNetworkInviteVerify: async (networkInviteCheckIn: NetworkInviteCheckIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'networkInviteCheckIn' is not null or undefined
+            assertParamExists('postNetworkInviteVerify', 'networkInviteCheckIn', networkInviteCheckIn)
+            const localVarPath = `/v1/network/invite/verify`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(networkInviteCheckIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Checks node online state and heartbeat freshness TTL for a published application, evicts offline or unhealthy replicas, automatically promotes replacement replicas on healthy eligible nodes in independent failure domains, and persists durable FailoverReceipts.  Requires organization admin authority (including audited /v1/iam/assume sessions per HIP-0527 §2).
+         * @summary Checks node online state and heartbeat freshness TTL for a published application, evicts offline or unhealthy replicas, automatically promotes replacement replicas on healthy eligible nodes in independent failure domains, and persists durable FailoverReceipts.
+         * @param {string} app App is the DNS-label application name bound from the :app path segment.
+         * @param {NetworkMeshReconcileIn} networkMeshReconcileIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNetworkPublishByAppReconcile: async (app: string, networkMeshReconcileIn: NetworkMeshReconcileIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'app' is not null or undefined
+            assertParamExists('postNetworkPublishByAppReconcile', 'app', app)
+            // verify required parameter 'networkMeshReconcileIn' is not null or undefined
+            assertParamExists('postNetworkPublishByAppReconcile', 'networkMeshReconcileIn', networkMeshReconcileIn)
+            const localVarPath = `/v1/network/publish/{app}/reconcile`
+                .replace(`{${"app"}}`, encodeURIComponent(String(app)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(networkMeshReconcileIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Puts a name on the org\'s overlay: a fabric service forwarding to host:port on whichever of the org\'s devices carries the \"<name>-host\" role, dialable at \"<name>.<org>.zt\" by any of the org\'s identities — and by the cloud\'s own, which is what lets a BYO cluster\'s apiserver be attached to the fleet with a \".zt\" kubeconfig.  Answers 201 with the service and its DNS name. The objects behind it are created in dependency order and unwound on failure, so a half-published service never lingers on the fabric. Publishing is a steward\'s act — an admin of the org or its own machine client — and a plain member is 403.  A write, so it does not degrade: an unconfigured deployment answers 503.
          * @summary Puts a name on the org\'s overlay: a fabric service forwarding to host:port on whichever of the org\'s devices carries the \"<name>-host\" role, dialable at \"<name>.<org>.zt\" by any of the org\'s identities — and by the cloud\'s own, which is what lets a BYO cluster\'s apiserver be attached to the fleet with a \".zt\" kubeconfig.
          * @param {NetworkServiceIn} networkServiceIn 
@@ -377,6 +661,130 @@ export const NetworkApiAxiosParamCreator = function (configuration?: Configurati
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * Puts an address or an X handle on the Hanzo Network waitlist and answers 202 pending. Nothing is mailed. It gives the same answer for an identifier that is new and one asked for before, however often, and with the same headers, so it says nothing about who is on the list; a repeat changes nothing, and the first entry stands. An X handle is never looked up anywhere and no wallet address is taken. No account is needed, and the entry keeps nothing about the caller. It also keeps no email or handle: only a keyed HMAC digest of the identifier, under the one invite secret with a domain of its own, is filed.  A deployment that cannot hold the waitlist, or has issued no invite yet, answers 503; then a caller past ten requests an hour is 429 (with Retry-After), a body over 4 KiB 413, and a body that is not JSON, one with neither or both of email and xHandle, an invalid one or a role that is not miner, builder, researcher or staker 400, in that order. The ten an hour are per network address: clients behind one address share them, and so do callers whose address is unknown. Nothing here is gated by an invite yet; the operations that will be answer with the problem type invite_required.
+         * @summary Puts an address or an X handle on the Hanzo Network waitlist and answers 202 pending.
+         * @param {NetworkWaitlistIn} networkWaitlistIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNetworkWaitlist: async (networkWaitlistIn: NetworkWaitlistIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'networkWaitlistIn' is not null or undefined
+            assertParamExists('postNetworkWaitlist', 'networkWaitlistIn', networkWaitlistIn)
+            const localVarPath = `/v1/network/waitlist`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(networkWaitlistIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Registers or refreshes a node heartbeat in the organization\'s HIP-1473 mesh pool.  Records the node\'s failure domain, supported execution classes, storage capacity, daily availability hours, trust tier, and health status, stamping the server\'s UTC heartbeat time and owning organization from the validated IAM principal. Requires organization admin authority (including audited /v1/iam/assume sessions per HIP-0527 §2).
+         * @summary Registers or refreshes a node heartbeat in the organization\'s HIP-1473 mesh pool.
+         * @param {string} nodeId NodeID is the node\&#39;s unique identifier within the organization, bound from the :nodeId path segment.
+         * @param {NetworkMeshNodeIn} networkMeshNodeIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putNetworkMeshNodesByNodeid: async (nodeId: string, networkMeshNodeIn: NetworkMeshNodeIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'nodeId' is not null or undefined
+            assertParamExists('putNetworkMeshNodesByNodeid', 'nodeId', nodeId)
+            // verify required parameter 'networkMeshNodeIn' is not null or undefined
+            assertParamExists('putNetworkMeshNodesByNodeid', 'networkMeshNodeIn', networkMeshNodeIn)
+            const localVarPath = `/v1/network/mesh/nodes/{nodeId}`
+                .replace(`{${"nodeId"}}`, encodeURIComponent(String(nodeId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(networkMeshNodeIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Validates a HIP-1473 Universal Publish manifest (fail-closed on credentials, private records, mobile-only continuous hosting, and invalid modes), persists the versioned manifest with its canonical SHA-256 digest, and executes deterministic failure-domain-independent replica placement across eligible healthy nodes in the organization\'s mesh pool.  Requires organization admin authority (including audited /v1/iam/assume sessions per HIP-0527 §2).
+         * @summary Validates a HIP-1473 Universal Publish manifest (fail-closed on credentials, private records, mobile-only continuous hosting, and invalid modes), persists the versioned manifest with its canonical SHA-256 digest, and executes deterministic failure-domain-independent replica placement across eligible healthy nodes in the organization\'s mesh pool.
+         * @param {string} app App is the DNS-label application name bound from the :app path segment.
+         * @param {NetworkMeshPublishIn} networkMeshPublishIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putNetworkPublishByApp: async (app: string, networkMeshPublishIn: NetworkMeshPublishIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'app' is not null or undefined
+            assertParamExists('putNetworkPublishByApp', 'app', app)
+            // verify required parameter 'networkMeshPublishIn' is not null or undefined
+            assertParamExists('putNetworkPublishByApp', 'networkMeshPublishIn', networkMeshPublishIn)
+            const localVarPath = `/v1/network/publish/{app}`
+                .replace(`{${"app"}}`, encodeURIComponent(String(app)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(networkMeshPublishIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -398,6 +806,19 @@ export const NetworkApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deleteNetworkIdentitiesById(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['NetworkApi.deleteNetworkIdentitiesById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Removes a node from the caller organization\'s mesh pool and answers 204. A node belonging to another organization or absent from this organization returns 404. Requires organization admin authority (HIP-0527 §2).
+         * @summary Removes a node from the caller organization\'s mesh pool and answers 204.
+         * @param {string} nodeId NodeID is the node\&#39;s unique identifier within the caller\&#39;s organization, bound from the :nodeId path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteNetworkMeshNodesByNodeid(nodeId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteNetworkMeshNodesByNodeid(nodeId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NetworkApi.deleteNetworkMeshNodesByNodeid']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -451,6 +872,55 @@ export const NetworkApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns the real measured capacity summary across the caller organization\'s currently online mesh nodes, grouped by execution class, trust tier, and failure domain. Never fabricates or hardcodes capacity values.
+         * @summary Returns the real measured capacity summary across the caller organization\'s currently online mesh nodes, grouped by execution class, trust tier, and failure domain.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getNetworkMeshCapacity(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NetworkMeshCapacityView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getNetworkMeshCapacity(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NetworkApi.getNetworkMeshCapacity']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists all mesh nodes registered in the caller\'s organization, evaluating each node\'s live status against the heartbeat freshness TTL.
+         * @summary Lists all mesh nodes registered in the caller\'s organization, evaluating each node\'s live status against the heartbeat freshness TTL.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getNetworkMeshNodes(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NetworkMeshNodeList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getNetworkMeshNodes(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NetworkApi.getNetworkMeshNodes']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists the caller organization\'s published HIP-1473 mesh applications alongside live placement status (healthy, degraded, or insufficient_capacity) computed against current node heartbeats.
+         * @summary Lists the caller organization\'s published HIP-1473 mesh applications alongside live placement status (healthy, degraded, or insufficient_capacity) computed against current node heartbeats.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getNetworkPublish(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NetworkMeshPublishList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getNetworkPublish(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NetworkApi.getNetworkPublish']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Inspects one published HIP-1473 mesh application, returning its normalized manifest, canonical SHA-256 digest, live replica placements, and durable failover receipt history. Another organization\'s application returns 404.
+         * @summary Inspects one published HIP-1473 mesh application, returning its normalized manifest, canonical SHA-256 digest, live replica placements, and durable failover receipt history.
+         * @param {string} app App is the DNS-label application name bound from the :app path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getNetworkPublishByApp(app: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NetworkMeshPublishView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getNetworkPublishByApp(app, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NetworkApi.getNetworkPublishByApp']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns the Zero Trust routers the caller\'s org owns.  One row per real ZT edge-router tagged with the org\'s \"org-<org>\" role attribute, carrying the controller\'s own health signal: \"online\" when connected, \"disabled\" when administratively disabled, \"offline\" otherwise. region is filled only from a \"region-<slug>\" role attribute and omitted when the router carries none, so the column renders \"—\" rather than a guess.  The read degrades rather than erroring: a deployment with no ZT credential, and a controller that cannot be reached, both answer 200 with an empty list.
          * @summary Returns the Zero Trust routers the caller\'s org owns.
          * @param {*} [options] Override http request option.
@@ -488,6 +958,33 @@ export const NetworkApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Says whether an invite code is live: {\"valid\": true} or {\"valid\": false}, and nothing else. It never says why a code is not valid: a code that was never issued, one that is not shaped like a code, one that was revoked and one that has expired get the same status and the same body, and it says nothing of who issued a code. Verifying does not consume the code and does not spend it, and it needs no account. Nothing on the server enforces an invite until redemption exists; the operations that will need one will answer with the problem type invite_required.  A deployment that cannot hold invites, or has issued none yet, answers 503; then a caller past ten requests an hour is 429, a body over 4 KiB 413 and a missing code or a body that is not JSON 400, in that order. A caller that has missed five times in an hour is refused 429 until the window passes, whatever it asks, so the refusal says nothing about whether a code would have been valid, and Retry-After says when to come back. The limits are per network address (an IPv6 /64, with the /48 around it counted at sixteen times as much): clients behind one address share them, and so do callers whose address is unknown.
+         * @summary Says whether an invite code is live: {\"valid\": true} or {\"valid\": false}, and nothing else.
+         * @param {NetworkInviteCheckIn} networkInviteCheckIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postNetworkInviteVerify(networkInviteCheckIn: NetworkInviteCheckIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NetworkInviteVerdict>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postNetworkInviteVerify(networkInviteCheckIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NetworkApi.postNetworkInviteVerify']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Checks node online state and heartbeat freshness TTL for a published application, evicts offline or unhealthy replicas, automatically promotes replacement replicas on healthy eligible nodes in independent failure domains, and persists durable FailoverReceipts.  Requires organization admin authority (including audited /v1/iam/assume sessions per HIP-0527 §2).
+         * @summary Checks node online state and heartbeat freshness TTL for a published application, evicts offline or unhealthy replicas, automatically promotes replacement replicas on healthy eligible nodes in independent failure domains, and persists durable FailoverReceipts.
+         * @param {string} app App is the DNS-label application name bound from the :app path segment.
+         * @param {NetworkMeshReconcileIn} networkMeshReconcileIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postNetworkPublishByAppReconcile(app: string, networkMeshReconcileIn: NetworkMeshReconcileIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NetworkMeshReconcileView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postNetworkPublishByAppReconcile(app, networkMeshReconcileIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NetworkApi.postNetworkPublishByAppReconcile']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Puts a name on the org\'s overlay: a fabric service forwarding to host:port on whichever of the org\'s devices carries the \"<name>-host\" role, dialable at \"<name>.<org>.zt\" by any of the org\'s identities — and by the cloud\'s own, which is what lets a BYO cluster\'s apiserver be attached to the fleet with a \".zt\" kubeconfig.  Answers 201 with the service and its DNS name. The objects behind it are created in dependency order and unwound on failure, so a half-published service never lingers on the fabric. Publishing is a steward\'s act — an admin of the org or its own machine client — and a plain member is 403.  A write, so it does not degrade: an unconfigured deployment answers 503.
          * @summary Puts a name on the org\'s overlay: a fabric service forwarding to host:port on whichever of the org\'s devices carries the \"<name>-host\" role, dialable at \"<name>.<org>.zt\" by any of the org\'s identities — and by the cloud\'s own, which is what lets a BYO cluster\'s apiserver be attached to the fleet with a \".zt\" kubeconfig.
          * @param {NetworkServiceIn} networkServiceIn 
@@ -498,6 +995,47 @@ export const NetworkApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postNetworkServices(networkServiceIn, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['NetworkApi.postNetworkServices']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Puts an address or an X handle on the Hanzo Network waitlist and answers 202 pending. Nothing is mailed. It gives the same answer for an identifier that is new and one asked for before, however often, and with the same headers, so it says nothing about who is on the list; a repeat changes nothing, and the first entry stands. An X handle is never looked up anywhere and no wallet address is taken. No account is needed, and the entry keeps nothing about the caller. It also keeps no email or handle: only a keyed HMAC digest of the identifier, under the one invite secret with a domain of its own, is filed.  A deployment that cannot hold the waitlist, or has issued no invite yet, answers 503; then a caller past ten requests an hour is 429 (with Retry-After), a body over 4 KiB 413, and a body that is not JSON, one with neither or both of email and xHandle, an invalid one or a role that is not miner, builder, researcher or staker 400, in that order. The ten an hour are per network address: clients behind one address share them, and so do callers whose address is unknown. Nothing here is gated by an invite yet; the operations that will be answer with the problem type invite_required.
+         * @summary Puts an address or an X handle on the Hanzo Network waitlist and answers 202 pending.
+         * @param {NetworkWaitlistIn} networkWaitlistIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postNetworkWaitlist(networkWaitlistIn: NetworkWaitlistIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NetworkWaitlistEntry>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postNetworkWaitlist(networkWaitlistIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NetworkApi.postNetworkWaitlist']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Registers or refreshes a node heartbeat in the organization\'s HIP-1473 mesh pool.  Records the node\'s failure domain, supported execution classes, storage capacity, daily availability hours, trust tier, and health status, stamping the server\'s UTC heartbeat time and owning organization from the validated IAM principal. Requires organization admin authority (including audited /v1/iam/assume sessions per HIP-0527 §2).
+         * @summary Registers or refreshes a node heartbeat in the organization\'s HIP-1473 mesh pool.
+         * @param {string} nodeId NodeID is the node\&#39;s unique identifier within the organization, bound from the :nodeId path segment.
+         * @param {NetworkMeshNodeIn} networkMeshNodeIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async putNetworkMeshNodesByNodeid(nodeId: string, networkMeshNodeIn: NetworkMeshNodeIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NetworkMeshNodeView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.putNetworkMeshNodesByNodeid(nodeId, networkMeshNodeIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NetworkApi.putNetworkMeshNodesByNodeid']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Validates a HIP-1473 Universal Publish manifest (fail-closed on credentials, private records, mobile-only continuous hosting, and invalid modes), persists the versioned manifest with its canonical SHA-256 digest, and executes deterministic failure-domain-independent replica placement across eligible healthy nodes in the organization\'s mesh pool.  Requires organization admin authority (including audited /v1/iam/assume sessions per HIP-0527 §2).
+         * @summary Validates a HIP-1473 Universal Publish manifest (fail-closed on credentials, private records, mobile-only continuous hosting, and invalid modes), persists the versioned manifest with its canonical SHA-256 digest, and executes deterministic failure-domain-independent replica placement across eligible healthy nodes in the organization\'s mesh pool.
+         * @param {string} app App is the DNS-label application name bound from the :app path segment.
+         * @param {NetworkMeshPublishIn} networkMeshPublishIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async putNetworkPublishByApp(app: string, networkMeshPublishIn: NetworkMeshPublishIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NetworkMeshPublishView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.putNetworkPublishByApp(app, networkMeshPublishIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NetworkApi.putNetworkPublishByApp']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -519,6 +1057,16 @@ export const NetworkApiFactory = function (configuration?: Configuration, basePa
          */
         deleteNetworkIdentitiesById(requestParameters: NetworkApiDeleteNetworkIdentitiesByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.deleteNetworkIdentitiesById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Removes a node from the caller organization\'s mesh pool and answers 204. A node belonging to another organization or absent from this organization returns 404. Requires organization admin authority (HIP-0527 §2).
+         * @summary Removes a node from the caller organization\'s mesh pool and answers 204.
+         * @param {NetworkApiDeleteNetworkMeshNodesByNodeidRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteNetworkMeshNodesByNodeid(requestParameters: NetworkApiDeleteNetworkMeshNodesByNodeidRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.deleteNetworkMeshNodesByNodeid(requestParameters.nodeId, options).then((request) => request(axios, basePath));
         },
         /**
          * Takes a name off the org\'s overlay: the two policies, the service and its two configs that publishing made, in that order, and the \"<name>-host\" role from each of the org\'s identities — that role exists only for the bind policy to select, and a role naming no service is one the identities endpoint refuses to write.  Only objects carrying this service\'s own names are deleted, so a policy that selects the service by attribute is left alone. An id belonging to another org — or to nothing — is 404 before any write, as for an identity. Like publishing it is a steward\'s act, and a plain member is 403 before the controller is read.
@@ -559,6 +1107,43 @@ export const NetworkApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getNetworkIdentities(options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns the real measured capacity summary across the caller organization\'s currently online mesh nodes, grouped by execution class, trust tier, and failure domain. Never fabricates or hardcodes capacity values.
+         * @summary Returns the real measured capacity summary across the caller organization\'s currently online mesh nodes, grouped by execution class, trust tier, and failure domain.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNetworkMeshCapacity(options?: RawAxiosRequestConfig): AxiosPromise<NetworkMeshCapacityView> {
+            return localVarFp.getNetworkMeshCapacity(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists all mesh nodes registered in the caller\'s organization, evaluating each node\'s live status against the heartbeat freshness TTL.
+         * @summary Lists all mesh nodes registered in the caller\'s organization, evaluating each node\'s live status against the heartbeat freshness TTL.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNetworkMeshNodes(options?: RawAxiosRequestConfig): AxiosPromise<NetworkMeshNodeList> {
+            return localVarFp.getNetworkMeshNodes(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists the caller organization\'s published HIP-1473 mesh applications alongside live placement status (healthy, degraded, or insufficient_capacity) computed against current node heartbeats.
+         * @summary Lists the caller organization\'s published HIP-1473 mesh applications alongside live placement status (healthy, degraded, or insufficient_capacity) computed against current node heartbeats.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNetworkPublish(options?: RawAxiosRequestConfig): AxiosPromise<NetworkMeshPublishList> {
+            return localVarFp.getNetworkPublish(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Inspects one published HIP-1473 mesh application, returning its normalized manifest, canonical SHA-256 digest, live replica placements, and durable failover receipt history. Another organization\'s application returns 404.
+         * @summary Inspects one published HIP-1473 mesh application, returning its normalized manifest, canonical SHA-256 digest, live replica placements, and durable failover receipt history.
+         * @param {NetworkApiGetNetworkPublishByAppRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNetworkPublishByApp(requestParameters: NetworkApiGetNetworkPublishByAppRequest, options?: RawAxiosRequestConfig): AxiosPromise<NetworkMeshPublishView> {
+            return localVarFp.getNetworkPublishByApp(requestParameters.app, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns the Zero Trust routers the caller\'s org owns.  One row per real ZT edge-router tagged with the org\'s \"org-<org>\" role attribute, carrying the controller\'s own health signal: \"online\" when connected, \"disabled\" when administratively disabled, \"offline\" otherwise. region is filled only from a \"region-<slug>\" role attribute and omitted when the router carries none, so the column renders \"—\" rather than a guess.  The read degrades rather than erroring: a deployment with no ZT credential, and a controller that cannot be reached, both answer 200 with an empty list.
          * @summary Returns the Zero Trust routers the caller\'s org owns.
          * @param {*} [options] Override http request option.
@@ -587,6 +1172,26 @@ export const NetworkApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.postNetworkIdentities(requestParameters.networkIdentityIn, options).then((request) => request(axios, basePath));
         },
         /**
+         * Says whether an invite code is live: {\"valid\": true} or {\"valid\": false}, and nothing else. It never says why a code is not valid: a code that was never issued, one that is not shaped like a code, one that was revoked and one that has expired get the same status and the same body, and it says nothing of who issued a code. Verifying does not consume the code and does not spend it, and it needs no account. Nothing on the server enforces an invite until redemption exists; the operations that will need one will answer with the problem type invite_required.  A deployment that cannot hold invites, or has issued none yet, answers 503; then a caller past ten requests an hour is 429, a body over 4 KiB 413 and a missing code or a body that is not JSON 400, in that order. A caller that has missed five times in an hour is refused 429 until the window passes, whatever it asks, so the refusal says nothing about whether a code would have been valid, and Retry-After says when to come back. The limits are per network address (an IPv6 /64, with the /48 around it counted at sixteen times as much): clients behind one address share them, and so do callers whose address is unknown.
+         * @summary Says whether an invite code is live: {\"valid\": true} or {\"valid\": false}, and nothing else.
+         * @param {NetworkApiPostNetworkInviteVerifyRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNetworkInviteVerify(requestParameters: NetworkApiPostNetworkInviteVerifyRequest, options?: RawAxiosRequestConfig): AxiosPromise<NetworkInviteVerdict> {
+            return localVarFp.postNetworkInviteVerify(requestParameters.networkInviteCheckIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Checks node online state and heartbeat freshness TTL for a published application, evicts offline or unhealthy replicas, automatically promotes replacement replicas on healthy eligible nodes in independent failure domains, and persists durable FailoverReceipts.  Requires organization admin authority (including audited /v1/iam/assume sessions per HIP-0527 §2).
+         * @summary Checks node online state and heartbeat freshness TTL for a published application, evicts offline or unhealthy replicas, automatically promotes replacement replicas on healthy eligible nodes in independent failure domains, and persists durable FailoverReceipts.
+         * @param {NetworkApiPostNetworkPublishByAppReconcileRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNetworkPublishByAppReconcile(requestParameters: NetworkApiPostNetworkPublishByAppReconcileRequest, options?: RawAxiosRequestConfig): AxiosPromise<NetworkMeshReconcileView> {
+            return localVarFp.postNetworkPublishByAppReconcile(requestParameters.app, requestParameters.networkMeshReconcileIn, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Puts a name on the org\'s overlay: a fabric service forwarding to host:port on whichever of the org\'s devices carries the \"<name>-host\" role, dialable at \"<name>.<org>.zt\" by any of the org\'s identities — and by the cloud\'s own, which is what lets a BYO cluster\'s apiserver be attached to the fleet with a \".zt\" kubeconfig.  Answers 201 with the service and its DNS name. The objects behind it are created in dependency order and unwound on failure, so a half-published service never lingers on the fabric. Publishing is a steward\'s act — an admin of the org or its own machine client — and a plain member is 403.  A write, so it does not degrade: an unconfigured deployment answers 503.
          * @summary Puts a name on the org\'s overlay: a fabric service forwarding to host:port on whichever of the org\'s devices carries the \"<name>-host\" role, dialable at \"<name>.<org>.zt\" by any of the org\'s identities — and by the cloud\'s own, which is what lets a BYO cluster\'s apiserver be attached to the fleet with a \".zt\" kubeconfig.
          * @param {NetworkApiPostNetworkServicesRequest} requestParameters Request parameters.
@@ -595,6 +1200,36 @@ export const NetworkApiFactory = function (configuration?: Configuration, basePa
          */
         postNetworkServices(requestParameters: NetworkApiPostNetworkServicesRequest, options?: RawAxiosRequestConfig): AxiosPromise<NetworkPublishedView> {
             return localVarFp.postNetworkServices(requestParameters.networkServiceIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Puts an address or an X handle on the Hanzo Network waitlist and answers 202 pending. Nothing is mailed. It gives the same answer for an identifier that is new and one asked for before, however often, and with the same headers, so it says nothing about who is on the list; a repeat changes nothing, and the first entry stands. An X handle is never looked up anywhere and no wallet address is taken. No account is needed, and the entry keeps nothing about the caller. It also keeps no email or handle: only a keyed HMAC digest of the identifier, under the one invite secret with a domain of its own, is filed.  A deployment that cannot hold the waitlist, or has issued no invite yet, answers 503; then a caller past ten requests an hour is 429 (with Retry-After), a body over 4 KiB 413, and a body that is not JSON, one with neither or both of email and xHandle, an invalid one or a role that is not miner, builder, researcher or staker 400, in that order. The ten an hour are per network address: clients behind one address share them, and so do callers whose address is unknown. Nothing here is gated by an invite yet; the operations that will be answer with the problem type invite_required.
+         * @summary Puts an address or an X handle on the Hanzo Network waitlist and answers 202 pending.
+         * @param {NetworkApiPostNetworkWaitlistRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNetworkWaitlist(requestParameters: NetworkApiPostNetworkWaitlistRequest, options?: RawAxiosRequestConfig): AxiosPromise<NetworkWaitlistEntry> {
+            return localVarFp.postNetworkWaitlist(requestParameters.networkWaitlistIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Registers or refreshes a node heartbeat in the organization\'s HIP-1473 mesh pool.  Records the node\'s failure domain, supported execution classes, storage capacity, daily availability hours, trust tier, and health status, stamping the server\'s UTC heartbeat time and owning organization from the validated IAM principal. Requires organization admin authority (including audited /v1/iam/assume sessions per HIP-0527 §2).
+         * @summary Registers or refreshes a node heartbeat in the organization\'s HIP-1473 mesh pool.
+         * @param {NetworkApiPutNetworkMeshNodesByNodeidRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putNetworkMeshNodesByNodeid(requestParameters: NetworkApiPutNetworkMeshNodesByNodeidRequest, options?: RawAxiosRequestConfig): AxiosPromise<NetworkMeshNodeView> {
+            return localVarFp.putNetworkMeshNodesByNodeid(requestParameters.nodeId, requestParameters.networkMeshNodeIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Validates a HIP-1473 Universal Publish manifest (fail-closed on credentials, private records, mobile-only continuous hosting, and invalid modes), persists the versioned manifest with its canonical SHA-256 digest, and executes deterministic failure-domain-independent replica placement across eligible healthy nodes in the organization\'s mesh pool.  Requires organization admin authority (including audited /v1/iam/assume sessions per HIP-0527 §2).
+         * @summary Validates a HIP-1473 Universal Publish manifest (fail-closed on credentials, private records, mobile-only continuous hosting, and invalid modes), persists the versioned manifest with its canonical SHA-256 digest, and executes deterministic failure-domain-independent replica placement across eligible healthy nodes in the organization\'s mesh pool.
+         * @param {NetworkApiPutNetworkPublishByAppRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putNetworkPublishByApp(requestParameters: NetworkApiPutNetworkPublishByAppRequest, options?: RawAxiosRequestConfig): AxiosPromise<NetworkMeshPublishView> {
+            return localVarFp.putNetworkPublishByApp(requestParameters.app, requestParameters.networkMeshPublishIn, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -611,6 +1246,20 @@ export interface NetworkApiDeleteNetworkIdentitiesByIdRequest {
      * @memberof NetworkApiDeleteNetworkIdentitiesById
      */
     readonly id: string
+}
+
+/**
+ * Request parameters for deleteNetworkMeshNodesByNodeid operation in NetworkApi.
+ * @export
+ * @interface NetworkApiDeleteNetworkMeshNodesByNodeidRequest
+ */
+export interface NetworkApiDeleteNetworkMeshNodesByNodeidRequest {
+    /**
+     * NodeID is the node\&#39;s unique identifier within the caller\&#39;s organization, bound from the :nodeId path segment.
+     * @type {string}
+     * @memberof NetworkApiDeleteNetworkMeshNodesByNodeid
+     */
+    readonly nodeId: string
 }
 
 /**
@@ -642,6 +1291,20 @@ export interface NetworkApiGetNetworkByIdRequest {
 }
 
 /**
+ * Request parameters for getNetworkPublishByApp operation in NetworkApi.
+ * @export
+ * @interface NetworkApiGetNetworkPublishByAppRequest
+ */
+export interface NetworkApiGetNetworkPublishByAppRequest {
+    /**
+     * App is the DNS-label application name bound from the :app path segment.
+     * @type {string}
+     * @memberof NetworkApiGetNetworkPublishByApp
+     */
+    readonly app: string
+}
+
+/**
  * Request parameters for postNetworkIdentities operation in NetworkApi.
  * @export
  * @interface NetworkApiPostNetworkIdentitiesRequest
@@ -656,6 +1319,41 @@ export interface NetworkApiPostNetworkIdentitiesRequest {
 }
 
 /**
+ * Request parameters for postNetworkInviteVerify operation in NetworkApi.
+ * @export
+ * @interface NetworkApiPostNetworkInviteVerifyRequest
+ */
+export interface NetworkApiPostNetworkInviteVerifyRequest {
+    /**
+     * 
+     * @type {NetworkInviteCheckIn}
+     * @memberof NetworkApiPostNetworkInviteVerify
+     */
+    readonly networkInviteCheckIn: NetworkInviteCheckIn
+}
+
+/**
+ * Request parameters for postNetworkPublishByAppReconcile operation in NetworkApi.
+ * @export
+ * @interface NetworkApiPostNetworkPublishByAppReconcileRequest
+ */
+export interface NetworkApiPostNetworkPublishByAppReconcileRequest {
+    /**
+     * App is the DNS-label application name bound from the :app path segment.
+     * @type {string}
+     * @memberof NetworkApiPostNetworkPublishByAppReconcile
+     */
+    readonly app: string
+
+    /**
+     * 
+     * @type {NetworkMeshReconcileIn}
+     * @memberof NetworkApiPostNetworkPublishByAppReconcile
+     */
+    readonly networkMeshReconcileIn: NetworkMeshReconcileIn
+}
+
+/**
  * Request parameters for postNetworkServices operation in NetworkApi.
  * @export
  * @interface NetworkApiPostNetworkServicesRequest
@@ -667,6 +1365,62 @@ export interface NetworkApiPostNetworkServicesRequest {
      * @memberof NetworkApiPostNetworkServices
      */
     readonly networkServiceIn: NetworkServiceIn
+}
+
+/**
+ * Request parameters for postNetworkWaitlist operation in NetworkApi.
+ * @export
+ * @interface NetworkApiPostNetworkWaitlistRequest
+ */
+export interface NetworkApiPostNetworkWaitlistRequest {
+    /**
+     * 
+     * @type {NetworkWaitlistIn}
+     * @memberof NetworkApiPostNetworkWaitlist
+     */
+    readonly networkWaitlistIn: NetworkWaitlistIn
+}
+
+/**
+ * Request parameters for putNetworkMeshNodesByNodeid operation in NetworkApi.
+ * @export
+ * @interface NetworkApiPutNetworkMeshNodesByNodeidRequest
+ */
+export interface NetworkApiPutNetworkMeshNodesByNodeidRequest {
+    /**
+     * NodeID is the node\&#39;s unique identifier within the organization, bound from the :nodeId path segment.
+     * @type {string}
+     * @memberof NetworkApiPutNetworkMeshNodesByNodeid
+     */
+    readonly nodeId: string
+
+    /**
+     * 
+     * @type {NetworkMeshNodeIn}
+     * @memberof NetworkApiPutNetworkMeshNodesByNodeid
+     */
+    readonly networkMeshNodeIn: NetworkMeshNodeIn
+}
+
+/**
+ * Request parameters for putNetworkPublishByApp operation in NetworkApi.
+ * @export
+ * @interface NetworkApiPutNetworkPublishByAppRequest
+ */
+export interface NetworkApiPutNetworkPublishByAppRequest {
+    /**
+     * App is the DNS-label application name bound from the :app path segment.
+     * @type {string}
+     * @memberof NetworkApiPutNetworkPublishByApp
+     */
+    readonly app: string
+
+    /**
+     * 
+     * @type {NetworkMeshPublishIn}
+     * @memberof NetworkApiPutNetworkPublishByApp
+     */
+    readonly networkMeshPublishIn: NetworkMeshPublishIn
 }
 
 /**
@@ -686,6 +1440,18 @@ export class NetworkApi extends BaseAPI {
      */
     public deleteNetworkIdentitiesById(requestParameters: NetworkApiDeleteNetworkIdentitiesByIdRequest, options?: RawAxiosRequestConfig) {
         return NetworkApiFp(this.configuration).deleteNetworkIdentitiesById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Removes a node from the caller organization\'s mesh pool and answers 204. A node belonging to another organization or absent from this organization returns 404. Requires organization admin authority (HIP-0527 §2).
+     * @summary Removes a node from the caller organization\'s mesh pool and answers 204.
+     * @param {NetworkApiDeleteNetworkMeshNodesByNodeidRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NetworkApi
+     */
+    public deleteNetworkMeshNodesByNodeid(requestParameters: NetworkApiDeleteNetworkMeshNodesByNodeidRequest, options?: RawAxiosRequestConfig) {
+        return NetworkApiFp(this.configuration).deleteNetworkMeshNodesByNodeid(requestParameters.nodeId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -735,6 +1501,51 @@ export class NetworkApi extends BaseAPI {
     }
 
     /**
+     * Returns the real measured capacity summary across the caller organization\'s currently online mesh nodes, grouped by execution class, trust tier, and failure domain. Never fabricates or hardcodes capacity values.
+     * @summary Returns the real measured capacity summary across the caller organization\'s currently online mesh nodes, grouped by execution class, trust tier, and failure domain.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NetworkApi
+     */
+    public getNetworkMeshCapacity(options?: RawAxiosRequestConfig) {
+        return NetworkApiFp(this.configuration).getNetworkMeshCapacity(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists all mesh nodes registered in the caller\'s organization, evaluating each node\'s live status against the heartbeat freshness TTL.
+     * @summary Lists all mesh nodes registered in the caller\'s organization, evaluating each node\'s live status against the heartbeat freshness TTL.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NetworkApi
+     */
+    public getNetworkMeshNodes(options?: RawAxiosRequestConfig) {
+        return NetworkApiFp(this.configuration).getNetworkMeshNodes(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists the caller organization\'s published HIP-1473 mesh applications alongside live placement status (healthy, degraded, or insufficient_capacity) computed against current node heartbeats.
+     * @summary Lists the caller organization\'s published HIP-1473 mesh applications alongside live placement status (healthy, degraded, or insufficient_capacity) computed against current node heartbeats.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NetworkApi
+     */
+    public getNetworkPublish(options?: RawAxiosRequestConfig) {
+        return NetworkApiFp(this.configuration).getNetworkPublish(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Inspects one published HIP-1473 mesh application, returning its normalized manifest, canonical SHA-256 digest, live replica placements, and durable failover receipt history. Another organization\'s application returns 404.
+     * @summary Inspects one published HIP-1473 mesh application, returning its normalized manifest, canonical SHA-256 digest, live replica placements, and durable failover receipt history.
+     * @param {NetworkApiGetNetworkPublishByAppRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NetworkApi
+     */
+    public getNetworkPublishByApp(requestParameters: NetworkApiGetNetworkPublishByAppRequest, options?: RawAxiosRequestConfig) {
+        return NetworkApiFp(this.configuration).getNetworkPublishByApp(requestParameters.app, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns the Zero Trust routers the caller\'s org owns.  One row per real ZT edge-router tagged with the org\'s \"org-<org>\" role attribute, carrying the controller\'s own health signal: \"online\" when connected, \"disabled\" when administratively disabled, \"offline\" otherwise. region is filled only from a \"region-<slug>\" role attribute and omitted when the router carries none, so the column renders \"—\" rather than a guess.  The read degrades rather than erroring: a deployment with no ZT credential, and a controller that cannot be reached, both answer 200 with an empty list.
      * @summary Returns the Zero Trust routers the caller\'s org owns.
      * @param {*} [options] Override http request option.
@@ -769,6 +1580,30 @@ export class NetworkApi extends BaseAPI {
     }
 
     /**
+     * Says whether an invite code is live: {\"valid\": true} or {\"valid\": false}, and nothing else. It never says why a code is not valid: a code that was never issued, one that is not shaped like a code, one that was revoked and one that has expired get the same status and the same body, and it says nothing of who issued a code. Verifying does not consume the code and does not spend it, and it needs no account. Nothing on the server enforces an invite until redemption exists; the operations that will need one will answer with the problem type invite_required.  A deployment that cannot hold invites, or has issued none yet, answers 503; then a caller past ten requests an hour is 429, a body over 4 KiB 413 and a missing code or a body that is not JSON 400, in that order. A caller that has missed five times in an hour is refused 429 until the window passes, whatever it asks, so the refusal says nothing about whether a code would have been valid, and Retry-After says when to come back. The limits are per network address (an IPv6 /64, with the /48 around it counted at sixteen times as much): clients behind one address share them, and so do callers whose address is unknown.
+     * @summary Says whether an invite code is live: {\"valid\": true} or {\"valid\": false}, and nothing else.
+     * @param {NetworkApiPostNetworkInviteVerifyRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NetworkApi
+     */
+    public postNetworkInviteVerify(requestParameters: NetworkApiPostNetworkInviteVerifyRequest, options?: RawAxiosRequestConfig) {
+        return NetworkApiFp(this.configuration).postNetworkInviteVerify(requestParameters.networkInviteCheckIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Checks node online state and heartbeat freshness TTL for a published application, evicts offline or unhealthy replicas, automatically promotes replacement replicas on healthy eligible nodes in independent failure domains, and persists durable FailoverReceipts.  Requires organization admin authority (including audited /v1/iam/assume sessions per HIP-0527 §2).
+     * @summary Checks node online state and heartbeat freshness TTL for a published application, evicts offline or unhealthy replicas, automatically promotes replacement replicas on healthy eligible nodes in independent failure domains, and persists durable FailoverReceipts.
+     * @param {NetworkApiPostNetworkPublishByAppReconcileRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NetworkApi
+     */
+    public postNetworkPublishByAppReconcile(requestParameters: NetworkApiPostNetworkPublishByAppReconcileRequest, options?: RawAxiosRequestConfig) {
+        return NetworkApiFp(this.configuration).postNetworkPublishByAppReconcile(requestParameters.app, requestParameters.networkMeshReconcileIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Puts a name on the org\'s overlay: a fabric service forwarding to host:port on whichever of the org\'s devices carries the \"<name>-host\" role, dialable at \"<name>.<org>.zt\" by any of the org\'s identities — and by the cloud\'s own, which is what lets a BYO cluster\'s apiserver be attached to the fleet with a \".zt\" kubeconfig.  Answers 201 with the service and its DNS name. The objects behind it are created in dependency order and unwound on failure, so a half-published service never lingers on the fabric. Publishing is a steward\'s act — an admin of the org or its own machine client — and a plain member is 403.  A write, so it does not degrade: an unconfigured deployment answers 503.
      * @summary Puts a name on the org\'s overlay: a fabric service forwarding to host:port on whichever of the org\'s devices carries the \"<name>-host\" role, dialable at \"<name>.<org>.zt\" by any of the org\'s identities — and by the cloud\'s own, which is what lets a BYO cluster\'s apiserver be attached to the fleet with a \".zt\" kubeconfig.
      * @param {NetworkApiPostNetworkServicesRequest} requestParameters Request parameters.
@@ -778,6 +1613,42 @@ export class NetworkApi extends BaseAPI {
      */
     public postNetworkServices(requestParameters: NetworkApiPostNetworkServicesRequest, options?: RawAxiosRequestConfig) {
         return NetworkApiFp(this.configuration).postNetworkServices(requestParameters.networkServiceIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Puts an address or an X handle on the Hanzo Network waitlist and answers 202 pending. Nothing is mailed. It gives the same answer for an identifier that is new and one asked for before, however often, and with the same headers, so it says nothing about who is on the list; a repeat changes nothing, and the first entry stands. An X handle is never looked up anywhere and no wallet address is taken. No account is needed, and the entry keeps nothing about the caller. It also keeps no email or handle: only a keyed HMAC digest of the identifier, under the one invite secret with a domain of its own, is filed.  A deployment that cannot hold the waitlist, or has issued no invite yet, answers 503; then a caller past ten requests an hour is 429 (with Retry-After), a body over 4 KiB 413, and a body that is not JSON, one with neither or both of email and xHandle, an invalid one or a role that is not miner, builder, researcher or staker 400, in that order. The ten an hour are per network address: clients behind one address share them, and so do callers whose address is unknown. Nothing here is gated by an invite yet; the operations that will be answer with the problem type invite_required.
+     * @summary Puts an address or an X handle on the Hanzo Network waitlist and answers 202 pending.
+     * @param {NetworkApiPostNetworkWaitlistRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NetworkApi
+     */
+    public postNetworkWaitlist(requestParameters: NetworkApiPostNetworkWaitlistRequest, options?: RawAxiosRequestConfig) {
+        return NetworkApiFp(this.configuration).postNetworkWaitlist(requestParameters.networkWaitlistIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Registers or refreshes a node heartbeat in the organization\'s HIP-1473 mesh pool.  Records the node\'s failure domain, supported execution classes, storage capacity, daily availability hours, trust tier, and health status, stamping the server\'s UTC heartbeat time and owning organization from the validated IAM principal. Requires organization admin authority (including audited /v1/iam/assume sessions per HIP-0527 §2).
+     * @summary Registers or refreshes a node heartbeat in the organization\'s HIP-1473 mesh pool.
+     * @param {NetworkApiPutNetworkMeshNodesByNodeidRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NetworkApi
+     */
+    public putNetworkMeshNodesByNodeid(requestParameters: NetworkApiPutNetworkMeshNodesByNodeidRequest, options?: RawAxiosRequestConfig) {
+        return NetworkApiFp(this.configuration).putNetworkMeshNodesByNodeid(requestParameters.nodeId, requestParameters.networkMeshNodeIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Validates a HIP-1473 Universal Publish manifest (fail-closed on credentials, private records, mobile-only continuous hosting, and invalid modes), persists the versioned manifest with its canonical SHA-256 digest, and executes deterministic failure-domain-independent replica placement across eligible healthy nodes in the organization\'s mesh pool.  Requires organization admin authority (including audited /v1/iam/assume sessions per HIP-0527 §2).
+     * @summary Validates a HIP-1473 Universal Publish manifest (fail-closed on credentials, private records, mobile-only continuous hosting, and invalid modes), persists the versioned manifest with its canonical SHA-256 digest, and executes deterministic failure-domain-independent replica placement across eligible healthy nodes in the organization\'s mesh pool.
+     * @param {NetworkApiPutNetworkPublishByAppRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NetworkApi
+     */
+    public putNetworkPublishByApp(requestParameters: NetworkApiPutNetworkPublishByAppRequest, options?: RawAxiosRequestConfig) {
+        return NetworkApiFp(this.configuration).putNetworkPublishByApp(requestParameters.app, requestParameters.networkMeshPublishIn, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

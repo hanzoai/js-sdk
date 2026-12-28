@@ -33,7 +33,19 @@ export interface WalletSignature {
      */
     'digest'?: string;
     /**
-     * Signature is the 65-byte secp256k1 signature, hex with an 0x prefix.
+     * PQSignature is the hex-encoded ML-DSA-65 post-quantum signature (0x-prefixed) produced for \"pulsar\" and \"hybrid\" wallets. Omitted for classical-only wallets.
+     * @type {string}
+     * @memberof WalletSignature
+     */
+    'pq_signature'?: string;
+    /**
+     * Scheme identifies the cryptographic scheme that produced this signature (\"pulsar\", \"hybrid\", \"frost\", or \"secp256k1\"). Omitted when unspecified.
+     * @type {string}
+     * @memberof WalletSignature
+     */
+    'scheme'?: string;
+    /**
+     * Signature is the primary signature (65-byte secp256k1 for EVM/hybrid, ML-DSA-65 for pulsar, or 64-byte Ed25519 for frost), hex with an 0x prefix.
      * @type {string}
      * @memberof WalletSignature
      */

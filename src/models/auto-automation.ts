@@ -36,6 +36,12 @@ export interface AutoAutomation {
      */
     'created'?: string;
     /**
+     * Dir is the folder on that machine the run works in, inside one its owner granted. Null when the machine may choose its own folder.
+     * @type {string}
+     * @memberof AutoAutomation
+     */
+    'dir'?: string;
+    /**
      * Draft is a flow with no step yet: it has no instructions, never runs, and becomes an automation when its instructions are saved.
      * @type {boolean}
      * @memberof AutoAutomation
@@ -113,6 +119,18 @@ export interface AutoAutomation {
      * @memberof AutoAutomation
      */
     'project'?: string;
+    /**
+     * ReadOnly restricts a routed coding run to read-only operations on the granted folder: no commit, push or pull request.
+     * @type {boolean}
+     * @memberof AutoAutomation
+     */
+    'readOnly'?: boolean;
+    /**
+     * Sandbox selects the execution sandbox policy: read-only, workspace-write or danger-full-access. Empty leaves the harness default.
+     * @type {string}
+     * @memberof AutoAutomation
+     */
+    'sandbox'?: string;
     /**
      * Schedule is when it runs.
      * @type {AutoSchedule}

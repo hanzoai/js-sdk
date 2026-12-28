@@ -45,10 +45,40 @@ export interface BillingTierBalance {
      */
     'effectiveAvailable'?: number;
     /**
+     * Appended last for the ZAP wire: exact separation of granted credit vs prepaid cash, floored total matching /v1/billing/balance, and exact unrounded decimal USD strings.
+     * @type {number}
+     * @memberof BillingTierBalance
+     */
+    'grantedAvailable'?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof BillingTierBalance
+     */
+    'grantedAvailableUsd'?: string;
+    /**
      * 
      * @type {number}
      * @memberof BillingTierBalance
      */
     'prepaidAvailable'?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof BillingTierBalance
+     */
+    'prepaidAvailableUsd'?: string;
+    /**
+     * 
+     * @type {number}
+     * @memberof BillingTierBalance
+     */
+    'totalAvailable'?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof BillingTierBalance
+     */
+    'totalAvailableUsd'?: string;
 }
 

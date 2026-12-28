@@ -45,6 +45,12 @@ export interface CaptableCaptableClassHolding {
      */
     'name'?: string;
     /**
+     * OwnershipPct is issued as a percentage of the company\'s outstandingShares, to two decimals. The classes\' percentages add to exactly 100.00, shared out by the largest remainder; 0 when nothing is issued.
+     * @type {number}
+     * @memberof CaptableCaptableClassHolding
+     */
+    'ownershipPct'?: number;
+    /**
      * ShareClassID addresses the class this position is for.
      * @type {string}
      * @memberof CaptableCaptableClassHolding

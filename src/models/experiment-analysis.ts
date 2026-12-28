@@ -42,11 +42,23 @@ export interface ExperimentAnalysis {
      */
     'exposedTotal'?: number;
     /**
+     * subjects lacking an immutable exposure fact that fell back to live flag evaluation
+     * @type {number}
+     * @memberof ExperimentAnalysis
+     */
+    'legacyFallbackCount'?: number;
+    /**
      * the event a conversion is counted from
      * @type {string}
      * @memberof ExperimentAnalysis
      */
     'metric'?: string;
+    /**
+     * distinct policy versions represented by recorded immutable exposures
+     * @type {Array<number>}
+     * @memberof ExperimentAnalysis
+     */
+    'policyVersions'?: Array<number>;
     /**
      * one row per declared arm, control first
      * @type {Array<ExperimentOutcome>}

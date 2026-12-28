@@ -22,6 +22,10 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
+import type { PlanCallerEntitlement } from '../models';
+// @ts-ignore
+import type { PlanFoundersEditionSKU } from '../models';
+// @ts-ignore
 import type { PlanPlanEntitlements } from '../models';
 // @ts-ignore
 import type { PlanPlanHealth } from '../models';
@@ -150,6 +154,40 @@ export const PlanApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
+         * Returns the authenticated caller\'s live plan and lifetime entitlement status, including Founders Edition ownership, license tokens, and refund revocation state. Unauthenticated callers receive 401.
+         * @summary Returns the authenticated caller\'s live plan and lifetime entitlement status, including Founders Edition ownership, license tokens, and refund revocation state.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanEntitlement: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/plan/entitlement`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Returns what one plan GRANTS and not what it costs: the canonical namespaced entitlement block and the flat license-feature list derived from it. It is the entitlement half of ResolvePlan, over the same rows and the same 404 for an id none holds — the read a licensing or quota gate makes.
          * @summary Returns what one plan GRANTS and not what it costs: the canonical namespaced entitlement block and the flat license-feature list derived from it.
          * @param {string} id ID is the plan\&#39;s slug in the plan authority (\&quot;go\&quot;, \&quot;team\&quot;), a slug that plan replaces, or a cloud VM plan\&#39;s id. An archived plan still resolves for a renewal, which is why this takes an id rather than a ladder position.
@@ -161,6 +199,40 @@ export const PlanApiAxiosParamCreator = function (configuration?: Configuration)
             assertParamExists('getPlanEntitlementsById', 'id', id)
             const localVarPath = `/v1/plan/entitlements/{id}`
                 .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the canonical Cyber Monday $99 Founders Edition one-time lifetime SKU metadata, scope exclusions, and license tokens.
+         * @summary Returns the canonical Cyber Monday $99 Founders Edition one-time lifetime SKU metadata, scope exclusions, and license tokens.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanFounders: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/plan/founders`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -578,6 +650,18 @@ export const PlanApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns the authenticated caller\'s live plan and lifetime entitlement status, including Founders Edition ownership, license tokens, and refund revocation state. Unauthenticated callers receive 401.
+         * @summary Returns the authenticated caller\'s live plan and lifetime entitlement status, including Founders Edition ownership, license tokens, and refund revocation state.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPlanEntitlement(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PlanCallerEntitlement>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPlanEntitlement(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PlanApi.getPlanEntitlement']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns what one plan GRANTS and not what it costs: the canonical namespaced entitlement block and the flat license-feature list derived from it. It is the entitlement half of ResolvePlan, over the same rows and the same 404 for an id none holds — the read a licensing or quota gate makes.
          * @summary Returns what one plan GRANTS and not what it costs: the canonical namespaced entitlement block and the flat license-feature list derived from it.
          * @param {string} id ID is the plan\&#39;s slug in the plan authority (\&quot;go\&quot;, \&quot;team\&quot;), a slug that plan replaces, or a cloud VM plan\&#39;s id. An archived plan still resolves for a renewal, which is why this takes an id rather than a ladder position.
@@ -588,6 +672,18 @@ export const PlanApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getPlanEntitlementsById(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['PlanApi.getPlanEntitlementsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the canonical Cyber Monday $99 Founders Edition one-time lifetime SKU metadata, scope exclusions, and license tokens.
+         * @summary Returns the canonical Cyber Monday $99 Founders Edition one-time lifetime SKU metadata, scope exclusions, and license tokens.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPlanFounders(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PlanFoundersEditionSKU>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPlanFounders(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PlanApi.getPlanFounders']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -749,6 +845,15 @@ export const PlanApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.getPlanDns(options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns the authenticated caller\'s live plan and lifetime entitlement status, including Founders Edition ownership, license tokens, and refund revocation state. Unauthenticated callers receive 401.
+         * @summary Returns the authenticated caller\'s live plan and lifetime entitlement status, including Founders Edition ownership, license tokens, and refund revocation state.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanEntitlement(options?: RawAxiosRequestConfig): AxiosPromise<PlanCallerEntitlement> {
+            return localVarFp.getPlanEntitlement(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns what one plan GRANTS and not what it costs: the canonical namespaced entitlement block and the flat license-feature list derived from it. It is the entitlement half of ResolvePlan, over the same rows and the same 404 for an id none holds — the read a licensing or quota gate makes.
          * @summary Returns what one plan GRANTS and not what it costs: the canonical namespaced entitlement block and the flat license-feature list derived from it.
          * @param {PlanApiGetPlanEntitlementsByIdRequest} requestParameters Request parameters.
@@ -757,6 +862,15 @@ export const PlanApiFactory = function (configuration?: Configuration, basePath?
          */
         getPlanEntitlementsById(requestParameters: PlanApiGetPlanEntitlementsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<PlanPlanEntitlements> {
             return localVarFp.getPlanEntitlementsById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the canonical Cyber Monday $99 Founders Edition one-time lifetime SKU metadata, scope exclusions, and license tokens.
+         * @summary Returns the canonical Cyber Monday $99 Founders Edition one-time lifetime SKU metadata, scope exclusions, and license tokens.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanFounders(options?: RawAxiosRequestConfig): AxiosPromise<PlanFoundersEditionSKU> {
+            return localVarFp.getPlanFounders(options).then((request) => request(axios, basePath));
         },
         /**
          * ListGPUTiers returns the rentable GPU configurations, each with its accelerator count and model, VRAM, vCPUs, host memory and hourly price.
@@ -921,6 +1035,17 @@ export class PlanApi extends BaseAPI {
     }
 
     /**
+     * Returns the authenticated caller\'s live plan and lifetime entitlement status, including Founders Edition ownership, license tokens, and refund revocation state. Unauthenticated callers receive 401.
+     * @summary Returns the authenticated caller\'s live plan and lifetime entitlement status, including Founders Edition ownership, license tokens, and refund revocation state.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PlanApi
+     */
+    public getPlanEntitlement(options?: RawAxiosRequestConfig) {
+        return PlanApiFp(this.configuration).getPlanEntitlement(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns what one plan GRANTS and not what it costs: the canonical namespaced entitlement block and the flat license-feature list derived from it. It is the entitlement half of ResolvePlan, over the same rows and the same 404 for an id none holds — the read a licensing or quota gate makes.
      * @summary Returns what one plan GRANTS and not what it costs: the canonical namespaced entitlement block and the flat license-feature list derived from it.
      * @param {PlanApiGetPlanEntitlementsByIdRequest} requestParameters Request parameters.
@@ -930,6 +1055,17 @@ export class PlanApi extends BaseAPI {
      */
     public getPlanEntitlementsById(requestParameters: PlanApiGetPlanEntitlementsByIdRequest, options?: RawAxiosRequestConfig) {
         return PlanApiFp(this.configuration).getPlanEntitlementsById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the canonical Cyber Monday $99 Founders Edition one-time lifetime SKU metadata, scope exclusions, and license tokens.
+     * @summary Returns the canonical Cyber Monday $99 Founders Edition one-time lifetime SKU metadata, scope exclusions, and license tokens.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PlanApi
+     */
+    public getPlanFounders(options?: RawAxiosRequestConfig) {
+        return PlanApiFp(this.configuration).getPlanFounders(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

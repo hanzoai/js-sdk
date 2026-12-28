@@ -28,6 +28,24 @@ import type { SecurityFindingList } from '../models';
 // @ts-ignore
 import type { SecurityFindingView } from '../models';
 // @ts-ignore
+import type { SecurityPgpDecryptReq } from '../models';
+// @ts-ignore
+import type { SecurityPgpDecryptView } from '../models';
+// @ts-ignore
+import type { SecurityPgpEncryptReq } from '../models';
+// @ts-ignore
+import type { SecurityPgpEncryptView } from '../models';
+// @ts-ignore
+import type { SecurityPgpPublicKeyView } from '../models';
+// @ts-ignore
+import type { SecurityPgpSignReq } from '../models';
+// @ts-ignore
+import type { SecurityPgpSignView } from '../models';
+// @ts-ignore
+import type { SecurityPgpVerifyReq } from '../models';
+// @ts-ignore
+import type { SecurityPgpVerifyView } from '../models';
+// @ts-ignore
 import type { SecurityRuleList } from '../models';
 // @ts-ignore
 import type { SecurityRuleset } from '../models';
@@ -167,6 +185,40 @@ export const SecurityApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
+         * Returns the caller organization\'s ASCII-armored OpenPGP public key, key ID, fingerprint, and user IDs derived from its KMS-custodied key. Private key material is never unlocked or returned.
+         * @summary Returns the caller organization\'s ASCII-armored OpenPGP public key, key ID, fingerprint, and user IDs derived from its KMS-custodied key.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSecurityPgpPublicKey: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/security/pgp/public-key`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Is the secret-detection catalog the engine scans with.  It returns every rule a scan can fire — the id, name and severity a finding cites — so a caller can render or triage results without hard-coding the catalog. It is the same for everyone and discloses nothing tenant-specific, so it carries no org scope.
          * @summary Is the secret-detection catalog the engine scans with.
          * @param {*} [options] Override http request option.
@@ -278,6 +330,166 @@ export const SecurityApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
+         * Decrypts an ASCII-armored OpenPGP message using the organization\'s KMS-sealed security key inside the server process, so private key material never leaves KMS/cloud or enters an agent prompt.  Requires org admin, SuperAdmin, or org machine-client authority (such as hanzo-grok-bot or hanzo-cyber-security). Every call is recorded in the organization\'s audit trail without storing plaintext or ciphertext.
+         * @summary Decrypts an ASCII-armored OpenPGP message using the organization\'s KMS-sealed security key inside the server process, so private key material never leaves KMS/cloud or enters an agent prompt.
+         * @param {SecurityPgpDecryptReq} securityPgpDecryptReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postSecurityPgpDecrypt: async (securityPgpDecryptReq: SecurityPgpDecryptReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'securityPgpDecryptReq' is not null or undefined
+            assertParamExists('postSecurityPgpDecrypt', 'securityPgpDecryptReq', securityPgpDecryptReq)
+            const localVarPath = `/v1/security/pgp/decrypt`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(securityPgpDecryptReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Encrypts plaintext to a recipient\'s ASCII-armored OpenPGP public key (or the caller organization\'s own public key when RecipientPublicKey is omitted), optionally embedding a signature from the organization\'s KMS key.
+         * @summary Encrypts plaintext to a recipient\'s ASCII-armored OpenPGP public key (or the caller organization\'s own public key when RecipientPublicKey is omitted), optionally embedding a signature from the organization\'s KMS key.
+         * @param {SecurityPgpEncryptReq} securityPgpEncryptReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postSecurityPgpEncrypt: async (securityPgpEncryptReq: SecurityPgpEncryptReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'securityPgpEncryptReq' is not null or undefined
+            assertParamExists('postSecurityPgpEncrypt', 'securityPgpEncryptReq', securityPgpEncryptReq)
+            const localVarPath = `/v1/security/pgp/encrypt`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(securityPgpEncryptReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Signs a message with the organization\'s KMS-sealed security key inside the server process, returning either a clearsigned block (default) or an ASCII-armored detached signature.  Requires org admin, SuperAdmin, or org machine-client authority. Every signature is recorded in the audit trail.
+         * @summary Signs a message with the organization\'s KMS-sealed security key inside the server process, returning either a clearsigned block (default) or an ASCII-armored detached signature.
+         * @param {SecurityPgpSignReq} securityPgpSignReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postSecurityPgpSign: async (securityPgpSignReq: SecurityPgpSignReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'securityPgpSignReq' is not null or undefined
+            assertParamExists('postSecurityPgpSign', 'securityPgpSignReq', securityPgpSignReq)
+            const localVarPath = `/v1/security/pgp/sign`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(securityPgpSignReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Verifies either an ASCII-armored clearsigned message or a plaintext message paired with a detached ASCII-armored signature against a supplied public key or the caller organization\'s own KMS key.
+         * @summary Verifies either an ASCII-armored clearsigned message or a plaintext message paired with a detached ASCII-armored signature against a supplied public key or the caller organization\'s own KMS key.
+         * @param {SecurityPgpVerifyReq} securityPgpVerifyReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postSecurityPgpVerify: async (securityPgpVerifyReq: SecurityPgpVerifyReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'securityPgpVerifyReq' is not null or undefined
+            assertParamExists('postSecurityPgpVerify', 'securityPgpVerifyReq', securityPgpVerifyReq)
+            const localVarPath = `/v1/security/pgp/verify`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(securityPgpVerifyReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Runs the detection engine over a batch of files and answers 201 with the scan summary: how many files were read, how many findings fired, and the tally by severity.  THE SUBMITTED CONTENT IS NEVER STORED. It is scanned in memory; what persists is the finding — its rule, its path and line, a MASKED preview (first and last characters kept, the middle starred) and the SHA-256 fingerprint of the raw secret. The fingerprint is what makes the same secret recognisable across scans and after rotation without the secret ever being written down.  It requires a validated org, which scopes the stored scan and every finding on it; a caller with no org is refused. Bounded at 500 files and 8 MiB of total content per submission — split a larger tree across scans. One scan is one metered unit, and the scan is recorded in the audit log with its tally, never with its findings.
          * @summary Runs the detection engine over a batch of files and answers 201 with the scan summary: how many files were read, how many findings fired, and the tally by severity.
          * @param {SecuritySubmitReq} securitySubmitReq 
@@ -368,6 +580,18 @@ export const SecurityApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns the caller organization\'s ASCII-armored OpenPGP public key, key ID, fingerprint, and user IDs derived from its KMS-custodied key. Private key material is never unlocked or returned.
+         * @summary Returns the caller organization\'s ASCII-armored OpenPGP public key, key ID, fingerprint, and user IDs derived from its KMS-custodied key.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getSecurityPgpPublicKey(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityPgpPublicKeyView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getSecurityPgpPublicKey(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getSecurityPgpPublicKey']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Is the secret-detection catalog the engine scans with.  It returns every rule a scan can fire — the id, name and severity a finding cites — so a caller can render or triage results without hard-coding the catalog. It is the same for everyone and discloses nothing tenant-specific, so it carries no org scope.
          * @summary Is the secret-detection catalog the engine scans with.
          * @param {*} [options] Override http request option.
@@ -403,6 +627,58 @@ export const SecurityApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getSecurityScansById(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['SecurityApi.getSecurityScansById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Decrypts an ASCII-armored OpenPGP message using the organization\'s KMS-sealed security key inside the server process, so private key material never leaves KMS/cloud or enters an agent prompt.  Requires org admin, SuperAdmin, or org machine-client authority (such as hanzo-grok-bot or hanzo-cyber-security). Every call is recorded in the organization\'s audit trail without storing plaintext or ciphertext.
+         * @summary Decrypts an ASCII-armored OpenPGP message using the organization\'s KMS-sealed security key inside the server process, so private key material never leaves KMS/cloud or enters an agent prompt.
+         * @param {SecurityPgpDecryptReq} securityPgpDecryptReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postSecurityPgpDecrypt(securityPgpDecryptReq: SecurityPgpDecryptReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityPgpDecryptView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postSecurityPgpDecrypt(securityPgpDecryptReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.postSecurityPgpDecrypt']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Encrypts plaintext to a recipient\'s ASCII-armored OpenPGP public key (or the caller organization\'s own public key when RecipientPublicKey is omitted), optionally embedding a signature from the organization\'s KMS key.
+         * @summary Encrypts plaintext to a recipient\'s ASCII-armored OpenPGP public key (or the caller organization\'s own public key when RecipientPublicKey is omitted), optionally embedding a signature from the organization\'s KMS key.
+         * @param {SecurityPgpEncryptReq} securityPgpEncryptReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postSecurityPgpEncrypt(securityPgpEncryptReq: SecurityPgpEncryptReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityPgpEncryptView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postSecurityPgpEncrypt(securityPgpEncryptReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.postSecurityPgpEncrypt']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Signs a message with the organization\'s KMS-sealed security key inside the server process, returning either a clearsigned block (default) or an ASCII-armored detached signature.  Requires org admin, SuperAdmin, or org machine-client authority. Every signature is recorded in the audit trail.
+         * @summary Signs a message with the organization\'s KMS-sealed security key inside the server process, returning either a clearsigned block (default) or an ASCII-armored detached signature.
+         * @param {SecurityPgpSignReq} securityPgpSignReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postSecurityPgpSign(securityPgpSignReq: SecurityPgpSignReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityPgpSignView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postSecurityPgpSign(securityPgpSignReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.postSecurityPgpSign']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Verifies either an ASCII-armored clearsigned message or a plaintext message paired with a detached ASCII-armored signature against a supplied public key or the caller organization\'s own KMS key.
+         * @summary Verifies either an ASCII-armored clearsigned message or a plaintext message paired with a detached ASCII-armored signature against a supplied public key or the caller organization\'s own KMS key.
+         * @param {SecurityPgpVerifyReq} securityPgpVerifyReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postSecurityPgpVerify(securityPgpVerifyReq: SecurityPgpVerifyReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityPgpVerifyView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postSecurityPgpVerify(securityPgpVerifyReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.postSecurityPgpVerify']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -458,6 +734,15 @@ export const SecurityApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.getSecurityHealth(options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns the caller organization\'s ASCII-armored OpenPGP public key, key ID, fingerprint, and user IDs derived from its KMS-custodied key. Private key material is never unlocked or returned.
+         * @summary Returns the caller organization\'s ASCII-armored OpenPGP public key, key ID, fingerprint, and user IDs derived from its KMS-custodied key.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSecurityPgpPublicKey(options?: RawAxiosRequestConfig): AxiosPromise<SecurityPgpPublicKeyView> {
+            return localVarFp.getSecurityPgpPublicKey(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Is the secret-detection catalog the engine scans with.  It returns every rule a scan can fire — the id, name and severity a finding cites — so a caller can render or triage results without hard-coding the catalog. It is the same for everyone and discloses nothing tenant-specific, so it carries no org scope.
          * @summary Is the secret-detection catalog the engine scans with.
          * @param {*} [options] Override http request option.
@@ -485,6 +770,46 @@ export const SecurityApiFactory = function (configuration?: Configuration, baseP
          */
         getSecurityScansById(requestParameters: SecurityApiGetSecurityScansByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityScanDetail> {
             return localVarFp.getSecurityScansById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Decrypts an ASCII-armored OpenPGP message using the organization\'s KMS-sealed security key inside the server process, so private key material never leaves KMS/cloud or enters an agent prompt.  Requires org admin, SuperAdmin, or org machine-client authority (such as hanzo-grok-bot or hanzo-cyber-security). Every call is recorded in the organization\'s audit trail without storing plaintext or ciphertext.
+         * @summary Decrypts an ASCII-armored OpenPGP message using the organization\'s KMS-sealed security key inside the server process, so private key material never leaves KMS/cloud or enters an agent prompt.
+         * @param {SecurityApiPostSecurityPgpDecryptRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postSecurityPgpDecrypt(requestParameters: SecurityApiPostSecurityPgpDecryptRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityPgpDecryptView> {
+            return localVarFp.postSecurityPgpDecrypt(requestParameters.securityPgpDecryptReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Encrypts plaintext to a recipient\'s ASCII-armored OpenPGP public key (or the caller organization\'s own public key when RecipientPublicKey is omitted), optionally embedding a signature from the organization\'s KMS key.
+         * @summary Encrypts plaintext to a recipient\'s ASCII-armored OpenPGP public key (or the caller organization\'s own public key when RecipientPublicKey is omitted), optionally embedding a signature from the organization\'s KMS key.
+         * @param {SecurityApiPostSecurityPgpEncryptRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postSecurityPgpEncrypt(requestParameters: SecurityApiPostSecurityPgpEncryptRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityPgpEncryptView> {
+            return localVarFp.postSecurityPgpEncrypt(requestParameters.securityPgpEncryptReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Signs a message with the organization\'s KMS-sealed security key inside the server process, returning either a clearsigned block (default) or an ASCII-armored detached signature.  Requires org admin, SuperAdmin, or org machine-client authority. Every signature is recorded in the audit trail.
+         * @summary Signs a message with the organization\'s KMS-sealed security key inside the server process, returning either a clearsigned block (default) or an ASCII-armored detached signature.
+         * @param {SecurityApiPostSecurityPgpSignRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postSecurityPgpSign(requestParameters: SecurityApiPostSecurityPgpSignRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityPgpSignView> {
+            return localVarFp.postSecurityPgpSign(requestParameters.securityPgpSignReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Verifies either an ASCII-armored clearsigned message or a plaintext message paired with a detached ASCII-armored signature against a supplied public key or the caller organization\'s own KMS key.
+         * @summary Verifies either an ASCII-armored clearsigned message or a plaintext message paired with a detached ASCII-armored signature against a supplied public key or the caller organization\'s own KMS key.
+         * @param {SecurityApiPostSecurityPgpVerifyRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postSecurityPgpVerify(requestParameters: SecurityApiPostSecurityPgpVerifyRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityPgpVerifyView> {
+            return localVarFp.postSecurityPgpVerify(requestParameters.securityPgpVerifyReq, options).then((request) => request(axios, basePath));
         },
         /**
          * Runs the detection engine over a batch of files and answers 201 with the scan summary: how many files were read, how many findings fired, and the tally by severity.  THE SUBMITTED CONTENT IS NEVER STORED. It is scanned in memory; what persists is the finding — its rule, its path and line, a MASKED preview (first and last characters kept, the middle starred) and the SHA-256 fingerprint of the raw secret. The fingerprint is what makes the same secret recognisable across scans and after rotation without the secret ever being written down.  It requires a validated org, which scopes the stored scan and every finding on it; a caller with no org is refused. Bounded at 500 files and 8 MiB of total content per submission — split a larger tree across scans. One scan is one metered unit, and the scan is recorded in the audit log with its tally, never with its findings.
@@ -570,6 +895,62 @@ export interface SecurityApiGetSecurityScansByIdRequest {
 }
 
 /**
+ * Request parameters for postSecurityPgpDecrypt operation in SecurityApi.
+ * @export
+ * @interface SecurityApiPostSecurityPgpDecryptRequest
+ */
+export interface SecurityApiPostSecurityPgpDecryptRequest {
+    /**
+     * 
+     * @type {SecurityPgpDecryptReq}
+     * @memberof SecurityApiPostSecurityPgpDecrypt
+     */
+    readonly securityPgpDecryptReq: SecurityPgpDecryptReq
+}
+
+/**
+ * Request parameters for postSecurityPgpEncrypt operation in SecurityApi.
+ * @export
+ * @interface SecurityApiPostSecurityPgpEncryptRequest
+ */
+export interface SecurityApiPostSecurityPgpEncryptRequest {
+    /**
+     * 
+     * @type {SecurityPgpEncryptReq}
+     * @memberof SecurityApiPostSecurityPgpEncrypt
+     */
+    readonly securityPgpEncryptReq: SecurityPgpEncryptReq
+}
+
+/**
+ * Request parameters for postSecurityPgpSign operation in SecurityApi.
+ * @export
+ * @interface SecurityApiPostSecurityPgpSignRequest
+ */
+export interface SecurityApiPostSecurityPgpSignRequest {
+    /**
+     * 
+     * @type {SecurityPgpSignReq}
+     * @memberof SecurityApiPostSecurityPgpSign
+     */
+    readonly securityPgpSignReq: SecurityPgpSignReq
+}
+
+/**
+ * Request parameters for postSecurityPgpVerify operation in SecurityApi.
+ * @export
+ * @interface SecurityApiPostSecurityPgpVerifyRequest
+ */
+export interface SecurityApiPostSecurityPgpVerifyRequest {
+    /**
+     * 
+     * @type {SecurityPgpVerifyReq}
+     * @memberof SecurityApiPostSecurityPgpVerify
+     */
+    readonly securityPgpVerifyReq: SecurityPgpVerifyReq
+}
+
+/**
  * Request parameters for postSecurityScans operation in SecurityApi.
  * @export
  * @interface SecurityApiPostSecurityScansRequest
@@ -626,6 +1007,17 @@ export class SecurityApi extends BaseAPI {
     }
 
     /**
+     * Returns the caller organization\'s ASCII-armored OpenPGP public key, key ID, fingerprint, and user IDs derived from its KMS-custodied key. Private key material is never unlocked or returned.
+     * @summary Returns the caller organization\'s ASCII-armored OpenPGP public key, key ID, fingerprint, and user IDs derived from its KMS-custodied key.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getSecurityPgpPublicKey(options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getSecurityPgpPublicKey(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Is the secret-detection catalog the engine scans with.  It returns every rule a scan can fire — the id, name and severity a finding cites — so a caller can render or triage results without hard-coding the catalog. It is the same for everyone and discloses nothing tenant-specific, so it carries no org scope.
      * @summary Is the secret-detection catalog the engine scans with.
      * @param {*} [options] Override http request option.
@@ -658,6 +1050,54 @@ export class SecurityApi extends BaseAPI {
      */
     public getSecurityScansById(requestParameters: SecurityApiGetSecurityScansByIdRequest, options?: RawAxiosRequestConfig) {
         return SecurityApiFp(this.configuration).getSecurityScansById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Decrypts an ASCII-armored OpenPGP message using the organization\'s KMS-sealed security key inside the server process, so private key material never leaves KMS/cloud or enters an agent prompt.  Requires org admin, SuperAdmin, or org machine-client authority (such as hanzo-grok-bot or hanzo-cyber-security). Every call is recorded in the organization\'s audit trail without storing plaintext or ciphertext.
+     * @summary Decrypts an ASCII-armored OpenPGP message using the organization\'s KMS-sealed security key inside the server process, so private key material never leaves KMS/cloud or enters an agent prompt.
+     * @param {SecurityApiPostSecurityPgpDecryptRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public postSecurityPgpDecrypt(requestParameters: SecurityApiPostSecurityPgpDecryptRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).postSecurityPgpDecrypt(requestParameters.securityPgpDecryptReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Encrypts plaintext to a recipient\'s ASCII-armored OpenPGP public key (or the caller organization\'s own public key when RecipientPublicKey is omitted), optionally embedding a signature from the organization\'s KMS key.
+     * @summary Encrypts plaintext to a recipient\'s ASCII-armored OpenPGP public key (or the caller organization\'s own public key when RecipientPublicKey is omitted), optionally embedding a signature from the organization\'s KMS key.
+     * @param {SecurityApiPostSecurityPgpEncryptRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public postSecurityPgpEncrypt(requestParameters: SecurityApiPostSecurityPgpEncryptRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).postSecurityPgpEncrypt(requestParameters.securityPgpEncryptReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Signs a message with the organization\'s KMS-sealed security key inside the server process, returning either a clearsigned block (default) or an ASCII-armored detached signature.  Requires org admin, SuperAdmin, or org machine-client authority. Every signature is recorded in the audit trail.
+     * @summary Signs a message with the organization\'s KMS-sealed security key inside the server process, returning either a clearsigned block (default) or an ASCII-armored detached signature.
+     * @param {SecurityApiPostSecurityPgpSignRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public postSecurityPgpSign(requestParameters: SecurityApiPostSecurityPgpSignRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).postSecurityPgpSign(requestParameters.securityPgpSignReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Verifies either an ASCII-armored clearsigned message or a plaintext message paired with a detached ASCII-armored signature against a supplied public key or the caller organization\'s own KMS key.
+     * @summary Verifies either an ASCII-armored clearsigned message or a plaintext message paired with a detached ASCII-armored signature against a supplied public key or the caller organization\'s own KMS key.
+     * @param {SecurityApiPostSecurityPgpVerifyRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public postSecurityPgpVerify(requestParameters: SecurityApiPostSecurityPgpVerifyRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).postSecurityPgpVerify(requestParameters.securityPgpVerifyReq, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

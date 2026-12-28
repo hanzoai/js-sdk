@@ -38,5 +38,11 @@ export interface DataroomDataroomMembership {
      * @memberof DataroomDataroomMembership
      */
     'documentId'?: string;
+    /**
+     * FolderPath is the relative folder path assigned to this membership, if any.
+     * @type {string}
+     * @memberof DataroomDataroomMembership
+     */
+    'folderPath'?: string;
 }
 

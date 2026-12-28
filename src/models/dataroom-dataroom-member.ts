@@ -51,6 +51,12 @@ export interface DataroomDataroomMember {
      */
     'fileSize'?: number;
     /**
+     * FolderPath is the optional relative folder/file path inside the room (e.g. \"00_Executive_Deck/00_Deck.pdf\").
+     * @type {string}
+     * @memberof DataroomDataroomMember
+     */
+    'folderPath'?: string;
+    /**
      * ID is the document id.
      * @type {string}
      * @memberof DataroomDataroomMember

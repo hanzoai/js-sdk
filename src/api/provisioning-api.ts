@@ -664,7 +664,7 @@ export const ProvisioningApiAxiosParamCreator = function (configuration?: Config
             };
         },
         /**
-         * Lists the caller org\'s Hanzo SQL databases. Each one is a DEDICATED PostgreSQL instance the org alone runs, so the host is that instance\'s own in-cluster Service and the port is 5432.
+         * Lists the caller org\'s Hanzo SQL databases. Each one is a DEDICATED Hanzo SQL instance the org alone runs, so the host is that instance\'s own in-cluster Service and the port is 5432.
          * @summary Lists the caller org\'s Hanzo SQL databases.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1008,8 +1008,8 @@ export const ProvisioningApiAxiosParamCreator = function (configuration?: Config
             };
         },
         /**
-         * Launches your org\'s OWN PostgreSQL instance and answers with its `postgres://` connection string.  The instance is yours alone — a deployment in your own tenant namespace, so its admin credential is naturally scoped to you and no other tenant shares the process. Off-cluster, where there is no orchestrator to launch one, this fails closed with 503 rather than handing back a shared one.
-         * @summary Launches your org\'s OWN PostgreSQL instance and answers with its `postgres://` connection string.
+         * Launches your org\'s OWN Hanzo SQL instance and answers with its `postgres://` connection string.  The instance is yours alone — a deployment in your own tenant namespace, so its admin credential is naturally scoped to you and no other tenant shares the process. Off-cluster, where there is no orchestrator to launch one, this fails closed with 503 rather than handing back a shared one.
+         * @summary Launches your org\'s OWN Hanzo SQL instance and answers with its `postgres://` connection string.
          * @param {ProvisioningProvisionRequest} provisioningProvisionRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1314,7 +1314,7 @@ export const ProvisioningApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Lists the caller org\'s Hanzo SQL databases. Each one is a DEDICATED PostgreSQL instance the org alone runs, so the host is that instance\'s own in-cluster Service and the port is 5432.
+         * Lists the caller org\'s Hanzo SQL databases. Each one is a DEDICATED Hanzo SQL instance the org alone runs, so the host is that instance\'s own in-cluster Service and the port is 5432.
          * @summary Lists the caller org\'s Hanzo SQL databases.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1429,8 +1429,8 @@ export const ProvisioningApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Launches your org\'s OWN PostgreSQL instance and answers with its `postgres://` connection string.  The instance is yours alone — a deployment in your own tenant namespace, so its admin credential is naturally scoped to you and no other tenant shares the process. Off-cluster, where there is no orchestrator to launch one, this fails closed with 503 rather than handing back a shared one.
-         * @summary Launches your org\'s OWN PostgreSQL instance and answers with its `postgres://` connection string.
+         * Launches your org\'s OWN Hanzo SQL instance and answers with its `postgres://` connection string.  The instance is yours alone — a deployment in your own tenant namespace, so its admin credential is naturally scoped to you and no other tenant shares the process. Off-cluster, where there is no orchestrator to launch one, this fails closed with 503 rather than handing back a shared one.
+         * @summary Launches your org\'s OWN Hanzo SQL instance and answers with its `postgres://` connection string.
          * @param {ProvisioningProvisionRequest} provisioningProvisionRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1630,7 +1630,7 @@ export const ProvisioningApiFactory = function (configuration?: Configuration, b
             return localVarFp.getProvisioningSearchByName(requestParameters.name, options).then((request) => request(axios, basePath));
         },
         /**
-         * Lists the caller org\'s Hanzo SQL databases. Each one is a DEDICATED PostgreSQL instance the org alone runs, so the host is that instance\'s own in-cluster Service and the port is 5432.
+         * Lists the caller org\'s Hanzo SQL databases. Each one is a DEDICATED Hanzo SQL instance the org alone runs, so the host is that instance\'s own in-cluster Service and the port is 5432.
          * @summary Lists the caller org\'s Hanzo SQL databases.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1718,8 +1718,8 @@ export const ProvisioningApiFactory = function (configuration?: Configuration, b
             return localVarFp.postProvisioningSearch(requestParameters.provisioningProvisionRequest, options).then((request) => request(axios, basePath));
         },
         /**
-         * Launches your org\'s OWN PostgreSQL instance and answers with its `postgres://` connection string.  The instance is yours alone — a deployment in your own tenant namespace, so its admin credential is naturally scoped to you and no other tenant shares the process. Off-cluster, where there is no orchestrator to launch one, this fails closed with 503 rather than handing back a shared one.
-         * @summary Launches your org\'s OWN PostgreSQL instance and answers with its `postgres://` connection string.
+         * Launches your org\'s OWN Hanzo SQL instance and answers with its `postgres://` connection string.  The instance is yours alone — a deployment in your own tenant namespace, so its admin credential is naturally scoped to you and no other tenant shares the process. Off-cluster, where there is no orchestrator to launch one, this fails closed with 503 rather than handing back a shared one.
+         * @summary Launches your org\'s OWN Hanzo SQL instance and answers with its `postgres://` connection string.
          * @param {ProvisioningApiPostProvisioningSqlRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2241,7 +2241,7 @@ export class ProvisioningApi extends BaseAPI {
     }
 
     /**
-     * Lists the caller org\'s Hanzo SQL databases. Each one is a DEDICATED PostgreSQL instance the org alone runs, so the host is that instance\'s own in-cluster Service and the port is 5432.
+     * Lists the caller org\'s Hanzo SQL databases. Each one is a DEDICATED Hanzo SQL instance the org alone runs, so the host is that instance\'s own in-cluster Service and the port is 5432.
      * @summary Lists the caller org\'s Hanzo SQL databases.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2347,8 +2347,8 @@ export class ProvisioningApi extends BaseAPI {
     }
 
     /**
-     * Launches your org\'s OWN PostgreSQL instance and answers with its `postgres://` connection string.  The instance is yours alone — a deployment in your own tenant namespace, so its admin credential is naturally scoped to you and no other tenant shares the process. Off-cluster, where there is no orchestrator to launch one, this fails closed with 503 rather than handing back a shared one.
-     * @summary Launches your org\'s OWN PostgreSQL instance and answers with its `postgres://` connection string.
+     * Launches your org\'s OWN Hanzo SQL instance and answers with its `postgres://` connection string.  The instance is yours alone — a deployment in your own tenant namespace, so its admin credential is naturally scoped to you and no other tenant shares the process. Off-cluster, where there is no orchestrator to launch one, this fails closed with 503 rather than handing back a shared one.
+     * @summary Launches your org\'s OWN Hanzo SQL instance and answers with its `postgres://` connection string.
      * @param {ProvisioningApiPostProvisioningSqlRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

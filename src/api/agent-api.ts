@@ -28,6 +28,8 @@ import type { AgentAgentDetail } from '../models';
 // @ts-ignore
 import type { AgentAgentList } from '../models';
 // @ts-ignore
+import type { AgentAgentRunView } from '../models';
+// @ts-ignore
 import type { AgentAgentView } from '../models';
 // @ts-ignore
 import type { AgentAnswerIn } from '../models';
@@ -98,6 +100,14 @@ import type { AgentEventList } from '../models';
 // @ts-ignore
 import type { AgentEventView } from '../models';
 // @ts-ignore
+import type { AgentFolderIn } from '../models';
+// @ts-ignore
+import type { AgentFolderList } from '../models';
+// @ts-ignore
+import type { AgentFolderRevoked } from '../models';
+// @ts-ignore
+import type { AgentFolderView } from '../models';
+// @ts-ignore
 import type { AgentGroupList } from '../models';
 // @ts-ignore
 import type { AgentGroupView } from '../models';
@@ -136,6 +146,8 @@ import type { AgentSessionBudgetIn } from '../models';
 // @ts-ignore
 import type { AgentSessionBudgetView } from '../models';
 // @ts-ignore
+import type { AgentSessionDeleted } from '../models';
+// @ts-ignore
 import type { AgentSessionDetail } from '../models';
 // @ts-ignore
 import type { AgentSessionList } from '../models';
@@ -143,6 +155,8 @@ import type { AgentSessionList } from '../models';
 import type { AgentSessionProgress } from '../models';
 // @ts-ignore
 import type { AgentSessionView } from '../models';
+// @ts-ignore
+import type { AgentSessionWaitOut } from '../models';
 // @ts-ignore
 import type { AgentSpendView } from '../models';
 // @ts-ignore
@@ -165,6 +179,8 @@ import type { AgentTreeNode } from '../models';
 import type { AgentUpdateAgentIn } from '../models';
 // @ts-ignore
 import type { AgentUpdateGroupIn } from '../models';
+// @ts-ignore
+import type { AgentWaitSessionIn } from '../models';
 // @ts-ignore
 import type { ProblemDetails } from '../models';
 /**
@@ -414,6 +430,44 @@ export const AgentApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
+         * Stops a session if it is still live, settles any unbilled runtime, and removes the session, its subagent subtree, and their recorded events from the caller org\'s registry.  Only the session\'s owner — or, in a customer org for non-private sessions, an org admin or SuperAdmin — may delete it; another member\'s session, a cross-tenant id, and an unknown id all answer 404.
+         * @summary Stops a session if it is still live, settles any unbilled runtime, and removes the session, its subagent subtree, and their recorded events from the caller org\'s registry.
+         * @param {string} id ID is the session to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteAgentSessionsById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteAgentSessionsById', 'id', id)
+            const localVarPath = `/v1/agent/sessions/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Deregisters one machine. Only its owner, or an org admin, may remove it; an unknown id, a cross-org id and a machine owned by someone else all answer the same not-found, so a probe learns nothing about what exists.
          * @summary Deregisters one machine.
          * @param {string} id ID is the target to act on, from the path.
@@ -439,6 +493,49 @@ export const AgentApiAxiosParamCreator = function (configuration?: Configuration
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Ends a folder\'s grant on this machine. Only the machine\'s owner may revoke, from the machine or the web. The machine reads its folders on every heartbeat and drops this one, and a queued run in it is refused when the machine claims it. A folder with no active grant is 404.
+         * @summary Ends a folder\'s grant on this machine.
+         * @param {string} id ID is the machine, from the path.
+         * @param {string} [folder] Folder is an absolute path on the machine, as its own file system spells it. It is kept lexically clean, and a path with a &#x60;..&#x60; segment or that is not absolute is refused.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteAgentTargetsByIdFolders: async (id: string, folder?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteAgentTargetsByIdFolders', 'id', id)
+            const localVarPath = `/v1/agent/targets/{id}/folders`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (folder !== undefined) {
+                localVarQueryParameter['folder'] = folder;
+            }
 
 
     
@@ -741,6 +838,48 @@ export const AgentApiAxiosParamCreator = function (configuration?: Configuration
             if (limit !== undefined) {
                 localVarQueryParameter['limit'] = limit;
             }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one recorded run of a specific agent, scoped to the caller\'s own runs (the same visibility rule ListAgentRuns uses). Poll this after starting an async run with POST /v1/agent/{ref}/run {\"async\": true}.
+         * @summary Returns one recorded run of a specific agent, scoped to the caller\'s own runs (the same visibility rule ListAgentRuns uses).
+         * @param {string} ref Ref is the agent\&#39;s public id or its org-unique name, from the path.
+         * @param {string} id ID is the run\&#39;s handle (\&quot;run_...\&quot;), from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAgentByRefRunsById: async (ref: string, id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'ref' is not null or undefined
+            assertParamExists('getAgentByRefRunsById', 'ref', ref)
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getAgentByRefRunsById', 'id', id)
+            const localVarPath = `/v1/agent/{ref}/runs/{id}`
+                .replace(`{${"ref"}}`, encodeURIComponent(String(ref)))
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -1401,7 +1540,7 @@ export const AgentApiAxiosParamCreator = function (configuration?: Configuration
          * Returns the caller\'s own agent runs across EVERY agent of the org, newest first — what ran, on which model, how long it took, and why it failed. A run is the person\'s who asked for it: another member\'s never appears, and a run no person asked for (a schedule) appears to a SuperAdmin alone.  It is the feed the per-agent history could not be: an operator asking \"what is this tenant\'s agent plane doing\" does not start out knowing an agent ref, and answering by listing the agents and then paging each one\'s history is N+1 round trips to reconstruct one ordering the database already has (RunsSince, ordered by created_at over the org index).  The org is the CALLER\'s, resolved from identity by tenantStore — never a parameter. There is deliberately no org field on orgRunsQuery to forge: run history is the tenant\'s own record, and the only tenant this can answer for is the one asking.
          * @summary Returns the caller\'s own agent runs across EVERY agent of the org, newest first — what ran, on which model, how long it took, and why it failed.
          * @param {number} [limit] Limit caps how many runs come back, newest first. Absent, zero or out of range (1..200) reads as 50.
-         * @param {string} [status] Status keeps only runs with this outcome (\&quot;ok\&quot; or \&quot;error\&quot;). Empty keeps both. It is the filter an operator reaches for first — \&quot;show me what broke\&quot; — and answering it here rather than by paging the whole history client-side is the difference between a usable feed and a download.
+         * @param {string} [status] Status keeps only runs with this state (\&quot;running\&quot;, \&quot;ok\&quot;, or \&quot;error\&quot;). Empty keeps all. It is the filter an operator reaches for first — \&quot;show me what broke\&quot; — and answering it here rather than by paging the whole history client-side is the difference between a usable feed and a download.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -1429,6 +1568,44 @@ export const AgentApiAxiosParamCreator = function (configuration?: Configuration
             if (status !== undefined) {
                 localVarQueryParameter['status'] = status;
             }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one recorded agent run by id in the caller\'s org, scoped to the caller\'s own runs. Poll this after starting an async run with POST /v1/agent/{ref}/run {\"async\": true}.
+         * @summary Returns one recorded agent run by id in the caller\'s org, scoped to the caller\'s own runs.
+         * @param {string} id ID is the run\&#39;s handle (\&quot;run_...\&quot;), from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAgentRunsById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getAgentRunsById', 'id', id)
+            const localVarPath = `/v1/agent/runs/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -1809,6 +1986,44 @@ export const AgentApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'id' is not null or undefined
             assertParamExists('getAgentTargetsById', 'id', id)
             const localVarPath = `/v1/agent/targets/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the folders of this machine the web may start runs in: the picker\'s choices. Anyone who can see the machine may read them.
+         * @summary Returns the folders of this machine the web may start runs in: the picker\'s choices.
+         * @param {string} id ID is the target to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAgentTargetsByIdFolders: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getAgentTargetsByIdFolders', 'id', id)
+            const localVarPath = `/v1/agent/targets/{id}/folders`
                 .replace(`{${"id"}}`, encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -3065,7 +3280,7 @@ export const AgentApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Records one turn of a session\'s transcript and answers 201 with it.  A `progress` turn additionally MOVES THE SESSION\'S PROGRESS, marked as the run\'s own word rather than an estimate, and pushes the updated session onto the live stream — so a board\'s bar follows the run without polling and without a second write path. See progress.go.  THE TURN IS SCANNED BEFORE IT IS STORED. The same engine the code-security surface runs reads the payload at this boundary, and a credential in it refuses the append with 422 rather than redacting it — a redacted transcript is one that still had the secret in it once, and this way the author learns which value to rotate. The refusal carries every finding: the rule, the severity, the line, a MASKED preview and the fingerprint. The secret is never in the answer.
+         * Records one turn of a session\'s transcript and answers 201 with it.  A `progress` turn additionally MOVES THE SESSION\'S PROGRESS, marked as the run\'s own word rather than an estimate, and pushes the updated session onto the live stream — so a board\'s bar follows the run without polling and without a second write path. See progress.go.  THE TURN IS SCANNED BEFORE IT IS STORED. The same engine the code-security surface runs reads the payload at this boundary, and a credential in it refuses the append with 422 rather than redacting it — a redacted transcript is one that still had the secret in it once, and this way the author learns which value to rotate. The refusal carries every finding: the rule, the severity, the line, a MASKED preview and the fingerprint. The secret is never in the answer.  A TURN THAT NAMES ITSELF IS STORED ONCE. With a `requestId`, a repeat of the append (a client retrying after a 5xx or a timeout) answers 201 with the turn the first request stored and changes nothing: no second turn, no second frame on the stream, no second move of progress. The same id with another kind, actor or payload is another request under a reused id, refused 422.
          * @summary Records one turn of a session\'s transcript and answers 201 with it.
          * @param {string} id ID is the session to append to, from the path.
          * @param {AgentEventIn} agentEventIn 
@@ -3285,6 +3500,50 @@ export const AgentApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
+         * Waits for a session to reach a terminal status (done, error, or stopped) or until timeoutSeconds elapses (default 50s, max 55s), then returns the session\'s status, final summary, latest assistant message, and any error. Use this after create_agent_coding instead of tight polling loops.
+         * @summary Waits for a session to reach a terminal status (done, error, or stopped) or until timeoutSeconds elapses (default 50s, max 55s), then returns the session\'s status, final summary, latest assistant message, and any error.
+         * @param {string} id ID is the session to wait on, from the path (also accepts sessionId, session_id, or session in JSON).
+         * @param {AgentWaitSessionIn} agentWaitSessionIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAgentSessionsByIdWait: async (id: string, agentWaitSessionIn: AgentWaitSessionIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postAgentSessionsByIdWait', 'id', id)
+            // verify required parameter 'agentWaitSessionIn' is not null or undefined
+            assertParamExists('postAgentSessionsByIdWait', 'agentWaitSessionIn', agentWaitSessionIn)
+            const localVarPath = `/v1/agent/sessions/{id}/wait`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(agentWaitSessionIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Registers a machine as an agent target, or re-links one that is already registered. Re-linking is idempotent and keyed on org+host+owner, so a machine that reconnects refreshes its own row rather than piling up duplicates; it answers 200, while a first registration answers 201.
          * @summary Registers a machine as an agent target, or re-links one that is already registered.
          * @param {AgentTargetReq} agentTargetReq 
@@ -3356,6 +3615,50 @@ export const AgentApiAxiosParamCreator = function (configuration?: Configuration
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lets runs started from the web work in one folder of this machine and every folder under it. Only the machine\'s owner may grant, from the machine itself (the desktop or `hanzo link grant`); another member gets 403. Granting a folder already granted answers that grant with 200; a new one answers 201.
+         * @summary Lets runs started from the web work in one folder of this machine and every folder under it.
+         * @param {string} id ID is the machine, from the path.
+         * @param {AgentFolderIn} agentFolderIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAgentTargetsByIdFolders: async (id: string, agentFolderIn: AgentFolderIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postAgentTargetsByIdFolders', 'id', id)
+            // verify required parameter 'agentFolderIn' is not null or undefined
+            assertParamExists('postAgentTargetsByIdFolders', 'agentFolderIn', agentFolderIn)
+            const localVarPath = `/v1/agent/targets/{id}/folders`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(agentFolderIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -3580,6 +3883,19 @@ export const AgentApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Stops a session if it is still live, settles any unbilled runtime, and removes the session, its subagent subtree, and their recorded events from the caller org\'s registry.  Only the session\'s owner — or, in a customer org for non-private sessions, an org admin or SuperAdmin — may delete it; another member\'s session, a cross-tenant id, and an unknown id all answer 404.
+         * @summary Stops a session if it is still live, settles any unbilled runtime, and removes the session, its subagent subtree, and their recorded events from the caller org\'s registry.
+         * @param {string} id ID is the session to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteAgentSessionsById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AgentSessionDeleted>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteAgentSessionsById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentApi.deleteAgentSessionsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Deregisters one machine. Only its owner, or an org admin, may remove it; an unknown id, a cross-org id and a machine owned by someone else all answer the same not-found, so a probe learns nothing about what exists.
          * @summary Deregisters one machine.
          * @param {string} id ID is the target to act on, from the path.
@@ -3590,6 +3906,20 @@ export const AgentApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deleteAgentTargetsById(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AgentApi.deleteAgentTargetsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Ends a folder\'s grant on this machine. Only the machine\'s owner may revoke, from the machine or the web. The machine reads its folders on every heartbeat and drops this one, and a queued run in it is refused when the machine claims it. A folder with no active grant is 404.
+         * @summary Ends a folder\'s grant on this machine.
+         * @param {string} id ID is the machine, from the path.
+         * @param {string} [folder] Folder is an absolute path on the machine, as its own file system spells it. It is kept lexically clean, and a path with a &#x60;..&#x60; segment or that is not absolute is refused.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteAgentTargetsByIdFolders(id: string, folder?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AgentFolderRevoked>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteAgentTargetsByIdFolders(id, folder, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentApi.deleteAgentTargetsByIdFolders']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -3693,6 +4023,20 @@ export const AgentApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getAgentByRefRuns(ref, limit, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AgentApi.getAgentByRefRuns']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one recorded run of a specific agent, scoped to the caller\'s own runs (the same visibility rule ListAgentRuns uses). Poll this after starting an async run with POST /v1/agent/{ref}/run {\"async\": true}.
+         * @summary Returns one recorded run of a specific agent, scoped to the caller\'s own runs (the same visibility rule ListAgentRuns uses).
+         * @param {string} ref Ref is the agent\&#39;s public id or its org-unique name, from the path.
+         * @param {string} id ID is the run\&#39;s handle (\&quot;run_...\&quot;), from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAgentByRefRunsById(ref: string, id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AgentAgentRunView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAgentByRefRunsById(ref, id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentApi.getAgentByRefRunsById']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -3918,7 +4262,7 @@ export const AgentApiFp = function(configuration?: Configuration) {
          * Returns the caller\'s own agent runs across EVERY agent of the org, newest first — what ran, on which model, how long it took, and why it failed. A run is the person\'s who asked for it: another member\'s never appears, and a run no person asked for (a schedule) appears to a SuperAdmin alone.  It is the feed the per-agent history could not be: an operator asking \"what is this tenant\'s agent plane doing\" does not start out knowing an agent ref, and answering by listing the agents and then paging each one\'s history is N+1 round trips to reconstruct one ordering the database already has (RunsSince, ordered by created_at over the org index).  The org is the CALLER\'s, resolved from identity by tenantStore — never a parameter. There is deliberately no org field on orgRunsQuery to forge: run history is the tenant\'s own record, and the only tenant this can answer for is the one asking.
          * @summary Returns the caller\'s own agent runs across EVERY agent of the org, newest first — what ran, on which model, how long it took, and why it failed.
          * @param {number} [limit] Limit caps how many runs come back, newest first. Absent, zero or out of range (1..200) reads as 50.
-         * @param {string} [status] Status keeps only runs with this outcome (\&quot;ok\&quot; or \&quot;error\&quot;). Empty keeps both. It is the filter an operator reaches for first — \&quot;show me what broke\&quot; — and answering it here rather than by paging the whole history client-side is the difference between a usable feed and a download.
+         * @param {string} [status] Status keeps only runs with this state (\&quot;running\&quot;, \&quot;ok\&quot;, or \&quot;error\&quot;). Empty keeps all. It is the filter an operator reaches for first — \&quot;show me what broke\&quot; — and answering it here rather than by paging the whole history client-side is the difference between a usable feed and a download.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -3926,6 +4270,19 @@ export const AgentApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getAgentRuns(limit, status, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AgentApi.getAgentRuns']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one recorded agent run by id in the caller\'s org, scoped to the caller\'s own runs. Poll this after starting an async run with POST /v1/agent/{ref}/run {\"async\": true}.
+         * @summary Returns one recorded agent run by id in the caller\'s org, scoped to the caller\'s own runs.
+         * @param {string} id ID is the run\&#39;s handle (\&quot;run_...\&quot;), from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAgentRunsById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AgentAgentRunView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAgentRunsById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentApi.getAgentRunsById']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -4053,6 +4410,19 @@ export const AgentApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getAgentTargetsById(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AgentApi.getAgentTargetsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the folders of this machine the web may start runs in: the picker\'s choices. Anyone who can see the machine may read them.
+         * @summary Returns the folders of this machine the web may start runs in: the picker\'s choices.
+         * @param {string} id ID is the target to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAgentTargetsByIdFolders(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AgentFolderList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAgentTargetsByIdFolders(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentApi.getAgentTargetsByIdFolders']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -4458,7 +4828,7 @@ export const AgentApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Records one turn of a session\'s transcript and answers 201 with it.  A `progress` turn additionally MOVES THE SESSION\'S PROGRESS, marked as the run\'s own word rather than an estimate, and pushes the updated session onto the live stream — so a board\'s bar follows the run without polling and without a second write path. See progress.go.  THE TURN IS SCANNED BEFORE IT IS STORED. The same engine the code-security surface runs reads the payload at this boundary, and a credential in it refuses the append with 422 rather than redacting it — a redacted transcript is one that still had the secret in it once, and this way the author learns which value to rotate. The refusal carries every finding: the rule, the severity, the line, a MASKED preview and the fingerprint. The secret is never in the answer.
+         * Records one turn of a session\'s transcript and answers 201 with it.  A `progress` turn additionally MOVES THE SESSION\'S PROGRESS, marked as the run\'s own word rather than an estimate, and pushes the updated session onto the live stream — so a board\'s bar follows the run without polling and without a second write path. See progress.go.  THE TURN IS SCANNED BEFORE IT IS STORED. The same engine the code-security surface runs reads the payload at this boundary, and a credential in it refuses the append with 422 rather than redacting it — a redacted transcript is one that still had the secret in it once, and this way the author learns which value to rotate. The refusal carries every finding: the rule, the severity, the line, a MASKED preview and the fingerprint. The secret is never in the answer.  A TURN THAT NAMES ITSELF IS STORED ONCE. With a `requestId`, a repeat of the append (a client retrying after a 5xx or a timeout) answers 201 with the turn the first request stored and changes nothing: no second turn, no second frame on the stream, no second move of progress. The same id with another kind, actor or payload is another request under a reused id, refused 422.
          * @summary Records one turn of a session\'s transcript and answers 201 with it.
          * @param {string} id ID is the session to append to, from the path.
          * @param {AgentEventIn} agentEventIn 
@@ -4528,6 +4898,20 @@ export const AgentApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Waits for a session to reach a terminal status (done, error, or stopped) or until timeoutSeconds elapses (default 50s, max 55s), then returns the session\'s status, final summary, latest assistant message, and any error. Use this after create_agent_coding instead of tight polling loops.
+         * @summary Waits for a session to reach a terminal status (done, error, or stopped) or until timeoutSeconds elapses (default 50s, max 55s), then returns the session\'s status, final summary, latest assistant message, and any error.
+         * @param {string} id ID is the session to wait on, from the path (also accepts sessionId, session_id, or session in JSON).
+         * @param {AgentWaitSessionIn} agentWaitSessionIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postAgentSessionsByIdWait(id: string, agentWaitSessionIn: AgentWaitSessionIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AgentSessionWaitOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postAgentSessionsByIdWait(id, agentWaitSessionIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentApi.postAgentSessionsByIdWait']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Registers a machine as an agent target, or re-links one that is already registered. Re-linking is idempotent and keyed on org+host+owner, so a machine that reconnects refreshes its own row rather than piling up duplicates; it answers 200, while a first registration answers 201.
          * @summary Registers a machine as an agent target, or re-links one that is already registered.
          * @param {AgentTargetReq} agentTargetReq 
@@ -4551,6 +4935,20 @@ export const AgentApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postAgentTargetsByIdClaim(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AgentApi.postAgentTargetsByIdClaim']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lets runs started from the web work in one folder of this machine and every folder under it. Only the machine\'s owner may grant, from the machine itself (the desktop or `hanzo link grant`); another member gets 403. Granting a folder already granted answers that grant with 200; a new one answers 201.
+         * @summary Lets runs started from the web work in one folder of this machine and every folder under it.
+         * @param {string} id ID is the machine, from the path.
+         * @param {AgentFolderIn} agentFolderIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postAgentTargetsByIdFolders(id: string, agentFolderIn: AgentFolderIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AgentFolderView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postAgentTargetsByIdFolders(id, agentFolderIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentApi.postAgentTargetsByIdFolders']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -4665,6 +5063,16 @@ export const AgentApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.deleteAgentGroupsByRef(requestParameters.ref, options).then((request) => request(axios, basePath));
         },
         /**
+         * Stops a session if it is still live, settles any unbilled runtime, and removes the session, its subagent subtree, and their recorded events from the caller org\'s registry.  Only the session\'s owner — or, in a customer org for non-private sessions, an org admin or SuperAdmin — may delete it; another member\'s session, a cross-tenant id, and an unknown id all answer 404.
+         * @summary Stops a session if it is still live, settles any unbilled runtime, and removes the session, its subagent subtree, and their recorded events from the caller org\'s registry.
+         * @param {AgentApiDeleteAgentSessionsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteAgentSessionsById(requestParameters: AgentApiDeleteAgentSessionsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<AgentSessionDeleted> {
+            return localVarFp.deleteAgentSessionsById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Deregisters one machine. Only its owner, or an org admin, may remove it; an unknown id, a cross-org id and a machine owned by someone else all answer the same not-found, so a probe learns nothing about what exists.
          * @summary Deregisters one machine.
          * @param {AgentApiDeleteAgentTargetsByIdRequest} requestParameters Request parameters.
@@ -4673,6 +5081,16 @@ export const AgentApiFactory = function (configuration?: Configuration, basePath
          */
         deleteAgentTargetsById(requestParameters: AgentApiDeleteAgentTargetsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<AgentTargetDeleted> {
             return localVarFp.deleteAgentTargetsById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Ends a folder\'s grant on this machine. Only the machine\'s owner may revoke, from the machine or the web. The machine reads its folders on every heartbeat and drops this one, and a queued run in it is refused when the machine claims it. A folder with no active grant is 404.
+         * @summary Ends a folder\'s grant on this machine.
+         * @param {AgentApiDeleteAgentTargetsByIdFoldersRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteAgentTargetsByIdFolders(requestParameters: AgentApiDeleteAgentTargetsByIdFoldersRequest, options?: RawAxiosRequestConfig): AxiosPromise<AgentFolderRevoked> {
+            return localVarFp.deleteAgentTargetsByIdFolders(requestParameters.id, requestParameters.folder, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns every agent defined in the caller\'s org, each with the number of runs recorded against it. A retired built-in is left out.
@@ -4750,6 +5168,16 @@ export const AgentApiFactory = function (configuration?: Configuration, basePath
          */
         getAgentByRefRuns(requestParameters: AgentApiGetAgentByRefRunsRequest, options?: RawAxiosRequestConfig): AxiosPromise<AgentRunList> {
             return localVarFp.getAgentByRefRuns(requestParameters.ref, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one recorded run of a specific agent, scoped to the caller\'s own runs (the same visibility rule ListAgentRuns uses). Poll this after starting an async run with POST /v1/agent/{ref}/run {\"async\": true}.
+         * @summary Returns one recorded run of a specific agent, scoped to the caller\'s own runs (the same visibility rule ListAgentRuns uses).
+         * @param {AgentApiGetAgentByRefRunsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAgentByRefRunsById(requestParameters: AgentApiGetAgentByRefRunsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<AgentAgentRunView> {
+            return localVarFp.getAgentByRefRunsById(requestParameters.ref, requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
          * Answers what one of your org\'s agents has spent, in integer micro-USD.  It answers the agent\'s budget — `cap_micro_usd` per `period`, `max_task_micro_usd` per run — with what the current period has consumed, what remains, and `by_component`: the spend attributed to `model` (every completion the agent bought), `computer` (the runtime it was resident for) and `tool`. A component with no spend is absent, not zero. Every amount is an integer number of micro-USD (1,000,000 = $1); 11902000 is $11.902. Pass `by=component` to ask for the breakdown by name — it is the one grouping, and the default.
@@ -4926,6 +5354,16 @@ export const AgentApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.getAgentRuns(requestParameters.limit, requestParameters.status, options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns one recorded agent run by id in the caller\'s org, scoped to the caller\'s own runs. Poll this after starting an async run with POST /v1/agent/{ref}/run {\"async\": true}.
+         * @summary Returns one recorded agent run by id in the caller\'s org, scoped to the caller\'s own runs.
+         * @param {AgentApiGetAgentRunsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAgentRunsById(requestParameters: AgentApiGetAgentRunsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<AgentAgentRunView> {
+            return localVarFp.getAgentRunsById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns the caller org\'s live sessions, newest first — each with its event count, its direct-child count and a one-line preview of its latest event. With no filter it returns ROOT sessions only, so a dashboard shows one row per flow rather than one per subagent; ?root= or ?parent= descends.
          * @summary Returns the caller org\'s live sessions, newest first — each with its event count, its direct-child count and a one-line preview of its latest event.
          * @param {AgentApiGetAgentSessionsRequest} requestParameters Request parameters.
@@ -5012,6 +5450,16 @@ export const AgentApiFactory = function (configuration?: Configuration, basePath
          */
         getAgentTargetsById(requestParameters: AgentApiGetAgentTargetsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<AgentTargetView> {
             return localVarFp.getAgentTargetsById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the folders of this machine the web may start runs in: the picker\'s choices. Anyone who can see the machine may read them.
+         * @summary Returns the folders of this machine the web may start runs in: the picker\'s choices.
+         * @param {AgentApiGetAgentTargetsByIdFoldersRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAgentTargetsByIdFolders(requestParameters: AgentApiGetAgentTargetsByIdFoldersRequest, options?: RawAxiosRequestConfig): AxiosPromise<AgentFolderList> {
+            return localVarFp.getAgentTargetsByIdFolders(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
          * Changes an agent in place. Every field is optional; a field the request omits keeps its stored value. The resulting mode+schedule are re-validated together, so a partial update can never leave a long-running agent without the cron the scheduler needs to fire it, and a transition INTO long-running counts against the per-org cap on scheduled agents.
@@ -5309,7 +5757,7 @@ export const AgentApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.postAgentSessionsByIdBudget(requestParameters.id, requestParameters.agentSessionBudgetIn, options).then((request) => request(axios, basePath));
         },
         /**
-         * Records one turn of a session\'s transcript and answers 201 with it.  A `progress` turn additionally MOVES THE SESSION\'S PROGRESS, marked as the run\'s own word rather than an estimate, and pushes the updated session onto the live stream — so a board\'s bar follows the run without polling and without a second write path. See progress.go.  THE TURN IS SCANNED BEFORE IT IS STORED. The same engine the code-security surface runs reads the payload at this boundary, and a credential in it refuses the append with 422 rather than redacting it — a redacted transcript is one that still had the secret in it once, and this way the author learns which value to rotate. The refusal carries every finding: the rule, the severity, the line, a MASKED preview and the fingerprint. The secret is never in the answer.
+         * Records one turn of a session\'s transcript and answers 201 with it.  A `progress` turn additionally MOVES THE SESSION\'S PROGRESS, marked as the run\'s own word rather than an estimate, and pushes the updated session onto the live stream — so a board\'s bar follows the run without polling and without a second write path. See progress.go.  THE TURN IS SCANNED BEFORE IT IS STORED. The same engine the code-security surface runs reads the payload at this boundary, and a credential in it refuses the append with 422 rather than redacting it — a redacted transcript is one that still had the secret in it once, and this way the author learns which value to rotate. The refusal carries every finding: the rule, the severity, the line, a MASKED preview and the fingerprint. The secret is never in the answer.  A TURN THAT NAMES ITSELF IS STORED ONCE. With a `requestId`, a repeat of the append (a client retrying after a 5xx or a timeout) answers 201 with the turn the first request stored and changes nothing: no second turn, no second frame on the stream, no second move of progress. The same id with another kind, actor or payload is another request under a reused id, refused 422.
          * @summary Records one turn of a session\'s transcript and answers 201 with it.
          * @param {AgentApiPostAgentSessionsByIdEventsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -5359,6 +5807,16 @@ export const AgentApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.postAgentSessionsByIdStop(requestParameters.id, requestParameters.agentControlIn, options).then((request) => request(axios, basePath));
         },
         /**
+         * Waits for a session to reach a terminal status (done, error, or stopped) or until timeoutSeconds elapses (default 50s, max 55s), then returns the session\'s status, final summary, latest assistant message, and any error. Use this after create_agent_coding instead of tight polling loops.
+         * @summary Waits for a session to reach a terminal status (done, error, or stopped) or until timeoutSeconds elapses (default 50s, max 55s), then returns the session\'s status, final summary, latest assistant message, and any error.
+         * @param {AgentApiPostAgentSessionsByIdWaitRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAgentSessionsByIdWait(requestParameters: AgentApiPostAgentSessionsByIdWaitRequest, options?: RawAxiosRequestConfig): AxiosPromise<AgentSessionWaitOut> {
+            return localVarFp.postAgentSessionsByIdWait(requestParameters.id, requestParameters.agentWaitSessionIn, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Registers a machine as an agent target, or re-links one that is already registered. Re-linking is idempotent and keyed on org+host+owner, so a machine that reconnects refreshes its own row rather than piling up duplicates; it answers 200, while a first registration answers 201.
          * @summary Registers a machine as an agent target, or re-links one that is already registered.
          * @param {AgentApiPostAgentTargetsRequest} requestParameters Request parameters.
@@ -5377,6 +5835,16 @@ export const AgentApiFactory = function (configuration?: Configuration, basePath
          */
         postAgentTargetsByIdClaim(requestParameters: AgentApiPostAgentTargetsByIdClaimRequest, options?: RawAxiosRequestConfig): AxiosPromise<AgentRoutedRunOut> {
             return localVarFp.postAgentTargetsByIdClaim(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lets runs started from the web work in one folder of this machine and every folder under it. Only the machine\'s owner may grant, from the machine itself (the desktop or `hanzo link grant`); another member gets 403. Granting a folder already granted answers that grant with 200; a new one answers 201.
+         * @summary Lets runs started from the web work in one folder of this machine and every folder under it.
+         * @param {AgentApiPostAgentTargetsByIdFoldersRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAgentTargetsByIdFolders(requestParameters: AgentApiPostAgentTargetsByIdFoldersRequest, options?: RawAxiosRequestConfig): AxiosPromise<AgentFolderView> {
+            return localVarFp.postAgentTargetsByIdFolders(requestParameters.id, requestParameters.agentFolderIn, options).then((request) => request(axios, basePath));
         },
         /**
          * Mints (or rotates) the claim key a `hanzo code --serve` daemon presents to claim work for this machine, and returns it ONCE: only its SHA-256 hash is stored. Rotating supersedes any prior daemon, so only the machine\'s owner — or an org admin — may call it; every other caller gets the same not-found an unknown id gets, and learns nothing about what exists.
@@ -5517,6 +5985,20 @@ export interface AgentApiDeleteAgentGroupsByRefRequest {
 }
 
 /**
+ * Request parameters for deleteAgentSessionsById operation in AgentApi.
+ * @export
+ * @interface AgentApiDeleteAgentSessionsByIdRequest
+ */
+export interface AgentApiDeleteAgentSessionsByIdRequest {
+    /**
+     * ID is the session to act on, from the path.
+     * @type {string}
+     * @memberof AgentApiDeleteAgentSessionsById
+     */
+    readonly id: string
+}
+
+/**
  * Request parameters for deleteAgentTargetsById operation in AgentApi.
  * @export
  * @interface AgentApiDeleteAgentTargetsByIdRequest
@@ -5528,6 +6010,27 @@ export interface AgentApiDeleteAgentTargetsByIdRequest {
      * @memberof AgentApiDeleteAgentTargetsById
      */
     readonly id: string
+}
+
+/**
+ * Request parameters for deleteAgentTargetsByIdFolders operation in AgentApi.
+ * @export
+ * @interface AgentApiDeleteAgentTargetsByIdFoldersRequest
+ */
+export interface AgentApiDeleteAgentTargetsByIdFoldersRequest {
+    /**
+     * ID is the machine, from the path.
+     * @type {string}
+     * @memberof AgentApiDeleteAgentTargetsByIdFolders
+     */
+    readonly id: string
+
+    /**
+     * Folder is an absolute path on the machine, as its own file system spells it. It is kept lexically clean, and a path with a &#x60;..&#x60; segment or that is not absolute is refused.
+     * @type {string}
+     * @memberof AgentApiDeleteAgentTargetsByIdFolders
+     */
+    readonly folder?: string
 }
 
 /**
@@ -5612,6 +6115,27 @@ export interface AgentApiGetAgentByRefRunsRequest {
      * @memberof AgentApiGetAgentByRefRuns
      */
     readonly limit?: number
+}
+
+/**
+ * Request parameters for getAgentByRefRunsById operation in AgentApi.
+ * @export
+ * @interface AgentApiGetAgentByRefRunsByIdRequest
+ */
+export interface AgentApiGetAgentByRefRunsByIdRequest {
+    /**
+     * Ref is the agent\&#39;s public id or its org-unique name, from the path.
+     * @type {string}
+     * @memberof AgentApiGetAgentByRefRunsById
+     */
+    readonly ref: string
+
+    /**
+     * ID is the run\&#39;s handle (\&quot;run_...\&quot;), from the path.
+     * @type {string}
+     * @memberof AgentApiGetAgentByRefRunsById
+     */
+    readonly id: string
 }
 
 /**
@@ -5810,11 +6334,25 @@ export interface AgentApiGetAgentRunsRequest {
     readonly limit?: number
 
     /**
-     * Status keeps only runs with this outcome (\&quot;ok\&quot; or \&quot;error\&quot;). Empty keeps both. It is the filter an operator reaches for first — \&quot;show me what broke\&quot; — and answering it here rather than by paging the whole history client-side is the difference between a usable feed and a download.
+     * Status keeps only runs with this state (\&quot;running\&quot;, \&quot;ok\&quot;, or \&quot;error\&quot;). Empty keeps all. It is the filter an operator reaches for first — \&quot;show me what broke\&quot; — and answering it here rather than by paging the whole history client-side is the difference between a usable feed and a download.
      * @type {string}
      * @memberof AgentApiGetAgentRuns
      */
     readonly status?: string
+}
+
+/**
+ * Request parameters for getAgentRunsById operation in AgentApi.
+ * @export
+ * @interface AgentApiGetAgentRunsByIdRequest
+ */
+export interface AgentApiGetAgentRunsByIdRequest {
+    /**
+     * ID is the run\&#39;s handle (\&quot;run_...\&quot;), from the path.
+     * @type {string}
+     * @memberof AgentApiGetAgentRunsById
+     */
+    readonly id: string
 }
 
 /**
@@ -5995,6 +6533,20 @@ export interface AgentApiGetAgentTargetsByIdRequest {
      * ID is the target to act on, from the path.
      * @type {string}
      * @memberof AgentApiGetAgentTargetsById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getAgentTargetsByIdFolders operation in AgentApi.
+ * @export
+ * @interface AgentApiGetAgentTargetsByIdFoldersRequest
+ */
+export interface AgentApiGetAgentTargetsByIdFoldersRequest {
+    /**
+     * ID is the target to act on, from the path.
+     * @type {string}
+     * @memberof AgentApiGetAgentTargetsByIdFolders
      */
     readonly id: string
 }
@@ -6574,6 +7126,27 @@ export interface AgentApiPostAgentSessionsByIdStopRequest {
 }
 
 /**
+ * Request parameters for postAgentSessionsByIdWait operation in AgentApi.
+ * @export
+ * @interface AgentApiPostAgentSessionsByIdWaitRequest
+ */
+export interface AgentApiPostAgentSessionsByIdWaitRequest {
+    /**
+     * ID is the session to wait on, from the path (also accepts sessionId, session_id, or session in JSON).
+     * @type {string}
+     * @memberof AgentApiPostAgentSessionsByIdWait
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {AgentWaitSessionIn}
+     * @memberof AgentApiPostAgentSessionsByIdWait
+     */
+    readonly agentWaitSessionIn: AgentWaitSessionIn
+}
+
+/**
  * Request parameters for postAgentTargets operation in AgentApi.
  * @export
  * @interface AgentApiPostAgentTargetsRequest
@@ -6599,6 +7172,27 @@ export interface AgentApiPostAgentTargetsByIdClaimRequest {
      * @memberof AgentApiPostAgentTargetsByIdClaim
      */
     readonly id: string
+}
+
+/**
+ * Request parameters for postAgentTargetsByIdFolders operation in AgentApi.
+ * @export
+ * @interface AgentApiPostAgentTargetsByIdFoldersRequest
+ */
+export interface AgentApiPostAgentTargetsByIdFoldersRequest {
+    /**
+     * ID is the machine, from the path.
+     * @type {string}
+     * @memberof AgentApiPostAgentTargetsByIdFolders
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {AgentFolderIn}
+     * @memberof AgentApiPostAgentTargetsByIdFolders
+     */
+    readonly agentFolderIn: AgentFolderIn
 }
 
 /**
@@ -6737,6 +7331,18 @@ export class AgentApi extends BaseAPI {
     }
 
     /**
+     * Stops a session if it is still live, settles any unbilled runtime, and removes the session, its subagent subtree, and their recorded events from the caller org\'s registry.  Only the session\'s owner — or, in a customer org for non-private sessions, an org admin or SuperAdmin — may delete it; another member\'s session, a cross-tenant id, and an unknown id all answer 404.
+     * @summary Stops a session if it is still live, settles any unbilled runtime, and removes the session, its subagent subtree, and their recorded events from the caller org\'s registry.
+     * @param {AgentApiDeleteAgentSessionsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentApi
+     */
+    public deleteAgentSessionsById(requestParameters: AgentApiDeleteAgentSessionsByIdRequest, options?: RawAxiosRequestConfig) {
+        return AgentApiFp(this.configuration).deleteAgentSessionsById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Deregisters one machine. Only its owner, or an org admin, may remove it; an unknown id, a cross-org id and a machine owned by someone else all answer the same not-found, so a probe learns nothing about what exists.
      * @summary Deregisters one machine.
      * @param {AgentApiDeleteAgentTargetsByIdRequest} requestParameters Request parameters.
@@ -6746,6 +7352,18 @@ export class AgentApi extends BaseAPI {
      */
     public deleteAgentTargetsById(requestParameters: AgentApiDeleteAgentTargetsByIdRequest, options?: RawAxiosRequestConfig) {
         return AgentApiFp(this.configuration).deleteAgentTargetsById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Ends a folder\'s grant on this machine. Only the machine\'s owner may revoke, from the machine or the web. The machine reads its folders on every heartbeat and drops this one, and a queued run in it is refused when the machine claims it. A folder with no active grant is 404.
+     * @summary Ends a folder\'s grant on this machine.
+     * @param {AgentApiDeleteAgentTargetsByIdFoldersRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentApi
+     */
+    public deleteAgentTargetsByIdFolders(requestParameters: AgentApiDeleteAgentTargetsByIdFoldersRequest, options?: RawAxiosRequestConfig) {
+        return AgentApiFp(this.configuration).deleteAgentTargetsByIdFolders(requestParameters.id, requestParameters.folder, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -6839,6 +7457,18 @@ export class AgentApi extends BaseAPI {
      */
     public getAgentByRefRuns(requestParameters: AgentApiGetAgentByRefRunsRequest, options?: RawAxiosRequestConfig) {
         return AgentApiFp(this.configuration).getAgentByRefRuns(requestParameters.ref, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one recorded run of a specific agent, scoped to the caller\'s own runs (the same visibility rule ListAgentRuns uses). Poll this after starting an async run with POST /v1/agent/{ref}/run {\"async\": true}.
+     * @summary Returns one recorded run of a specific agent, scoped to the caller\'s own runs (the same visibility rule ListAgentRuns uses).
+     * @param {AgentApiGetAgentByRefRunsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentApi
+     */
+    public getAgentByRefRunsById(requestParameters: AgentApiGetAgentByRefRunsByIdRequest, options?: RawAxiosRequestConfig) {
+        return AgentApiFp(this.configuration).getAgentByRefRunsById(requestParameters.ref, requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -7052,6 +7682,18 @@ export class AgentApi extends BaseAPI {
     }
 
     /**
+     * Returns one recorded agent run by id in the caller\'s org, scoped to the caller\'s own runs. Poll this after starting an async run with POST /v1/agent/{ref}/run {\"async\": true}.
+     * @summary Returns one recorded agent run by id in the caller\'s org, scoped to the caller\'s own runs.
+     * @param {AgentApiGetAgentRunsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentApi
+     */
+    public getAgentRunsById(requestParameters: AgentApiGetAgentRunsByIdRequest, options?: RawAxiosRequestConfig) {
+        return AgentApiFp(this.configuration).getAgentRunsById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns the caller org\'s live sessions, newest first — each with its event count, its direct-child count and a one-line preview of its latest event. With no filter it returns ROOT sessions only, so a dashboard shows one row per flow rather than one per subagent; ?root= or ?parent= descends.
      * @summary Returns the caller org\'s live sessions, newest first — each with its event count, its direct-child count and a one-line preview of its latest event.
      * @param {AgentApiGetAgentSessionsRequest} requestParameters Request parameters.
@@ -7155,6 +7797,18 @@ export class AgentApi extends BaseAPI {
      */
     public getAgentTargetsById(requestParameters: AgentApiGetAgentTargetsByIdRequest, options?: RawAxiosRequestConfig) {
         return AgentApiFp(this.configuration).getAgentTargetsById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the folders of this machine the web may start runs in: the picker\'s choices. Anyone who can see the machine may read them.
+     * @summary Returns the folders of this machine the web may start runs in: the picker\'s choices.
+     * @param {AgentApiGetAgentTargetsByIdFoldersRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentApi
+     */
+    public getAgentTargetsByIdFolders(requestParameters: AgentApiGetAgentTargetsByIdFoldersRequest, options?: RawAxiosRequestConfig) {
+        return AgentApiFp(this.configuration).getAgentTargetsByIdFolders(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -7513,7 +8167,7 @@ export class AgentApi extends BaseAPI {
     }
 
     /**
-     * Records one turn of a session\'s transcript and answers 201 with it.  A `progress` turn additionally MOVES THE SESSION\'S PROGRESS, marked as the run\'s own word rather than an estimate, and pushes the updated session onto the live stream — so a board\'s bar follows the run without polling and without a second write path. See progress.go.  THE TURN IS SCANNED BEFORE IT IS STORED. The same engine the code-security surface runs reads the payload at this boundary, and a credential in it refuses the append with 422 rather than redacting it — a redacted transcript is one that still had the secret in it once, and this way the author learns which value to rotate. The refusal carries every finding: the rule, the severity, the line, a MASKED preview and the fingerprint. The secret is never in the answer.
+     * Records one turn of a session\'s transcript and answers 201 with it.  A `progress` turn additionally MOVES THE SESSION\'S PROGRESS, marked as the run\'s own word rather than an estimate, and pushes the updated session onto the live stream — so a board\'s bar follows the run without polling and without a second write path. See progress.go.  THE TURN IS SCANNED BEFORE IT IS STORED. The same engine the code-security surface runs reads the payload at this boundary, and a credential in it refuses the append with 422 rather than redacting it — a redacted transcript is one that still had the secret in it once, and this way the author learns which value to rotate. The refusal carries every finding: the rule, the severity, the line, a MASKED preview and the fingerprint. The secret is never in the answer.  A TURN THAT NAMES ITSELF IS STORED ONCE. With a `requestId`, a repeat of the append (a client retrying after a 5xx or a timeout) answers 201 with the turn the first request stored and changes nothing: no second turn, no second frame on the stream, no second move of progress. The same id with another kind, actor or payload is another request under a reused id, refused 422.
      * @summary Records one turn of a session\'s transcript and answers 201 with it.
      * @param {AgentApiPostAgentSessionsByIdEventsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -7573,6 +8227,18 @@ export class AgentApi extends BaseAPI {
     }
 
     /**
+     * Waits for a session to reach a terminal status (done, error, or stopped) or until timeoutSeconds elapses (default 50s, max 55s), then returns the session\'s status, final summary, latest assistant message, and any error. Use this after create_agent_coding instead of tight polling loops.
+     * @summary Waits for a session to reach a terminal status (done, error, or stopped) or until timeoutSeconds elapses (default 50s, max 55s), then returns the session\'s status, final summary, latest assistant message, and any error.
+     * @param {AgentApiPostAgentSessionsByIdWaitRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentApi
+     */
+    public postAgentSessionsByIdWait(requestParameters: AgentApiPostAgentSessionsByIdWaitRequest, options?: RawAxiosRequestConfig) {
+        return AgentApiFp(this.configuration).postAgentSessionsByIdWait(requestParameters.id, requestParameters.agentWaitSessionIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Registers a machine as an agent target, or re-links one that is already registered. Re-linking is idempotent and keyed on org+host+owner, so a machine that reconnects refreshes its own row rather than piling up duplicates; it answers 200, while a first registration answers 201.
      * @summary Registers a machine as an agent target, or re-links one that is already registered.
      * @param {AgentApiPostAgentTargetsRequest} requestParameters Request parameters.
@@ -7594,6 +8260,18 @@ export class AgentApi extends BaseAPI {
      */
     public postAgentTargetsByIdClaim(requestParameters: AgentApiPostAgentTargetsByIdClaimRequest, options?: RawAxiosRequestConfig) {
         return AgentApiFp(this.configuration).postAgentTargetsByIdClaim(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lets runs started from the web work in one folder of this machine and every folder under it. Only the machine\'s owner may grant, from the machine itself (the desktop or `hanzo link grant`); another member gets 403. Granting a folder already granted answers that grant with 200; a new one answers 201.
+     * @summary Lets runs started from the web work in one folder of this machine and every folder under it.
+     * @param {AgentApiPostAgentTargetsByIdFoldersRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentApi
+     */
+    public postAgentTargetsByIdFolders(requestParameters: AgentApiPostAgentTargetsByIdFoldersRequest, options?: RawAxiosRequestConfig) {
+        return AgentApiFp(this.configuration).postAgentTargetsByIdFolders(requestParameters.id, requestParameters.agentFolderIn, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

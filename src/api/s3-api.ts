@@ -38,6 +38,20 @@ import type { S3PresignResponse } from '../models';
 // @ts-ignore
 import type { S3S3Health } from '../models';
 // @ts-ignore
+import type { S3S3LabBackupCreateIn } from '../models';
+// @ts-ignore
+import type { S3S3LabBackupRun } from '../models';
+// @ts-ignore
+import type { S3S3LabBackupsList } from '../models';
+// @ts-ignore
+import type { S3S3LabNode } from '../models';
+// @ts-ignore
+import type { S3S3LabNodeCreateIn } from '../models';
+// @ts-ignore
+import type { S3S3LabNodeDeleteOut } from '../models';
+// @ts-ignore
+import type { S3S3LabNodesList } from '../models';
+// @ts-ignore
 import type { S3StoredParts } from '../models';
 // @ts-ignore
 import type { S3UploadDone } from '../models';
@@ -174,6 +188,44 @@ export const S3ApiAxiosParamCreator = function (configuration?: Configuration) {
             if (key !== undefined) {
                 localVarQueryParameter['key'] = key;
             }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Removes a registered lab backup node from the caller\'s organization. Existing objects stored on the physical machine are never deleted by unregistering.
+         * @summary Removes a registered lab backup node from the caller\'s organization.
+         * @param {string} nodeId NodeID is the lab backup node id from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteS3LabNodesByNodeid: async (nodeId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'nodeId' is not null or undefined
+            assertParamExists('deleteS3LabNodesByNodeid', 'nodeId', nodeId)
+            const localVarPath = `/v1/s3/lab-nodes/{nodeId}`
+                .replace(`{${"nodeId"}}`, encodeURIComponent(String(nodeId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -365,6 +417,79 @@ export const S3ApiAxiosParamCreator = function (configuration?: Configuration) {
          */
         getS3Health: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/s3/health`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns backup runs and SHA-256 verification receipts for the caller\'s organization, optionally filtered to one lab backup node.
+         * @summary Returns backup runs and SHA-256 verification receipts for the caller\'s organization, optionally filtered to one lab backup node.
+         * @param {string} [nodeID] NodeID optionally narrows results to one target lab backup node.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getS3LabBackups: async (nodeID?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/s3/lab-backups`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (nodeID !== undefined) {
+                localVarQueryParameter['NodeID'] = nodeID;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns every lab hanzod S3 backup node registered by the caller\'s organization. Raw secret keys are never stored or returned.
+         * @summary Returns every lab hanzod S3 backup node registered by the caller\'s organization.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getS3LabNodes: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/s3/lab-nodes`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -615,6 +740,124 @@ export const S3ApiAxiosParamCreator = function (configuration?: Configuration) {
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * Schedules or records a verified backup run into a registered lab S3 node owned by the caller\'s organization. Requires org admin.
+         * @summary Schedules or records a verified backup run into a registered lab S3 node owned by the caller\'s organization.
+         * @param {S3S3LabBackupCreateIn} s3S3LabBackupCreateIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postS3LabBackups: async (s3S3LabBackupCreateIn: S3S3LabBackupCreateIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 's3S3LabBackupCreateIn' is not null or undefined
+            assertParamExists('postS3LabBackups', 's3S3LabBackupCreateIn', s3S3LabBackupCreateIn)
+            const localVarPath = `/v1/s3/lab-backups`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(s3S3LabBackupCreateIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Registers a local or lab machine running hanzod + hanzo-s3 as an isolated backup target for the caller\'s organization. Requires org admin.
+         * @summary Registers a local or lab machine running hanzod + hanzo-s3 as an isolated backup target for the caller\'s organization.
+         * @param {S3S3LabNodeCreateIn} s3S3LabNodeCreateIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postS3LabNodes: async (s3S3LabNodeCreateIn: S3S3LabNodeCreateIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 's3S3LabNodeCreateIn' is not null or undefined
+            assertParamExists('postS3LabNodes', 's3S3LabNodeCreateIn', s3S3LabNodeCreateIn)
+            const localVarPath = `/v1/s3/lab-nodes`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(s3S3LabNodeCreateIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Checks the live health and storage capacity of a registered lab node via its hanzod /v1/storage endpoint (falling back to probing its S3 gateway) and persists the observed free/total capacity and pressure tier.
+         * @summary Checks the live health and storage capacity of a registered lab node via its hanzod /v1/storage endpoint (falling back to probing its S3 gateway) and persists the observed free/total capacity and pressure tier.
+         * @param {string} nodeId NodeID is the lab backup node id from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postS3LabNodesByNodeidProbe: async (nodeId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'nodeId' is not null or undefined
+            assertParamExists('postS3LabNodesByNodeidProbe', 'nodeId', nodeId)
+            const localVarPath = `/v1/s3/lab-nodes/{nodeId}/probe`
+                .replace(`{${"nodeId"}}`, encodeURIComponent(String(nodeId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -665,6 +908,19 @@ export const S3ApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deleteS3BucketsByBucketUploadsByUpload(bucket, upload, key, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['S3Api.deleteS3BucketsByBucketUploadsByUpload']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Removes a registered lab backup node from the caller\'s organization. Existing objects stored on the physical machine are never deleted by unregistering.
+         * @summary Removes a registered lab backup node from the caller\'s organization.
+         * @param {string} nodeId NodeID is the lab backup node id from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteS3LabNodesByNodeid(nodeId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<S3S3LabNodeDeleteOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteS3LabNodesByNodeid(nodeId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['S3Api.deleteS3LabNodesByNodeid']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -733,6 +989,31 @@ export const S3ApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getS3Health(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['S3Api.getS3Health']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns backup runs and SHA-256 verification receipts for the caller\'s organization, optionally filtered to one lab backup node.
+         * @summary Returns backup runs and SHA-256 verification receipts for the caller\'s organization, optionally filtered to one lab backup node.
+         * @param {string} [nodeID] NodeID optionally narrows results to one target lab backup node.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getS3LabBackups(nodeID?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<S3S3LabBackupsList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getS3LabBackups(nodeID, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['S3Api.getS3LabBackups']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns every lab hanzod S3 backup node registered by the caller\'s organization. Raw secret keys are never stored or returned.
+         * @summary Returns every lab hanzod S3 backup node registered by the caller\'s organization.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getS3LabNodes(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<S3S3LabNodesList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getS3LabNodes(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['S3Api.getS3LabNodes']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -806,6 +1087,45 @@ export const S3ApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['S3Api.postS3BucketsByBucketUploadsByUploadParts']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * Schedules or records a verified backup run into a registered lab S3 node owned by the caller\'s organization. Requires org admin.
+         * @summary Schedules or records a verified backup run into a registered lab S3 node owned by the caller\'s organization.
+         * @param {S3S3LabBackupCreateIn} s3S3LabBackupCreateIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postS3LabBackups(s3S3LabBackupCreateIn: S3S3LabBackupCreateIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<S3S3LabBackupRun>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postS3LabBackups(s3S3LabBackupCreateIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['S3Api.postS3LabBackups']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Registers a local or lab machine running hanzod + hanzo-s3 as an isolated backup target for the caller\'s organization. Requires org admin.
+         * @summary Registers a local or lab machine running hanzod + hanzo-s3 as an isolated backup target for the caller\'s organization.
+         * @param {S3S3LabNodeCreateIn} s3S3LabNodeCreateIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postS3LabNodes(s3S3LabNodeCreateIn: S3S3LabNodeCreateIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<S3S3LabNode>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postS3LabNodes(s3S3LabNodeCreateIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['S3Api.postS3LabNodes']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Checks the live health and storage capacity of a registered lab node via its hanzod /v1/storage endpoint (falling back to probing its S3 gateway) and persists the observed free/total capacity and pressure tier.
+         * @summary Checks the live health and storage capacity of a registered lab node via its hanzod /v1/storage endpoint (falling back to probing its S3 gateway) and persists the observed free/total capacity and pressure tier.
+         * @param {string} nodeId NodeID is the lab backup node id from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postS3LabNodesByNodeidProbe(nodeId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<S3S3LabNode>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postS3LabNodesByNodeidProbe(nodeId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['S3Api.postS3LabNodesByNodeidProbe']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -845,6 +1165,16 @@ export const S3ApiFactory = function (configuration?: Configuration, basePath?: 
          */
         deleteS3BucketsByBucketUploadsByUpload(requestParameters: S3ApiDeleteS3BucketsByBucketUploadsByUploadRequest, options?: RawAxiosRequestConfig): AxiosPromise<S3UploadGone> {
             return localVarFp.deleteS3BucketsByBucketUploadsByUpload(requestParameters.bucket, requestParameters.upload, requestParameters.key, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Removes a registered lab backup node from the caller\'s organization. Existing objects stored on the physical machine are never deleted by unregistering.
+         * @summary Removes a registered lab backup node from the caller\'s organization.
+         * @param {S3ApiDeleteS3LabNodesByNodeidRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteS3LabNodesByNodeid(requestParameters: S3ApiDeleteS3LabNodesByNodeidRequest, options?: RawAxiosRequestConfig): AxiosPromise<S3S3LabNodeDeleteOut> {
+            return localVarFp.deleteS3LabNodesByNodeid(requestParameters.nodeId, options).then((request) => request(axios, basePath));
         },
         /**
          * Lists the caller org\'s own buckets.  Only the caller\'s: every bucket is physically named under a per-org prefix and the listing strips that prefix, so a tenant sees friendly names and another tenant\'s buckets are not in the answer at all. Another org\'s bucket is not refused but INVISIBLE, so this cannot be used to learn that a name is taken elsewhere.  Billed per call: the balance is checked BEFORE anything is touched, so an unfunded org is refused with nothing done, and the debit lands only once the work has succeeded.
@@ -895,6 +1225,25 @@ export const S3ApiFactory = function (configuration?: Configuration, basePath?: 
             return localVarFp.getS3Health(options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns backup runs and SHA-256 verification receipts for the caller\'s organization, optionally filtered to one lab backup node.
+         * @summary Returns backup runs and SHA-256 verification receipts for the caller\'s organization, optionally filtered to one lab backup node.
+         * @param {S3ApiGetS3LabBackupsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getS3LabBackups(requestParameters: S3ApiGetS3LabBackupsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<S3S3LabBackupsList> {
+            return localVarFp.getS3LabBackups(requestParameters.nodeID, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns every lab hanzod S3 backup node registered by the caller\'s organization. Raw secret keys are never stored or returned.
+         * @summary Returns every lab hanzod S3 backup node registered by the caller\'s organization.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getS3LabNodes(options?: RawAxiosRequestConfig): AxiosPromise<S3S3LabNodesList> {
+            return localVarFp.getS3LabNodes(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Makes a new bucket for the caller\'s org and answers 201 with it.  It requires an admin of the org, a SuperAdmin, or the org\'s own application (CI makes its cache bucket on first use): every member of the org uses its buckets, and only an admin makes or removes one. Anyone else is refused 403 with nothing created.  The physical name is derived from the caller\'s validated org, so a tenant can only ever create inside its own namespace and no request field can redirect that. A name already taken in the org is 409.  Billed per call: the balance is checked BEFORE anything is touched, so an unfunded org is refused with nothing created, and the debit lands only once the bucket exists.
          * @summary Makes a new bucket for the caller\'s org and answers 201 with it.
          * @param {S3ApiPostS3BucketsRequest} requestParameters Request parameters.
@@ -943,6 +1292,36 @@ export const S3ApiFactory = function (configuration?: Configuration, basePath?: 
          */
         postS3BucketsByBucketUploadsByUploadParts(requestParameters: S3ApiPostS3BucketsByBucketUploadsByUploadPartsRequest, options?: RawAxiosRequestConfig): AxiosPromise<S3PartURLs> {
             return localVarFp.postS3BucketsByBucketUploadsByUploadParts(requestParameters.bucket, requestParameters.upload, requestParameters.s3UploadParts, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Schedules or records a verified backup run into a registered lab S3 node owned by the caller\'s organization. Requires org admin.
+         * @summary Schedules or records a verified backup run into a registered lab S3 node owned by the caller\'s organization.
+         * @param {S3ApiPostS3LabBackupsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postS3LabBackups(requestParameters: S3ApiPostS3LabBackupsRequest, options?: RawAxiosRequestConfig): AxiosPromise<S3S3LabBackupRun> {
+            return localVarFp.postS3LabBackups(requestParameters.s3S3LabBackupCreateIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Registers a local or lab machine running hanzod + hanzo-s3 as an isolated backup target for the caller\'s organization. Requires org admin.
+         * @summary Registers a local or lab machine running hanzod + hanzo-s3 as an isolated backup target for the caller\'s organization.
+         * @param {S3ApiPostS3LabNodesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postS3LabNodes(requestParameters: S3ApiPostS3LabNodesRequest, options?: RawAxiosRequestConfig): AxiosPromise<S3S3LabNode> {
+            return localVarFp.postS3LabNodes(requestParameters.s3S3LabNodeCreateIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Checks the live health and storage capacity of a registered lab node via its hanzod /v1/storage endpoint (falling back to probing its S3 gateway) and persists the observed free/total capacity and pressure tier.
+         * @summary Checks the live health and storage capacity of a registered lab node via its hanzod /v1/storage endpoint (falling back to probing its S3 gateway) and persists the observed free/total capacity and pressure tier.
+         * @param {S3ApiPostS3LabNodesByNodeidProbeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postS3LabNodesByNodeidProbe(requestParameters: S3ApiPostS3LabNodesByNodeidProbeRequest, options?: RawAxiosRequestConfig): AxiosPromise<S3S3LabNode> {
+            return localVarFp.postS3LabNodesByNodeidProbe(requestParameters.nodeId, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -1008,6 +1387,20 @@ export interface S3ApiDeleteS3BucketsByBucketUploadsByUploadRequest {
      * @memberof S3ApiDeleteS3BucketsByBucketUploadsByUpload
      */
     readonly key?: string
+}
+
+/**
+ * Request parameters for deleteS3LabNodesByNodeid operation in S3Api.
+ * @export
+ * @interface S3ApiDeleteS3LabNodesByNodeidRequest
+ */
+export interface S3ApiDeleteS3LabNodesByNodeidRequest {
+    /**
+     * NodeID is the lab backup node id from the URL path.
+     * @type {string}
+     * @memberof S3ApiDeleteS3LabNodesByNodeid
+     */
+    readonly nodeId: string
 }
 
 /**
@@ -1085,6 +1478,20 @@ export interface S3ApiGetS3BucketsByBucketUploadsByUploadRequest {
      * @memberof S3ApiGetS3BucketsByBucketUploadsByUpload
      */
     readonly key?: string
+}
+
+/**
+ * Request parameters for getS3LabBackups operation in S3Api.
+ * @export
+ * @interface S3ApiGetS3LabBackupsRequest
+ */
+export interface S3ApiGetS3LabBackupsRequest {
+    /**
+     * NodeID optionally narrows results to one target lab backup node.
+     * @type {string}
+     * @memberof S3ApiGetS3LabBackups
+     */
+    readonly nodeID?: string
 }
 
 /**
@@ -1200,6 +1607,48 @@ export interface S3ApiPostS3BucketsByBucketUploadsByUploadPartsRequest {
 }
 
 /**
+ * Request parameters for postS3LabBackups operation in S3Api.
+ * @export
+ * @interface S3ApiPostS3LabBackupsRequest
+ */
+export interface S3ApiPostS3LabBackupsRequest {
+    /**
+     * 
+     * @type {S3S3LabBackupCreateIn}
+     * @memberof S3ApiPostS3LabBackups
+     */
+    readonly s3S3LabBackupCreateIn: S3S3LabBackupCreateIn
+}
+
+/**
+ * Request parameters for postS3LabNodes operation in S3Api.
+ * @export
+ * @interface S3ApiPostS3LabNodesRequest
+ */
+export interface S3ApiPostS3LabNodesRequest {
+    /**
+     * 
+     * @type {S3S3LabNodeCreateIn}
+     * @memberof S3ApiPostS3LabNodes
+     */
+    readonly s3S3LabNodeCreateIn: S3S3LabNodeCreateIn
+}
+
+/**
+ * Request parameters for postS3LabNodesByNodeidProbe operation in S3Api.
+ * @export
+ * @interface S3ApiPostS3LabNodesByNodeidProbeRequest
+ */
+export interface S3ApiPostS3LabNodesByNodeidProbeRequest {
+    /**
+     * NodeID is the lab backup node id from the URL path.
+     * @type {string}
+     * @memberof S3ApiPostS3LabNodesByNodeidProbe
+     */
+    readonly nodeId: string
+}
+
+/**
  * S3Api - object-oriented interface
  * @export
  * @class S3Api
@@ -1240,6 +1689,18 @@ export class S3Api extends BaseAPI {
      */
     public deleteS3BucketsByBucketUploadsByUpload(requestParameters: S3ApiDeleteS3BucketsByBucketUploadsByUploadRequest, options?: RawAxiosRequestConfig) {
         return S3ApiFp(this.configuration).deleteS3BucketsByBucketUploadsByUpload(requestParameters.bucket, requestParameters.upload, requestParameters.key, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Removes a registered lab backup node from the caller\'s organization. Existing objects stored on the physical machine are never deleted by unregistering.
+     * @summary Removes a registered lab backup node from the caller\'s organization.
+     * @param {S3ApiDeleteS3LabNodesByNodeidRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof S3Api
+     */
+    public deleteS3LabNodesByNodeid(requestParameters: S3ApiDeleteS3LabNodesByNodeidRequest, options?: RawAxiosRequestConfig) {
+        return S3ApiFp(this.configuration).deleteS3LabNodesByNodeid(requestParameters.nodeId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1301,6 +1762,29 @@ export class S3Api extends BaseAPI {
     }
 
     /**
+     * Returns backup runs and SHA-256 verification receipts for the caller\'s organization, optionally filtered to one lab backup node.
+     * @summary Returns backup runs and SHA-256 verification receipts for the caller\'s organization, optionally filtered to one lab backup node.
+     * @param {S3ApiGetS3LabBackupsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof S3Api
+     */
+    public getS3LabBackups(requestParameters: S3ApiGetS3LabBackupsRequest = {}, options?: RawAxiosRequestConfig) {
+        return S3ApiFp(this.configuration).getS3LabBackups(requestParameters.nodeID, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns every lab hanzod S3 backup node registered by the caller\'s organization. Raw secret keys are never stored or returned.
+     * @summary Returns every lab hanzod S3 backup node registered by the caller\'s organization.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof S3Api
+     */
+    public getS3LabNodes(options?: RawAxiosRequestConfig) {
+        return S3ApiFp(this.configuration).getS3LabNodes(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Makes a new bucket for the caller\'s org and answers 201 with it.  It requires an admin of the org, a SuperAdmin, or the org\'s own application (CI makes its cache bucket on first use): every member of the org uses its buckets, and only an admin makes or removes one. Anyone else is refused 403 with nothing created.  The physical name is derived from the caller\'s validated org, so a tenant can only ever create inside its own namespace and no request field can redirect that. A name already taken in the org is 409.  Billed per call: the balance is checked BEFORE anything is touched, so an unfunded org is refused with nothing created, and the debit lands only once the bucket exists.
      * @summary Makes a new bucket for the caller\'s org and answers 201 with it.
      * @param {S3ApiPostS3BucketsRequest} requestParameters Request parameters.
@@ -1358,6 +1842,42 @@ export class S3Api extends BaseAPI {
      */
     public postS3BucketsByBucketUploadsByUploadParts(requestParameters: S3ApiPostS3BucketsByBucketUploadsByUploadPartsRequest, options?: RawAxiosRequestConfig) {
         return S3ApiFp(this.configuration).postS3BucketsByBucketUploadsByUploadParts(requestParameters.bucket, requestParameters.upload, requestParameters.s3UploadParts, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Schedules or records a verified backup run into a registered lab S3 node owned by the caller\'s organization. Requires org admin.
+     * @summary Schedules or records a verified backup run into a registered lab S3 node owned by the caller\'s organization.
+     * @param {S3ApiPostS3LabBackupsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof S3Api
+     */
+    public postS3LabBackups(requestParameters: S3ApiPostS3LabBackupsRequest, options?: RawAxiosRequestConfig) {
+        return S3ApiFp(this.configuration).postS3LabBackups(requestParameters.s3S3LabBackupCreateIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Registers a local or lab machine running hanzod + hanzo-s3 as an isolated backup target for the caller\'s organization. Requires org admin.
+     * @summary Registers a local or lab machine running hanzod + hanzo-s3 as an isolated backup target for the caller\'s organization.
+     * @param {S3ApiPostS3LabNodesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof S3Api
+     */
+    public postS3LabNodes(requestParameters: S3ApiPostS3LabNodesRequest, options?: RawAxiosRequestConfig) {
+        return S3ApiFp(this.configuration).postS3LabNodes(requestParameters.s3S3LabNodeCreateIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Checks the live health and storage capacity of a registered lab node via its hanzod /v1/storage endpoint (falling back to probing its S3 gateway) and persists the observed free/total capacity and pressure tier.
+     * @summary Checks the live health and storage capacity of a registered lab node via its hanzod /v1/storage endpoint (falling back to probing its S3 gateway) and persists the observed free/total capacity and pressure tier.
+     * @param {S3ApiPostS3LabNodesByNodeidProbeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof S3Api
+     */
+    public postS3LabNodesByNodeidProbe(requestParameters: S3ApiPostS3LabNodesByNodeidProbeRequest, options?: RawAxiosRequestConfig) {
+        return S3ApiFp(this.configuration).postS3LabNodesByNodeidProbe(requestParameters.nodeId, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

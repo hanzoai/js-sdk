@@ -21,6 +21,12 @@
  */
 export interface SecurityFindingView {
     /**
+     * Commit is the git commit SHA that introduced the finding when scanned from commit history, omitted for working-tree file scans.
+     * @type {string}
+     * @memberof SecurityFindingView
+     */
+    'commit'?: string;
+    /**
      * CreatedAt is when the finding was recorded, in Unix milliseconds.
      * @type {number}
      * @memberof SecurityFindingView
@@ -80,5 +86,11 @@ export interface SecurityFindingView {
      * @memberof SecurityFindingView
      */
     'severity'?: string;
+    /**
+     * Verified reports whether an opt-in read-only credential probe confirmed the secret is live, omitted when verification was not run.
+     * @type {boolean}
+     * @memberof SecurityFindingView
+     */
+    'verified'?: boolean;
 }
 
