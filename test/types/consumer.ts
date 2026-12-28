@@ -103,6 +103,9 @@ type Assert<T extends true> = T;
 export type NoHeartbeatProof = Assert<
   Extract<'actor' | 'source' | 'last_heartbeat_at' | 'autonomous', keyof zoo.AgentHeartbeatIn> extends never ? true : false
 >;
+export type PublicationEligibility = Assert<
+  ReturnType<zoo.Zoo['publicationEligibility']> extends Promise<string> ? true : false
+>;
 export type PublishRequiresReview = Assert<
   zoo.ZooPublishUpdateIn extends { subject_digest: string } ? true : false
 >;

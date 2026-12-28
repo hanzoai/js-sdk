@@ -117,6 +117,7 @@ async function qualify() {
     check(page.visibility === 'public' && page.total >= page.data.length, 'incomplete public index');
   }
   for (const load of [
+    () => app.publicationEligibility(model.id),
     () => app.fleet(),
     () => app.fleet({ includePrivate: true, history: true }),
     () => app.experiments({ includePrivate: true }),

@@ -96,6 +96,38 @@ function digest(s: string): string {
   return hex;
 }
 
+function reviewedSubject(out: ModelDetailOut, id: string): string | undefined {
+  const gates = out.model?.gates_summary;
+  if (out.visibility === 'private_included' && out.model?.id === id.toLowerCase() &&
+      out.model.certified === true && gates?.paired_certified === true && gates.publication_allowed === true &&
+      typeof gates.subject_digest === 'string' && /^[a-f0-9]{64}$/.test(gates.subject_digest)) {
+    return gates.subject_digest;
+  }
+  return undefined;
+}
+
+function publicationMatches(out: ModelDetailOut, id: string, request: ZooPublishUpdateIn): boolean {
+  const p = out.model?.publication;
+  if (reviewedSubject(out, id) !== request.subject_digest || p?.subject_digest !== request.subject_digest ||
+      (request.published_summary !== undefined && (p.published_summary ?? '') !== request.published_summary) ||
+      (request.publish_gate_receipts !== undefined && p.publish_gate_receipts !== request.publish_gate_receipts)) {
+    return false;
+  }
+  const claims = p.published_claims ?? [];
+  const requested = request.published_claims;
+  if (!Array.isArray(claims) || (requested && requested.length !== claims.length)) return false;
+  const seen = new Set<string>();
+  return claims.every((claim, i) => {
+    if (typeof claim?.id !== 'string' || !/^[a-f0-9]{64}$/.test(claim.id) || seen.has(claim.id)) return false;
+    seen.add(claim.id);
+    if (!requested) return true;
+    const decision = requested[i];
+    return !!decision && (decision.id === undefined || claim.id === decision.id) &&
+      claim.label === decision.label && claim.value === decision.value && claim.track === decision.track &&
+      claim.methodology === decision.methodology && claim.receipt_ref === decision.receipt_ref;
+  });
+}
+
 function scopeQuery(opts?: ScopeOpts): Query {
   return {
     org: opts?.org,
@@ -561,24 +593,40 @@ export class Zoo {
     return out;
   }
 
+  /** Read the paired release digest currently eligible for editorial review. */
+  async publicationEligibility(id: string): Promise<string> {
+    const subject = reviewedSubject(await this.model(id, { includePrivate: true }), id);
+    if (!subject) throw new Fault(409, 'review_required', 'No current private approval for this paired release', '');
+    return subject;
+  }
+
   /** Publish the explicitly reviewed digest. The server verifies the current evidence. */
   async publish(id: string, body: ZooPublishUpdateIn): Promise<ModelDetailOut> {
     const subject = digest(body.subject_digest);
     const { published_summary, publish_gate_receipts } = body;
+    if ((published_summary !== undefined && typeof published_summary !== 'string') ||
+        (publish_gate_receipts !== undefined && typeof publish_gate_receipts !== 'boolean') ||
+        (body.published_claims !== undefined && !Array.isArray(body.published_claims))) {
+      throw new TypeError('Invalid publication decision');
+    }
     if (published_summary == null && publish_gate_receipts == null && body.published_claims == null) {
       throw new TypeError('Expected an explicit publication decision');
     }
     if ((body.published_claims?.length ?? 0) > 32) throw new TypeError('Too many claims');
     const published_claims = body.published_claims?.map(({ id, label, value, track, methodology, receipt_ref }) => {
-      if (!label || !value || !track || !methodology) throw new TypeError('Incomplete claim evidence');
+      if (id !== undefined && digest(id) !== id) throw new TypeError('Invalid claim ID');
+      if (![label, value, track, methodology].every((v) => typeof v === 'string' && v.length)) {
+        throw new TypeError('Incomplete claim evidence');
+      }
       return { id, label, value, track, methodology, receipt_ref: digest(receipt_ref) };
     });
-    const out = await this.post<ModelDetailOut>('/models/' + segment(id) + '/publish', {
-      subject_digest: subject, published_summary, published_claims, publish_gate_receipts,
-    });
-    if (out.visibility !== 'private_included' || out.model?.id !== id.toLowerCase() ||
-        out.model.publication?.subject_digest !== subject) {
-      throw new Fault(502, 'invalid_response', 'Invalid Zoo publication acknowledgement', '');
+    const request = { subject_digest: subject, published_summary, published_claims, publish_gate_receipts };
+    if (await this.publicationEligibility(id) !== subject) {
+      throw new Fault(409, 'review_required', 'Release changed since review', '');
+    }
+    const out = await this.post<ModelDetailOut>('/models/' + segment(id) + '/publish', request);
+    if (!publicationMatches(out, id, request)) {
+      throw new Fault(502, 'invalid_response', 'Zoo publication mismatch. Read the model before retrying', '');
     }
     return out;
   }
@@ -589,7 +637,8 @@ export class Zoo {
     const path = '/v1/zoo/models/' + segment(id) + '/publish/' + segment(claim);
     const out = value(await this.transport.call('DELETE', path), asTyped<ModelDetailOut>);
     if (out.visibility !== 'private_included' || out.model?.id !== id.toLowerCase() ||
-        out.model.publication?.subject_digest) {
+        out.model.publication?.subject_digest ||
+        out.model.publication?.published_claims?.some((c) => claim === 'all' || c.id === claim)) {
       throw new Fault(502, 'invalid_response', 'Invalid Zoo withdrawal acknowledgement', '');
     }
     return out;
