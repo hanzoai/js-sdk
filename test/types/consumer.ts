@@ -73,5 +73,34 @@ async function six(): Promise<void> {
     void ev.event;
     break;
   }
+
+  const chans = await client.post.channels();
+  void chans.data;
+  const updated = await client.post.update('pst_1', { content: 'updated' });
+  void updated.status;
+
+  const plgs = await client.plugins.list({ kind: 'mcp', refresh: true });
+  void plgs.total;
+  const called = await client.plugins.callTool('plg_1', 'search', { q: 'zen7' });
+  void called.tool;
+
+  const syncs = await client.sync.list({ refresh: true });
+  void syncs.data;
+  const hook = await client.sync.webhook({ kind: 'drive', provider: 'google-drive' });
+  void hook.ran;
+
+  const compiled = await client.autopilot.compile({ name: 'r1', if: {}, then: [] });
+  void compiled.graph.schema;
+
+  const jobs = await client.gpus.queue({ zoo_family: 'zen7', lineage_id: 'lin-zen7-v2g' });
+  void jobs[0]?.progress?.pct;
+  const rcpt = await client.gpus.dispatchResearch({
+    kind: 'bench',
+    repo: 'hanzoai/cli',
+    command: 'cargo test',
+    zoo_family: 'zen7',
+    lineage_id: 'lin-zen7-v2g',
+  });
+  void rcpt.scheduler_id;
 }
 void six();

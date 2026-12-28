@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import http from 'node:http';
-import { test } from 'node:test';
+import { test } from 'bun:test';
 import { createRequire } from 'node:module';
 
 const hanzoai = createRequire(import.meta.url)('hanzoai');

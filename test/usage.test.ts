@@ -13,9 +13,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
-import test from 'node:test';
 
-import { TOKEN, client, configuration, hanzoai, json, wire } from './wire.mjs';
+import { TOKEN, client, configuration, hanzoai, json, test, wire } from './wire.ts';
 
 const axios = createRequire(import.meta.url)('axios');
 

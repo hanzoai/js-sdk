@@ -40,8 +40,8 @@ test:
     # the client does.
     run: |
       set -e
-      npm ci --no-audit --no-fund
-      npm test
+      bun install --frozen-lockfile
+      bun run test
 
 # THE CLIENT LANE — this repo is a PROJECTION of one API document at one version.
 #

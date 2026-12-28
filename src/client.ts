@@ -15,11 +15,16 @@
 import { Fault, type Call, type Query, type Reply } from './answer';
 import { Configuration } from './transport';
 import { Audit } from './audit';
+import { Autopilot } from './autopilot';
 import { Budget } from './budget';
+import { Gpus } from './gpus';
 import { Graph } from './graph';
 import { Kb } from './kb';
+import { Plugins } from './plugins';
 import { Policy } from './policy';
+import { Post } from './post';
 import { Search } from './search';
+import { Sync } from './sync';
 import { Zoo } from './zoo';
 
 /**
@@ -77,6 +82,11 @@ export class Client {
   readonly kb: Kb;
   readonly graph: Graph;
   readonly zoo: Zoo;
+  readonly post: Post;
+  readonly plugins: Plugins;
+  readonly sync: Sync;
+  readonly autopilot: Autopilot;
+  readonly gpus: Gpus;
 
   private readonly id: string;
   private readonly secret: string;
@@ -105,6 +115,11 @@ export class Client {
       call: (method, path, opts) => this.zooSend(method, path, opts),
       token: (refresh) => this.zooToken(refresh),
     });
+    this.post = new Post(call);
+    this.plugins = new Plugins(call);
+    this.sync = new Sync(call);
+    this.autopilot = new Autopilot(call);
+    this.gpus = new Gpus(call);
   }
 
   /**
