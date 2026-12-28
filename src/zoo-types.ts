@@ -14,6 +14,7 @@ import type {
   ZooModelFormat,
   ZooModelProvenance,
   ZooRealtime,
+  ZooRealtimeSubjects,
   ZooUpdateEntry,
   ZooVoteURLs,
 } from './zoo-research';
@@ -123,6 +124,21 @@ export interface MemoryBanksOpts extends ScopeOpts {
   scope?: string;
   compatibleModel?: string;
   q?: string;
+}
+
+export interface SubscribeReplayOpts extends ScopeOpts {
+  /** Sequence cursor: replay all events with seq > cursor (default 0). */
+  cursor?: number | bigint;
+  species?: Species;
+  family?: string;
+  signal?: AbortSignal;
+}
+
+export interface ZooRealtimeConfig {
+  protocol: 'zap';
+  endpoint: string;
+  wsEndpoint: string;
+  subjects: ZooRealtimeSubjects;
 }
 
 export interface StreamOpts extends ScopeOpts {
@@ -799,4 +815,22 @@ export interface ZooStreamEvent<T = unknown> {
   data: T;
   rawData: string;
   retry?: number;
+}
+
+export interface ZooZapEvent<T = unknown> extends ZooStreamEvent<T> {
+  seq: number;
+  topic: string;
+  org?: string;
+  family?: string;
+  species?: string;
+  generation?: string;
+  visibility?: Visibility;
+  timestamp?: string;
+}
+
+export interface ZooReplayOut<T = unknown> {
+  subId: number;
+  latestSeq: number;
+  topic: string;
+  events: ZooZapEvent<T>[];
 }

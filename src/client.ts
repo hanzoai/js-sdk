@@ -103,6 +103,7 @@ export class Client {
     this.zoo = new Zoo({
       base: this.base,
       call: (method, path, opts) => this.zooSend(method, path, opts),
+      token: (refresh) => this.zooToken(refresh),
       stream: (path, query, signal) => this.zooStream(path, query, signal),
     });
   }
@@ -275,6 +276,15 @@ export class Client {
     this.held = '';
     this.until = 0;
     return open(await this.token());
+  }
+
+  private async zooToken(refresh = false): Promise<string | undefined> {
+    if (!this.hasCredentials()) return undefined;
+    if (refresh) {
+      this.held = '';
+      this.until = 0;
+    }
+    return this.token();
   }
 
   private async once(method: string, path: string, opts: Sent, token: string | undefined): Promise<Reply> {

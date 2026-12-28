@@ -89,6 +89,13 @@ async function six(): Promise<void> {
     [attribution?.received_at, attribution?.agent_host, attribution?.agent_model_revision, attribution?.worker]);
   const overview = await client.zoo.overview();
   void overview.realtime?.subjects.public;
+  const config: zoo.ZooRealtimeConfig = client.zoo.realtimeConfig();
+  const replay: zoo.ZooReplayOut = await client.zoo.subscribeReplay({ cursor: 0 });
+  void [config.wsEndpoint, replay.topic, replay.latestSeq, replay.subId];
+  for await (const event of client.zoo.streamZap({ cursor: replay.latestSeq })) {
+    void [event.seq, event.topic, event.event, event.visibility];
+    break;
+  }
   void Object.values(model?.benchmarks ?? {}).map((score) =>
     [score.track, score.cohort, score.checkpoint_sha256, score.receipt_sha256, score.baseline_run]);
   void [model?.telemetry?.run_id, model?.telemetry?.track, model?.telemetry?.measured_at];

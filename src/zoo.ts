@@ -66,13 +66,19 @@ import type {
   ZooStreamEvent,
 } from './zoo-types';
 
+import { NativeZoo } from './zoo-native';
+import type { ZooWebSocketCtor } from './zoo-zap';
+
 export * from './zoo-types';
+export * from './zoo-zap';
 
 // ── Transport contract & SSE parser ──────────────────────────────────────────
 
 export interface ZooTransport {
   readonly base: string;
   readonly call: Call;
+  readonly token?: (refresh?: boolean) => Promise<string | undefined>;
+  readonly WebSocket?: ZooWebSocketCtor;
   readonly stream: (path: string, query?: Query, signal?: AbortSignal) => Promise<Response>;
 }
 
@@ -235,8 +241,7 @@ async function* parseSSEStream(res: Response): AsyncGenerator<ZooStreamEvent, vo
 
 // ── Zoo client resource ──────────────────────────────────────────────────────
 
-export class Zoo {
-  constructor(private readonly transport: ZooTransport) {}
+export class Zoo extends NativeZoo {
 
   private async read<T>(path: string, opts?: ScopeOpts, params?: Query): Promise<T> {
     const reply = await this.transport.call('GET', '/v1/zoo' + path, {
