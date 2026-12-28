@@ -31,18 +31,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - uses: oven-sh/setup-bun@v2
         with:
-          node-version: '20'
-          registry-url: ${{ env.npm_config_registry }}
-          cache: npm
+          bun-version: '1.3.9'
 
       # Asked BEFORE the install and the build: most pushes to main do not move
-      # the version, and those used to pay for a full `npm ci` and build to learn
+      # the version, and those used to pay for a full install and build to learn
       # there was nothing to publish.
       - name: Read the version to publish
         id: what
-        run: echo "version=$(node -p 'require("./package.json").version')" >> "$GITHUB_OUTPUT"
+        run: echo "version=$(bun -p 'require("./package.json").version')" >> "$GITHUB_OUTPUT"
 
       - name: Ahead of the registry?
         id: ahead
@@ -63,29 +61,18 @@ jobs:
             echo "yes=true" >> "$GITHUB_OUTPUT"
           fi
 
-      # `npm ci`, not `npm install`: the lockfile is committed, and a release
-      # that silently resolves a different axios than the gate did is not
-      # the thing that was gated.
       - name: Install
         if: steps.ahead.outputs.yes == 'true'
-        run: npm ci --no-audit --no-fund
+        run: bun install --frozen-lockfile
 
-      # There's no test script — `build` is both halves (CJS + the
-      # bundler-facing ESM) and the only thing that type-checks the whole
-      # generated tree, so it's the gate. It runs before the version becomes
-      # immutable rather than after: a broken `dist/` published under a real
-      # version cannot be taken back, only superseded.
       - name: Build
         if: steps.ahead.outputs.yes == 'true'
-        run: npm run build
+        run: bun run build
 
       - name: Pack
         if: steps.ahead.outputs.yes == 'true'
         id: pack
-        # `npm pack` is byte-reproducible — it normalises mtimes — so the
-        # tarball digest is a stable identity for "this tree at this
-        # version", which is what the verification step below checks.
-        run: echo "integrity=$(npm pack --json | node -p 'JSON.parse(require("fs").readFileSync(0,"utf8"))[0].integrity')" >> "$GITHUB_OUTPUT"
+        run: echo "integrity=$(npm pack --json | bun -p 'JSON.parse(require("fs").readFileSync(0,"utf8"))[0].integrity')" >> "$GITHUB_OUTPUT"
 
       - name: Load the publish credential from KMS
         if: steps.ahead.outputs.yes == 'true'

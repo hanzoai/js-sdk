@@ -1,9 +1,8 @@
 // What each capability puts on the wire, and what it makes of what comes back.
 
 import assert from 'node:assert/strict';
-import test from 'node:test';
 
-import { TOKEN, client, hanzoai, json, terms, wire } from './wire.mjs';
+import { TOKEN, client, hanzoai, json, terms, test, wire } from './wire.ts';
 
 /** Every test here starts from a minted token. */
 const answering = (...script) => wire([{ status: 200, body: TOKEN }, ...script]);

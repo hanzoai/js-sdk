@@ -5,9 +5,8 @@
 // client exists not to do.
 
 import assert from 'node:assert/strict';
-import test from 'node:test';
 
-import { TOKEN, client, hanzoai, wire } from './wire.mjs';
+import { TOKEN, client, hanzoai, test, wire } from './wire.ts';
 
 const REQUEST = 'a3916248cabccf13';
 const stamped = { headers: { 'x-request-id': REQUEST } };

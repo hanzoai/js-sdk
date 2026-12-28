@@ -2,9 +2,8 @@
 // from the caller.
 
 import assert from 'node:assert/strict';
-import test from 'node:test';
 
-import { TOKEN, client, hanzoai, terms, wire } from './wire.mjs';
+import { TOKEN, client, hanzoai, terms, test, wire } from './wire.ts';
 
 const allowance = { status: 200, body: { plan: 'pro', limit: 20, used: 3, window: 'day' } };
 
