@@ -50,6 +50,14 @@ async function qualify() {
   const home = await app.home();
   check(home.visibility === 'public', 'unexpected home scope');
   const definitions = policy(home.gate_specs);
+  const families = await app.families();
+  check(families.visibility === 'public' && families.total === families.data.length && families.total > 0,
+    'incomplete public family index');
+  check(families.summary.active_runs === null && families.data.every((f) => f.readiness.active_runs === null),
+    'public view must leave managed activity unknown');
+  check(families.summary.public_weights === families.data.reduce((n, f) => n + f.readiness.public_weights, 0) &&
+    families.summary.certified_dual_12 === families.data.reduce((n, f) => n + f.readiness.certified_models, 0),
+    'inconsistent family totals');
   const generations = await app.generations();
   check(generations.visibility === 'public', 'unexpected generation scope');
   const core = new Map(generations.core.map((g) => [g.id, g]));

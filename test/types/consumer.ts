@@ -96,6 +96,9 @@ void six();
 
 // Server-derived state must never become a writable SDK field.
 type Assert<T extends true> = T;
+export type UnknownManagedActivity = Assert<
+  null extends zoo.FamilyReadiness['active_runs'] & zoo.GlobalSpeciesSummary['active_runs'] ? true : false
+>;
 export type NoCertificationInput = Assert<
   'certified' extends keyof zoo.ZooGateUpdateIn | keyof zoo.ZooStatusUpdateIn ? false : true
 >;

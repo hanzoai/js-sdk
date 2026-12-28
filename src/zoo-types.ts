@@ -238,6 +238,8 @@ export interface OverviewOut {
 }
 
 export interface FormatVariant {
+  model_id?: string;
+  revision?: string;
   name: string;
   format: string;
   precision?: string;
@@ -291,10 +293,13 @@ export interface GenerationRecord {
 }
 
 export interface FamilyReadiness {
+  public_weights: number;
+  certified_models: number;
   generations_total: number;
   public_generations: number;
   certified_generations: number;
-  active_runs: number;
+  /** Null when managed assignments cannot be observed. */
+  active_runs: number | null;
   formats: string[];
   stage_counts: Record<string, number>;
   bf16_gates_passed: number;
@@ -329,7 +334,8 @@ export interface GlobalSpeciesSummary {
   generations_total: number;
   public_weights: number;
   certified_dual_12: number;
-  active_runs: number;
+  /** Null when managed assignments cannot be observed. */
+  active_runs: number | null;
   zen_generations_total: number;
   recent_updates_total: number;
 }
