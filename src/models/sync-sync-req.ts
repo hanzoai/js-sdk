@@ -36,7 +36,7 @@ export interface SyncSyncReq {
      */
     'direction'?: string;
     /**
-     * Kind is what is being synced: \"git\" (default), \"collab\" (issues, PRs/MRs, thread comments, and CI commit statuses), or \"ci\" (CI commit statuses only).
+     * Kind is what is being synced: \"git\" (default), \"collab\" (issues, PRs/MRs, thread comments, and CI commit statuses), \"ci\" (CI commit statuses only), or SaaS kinds \"drive\", \"mail\", \"crm\", \"cms\".
      * @type {string}
      * @memberof SyncSyncReq
      */
@@ -60,7 +60,7 @@ export interface SyncSyncReq {
      */
     'target'?: SyncEndpointReq;
     /**
-     * Trigger is what starts a reconcile: webhook (the default), poll or manual.
+     * Trigger is what starts a reconcile: webhook (the default) or manual.
      * @type {string}
      * @memberof SyncSyncReq
      */

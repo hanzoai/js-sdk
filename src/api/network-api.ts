@@ -22,6 +22,30 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
+import type { NetworkCommunityCohortView } from '../models';
+// @ts-ignore
+import type { NetworkCommunityHeartbeatBatchIn } from '../models';
+// @ts-ignore
+import type { NetworkCommunityHeartbeatOut } from '../models';
+// @ts-ignore
+import type { NetworkCommunityNodeRegisterIn } from '../models';
+// @ts-ignore
+import type { NetworkCommunityNodeView } from '../models';
+// @ts-ignore
+import type { NetworkCommunityTaskEnqueueIn } from '../models';
+// @ts-ignore
+import type { NetworkCommunityTaskLeaseIn } from '../models';
+// @ts-ignore
+import type { NetworkCommunityTaskLeaseView } from '../models';
+// @ts-ignore
+import type { NetworkCommunityTaskSubmitIn } from '../models';
+// @ts-ignore
+import type { NetworkCommunityTaskSubmitOut } from '../models';
+// @ts-ignore
+import type { NetworkCommunityTaskView } from '../models';
+// @ts-ignore
+import type { NetworkEnableResp } from '../models';
+// @ts-ignore
 import type { NetworkIdentityIn } from '../models';
 // @ts-ignore
 import type { NetworkIdentityList } from '../models';
@@ -54,13 +78,19 @@ import type { NetworkMeshServiceList } from '../models';
 // @ts-ignore
 import type { NetworkNetworkList } from '../models';
 // @ts-ignore
+import type { NetworkNetworkSettlementList } from '../models';
+// @ts-ignore
 import type { NetworkNetworkView } from '../models';
 // @ts-ignore
 import type { NetworkPublishedView } from '../models';
 // @ts-ignore
+import type { NetworkRotated } from '../models';
+// @ts-ignore
 import type { NetworkRouterList } from '../models';
 // @ts-ignore
 import type { NetworkServiceIn } from '../models';
+// @ts-ignore
+import type { NetworkSharesOut } from '../models';
 // @ts-ignore
 import type { NetworkWaitlistEntry } from '../models';
 // @ts-ignore
@@ -233,6 +263,40 @@ export const NetworkApiAxiosParamCreator = function (configuration?: Configurati
             assertParamExists('getNetworkById', 'id', id)
             const localVarPath = `/v1/network/{id}`
                 .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the live Zen 8 Open Network cohort summary: active nodes by hardware tier and compute backend, queued/leased/completed tasks, and qualifying, UTC D+1 committed, active credited, and slashed counts.
+         * @summary Returns the live Zen 8 Open Network cohort summary: active nodes by hardware tier and compute backend, queued/leased/completed tasks, and qualifying, UTC D+1 committed, active credited, and slashed counts.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNetworkCohort: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/network/cohort`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -502,6 +566,94 @@ export const NetworkApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Returns pending and settled Stake-for-SI epoch credit and Byzantine slash records from the immutable settlement outbox.  Regular callers see only their own validated organization\'s records (naming another org_id is refused 403). SuperAdmins see all organizations\' records and may optionally filter by org_id, status, or kind.
+         * @summary Returns pending and settled Stake-for-SI epoch credit and Byzantine slash records from the immutable settlement outbox.
+         * @param {string} [orgId] OrgID optionally filters by organization; only honored for SuperAdmins (non-SuperAdmins always see only their own organization and receive 403 if naming another org).
+         * @param {string} [status] Status optionally filters by settlement status: \&quot;pending\&quot; or \&quot;settled\&quot;.
+         * @param {string} [kind] Kind optionally filters by settlement kind: \&quot;epoch_credit\&quot; or \&quot;slash\&quot;.
+         * @param {number} [limit] Limit bounds the maximum number of records returned (default 100, max 500).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNetworkSettlements: async (orgId?: string, status?: string, kind?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/network/settlements`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (orgId !== undefined) {
+                localVarQueryParameter['org_id'] = orgId;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (kind !== undefined) {
+                localVarQueryParameter['kind'] = kind;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the tunnel shares the caller\'s account currently has open — their org\'s, or in a held org their own — across every environment it has enabled. It is a READ and it degrades honestly: an unconfigured deployment, an org that has not provisioned yet, and an unreachable controller all answer an EMPTY list at 200 rather than an error, so the console never error-toasts on load.
+         * @summary Returns the tunnel shares the caller\'s account currently has open — their org\'s, or in a held org their own — across every environment it has enabled.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNetworkShare: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/network/share`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Puts the caller on the org\'s overlay as its own IAM subject.  The identity is the one whose externalId is the caller\'s `sub`, admitted by the controller\'s \"iam\" auth policy: the caller logs in to the fabric with its own IAM access token, and nothing is enrolled. It is named by the subject unless a name is given, and carries the org\'s \"org-<org>\" role attribute plus any supplied roles — each scoped to the org, and a \"<service>-host\" role refused unless the org has published that service. Roles are a steward\'s to take: a plain member joins with the org role alone, and asking for more is 403 before the controller is written.  An API key is refused 403: the fabric admits an IAM access token, a person\'s or an application\'s, and a key has none to log in with.  IDEMPOTENT: a caller who already has an identity gets the same one back, with any of these roles it lacked added — which is how one person\'s identity comes to serve every org they act in.  A write, so it does not degrade: an unconfigured deployment answers 503.
          * @summary Puts the caller on the org\'s overlay as its own IAM subject.
          * @param {NetworkIdentityIn} networkIdentityIn 
@@ -571,6 +723,86 @@ export const NetworkApiAxiosParamCreator = function (configuration?: Configurati
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(networkInviteCheckIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Records signed device heartbeats and evaluates 48h >99% availability qualification and UTC D+1 cohort lock status.  Requires a validated principal and enforces that the caller owns every referenced node\'s organization (or holds SuperAdmin authority). When a node completes a full 24h committed UTC epoch at >99% availability with verified work receipts, any newly earned epoch_credit settlement record is durably enqueued in the outbox.
+         * @summary Records signed device heartbeats and evaluates 48h >99% availability qualification and UTC D+1 cohort lock status.
+         * @param {NetworkCommunityHeartbeatBatchIn} networkCommunityHeartbeatBatchIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNetworkNodesHeartbeat: async (networkCommunityHeartbeatBatchIn: NetworkCommunityHeartbeatBatchIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'networkCommunityHeartbeatBatchIn' is not null or undefined
+            assertParamExists('postNetworkNodesHeartbeat', 'networkCommunityHeartbeatBatchIn', networkCommunityHeartbeatBatchIn)
+            const localVarPath = `/v1/network/nodes/heartbeat`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(networkCommunityHeartbeatBatchIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Registers or updates a contributor node on the Zen 8 Open Network pull-queue.  Requires a validated principal and binds Org to the caller\'s validated organization (unless SuperAdmin). Enforces share_scope == \"network\", a valid 32-byte unpadded base64url Ed25519 public key, and deterministic hardware tier classification across supported backends (metal, cuda, rocm, wgpu, ios-metal, cpu). Prevents cross-organization takeover of an already-registered device.
+         * @summary Registers or updates a contributor node on the Zen 8 Open Network pull-queue.
+         * @param {NetworkCommunityNodeRegisterIn} networkCommunityNodeRegisterIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNetworkNodesRegister: async (networkCommunityNodeRegisterIn: NetworkCommunityNodeRegisterIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'networkCommunityNodeRegisterIn' is not null or undefined
+            assertParamExists('postNetworkNodesRegister', 'networkCommunityNodeRegisterIn', networkCommunityNodeRegisterIn)
+            const localVarPath = `/v1/network/nodes/register`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(networkCommunityNodeRegisterIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -655,6 +887,194 @@ export const NetworkApiAxiosParamCreator = function (configuration?: Configurati
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(networkServiceIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Provisions the caller\'s tunnel account — their org\'s, or in a held org, where every self-serve signup lands, their own — and returns the credential the `hanzo share` CLI needs to run a tunnel. It is idempotent: the account is keyed deterministically off the VALIDATED org and, in a held org, the caller\'s attested subject, so a repeat call hands back the same account rather than creating a second one, and a caller can only ever provision their OWN. 503 when the deployment has no share controller configured; 503 when that controller is unreachable.
+         * @summary Provisions the caller\'s tunnel account — their org\'s, or in a held org, where every self-serve signup lands, their own — and returns the credential the `hanzo share` CLI needs to run a tunnel.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNetworkShareEnable: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/network/share/enable`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Replaces the credential of a tunnel account and ends every environment enabled with it, shares and all, so a credential handed out before — to a member who has left, or to anyone who read it — opens nothing from now on. The account is kept: enable hands its holder the new credential.  In a customer\'s org the account is the org\'s, which its members share, and an admin of the org or a SuperAdmin rotates it. In a held org each person\'s account is their own, and they rotate it — every account they hold, the one an API key of theirs was handed before included, so none stays live. An admin of the org or a SuperAdmin then rotates the org\'s own account, which no call there hands out, whether or not they hold an account of their own; when that one cannot be rotated, `pending` says so and their own are rotated still.  An account never provisioned has nothing to rotate and counts 0. 503 when the deployment has no share controller configured; 503 when that controller is unreachable, or holds the caller\'s account under a credential this deployment does not derive — out of a rotation\'s reach, so it is refused rather than reported done.
+         * @summary Replaces the credential of a tunnel account and ends every environment enabled with it, shares and all, so a credential handed out before — to a member who has left, or to anyone who read it — opens nothing from now on.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNetworkShareRotate: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/network/share/rotate`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Adds a sandboxed typed compute task to the Zen 8 Open Network pull-queue.  SuperAdmin only: non-SuperAdmin callers are refused 403. Fail-closed rejects arbitrary shell/exec/command workloads and blind_holdout tasks, permitting only the five typed workload classes (inference_shard, verifier_eval, lora_step, data_synthesis, hmem_embed).
+         * @summary Adds a sandboxed typed compute task to the Zen 8 Open Network pull-queue.
+         * @param {NetworkCommunityTaskEnqueueIn} networkCommunityTaskEnqueueIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNetworkTasksEnqueue: async (networkCommunityTaskEnqueueIn: NetworkCommunityTaskEnqueueIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'networkCommunityTaskEnqueueIn' is not null or undefined
+            assertParamExists('postNetworkTasksEnqueue', 'networkCommunityTaskEnqueueIn', networkCommunityTaskEnqueueIn)
+            const localVarPath = `/v1/network/tasks/enqueue`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(networkCommunityTaskEnqueueIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Leases the highest-priority pending typed task matching the contributor device\'s tier and backend.  Requires a validated principal owning the node\'s organization (or SuperAdmin). Enforces share_scope == \"network\", Stage-1 24h >99% availability, strict UTC D+1 cohort lock (no mid-epoch pop-on), and hardware tier/memory/model caps (never assigning 35B tasks to Tier 0 Edge devices).
+         * @summary Leases the highest-priority pending typed task matching the contributor device\'s tier and backend.
+         * @param {NetworkCommunityTaskLeaseIn} networkCommunityTaskLeaseIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNetworkTasksLease: async (networkCommunityTaskLeaseIn: NetworkCommunityTaskLeaseIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'networkCommunityTaskLeaseIn' is not null or undefined
+            assertParamExists('postNetworkTasksLease', 'networkCommunityTaskLeaseIn', networkCommunityTaskLeaseIn)
+            const localVarPath = `/v1/network/tasks/lease`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(networkCommunityTaskLeaseIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Verifies an Ed25519-signed hanzo-community-receipt/1 work receipt against the active lease, anti-replay nonce, and norm/cosine bounds.  Requires a validated principal owning the node\'s organization (or SuperAdmin). On a valid submission after 48h >99% availability, unlocks \"zen8-beta\" and durably enqueues an immutable epoch_credit settlement record carrying the Stake-for-SI credit and multiplier. On any Byzantine fault (forged signature, replay fraud, norm/cosine outlier, norm spoofing, or low verifier pass rate), marks the node slashed, revokes \"zen8-beta\", and durably enqueues a 10-25% slash settlement record.
+         * @summary Verifies an Ed25519-signed hanzo-community-receipt/1 work receipt against the active lease, anti-replay nonce, and norm/cosine bounds.
+         * @param {NetworkCommunityTaskSubmitIn} networkCommunityTaskSubmitIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNetworkTasksSubmit: async (networkCommunityTaskSubmitIn: NetworkCommunityTaskSubmitIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'networkCommunityTaskSubmitIn' is not null or undefined
+            assertParamExists('postNetworkTasksSubmit', 'networkCommunityTaskSubmitIn', networkCommunityTaskSubmitIn)
+            const localVarPath = `/v1/network/tasks/submit`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(networkCommunityTaskSubmitIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -860,6 +1280,18 @@ export const NetworkApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns the live Zen 8 Open Network cohort summary: active nodes by hardware tier and compute backend, queued/leased/completed tasks, and qualifying, UTC D+1 committed, active credited, and slashed counts.
+         * @summary Returns the live Zen 8 Open Network cohort summary: active nodes by hardware tier and compute backend, queued/leased/completed tasks, and qualifying, UTC D+1 committed, active credited, and slashed counts.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getNetworkCohort(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NetworkCommunityCohortView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getNetworkCohort(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NetworkApi.getNetworkCohort']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns the fabric identities the caller\'s org owns.  One row per identity tagged with the org\'s \"org-<org>\" role attribute, each naming the IAM subject it logs in as. A steward sees every one; a plain member sees only its own, since who else is on the org\'s network is not a member\'s to read, and a plain member\'s API key, which holds no identity, is refused.  A tenancy read over the full inventory, so like the mesh list it does NOT degrade: an unconfigured deployment answers 503.
          * @summary Returns the fabric identities the caller\'s org owns.
          * @param {*} [options] Override http request option.
@@ -945,6 +1377,34 @@ export const NetworkApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns pending and settled Stake-for-SI epoch credit and Byzantine slash records from the immutable settlement outbox.  Regular callers see only their own validated organization\'s records (naming another org_id is refused 403). SuperAdmins see all organizations\' records and may optionally filter by org_id, status, or kind.
+         * @summary Returns pending and settled Stake-for-SI epoch credit and Byzantine slash records from the immutable settlement outbox.
+         * @param {string} [orgId] OrgID optionally filters by organization; only honored for SuperAdmins (non-SuperAdmins always see only their own organization and receive 403 if naming another org).
+         * @param {string} [status] Status optionally filters by settlement status: \&quot;pending\&quot; or \&quot;settled\&quot;.
+         * @param {string} [kind] Kind optionally filters by settlement kind: \&quot;epoch_credit\&quot; or \&quot;slash\&quot;.
+         * @param {number} [limit] Limit bounds the maximum number of records returned (default 100, max 500).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getNetworkSettlements(orgId?: string, status?: string, kind?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NetworkNetworkSettlementList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getNetworkSettlements(orgId, status, kind, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NetworkApi.getNetworkSettlements']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the tunnel shares the caller\'s account currently has open — their org\'s, or in a held org their own — across every environment it has enabled. It is a READ and it degrades honestly: an unconfigured deployment, an org that has not provisioned yet, and an unreachable controller all answer an EMPTY list at 200 rather than an error, so the console never error-toasts on load.
+         * @summary Returns the tunnel shares the caller\'s account currently has open — their org\'s, or in a held org their own — across every environment it has enabled.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getNetworkShare(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NetworkSharesOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getNetworkShare(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NetworkApi.getNetworkShare']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Puts the caller on the org\'s overlay as its own IAM subject.  The identity is the one whose externalId is the caller\'s `sub`, admitted by the controller\'s \"iam\" auth policy: the caller logs in to the fabric with its own IAM access token, and nothing is enrolled. It is named by the subject unless a name is given, and carries the org\'s \"org-<org>\" role attribute plus any supplied roles — each scoped to the org, and a \"<service>-host\" role refused unless the org has published that service. Roles are a steward\'s to take: a plain member joins with the org role alone, and asking for more is 403 before the controller is written.  An API key is refused 403: the fabric admits an IAM access token, a person\'s or an application\'s, and a key has none to log in with.  IDEMPOTENT: a caller who already has an identity gets the same one back, with any of these roles it lacked added — which is how one person\'s identity comes to serve every org they act in.  A write, so it does not degrade: an unconfigured deployment answers 503.
          * @summary Puts the caller on the org\'s overlay as its own IAM subject.
          * @param {NetworkIdentityIn} networkIdentityIn 
@@ -968,6 +1428,32 @@ export const NetworkApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postNetworkInviteVerify(networkInviteCheckIn, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['NetworkApi.postNetworkInviteVerify']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Records signed device heartbeats and evaluates 48h >99% availability qualification and UTC D+1 cohort lock status.  Requires a validated principal and enforces that the caller owns every referenced node\'s organization (or holds SuperAdmin authority). When a node completes a full 24h committed UTC epoch at >99% availability with verified work receipts, any newly earned epoch_credit settlement record is durably enqueued in the outbox.
+         * @summary Records signed device heartbeats and evaluates 48h >99% availability qualification and UTC D+1 cohort lock status.
+         * @param {NetworkCommunityHeartbeatBatchIn} networkCommunityHeartbeatBatchIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postNetworkNodesHeartbeat(networkCommunityHeartbeatBatchIn: NetworkCommunityHeartbeatBatchIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NetworkCommunityHeartbeatOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postNetworkNodesHeartbeat(networkCommunityHeartbeatBatchIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NetworkApi.postNetworkNodesHeartbeat']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Registers or updates a contributor node on the Zen 8 Open Network pull-queue.  Requires a validated principal and binds Org to the caller\'s validated organization (unless SuperAdmin). Enforces share_scope == \"network\", a valid 32-byte unpadded base64url Ed25519 public key, and deterministic hardware tier classification across supported backends (metal, cuda, rocm, wgpu, ios-metal, cpu). Prevents cross-organization takeover of an already-registered device.
+         * @summary Registers or updates a contributor node on the Zen 8 Open Network pull-queue.
+         * @param {NetworkCommunityNodeRegisterIn} networkCommunityNodeRegisterIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postNetworkNodesRegister(networkCommunityNodeRegisterIn: NetworkCommunityNodeRegisterIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NetworkCommunityNodeView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postNetworkNodesRegister(networkCommunityNodeRegisterIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NetworkApi.postNetworkNodesRegister']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -995,6 +1481,69 @@ export const NetworkApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postNetworkServices(networkServiceIn, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['NetworkApi.postNetworkServices']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Provisions the caller\'s tunnel account — their org\'s, or in a held org, where every self-serve signup lands, their own — and returns the credential the `hanzo share` CLI needs to run a tunnel. It is idempotent: the account is keyed deterministically off the VALIDATED org and, in a held org, the caller\'s attested subject, so a repeat call hands back the same account rather than creating a second one, and a caller can only ever provision their OWN. 503 when the deployment has no share controller configured; 503 when that controller is unreachable.
+         * @summary Provisions the caller\'s tunnel account — their org\'s, or in a held org, where every self-serve signup lands, their own — and returns the credential the `hanzo share` CLI needs to run a tunnel.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postNetworkShareEnable(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NetworkEnableResp>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postNetworkShareEnable(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NetworkApi.postNetworkShareEnable']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Replaces the credential of a tunnel account and ends every environment enabled with it, shares and all, so a credential handed out before — to a member who has left, or to anyone who read it — opens nothing from now on. The account is kept: enable hands its holder the new credential.  In a customer\'s org the account is the org\'s, which its members share, and an admin of the org or a SuperAdmin rotates it. In a held org each person\'s account is their own, and they rotate it — every account they hold, the one an API key of theirs was handed before included, so none stays live. An admin of the org or a SuperAdmin then rotates the org\'s own account, which no call there hands out, whether or not they hold an account of their own; when that one cannot be rotated, `pending` says so and their own are rotated still.  An account never provisioned has nothing to rotate and counts 0. 503 when the deployment has no share controller configured; 503 when that controller is unreachable, or holds the caller\'s account under a credential this deployment does not derive — out of a rotation\'s reach, so it is refused rather than reported done.
+         * @summary Replaces the credential of a tunnel account and ends every environment enabled with it, shares and all, so a credential handed out before — to a member who has left, or to anyone who read it — opens nothing from now on.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postNetworkShareRotate(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NetworkRotated>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postNetworkShareRotate(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NetworkApi.postNetworkShareRotate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Adds a sandboxed typed compute task to the Zen 8 Open Network pull-queue.  SuperAdmin only: non-SuperAdmin callers are refused 403. Fail-closed rejects arbitrary shell/exec/command workloads and blind_holdout tasks, permitting only the five typed workload classes (inference_shard, verifier_eval, lora_step, data_synthesis, hmem_embed).
+         * @summary Adds a sandboxed typed compute task to the Zen 8 Open Network pull-queue.
+         * @param {NetworkCommunityTaskEnqueueIn} networkCommunityTaskEnqueueIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postNetworkTasksEnqueue(networkCommunityTaskEnqueueIn: NetworkCommunityTaskEnqueueIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NetworkCommunityTaskView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postNetworkTasksEnqueue(networkCommunityTaskEnqueueIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NetworkApi.postNetworkTasksEnqueue']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Leases the highest-priority pending typed task matching the contributor device\'s tier and backend.  Requires a validated principal owning the node\'s organization (or SuperAdmin). Enforces share_scope == \"network\", Stage-1 24h >99% availability, strict UTC D+1 cohort lock (no mid-epoch pop-on), and hardware tier/memory/model caps (never assigning 35B tasks to Tier 0 Edge devices).
+         * @summary Leases the highest-priority pending typed task matching the contributor device\'s tier and backend.
+         * @param {NetworkCommunityTaskLeaseIn} networkCommunityTaskLeaseIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postNetworkTasksLease(networkCommunityTaskLeaseIn: NetworkCommunityTaskLeaseIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NetworkCommunityTaskLeaseView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postNetworkTasksLease(networkCommunityTaskLeaseIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NetworkApi.postNetworkTasksLease']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Verifies an Ed25519-signed hanzo-community-receipt/1 work receipt against the active lease, anti-replay nonce, and norm/cosine bounds.  Requires a validated principal owning the node\'s organization (or SuperAdmin). On a valid submission after 48h >99% availability, unlocks \"zen8-beta\" and durably enqueues an immutable epoch_credit settlement record carrying the Stake-for-SI credit and multiplier. On any Byzantine fault (forged signature, replay fraud, norm/cosine outlier, norm spoofing, or low verifier pass rate), marks the node slashed, revokes \"zen8-beta\", and durably enqueues a 10-25% slash settlement record.
+         * @summary Verifies an Ed25519-signed hanzo-community-receipt/1 work receipt against the active lease, anti-replay nonce, and norm/cosine bounds.
+         * @param {NetworkCommunityTaskSubmitIn} networkCommunityTaskSubmitIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postNetworkTasksSubmit(networkCommunityTaskSubmitIn: NetworkCommunityTaskSubmitIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NetworkCommunityTaskSubmitOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postNetworkTasksSubmit(networkCommunityTaskSubmitIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NetworkApi.postNetworkTasksSubmit']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1098,6 +1647,15 @@ export const NetworkApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getNetworkById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns the live Zen 8 Open Network cohort summary: active nodes by hardware tier and compute backend, queued/leased/completed tasks, and qualifying, UTC D+1 committed, active credited, and slashed counts.
+         * @summary Returns the live Zen 8 Open Network cohort summary: active nodes by hardware tier and compute backend, queued/leased/completed tasks, and qualifying, UTC D+1 committed, active credited, and slashed counts.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNetworkCohort(options?: RawAxiosRequestConfig): AxiosPromise<NetworkCommunityCohortView> {
+            return localVarFp.getNetworkCohort(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns the fabric identities the caller\'s org owns.  One row per identity tagged with the org\'s \"org-<org>\" role attribute, each naming the IAM subject it logs in as. A steward sees every one; a plain member sees only its own, since who else is on the org\'s network is not a member\'s to read, and a plain member\'s API key, which holds no identity, is refused.  A tenancy read over the full inventory, so like the mesh list it does NOT degrade: an unconfigured deployment answers 503.
          * @summary Returns the fabric identities the caller\'s org owns.
          * @param {*} [options] Override http request option.
@@ -1162,6 +1720,25 @@ export const NetworkApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getNetworkServices(options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns pending and settled Stake-for-SI epoch credit and Byzantine slash records from the immutable settlement outbox.  Regular callers see only their own validated organization\'s records (naming another org_id is refused 403). SuperAdmins see all organizations\' records and may optionally filter by org_id, status, or kind.
+         * @summary Returns pending and settled Stake-for-SI epoch credit and Byzantine slash records from the immutable settlement outbox.
+         * @param {NetworkApiGetNetworkSettlementsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNetworkSettlements(requestParameters: NetworkApiGetNetworkSettlementsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<NetworkNetworkSettlementList> {
+            return localVarFp.getNetworkSettlements(requestParameters.orgId, requestParameters.status, requestParameters.kind, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the tunnel shares the caller\'s account currently has open — their org\'s, or in a held org their own — across every environment it has enabled. It is a READ and it degrades honestly: an unconfigured deployment, an org that has not provisioned yet, and an unreachable controller all answer an EMPTY list at 200 rather than an error, so the console never error-toasts on load.
+         * @summary Returns the tunnel shares the caller\'s account currently has open — their org\'s, or in a held org their own — across every environment it has enabled.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNetworkShare(options?: RawAxiosRequestConfig): AxiosPromise<NetworkSharesOut> {
+            return localVarFp.getNetworkShare(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Puts the caller on the org\'s overlay as its own IAM subject.  The identity is the one whose externalId is the caller\'s `sub`, admitted by the controller\'s \"iam\" auth policy: the caller logs in to the fabric with its own IAM access token, and nothing is enrolled. It is named by the subject unless a name is given, and carries the org\'s \"org-<org>\" role attribute plus any supplied roles — each scoped to the org, and a \"<service>-host\" role refused unless the org has published that service. Roles are a steward\'s to take: a plain member joins with the org role alone, and asking for more is 403 before the controller is written.  An API key is refused 403: the fabric admits an IAM access token, a person\'s or an application\'s, and a key has none to log in with.  IDEMPOTENT: a caller who already has an identity gets the same one back, with any of these roles it lacked added — which is how one person\'s identity comes to serve every org they act in.  A write, so it does not degrade: an unconfigured deployment answers 503.
          * @summary Puts the caller on the org\'s overlay as its own IAM subject.
          * @param {NetworkApiPostNetworkIdentitiesRequest} requestParameters Request parameters.
@@ -1182,6 +1759,26 @@ export const NetworkApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.postNetworkInviteVerify(requestParameters.networkInviteCheckIn, options).then((request) => request(axios, basePath));
         },
         /**
+         * Records signed device heartbeats and evaluates 48h >99% availability qualification and UTC D+1 cohort lock status.  Requires a validated principal and enforces that the caller owns every referenced node\'s organization (or holds SuperAdmin authority). When a node completes a full 24h committed UTC epoch at >99% availability with verified work receipts, any newly earned epoch_credit settlement record is durably enqueued in the outbox.
+         * @summary Records signed device heartbeats and evaluates 48h >99% availability qualification and UTC D+1 cohort lock status.
+         * @param {NetworkApiPostNetworkNodesHeartbeatRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNetworkNodesHeartbeat(requestParameters: NetworkApiPostNetworkNodesHeartbeatRequest, options?: RawAxiosRequestConfig): AxiosPromise<NetworkCommunityHeartbeatOut> {
+            return localVarFp.postNetworkNodesHeartbeat(requestParameters.networkCommunityHeartbeatBatchIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Registers or updates a contributor node on the Zen 8 Open Network pull-queue.  Requires a validated principal and binds Org to the caller\'s validated organization (unless SuperAdmin). Enforces share_scope == \"network\", a valid 32-byte unpadded base64url Ed25519 public key, and deterministic hardware tier classification across supported backends (metal, cuda, rocm, wgpu, ios-metal, cpu). Prevents cross-organization takeover of an already-registered device.
+         * @summary Registers or updates a contributor node on the Zen 8 Open Network pull-queue.
+         * @param {NetworkApiPostNetworkNodesRegisterRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNetworkNodesRegister(requestParameters: NetworkApiPostNetworkNodesRegisterRequest, options?: RawAxiosRequestConfig): AxiosPromise<NetworkCommunityNodeView> {
+            return localVarFp.postNetworkNodesRegister(requestParameters.networkCommunityNodeRegisterIn, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Checks node online state and heartbeat freshness TTL for a published application, evicts offline or unhealthy replicas, automatically promotes replacement replicas on healthy eligible nodes in independent failure domains, and persists durable FailoverReceipts.  Requires organization admin authority (including audited /v1/iam/assume sessions per HIP-0527 §2).
          * @summary Checks node online state and heartbeat freshness TTL for a published application, evicts offline or unhealthy replicas, automatically promotes replacement replicas on healthy eligible nodes in independent failure domains, and persists durable FailoverReceipts.
          * @param {NetworkApiPostNetworkPublishByAppReconcileRequest} requestParameters Request parameters.
@@ -1200,6 +1797,54 @@ export const NetworkApiFactory = function (configuration?: Configuration, basePa
          */
         postNetworkServices(requestParameters: NetworkApiPostNetworkServicesRequest, options?: RawAxiosRequestConfig): AxiosPromise<NetworkPublishedView> {
             return localVarFp.postNetworkServices(requestParameters.networkServiceIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Provisions the caller\'s tunnel account — their org\'s, or in a held org, where every self-serve signup lands, their own — and returns the credential the `hanzo share` CLI needs to run a tunnel. It is idempotent: the account is keyed deterministically off the VALIDATED org and, in a held org, the caller\'s attested subject, so a repeat call hands back the same account rather than creating a second one, and a caller can only ever provision their OWN. 503 when the deployment has no share controller configured; 503 when that controller is unreachable.
+         * @summary Provisions the caller\'s tunnel account — their org\'s, or in a held org, where every self-serve signup lands, their own — and returns the credential the `hanzo share` CLI needs to run a tunnel.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNetworkShareEnable(options?: RawAxiosRequestConfig): AxiosPromise<NetworkEnableResp> {
+            return localVarFp.postNetworkShareEnable(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Replaces the credential of a tunnel account and ends every environment enabled with it, shares and all, so a credential handed out before — to a member who has left, or to anyone who read it — opens nothing from now on. The account is kept: enable hands its holder the new credential.  In a customer\'s org the account is the org\'s, which its members share, and an admin of the org or a SuperAdmin rotates it. In a held org each person\'s account is their own, and they rotate it — every account they hold, the one an API key of theirs was handed before included, so none stays live. An admin of the org or a SuperAdmin then rotates the org\'s own account, which no call there hands out, whether or not they hold an account of their own; when that one cannot be rotated, `pending` says so and their own are rotated still.  An account never provisioned has nothing to rotate and counts 0. 503 when the deployment has no share controller configured; 503 when that controller is unreachable, or holds the caller\'s account under a credential this deployment does not derive — out of a rotation\'s reach, so it is refused rather than reported done.
+         * @summary Replaces the credential of a tunnel account and ends every environment enabled with it, shares and all, so a credential handed out before — to a member who has left, or to anyone who read it — opens nothing from now on.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNetworkShareRotate(options?: RawAxiosRequestConfig): AxiosPromise<NetworkRotated> {
+            return localVarFp.postNetworkShareRotate(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Adds a sandboxed typed compute task to the Zen 8 Open Network pull-queue.  SuperAdmin only: non-SuperAdmin callers are refused 403. Fail-closed rejects arbitrary shell/exec/command workloads and blind_holdout tasks, permitting only the five typed workload classes (inference_shard, verifier_eval, lora_step, data_synthesis, hmem_embed).
+         * @summary Adds a sandboxed typed compute task to the Zen 8 Open Network pull-queue.
+         * @param {NetworkApiPostNetworkTasksEnqueueRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNetworkTasksEnqueue(requestParameters: NetworkApiPostNetworkTasksEnqueueRequest, options?: RawAxiosRequestConfig): AxiosPromise<NetworkCommunityTaskView> {
+            return localVarFp.postNetworkTasksEnqueue(requestParameters.networkCommunityTaskEnqueueIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Leases the highest-priority pending typed task matching the contributor device\'s tier and backend.  Requires a validated principal owning the node\'s organization (or SuperAdmin). Enforces share_scope == \"network\", Stage-1 24h >99% availability, strict UTC D+1 cohort lock (no mid-epoch pop-on), and hardware tier/memory/model caps (never assigning 35B tasks to Tier 0 Edge devices).
+         * @summary Leases the highest-priority pending typed task matching the contributor device\'s tier and backend.
+         * @param {NetworkApiPostNetworkTasksLeaseRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNetworkTasksLease(requestParameters: NetworkApiPostNetworkTasksLeaseRequest, options?: RawAxiosRequestConfig): AxiosPromise<NetworkCommunityTaskLeaseView> {
+            return localVarFp.postNetworkTasksLease(requestParameters.networkCommunityTaskLeaseIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Verifies an Ed25519-signed hanzo-community-receipt/1 work receipt against the active lease, anti-replay nonce, and norm/cosine bounds.  Requires a validated principal owning the node\'s organization (or SuperAdmin). On a valid submission after 48h >99% availability, unlocks \"zen8-beta\" and durably enqueues an immutable epoch_credit settlement record carrying the Stake-for-SI credit and multiplier. On any Byzantine fault (forged signature, replay fraud, norm/cosine outlier, norm spoofing, or low verifier pass rate), marks the node slashed, revokes \"zen8-beta\", and durably enqueues a 10-25% slash settlement record.
+         * @summary Verifies an Ed25519-signed hanzo-community-receipt/1 work receipt against the active lease, anti-replay nonce, and norm/cosine bounds.
+         * @param {NetworkApiPostNetworkTasksSubmitRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNetworkTasksSubmit(requestParameters: NetworkApiPostNetworkTasksSubmitRequest, options?: RawAxiosRequestConfig): AxiosPromise<NetworkCommunityTaskSubmitOut> {
+            return localVarFp.postNetworkTasksSubmit(requestParameters.networkCommunityTaskSubmitIn, options).then((request) => request(axios, basePath));
         },
         /**
          * Puts an address or an X handle on the Hanzo Network waitlist and answers 202 pending. Nothing is mailed. It gives the same answer for an identifier that is new and one asked for before, however often, and with the same headers, so it says nothing about who is on the list; a repeat changes nothing, and the first entry stands. An X handle is never looked up anywhere and no wallet address is taken. No account is needed, and the entry keeps nothing about the caller. It also keeps no email or handle: only a keyed HMAC digest of the identifier, under the one invite secret with a domain of its own, is filed.  A deployment that cannot hold the waitlist, or has issued no invite yet, answers 503; then a caller past ten requests an hour is 429 (with Retry-After), a body over 4 KiB 413, and a body that is not JSON, one with neither or both of email and xHandle, an invalid one or a role that is not miner, builder, researcher or staker 400, in that order. The ten an hour are per network address: clients behind one address share them, and so do callers whose address is unknown. Nothing here is gated by an invite yet; the operations that will be answer with the problem type invite_required.
@@ -1305,6 +1950,41 @@ export interface NetworkApiGetNetworkPublishByAppRequest {
 }
 
 /**
+ * Request parameters for getNetworkSettlements operation in NetworkApi.
+ * @export
+ * @interface NetworkApiGetNetworkSettlementsRequest
+ */
+export interface NetworkApiGetNetworkSettlementsRequest {
+    /**
+     * OrgID optionally filters by organization; only honored for SuperAdmins (non-SuperAdmins always see only their own organization and receive 403 if naming another org).
+     * @type {string}
+     * @memberof NetworkApiGetNetworkSettlements
+     */
+    readonly orgId?: string
+
+    /**
+     * Status optionally filters by settlement status: \&quot;pending\&quot; or \&quot;settled\&quot;.
+     * @type {string}
+     * @memberof NetworkApiGetNetworkSettlements
+     */
+    readonly status?: string
+
+    /**
+     * Kind optionally filters by settlement kind: \&quot;epoch_credit\&quot; or \&quot;slash\&quot;.
+     * @type {string}
+     * @memberof NetworkApiGetNetworkSettlements
+     */
+    readonly kind?: string
+
+    /**
+     * Limit bounds the maximum number of records returned (default 100, max 500).
+     * @type {number}
+     * @memberof NetworkApiGetNetworkSettlements
+     */
+    readonly limit?: number
+}
+
+/**
  * Request parameters for postNetworkIdentities operation in NetworkApi.
  * @export
  * @interface NetworkApiPostNetworkIdentitiesRequest
@@ -1330,6 +2010,34 @@ export interface NetworkApiPostNetworkInviteVerifyRequest {
      * @memberof NetworkApiPostNetworkInviteVerify
      */
     readonly networkInviteCheckIn: NetworkInviteCheckIn
+}
+
+/**
+ * Request parameters for postNetworkNodesHeartbeat operation in NetworkApi.
+ * @export
+ * @interface NetworkApiPostNetworkNodesHeartbeatRequest
+ */
+export interface NetworkApiPostNetworkNodesHeartbeatRequest {
+    /**
+     * 
+     * @type {NetworkCommunityHeartbeatBatchIn}
+     * @memberof NetworkApiPostNetworkNodesHeartbeat
+     */
+    readonly networkCommunityHeartbeatBatchIn: NetworkCommunityHeartbeatBatchIn
+}
+
+/**
+ * Request parameters for postNetworkNodesRegister operation in NetworkApi.
+ * @export
+ * @interface NetworkApiPostNetworkNodesRegisterRequest
+ */
+export interface NetworkApiPostNetworkNodesRegisterRequest {
+    /**
+     * 
+     * @type {NetworkCommunityNodeRegisterIn}
+     * @memberof NetworkApiPostNetworkNodesRegister
+     */
+    readonly networkCommunityNodeRegisterIn: NetworkCommunityNodeRegisterIn
 }
 
 /**
@@ -1365,6 +2073,48 @@ export interface NetworkApiPostNetworkServicesRequest {
      * @memberof NetworkApiPostNetworkServices
      */
     readonly networkServiceIn: NetworkServiceIn
+}
+
+/**
+ * Request parameters for postNetworkTasksEnqueue operation in NetworkApi.
+ * @export
+ * @interface NetworkApiPostNetworkTasksEnqueueRequest
+ */
+export interface NetworkApiPostNetworkTasksEnqueueRequest {
+    /**
+     * 
+     * @type {NetworkCommunityTaskEnqueueIn}
+     * @memberof NetworkApiPostNetworkTasksEnqueue
+     */
+    readonly networkCommunityTaskEnqueueIn: NetworkCommunityTaskEnqueueIn
+}
+
+/**
+ * Request parameters for postNetworkTasksLease operation in NetworkApi.
+ * @export
+ * @interface NetworkApiPostNetworkTasksLeaseRequest
+ */
+export interface NetworkApiPostNetworkTasksLeaseRequest {
+    /**
+     * 
+     * @type {NetworkCommunityTaskLeaseIn}
+     * @memberof NetworkApiPostNetworkTasksLease
+     */
+    readonly networkCommunityTaskLeaseIn: NetworkCommunityTaskLeaseIn
+}
+
+/**
+ * Request parameters for postNetworkTasksSubmit operation in NetworkApi.
+ * @export
+ * @interface NetworkApiPostNetworkTasksSubmitRequest
+ */
+export interface NetworkApiPostNetworkTasksSubmitRequest {
+    /**
+     * 
+     * @type {NetworkCommunityTaskSubmitIn}
+     * @memberof NetworkApiPostNetworkTasksSubmit
+     */
+    readonly networkCommunityTaskSubmitIn: NetworkCommunityTaskSubmitIn
 }
 
 /**
@@ -1490,6 +2240,17 @@ export class NetworkApi extends BaseAPI {
     }
 
     /**
+     * Returns the live Zen 8 Open Network cohort summary: active nodes by hardware tier and compute backend, queued/leased/completed tasks, and qualifying, UTC D+1 committed, active credited, and slashed counts.
+     * @summary Returns the live Zen 8 Open Network cohort summary: active nodes by hardware tier and compute backend, queued/leased/completed tasks, and qualifying, UTC D+1 committed, active credited, and slashed counts.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NetworkApi
+     */
+    public getNetworkCohort(options?: RawAxiosRequestConfig) {
+        return NetworkApiFp(this.configuration).getNetworkCohort(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns the fabric identities the caller\'s org owns.  One row per identity tagged with the org\'s \"org-<org>\" role attribute, each naming the IAM subject it logs in as. A steward sees every one; a plain member sees only its own, since who else is on the org\'s network is not a member\'s to read, and a plain member\'s API key, which holds no identity, is refused.  A tenancy read over the full inventory, so like the mesh list it does NOT degrade: an unconfigured deployment answers 503.
      * @summary Returns the fabric identities the caller\'s org owns.
      * @param {*} [options] Override http request option.
@@ -1568,6 +2329,29 @@ export class NetworkApi extends BaseAPI {
     }
 
     /**
+     * Returns pending and settled Stake-for-SI epoch credit and Byzantine slash records from the immutable settlement outbox.  Regular callers see only their own validated organization\'s records (naming another org_id is refused 403). SuperAdmins see all organizations\' records and may optionally filter by org_id, status, or kind.
+     * @summary Returns pending and settled Stake-for-SI epoch credit and Byzantine slash records from the immutable settlement outbox.
+     * @param {NetworkApiGetNetworkSettlementsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NetworkApi
+     */
+    public getNetworkSettlements(requestParameters: NetworkApiGetNetworkSettlementsRequest = {}, options?: RawAxiosRequestConfig) {
+        return NetworkApiFp(this.configuration).getNetworkSettlements(requestParameters.orgId, requestParameters.status, requestParameters.kind, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the tunnel shares the caller\'s account currently has open — their org\'s, or in a held org their own — across every environment it has enabled. It is a READ and it degrades honestly: an unconfigured deployment, an org that has not provisioned yet, and an unreachable controller all answer an EMPTY list at 200 rather than an error, so the console never error-toasts on load.
+     * @summary Returns the tunnel shares the caller\'s account currently has open — their org\'s, or in a held org their own — across every environment it has enabled.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NetworkApi
+     */
+    public getNetworkShare(options?: RawAxiosRequestConfig) {
+        return NetworkApiFp(this.configuration).getNetworkShare(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Puts the caller on the org\'s overlay as its own IAM subject.  The identity is the one whose externalId is the caller\'s `sub`, admitted by the controller\'s \"iam\" auth policy: the caller logs in to the fabric with its own IAM access token, and nothing is enrolled. It is named by the subject unless a name is given, and carries the org\'s \"org-<org>\" role attribute plus any supplied roles — each scoped to the org, and a \"<service>-host\" role refused unless the org has published that service. Roles are a steward\'s to take: a plain member joins with the org role alone, and asking for more is 403 before the controller is written.  An API key is refused 403: the fabric admits an IAM access token, a person\'s or an application\'s, and a key has none to log in with.  IDEMPOTENT: a caller who already has an identity gets the same one back, with any of these roles it lacked added — which is how one person\'s identity comes to serve every org they act in.  A write, so it does not degrade: an unconfigured deployment answers 503.
      * @summary Puts the caller on the org\'s overlay as its own IAM subject.
      * @param {NetworkApiPostNetworkIdentitiesRequest} requestParameters Request parameters.
@@ -1592,6 +2376,30 @@ export class NetworkApi extends BaseAPI {
     }
 
     /**
+     * Records signed device heartbeats and evaluates 48h >99% availability qualification and UTC D+1 cohort lock status.  Requires a validated principal and enforces that the caller owns every referenced node\'s organization (or holds SuperAdmin authority). When a node completes a full 24h committed UTC epoch at >99% availability with verified work receipts, any newly earned epoch_credit settlement record is durably enqueued in the outbox.
+     * @summary Records signed device heartbeats and evaluates 48h >99% availability qualification and UTC D+1 cohort lock status.
+     * @param {NetworkApiPostNetworkNodesHeartbeatRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NetworkApi
+     */
+    public postNetworkNodesHeartbeat(requestParameters: NetworkApiPostNetworkNodesHeartbeatRequest, options?: RawAxiosRequestConfig) {
+        return NetworkApiFp(this.configuration).postNetworkNodesHeartbeat(requestParameters.networkCommunityHeartbeatBatchIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Registers or updates a contributor node on the Zen 8 Open Network pull-queue.  Requires a validated principal and binds Org to the caller\'s validated organization (unless SuperAdmin). Enforces share_scope == \"network\", a valid 32-byte unpadded base64url Ed25519 public key, and deterministic hardware tier classification across supported backends (metal, cuda, rocm, wgpu, ios-metal, cpu). Prevents cross-organization takeover of an already-registered device.
+     * @summary Registers or updates a contributor node on the Zen 8 Open Network pull-queue.
+     * @param {NetworkApiPostNetworkNodesRegisterRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NetworkApi
+     */
+    public postNetworkNodesRegister(requestParameters: NetworkApiPostNetworkNodesRegisterRequest, options?: RawAxiosRequestConfig) {
+        return NetworkApiFp(this.configuration).postNetworkNodesRegister(requestParameters.networkCommunityNodeRegisterIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Checks node online state and heartbeat freshness TTL for a published application, evicts offline or unhealthy replicas, automatically promotes replacement replicas on healthy eligible nodes in independent failure domains, and persists durable FailoverReceipts.  Requires organization admin authority (including audited /v1/iam/assume sessions per HIP-0527 §2).
      * @summary Checks node online state and heartbeat freshness TTL for a published application, evicts offline or unhealthy replicas, automatically promotes replacement replicas on healthy eligible nodes in independent failure domains, and persists durable FailoverReceipts.
      * @param {NetworkApiPostNetworkPublishByAppReconcileRequest} requestParameters Request parameters.
@@ -1613,6 +2421,64 @@ export class NetworkApi extends BaseAPI {
      */
     public postNetworkServices(requestParameters: NetworkApiPostNetworkServicesRequest, options?: RawAxiosRequestConfig) {
         return NetworkApiFp(this.configuration).postNetworkServices(requestParameters.networkServiceIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Provisions the caller\'s tunnel account — their org\'s, or in a held org, where every self-serve signup lands, their own — and returns the credential the `hanzo share` CLI needs to run a tunnel. It is idempotent: the account is keyed deterministically off the VALIDATED org and, in a held org, the caller\'s attested subject, so a repeat call hands back the same account rather than creating a second one, and a caller can only ever provision their OWN. 503 when the deployment has no share controller configured; 503 when that controller is unreachable.
+     * @summary Provisions the caller\'s tunnel account — their org\'s, or in a held org, where every self-serve signup lands, their own — and returns the credential the `hanzo share` CLI needs to run a tunnel.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NetworkApi
+     */
+    public postNetworkShareEnable(options?: RawAxiosRequestConfig) {
+        return NetworkApiFp(this.configuration).postNetworkShareEnable(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Replaces the credential of a tunnel account and ends every environment enabled with it, shares and all, so a credential handed out before — to a member who has left, or to anyone who read it — opens nothing from now on. The account is kept: enable hands its holder the new credential.  In a customer\'s org the account is the org\'s, which its members share, and an admin of the org or a SuperAdmin rotates it. In a held org each person\'s account is their own, and they rotate it — every account they hold, the one an API key of theirs was handed before included, so none stays live. An admin of the org or a SuperAdmin then rotates the org\'s own account, which no call there hands out, whether or not they hold an account of their own; when that one cannot be rotated, `pending` says so and their own are rotated still.  An account never provisioned has nothing to rotate and counts 0. 503 when the deployment has no share controller configured; 503 when that controller is unreachable, or holds the caller\'s account under a credential this deployment does not derive — out of a rotation\'s reach, so it is refused rather than reported done.
+     * @summary Replaces the credential of a tunnel account and ends every environment enabled with it, shares and all, so a credential handed out before — to a member who has left, or to anyone who read it — opens nothing from now on.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NetworkApi
+     */
+    public postNetworkShareRotate(options?: RawAxiosRequestConfig) {
+        return NetworkApiFp(this.configuration).postNetworkShareRotate(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Adds a sandboxed typed compute task to the Zen 8 Open Network pull-queue.  SuperAdmin only: non-SuperAdmin callers are refused 403. Fail-closed rejects arbitrary shell/exec/command workloads and blind_holdout tasks, permitting only the five typed workload classes (inference_shard, verifier_eval, lora_step, data_synthesis, hmem_embed).
+     * @summary Adds a sandboxed typed compute task to the Zen 8 Open Network pull-queue.
+     * @param {NetworkApiPostNetworkTasksEnqueueRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NetworkApi
+     */
+    public postNetworkTasksEnqueue(requestParameters: NetworkApiPostNetworkTasksEnqueueRequest, options?: RawAxiosRequestConfig) {
+        return NetworkApiFp(this.configuration).postNetworkTasksEnqueue(requestParameters.networkCommunityTaskEnqueueIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Leases the highest-priority pending typed task matching the contributor device\'s tier and backend.  Requires a validated principal owning the node\'s organization (or SuperAdmin). Enforces share_scope == \"network\", Stage-1 24h >99% availability, strict UTC D+1 cohort lock (no mid-epoch pop-on), and hardware tier/memory/model caps (never assigning 35B tasks to Tier 0 Edge devices).
+     * @summary Leases the highest-priority pending typed task matching the contributor device\'s tier and backend.
+     * @param {NetworkApiPostNetworkTasksLeaseRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NetworkApi
+     */
+    public postNetworkTasksLease(requestParameters: NetworkApiPostNetworkTasksLeaseRequest, options?: RawAxiosRequestConfig) {
+        return NetworkApiFp(this.configuration).postNetworkTasksLease(requestParameters.networkCommunityTaskLeaseIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Verifies an Ed25519-signed hanzo-community-receipt/1 work receipt against the active lease, anti-replay nonce, and norm/cosine bounds.  Requires a validated principal owning the node\'s organization (or SuperAdmin). On a valid submission after 48h >99% availability, unlocks \"zen8-beta\" and durably enqueues an immutable epoch_credit settlement record carrying the Stake-for-SI credit and multiplier. On any Byzantine fault (forged signature, replay fraud, norm/cosine outlier, norm spoofing, or low verifier pass rate), marks the node slashed, revokes \"zen8-beta\", and durably enqueues a 10-25% slash settlement record.
+     * @summary Verifies an Ed25519-signed hanzo-community-receipt/1 work receipt against the active lease, anti-replay nonce, and norm/cosine bounds.
+     * @param {NetworkApiPostNetworkTasksSubmitRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NetworkApi
+     */
+    public postNetworkTasksSubmit(requestParameters: NetworkApiPostNetworkTasksSubmitRequest, options?: RawAxiosRequestConfig) {
+        return NetworkApiFp(this.configuration).postNetworkTasksSubmit(requestParameters.networkCommunityTaskSubmitIn, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

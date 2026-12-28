@@ -116,6 +116,10 @@ import type { ProviderGithubUserDisconnectOut } from '../models';
 // @ts-ignore
 import type { ProviderGithubUserOut } from '../models';
 // @ts-ignore
+import type { ProviderGitlabCreateProjectOut } from '../models';
+// @ts-ignore
+import type { ProviderGitlabCreateProjectReq } from '../models';
+// @ts-ignore
 import type { ProviderGitlabProjectsOut } from '../models';
 // @ts-ignore
 import type { ProviderGoogleCalendarCreateEventIn } from '../models';
@@ -177,6 +181,10 @@ import type { ProviderLinearCommentIn } from '../models';
 import type { ProviderLinearCommentOut } from '../models';
 // @ts-ignore
 import type { ProviderListOut } from '../models';
+// @ts-ignore
+import type { ProviderMirrorSetupOut } from '../models';
+// @ts-ignore
+import type { ProviderMirrorSetupReq } from '../models';
 // @ts-ignore
 import type { ProviderProviderView } from '../models';
 // @ts-ignore
@@ -2779,7 +2787,7 @@ export const ProviderApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Receives the forge\'s workflow_job delivery. The signature over the raw body is checked against the secret at KMS forge.WebhookRef before anything is decoded; a queued job becomes one ephemeral runner Job on the cluster, minted a registration token for exactly that job. A job of a pull request, of any action, also writes what its commit\'s runs say to GitHub as the commit status hanzo/ci. Every other action is answered 200 and ignored.
+         * Receives the forge\'s workflow_job delivery. The signature over the raw body is checked against the secret at KMS forge.WebhookRef before anything is decoded; a queued job becomes one ephemeral runner Job on the cluster, started for exactly that job: its runner takes that job and no other, under its org\'s own runner credential, which only the pod\'s broker holds. A job of a pull request, of any action, also writes what its commit\'s runs say to GitHub as the commit status hanzo/ci. Every other action is answered 200 and ignored.
          * @summary Forge workflow_job webhook
          * @param {ForgeJob} [forgeJob] 
          * @param {*} [options] Override http request option.
@@ -3399,6 +3407,46 @@ export const ProviderApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
+         * Creates a project on GitLab under the org\'s connected GitLab personal namespace (when group is omitted) or under a GitLab group (when group is set).  The credential is read from the org\'s KMS-custodied GitLab OAuth token (/v1/provider/gitlab/connect) and is never echoed in responses or logs. If a project with the same path already exists in the target namespace (HTTP 400 \"has already been taken\"), the existing project is fetched and returned idempotently with existing:true. When link_repo is set, the project\'s HTTPS clone URL is registered as an outbound mirror target on that Hanzo Git repository; when sync_webhook is true (or link_repo is set with a configured webhook/sync secret), a GitLab webhook for push, tag_push, issues, merge_requests, note, and pipeline events to https://api.hanzo.ai/v1/provider/gitlab/webhook is ensured idempotently.
+         * @summary Creates a project on GitLab under the org\'s connected GitLab personal namespace (when group is omitted) or under a GitLab group (when group is set).
+         * @param {ProviderGitlabCreateProjectReq} providerGitlabCreateProjectReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGitlabProjects: async (providerGitlabCreateProjectReq: ProviderGitlabCreateProjectReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'providerGitlabCreateProjectReq' is not null or undefined
+            assertParamExists('postProviderGitlabProjects', 'providerGitlabCreateProjectReq', providerGitlabCreateProjectReq)
+            const localVarPath = `/v1/provider/gitlab/projects`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(providerGitlabCreateProjectReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * The address GitLab delivers Merge Request, Issue, Note, and Push hooks to. Each verified delivery is handed to the automations engine as a verified `gitlab` trigger (skipping bot actors to prevent automation loops), enabling unified tri-forge (Factory, GitHub, GitLab) triage into Hanzo Inbox.  Authentication is the secret token GitLab echoes in `X-Gitlab-Token`, verified fail-closed in constant time against the organization\'s KMS secret (with `GITLAB_WEBHOOK_SECRET` fallback for group/system hooks). Missing or invalid tokens are refused with 401; unknown organizations and unsupported event kinds answer a benign 200 so GitLab does not retry-storm.  The caller here is the PLATFORM, not a Hanzo tenant, so there is no bearer and no principal. The signature check IS the authentication, and it fails closed. The tenant is never read from the payload either: it is resolved from the verified platform identifier through the connection map, so an event from a workspace nobody connected does nothing. Refusals are written with their own status rather than being flattened to a 500, so a rejected signature reads as 401 and a malformed body as 400.
          * @summary GitLab webhook
          * @param {*} [options] Override http request option.
@@ -3938,6 +3986,46 @@ export const ProviderApiAxiosParamCreator = function (configuration?: Configurat
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Creates (or idempotently resolves) and links GitHub and/or GitLab outbound mirrors for a Hanzo Factory repository in one call.  At least one of github.enabled or gitlab.enabled must be true. Each enabled provider is invoked independently with link_repo set to the Factory repository, and per-provider outcomes are returned so partial success (for example GitHub created and linked while GitLab requires OAuth connect) is clearly reported without losing the successful mirror.
+         * @summary Creates (or idempotently resolves) and links GitHub and/or GitLab outbound mirrors for a Hanzo Factory repository in one call.
+         * @param {ProviderMirrorSetupReq} providerMirrorSetupReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderMirrorsSetup: async (providerMirrorSetupReq: ProviderMirrorSetupReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'providerMirrorSetupReq' is not null or undefined
+            assertParamExists('postProviderMirrorsSetup', 'providerMirrorSetupReq', providerMirrorSetupReq)
+            const localVarPath = `/v1/provider/mirrors/setup`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(providerMirrorSetupReq, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -5317,7 +5405,7 @@ export const ProviderApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Receives the forge\'s workflow_job delivery. The signature over the raw body is checked against the secret at KMS forge.WebhookRef before anything is decoded; a queued job becomes one ephemeral runner Job on the cluster, minted a registration token for exactly that job. A job of a pull request, of any action, also writes what its commit\'s runs say to GitHub as the commit status hanzo/ci. Every other action is answered 200 and ignored.
+         * Receives the forge\'s workflow_job delivery. The signature over the raw body is checked against the secret at KMS forge.WebhookRef before anything is decoded; a queued job becomes one ephemeral runner Job on the cluster, started for exactly that job: its runner takes that job and no other, under its org\'s own runner credential, which only the pod\'s broker holds. A job of a pull request, of any action, also writes what its commit\'s runs say to GitHub as the commit status hanzo/ci. Every other action is answered 200 and ignored.
          * @summary Forge workflow_job webhook
          * @param {ForgeJob} [forgeJob] 
          * @param {*} [options] Override http request option.
@@ -5519,6 +5607,19 @@ export const ProviderApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Creates a project on GitLab under the org\'s connected GitLab personal namespace (when group is omitted) or under a GitLab group (when group is set).  The credential is read from the org\'s KMS-custodied GitLab OAuth token (/v1/provider/gitlab/connect) and is never echoed in responses or logs. If a project with the same path already exists in the target namespace (HTTP 400 \"has already been taken\"), the existing project is fetched and returned idempotently with existing:true. When link_repo is set, the project\'s HTTPS clone URL is registered as an outbound mirror target on that Hanzo Git repository; when sync_webhook is true (or link_repo is set with a configured webhook/sync secret), a GitLab webhook for push, tag_push, issues, merge_requests, note, and pipeline events to https://api.hanzo.ai/v1/provider/gitlab/webhook is ensured idempotently.
+         * @summary Creates a project on GitLab under the org\'s connected GitLab personal namespace (when group is omitted) or under a GitLab group (when group is set).
+         * @param {ProviderGitlabCreateProjectReq} providerGitlabCreateProjectReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderGitlabProjects(providerGitlabCreateProjectReq: ProviderGitlabCreateProjectReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderGitlabCreateProjectOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderGitlabProjects(providerGitlabCreateProjectReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderGitlabProjects']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * The address GitLab delivers Merge Request, Issue, Note, and Push hooks to. Each verified delivery is handed to the automations engine as a verified `gitlab` trigger (skipping bot actors to prevent automation loops), enabling unified tri-forge (Factory, GitHub, GitLab) triage into Hanzo Inbox.  Authentication is the secret token GitLab echoes in `X-Gitlab-Token`, verified fail-closed in constant time against the organization\'s KMS secret (with `GITLAB_WEBHOOK_SECRET` fallback for group/system hooks). Missing or invalid tokens are refused with 401; unknown organizations and unsupported event kinds answer a benign 200 so GitLab does not retry-storm.  The caller here is the PLATFORM, not a Hanzo tenant, so there is no bearer and no principal. The signature check IS the authentication, and it fails closed. The tenant is never read from the payload either: it is resolved from the verified platform identifier through the connection map, so an event from a workspace nobody connected does nothing. Refusals are written with their own status rather than being flattened to a 500, so a rejected signature reads as 401 and a malformed body as 400.
          * @summary GitLab webhook
          * @param {*} [options] Override http request option.
@@ -5696,6 +5797,19 @@ export const ProviderApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderLinearWebhook(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderLinearWebhook']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Creates (or idempotently resolves) and links GitHub and/or GitLab outbound mirrors for a Hanzo Factory repository in one call.  At least one of github.enabled or gitlab.enabled must be true. Each enabled provider is invoked independently with link_repo set to the Factory repository, and per-provider outcomes are returned so partial success (for example GitHub created and linked while GitLab requires OAuth connect) is clearly reported without losing the successful mirror.
+         * @summary Creates (or idempotently resolves) and links GitHub and/or GitLab outbound mirrors for a Hanzo Factory repository in one call.
+         * @param {ProviderMirrorSetupReq} providerMirrorSetupReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderMirrorsSetup(providerMirrorSetupReq: ProviderMirrorSetupReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderMirrorSetupOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderMirrorsSetup(providerMirrorSetupReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderMirrorsSetup']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -6488,7 +6602,7 @@ export const ProviderApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.postProviderDiscordInteractions(options).then((request) => request(axios, basePath));
         },
         /**
-         * Receives the forge\'s workflow_job delivery. The signature over the raw body is checked against the secret at KMS forge.WebhookRef before anything is decoded; a queued job becomes one ephemeral runner Job on the cluster, minted a registration token for exactly that job. A job of a pull request, of any action, also writes what its commit\'s runs say to GitHub as the commit status hanzo/ci. Every other action is answered 200 and ignored.
+         * Receives the forge\'s workflow_job delivery. The signature over the raw body is checked against the secret at KMS forge.WebhookRef before anything is decoded; a queued job becomes one ephemeral runner Job on the cluster, started for exactly that job: its runner takes that job and no other, under its org\'s own runner credential, which only the pod\'s broker holds. A job of a pull request, of any action, also writes what its commit\'s runs say to GitHub as the commit status hanzo/ci. Every other action is answered 200 and ignored.
          * @summary Forge workflow_job webhook
          * @param {ProviderApiPostProviderForgeWebhookRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -6636,6 +6750,16 @@ export const ProviderApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.postProviderGithubWebhook(options).then((request) => request(axios, basePath));
         },
         /**
+         * Creates a project on GitLab under the org\'s connected GitLab personal namespace (when group is omitted) or under a GitLab group (when group is set).  The credential is read from the org\'s KMS-custodied GitLab OAuth token (/v1/provider/gitlab/connect) and is never echoed in responses or logs. If a project with the same path already exists in the target namespace (HTTP 400 \"has already been taken\"), the existing project is fetched and returned idempotently with existing:true. When link_repo is set, the project\'s HTTPS clone URL is registered as an outbound mirror target on that Hanzo Git repository; when sync_webhook is true (or link_repo is set with a configured webhook/sync secret), a GitLab webhook for push, tag_push, issues, merge_requests, note, and pipeline events to https://api.hanzo.ai/v1/provider/gitlab/webhook is ensured idempotently.
+         * @summary Creates a project on GitLab under the org\'s connected GitLab personal namespace (when group is omitted) or under a GitLab group (when group is set).
+         * @param {ProviderApiPostProviderGitlabProjectsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGitlabProjects(requestParameters: ProviderApiPostProviderGitlabProjectsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGitlabCreateProjectOut> {
+            return localVarFp.postProviderGitlabProjects(requestParameters.providerGitlabCreateProjectReq, options).then((request) => request(axios, basePath));
+        },
+        /**
          * The address GitLab delivers Merge Request, Issue, Note, and Push hooks to. Each verified delivery is handed to the automations engine as a verified `gitlab` trigger (skipping bot actors to prevent automation loops), enabling unified tri-forge (Factory, GitHub, GitLab) triage into Hanzo Inbox.  Authentication is the secret token GitLab echoes in `X-Gitlab-Token`, verified fail-closed in constant time against the organization\'s KMS secret (with `GITLAB_WEBHOOK_SECRET` fallback for group/system hooks). Missing or invalid tokens are refused with 401; unknown organizations and unsupported event kinds answer a benign 200 so GitLab does not retry-storm.  The caller here is the PLATFORM, not a Hanzo tenant, so there is no bearer and no principal. The signature check IS the authentication, and it fails closed. The tenant is never read from the payload either: it is resolved from the verified platform identifier through the connection map, so an event from a workspace nobody connected does nothing. Refusals are written with their own status rather than being flattened to a 500, so a rejected signature reads as 401 and a malformed body as 400.
          * @summary GitLab webhook
          * @param {*} [options] Override http request option.
@@ -6771,6 +6895,16 @@ export const ProviderApiFactory = function (configuration?: Configuration, baseP
          */
         postProviderLinearWebhook(options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.postProviderLinearWebhook(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Creates (or idempotently resolves) and links GitHub and/or GitLab outbound mirrors for a Hanzo Factory repository in one call.  At least one of github.enabled or gitlab.enabled must be true. Each enabled provider is invoked independently with link_repo set to the Factory repository, and per-provider outcomes are returned so partial success (for example GitHub created and linked while GitLab requires OAuth connect) is clearly reported without losing the successful mirror.
+         * @summary Creates (or idempotently resolves) and links GitHub and/or GitLab outbound mirrors for a Hanzo Factory repository in one call.
+         * @param {ProviderApiPostProviderMirrorsSetupRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderMirrorsSetup(requestParameters: ProviderApiPostProviderMirrorsSetupRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderMirrorSetupOut> {
+            return localVarFp.postProviderMirrorsSetup(requestParameters.providerMirrorSetupReq, options).then((request) => request(axios, basePath));
         },
         /**
          * OpenRouter\'s spend is invisible to every Hanzo money lens because those lenses read hanzo.cloud_usage and OpenRouter meters keys of its own. Point a Broadcast destination (Settings ▸ Observability ▸ Webhook) at this endpoint and each generation span becomes ONE row in that same ledger with provider `openrouter`, so one query answers what we spend everywhere. Enable the Cost and Identity field categories: cost is the money and identity carries `openrouter.api_key_name`, which is what says WHICH key spent it — it lands in `account` as openrouter/<key name>.  AUTHENTICATION IS A HANZO KEY. Broadcast signs nothing; its only authentication is the destination\'s Headers map, so send a key as `Authorization: Bearer pk-…` and it is admitted exactly as /v1/event admits a beacon\'s: a project key resolves through the project that minted it, an IAM-issued key through IAM. That key names the org every row is filed under; it can write and cannot read. No key, or a key that names no org, is 401 and nothing is stored.  The body is OTLP/JSON — `{resourceSpans:[{scopeSpans:[{spans:[…]}]}]}` — exactly as OpenTelemetry defines it; the model, tokens and cost are read from each span\'s `gen_ai.*` attributes and the key name from `openrouter.api_key_name`. The answer is `{stored, dropped}`: how many generations became rows, and how many spans named no model. Those are OpenRouter\'s trace and span parents — they carry no cost to meter. An empty payload stores nothing and answers 200, which is what makes Test Connection pass. A warehouse that cannot take the rows answers 503 so the delivery shows red and can be replayed: a row is keyed by its span id, so a redelivery collapses rather than double-counting.
@@ -8008,6 +8142,20 @@ export interface ProviderApiPostProviderGithubUserConnectRequest {
 }
 
 /**
+ * Request parameters for postProviderGitlabProjects operation in ProviderApi.
+ * @export
+ * @interface ProviderApiPostProviderGitlabProjectsRequest
+ */
+export interface ProviderApiPostProviderGitlabProjectsRequest {
+    /**
+     * 
+     * @type {ProviderGitlabCreateProjectReq}
+     * @memberof ProviderApiPostProviderGitlabProjects
+     */
+    readonly providerGitlabCreateProjectReq: ProviderGitlabCreateProjectReq
+}
+
+/**
  * Request parameters for postProviderGoogleCalendarEvents operation in ProviderApi.
  * @export
  * @interface ProviderApiPostProviderGoogleCalendarEventsRequest
@@ -8166,6 +8314,20 @@ export interface ProviderApiPostProviderLinearIssuesBackfillRequest {
      * @memberof ProviderApiPostProviderLinearIssuesBackfill
      */
     readonly providerLinearBackfillIn: ProviderLinearBackfillIn
+}
+
+/**
+ * Request parameters for postProviderMirrorsSetup operation in ProviderApi.
+ * @export
+ * @interface ProviderApiPostProviderMirrorsSetupRequest
+ */
+export interface ProviderApiPostProviderMirrorsSetupRequest {
+    /**
+     * 
+     * @type {ProviderMirrorSetupReq}
+     * @memberof ProviderApiPostProviderMirrorsSetup
+     */
+    readonly providerMirrorSetupReq: ProviderMirrorSetupReq
 }
 
 /**
@@ -9010,7 +9172,7 @@ export class ProviderApi extends BaseAPI {
     }
 
     /**
-     * Receives the forge\'s workflow_job delivery. The signature over the raw body is checked against the secret at KMS forge.WebhookRef before anything is decoded; a queued job becomes one ephemeral runner Job on the cluster, minted a registration token for exactly that job. A job of a pull request, of any action, also writes what its commit\'s runs say to GitHub as the commit status hanzo/ci. Every other action is answered 200 and ignored.
+     * Receives the forge\'s workflow_job delivery. The signature over the raw body is checked against the secret at KMS forge.WebhookRef before anything is decoded; a queued job becomes one ephemeral runner Job on the cluster, started for exactly that job: its runner takes that job and no other, under its org\'s own runner credential, which only the pod\'s broker holds. A job of a pull request, of any action, also writes what its commit\'s runs say to GitHub as the commit status hanzo/ci. Every other action is answered 200 and ignored.
      * @summary Forge workflow_job webhook
      * @param {ProviderApiPostProviderForgeWebhookRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -9188,6 +9350,18 @@ export class ProviderApi extends BaseAPI {
     }
 
     /**
+     * Creates a project on GitLab under the org\'s connected GitLab personal namespace (when group is omitted) or under a GitLab group (when group is set).  The credential is read from the org\'s KMS-custodied GitLab OAuth token (/v1/provider/gitlab/connect) and is never echoed in responses or logs. If a project with the same path already exists in the target namespace (HTTP 400 \"has already been taken\"), the existing project is fetched and returned idempotently with existing:true. When link_repo is set, the project\'s HTTPS clone URL is registered as an outbound mirror target on that Hanzo Git repository; when sync_webhook is true (or link_repo is set with a configured webhook/sync secret), a GitLab webhook for push, tag_push, issues, merge_requests, note, and pipeline events to https://api.hanzo.ai/v1/provider/gitlab/webhook is ensured idempotently.
+     * @summary Creates a project on GitLab under the org\'s connected GitLab personal namespace (when group is omitted) or under a GitLab group (when group is set).
+     * @param {ProviderApiPostProviderGitlabProjectsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderGitlabProjects(requestParameters: ProviderApiPostProviderGitlabProjectsRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderGitlabProjects(requestParameters.providerGitlabCreateProjectReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * The address GitLab delivers Merge Request, Issue, Note, and Push hooks to. Each verified delivery is handed to the automations engine as a verified `gitlab` trigger (skipping bot actors to prevent automation loops), enabling unified tri-forge (Factory, GitHub, GitLab) triage into Hanzo Inbox.  Authentication is the secret token GitLab echoes in `X-Gitlab-Token`, verified fail-closed in constant time against the organization\'s KMS secret (with `GITLAB_WEBHOOK_SECRET` fallback for group/system hooks). Missing or invalid tokens are refused with 401; unknown organizations and unsupported event kinds answer a benign 200 so GitLab does not retry-storm.  The caller here is the PLATFORM, not a Hanzo tenant, so there is no bearer and no principal. The signature check IS the authentication, and it fails closed. The tenant is never read from the payload either: it is resolved from the verified platform identifier through the connection map, so an event from a workspace nobody connected does nothing. Refusals are written with their own status rather than being flattened to a 500, so a rejected signature reads as 401 and a malformed body as 400.
      * @summary GitLab webhook
      * @param {*} [options] Override http request option.
@@ -9350,6 +9524,18 @@ export class ProviderApi extends BaseAPI {
      */
     public postProviderLinearWebhook(options?: RawAxiosRequestConfig) {
         return ProviderApiFp(this.configuration).postProviderLinearWebhook(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creates (or idempotently resolves) and links GitHub and/or GitLab outbound mirrors for a Hanzo Factory repository in one call.  At least one of github.enabled or gitlab.enabled must be true. Each enabled provider is invoked independently with link_repo set to the Factory repository, and per-provider outcomes are returned so partial success (for example GitHub created and linked while GitLab requires OAuth connect) is clearly reported without losing the successful mirror.
+     * @summary Creates (or idempotently resolves) and links GitHub and/or GitLab outbound mirrors for a Hanzo Factory repository in one call.
+     * @param {ProviderApiPostProviderMirrorsSetupRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderMirrorsSetup(requestParameters: ProviderApiPostProviderMirrorsSetupRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderMirrorsSetup(requestParameters.providerMirrorSetupReq, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

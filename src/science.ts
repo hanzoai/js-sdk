@@ -57,8 +57,14 @@ export interface Run {
   machine_name?: string;
   asked_by?: string;
   waiting?: string;
+  target?: string;
   command?: string;
   required_backend?: string;
+  memory_gb?: number;
+  timeout_seconds?: number;
+  artifact_paths?: string[];
+  candidate_id?: string;
+  mode?: string;
   repo?: string;
   ref?: string;
   study_id?: string;
@@ -88,6 +94,8 @@ export interface Machine {
   online: boolean;
   last_seen?: string;
   memory_gb?: number;
+  /** Why a run queued for it would not start. */
+  waiting?: string;
   /** Ids of the runs it is executing. */
   runs: string[];
 }

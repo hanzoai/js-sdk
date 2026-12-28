@@ -82,6 +82,8 @@ import type { GitRepoView } from '../models';
 // @ts-ignore
 import type { GitRunLogs } from '../models';
 // @ts-ignore
+import type { GitRunRef } from '../models';
+// @ts-ignore
 import type { GitRunStart } from '../models';
 // @ts-ignore
 import type { GitRunnerList } from '../models';
@@ -136,8 +138,8 @@ import type { RunnerTaskOut } from '../models';
 export const GitApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * Removes a key; a push or fetch with it fails from the next connection. Answers 204. The person who registered it or an org admin may remove it; any other caller, and an id that is not this org\'s, is not found.
-         * @summary Removes a key; a push or fetch with it fails from the next connection.
+         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
+         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
          * @param {string} id ID is the key\&#39;s identifier, from the :id path segment.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -357,10 +359,6 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
             if (org !== undefined) {
                 localVarQueryParameter['org'] = org;
             }
@@ -477,8 +475,8 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Reads the keys the caller may see: their own, or every key of the org for an org admin. `repo` narrows to one repository\'s deploy keys.
-         * @summary Reads the keys the caller may see: their own, or every key of the org for an org admin.
+         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
+         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
          * @param {string} [repo] Repo narrows to one repository\&#39;s deploy keys.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1591,8 +1589,8 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Registers an SSH public key: the caller\'s own, or — with `repo` — a deploy key for one repository. Answers 201. A key already registered anywhere is a 409, and a repository outside the caller\'s scope is not found. Deploy keys are an admin\'s to register; a user key authenticates its owner into this org only.
-         * @summary Registers an SSH public key: the caller\'s own, or — with `repo` — a deploy key for one repository.
+         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
+         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
          * @param {GitKeyIn} gitKeyIn 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1875,7 +1873,7 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Records that a repository\'s history lives on another host, making the repository first when the org has none of that name. Nothing is copied: a read is served from a cache filled from the host, as the host lets the caller read, and a push goes to the host. A repository whose history is HERE is refused (409): a link would hide what only this store holds.
+         * Records that a repository\'s history lives on another host, making the repository first when the org has none of that name. Nothing is copied: a read is served from a cache filled from the host, as the host lets the caller read, and a push goes to the host. A repository whose history is HERE is refused (409): a link would hide what only this store holds. It takes an org admin (403), as /link and /home do.
          * @summary Records that a repository\'s history lives on another host, making the repository first when the org has none of that name.
          * @param {string} name Name is the repository, from the :name path segment. It is made when the org has none of that name.
          * @param {GitLinkReq} gitLinkReq 
@@ -2170,6 +2168,94 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(gitRunStart, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Stops a run of a forge repository that has not finished.  The forge\'s own ACL decides: it is the caller\'s write access to the repository, acting as the caller, that stops it. A run that already finished is 409.
+         * @summary Stops a run of a forge repository that has not finished.
+         * @param {string} id ID is the run to read, from the :id path segment.
+         * @param {GitRunRef} gitRunRef 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postGitRunsByIdCancel: async (id: string, gitRunRef: GitRunRef, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postGitRunsByIdCancel', 'id', id)
+            // verify required parameter 'gitRunRef' is not null or undefined
+            assertParamExists('postGitRunsByIdCancel', 'gitRunRef', gitRunRef)
+            const localVarPath = `/v1/git/runs/{id}/cancel`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(gitRunRef, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Starts a finished run of a forge repository again.  The same ACL as cancel: the caller\'s write access to the repository. A run still going is 409.
+         * @summary Starts a finished run of a forge repository again.
+         * @param {string} id ID is the run to read, from the :id path segment.
+         * @param {GitRunRef} gitRunRef 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postGitRunsByIdRerun: async (id: string, gitRunRef: GitRunRef, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postGitRunsByIdRerun', 'id', id)
+            // verify required parameter 'gitRunRef' is not null or undefined
+            assertParamExists('postGitRunsByIdRerun', 'gitRunRef', gitRunRef)
+            const localVarPath = `/v1/git/runs/{id}/rerun`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(gitRunRef, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -2487,8 +2573,8 @@ export const GitApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = GitApiAxiosParamCreator(configuration)
     return {
         /**
-         * Removes a key; a push or fetch with it fails from the next connection. Answers 204. The person who registered it or an org admin may remove it; any other caller, and an id that is not this org\'s, is not found.
-         * @summary Removes a key; a push or fetch with it fails from the next connection.
+         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
+         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
          * @param {string} id ID is the key\&#39;s identifier, from the :id path segment.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2599,8 +2685,8 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Reads the keys the caller may see: their own, or every key of the org for an org admin. `repo` narrows to one repository\'s deploy keys.
-         * @summary Reads the keys the caller may see: their own, or every key of the org for an org admin.
+         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
+         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
          * @param {string} [repo] Repo narrows to one repository\&#39;s deploy keys.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2963,8 +3049,8 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Registers an SSH public key: the caller\'s own, or — with `repo` — a deploy key for one repository. Answers 201. A key already registered anywhere is a 409, and a repository outside the caller\'s scope is not found. Deploy keys are an admin\'s to register; a user key authenticates its owner into this org only.
-         * @summary Registers an SSH public key: the caller\'s own, or — with `repo` — a deploy key for one repository.
+         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
+         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
          * @param {GitKeyIn} gitKeyIn 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3056,7 +3142,7 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Records that a repository\'s history lives on another host, making the repository first when the org has none of that name. Nothing is copied: a read is served from a cache filled from the host, as the host lets the caller read, and a push goes to the host. A repository whose history is HERE is refused (409): a link would hide what only this store holds.
+         * Records that a repository\'s history lives on another host, making the repository first when the org has none of that name. Nothing is copied: a read is served from a cache filled from the host, as the host lets the caller read, and a push goes to the host. A repository whose history is HERE is refused (409): a link would hide what only this store holds. It takes an org admin (403), as /link and /home do.
          * @summary Records that a repository\'s history lives on another host, making the repository first when the org has none of that name.
          * @param {string} name Name is the repository, from the :name path segment. It is made when the org has none of that name.
          * @param {GitLinkReq} gitLinkReq 
@@ -3150,6 +3236,34 @@ export const GitApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postGitRuns(gitRunStart, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['GitApi.postGitRuns']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Stops a run of a forge repository that has not finished.  The forge\'s own ACL decides: it is the caller\'s write access to the repository, acting as the caller, that stops it. A run that already finished is 409.
+         * @summary Stops a run of a forge repository that has not finished.
+         * @param {string} id ID is the run to read, from the :id path segment.
+         * @param {GitRunRef} gitRunRef 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postGitRunsByIdCancel(id: string, gitRunRef: GitRunRef, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GitWorkflowRun>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postGitRunsByIdCancel(id, gitRunRef, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GitApi.postGitRunsByIdCancel']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Starts a finished run of a forge repository again.  The same ACL as cancel: the caller\'s write access to the repository. A run still going is 409.
+         * @summary Starts a finished run of a forge repository again.
+         * @param {string} id ID is the run to read, from the :id path segment.
+         * @param {GitRunRef} gitRunRef 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postGitRunsByIdRerun(id: string, gitRunRef: GitRunRef, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GitWorkflowRun>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postGitRunsByIdRerun(id, gitRunRef, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GitApi.postGitRunsByIdRerun']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -3260,8 +3374,8 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
     const localVarFp = GitApiFp(configuration)
     return {
         /**
-         * Removes a key; a push or fetch with it fails from the next connection. Answers 204. The person who registered it or an org admin may remove it; any other caller, and an id that is not this org\'s, is not found.
-         * @summary Removes a key; a push or fetch with it fails from the next connection.
+         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
+         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
          * @param {GitApiDeleteGitKeysByIdRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3340,8 +3454,8 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.getGitByOrgByRepoInfoRefs(requestParameters.org, requestParameters.repo, options).then((request) => request(axios, basePath));
         },
         /**
-         * Reads the keys the caller may see: their own, or every key of the org for an org admin. `repo` narrows to one repository\'s deploy keys.
-         * @summary Reads the keys the caller may see: their own, or every key of the org for an org admin.
+         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
+         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
          * @param {GitApiGetGitKeysRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3596,8 +3710,8 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postGitByOrgByRepoGitUploadPack(requestParameters.org, requestParameters.repo, requestParameters.body, options).then((request) => request(axios, basePath));
         },
         /**
-         * Registers an SSH public key: the caller\'s own, or — with `repo` — a deploy key for one repository. Answers 201. A key already registered anywhere is a 409, and a repository outside the caller\'s scope is not found. Deploy keys are an admin\'s to register; a user key authenticates its owner into this org only.
-         * @summary Registers an SSH public key: the caller\'s own, or — with `repo` — a deploy key for one repository.
+         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
+         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
          * @param {GitApiPostGitKeysRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3666,7 +3780,7 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postGitReposByNameHome(requestParameters.name, options).then((request) => request(axios, basePath));
         },
         /**
-         * Records that a repository\'s history lives on another host, making the repository first when the org has none of that name. Nothing is copied: a read is served from a cache filled from the host, as the host lets the caller read, and a push goes to the host. A repository whose history is HERE is refused (409): a link would hide what only this store holds.
+         * Records that a repository\'s history lives on another host, making the repository first when the org has none of that name. Nothing is copied: a read is served from a cache filled from the host, as the host lets the caller read, and a push goes to the host. A repository whose history is HERE is refused (409): a link would hide what only this store holds. It takes an org admin (403), as /link and /home do.
          * @summary Records that a repository\'s history lives on another host, making the repository first when the org has none of that name.
          * @param {GitApiPostGitReposByNameLinkRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -3734,6 +3848,26 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
          */
         postGitRuns(requestParameters: GitApiPostGitRunsRequest, options?: RawAxiosRequestConfig): AxiosPromise<GitWorkflowRuns> {
             return localVarFp.postGitRuns(requestParameters.gitRunStart, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Stops a run of a forge repository that has not finished.  The forge\'s own ACL decides: it is the caller\'s write access to the repository, acting as the caller, that stops it. A run that already finished is 409.
+         * @summary Stops a run of a forge repository that has not finished.
+         * @param {GitApiPostGitRunsByIdCancelRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postGitRunsByIdCancel(requestParameters: GitApiPostGitRunsByIdCancelRequest, options?: RawAxiosRequestConfig): AxiosPromise<GitWorkflowRun> {
+            return localVarFp.postGitRunsByIdCancel(requestParameters.id, requestParameters.gitRunRef, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Starts a finished run of a forge repository again.  The same ACL as cancel: the caller\'s write access to the repository. A run still going is 409.
+         * @summary Starts a finished run of a forge repository again.
+         * @param {GitApiPostGitRunsByIdRerunRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postGitRunsByIdRerun(requestParameters: GitApiPostGitRunsByIdRerunRequest, options?: RawAxiosRequestConfig): AxiosPromise<GitWorkflowRun> {
+            return localVarFp.postGitRunsByIdRerun(requestParameters.id, requestParameters.gitRunRef, options).then((request) => request(axios, basePath));
         },
         /**
          * GONE (410). Push-to-deploy is not triggered by an inbound webhook. A push into this host\'s own git server fires the builder in-process, and a repository whose canonical home is GitHub is delivered by the Hanzo Platform GitHub App to POST /v1/provider/github/webhook. The forge does not report a push over HTTP.  Every delivery answers 410 whatever it carries — this endpoint reads no body and authenticates nothing.  410 rather than 404, because the address was real and its meaning moved, which is the distinction 410 carries. A 404 from this estate is ambiguous: Hanzo Git serves /v1, so /api/v1 404s too and reads as \"the API is switched off\". A retired endpoint says it is retired and names its replacement, so the answer carries its own fix.
@@ -4745,6 +4879,48 @@ export interface GitApiPostGitRunsRequest {
 }
 
 /**
+ * Request parameters for postGitRunsByIdCancel operation in GitApi.
+ * @export
+ * @interface GitApiPostGitRunsByIdCancelRequest
+ */
+export interface GitApiPostGitRunsByIdCancelRequest {
+    /**
+     * ID is the run to read, from the :id path segment.
+     * @type {string}
+     * @memberof GitApiPostGitRunsByIdCancel
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {GitRunRef}
+     * @memberof GitApiPostGitRunsByIdCancel
+     */
+    readonly gitRunRef: GitRunRef
+}
+
+/**
+ * Request parameters for postGitRunsByIdRerun operation in GitApi.
+ * @export
+ * @interface GitApiPostGitRunsByIdRerunRequest
+ */
+export interface GitApiPostGitRunsByIdRerunRequest {
+    /**
+     * ID is the run to read, from the :id path segment.
+     * @type {string}
+     * @memberof GitApiPostGitRunsByIdRerun
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {GitRunRef}
+     * @memberof GitApiPostGitRunsByIdRerun
+     */
+    readonly gitRunRef: GitRunRef
+}
+
+/**
  * Request parameters for postRunnerDeclare operation in GitApi.
  * @export
  * @interface GitApiPostRunnerDeclareRequest
@@ -4878,8 +5054,8 @@ export interface GitApiPostRunnerTaskRequest {
  */
 export class GitApi extends BaseAPI {
     /**
-     * Removes a key; a push or fetch with it fails from the next connection. Answers 204. The person who registered it or an org admin may remove it; any other caller, and an id that is not this org\'s, is not found.
-     * @summary Removes a key; a push or fetch with it fails from the next connection.
+     * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
+     * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
      * @param {GitApiDeleteGitKeysByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -4974,8 +5150,8 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Reads the keys the caller may see: their own, or every key of the org for an org admin. `repo` narrows to one repository\'s deploy keys.
-     * @summary Reads the keys the caller may see: their own, or every key of the org for an org admin.
+     * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
+     * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
      * @param {GitApiGetGitKeysRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -5282,8 +5458,8 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Registers an SSH public key: the caller\'s own, or — with `repo` — a deploy key for one repository. Answers 201. A key already registered anywhere is a 409, and a repository outside the caller\'s scope is not found. Deploy keys are an admin\'s to register; a user key authenticates its owner into this org only.
-     * @summary Registers an SSH public key: the caller\'s own, or — with `repo` — a deploy key for one repository.
+     * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
+     * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
      * @param {GitApiPostGitKeysRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -5366,7 +5542,7 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Records that a repository\'s history lives on another host, making the repository first when the org has none of that name. Nothing is copied: a read is served from a cache filled from the host, as the host lets the caller read, and a push goes to the host. A repository whose history is HERE is refused (409): a link would hide what only this store holds.
+     * Records that a repository\'s history lives on another host, making the repository first when the org has none of that name. Nothing is copied: a read is served from a cache filled from the host, as the host lets the caller read, and a push goes to the host. A repository whose history is HERE is refused (409): a link would hide what only this store holds. It takes an org admin (403), as /link and /home do.
      * @summary Records that a repository\'s history lives on another host, making the repository first when the org has none of that name.
      * @param {GitApiPostGitReposByNameLinkRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -5447,6 +5623,30 @@ export class GitApi extends BaseAPI {
      */
     public postGitRuns(requestParameters: GitApiPostGitRunsRequest, options?: RawAxiosRequestConfig) {
         return GitApiFp(this.configuration).postGitRuns(requestParameters.gitRunStart, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Stops a run of a forge repository that has not finished.  The forge\'s own ACL decides: it is the caller\'s write access to the repository, acting as the caller, that stops it. A run that already finished is 409.
+     * @summary Stops a run of a forge repository that has not finished.
+     * @param {GitApiPostGitRunsByIdCancelRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GitApi
+     */
+    public postGitRunsByIdCancel(requestParameters: GitApiPostGitRunsByIdCancelRequest, options?: RawAxiosRequestConfig) {
+        return GitApiFp(this.configuration).postGitRunsByIdCancel(requestParameters.id, requestParameters.gitRunRef, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Starts a finished run of a forge repository again.  The same ACL as cancel: the caller\'s write access to the repository. A run still going is 409.
+     * @summary Starts a finished run of a forge repository again.
+     * @param {GitApiPostGitRunsByIdRerunRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GitApi
+     */
+    public postGitRunsByIdRerun(requestParameters: GitApiPostGitRunsByIdRerunRequest, options?: RawAxiosRequestConfig) {
+        return GitApiFp(this.configuration).postGitRunsByIdRerun(requestParameters.id, requestParameters.gitRunRef, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

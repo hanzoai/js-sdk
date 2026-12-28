@@ -27,7 +27,7 @@ export interface SocialPostItem {
      */
     'accountId'?: string;
     /**
-     * Channel is the target social network identifier (for example \"x\", \"linkedin\", \"bluesky\").
+     * Channel is the target network identifier (for example \"x\", \"linkedin\", \"bluesky\").
      * @type {string}
      * @memberof SocialPostItem
      */
@@ -63,13 +63,7 @@ export interface SocialPostItem {
      */
     'externalId'?: string;
     /**
-     * ExternalIDPostiz is the upstream calendar post ID when mirrored from post.hanzo.ai.
-     * @type {string}
-     * @memberof SocialPostItem
-     */
-    'externalIdPostiz'?: string;
-    /**
-     * ExternalIntegrationId is the upstream channel integration ID when mirrored.
+     * ExternalIntegrationId is the upstream connector account ID when bound.
      * @type {string}
      * @memberof SocialPostItem
      */
@@ -87,7 +81,7 @@ export interface SocialPostItem {
      */
     'media'?: Array<string>;
     /**
-     * Origin indicates whether the post was created natively (\"native\") or mirrored (\"postiz\").
+     * Origin indicates the post\'s creation source (\"native\").
      * @type {string}
      * @memberof SocialPostItem
      */
@@ -105,7 +99,7 @@ export interface SocialPostItem {
      */
     'scheduleAt'?: number;
     /**
-     * Status is the post lifecycle state: draft, scheduled, submitted, published, failed, rejected, or mirrored.
+     * Status is the post lifecycle state: draft, scheduled, submitted, published, failed, or rejected.
      * @type {string}
      * @memberof SocialPostItem
      */

@@ -19,6 +19,9 @@ import type { AnalyticsFreshness } from './analytics-freshness';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { AnalyticsPipelineWatermark } from './analytics-pipeline-watermark';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { AnalyticsRealtime } from './analytics-realtime';
 
 /**
  * 
@@ -44,6 +47,12 @@ export interface AnalyticsFreshnessData {
      * @memberof AnalyticsFreshnessData
      */
     'pipelines'?: Array<AnalyticsPipelineWatermark>;
+    /**
+     * Realtime advertises the unified binary ZAP primary endpoint (/v1/zap), binary WebSocket fallback (/v1/ws), and canonical tenant subject for live updates.
+     * @type {AnalyticsRealtime}
+     * @memberof AnalyticsFreshnessData
+     */
+    'realtime'?: AnalyticsRealtime;
     /**
      * StalePipelines counts pipelines whose status is \"lagging\" or \"stalled\".
      * @type {number}

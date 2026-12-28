@@ -18,9 +18,6 @@
 import type { O11yHTTPClientConfig } from './o11y-httpclient-config';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { O11yJiraFieldConfig } from './o11y-jira-field-config';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { O11yNotifierConfig } from './o11y-notifier-config';
 
 /**
@@ -37,28 +34,16 @@ export interface O11yJiraConfig {
     'NotifierConfig'?: O11yNotifierConfig;
     /**
      * 
-     * @type {string}
-     * @memberof O11yJiraConfig
-     */
-    'api_type'?: string;
-    /**
-     * 
      * @type {any}
      * @memberof O11yJiraConfig
      */
     'api_url'?: any;
     /**
      * 
-     * @type {{ [key: string]: any; }}
+     * @type {string}
      * @memberof O11yJiraConfig
      */
-    'custom_fields'?: { [key: string]: any; };
-    /**
-     * 
-     * @type {O11yJiraFieldConfig}
-     * @memberof O11yJiraConfig
-     */
-    'description'?: O11yJiraFieldConfig;
+    'description'?: string;
     /**
      * 
      * @type {O11yHTTPClientConfig}
@@ -91,33 +76,9 @@ export interface O11yJiraConfig {
     'project'?: string;
     /**
      * 
-     * @type {any}
-     * @memberof O11yJiraConfig
-     */
-    'reopen_duration'?: any;
-    /**
-     * 
      * @type {string}
      * @memberof O11yJiraConfig
      */
-    'reopen_transition'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof O11yJiraConfig
-     */
-    'resolve_transition'?: string;
-    /**
-     * 
-     * @type {O11yJiraFieldConfig}
-     * @memberof O11yJiraConfig
-     */
-    'summary'?: O11yJiraFieldConfig;
-    /**
-     * 
-     * @type {string}
-     * @memberof O11yJiraConfig
-     */
-    'wont_fix_resolution'?: string;
+    'summary'?: string;
 }
 

@@ -27,7 +27,7 @@ export interface ScienceIntegrityAttestation {
      */
     'evidence_refs'?: Array<string>;
     /**
-     * HoldoutBlind attests whether candidate selection remained blind to holdout splits.
+     * HoldoutBlind is whether candidate selection remained blind to holdout splits. Derived, never taken from a write: true is refused 422.
      * @type {boolean}
      * @memberof ScienceIntegrityAttestation
      */
@@ -57,13 +57,13 @@ export interface ScienceIntegrityAttestation {
      */
     'provenance_audit_ref'?: string;
     /**
-     * ProvenanceAuditVerified optionally indicates whether ProvenanceAuditRef was verified in store.
+     * ProvenanceAuditVerified is whether ProvenanceAuditRef was verified in store. Derived, never taken from a write: true is refused 422.
      * @type {boolean}
      * @memberof ScienceIntegrityAttestation
      */
     'provenance_audit_verified'?: boolean;
     /**
-     * ProvenanceClean attests that training provenance passed decontamination checks.
+     * ProvenanceClean is whether training provenance passed decontamination checks. Derived, never taken from a write: true is refused 422.
      * @type {boolean}
      * @memberof ScienceIntegrityAttestation
      */
@@ -75,13 +75,13 @@ export interface ScienceIntegrityAttestation {
      */
     'safety_metrics'?: { [key: string]: number; };
     /**
-     * VerifiedEvidenceRefs optionally lists evidence refs verified in the artifact store.
+     * VerifiedEvidenceRefs lists evidence refs verified in the artifact store. A write that sends any is refused 422: only the store can say which it holds.
      * @type {Array<string>}
      * @memberof ScienceIntegrityAttestation
      */
     'verified_evidence_refs'?: Array<string>;
     /**
-     * WasReplicated attests that an independent agent/run replicated the improvement.
+     * WasReplicated is whether an independent agent/run replicated the improvement. Derived, never taken from a write: true is refused 422.
      * @type {boolean}
      * @memberof ScienceIntegrityAttestation
      */

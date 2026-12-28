@@ -60,7 +60,7 @@ export interface CiDeployRelease {
      */
     'namespace'?: string;
     /**
-     * Pinned is the declared image pinned in GitOps values.
+     * Pinned is the image that release declares.
      * @type {CiDeployImage}
      * @memberof CiDeployRelease
      */
@@ -72,25 +72,19 @@ export interface CiDeployRelease {
      */
     'previous'?: CiDeployImage;
     /**
-     * RepoURL is the GitOps declaration repository URL.
-     * @type {string}
-     * @memberof CiDeployRelease
-     */
-    'repoURL'?: string;
-    /**
-     * Revision is the last applied GitOps revision.
+     * Revision is the number of the CD release the service is held at.
      * @type {string}
      * @memberof CiDeployRelease
      */
     'revision'?: string;
     /**
-     * Service is the CD Application name.
+     * Service is the CD app\'s name.
      * @type {string}
      * @memberof CiDeployRelease
      */
     'service'?: string;
     /**
-     * Sync is the GitOps sync verdict (Synced, OutOfSync, Unknown).
+     * Sync is CD\'s sync verdict (Synced, OutOfSync, Unknown).
      * @type {string}
      * @memberof CiDeployRelease
      */

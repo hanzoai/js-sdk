@@ -13,6 +13,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { ResearchDerivation } from './research-derivation';
 
 /**
  * 
@@ -33,6 +36,12 @@ export interface ResearchReceiptEvidence {
      */
     'baseline_hash'?: string;
     /**
+     * Derived is what research derived about that run when it decided: holdout_blind and provenance_clean, each with its basis.
+     * @type {Array<ResearchDerivation>}
+     * @memberof ResearchReceiptEvidence
+     */
+    'derived'?: Array<ResearchDerivation>;
+    /**
      * Review is the review action\'s id (improvement/<identity>).
      * @type {string}
      * @memberof ResearchReceiptEvidence
@@ -44,6 +53,12 @@ export interface ResearchReceiptEvidence {
      * @memberof ResearchReceiptEvidence
      */
     'review_hash'?: string;
+    /**
+     * Run is the candidate run whose review this is.
+     * @type {string}
+     * @memberof ResearchReceiptEvidence
+     */
+    'run'?: string;
     /**
      * RunFiledBy is who recorded the candidate run\'s version the review read.
      * @type {string}

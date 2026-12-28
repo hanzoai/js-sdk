@@ -15,6 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { ScienceRun } from './science-run';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { ScienceRunAntiForgerySummary } from './science-run-anti-forgery-summary';
 
 /**
@@ -35,6 +38,12 @@ export interface ScienceRunsOut {
      * @memberof ScienceRunsOut
      */
     'run_meta'?: { [key: string]: ScienceRunAntiForgerySummary; };
+    /**
+     * Runs are the commands on the fleet queue, newest first.
+     * @type {Array<ScienceRun>}
+     * @memberof ScienceRunsOut
+     */
+    'runs'?: Array<ScienceRun>;
     /**
      * 
      * @type {string}

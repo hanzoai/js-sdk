@@ -219,7 +219,7 @@ export interface IamUser {
      */
     'cloudfoundry'?: string;
     /**
-     * 
+     * Confirmed says the account holds an email address a code proved: the one fact a leaderboard, a reward or a gate asks of whether a person is a person. It is DERIVED — from Email and EmailVerified — on every save (BeforeCreate, BeforeUpdate) and on every response (Mask), never stated by a writer, so no body can claim it and no row can drift from the fields it summarizes.
      * @type {boolean}
      * @memberof IamUser
      */

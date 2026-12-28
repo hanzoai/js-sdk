@@ -150,6 +150,10 @@ import type { IamSetAvatarInput } from '../models';
 // @ts-ignore
 import type { IamSetProfileInput } from '../models';
 // @ts-ignore
+import type { IamSetupRequest } from '../models';
+// @ts-ignore
+import type { IamSetupResponse } from '../models';
+// @ts-ignore
 import type { IamTeam } from '../models';
 // @ts-ignore
 import type { IamTeamsDeleteOutput } from '../models';
@@ -2885,6 +2889,40 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
+         * Handles GET /v1/iam/ssh/ca, returning one OpenSSH authorized_keys line per configured CA public key. Fails closed (503) when unconfigured.
+         * @summary Handles GET /v1/iam/ssh/ca, returning one OpenSSH authorized_keys line per configured CA public key.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIamSshCa: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/iam/ssh/ca`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Returns your organization\'s teams, newest first — each a named set of people that roles and permissions are granted to.  Name no organization and it is yours, from your credentials. Name one you belong to and you see its teams; any other is refused.
          * @summary Returns your organization\'s teams, newest first — each a named set of people that roles and permissions are granted to.
          * @param {string} [owner] Owner is the organization whose teams to list: yours when left out.
@@ -3198,10 +3236,6 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -3231,10 +3265,6 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -3266,10 +3296,6 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -3299,10 +3325,6 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -5525,6 +5547,76 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
+         * Mints the credential for the organization the body names, to that organization\'s administrator presenting their own sign-in.
+         * @summary Mints the credential for the organization the body names, to that organization\'s administrator presenting their own sign-in.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIamServiceAccountsRunner: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/iam/service-accounts/runner`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Bootstrap the initial owner=admin account using the one-time setup token
+         * @param {IamSetupRequest} iamSetupRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIamSetup: async (iamSetupRequest: IamSetupRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'iamSetupRequest' is not null or undefined
+            assertParamExists('postIamSetup', 'iamSetupRequest', iamSetupRequest)
+            const localVarPath = `/v1/iam/setup`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(iamSetupRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Completes a sign-in: it exchanges the one-time code your application was handed at the end of the login flow for a live session, and returns the signed-in account.  The code works once. This is the call that turns a finished login into something your application can act on.
          * @summary Completes a sign-in: it exchanges the one-time code your application was handed at the end of the login flow for a live session, and returns the signed-in account.
          * @param {*} [options] Override http request option.
@@ -5566,6 +5658,74 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
          */
         postIamSignup: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/iam/signup`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Handles POST /v1/iam/ssh/certificate and POST /v1/iam/ssh/ca.
+         * @summary Handles POST /v1/iam/ssh/certificate and POST /v1/iam/ssh/ca.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIamSshCa: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/iam/ssh/ca`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Handles POST /v1/iam/ssh/certificate and POST /v1/iam/ssh/ca.
+         * @summary Handles POST /v1/iam/ssh/certificate and POST /v1/iam/ssh/ca.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIamSshCertificate: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/iam/ssh/certificate`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -8232,6 +8392,18 @@ export const IamApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Handles GET /v1/iam/ssh/ca, returning one OpenSSH authorized_keys line per configured CA public key. Fails closed (503) when unconfigured.
+         * @summary Handles GET /v1/iam/ssh/ca, returning one OpenSSH authorized_keys line per configured CA public key.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getIamSshCa(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getIamSshCa(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IamApi.getIamSshCa']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns your organization\'s teams, newest first — each a named set of people that roles and permissions are granted to.  Name no organization and it is yours, from your credentials. Name one you belong to and you see its teams; any other is refused.
          * @summary Returns your organization\'s teams, newest first — each a named set of people that roles and permissions are granted to.
          * @param {string} [owner] Owner is the organization whose teams to list: yours when left out.
@@ -9119,6 +9291,31 @@ export const IamApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Mints the credential for the organization the body names, to that organization\'s administrator presenting their own sign-in.
+         * @summary Mints the credential for the organization the body names, to that organization\'s administrator presenting their own sign-in.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postIamServiceAccountsRunner(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postIamServiceAccountsRunner(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IamApi.postIamServiceAccountsRunner']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Bootstrap the initial owner=admin account using the one-time setup token
+         * @param {IamSetupRequest} iamSetupRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postIamSetup(iamSetupRequest: IamSetupRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IamSetupResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postIamSetup(iamSetupRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IamApi.postIamSetup']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Completes a sign-in: it exchanges the one-time code your application was handed at the end of the login flow for a live session, and returns the signed-in account.  The code works once. This is the call that turns a finished login into something your application can act on.
          * @summary Completes a sign-in: it exchanges the one-time code your application was handed at the end of the login flow for a live session, and returns the signed-in account.
          * @param {*} [options] Override http request option.
@@ -9140,6 +9337,30 @@ export const IamApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postIamSignup(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['IamApi.postIamSignup']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Handles POST /v1/iam/ssh/certificate and POST /v1/iam/ssh/ca.
+         * @summary Handles POST /v1/iam/ssh/certificate and POST /v1/iam/ssh/ca.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postIamSshCa(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postIamSshCa(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IamApi.postIamSshCa']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Handles POST /v1/iam/ssh/certificate and POST /v1/iam/ssh/ca.
+         * @summary Handles POST /v1/iam/ssh/certificate and POST /v1/iam/ssh/ca.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postIamSshCertificate(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postIamSshCertificate(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IamApi.postIamSshCertificate']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -10371,6 +10592,15 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.getIamServiceAccounts(requestParameters.organization, requestParameters.p, requestParameters.pageSize, options).then((request) => request(axios, basePath));
         },
         /**
+         * Handles GET /v1/iam/ssh/ca, returning one OpenSSH authorized_keys line per configured CA public key. Fails closed (503) when unconfigured.
+         * @summary Handles GET /v1/iam/ssh/ca, returning one OpenSSH authorized_keys line per configured CA public key.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIamSshCa(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.getIamSshCa(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns your organization\'s teams, newest first — each a named set of people that roles and permissions are granted to.  Name no organization and it is yours, from your credentials. Name one you belong to and you see its teams; any other is refused.
          * @summary Returns your organization\'s teams, newest first — each a named set of people that roles and permissions are granted to.
          * @param {IamApiGetIamTeamsRequest} requestParameters Request parameters.
@@ -11015,6 +11245,25 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postIamServiceAccountsByNameKeys(requestParameters.name, options).then((request) => request(axios, basePath));
         },
         /**
+         * Mints the credential for the organization the body names, to that organization\'s administrator presenting their own sign-in.
+         * @summary Mints the credential for the organization the body names, to that organization\'s administrator presenting their own sign-in.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIamServiceAccountsRunner(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postIamServiceAccountsRunner(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Bootstrap the initial owner=admin account using the one-time setup token
+         * @param {IamApiPostIamSetupRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIamSetup(requestParameters: IamApiPostIamSetupRequest, options?: RawAxiosRequestConfig): AxiosPromise<IamSetupResponse> {
+            return localVarFp.postIamSetup(requestParameters.iamSetupRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Completes a sign-in: it exchanges the one-time code your application was handed at the end of the login flow for a live session, and returns the signed-in account.  The code works once. This is the call that turns a finished login into something your application can act on.
          * @summary Completes a sign-in: it exchanges the one-time code your application was handed at the end of the login flow for a live session, and returns the signed-in account.
          * @param {*} [options] Override http request option.
@@ -11031,6 +11280,24 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
          */
         postIamSignup(options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.postIamSignup(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Handles POST /v1/iam/ssh/certificate and POST /v1/iam/ssh/ca.
+         * @summary Handles POST /v1/iam/ssh/certificate and POST /v1/iam/ssh/ca.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIamSshCa(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postIamSshCa(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Handles POST /v1/iam/ssh/certificate and POST /v1/iam/ssh/ca.
+         * @summary Handles POST /v1/iam/ssh/certificate and POST /v1/iam/ssh/ca.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIamSshCertificate(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postIamSshCertificate(options).then((request) => request(axios, basePath));
         },
         /**
          * Makes a team — a named set of people that roles and permissions grant to. Granting to a team rather than to each person keeps access correct as people come and go: add someone and they inherit what the team can do. A name already used in your organization is refused.
@@ -13011,6 +13278,20 @@ export interface IamApiPostIamServiceAccountsByNameKeysRequest {
 }
 
 /**
+ * Request parameters for postIamSetup operation in IamApi.
+ * @export
+ * @interface IamApiPostIamSetupRequest
+ */
+export interface IamApiPostIamSetupRequest {
+    /**
+     * 
+     * @type {IamSetupRequest}
+     * @memberof IamApiPostIamSetup
+     */
+    readonly iamSetupRequest: IamSetupRequest
+}
+
+/**
  * Request parameters for postIamTeams operation in IamApi.
  * @export
  * @interface IamApiPostIamTeamsRequest
@@ -14692,6 +14973,17 @@ export class IamApi extends BaseAPI {
     }
 
     /**
+     * Handles GET /v1/iam/ssh/ca, returning one OpenSSH authorized_keys line per configured CA public key. Fails closed (503) when unconfigured.
+     * @summary Handles GET /v1/iam/ssh/ca, returning one OpenSSH authorized_keys line per configured CA public key.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IamApi
+     */
+    public getIamSshCa(options?: RawAxiosRequestConfig) {
+        return IamApiFp(this.configuration).getIamSshCa(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns your organization\'s teams, newest first — each a named set of people that roles and permissions are granted to.  Name no organization and it is yours, from your credentials. Name one you belong to and you see its teams; any other is refused.
      * @summary Returns your organization\'s teams, newest first — each a named set of people that roles and permissions are granted to.
      * @param {IamApiGetIamTeamsRequest} requestParameters Request parameters.
@@ -15472,6 +15764,29 @@ export class IamApi extends BaseAPI {
     }
 
     /**
+     * Mints the credential for the organization the body names, to that organization\'s administrator presenting their own sign-in.
+     * @summary Mints the credential for the organization the body names, to that organization\'s administrator presenting their own sign-in.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IamApi
+     */
+    public postIamServiceAccountsRunner(options?: RawAxiosRequestConfig) {
+        return IamApiFp(this.configuration).postIamServiceAccountsRunner(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Bootstrap the initial owner=admin account using the one-time setup token
+     * @param {IamApiPostIamSetupRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IamApi
+     */
+    public postIamSetup(requestParameters: IamApiPostIamSetupRequest, options?: RawAxiosRequestConfig) {
+        return IamApiFp(this.configuration).postIamSetup(requestParameters.iamSetupRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Completes a sign-in: it exchanges the one-time code your application was handed at the end of the login flow for a live session, and returns the signed-in account.  The code works once. This is the call that turns a finished login into something your application can act on.
      * @summary Completes a sign-in: it exchanges the one-time code your application was handed at the end of the login flow for a live session, and returns the signed-in account.
      * @param {*} [options] Override http request option.
@@ -15491,6 +15806,28 @@ export class IamApi extends BaseAPI {
      */
     public postIamSignup(options?: RawAxiosRequestConfig) {
         return IamApiFp(this.configuration).postIamSignup(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Handles POST /v1/iam/ssh/certificate and POST /v1/iam/ssh/ca.
+     * @summary Handles POST /v1/iam/ssh/certificate and POST /v1/iam/ssh/ca.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IamApi
+     */
+    public postIamSshCa(options?: RawAxiosRequestConfig) {
+        return IamApiFp(this.configuration).postIamSshCa(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Handles POST /v1/iam/ssh/certificate and POST /v1/iam/ssh/ca.
+     * @summary Handles POST /v1/iam/ssh/certificate and POST /v1/iam/ssh/ca.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IamApi
+     */
+    public postIamSshCertificate(options?: RawAxiosRequestConfig) {
+        return IamApiFp(this.configuration).postIamSshCertificate(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

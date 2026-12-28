@@ -68,6 +68,8 @@ import type { TeamTeamDocNew } from '../models';
 // @ts-ignore
 import type { TeamTeamDocs } from '../models';
 // @ts-ignore
+import type { TeamTeamEventsOut } from '../models';
+// @ts-ignore
 import type { TeamTeamInbox } from '../models';
 // @ts-ignore
 import type { TeamTeamInboxAll } from '../models';
@@ -453,10 +455,6 @@ export const TeamApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -826,12 +824,13 @@ export const TeamApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * Holds one text/event-stream open per caller and pushes each change as it is written — by the Team client, a typed op or an agent — filtered to the channels, documents and inbox the caller may see under the same rule the ops apply. Authenticate with `Authorization: Bearer` (a fetch-based SSE reader; a browser EventSource cannot set it). `?space=` narrows the stream to one space; without it the stream covers every space the caller is a member of at connect.  Each frame is `event: <name>` and a JSON `data:` line carrying `space` and one of: - `message.created`, `message.updated` — `message`, the message as the message ops answer it (a channel message, a thread reply or a document comment; a count or reaction change is an update); - `message.deleted` — `id`, and `channel`/`doc`/`thread` where known; - `reaction.changed` — `message`, with its reactions as they now stand; - `channel.changed` — `channel`, as the channel listing answers it, sent to those who can see it after the change (somebody removed from a private channel is not told; the channel list is the truth); - `doc.changed` — `doc`, as the document ops answer it (`removed: true` and `id` when deleted); body edits happen on the collaborator socket and are not streamed here; - `inbox.created`, `inbox.updated` — `item`, one of the caller\'s own notifications.  A `: ping` comment is written every 25 seconds. There is no resume: the server keeps no event sequence, so frames carry no `id` and Last-Event-ID is ignored; on reconnect, re-read the ops. A stream that falls too far behind is closed rather than allowed to slow a writer, and so is one whose caller is no longer a member of the space an event is in. 401 without a verified team credential; 404 for a named space the caller is not in.
-         * @summary Stream live changes to what the caller may see, as Server-Sent Events
+         * Authorizes the signed-in team member for their spaces (or the optional named ?space=) and returns the canonical binary ZAP realtime subscription metadata (/v1/zap + /v1/ws) for live team updates. Fail-closed: 401 without a verified team credential, 404 for a named space the caller is not a member of, 503 when degraded.
+         * @summary Authorizes the signed-in team member for their spaces (or the optional named ?space=) and returns the canonical binary ZAP realtime subscription metadata (/v1/zap + /v1/ws) for live team updates.
+         * @param {string} [space] Space optionally narrows the subscription descriptor to one space uuid the caller belongs to. Omit to cover every space the caller is a member of.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getTeamEvents: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getTeamEvents: async (space?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/team/events`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -847,6 +846,10 @@ export const TeamApiAxiosParamCreator = function (configuration?: Configuration)
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (space !== undefined) {
+                localVarQueryParameter['space'] = space;
+            }
 
 
     
@@ -2208,13 +2211,14 @@ export const TeamApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Holds one text/event-stream open per caller and pushes each change as it is written — by the Team client, a typed op or an agent — filtered to the channels, documents and inbox the caller may see under the same rule the ops apply. Authenticate with `Authorization: Bearer` (a fetch-based SSE reader; a browser EventSource cannot set it). `?space=` narrows the stream to one space; without it the stream covers every space the caller is a member of at connect.  Each frame is `event: <name>` and a JSON `data:` line carrying `space` and one of: - `message.created`, `message.updated` — `message`, the message as the message ops answer it (a channel message, a thread reply or a document comment; a count or reaction change is an update); - `message.deleted` — `id`, and `channel`/`doc`/`thread` where known; - `reaction.changed` — `message`, with its reactions as they now stand; - `channel.changed` — `channel`, as the channel listing answers it, sent to those who can see it after the change (somebody removed from a private channel is not told; the channel list is the truth); - `doc.changed` — `doc`, as the document ops answer it (`removed: true` and `id` when deleted); body edits happen on the collaborator socket and are not streamed here; - `inbox.created`, `inbox.updated` — `item`, one of the caller\'s own notifications.  A `: ping` comment is written every 25 seconds. There is no resume: the server keeps no event sequence, so frames carry no `id` and Last-Event-ID is ignored; on reconnect, re-read the ops. A stream that falls too far behind is closed rather than allowed to slow a writer, and so is one whose caller is no longer a member of the space an event is in. 401 without a verified team credential; 404 for a named space the caller is not in.
-         * @summary Stream live changes to what the caller may see, as Server-Sent Events
+         * Authorizes the signed-in team member for their spaces (or the optional named ?space=) and returns the canonical binary ZAP realtime subscription metadata (/v1/zap + /v1/ws) for live team updates. Fail-closed: 401 without a verified team credential, 404 for a named space the caller is not a member of, 503 when degraded.
+         * @summary Authorizes the signed-in team member for their spaces (or the optional named ?space=) and returns the canonical binary ZAP realtime subscription metadata (/v1/zap + /v1/ws) for live team updates.
+         * @param {string} [space] Space optionally narrows the subscription descriptor to one space uuid the caller belongs to. Omit to cover every space the caller is a member of.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getTeamEvents(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getTeamEvents(options);
+        async getTeamEvents(space?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TeamTeamEventsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTeamEvents(space, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TeamApi.getTeamEvents']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -2759,13 +2763,14 @@ export const TeamApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.getTeamDocsByIdComments(requestParameters.id, requestParameters.space, options).then((request) => request(axios, basePath));
         },
         /**
-         * Holds one text/event-stream open per caller and pushes each change as it is written — by the Team client, a typed op or an agent — filtered to the channels, documents and inbox the caller may see under the same rule the ops apply. Authenticate with `Authorization: Bearer` (a fetch-based SSE reader; a browser EventSource cannot set it). `?space=` narrows the stream to one space; without it the stream covers every space the caller is a member of at connect.  Each frame is `event: <name>` and a JSON `data:` line carrying `space` and one of: - `message.created`, `message.updated` — `message`, the message as the message ops answer it (a channel message, a thread reply or a document comment; a count or reaction change is an update); - `message.deleted` — `id`, and `channel`/`doc`/`thread` where known; - `reaction.changed` — `message`, with its reactions as they now stand; - `channel.changed` — `channel`, as the channel listing answers it, sent to those who can see it after the change (somebody removed from a private channel is not told; the channel list is the truth); - `doc.changed` — `doc`, as the document ops answer it (`removed: true` and `id` when deleted); body edits happen on the collaborator socket and are not streamed here; - `inbox.created`, `inbox.updated` — `item`, one of the caller\'s own notifications.  A `: ping` comment is written every 25 seconds. There is no resume: the server keeps no event sequence, so frames carry no `id` and Last-Event-ID is ignored; on reconnect, re-read the ops. A stream that falls too far behind is closed rather than allowed to slow a writer, and so is one whose caller is no longer a member of the space an event is in. 401 without a verified team credential; 404 for a named space the caller is not in.
-         * @summary Stream live changes to what the caller may see, as Server-Sent Events
+         * Authorizes the signed-in team member for their spaces (or the optional named ?space=) and returns the canonical binary ZAP realtime subscription metadata (/v1/zap + /v1/ws) for live team updates. Fail-closed: 401 without a verified team credential, 404 for a named space the caller is not a member of, 503 when degraded.
+         * @summary Authorizes the signed-in team member for their spaces (or the optional named ?space=) and returns the canonical binary ZAP realtime subscription metadata (/v1/zap + /v1/ws) for live team updates.
+         * @param {TeamApiGetTeamEventsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getTeamEvents(options?: RawAxiosRequestConfig): AxiosPromise<File> {
-            return localVarFp.getTeamEvents(options).then((request) => request(axios, basePath));
+        getTeamEvents(requestParameters: TeamApiGetTeamEventsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<TeamTeamEventsOut> {
+            return localVarFp.getTeamEvents(requestParameters.space, options).then((request) => request(axios, basePath));
         },
         /**
          * Streams one blob\'s raw BYTES back — this is the read side of the space file store, not a JSON envelope around it.  THE BLOB IS NAMED BY THE `file` QUERY PARAMETER, NOT BY :filename. The path segment is only the name a browser saves the download under; a request without ?file= is a 400 no matter what the path says.  The Content-Type is derived from the STORED BYTES, never from the name: only png, jpeg, gif and webp, recognized by their magic bytes, are served inline under their true type, and everything else is served inert as application/octet-stream with an attachment disposition. Every response carries nosniff, so a file uploaded under an .svg or .html name cannot be talked into executing in a viewer\'s origin. Blobs are immutable, so a hit caches privately for a year.  Same gate as the upload: verified token, membership of the space. A genuine miss, another tenant\'s space, a space the caller is not in, and a blob id belonging to a different space are ONE answer — 404 — because the physical key is org- and space-scoped and a foreign id is simply a key that does not exist. An unavailable backend is a 502, never an empty 200.
@@ -3290,6 +3295,20 @@ export interface TeamApiGetTeamDocsByIdCommentsRequest {
      * Space is the space uuid holding it.
      * @type {string}
      * @memberof TeamApiGetTeamDocsByIdComments
+     */
+    readonly space?: string
+}
+
+/**
+ * Request parameters for getTeamEvents operation in TeamApi.
+ * @export
+ * @interface TeamApiGetTeamEventsRequest
+ */
+export interface TeamApiGetTeamEventsRequest {
+    /**
+     * Space optionally narrows the subscription descriptor to one space uuid the caller belongs to. Omit to cover every space the caller is a member of.
+     * @type {string}
+     * @memberof TeamApiGetTeamEvents
      */
     readonly space?: string
 }
@@ -3981,14 +4000,15 @@ export class TeamApi extends BaseAPI {
     }
 
     /**
-     * Holds one text/event-stream open per caller and pushes each change as it is written — by the Team client, a typed op or an agent — filtered to the channels, documents and inbox the caller may see under the same rule the ops apply. Authenticate with `Authorization: Bearer` (a fetch-based SSE reader; a browser EventSource cannot set it). `?space=` narrows the stream to one space; without it the stream covers every space the caller is a member of at connect.  Each frame is `event: <name>` and a JSON `data:` line carrying `space` and one of: - `message.created`, `message.updated` — `message`, the message as the message ops answer it (a channel message, a thread reply or a document comment; a count or reaction change is an update); - `message.deleted` — `id`, and `channel`/`doc`/`thread` where known; - `reaction.changed` — `message`, with its reactions as they now stand; - `channel.changed` — `channel`, as the channel listing answers it, sent to those who can see it after the change (somebody removed from a private channel is not told; the channel list is the truth); - `doc.changed` — `doc`, as the document ops answer it (`removed: true` and `id` when deleted); body edits happen on the collaborator socket and are not streamed here; - `inbox.created`, `inbox.updated` — `item`, one of the caller\'s own notifications.  A `: ping` comment is written every 25 seconds. There is no resume: the server keeps no event sequence, so frames carry no `id` and Last-Event-ID is ignored; on reconnect, re-read the ops. A stream that falls too far behind is closed rather than allowed to slow a writer, and so is one whose caller is no longer a member of the space an event is in. 401 without a verified team credential; 404 for a named space the caller is not in.
-     * @summary Stream live changes to what the caller may see, as Server-Sent Events
+     * Authorizes the signed-in team member for their spaces (or the optional named ?space=) and returns the canonical binary ZAP realtime subscription metadata (/v1/zap + /v1/ws) for live team updates. Fail-closed: 401 without a verified team credential, 404 for a named space the caller is not a member of, 503 when degraded.
+     * @summary Authorizes the signed-in team member for their spaces (or the optional named ?space=) and returns the canonical binary ZAP realtime subscription metadata (/v1/zap + /v1/ws) for live team updates.
+     * @param {TeamApiGetTeamEventsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof TeamApi
      */
-    public getTeamEvents(options?: RawAxiosRequestConfig) {
-        return TeamApiFp(this.configuration).getTeamEvents(options).then((request) => request(this.axios, this.basePath));
+    public getTeamEvents(requestParameters: TeamApiGetTeamEventsRequest = {}, options?: RawAxiosRequestConfig) {
+        return TeamApiFp(this.configuration).getTeamEvents(requestParameters.space, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

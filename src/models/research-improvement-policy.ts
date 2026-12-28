@@ -30,6 +30,12 @@ export interface ResearchImprovementPolicy {
      */
     'baseline'?: string;
     /**
+     * MaxProtectedRegression caps allowable accuracy drop on protected general-intelligence benchmarks vs baseline (defaults to 0.0: zero drop).
+     * @type {number}
+     * @memberof ResearchImprovementPolicy
+     */
+    'max_protected_regression'?: number;
+    /**
      * Metrics are the objective followed by optional regression guardrails.
      * @type {Array<ResearchImprovementMetric>}
      * @memberof ResearchImprovementPolicy
@@ -41,6 +47,12 @@ export interface ResearchImprovementPolicy {
      * @memberof ResearchImprovementPolicy
      */
     'min_questions'?: number;
+    /**
+     * ProtectedBenchmarks lists additional general-intelligence or safety benchmarks whose regression beyond MaxProtectedRegression blocks promotion.
+     * @type {Array<string>}
+     * @memberof ResearchImprovementPolicy
+     */
+    'protected_benchmarks'?: Array<string>;
     /**
      * RequireIntervals blocks a verdict unless both runs report non-overlapping intervals for the primary metric. Intervals must use the same method.
      * @type {boolean}

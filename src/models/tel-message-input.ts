@@ -21,12 +21,6 @@
  */
 export interface TelMessageInput {
     /**
-     * ClientRef is your own reference for this message, kept as given: a short opaque string of at most 128 characters, returned on the message and found again with GET /v1/tel/messages?clientRef=. Optional.
-     * @type {string}
-     * @memberof TelMessageInput
-     */
-    'clientRef'?: string;
-    /**
      * From is the number to send FROM, in E.164. It must be one this org holds and it must be sms-capable.
      * @type {string}
      * @memberof TelMessageInput

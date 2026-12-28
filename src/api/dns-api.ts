@@ -21,6 +21,24 @@ import globalAxios from 'axios';
 import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+// @ts-ignore
+import type { DnsHoldings } from '../models';
+// @ts-ignore
+import type { DnsOrder } from '../models';
+// @ts-ignore
+import type { DnsQuoteList } from '../models';
+// @ts-ignore
+import type { DnsReachability } from '../models';
+// @ts-ignore
+import type { DnsRegisterResult } from '../models';
+// @ts-ignore
+import type { DnsRenewReq } from '../models';
+// @ts-ignore
+import type { DnsRenewResult } from '../models';
+// @ts-ignore
+import type { DnsTransferReq } from '../models';
+// @ts-ignore
+import type { ProblemDetails } from '../models';
 /**
  * DnsApi - axios parameter creator
  * @export
@@ -108,6 +126,161 @@ export const DnsApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
+         * Checks exact names rather than searching for them, and answers the same quote shape search does — purchasable, premium, first-term and renewal price in cents.  It requires a validated principal; 401 without one. Nothing is charged and nothing is held. A deployment with no registrar credentials answers 503.
+         * @summary Checks exact names rather than searching for them, and answers the same quote shape search does — purchasable, premium, first-term and renewal price in cents.
+         * @param {string} domain Domain is one name, or several comma-separated, to check in one call. Names are lowercased. It is required.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDnsDomainAvailability: async (domain: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'domain' is not null or undefined
+            assertParamExists('getDnsDomainAvailability', 'domain', domain)
+            const localVarPath = `/v1/dns/domain/availability`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (domain !== undefined) {
+                localVarQueryParameter['domain'] = domain;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Is the domains your org has bought here, newest registration first, each carrying the name, when it was registered, when it expires, what the org paid, the registrar order id and the nameservers it points at.  Scoped to the validated principal\'s org — 401 without one, and there is no parameter that reaches another org\'s holdings.  This is the deployment\'s OWN ownership record, not a query to the registrar: it lists what was bought THROUGH this surface, so a domain the org holds elsewhere is not here. The default store is in-process, so a deployment that has not swapped in a durable store answers from what this process registered.
+         * @summary Is the domains your org has bought here, newest registration first, each carrying the name, when it was registered, when it expires, what the org paid, the registrar order id and the nameservers it points at.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDnsDomainDomains: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/dns/domain/domains`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reports registrar reachability honestly: ok only when the wholesale credentials are present AND name.com accepted them on a live call made while you waited.  Missing credentials or an unreachable registrar is 503 carrying configured, reachable and the reason, so an operator reads the blocker instead of guessing at it. It takes no principal, like every subsystem health probe.
+         * @summary Reports registrar reachability honestly: ok only when the wholesale credentials are present AND name.com accepted them on a live call made while you waited.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDnsDomainHealth: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/dns/domain/health`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Finds names built from the keyword q, plus the registrar\'s alternate-TLD suggestions, and answers a quote for each: the name, whether it is purchasable, whether it is premium, the first-term and renewal price in cents, and the TLD.  Prices are RETAIL — this deployment\'s markup is already applied and the wholesale cost is never on the wire.  It requires a validated principal; 401 without one. Nothing is charged and nothing is held — a quote is not a reservation, and the price is re-quoted at purchase, so a name quoted here can be gone or dearer by the time you buy it. A deployment with no registrar credentials answers 503.
+         * @summary Finds names built from the keyword q, plus the registrar\'s alternate-TLD suggestions, and answers a quote for each: the name, whether it is purchasable, whether it is premium, the first-term and renewal price in cents, and the TLD.
+         * @param {string} q Q is the keyword to build names from. It is required.
+         * @param {string} [tld] TLD narrows the search to a comma-separated set of top-level domains.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDnsDomainSearch: async (q: string, tld?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'q' is not null or undefined
+            assertParamExists('getDnsDomainSearch', 'q', q)
+            const localVarPath = `/v1/dns/domain/search`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (tld !== undefined) {
+                localVarQueryParameter['tld'] = tld;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Reports whether the DNS control plane is answering. The plane owns the authoritative zone and record store behind every name pointed at Hanzo; this head keeps none of it. The address and the query string ARE the plane\'s own, relayed verbatim, and the plane\'s answer comes back unchanged — its status code, its Content-Type, and its Location on a redirect this head never follows.  It travels under the CALLER\'S OWN identity and substitutes no service credential, which would collapse tenants: the caller\'s validated session bearer goes upstream as Authorization and the server-validated org as X-Org-Id, so a caller in one org reaches only that org\'s zones, exactly as if it had called the plane directly. The upstream host comes only from deployment config, never from the request, so no path can re-target another host.  Fails closed before a byte leaves cloud: no validated principal is 403; an API key is 401, because a pk-/sk- key is not a JWT the OIDC-gated plane can validate and there is no substitute credential to send in its place; a path that normalizes outside /v1/dns, or still carries a percent-escape or a `..` after one decode, is 400; an unconfigured plane is 503 and an unreachable one 502.
          * @summary Check the DNS control plane
          * @param {*} [options] Override http request option.
@@ -125,10 +298,6 @@ export const DnsApiAxiosParamCreator = function (configuration?: Configuration) 
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -336,6 +505,126 @@ export const DnsApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
+         * Buys a domain for your org and answers the ownership record together with the quote it was bought at.  The order of operations is the product guarantee: quote, refuse anything unpurchasable or unpriced, AUTHORIZE the org\'s prepaid balance, provision the authoritative zone in Hanzo DNS, register at the registrar already pointing at Hanzo\'s nameservers, and only then CAPTURE the charge and record ownership. A registrar failure therefore leaves the balance untouched — the org is never billed for a domain it did not get.  It requires a validated principal; that principal\'s org owns the domain and is the ledger the charge lands on. Re-buying a name the org already holds is 409, not a second purchase.  Refusals are distinct on purpose: 402 when the prepaid balance cannot cover the quoted price, 409 when the name is not available, 503 when the deployment has no registrar credentials, and the registrar\'s own message with its own 4xx — or 502 for its 5xx — when it rejects the purchase. Zone provisioning is best-effort: if the zone service is down the domain is still registered against Hanzo\'s nameservers and the zone reconciles afterwards, rather than the purchase failing.
+         * @summary Buys a domain for your org and answers the ownership record together with the quote it was bought at.
+         * @param {DnsOrder} dnsOrder 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDnsDomainRegister: async (dnsOrder: DnsOrder, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'dnsOrder' is not null or undefined
+            assertParamExists('postDnsDomainRegister', 'dnsOrder', dnsOrder)
+            const localVarPath = `/v1/dns/domain/register`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(dnsOrder, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Extends a domain your org already owns and answers the updated record with its new expiry alongside what was paid.  Ownership is the gate: a name the caller\'s org does not hold is 404, so a renewal can never reach another tenant\'s domain.  The price is re-quoted at the CURRENT renewal rate rather than the one paid at purchase. If the registrar returns no renewal price the org\'s original price is charged instead, so a renewal is never accidentally free. The balance is authorized before the registrar is called and captured after it confirms — 402 when the prepaid balance cannot cover it, 503 when the deployment has no registrar credentials. Requires a validated principal.
+         * @summary Extends a domain your org already owns and answers the updated record with its new expiry alongside what was paid.
+         * @param {DnsRenewReq} dnsRenewReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDnsDomainRenew: async (dnsRenewReq: DnsRenewReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'dnsRenewReq' is not null or undefined
+            assertParamExists('postDnsDomainRenew', 'dnsRenewReq', dnsRenewReq)
+            const localVarPath = `/v1/dns/domain/renew`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(dnsRenewReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Moves a domain you own at another registrar onto your org here, using its authCode, and answers the same record-plus-quote a purchase does.  It is priced and charged exactly like a registration: authorize the org\'s prepaid balance, ask the registrar for the transfer, capture only after the registrar accepts. A name the registrar will not price is 409, an insufficient balance is 402, and a deployment with no registrar credentials is 503.  It requires a validated principal; the ownership record is written under that org as soon as the registrar ACCEPTS the request, which is not the same instant the transfer completes at the losing registrar. Unlike a registration this does not provision a zone, so the record carries this deployment\'s configured nameservers.
+         * @summary Moves a domain you own at another registrar onto your org here, using its authCode, and answers the same record-plus-quote a purchase does.
+         * @param {DnsTransferReq} dnsTransferReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDnsDomainTransfer: async (dnsTransferReq: DnsTransferReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'dnsTransferReq' is not null or undefined
+            assertParamExists('postDnsDomainTransfer', 'dnsTransferReq', dnsTransferReq)
+            const localVarPath = `/v1/dns/domain/transfer`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(dnsTransferReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Replaces the calling org\'s zones and their records in bulk. The owning org is the caller\'s own validated claim, never the body, so a sync reaches nobody else\'s zones. The plane owns the authoritative zone and record store behind every name pointed at Hanzo; this head keeps none of it. The address and the query string ARE the plane\'s own, relayed verbatim, and the plane\'s answer comes back unchanged — its status code, its Content-Type, and its Location on a redirect this head never follows.  It travels under the CALLER\'S OWN identity and substitutes no service credential, which would collapse tenants: the caller\'s validated session bearer goes upstream as Authorization and the server-validated org as X-Org-Id, so a caller in one org reaches only that org\'s zones, exactly as if it had called the plane directly. The upstream host comes only from deployment config, never from the request, so no path can re-target another host.  Fails closed before a byte leaves cloud: no validated principal is 403; an API key is 401, because a pk-/sk- key is not a JWT the OIDC-gated plane can validate and there is no substitute credential to send in its place; a path that normalizes outside /v1/dns, or still carries a percent-escape or a `..` after one decode, is 400; an unconfigured plane is 503 and an unreachable one 502.
          * @summary Push a set of zones and records in one call
          * @param {*} [options] Override http request option.
@@ -521,6 +810,57 @@ export const DnsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Checks exact names rather than searching for them, and answers the same quote shape search does — purchasable, premium, first-term and renewal price in cents.  It requires a validated principal; 401 without one. Nothing is charged and nothing is held. A deployment with no registrar credentials answers 503.
+         * @summary Checks exact names rather than searching for them, and answers the same quote shape search does — purchasable, premium, first-term and renewal price in cents.
+         * @param {string} domain Domain is one name, or several comma-separated, to check in one call. Names are lowercased. It is required.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getDnsDomainAvailability(domain: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DnsQuoteList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getDnsDomainAvailability(domain, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DnsApi.getDnsDomainAvailability']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Is the domains your org has bought here, newest registration first, each carrying the name, when it was registered, when it expires, what the org paid, the registrar order id and the nameservers it points at.  Scoped to the validated principal\'s org — 401 without one, and there is no parameter that reaches another org\'s holdings.  This is the deployment\'s OWN ownership record, not a query to the registrar: it lists what was bought THROUGH this surface, so a domain the org holds elsewhere is not here. The default store is in-process, so a deployment that has not swapped in a durable store answers from what this process registered.
+         * @summary Is the domains your org has bought here, newest registration first, each carrying the name, when it was registered, when it expires, what the org paid, the registrar order id and the nameservers it points at.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getDnsDomainDomains(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DnsHoldings>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getDnsDomainDomains(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DnsApi.getDnsDomainDomains']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reports registrar reachability honestly: ok only when the wholesale credentials are present AND name.com accepted them on a live call made while you waited.  Missing credentials or an unreachable registrar is 503 carrying configured, reachable and the reason, so an operator reads the blocker instead of guessing at it. It takes no principal, like every subsystem health probe.
+         * @summary Reports registrar reachability honestly: ok only when the wholesale credentials are present AND name.com accepted them on a live call made while you waited.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getDnsDomainHealth(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DnsReachability>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getDnsDomainHealth(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DnsApi.getDnsDomainHealth']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Finds names built from the keyword q, plus the registrar\'s alternate-TLD suggestions, and answers a quote for each: the name, whether it is purchasable, whether it is premium, the first-term and renewal price in cents, and the TLD.  Prices are RETAIL — this deployment\'s markup is already applied and the wholesale cost is never on the wire.  It requires a validated principal; 401 without one. Nothing is charged and nothing is held — a quote is not a reservation, and the price is re-quoted at purchase, so a name quoted here can be gone or dearer by the time you buy it. A deployment with no registrar credentials answers 503.
+         * @summary Finds names built from the keyword q, plus the registrar\'s alternate-TLD suggestions, and answers a quote for each: the name, whether it is purchasable, whether it is premium, the first-term and renewal price in cents, and the TLD.
+         * @param {string} q Q is the keyword to build names from. It is required.
+         * @param {string} [tld] TLD narrows the search to a comma-separated set of top-level domains.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getDnsDomainSearch(q: string, tld?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DnsQuoteList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getDnsDomainSearch(q, tld, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DnsApi.getDnsDomainSearch']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Reports whether the DNS control plane is answering. The plane owns the authoritative zone and record store behind every name pointed at Hanzo; this head keeps none of it. The address and the query string ARE the plane\'s own, relayed verbatim, and the plane\'s answer comes back unchanged — its status code, its Content-Type, and its Location on a redirect this head never follows.  It travels under the CALLER\'S OWN identity and substitutes no service credential, which would collapse tenants: the caller\'s validated session bearer goes upstream as Authorization and the server-validated org as X-Org-Id, so a caller in one org reaches only that org\'s zones, exactly as if it had called the plane directly. The upstream host comes only from deployment config, never from the request, so no path can re-target another host.  Fails closed before a byte leaves cloud: no validated principal is 403; an API key is 401, because a pk-/sk- key is not a JWT the OIDC-gated plane can validate and there is no substitute credential to send in its place; a path that normalizes outside /v1/dns, or still carries a percent-escape or a `..` after one decode, is 400; an unconfigured plane is 503 and an unreachable one 502.
          * @summary Check the DNS control plane
          * @param {*} [options] Override http request option.
@@ -596,6 +936,45 @@ export const DnsApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.patchDnsZonesByZoneRecordsByRecord(zone, record, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DnsApi.patchDnsZonesByZoneRecordsByRecord']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Buys a domain for your org and answers the ownership record together with the quote it was bought at.  The order of operations is the product guarantee: quote, refuse anything unpurchasable or unpriced, AUTHORIZE the org\'s prepaid balance, provision the authoritative zone in Hanzo DNS, register at the registrar already pointing at Hanzo\'s nameservers, and only then CAPTURE the charge and record ownership. A registrar failure therefore leaves the balance untouched — the org is never billed for a domain it did not get.  It requires a validated principal; that principal\'s org owns the domain and is the ledger the charge lands on. Re-buying a name the org already holds is 409, not a second purchase.  Refusals are distinct on purpose: 402 when the prepaid balance cannot cover the quoted price, 409 when the name is not available, 503 when the deployment has no registrar credentials, and the registrar\'s own message with its own 4xx — or 502 for its 5xx — when it rejects the purchase. Zone provisioning is best-effort: if the zone service is down the domain is still registered against Hanzo\'s nameservers and the zone reconciles afterwards, rather than the purchase failing.
+         * @summary Buys a domain for your org and answers the ownership record together with the quote it was bought at.
+         * @param {DnsOrder} dnsOrder 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postDnsDomainRegister(dnsOrder: DnsOrder, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DnsRegisterResult>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postDnsDomainRegister(dnsOrder, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DnsApi.postDnsDomainRegister']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Extends a domain your org already owns and answers the updated record with its new expiry alongside what was paid.  Ownership is the gate: a name the caller\'s org does not hold is 404, so a renewal can never reach another tenant\'s domain.  The price is re-quoted at the CURRENT renewal rate rather than the one paid at purchase. If the registrar returns no renewal price the org\'s original price is charged instead, so a renewal is never accidentally free. The balance is authorized before the registrar is called and captured after it confirms — 402 when the prepaid balance cannot cover it, 503 when the deployment has no registrar credentials. Requires a validated principal.
+         * @summary Extends a domain your org already owns and answers the updated record with its new expiry alongside what was paid.
+         * @param {DnsRenewReq} dnsRenewReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postDnsDomainRenew(dnsRenewReq: DnsRenewReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DnsRenewResult>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postDnsDomainRenew(dnsRenewReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DnsApi.postDnsDomainRenew']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Moves a domain you own at another registrar onto your org here, using its authCode, and answers the same record-plus-quote a purchase does.  It is priced and charged exactly like a registration: authorize the org\'s prepaid balance, ask the registrar for the transfer, capture only after the registrar accepts. A name the registrar will not price is 409, an insufficient balance is 402, and a deployment with no registrar credentials is 503.  It requires a validated principal; the ownership record is written under that org as soon as the registrar ACCEPTS the request, which is not the same instant the transfer completes at the losing registrar. Unlike a registration this does not provision a zone, so the record carries this deployment\'s configured nameservers.
+         * @summary Moves a domain you own at another registrar onto your org here, using its authCode, and answers the same record-plus-quote a purchase does.
+         * @param {DnsTransferReq} dnsTransferReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postDnsDomainTransfer(dnsTransferReq: DnsTransferReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DnsRegisterResult>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postDnsDomainTransfer(dnsTransferReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DnsApi.postDnsDomainTransfer']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -680,6 +1059,44 @@ export const DnsApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.deleteDnsZonesByZoneRecordsByRecord(requestParameters.zone, requestParameters.record, options).then((request) => request(axios, basePath));
         },
         /**
+         * Checks exact names rather than searching for them, and answers the same quote shape search does — purchasable, premium, first-term and renewal price in cents.  It requires a validated principal; 401 without one. Nothing is charged and nothing is held. A deployment with no registrar credentials answers 503.
+         * @summary Checks exact names rather than searching for them, and answers the same quote shape search does — purchasable, premium, first-term and renewal price in cents.
+         * @param {DnsApiGetDnsDomainAvailabilityRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDnsDomainAvailability(requestParameters: DnsApiGetDnsDomainAvailabilityRequest, options?: RawAxiosRequestConfig): AxiosPromise<DnsQuoteList> {
+            return localVarFp.getDnsDomainAvailability(requestParameters.domain, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Is the domains your org has bought here, newest registration first, each carrying the name, when it was registered, when it expires, what the org paid, the registrar order id and the nameservers it points at.  Scoped to the validated principal\'s org — 401 without one, and there is no parameter that reaches another org\'s holdings.  This is the deployment\'s OWN ownership record, not a query to the registrar: it lists what was bought THROUGH this surface, so a domain the org holds elsewhere is not here. The default store is in-process, so a deployment that has not swapped in a durable store answers from what this process registered.
+         * @summary Is the domains your org has bought here, newest registration first, each carrying the name, when it was registered, when it expires, what the org paid, the registrar order id and the nameservers it points at.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDnsDomainDomains(options?: RawAxiosRequestConfig): AxiosPromise<DnsHoldings> {
+            return localVarFp.getDnsDomainDomains(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reports registrar reachability honestly: ok only when the wholesale credentials are present AND name.com accepted them on a live call made while you waited.  Missing credentials or an unreachable registrar is 503 carrying configured, reachable and the reason, so an operator reads the blocker instead of guessing at it. It takes no principal, like every subsystem health probe.
+         * @summary Reports registrar reachability honestly: ok only when the wholesale credentials are present AND name.com accepted them on a live call made while you waited.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDnsDomainHealth(options?: RawAxiosRequestConfig): AxiosPromise<DnsReachability> {
+            return localVarFp.getDnsDomainHealth(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Finds names built from the keyword q, plus the registrar\'s alternate-TLD suggestions, and answers a quote for each: the name, whether it is purchasable, whether it is premium, the first-term and renewal price in cents, and the TLD.  Prices are RETAIL — this deployment\'s markup is already applied and the wholesale cost is never on the wire.  It requires a validated principal; 401 without one. Nothing is charged and nothing is held — a quote is not a reservation, and the price is re-quoted at purchase, so a name quoted here can be gone or dearer by the time you buy it. A deployment with no registrar credentials answers 503.
+         * @summary Finds names built from the keyword q, plus the registrar\'s alternate-TLD suggestions, and answers a quote for each: the name, whether it is purchasable, whether it is premium, the first-term and renewal price in cents, and the TLD.
+         * @param {DnsApiGetDnsDomainSearchRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDnsDomainSearch(requestParameters: DnsApiGetDnsDomainSearchRequest, options?: RawAxiosRequestConfig): AxiosPromise<DnsQuoteList> {
+            return localVarFp.getDnsDomainSearch(requestParameters.q, requestParameters.tld, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Reports whether the DNS control plane is answering. The plane owns the authoritative zone and record store behind every name pointed at Hanzo; this head keeps none of it. The address and the query string ARE the plane\'s own, relayed verbatim, and the plane\'s answer comes back unchanged — its status code, its Content-Type, and its Location on a redirect this head never follows.  It travels under the CALLER\'S OWN identity and substitutes no service credential, which would collapse tenants: the caller\'s validated session bearer goes upstream as Authorization and the server-validated org as X-Org-Id, so a caller in one org reaches only that org\'s zones, exactly as if it had called the plane directly. The upstream host comes only from deployment config, never from the request, so no path can re-target another host.  Fails closed before a byte leaves cloud: no validated principal is 403; an API key is 401, because a pk-/sk- key is not a JWT the OIDC-gated plane can validate and there is no substitute credential to send in its place; a path that normalizes outside /v1/dns, or still carries a percent-escape or a `..` after one decode, is 400; an unconfigured plane is 503 and an unreachable one 502.
          * @summary Check the DNS control plane
          * @param {*} [options] Override http request option.
@@ -736,6 +1153,36 @@ export const DnsApiFactory = function (configuration?: Configuration, basePath?:
          */
         patchDnsZonesByZoneRecordsByRecord(requestParameters: DnsApiPatchDnsZonesByZoneRecordsByRecordRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.patchDnsZonesByZoneRecordsByRecord(requestParameters.zone, requestParameters.record, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Buys a domain for your org and answers the ownership record together with the quote it was bought at.  The order of operations is the product guarantee: quote, refuse anything unpurchasable or unpriced, AUTHORIZE the org\'s prepaid balance, provision the authoritative zone in Hanzo DNS, register at the registrar already pointing at Hanzo\'s nameservers, and only then CAPTURE the charge and record ownership. A registrar failure therefore leaves the balance untouched — the org is never billed for a domain it did not get.  It requires a validated principal; that principal\'s org owns the domain and is the ledger the charge lands on. Re-buying a name the org already holds is 409, not a second purchase.  Refusals are distinct on purpose: 402 when the prepaid balance cannot cover the quoted price, 409 when the name is not available, 503 when the deployment has no registrar credentials, and the registrar\'s own message with its own 4xx — or 502 for its 5xx — when it rejects the purchase. Zone provisioning is best-effort: if the zone service is down the domain is still registered against Hanzo\'s nameservers and the zone reconciles afterwards, rather than the purchase failing.
+         * @summary Buys a domain for your org and answers the ownership record together with the quote it was bought at.
+         * @param {DnsApiPostDnsDomainRegisterRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDnsDomainRegister(requestParameters: DnsApiPostDnsDomainRegisterRequest, options?: RawAxiosRequestConfig): AxiosPromise<DnsRegisterResult> {
+            return localVarFp.postDnsDomainRegister(requestParameters.dnsOrder, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Extends a domain your org already owns and answers the updated record with its new expiry alongside what was paid.  Ownership is the gate: a name the caller\'s org does not hold is 404, so a renewal can never reach another tenant\'s domain.  The price is re-quoted at the CURRENT renewal rate rather than the one paid at purchase. If the registrar returns no renewal price the org\'s original price is charged instead, so a renewal is never accidentally free. The balance is authorized before the registrar is called and captured after it confirms — 402 when the prepaid balance cannot cover it, 503 when the deployment has no registrar credentials. Requires a validated principal.
+         * @summary Extends a domain your org already owns and answers the updated record with its new expiry alongside what was paid.
+         * @param {DnsApiPostDnsDomainRenewRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDnsDomainRenew(requestParameters: DnsApiPostDnsDomainRenewRequest, options?: RawAxiosRequestConfig): AxiosPromise<DnsRenewResult> {
+            return localVarFp.postDnsDomainRenew(requestParameters.dnsRenewReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Moves a domain you own at another registrar onto your org here, using its authCode, and answers the same record-plus-quote a purchase does.  It is priced and charged exactly like a registration: authorize the org\'s prepaid balance, ask the registrar for the transfer, capture only after the registrar accepts. A name the registrar will not price is 409, an insufficient balance is 402, and a deployment with no registrar credentials is 503.  It requires a validated principal; the ownership record is written under that org as soon as the registrar ACCEPTS the request, which is not the same instant the transfer completes at the losing registrar. Unlike a registration this does not provision a zone, so the record carries this deployment\'s configured nameservers.
+         * @summary Moves a domain you own at another registrar onto your org here, using its authCode, and answers the same record-plus-quote a purchase does.
+         * @param {DnsApiPostDnsDomainTransferRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDnsDomainTransfer(requestParameters: DnsApiPostDnsDomainTransferRequest, options?: RawAxiosRequestConfig): AxiosPromise<DnsRegisterResult> {
+            return localVarFp.postDnsDomainTransfer(requestParameters.dnsTransferReq, options).then((request) => request(axios, basePath));
         },
         /**
          * Replaces the calling org\'s zones and their records in bulk. The owning org is the caller\'s own validated claim, never the body, so a sync reaches nobody else\'s zones. The plane owns the authoritative zone and record store behind every name pointed at Hanzo; this head keeps none of it. The address and the query string ARE the plane\'s own, relayed verbatim, and the plane\'s answer comes back unchanged — its status code, its Content-Type, and its Location on a redirect this head never follows.  It travels under the CALLER\'S OWN identity and substitutes no service credential, which would collapse tenants: the caller\'s validated session bearer goes upstream as Authorization and the server-validated org as X-Org-Id, so a caller in one org reaches only that org\'s zones, exactly as if it had called the plane directly. The upstream host comes only from deployment config, never from the request, so no path can re-target another host.  Fails closed before a byte leaves cloud: no validated principal is 403; an API key is 401, because a pk-/sk- key is not a JWT the OIDC-gated plane can validate and there is no substitute credential to send in its place; a path that normalizes outside /v1/dns, or still carries a percent-escape or a `..` after one decode, is 400; an unconfigured plane is 503 and an unreachable one 502.
@@ -814,6 +1261,41 @@ export interface DnsApiDeleteDnsZonesByZoneRecordsByRecordRequest {
 }
 
 /**
+ * Request parameters for getDnsDomainAvailability operation in DnsApi.
+ * @export
+ * @interface DnsApiGetDnsDomainAvailabilityRequest
+ */
+export interface DnsApiGetDnsDomainAvailabilityRequest {
+    /**
+     * Domain is one name, or several comma-separated, to check in one call. Names are lowercased. It is required.
+     * @type {string}
+     * @memberof DnsApiGetDnsDomainAvailability
+     */
+    readonly domain: string
+}
+
+/**
+ * Request parameters for getDnsDomainSearch operation in DnsApi.
+ * @export
+ * @interface DnsApiGetDnsDomainSearchRequest
+ */
+export interface DnsApiGetDnsDomainSearchRequest {
+    /**
+     * Q is the keyword to build names from. It is required.
+     * @type {string}
+     * @memberof DnsApiGetDnsDomainSearch
+     */
+    readonly q: string
+
+    /**
+     * TLD narrows the search to a comma-separated set of top-level domains.
+     * @type {string}
+     * @memberof DnsApiGetDnsDomainSearch
+     */
+    readonly tld?: string
+}
+
+/**
  * Request parameters for getDnsZonesByZone operation in DnsApi.
  * @export
  * @interface DnsApiGetDnsZonesByZoneRequest
@@ -884,6 +1366,48 @@ export interface DnsApiPatchDnsZonesByZoneRecordsByRecordRequest {
 }
 
 /**
+ * Request parameters for postDnsDomainRegister operation in DnsApi.
+ * @export
+ * @interface DnsApiPostDnsDomainRegisterRequest
+ */
+export interface DnsApiPostDnsDomainRegisterRequest {
+    /**
+     * 
+     * @type {DnsOrder}
+     * @memberof DnsApiPostDnsDomainRegister
+     */
+    readonly dnsOrder: DnsOrder
+}
+
+/**
+ * Request parameters for postDnsDomainRenew operation in DnsApi.
+ * @export
+ * @interface DnsApiPostDnsDomainRenewRequest
+ */
+export interface DnsApiPostDnsDomainRenewRequest {
+    /**
+     * 
+     * @type {DnsRenewReq}
+     * @memberof DnsApiPostDnsDomainRenew
+     */
+    readonly dnsRenewReq: DnsRenewReq
+}
+
+/**
+ * Request parameters for postDnsDomainTransfer operation in DnsApi.
+ * @export
+ * @interface DnsApiPostDnsDomainTransferRequest
+ */
+export interface DnsApiPostDnsDomainTransferRequest {
+    /**
+     * 
+     * @type {DnsTransferReq}
+     * @memberof DnsApiPostDnsDomainTransfer
+     */
+    readonly dnsTransferReq: DnsTransferReq
+}
+
+/**
  * Request parameters for postDnsZonesByZoneRecords operation in DnsApi.
  * @export
  * @interface DnsApiPostDnsZonesByZoneRecordsRequest
@@ -947,6 +1471,52 @@ export class DnsApi extends BaseAPI {
      */
     public deleteDnsZonesByZoneRecordsByRecord(requestParameters: DnsApiDeleteDnsZonesByZoneRecordsByRecordRequest, options?: RawAxiosRequestConfig) {
         return DnsApiFp(this.configuration).deleteDnsZonesByZoneRecordsByRecord(requestParameters.zone, requestParameters.record, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Checks exact names rather than searching for them, and answers the same quote shape search does — purchasable, premium, first-term and renewal price in cents.  It requires a validated principal; 401 without one. Nothing is charged and nothing is held. A deployment with no registrar credentials answers 503.
+     * @summary Checks exact names rather than searching for them, and answers the same quote shape search does — purchasable, premium, first-term and renewal price in cents.
+     * @param {DnsApiGetDnsDomainAvailabilityRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DnsApi
+     */
+    public getDnsDomainAvailability(requestParameters: DnsApiGetDnsDomainAvailabilityRequest, options?: RawAxiosRequestConfig) {
+        return DnsApiFp(this.configuration).getDnsDomainAvailability(requestParameters.domain, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Is the domains your org has bought here, newest registration first, each carrying the name, when it was registered, when it expires, what the org paid, the registrar order id and the nameservers it points at.  Scoped to the validated principal\'s org — 401 without one, and there is no parameter that reaches another org\'s holdings.  This is the deployment\'s OWN ownership record, not a query to the registrar: it lists what was bought THROUGH this surface, so a domain the org holds elsewhere is not here. The default store is in-process, so a deployment that has not swapped in a durable store answers from what this process registered.
+     * @summary Is the domains your org has bought here, newest registration first, each carrying the name, when it was registered, when it expires, what the org paid, the registrar order id and the nameservers it points at.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DnsApi
+     */
+    public getDnsDomainDomains(options?: RawAxiosRequestConfig) {
+        return DnsApiFp(this.configuration).getDnsDomainDomains(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reports registrar reachability honestly: ok only when the wholesale credentials are present AND name.com accepted them on a live call made while you waited.  Missing credentials or an unreachable registrar is 503 carrying configured, reachable and the reason, so an operator reads the blocker instead of guessing at it. It takes no principal, like every subsystem health probe.
+     * @summary Reports registrar reachability honestly: ok only when the wholesale credentials are present AND name.com accepted them on a live call made while you waited.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DnsApi
+     */
+    public getDnsDomainHealth(options?: RawAxiosRequestConfig) {
+        return DnsApiFp(this.configuration).getDnsDomainHealth(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Finds names built from the keyword q, plus the registrar\'s alternate-TLD suggestions, and answers a quote for each: the name, whether it is purchasable, whether it is premium, the first-term and renewal price in cents, and the TLD.  Prices are RETAIL — this deployment\'s markup is already applied and the wholesale cost is never on the wire.  It requires a validated principal; 401 without one. Nothing is charged and nothing is held — a quote is not a reservation, and the price is re-quoted at purchase, so a name quoted here can be gone or dearer by the time you buy it. A deployment with no registrar credentials answers 503.
+     * @summary Finds names built from the keyword q, plus the registrar\'s alternate-TLD suggestions, and answers a quote for each: the name, whether it is purchasable, whether it is premium, the first-term and renewal price in cents, and the TLD.
+     * @param {DnsApiGetDnsDomainSearchRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DnsApi
+     */
+    public getDnsDomainSearch(requestParameters: DnsApiGetDnsDomainSearchRequest, options?: RawAxiosRequestConfig) {
+        return DnsApiFp(this.configuration).getDnsDomainSearch(requestParameters.q, requestParameters.tld, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1017,6 +1587,42 @@ export class DnsApi extends BaseAPI {
      */
     public patchDnsZonesByZoneRecordsByRecord(requestParameters: DnsApiPatchDnsZonesByZoneRecordsByRecordRequest, options?: RawAxiosRequestConfig) {
         return DnsApiFp(this.configuration).patchDnsZonesByZoneRecordsByRecord(requestParameters.zone, requestParameters.record, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Buys a domain for your org and answers the ownership record together with the quote it was bought at.  The order of operations is the product guarantee: quote, refuse anything unpurchasable or unpriced, AUTHORIZE the org\'s prepaid balance, provision the authoritative zone in Hanzo DNS, register at the registrar already pointing at Hanzo\'s nameservers, and only then CAPTURE the charge and record ownership. A registrar failure therefore leaves the balance untouched — the org is never billed for a domain it did not get.  It requires a validated principal; that principal\'s org owns the domain and is the ledger the charge lands on. Re-buying a name the org already holds is 409, not a second purchase.  Refusals are distinct on purpose: 402 when the prepaid balance cannot cover the quoted price, 409 when the name is not available, 503 when the deployment has no registrar credentials, and the registrar\'s own message with its own 4xx — or 502 for its 5xx — when it rejects the purchase. Zone provisioning is best-effort: if the zone service is down the domain is still registered against Hanzo\'s nameservers and the zone reconciles afterwards, rather than the purchase failing.
+     * @summary Buys a domain for your org and answers the ownership record together with the quote it was bought at.
+     * @param {DnsApiPostDnsDomainRegisterRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DnsApi
+     */
+    public postDnsDomainRegister(requestParameters: DnsApiPostDnsDomainRegisterRequest, options?: RawAxiosRequestConfig) {
+        return DnsApiFp(this.configuration).postDnsDomainRegister(requestParameters.dnsOrder, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Extends a domain your org already owns and answers the updated record with its new expiry alongside what was paid.  Ownership is the gate: a name the caller\'s org does not hold is 404, so a renewal can never reach another tenant\'s domain.  The price is re-quoted at the CURRENT renewal rate rather than the one paid at purchase. If the registrar returns no renewal price the org\'s original price is charged instead, so a renewal is never accidentally free. The balance is authorized before the registrar is called and captured after it confirms — 402 when the prepaid balance cannot cover it, 503 when the deployment has no registrar credentials. Requires a validated principal.
+     * @summary Extends a domain your org already owns and answers the updated record with its new expiry alongside what was paid.
+     * @param {DnsApiPostDnsDomainRenewRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DnsApi
+     */
+    public postDnsDomainRenew(requestParameters: DnsApiPostDnsDomainRenewRequest, options?: RawAxiosRequestConfig) {
+        return DnsApiFp(this.configuration).postDnsDomainRenew(requestParameters.dnsRenewReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Moves a domain you own at another registrar onto your org here, using its authCode, and answers the same record-plus-quote a purchase does.  It is priced and charged exactly like a registration: authorize the org\'s prepaid balance, ask the registrar for the transfer, capture only after the registrar accepts. A name the registrar will not price is 409, an insufficient balance is 402, and a deployment with no registrar credentials is 503.  It requires a validated principal; the ownership record is written under that org as soon as the registrar ACCEPTS the request, which is not the same instant the transfer completes at the losing registrar. Unlike a registration this does not provision a zone, so the record carries this deployment\'s configured nameservers.
+     * @summary Moves a domain you own at another registrar onto your org here, using its authCode, and answers the same record-plus-quote a purchase does.
+     * @param {DnsApiPostDnsDomainTransferRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof DnsApi
+     */
+    public postDnsDomainTransfer(requestParameters: DnsApiPostDnsDomainTransferRequest, options?: RawAxiosRequestConfig) {
+        return DnsApiFp(this.configuration).postDnsDomainTransfer(requestParameters.dnsTransferReq, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

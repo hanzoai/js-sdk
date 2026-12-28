@@ -27,12 +27,6 @@ export interface ProviderGithubCreateRepoReq {
      */
     'description'?: string;
     /**
-     * LinkRepoCamel is an optional camelCase alias for link_repo.
-     * @type {string}
-     * @memberof ProviderGithubCreateRepoReq
-     */
-    'linkRepo'?: string;
-    /**
      * LinkRepo is an optional Hanzo Git repository name in the caller\'s org; when set, the new GitHub repository\'s clone URL is registered as an outbound mirror target on that Hanzo Git repository so commits sync immediately.
      * @type {string}
      * @memberof ProviderGithubCreateRepoReq

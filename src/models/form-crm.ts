@@ -27,7 +27,7 @@ export interface FormCRM {
      */
     'company'?: string;
     /**
-     * Consent is the ref of the yes_no field that is the respondent\'s consent to be contacted. Its answer reaches the CRM exactly as given; unanswered, the CRM is told nothing.
+     * 
      * @type {string}
      * @memberof FormCRM
      */
@@ -39,7 +39,7 @@ export interface FormCRM {
      */
     'email'?: string;
     /**
-     * Intake files each completed response on arrival as a person plus an opportunity, instead of only on an existing person\'s timeline. It needs a claimed identity and an address or phone to know the person by.
+     * 
      * @type {boolean}
      * @memberof FormCRM
      */
@@ -57,7 +57,7 @@ export interface FormCRM {
      */
     'name'?: string;
     /**
-     * Phone is the ref of the phone field whose answer is the person\'s phone.
+     * 
      * @type {string}
      * @memberof FormCRM
      */

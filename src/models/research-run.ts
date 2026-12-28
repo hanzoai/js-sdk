@@ -15,7 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { ResearchDerivation } from './research-derivation';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { ResearchMeasure } from './research-measure';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { ResearchScientist } from './research-scientist';
 
 /**
  * 
@@ -30,7 +36,7 @@ export interface ResearchRun {
      */
     'agent_harness'?: string;
     /**
-     * AgentModel identifies the AI model that executed or authored this run (e.g. \"gpt6.3-astra\", \"fable-5.2\", \"zen7\", \"antigravity\"). Persisted and queryable via ?agent_model= and grouped in GET /v1/research/correlate.
+     * AgentModel identifies the AI model that executed or authored this run (e.g. \"gpt6.3-astra\", \"fable-5.2\", \"zen7\", \"gemini-neon-high\"). Persisted and queryable via ?agent_model= and grouped in GET /v1/research/correlate.
      * @type {string}
      * @memberof ResearchRun
      */
@@ -72,6 +78,12 @@ export interface ResearchRun {
      */
     'canonical'?: boolean;
     /**
+     * CheckpointSHA256 is the checkpoint the engine that answered was pinned to, 64 lowercase hex, for an eval run served by our own engine. Only the eval service sets it.
+     * @type {string}
+     * @memberof ResearchRun
+     */
+    'checkpoint_sha256'?: string;
+    /**
      * Commit is the commit the harness was frozen at. Together with the digests above and the knobs beside them it is what \"re-runnable from its own record\" means.
      * @type {string}
      * @memberof ResearchRun
@@ -96,6 +108,18 @@ export interface ResearchRun {
      */
     'dataset_digest'?: string;
     /**
+     * Derived is how the server decided holdout_blind and provenance_clean when this version was filed: each value with its rule, its basis and the records it read. The promotion gate derives them again over the ledger as it stands.
+     * @type {Array<ResearchDerivation>}
+     * @memberof ResearchRun
+     */
+    'derived'?: Array<ResearchDerivation>;
+    /**
+     * DiscoveryKind classifies first-class scientific outcomes (confirmed_improvement, contradicted_claim, leaked_holdout, contamination_finding, negative_control, verified_audit) for equal 1:1 experimenter and auditor credit.
+     * @type {string}
+     * @memberof ResearchRun
+     */
+    'discovery_kind'?: string;
+    /**
      * DurationMS is the wall-clock execution duration in milliseconds, when recorded.
      * @type {number}
      * @memberof ResearchRun
@@ -114,6 +138,12 @@ export interface ResearchRun {
      */
     'ended'?: string;
     /**
+     * EvidenceRefs lists per-question/per-item evidence artifact digests or URIs verified in the research artifact/evidence store. Required for promotion.
+     * @type {Array<string>}
+     * @memberof ResearchRun
+     */
+    'evidence_refs'?: Array<string>;
+    /**
      * ExperimentGroup ties head-to-head runs across different agent models and harnesses executing the same task or benchmark together for correlation and leaderboard ranking.
      * @type {string}
      * @memberof ResearchRun
@@ -126,11 +156,41 @@ export interface ResearchRun {
      */
     'facts_digest'?: string;
     /**
+     * HoldoutBlind is DERIVED, never taken from a write: the server sets it from the hypothesis this run names, true only when that hypothesis was registered before the run\'s reported start and before the run was first filed. A value sent in a write is ignored; `derived` carries the basis.
+     * @type {boolean}
+     * @memberof ResearchRun
+     */
+    'holdout_blind'?: boolean;
+    /**
+     * HoldoutInfluencedSelection is the filer\'s own report that holdout data influenced selection. It can only fail the promotion gate closed with holdout_leakage_detected; no value of it makes a run blind.
+     * @type {boolean}
+     * @memberof ResearchRun
+     */
+    'holdout_influenced_selection'?: boolean;
+    /**
+     * Hypothesis is the hypothesis_id (sha256:<hex>) of the pre-registered hypothesis this run tests, when it tests one. A write that names one the project does not hold is refused; holdout_blind is derived from it.
+     * @type {string}
+     * @memberof ResearchRun
+     */
+    'hypothesis'?: string;
+    /**
+     * HypothesisID is the id of the pre-registered hypothesis an eval run tests, as the caller of the eval service named it: the ledger\'s own sha256:<hex> id or the id a science lineage registered it under. Only the eval service sets it.
+     * @type {string}
+     * @memberof ResearchRun
+     */
+    'hypothesis_id'?: string;
+    /**
      * ID is the run\'s stable id — the run directory\'s name by convention, `<benchmark>-<split>-<config>-<system>`, carrying no date. It is the key versions accrue under: a correction re-sent with this id appends a new version beside the old rather than replacing it, which is how a run published from a checkpoint is fixed without erasing what was published. Required on a write.
      * @type {string}
      * @memberof ResearchRun
      */
     'id'?: string;
+    /**
+     * InfraErrors is how many of those items came back with no answer the eval service could verify, each of which scores wrong. Only the eval service sets it.
+     * @type {number}
+     * @memberof ResearchRun
+     */
+    'infra_errors'?: number;
     /**
      * K is the retrieval depth. Null means the record does not say — never 0, which would claim the run retrieved nothing.
      * @type {number}
@@ -144,6 +204,12 @@ export interface ResearchRun {
      */
     'key'?: string;
     /**
+     * Kind is what the run is: eval for a run the eval service graded. Only the eval service sets it; a write that sets it is refused.
+     * @type {string}
+     * @memberof ResearchRun
+     */
+    'kind'?: string;
+    /**
      * MaxTokens is the reader\'s answer cap. Null means the record does not say.
      * @type {number}
      * @memberof ResearchRun
@@ -156,7 +222,7 @@ export interface ResearchRun {
      */
     'mcp_client'?: string;
     /**
-     * Measures are the run\'s numbers, one row per (category, metric), with the intervals the harness reported.
+     * Measures are the run\'s numbers, one row per (category, metric), with the interval the ledger derived from the verdicts. Only the eval service files them, in the scored-run op on the plane; a write to /v1/research/runs that sets one is refused.
      * @type {Array<ResearchMeasure>}
      * @memberof ResearchRun
      */
@@ -186,6 +252,18 @@ export interface ResearchRun {
      */
     'prompt_digest'?: string;
     /**
+     * ProvenanceAuditRef names the decontamination record in the store, an artifact by its sha256 or a piece of evidence by its uri, hash or id.
+     * @type {string}
+     * @memberof ResearchRun
+     */
+    'provenance_audit_ref'?: string;
+    /**
+     * ProvenanceClean is DERIVED, never taken from a write: the server sets it from the decontamination record provenance_audit_ref names, true only when that record covers this run\'s dataset_digest and its own counts show no overlap. A value sent in a write is ignored; `derived` carries the basis.
+     * @type {boolean}
+     * @memberof ResearchRun
+     */
+    'provenance_clean'?: boolean;
+    /**
      * Publishable is consent to publish this run to the commons. A write forces false; only a grant sets it.
      * @type {boolean}
      * @memberof ResearchRun
@@ -204,11 +282,29 @@ export interface ResearchRun {
      */
     'reader'?: string;
     /**
+     * ReceiptSHA256 is the content address (64 lowercase hex) of the run receipt the eval service made for this run, stored in the ledger\'s artifacts. Only the eval service sets it.
+     * @type {string}
+     * @memberof ResearchRun
+     */
+    'receipt_sha256'?: string;
+    /**
+     * ReplicatedFrom names a prior run ID independently replicated by this run.
+     * @type {string}
+     * @memberof ResearchRun
+     */
+    'replicated_from'?: string;
+    /**
      * Revision is this version\'s declared kind: original, corrected or retracted. Anything else, including empty, reads as original. A retracted latest version WITHDRAWS the id; every earlier version stays retained.
      * @type {string}
      * @memberof ResearchRun
      */
     'revision'?: string;
+    /**
+     * Scientist carries normalized structured attribution (harness, model, model_revision, host), kept synchronized with agent_harness/agent_model and X-Agent-*_/X-Scientist-* request headers on write.
+     * @type {ResearchScientist}
+     * @memberof ResearchRun
+     */
+    'scientist'?: ResearchScientist;
     /**
      * Split is which of the benchmark\'s declared splits the run covered. Empty means the record does not say, and two runs cannot be compared across differing splits.
      * @type {string}
@@ -239,6 +335,12 @@ export interface ResearchRun {
      * @memberof ResearchRun
      */
     'temperature'?: number;
+    /**
+     * TotalSamples is how many items the eval run drew. Only the eval service sets it.
+     * @type {number}
+     * @memberof ResearchRun
+     */
+    'total_samples'?: number;
     /**
      * Trainable is consent to train on this run. A write forces false; only a grant sets it. Recording a run conveys no training right.
      * @type {boolean}

@@ -66,6 +66,18 @@ export interface ResearchCorrelateOut {
      */
     'study'?: string;
     /**
+     * TotalConfirmedImprovements is the total confirmed improvements across all groups.
+     * @type {number}
+     * @memberof ResearchCorrelateOut
+     */
+    'total_confirmed_improvements'?: number;
+    /**
+     * TotalFalsificationDiscoveries is the total falsification/audit discoveries across all groups.
+     * @type {number}
+     * @memberof ResearchCorrelateOut
+     */
+    'total_falsification_discoveries'?: number;
+    /**
      * TotalGroups is len(groups).
      * @type {number}
      * @memberof ResearchCorrelateOut

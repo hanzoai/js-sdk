@@ -48,6 +48,12 @@ export interface ScienceCreateRunOut {
      */
     'benchmark_id'?: string;
     /**
+     * By is the verified caller who submitted or recorded the run.
+     * @type {string}
+     * @memberof ScienceCreateRunOut
+     */
+    'by'?: string;
+    /**
      * 
      * @type {string}
      * @memberof ScienceCreateRunOut
@@ -95,6 +101,12 @@ export interface ScienceCreateRunOut {
      * @memberof ScienceCreateRunOut
      */
     'kind'?: string;
+    /**
+     * Machine is the device id the run was queued for.
+     * @type {string}
+     * @memberof ScienceCreateRunOut
+     */
+    'machine'?: string;
     /**
      * 
      * @type {string}
@@ -167,5 +179,11 @@ export interface ScienceCreateRunOut {
      * @memberof ScienceCreateRunOut
      */
     'verified_checks'?: Array<string>;
+    /**
+     * Waiting says why the run is not expected to start at once.
+     * @type {string}
+     * @memberof ScienceCreateRunOut
+     */
+    'waiting'?: string;
 }
 

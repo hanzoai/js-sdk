@@ -39,13 +39,13 @@ export interface GuideCreateVentureIn {
      */
     'initialBudgetMicroUSD'?: number;
     /**
-     * Members optionally seats initial subjects on this venture. Set at creation only; seats change afterwards through assign_member and revoke_member.
+     * Members optionally assigns initial teammate subjects access to this venture.
      * @type {Array<string>}
      * @memberof GuideCreateVentureIn
      */
     'members'?: Array<string>;
     /**
-     * Owner is the subject of the venture lead driving the venture. Set at creation only; a resume never changes it.
+     * Owner names the venture lead (person or lead agent handle) driving the venture.
      * @type {string}
      * @memberof GuideCreateVentureIn
      */
@@ -63,7 +63,7 @@ export interface GuideCreateVentureIn {
      */
     'slug'?: string;
     /**
-     * Sponsor is the subject of the studio partner sponsoring the venture. Set at creation only; a resume never changes it.
+     * Sponsor names the studio partner or executive sponsoring the venture.
      * @type {string}
      * @memberof GuideCreateVentureIn
      */
@@ -92,5 +92,11 @@ export interface GuideCreateVentureIn {
      * @memberof GuideCreateVentureIn
      */
     'title'?: string;
+    /**
+     * VentureOrg optionally names the explicit venture organization slug; when omitted it defaults to \"<studioOrg>--<slug>\".
+     * @type {string}
+     * @memberof GuideCreateVentureIn
+     */
+    'ventureOrg'?: string;
 }
 

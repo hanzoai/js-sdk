@@ -24,7 +24,7 @@ import type { ScienceCanonicalProtocolSpec } from './science-canonical-protocol-
 import type { ScienceManifestOperation } from './science-manifest-operation';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { ScienceScienceProgram } from './science-science-program';
+import type { ScienceProgram } from './science-program';
 
 /**
  * 
@@ -82,10 +82,10 @@ export interface ScienceManifestOut {
     'operations'?: Array<ScienceManifestOperation>;
     /**
      * 
-     * @type {Array<ScienceScienceProgram>}
+     * @type {Array<ScienceProgram>}
      * @memberof ScienceManifestOut
      */
-    'programs'?: Array<ScienceScienceProgram>;
+    'programs'?: Array<ScienceProgram>;
     /**
      * 
      * @type {Array<ScienceCanonicalProtocolSpec>}

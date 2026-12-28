@@ -13,6 +13,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { ScienceHealthUpstreams } from './science-health-upstreams';
 
 /**
  * 
@@ -21,16 +24,22 @@
  */
 export interface ScienceHealthOut {
     /**
-     * OK is true when the /v1/science composition routes are mounted and dispatching.
+     * OK is true whenever the embedded /v1/zoo plugin is mounted and serving.
      * @type {boolean}
      * @memberof ScienceHealthOut
      */
     'ok'?: boolean;
     /**
-     * Subsystem names the subsystem (\"science\").
+     * Subsystem names the subsystem (\"zoo\").
      * @type {string}
      * @memberof ScienceHealthOut
      */
     'subsystem'?: string;
+    /**
+     * Upstreams summarizes live readiness of composed sources.
+     * @type {ScienceHealthUpstreams}
+     * @memberof ScienceHealthOut
+     */
+    'upstreams'?: ScienceHealthUpstreams;
 }
 

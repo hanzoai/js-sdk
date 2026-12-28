@@ -31,12 +31,628 @@ import type { PubsubBusMessage } from '../models';
 import type { PubsubBusPublish } from '../models';
 // @ts-ignore
 import type { PubsubBusRequest } from '../models';
+// @ts-ignore
+import type { PubsubConfig } from '../models';
+// @ts-ignore
+import type { PubsubConsumer } from '../models';
+// @ts-ignore
+import type { PubsubHealth } from '../models';
+// @ts-ignore
+import type { PubsubInfoOut } from '../models';
+// @ts-ignore
+import type { PubsubMakeIn } from '../models';
+// @ts-ignore
+import type { PubsubNextIn } from '../models';
+// @ts-ignore
+import type { PubsubPickOut } from '../models';
+// @ts-ignore
+import type { PubsubPurge } from '../models';
+// @ts-ignore
+import type { PubsubPurgeOut } from '../models';
+// @ts-ignore
+import type { PubsubReadOut } from '../models';
+// @ts-ignore
+import type { PubsubStream } from '../models';
+// @ts-ignore
+import type { PubsubStreams } from '../models';
 /**
  * PubsubApi - axios parameter creator
  * @export
  */
 export const PubsubApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * Removes a stream with all its messages and consumers. Irreversible.
+         * @summary Removes a stream with all its messages and consumers.
+         * @param {string} name Name is the stream name, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteMqStreamByName: async (name: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('deleteMqStreamByName', 'name', name)
+            const localVarPath = `/v1/mq/stream/{name}`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Erases one message by sequence; the sequence gap remains.
+         * @summary Erases one message by sequence; the sequence gap remains.
+         * @param {string} name Name is the stream name, from the path.
+         * @param {number} seq Seq is the message\&#39;s stream sequence, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteMqStreamByNameMessageBySeq: async (name: string, seq: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('deleteMqStreamByNameMessageBySeq', 'name', name)
+            // verify required parameter 'seq' is not null or undefined
+            assertParamExists('deleteMqStreamByNameMessageBySeq', 'seq', seq)
+            const localVarPath = `/v1/mq/stream/{name}/message/{seq}`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
+                .replace(`{${"seq"}}`, encodeURIComponent(String(seq)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Removes a consumer and its delivery state; unacknowledged messages stay in the stream.
+         * @summary Removes a consumer and its delivery state; unacknowledged messages stay in the stream.
+         * @param {string} stream Stream is the stream name, from the path.
+         * @param {string} name Name is the consumer name, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteMqStreamByStreamConsumerByName: async (stream: string, name: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'stream' is not null or undefined
+            assertParamExists('deleteMqStreamByStreamConsumerByName', 'stream', stream)
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('deleteMqStreamByStreamConsumerByName', 'name', name)
+            const localVarPath = `/v1/mq/stream/{stream}/consumer/{name}`
+                .replace(`{${"stream"}}`, encodeURIComponent(String(stream)))
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reports whether the message plane behind this surface answers.
+         * @summary Reports whether the message plane behind this surface answers.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getMqHealth: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/mq/health`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the broker\'s identity and the org\'s stream count.
+         * @summary Returns the broker\'s identity and the org\'s stream count.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getMqInfo: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/mq/info`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the org\'s streams, name-ordered, with their live state.
+         * @summary Returns the org\'s streams, name-ordered, with their live state.
+         * @param {number} [limit] Limit caps the streams returned (1–1000, default 100).
+         * @param {number} [offset] Offset skips that many streams, name-ordered.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getMqStream: async (limit?: number, offset?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/mq/stream`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one stream\'s configuration and live state.
+         * @summary Returns one stream\'s configuration and live state.
+         * @param {string} name Name is the stream name, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getMqStreamByName: async (name: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('getMqStreamByName', 'name', name)
+            const localVarPath = `/v1/mq/stream/{name}`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reads stored messages without a consumer: by sequence, by newest on a subject, or walking a subject forward from a sequence.
+         * @summary Reads stored messages without a consumer: by sequence, by newest on a subject, or walking a subject forward from a sequence.
+         * @param {string} name Name is the stream name, from the path.
+         * @param {number} [seq] Seq reads the message at this sequence (with next_by_subject: the walk\&#39;s start).
+         * @param {string} [lastBySubject] LastBySubject reads the newest message on this org-relative subject.
+         * @param {string} [nextBySubject] NextBySubject walks forward from seq collecting messages on this org-relative subject (wildcards supported).
+         * @param {number} [limit] Limit caps a next_by_subject walk (1–1000, default 100).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getMqStreamByNameMessage: async (name: string, seq?: number, lastBySubject?: string, nextBySubject?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('getMqStreamByNameMessage', 'name', name)
+            const localVarPath = `/v1/mq/stream/{name}/message`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (seq !== undefined) {
+                localVarQueryParameter['seq'] = seq;
+            }
+
+            if (lastBySubject !== undefined) {
+                localVarQueryParameter['last_by_subject'] = lastBySubject;
+            }
+
+            if (nextBySubject !== undefined) {
+                localVarQueryParameter['next_by_subject'] = nextBySubject;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns a stream\'s consumers, name-ordered, with delivery state.
+         * @summary Returns a stream\'s consumers, name-ordered, with delivery state.
+         * @param {string} stream Stream is the stream name, from the path.
+         * @param {number} [limit] Limit caps the consumers returned (1–1000, default 100).
+         * @param {number} [offset] Offset skips that many consumers, name-ordered.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getMqStreamByStreamConsumer: async (stream: string, limit?: number, offset?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'stream' is not null or undefined
+            assertParamExists('getMqStreamByStreamConsumer', 'stream', stream)
+            const localVarPath = `/v1/mq/stream/{stream}/consumer`
+                .replace(`{${"stream"}}`, encodeURIComponent(String(stream)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one consumer\'s configuration and delivery state.
+         * @summary Returns one consumer\'s configuration and delivery state.
+         * @param {string} stream Stream is the stream name, from the path.
+         * @param {string} name Name is the consumer name, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getMqStreamByStreamConsumerByName: async (stream: string, name: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'stream' is not null or undefined
+            assertParamExists('getMqStreamByStreamConsumerByName', 'stream', stream)
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('getMqStreamByStreamConsumerByName', 'name', name)
+            const localVarPath = `/v1/mq/stream/{stream}/consumer/{name}`
+                .replace(`{${"stream"}}`, encodeURIComponent(String(stream)))
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Creates a durable stream in the org\'s namespace and returns it.
+         * @summary Creates a durable stream in the org\'s namespace and returns it.
+         * @param {PubsubConfig} pubsubConfig 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postMqStream: async (pubsubConfig: PubsubConfig, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'pubsubConfig' is not null or undefined
+            assertParamExists('postMqStream', 'pubsubConfig', pubsubConfig)
+            const localVarPath = `/v1/mq/stream`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(pubsubConfig, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Removes messages from a stream, leaving its consumers in place.
+         * @summary Removes messages from a stream, leaving its consumers in place.
+         * @param {string} name Name is the stream name, from the path.
+         * @param {PubsubPurge} pubsubPurge 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postMqStreamByNamePurge: async (name: string, pubsubPurge: PubsubPurge, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('postMqStreamByNamePurge', 'name', name)
+            // verify required parameter 'pubsubPurge' is not null or undefined
+            assertParamExists('postMqStreamByNamePurge', 'pubsubPurge', pubsubPurge)
+            const localVarPath = `/v1/mq/stream/{name}/purge`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(pubsubPurge, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Creates a durable pull consumer on a stream and returns it.
+         * @summary Creates a durable pull consumer on a stream and returns it.
+         * @param {string} stream Stream is the stream name, from the path.
+         * @param {PubsubMakeIn} pubsubMakeIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postMqStreamByStreamConsumer: async (stream: string, pubsubMakeIn: PubsubMakeIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'stream' is not null or undefined
+            assertParamExists('postMqStreamByStreamConsumer', 'stream', stream)
+            // verify required parameter 'pubsubMakeIn' is not null or undefined
+            assertParamExists('postMqStreamByStreamConsumer', 'pubsubMakeIn', pubsubMakeIn)
+            const localVarPath = `/v1/mq/stream/{stream}/consumer`
+                .replace(`{${"stream"}}`, encodeURIComponent(String(stream)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(pubsubMakeIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Pulls the consumer\'s next batch. Delivered messages are acknowledged on delivery — the broker will not redeliver what this call returns; an empty wait answers 408.
+         * @summary Pulls the consumer\'s next batch.
+         * @param {string} stream Stream is the stream name, from the path.
+         * @param {string} name Name is the consumer name, from the path.
+         * @param {PubsubNextIn} pubsubNextIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postMqStreamByStreamConsumerByNameNext: async (stream: string, name: string, pubsubNextIn: PubsubNextIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'stream' is not null or undefined
+            assertParamExists('postMqStreamByStreamConsumerByNameNext', 'stream', stream)
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('postMqStreamByStreamConsumerByNameNext', 'name', name)
+            // verify required parameter 'pubsubNextIn' is not null or undefined
+            assertParamExists('postMqStreamByStreamConsumerByNameNext', 'pubsubNextIn', pubsubNextIn)
+            const localVarPath = `/v1/mq/stream/{stream}/consumer/{name}/next`
+                .replace(`{${"stream"}}`, encodeURIComponent(String(stream)))
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(pubsubNextIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * Puts one message on the org\'s bus. When a stream captures the subject the write is DURABLE — the receipt names the stream and sequence only after JetStream has it on storage, and a repeated Nats-Msg-Id header within the dedup window answers duplicate instead of storing twice. When nothing captures it, the message goes out core NATS: delivered to current subscribers, receipt {ok}, nothing retained.
          * @summary Puts one message on the org\'s bus.
@@ -117,6 +733,50 @@ export const PubsubApiAxiosParamCreator = function (configuration?: Configuratio
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * Reconfigures an existing stream; the path names the stream, and the immutable fields (storage, retention) must restate what they are.
+         * @summary Reconfigures an existing stream; the path names the stream, and the immutable fields (storage, retention) must restate what they are.
+         * @param {string} name Name is the stream name, unique within the org (alphanumeric, hyphens, underscores).
+         * @param {PubsubConfig} pubsubConfig 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putMqStreamByName: async (name: string, pubsubConfig: PubsubConfig, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('putMqStreamByName', 'name', name)
+            // verify required parameter 'pubsubConfig' is not null or undefined
+            assertParamExists('putMqStreamByName', 'pubsubConfig', pubsubConfig)
+            const localVarPath = `/v1/mq/stream/{name}`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(pubsubConfig, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -127,6 +787,200 @@ export const PubsubApiAxiosParamCreator = function (configuration?: Configuratio
 export const PubsubApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = PubsubApiAxiosParamCreator(configuration)
     return {
+        /**
+         * Removes a stream with all its messages and consumers. Irreversible.
+         * @summary Removes a stream with all its messages and consumers.
+         * @param {string} name Name is the stream name, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteMqStreamByName(name: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteMqStreamByName(name, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PubsubApi.deleteMqStreamByName']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Erases one message by sequence; the sequence gap remains.
+         * @summary Erases one message by sequence; the sequence gap remains.
+         * @param {string} name Name is the stream name, from the path.
+         * @param {number} seq Seq is the message\&#39;s stream sequence, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteMqStreamByNameMessageBySeq(name: string, seq: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteMqStreamByNameMessageBySeq(name, seq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PubsubApi.deleteMqStreamByNameMessageBySeq']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Removes a consumer and its delivery state; unacknowledged messages stay in the stream.
+         * @summary Removes a consumer and its delivery state; unacknowledged messages stay in the stream.
+         * @param {string} stream Stream is the stream name, from the path.
+         * @param {string} name Name is the consumer name, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteMqStreamByStreamConsumerByName(stream: string, name: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteMqStreamByStreamConsumerByName(stream, name, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PubsubApi.deleteMqStreamByStreamConsumerByName']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reports whether the message plane behind this surface answers.
+         * @summary Reports whether the message plane behind this surface answers.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getMqHealth(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PubsubHealth>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getMqHealth(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PubsubApi.getMqHealth']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the broker\'s identity and the org\'s stream count.
+         * @summary Returns the broker\'s identity and the org\'s stream count.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getMqInfo(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PubsubInfoOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getMqInfo(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PubsubApi.getMqInfo']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the org\'s streams, name-ordered, with their live state.
+         * @summary Returns the org\'s streams, name-ordered, with their live state.
+         * @param {number} [limit] Limit caps the streams returned (1–1000, default 100).
+         * @param {number} [offset] Offset skips that many streams, name-ordered.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getMqStream(limit?: number, offset?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PubsubStreams>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getMqStream(limit, offset, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PubsubApi.getMqStream']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one stream\'s configuration and live state.
+         * @summary Returns one stream\'s configuration and live state.
+         * @param {string} name Name is the stream name, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getMqStreamByName(name: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PubsubStream>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getMqStreamByName(name, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PubsubApi.getMqStreamByName']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reads stored messages without a consumer: by sequence, by newest on a subject, or walking a subject forward from a sequence.
+         * @summary Reads stored messages without a consumer: by sequence, by newest on a subject, or walking a subject forward from a sequence.
+         * @param {string} name Name is the stream name, from the path.
+         * @param {number} [seq] Seq reads the message at this sequence (with next_by_subject: the walk\&#39;s start).
+         * @param {string} [lastBySubject] LastBySubject reads the newest message on this org-relative subject.
+         * @param {string} [nextBySubject] NextBySubject walks forward from seq collecting messages on this org-relative subject (wildcards supported).
+         * @param {number} [limit] Limit caps a next_by_subject walk (1–1000, default 100).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getMqStreamByNameMessage(name: string, seq?: number, lastBySubject?: string, nextBySubject?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PubsubReadOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getMqStreamByNameMessage(name, seq, lastBySubject, nextBySubject, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PubsubApi.getMqStreamByNameMessage']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns a stream\'s consumers, name-ordered, with delivery state.
+         * @summary Returns a stream\'s consumers, name-ordered, with delivery state.
+         * @param {string} stream Stream is the stream name, from the path.
+         * @param {number} [limit] Limit caps the consumers returned (1–1000, default 100).
+         * @param {number} [offset] Offset skips that many consumers, name-ordered.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getMqStreamByStreamConsumer(stream: string, limit?: number, offset?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PubsubPickOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getMqStreamByStreamConsumer(stream, limit, offset, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PubsubApi.getMqStreamByStreamConsumer']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one consumer\'s configuration and delivery state.
+         * @summary Returns one consumer\'s configuration and delivery state.
+         * @param {string} stream Stream is the stream name, from the path.
+         * @param {string} name Name is the consumer name, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getMqStreamByStreamConsumerByName(stream: string, name: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PubsubConsumer>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getMqStreamByStreamConsumerByName(stream, name, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PubsubApi.getMqStreamByStreamConsumerByName']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Creates a durable stream in the org\'s namespace and returns it.
+         * @summary Creates a durable stream in the org\'s namespace and returns it.
+         * @param {PubsubConfig} pubsubConfig 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postMqStream(pubsubConfig: PubsubConfig, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PubsubStream>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postMqStream(pubsubConfig, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PubsubApi.postMqStream']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Removes messages from a stream, leaving its consumers in place.
+         * @summary Removes messages from a stream, leaving its consumers in place.
+         * @param {string} name Name is the stream name, from the path.
+         * @param {PubsubPurge} pubsubPurge 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postMqStreamByNamePurge(name: string, pubsubPurge: PubsubPurge, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PubsubPurgeOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postMqStreamByNamePurge(name, pubsubPurge, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PubsubApi.postMqStreamByNamePurge']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Creates a durable pull consumer on a stream and returns it.
+         * @summary Creates a durable pull consumer on a stream and returns it.
+         * @param {string} stream Stream is the stream name, from the path.
+         * @param {PubsubMakeIn} pubsubMakeIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postMqStreamByStreamConsumer(stream: string, pubsubMakeIn: PubsubMakeIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PubsubConsumer>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postMqStreamByStreamConsumer(stream, pubsubMakeIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PubsubApi.postMqStreamByStreamConsumer']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Pulls the consumer\'s next batch. Delivered messages are acknowledged on delivery — the broker will not redeliver what this call returns; an empty wait answers 408.
+         * @summary Pulls the consumer\'s next batch.
+         * @param {string} stream Stream is the stream name, from the path.
+         * @param {string} name Name is the consumer name, from the path.
+         * @param {PubsubNextIn} pubsubNextIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postMqStreamByStreamConsumerByNameNext(stream: string, name: string, pubsubNextIn: PubsubNextIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PubsubReadOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postMqStreamByStreamConsumerByNameNext(stream, name, pubsubNextIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PubsubApi.postMqStreamByStreamConsumerByNameNext']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
         /**
          * Puts one message on the org\'s bus. When a stream captures the subject the write is DURABLE — the receipt names the stream and sequence only after JetStream has it on storage, and a repeated Nats-Msg-Id header within the dedup window answers duplicate instead of storing twice. When nothing captures it, the message goes out core NATS: delivered to current subscribers, receipt {ok}, nothing retained.
          * @summary Puts one message on the org\'s bus.
@@ -153,6 +1007,20 @@ export const PubsubApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['PubsubApi.postPubsubRequest']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * Reconfigures an existing stream; the path names the stream, and the immutable fields (storage, retention) must restate what they are.
+         * @summary Reconfigures an existing stream; the path names the stream, and the immutable fields (storage, retention) must restate what they are.
+         * @param {string} name Name is the stream name, unique within the org (alphanumeric, hyphens, underscores).
+         * @param {PubsubConfig} pubsubConfig 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async putMqStreamByName(name: string, pubsubConfig: PubsubConfig, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PubsubStream>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.putMqStreamByName(name, pubsubConfig, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PubsubApi.putMqStreamByName']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -163,6 +1031,144 @@ export const PubsubApiFp = function(configuration?: Configuration) {
 export const PubsubApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = PubsubApiFp(configuration)
     return {
+        /**
+         * Removes a stream with all its messages and consumers. Irreversible.
+         * @summary Removes a stream with all its messages and consumers.
+         * @param {PubsubApiDeleteMqStreamByNameRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteMqStreamByName(requestParameters: PubsubApiDeleteMqStreamByNameRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.deleteMqStreamByName(requestParameters.name, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Erases one message by sequence; the sequence gap remains.
+         * @summary Erases one message by sequence; the sequence gap remains.
+         * @param {PubsubApiDeleteMqStreamByNameMessageBySeqRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteMqStreamByNameMessageBySeq(requestParameters: PubsubApiDeleteMqStreamByNameMessageBySeqRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.deleteMqStreamByNameMessageBySeq(requestParameters.name, requestParameters.seq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Removes a consumer and its delivery state; unacknowledged messages stay in the stream.
+         * @summary Removes a consumer and its delivery state; unacknowledged messages stay in the stream.
+         * @param {PubsubApiDeleteMqStreamByStreamConsumerByNameRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteMqStreamByStreamConsumerByName(requestParameters: PubsubApiDeleteMqStreamByStreamConsumerByNameRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.deleteMqStreamByStreamConsumerByName(requestParameters.stream, requestParameters.name, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reports whether the message plane behind this surface answers.
+         * @summary Reports whether the message plane behind this surface answers.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getMqHealth(options?: RawAxiosRequestConfig): AxiosPromise<PubsubHealth> {
+            return localVarFp.getMqHealth(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the broker\'s identity and the org\'s stream count.
+         * @summary Returns the broker\'s identity and the org\'s stream count.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getMqInfo(options?: RawAxiosRequestConfig): AxiosPromise<PubsubInfoOut> {
+            return localVarFp.getMqInfo(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the org\'s streams, name-ordered, with their live state.
+         * @summary Returns the org\'s streams, name-ordered, with their live state.
+         * @param {PubsubApiGetMqStreamRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getMqStream(requestParameters: PubsubApiGetMqStreamRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<PubsubStreams> {
+            return localVarFp.getMqStream(requestParameters.limit, requestParameters.offset, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one stream\'s configuration and live state.
+         * @summary Returns one stream\'s configuration and live state.
+         * @param {PubsubApiGetMqStreamByNameRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getMqStreamByName(requestParameters: PubsubApiGetMqStreamByNameRequest, options?: RawAxiosRequestConfig): AxiosPromise<PubsubStream> {
+            return localVarFp.getMqStreamByName(requestParameters.name, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reads stored messages without a consumer: by sequence, by newest on a subject, or walking a subject forward from a sequence.
+         * @summary Reads stored messages without a consumer: by sequence, by newest on a subject, or walking a subject forward from a sequence.
+         * @param {PubsubApiGetMqStreamByNameMessageRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getMqStreamByNameMessage(requestParameters: PubsubApiGetMqStreamByNameMessageRequest, options?: RawAxiosRequestConfig): AxiosPromise<PubsubReadOut> {
+            return localVarFp.getMqStreamByNameMessage(requestParameters.name, requestParameters.seq, requestParameters.lastBySubject, requestParameters.nextBySubject, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns a stream\'s consumers, name-ordered, with delivery state.
+         * @summary Returns a stream\'s consumers, name-ordered, with delivery state.
+         * @param {PubsubApiGetMqStreamByStreamConsumerRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getMqStreamByStreamConsumer(requestParameters: PubsubApiGetMqStreamByStreamConsumerRequest, options?: RawAxiosRequestConfig): AxiosPromise<PubsubPickOut> {
+            return localVarFp.getMqStreamByStreamConsumer(requestParameters.stream, requestParameters.limit, requestParameters.offset, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one consumer\'s configuration and delivery state.
+         * @summary Returns one consumer\'s configuration and delivery state.
+         * @param {PubsubApiGetMqStreamByStreamConsumerByNameRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getMqStreamByStreamConsumerByName(requestParameters: PubsubApiGetMqStreamByStreamConsumerByNameRequest, options?: RawAxiosRequestConfig): AxiosPromise<PubsubConsumer> {
+            return localVarFp.getMqStreamByStreamConsumerByName(requestParameters.stream, requestParameters.name, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Creates a durable stream in the org\'s namespace and returns it.
+         * @summary Creates a durable stream in the org\'s namespace and returns it.
+         * @param {PubsubApiPostMqStreamRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postMqStream(requestParameters: PubsubApiPostMqStreamRequest, options?: RawAxiosRequestConfig): AxiosPromise<PubsubStream> {
+            return localVarFp.postMqStream(requestParameters.pubsubConfig, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Removes messages from a stream, leaving its consumers in place.
+         * @summary Removes messages from a stream, leaving its consumers in place.
+         * @param {PubsubApiPostMqStreamByNamePurgeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postMqStreamByNamePurge(requestParameters: PubsubApiPostMqStreamByNamePurgeRequest, options?: RawAxiosRequestConfig): AxiosPromise<PubsubPurgeOut> {
+            return localVarFp.postMqStreamByNamePurge(requestParameters.name, requestParameters.pubsubPurge, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Creates a durable pull consumer on a stream and returns it.
+         * @summary Creates a durable pull consumer on a stream and returns it.
+         * @param {PubsubApiPostMqStreamByStreamConsumerRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postMqStreamByStreamConsumer(requestParameters: PubsubApiPostMqStreamByStreamConsumerRequest, options?: RawAxiosRequestConfig): AxiosPromise<PubsubConsumer> {
+            return localVarFp.postMqStreamByStreamConsumer(requestParameters.stream, requestParameters.pubsubMakeIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Pulls the consumer\'s next batch. Delivered messages are acknowledged on delivery — the broker will not redeliver what this call returns; an empty wait answers 408.
+         * @summary Pulls the consumer\'s next batch.
+         * @param {PubsubApiPostMqStreamByStreamConsumerByNameNextRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postMqStreamByStreamConsumerByNameNext(requestParameters: PubsubApiPostMqStreamByStreamConsumerByNameNextRequest, options?: RawAxiosRequestConfig): AxiosPromise<PubsubReadOut> {
+            return localVarFp.postMqStreamByStreamConsumerByNameNext(requestParameters.stream, requestParameters.name, requestParameters.pubsubNextIn, options).then((request) => request(axios, basePath));
+        },
         /**
          * Puts one message on the org\'s bus. When a stream captures the subject the write is DURABLE — the receipt names the stream and sequence only after JetStream has it on storage, and a repeated Nats-Msg-Id header within the dedup window answers duplicate instead of storing twice. When nothing captures it, the message goes out core NATS: delivered to current subscribers, receipt {ok}, nothing retained.
          * @summary Puts one message on the org\'s bus.
@@ -183,8 +1189,284 @@ export const PubsubApiFactory = function (configuration?: Configuration, basePat
         postPubsubRequest(requestParameters: PubsubApiPostPubsubRequestRequest, options?: RawAxiosRequestConfig): AxiosPromise<PubsubBusMessage> {
             return localVarFp.postPubsubRequest(requestParameters.pubsubBusRequest, options).then((request) => request(axios, basePath));
         },
+        /**
+         * Reconfigures an existing stream; the path names the stream, and the immutable fields (storage, retention) must restate what they are.
+         * @summary Reconfigures an existing stream; the path names the stream, and the immutable fields (storage, retention) must restate what they are.
+         * @param {PubsubApiPutMqStreamByNameRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putMqStreamByName(requestParameters: PubsubApiPutMqStreamByNameRequest, options?: RawAxiosRequestConfig): AxiosPromise<PubsubStream> {
+            return localVarFp.putMqStreamByName(requestParameters.name, requestParameters.pubsubConfig, options).then((request) => request(axios, basePath));
+        },
     };
 };
+
+/**
+ * Request parameters for deleteMqStreamByName operation in PubsubApi.
+ * @export
+ * @interface PubsubApiDeleteMqStreamByNameRequest
+ */
+export interface PubsubApiDeleteMqStreamByNameRequest {
+    /**
+     * Name is the stream name, from the path.
+     * @type {string}
+     * @memberof PubsubApiDeleteMqStreamByName
+     */
+    readonly name: string
+}
+
+/**
+ * Request parameters for deleteMqStreamByNameMessageBySeq operation in PubsubApi.
+ * @export
+ * @interface PubsubApiDeleteMqStreamByNameMessageBySeqRequest
+ */
+export interface PubsubApiDeleteMqStreamByNameMessageBySeqRequest {
+    /**
+     * Name is the stream name, from the path.
+     * @type {string}
+     * @memberof PubsubApiDeleteMqStreamByNameMessageBySeq
+     */
+    readonly name: string
+
+    /**
+     * Seq is the message\&#39;s stream sequence, from the path.
+     * @type {number}
+     * @memberof PubsubApiDeleteMqStreamByNameMessageBySeq
+     */
+    readonly seq: number
+}
+
+/**
+ * Request parameters for deleteMqStreamByStreamConsumerByName operation in PubsubApi.
+ * @export
+ * @interface PubsubApiDeleteMqStreamByStreamConsumerByNameRequest
+ */
+export interface PubsubApiDeleteMqStreamByStreamConsumerByNameRequest {
+    /**
+     * Stream is the stream name, from the path.
+     * @type {string}
+     * @memberof PubsubApiDeleteMqStreamByStreamConsumerByName
+     */
+    readonly stream: string
+
+    /**
+     * Name is the consumer name, from the path.
+     * @type {string}
+     * @memberof PubsubApiDeleteMqStreamByStreamConsumerByName
+     */
+    readonly name: string
+}
+
+/**
+ * Request parameters for getMqStream operation in PubsubApi.
+ * @export
+ * @interface PubsubApiGetMqStreamRequest
+ */
+export interface PubsubApiGetMqStreamRequest {
+    /**
+     * Limit caps the streams returned (1–1000, default 100).
+     * @type {number}
+     * @memberof PubsubApiGetMqStream
+     */
+    readonly limit?: number
+
+    /**
+     * Offset skips that many streams, name-ordered.
+     * @type {number}
+     * @memberof PubsubApiGetMqStream
+     */
+    readonly offset?: number
+}
+
+/**
+ * Request parameters for getMqStreamByName operation in PubsubApi.
+ * @export
+ * @interface PubsubApiGetMqStreamByNameRequest
+ */
+export interface PubsubApiGetMqStreamByNameRequest {
+    /**
+     * Name is the stream name, from the path.
+     * @type {string}
+     * @memberof PubsubApiGetMqStreamByName
+     */
+    readonly name: string
+}
+
+/**
+ * Request parameters for getMqStreamByNameMessage operation in PubsubApi.
+ * @export
+ * @interface PubsubApiGetMqStreamByNameMessageRequest
+ */
+export interface PubsubApiGetMqStreamByNameMessageRequest {
+    /**
+     * Name is the stream name, from the path.
+     * @type {string}
+     * @memberof PubsubApiGetMqStreamByNameMessage
+     */
+    readonly name: string
+
+    /**
+     * Seq reads the message at this sequence (with next_by_subject: the walk\&#39;s start).
+     * @type {number}
+     * @memberof PubsubApiGetMqStreamByNameMessage
+     */
+    readonly seq?: number
+
+    /**
+     * LastBySubject reads the newest message on this org-relative subject.
+     * @type {string}
+     * @memberof PubsubApiGetMqStreamByNameMessage
+     */
+    readonly lastBySubject?: string
+
+    /**
+     * NextBySubject walks forward from seq collecting messages on this org-relative subject (wildcards supported).
+     * @type {string}
+     * @memberof PubsubApiGetMqStreamByNameMessage
+     */
+    readonly nextBySubject?: string
+
+    /**
+     * Limit caps a next_by_subject walk (1–1000, default 100).
+     * @type {number}
+     * @memberof PubsubApiGetMqStreamByNameMessage
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getMqStreamByStreamConsumer operation in PubsubApi.
+ * @export
+ * @interface PubsubApiGetMqStreamByStreamConsumerRequest
+ */
+export interface PubsubApiGetMqStreamByStreamConsumerRequest {
+    /**
+     * Stream is the stream name, from the path.
+     * @type {string}
+     * @memberof PubsubApiGetMqStreamByStreamConsumer
+     */
+    readonly stream: string
+
+    /**
+     * Limit caps the consumers returned (1–1000, default 100).
+     * @type {number}
+     * @memberof PubsubApiGetMqStreamByStreamConsumer
+     */
+    readonly limit?: number
+
+    /**
+     * Offset skips that many consumers, name-ordered.
+     * @type {number}
+     * @memberof PubsubApiGetMqStreamByStreamConsumer
+     */
+    readonly offset?: number
+}
+
+/**
+ * Request parameters for getMqStreamByStreamConsumerByName operation in PubsubApi.
+ * @export
+ * @interface PubsubApiGetMqStreamByStreamConsumerByNameRequest
+ */
+export interface PubsubApiGetMqStreamByStreamConsumerByNameRequest {
+    /**
+     * Stream is the stream name, from the path.
+     * @type {string}
+     * @memberof PubsubApiGetMqStreamByStreamConsumerByName
+     */
+    readonly stream: string
+
+    /**
+     * Name is the consumer name, from the path.
+     * @type {string}
+     * @memberof PubsubApiGetMqStreamByStreamConsumerByName
+     */
+    readonly name: string
+}
+
+/**
+ * Request parameters for postMqStream operation in PubsubApi.
+ * @export
+ * @interface PubsubApiPostMqStreamRequest
+ */
+export interface PubsubApiPostMqStreamRequest {
+    /**
+     * 
+     * @type {PubsubConfig}
+     * @memberof PubsubApiPostMqStream
+     */
+    readonly pubsubConfig: PubsubConfig
+}
+
+/**
+ * Request parameters for postMqStreamByNamePurge operation in PubsubApi.
+ * @export
+ * @interface PubsubApiPostMqStreamByNamePurgeRequest
+ */
+export interface PubsubApiPostMqStreamByNamePurgeRequest {
+    /**
+     * Name is the stream name, from the path.
+     * @type {string}
+     * @memberof PubsubApiPostMqStreamByNamePurge
+     */
+    readonly name: string
+
+    /**
+     * 
+     * @type {PubsubPurge}
+     * @memberof PubsubApiPostMqStreamByNamePurge
+     */
+    readonly pubsubPurge: PubsubPurge
+}
+
+/**
+ * Request parameters for postMqStreamByStreamConsumer operation in PubsubApi.
+ * @export
+ * @interface PubsubApiPostMqStreamByStreamConsumerRequest
+ */
+export interface PubsubApiPostMqStreamByStreamConsumerRequest {
+    /**
+     * Stream is the stream name, from the path.
+     * @type {string}
+     * @memberof PubsubApiPostMqStreamByStreamConsumer
+     */
+    readonly stream: string
+
+    /**
+     * 
+     * @type {PubsubMakeIn}
+     * @memberof PubsubApiPostMqStreamByStreamConsumer
+     */
+    readonly pubsubMakeIn: PubsubMakeIn
+}
+
+/**
+ * Request parameters for postMqStreamByStreamConsumerByNameNext operation in PubsubApi.
+ * @export
+ * @interface PubsubApiPostMqStreamByStreamConsumerByNameNextRequest
+ */
+export interface PubsubApiPostMqStreamByStreamConsumerByNameNextRequest {
+    /**
+     * Stream is the stream name, from the path.
+     * @type {string}
+     * @memberof PubsubApiPostMqStreamByStreamConsumerByNameNext
+     */
+    readonly stream: string
+
+    /**
+     * Name is the consumer name, from the path.
+     * @type {string}
+     * @memberof PubsubApiPostMqStreamByStreamConsumerByNameNext
+     */
+    readonly name: string
+
+    /**
+     * 
+     * @type {PubsubNextIn}
+     * @memberof PubsubApiPostMqStreamByStreamConsumerByNameNext
+     */
+    readonly pubsubNextIn: PubsubNextIn
+}
 
 /**
  * Request parameters for postPubsubPublish operation in PubsubApi.
@@ -215,12 +1497,199 @@ export interface PubsubApiPostPubsubRequestRequest {
 }
 
 /**
+ * Request parameters for putMqStreamByName operation in PubsubApi.
+ * @export
+ * @interface PubsubApiPutMqStreamByNameRequest
+ */
+export interface PubsubApiPutMqStreamByNameRequest {
+    /**
+     * Name is the stream name, unique within the org (alphanumeric, hyphens, underscores).
+     * @type {string}
+     * @memberof PubsubApiPutMqStreamByName
+     */
+    readonly name: string
+
+    /**
+     * 
+     * @type {PubsubConfig}
+     * @memberof PubsubApiPutMqStreamByName
+     */
+    readonly pubsubConfig: PubsubConfig
+}
+
+/**
  * PubsubApi - object-oriented interface
  * @export
  * @class PubsubApi
  * @extends {BaseAPI}
  */
 export class PubsubApi extends BaseAPI {
+    /**
+     * Removes a stream with all its messages and consumers. Irreversible.
+     * @summary Removes a stream with all its messages and consumers.
+     * @param {PubsubApiDeleteMqStreamByNameRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PubsubApi
+     */
+    public deleteMqStreamByName(requestParameters: PubsubApiDeleteMqStreamByNameRequest, options?: RawAxiosRequestConfig) {
+        return PubsubApiFp(this.configuration).deleteMqStreamByName(requestParameters.name, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Erases one message by sequence; the sequence gap remains.
+     * @summary Erases one message by sequence; the sequence gap remains.
+     * @param {PubsubApiDeleteMqStreamByNameMessageBySeqRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PubsubApi
+     */
+    public deleteMqStreamByNameMessageBySeq(requestParameters: PubsubApiDeleteMqStreamByNameMessageBySeqRequest, options?: RawAxiosRequestConfig) {
+        return PubsubApiFp(this.configuration).deleteMqStreamByNameMessageBySeq(requestParameters.name, requestParameters.seq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Removes a consumer and its delivery state; unacknowledged messages stay in the stream.
+     * @summary Removes a consumer and its delivery state; unacknowledged messages stay in the stream.
+     * @param {PubsubApiDeleteMqStreamByStreamConsumerByNameRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PubsubApi
+     */
+    public deleteMqStreamByStreamConsumerByName(requestParameters: PubsubApiDeleteMqStreamByStreamConsumerByNameRequest, options?: RawAxiosRequestConfig) {
+        return PubsubApiFp(this.configuration).deleteMqStreamByStreamConsumerByName(requestParameters.stream, requestParameters.name, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reports whether the message plane behind this surface answers.
+     * @summary Reports whether the message plane behind this surface answers.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PubsubApi
+     */
+    public getMqHealth(options?: RawAxiosRequestConfig) {
+        return PubsubApiFp(this.configuration).getMqHealth(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the broker\'s identity and the org\'s stream count.
+     * @summary Returns the broker\'s identity and the org\'s stream count.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PubsubApi
+     */
+    public getMqInfo(options?: RawAxiosRequestConfig) {
+        return PubsubApiFp(this.configuration).getMqInfo(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the org\'s streams, name-ordered, with their live state.
+     * @summary Returns the org\'s streams, name-ordered, with their live state.
+     * @param {PubsubApiGetMqStreamRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PubsubApi
+     */
+    public getMqStream(requestParameters: PubsubApiGetMqStreamRequest = {}, options?: RawAxiosRequestConfig) {
+        return PubsubApiFp(this.configuration).getMqStream(requestParameters.limit, requestParameters.offset, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one stream\'s configuration and live state.
+     * @summary Returns one stream\'s configuration and live state.
+     * @param {PubsubApiGetMqStreamByNameRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PubsubApi
+     */
+    public getMqStreamByName(requestParameters: PubsubApiGetMqStreamByNameRequest, options?: RawAxiosRequestConfig) {
+        return PubsubApiFp(this.configuration).getMqStreamByName(requestParameters.name, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reads stored messages without a consumer: by sequence, by newest on a subject, or walking a subject forward from a sequence.
+     * @summary Reads stored messages without a consumer: by sequence, by newest on a subject, or walking a subject forward from a sequence.
+     * @param {PubsubApiGetMqStreamByNameMessageRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PubsubApi
+     */
+    public getMqStreamByNameMessage(requestParameters: PubsubApiGetMqStreamByNameMessageRequest, options?: RawAxiosRequestConfig) {
+        return PubsubApiFp(this.configuration).getMqStreamByNameMessage(requestParameters.name, requestParameters.seq, requestParameters.lastBySubject, requestParameters.nextBySubject, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns a stream\'s consumers, name-ordered, with delivery state.
+     * @summary Returns a stream\'s consumers, name-ordered, with delivery state.
+     * @param {PubsubApiGetMqStreamByStreamConsumerRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PubsubApi
+     */
+    public getMqStreamByStreamConsumer(requestParameters: PubsubApiGetMqStreamByStreamConsumerRequest, options?: RawAxiosRequestConfig) {
+        return PubsubApiFp(this.configuration).getMqStreamByStreamConsumer(requestParameters.stream, requestParameters.limit, requestParameters.offset, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one consumer\'s configuration and delivery state.
+     * @summary Returns one consumer\'s configuration and delivery state.
+     * @param {PubsubApiGetMqStreamByStreamConsumerByNameRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PubsubApi
+     */
+    public getMqStreamByStreamConsumerByName(requestParameters: PubsubApiGetMqStreamByStreamConsumerByNameRequest, options?: RawAxiosRequestConfig) {
+        return PubsubApiFp(this.configuration).getMqStreamByStreamConsumerByName(requestParameters.stream, requestParameters.name, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creates a durable stream in the org\'s namespace and returns it.
+     * @summary Creates a durable stream in the org\'s namespace and returns it.
+     * @param {PubsubApiPostMqStreamRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PubsubApi
+     */
+    public postMqStream(requestParameters: PubsubApiPostMqStreamRequest, options?: RawAxiosRequestConfig) {
+        return PubsubApiFp(this.configuration).postMqStream(requestParameters.pubsubConfig, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Removes messages from a stream, leaving its consumers in place.
+     * @summary Removes messages from a stream, leaving its consumers in place.
+     * @param {PubsubApiPostMqStreamByNamePurgeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PubsubApi
+     */
+    public postMqStreamByNamePurge(requestParameters: PubsubApiPostMqStreamByNamePurgeRequest, options?: RawAxiosRequestConfig) {
+        return PubsubApiFp(this.configuration).postMqStreamByNamePurge(requestParameters.name, requestParameters.pubsubPurge, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creates a durable pull consumer on a stream and returns it.
+     * @summary Creates a durable pull consumer on a stream and returns it.
+     * @param {PubsubApiPostMqStreamByStreamConsumerRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PubsubApi
+     */
+    public postMqStreamByStreamConsumer(requestParameters: PubsubApiPostMqStreamByStreamConsumerRequest, options?: RawAxiosRequestConfig) {
+        return PubsubApiFp(this.configuration).postMqStreamByStreamConsumer(requestParameters.stream, requestParameters.pubsubMakeIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Pulls the consumer\'s next batch. Delivered messages are acknowledged on delivery — the broker will not redeliver what this call returns; an empty wait answers 408.
+     * @summary Pulls the consumer\'s next batch.
+     * @param {PubsubApiPostMqStreamByStreamConsumerByNameNextRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PubsubApi
+     */
+    public postMqStreamByStreamConsumerByNameNext(requestParameters: PubsubApiPostMqStreamByStreamConsumerByNameNextRequest, options?: RawAxiosRequestConfig) {
+        return PubsubApiFp(this.configuration).postMqStreamByStreamConsumerByNameNext(requestParameters.stream, requestParameters.name, requestParameters.pubsubNextIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * Puts one message on the org\'s bus. When a stream captures the subject the write is DURABLE — the receipt names the stream and sequence only after JetStream has it on storage, and a repeated Nats-Msg-Id header within the dedup window answers duplicate instead of storing twice. When nothing captures it, the message goes out core NATS: delivered to current subscribers, receipt {ok}, nothing retained.
      * @summary Puts one message on the org\'s bus.
@@ -243,6 +1712,18 @@ export class PubsubApi extends BaseAPI {
      */
     public postPubsubRequest(requestParameters: PubsubApiPostPubsubRequestRequest, options?: RawAxiosRequestConfig) {
         return PubsubApiFp(this.configuration).postPubsubRequest(requestParameters.pubsubBusRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reconfigures an existing stream; the path names the stream, and the immutable fields (storage, retention) must restate what they are.
+     * @summary Reconfigures an existing stream; the path names the stream, and the immutable fields (storage, retention) must restate what they are.
+     * @param {PubsubApiPutMqStreamByNameRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PubsubApi
+     */
+    public putMqStreamByName(requestParameters: PubsubApiPutMqStreamByNameRequest, options?: RawAxiosRequestConfig) {
+        return PubsubApiFp(this.configuration).putMqStreamByName(requestParameters.name, requestParameters.pubsubConfig, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

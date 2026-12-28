@@ -13,6 +13,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { ResearchScientist } from './research-scientist';
 
 /**
  * 
@@ -27,7 +30,7 @@ export interface ResearchExperiment {
      */
     'agent_harness'?: string;
     /**
-     * AgentModel identifies the AI model that authored or executed this experiment (e.g. \"gpt6.3-astra\", \"fable-5.2\", \"zen7\", \"antigravity\"). Persisted and queryable.
+     * AgentModel identifies the AI model that authored or executed this experiment (e.g. \"gpt6.3-astra\", \"fable-5.2\", \"zen7\", \"gemini-neon-high\"). Persisted and queryable.
      * @type {string}
      * @memberof ResearchExperiment
      */
@@ -158,6 +161,12 @@ export interface ResearchExperiment {
      * @memberof ResearchExperiment
      */
     'revision'?: string;
+    /**
+     * Scientist carries normalized structured attribution (harness, model, model_revision, host), kept synchronized with agent_harness/agent_model and X-Agent-*_/X-Scientist-* request headers on write.
+     * @type {ResearchScientist}
+     * @memberof ResearchExperiment
+     */
+    'scientist'?: ResearchScientist;
     /**
      * Seq is the server-assigned monotone append clock stamped when this version was recorded. Ignored on ingest; returned on reads so supersession order is externally auditable.
      * @type {number}

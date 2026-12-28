@@ -34,6 +34,8 @@ import type { AnalyticsQueryIn } from '../models';
 // @ts-ignore
 import type { AnalyticsQueryOut } from '../models';
 // @ts-ignore
+import type { AnalyticsStreamOut } from '../models';
+// @ts-ignore
 import type { ProblemDetails } from '../models';
 /**
  * AnalyticsApi - axios parameter creator
@@ -233,12 +235,15 @@ export const AnalyticsApiAxiosParamCreator = function (configuration?: Configura
             };
         },
         /**
-         * Holds one text/event-stream open per viewer while coalescing all viewers on the same authorized scope (`global` for SuperAdmin, `org:<slug>` for tenant callers) onto ONE shared backend refresh loop. Publishes monotonic `version` integers: `event: snapshot` on connect, `event: delta` when the version advances, and `: ping` every 25s. Pass `?since_version=<n>` on reconnect to receive `: up-to-date` instead of resending an unchanged snapshot.
-         * @summary Stream coalesced real-time analytics updates as Server-Sent Events
+         * Returns the current analytics KPI snapshot and canonical ZAP realtime subscription metadata (/v1/zap + /v1/ws) for the caller\'s authorized scope. Live updates are delivered over the unified ZAP event bus rather than a per-service SSE hub.
+         * @summary Returns the current analytics KPI snapshot and canonical ZAP realtime subscription metadata (/v1/zap + /v1/ws) for the caller\'s authorized scope.
+         * @param {string} [scope] Scope optionally requests \&quot;global\&quot; (SuperAdmin only) or \&quot;org\&quot;.
+         * @param {string} [org] Org optionally targets one organization slug (SuperAdmin or caller\&#39;s own org).
+         * @param {string} [sinceVersion] SinceVersion optionally names the caller\&#39;s last-seen revision to check whether it is up to date.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getAnalyticsStream: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        analyticsStream: async (scope?: string, org?: string, sinceVersion?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/analytics/stream`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -254,6 +259,18 @@ export const AnalyticsApiAxiosParamCreator = function (configuration?: Configura
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (scope !== undefined) {
+                localVarQueryParameter['scope'] = scope;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (sinceVersion !== undefined) {
+                localVarQueryParameter['since_version'] = sinceVersion;
+            }
 
 
     
@@ -341,15 +358,18 @@ export const AnalyticsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Holds one text/event-stream open per viewer while coalescing all viewers on the same authorized scope (`global` for SuperAdmin, `org:<slug>` for tenant callers) onto ONE shared backend refresh loop. Publishes monotonic `version` integers: `event: snapshot` on connect, `event: delta` when the version advances, and `: ping` every 25s. Pass `?since_version=<n>` on reconnect to receive `: up-to-date` instead of resending an unchanged snapshot.
-         * @summary Stream coalesced real-time analytics updates as Server-Sent Events
+         * Returns the current analytics KPI snapshot and canonical ZAP realtime subscription metadata (/v1/zap + /v1/ws) for the caller\'s authorized scope. Live updates are delivered over the unified ZAP event bus rather than a per-service SSE hub.
+         * @summary Returns the current analytics KPI snapshot and canonical ZAP realtime subscription metadata (/v1/zap + /v1/ws) for the caller\'s authorized scope.
+         * @param {string} [scope] Scope optionally requests \&quot;global\&quot; (SuperAdmin only) or \&quot;org\&quot;.
+         * @param {string} [org] Org optionally targets one organization slug (SuperAdmin or caller\&#39;s own org).
+         * @param {string} [sinceVersion] SinceVersion optionally names the caller\&#39;s last-seen revision to check whether it is up to date.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getAnalyticsStream(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getAnalyticsStream(options);
+        async analyticsStream(scope?: string, org?: string, sinceVersion?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AnalyticsStreamOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.analyticsStream(scope, org, sinceVersion, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['AnalyticsApi.getAnalyticsStream']?.[localVarOperationServerIndex]?.url;
+            const localVarOperationServerBasePath = operationServerMap['AnalyticsApi.analyticsStream']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -411,13 +431,14 @@ export const AnalyticsApiFactory = function (configuration?: Configuration, base
             return localVarFp.analyticsQuery(requestParameters.analyticsQueryIn, options).then((request) => request(axios, basePath));
         },
         /**
-         * Holds one text/event-stream open per viewer while coalescing all viewers on the same authorized scope (`global` for SuperAdmin, `org:<slug>` for tenant callers) onto ONE shared backend refresh loop. Publishes monotonic `version` integers: `event: snapshot` on connect, `event: delta` when the version advances, and `: ping` every 25s. Pass `?since_version=<n>` on reconnect to receive `: up-to-date` instead of resending an unchanged snapshot.
-         * @summary Stream coalesced real-time analytics updates as Server-Sent Events
+         * Returns the current analytics KPI snapshot and canonical ZAP realtime subscription metadata (/v1/zap + /v1/ws) for the caller\'s authorized scope. Live updates are delivered over the unified ZAP event bus rather than a per-service SSE hub.
+         * @summary Returns the current analytics KPI snapshot and canonical ZAP realtime subscription metadata (/v1/zap + /v1/ws) for the caller\'s authorized scope.
+         * @param {AnalyticsApiAnalyticsStreamRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getAnalyticsStream(options?: RawAxiosRequestConfig): AxiosPromise<File> {
-            return localVarFp.getAnalyticsStream(options).then((request) => request(axios, basePath));
+        analyticsStream(requestParameters: AnalyticsApiAnalyticsStreamRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<AnalyticsStreamOut> {
+            return localVarFp.analyticsStream(requestParameters.scope, requestParameters.org, requestParameters.sinceVersion, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -469,6 +490,34 @@ export interface AnalyticsApiAnalyticsQueryRequest {
      * @memberof AnalyticsApiAnalyticsQuery
      */
     readonly analyticsQueryIn: AnalyticsQueryIn
+}
+
+/**
+ * Request parameters for analyticsStream operation in AnalyticsApi.
+ * @export
+ * @interface AnalyticsApiAnalyticsStreamRequest
+ */
+export interface AnalyticsApiAnalyticsStreamRequest {
+    /**
+     * Scope optionally requests \&quot;global\&quot; (SuperAdmin only) or \&quot;org\&quot;.
+     * @type {string}
+     * @memberof AnalyticsApiAnalyticsStream
+     */
+    readonly scope?: string
+
+    /**
+     * Org optionally targets one organization slug (SuperAdmin or caller\&#39;s own org).
+     * @type {string}
+     * @memberof AnalyticsApiAnalyticsStream
+     */
+    readonly org?: string
+
+    /**
+     * SinceVersion optionally names the caller\&#39;s last-seen revision to check whether it is up to date.
+     * @type {string}
+     * @memberof AnalyticsApiAnalyticsStream
+     */
+    readonly sinceVersion?: string
 }
 
 /**
@@ -537,14 +586,15 @@ export class AnalyticsApi extends BaseAPI {
     }
 
     /**
-     * Holds one text/event-stream open per viewer while coalescing all viewers on the same authorized scope (`global` for SuperAdmin, `org:<slug>` for tenant callers) onto ONE shared backend refresh loop. Publishes monotonic `version` integers: `event: snapshot` on connect, `event: delta` when the version advances, and `: ping` every 25s. Pass `?since_version=<n>` on reconnect to receive `: up-to-date` instead of resending an unchanged snapshot.
-     * @summary Stream coalesced real-time analytics updates as Server-Sent Events
+     * Returns the current analytics KPI snapshot and canonical ZAP realtime subscription metadata (/v1/zap + /v1/ws) for the caller\'s authorized scope. Live updates are delivered over the unified ZAP event bus rather than a per-service SSE hub.
+     * @summary Returns the current analytics KPI snapshot and canonical ZAP realtime subscription metadata (/v1/zap + /v1/ws) for the caller\'s authorized scope.
+     * @param {AnalyticsApiAnalyticsStreamRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof AnalyticsApi
      */
-    public getAnalyticsStream(options?: RawAxiosRequestConfig) {
-        return AnalyticsApiFp(this.configuration).getAnalyticsStream(options).then((request) => request(this.axios, this.basePath));
+    public analyticsStream(requestParameters: AnalyticsApiAnalyticsStreamRequest = {}, options?: RawAxiosRequestConfig) {
+        return AnalyticsApiFp(this.configuration).analyticsStream(requestParameters.scope, requestParameters.org, requestParameters.sinceVersion, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

@@ -16,6 +16,9 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { ContentChannelResult } from './content-channel-result';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { ContentZooBridgeResult } from './content-zoo-bridge-result';
 
 /**
  * 
@@ -47,5 +50,11 @@ export interface ContentPublishResult {
      * @memberof ContentPublishResult
      */
     'status'?: string;
+    /**
+     * Zoo is the /v1/zoo curated citation claims dispatch outcome when publishing an explicitly Published cms.Paper or cms.Post with non-empty zoo_models. Absent for Draft/In Review/Approved items and marketing DocTypes.
+     * @type {ContentZooBridgeResult}
+     * @memberof ContentPublishResult
+     */
+    'zoo'?: ContentZooBridgeResult;
 }
 

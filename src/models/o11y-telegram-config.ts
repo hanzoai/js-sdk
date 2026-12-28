@@ -46,12 +46,6 @@ export interface O11yTelegramConfig {
     'chat'?: number;
     /**
      * 
-     * @type {string}
-     * @memberof O11yTelegramConfig
-     */
-    'chat_file'?: string;
-    /**
-     * 
      * @type {boolean}
      * @memberof O11yTelegramConfig
      */

@@ -39,6 +39,12 @@ export interface ResearchResearchSummary {
      */
     'benchmarks'?: number;
     /**
+     * ConfirmedImprovements counts verified improvement runs and experiments.
+     * @type {number}
+     * @memberof ResearchResearchSummary
+     */
+    'confirmed_improvements'?: number;
+    /**
      * CostUSD is the total spend in US dollars summed across canonical answered experiments.
      * @type {number}
      * @memberof ResearchResearchSummary
@@ -69,6 +75,18 @@ export interface ResearchResearchSummary {
      */
     'experiments_retained'?: number;
     /**
+     * FalsificationBreakdown breaks down FalsificationDiscoveries by discovery kind.
+     * @type {{ [key: string]: number; }}
+     * @memberof ResearchResearchSummary
+     */
+    'falsification_breakdown'?: { [key: string]: number; };
+    /**
+     * FalsificationDiscoveries counts contradicted claims, leaked holdouts, contamination findings, negative controls, and verified audit runs (1:1 equal credit).
+     * @type {number}
+     * @memberof ResearchResearchSummary
+     */
+    'falsification_discoveries'?: number;
+    /**
      * Project echoes the project filter when narrowed. Absent means the summary spans the whole org.
      * @type {string}
      * @memberof ResearchResearchSummary
@@ -92,6 +110,12 @@ export interface ResearchResearchSummary {
      * @memberof ResearchResearchSummary
      */
     'runs'?: number;
+    /**
+     * ScientificCredit is the equal-weight total ConfirmedImprovements + FalsificationDiscoveries.
+     * @type {number}
+     * @memberof ResearchResearchSummary
+     */
+    'scientific_credit'?: number;
     /**
      * Studies counts canonical studies recorded in the scope.
      * @type {number}

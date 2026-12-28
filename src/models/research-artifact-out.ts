@@ -69,12 +69,6 @@ export interface ResearchArtifactOut {
      */
     'resolved_ids'?: { [key: string]: string; };
     /**
-     * RolledUp is false when the OLAP roll-up was skipped; the SQLite write still stands.
-     * @type {boolean}
-     * @memberof ResearchArtifactOut
-     */
-    'rolled_up'?: boolean;
-    /**
      * SHA256 is the SERVER\'s hash of the bytes — the artifact\'s identity.
      * @type {string}
      * @memberof ResearchArtifactOut

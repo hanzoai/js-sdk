@@ -18,6 +18,9 @@
 import type { ScienceIntegrityAttestation } from './science-integrity-attestation';
 // May contain unused imports in some cases
 // @ts-ignore
+import type { ScienceRecallReceipt } from './science-recall-receipt';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { ScienceRunRef } from './science-run-ref';
 
 /**
@@ -50,6 +53,12 @@ export interface ScienceOperationIn {
      * @memberof ScienceOperationIn
      */
     'kind': string;
+    /**
+     * MemoryReceipts attaches Pure-PQ ML-DSA-65 signed memory recall receipts verified fail-closed on write to prove exact memory commits and recall order seen by this run.
+     * @type {Array<ScienceRecallReceipt>}
+     * @memberof ScienceOperationIn
+     */
+    'memoryReceipts'?: Array<ScienceRecallReceipt>;
     /**
      * 
      * @type {any}

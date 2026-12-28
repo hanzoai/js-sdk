@@ -29,5 +29,11 @@ export interface ContentChannelList {
      * @memberof ContentChannelList
      */
     'data'?: Array<ContentChannel>;
+    /**
+     * Research is the canonical first-party Hanzo research and editorial publishing channels (cms.hanzo.ai, papers.hanzo.ai, blog.hanzo.ai, zenlm.io, zoo).
+     * @type {Array<ContentChannel>}
+     * @memberof ContentChannelList
+     */
+    'research'?: Array<ContentChannel>;
 }
 

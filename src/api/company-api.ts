@@ -70,6 +70,10 @@ import type { CompanyTariff } from '../models';
 // @ts-ignore
 import type { CompanyTariffIn } from '../models';
 // @ts-ignore
+import type { CompanyUpkeep } from '../models';
+// @ts-ignore
+import type { CompanyUpkeepIn } from '../models';
+// @ts-ignore
 import type { DeckOut } from '../models';
 // @ts-ignore
 import type { ProblemDetails } from '../models';
@@ -917,6 +921,46 @@ export const CompanyApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Reports what keeping this entity costs every year, itemised.  Each state line carries the authority that publishes it and the date it was checked, and a franchise tax that scales is marked a minimum rather than quoted as final.
+         * @summary Reports what keeping this entity costs every year, itemised.
+         * @param {CompanyUpkeepIn} companyUpkeepIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCompanyUpkeep: async (companyUpkeepIn: CompanyUpkeepIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'companyUpkeepIn' is not null or undefined
+            assertParamExists('postCompanyUpkeep', 'companyUpkeepIn', companyUpkeepIn)
+            const localVarPath = `/v1/company/upkeep`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(companyUpkeepIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Records the entity kind, the state of formation and the proposed name. Available only at the structure stage; an unknown structure or jurisdiction, or an empty name, is refused with 400.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Records the entity kind, the state of formation and the proposed name.
          * @param {CompanyStructureIn} companyStructureIn 
@@ -1247,6 +1291,19 @@ export const CompanyApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Reports what keeping this entity costs every year, itemised.  Each state line carries the authority that publishes it and the date it was checked, and a franchise tax that scales is marked a minimum rather than quoted as final.
+         * @summary Reports what keeping this entity costs every year, itemised.
+         * @param {CompanyUpkeepIn} companyUpkeepIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postCompanyUpkeep(companyUpkeepIn: CompanyUpkeepIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CompanyUpkeep>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postCompanyUpkeep(companyUpkeepIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CompanyApi.postCompanyUpkeep']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Records the entity kind, the state of formation and the proposed name. Available only at the structure stage; an unknown structure or jurisdiction, or an empty name, is refused with 400.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Records the entity kind, the state of formation and the proposed name.
          * @param {CompanyStructureIn} companyStructureIn 
@@ -1481,6 +1538,16 @@ export const CompanyApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.postCompanyTariff(requestParameters.companyTariffIn, options).then((request) => request(axios, basePath));
         },
         /**
+         * Reports what keeping this entity costs every year, itemised.  Each state line carries the authority that publishes it and the date it was checked, and a franchise tax that scales is marked a minimum rather than quoted as final.
+         * @summary Reports what keeping this entity costs every year, itemised.
+         * @param {CompanyApiPostCompanyUpkeepRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCompanyUpkeep(requestParameters: CompanyApiPostCompanyUpkeepRequest, options?: RawAxiosRequestConfig): AxiosPromise<CompanyUpkeep> {
+            return localVarFp.postCompanyUpkeep(requestParameters.companyUpkeepIn, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Records the entity kind, the state of formation and the proposed name. Available only at the structure stage; an unknown structure or jurisdiction, or an empty name, is refused with 400.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Records the entity kind, the state of formation and the proposed name.
          * @param {CompanyApiPutCompanyStructureRequest} requestParameters Request parameters.
@@ -1694,6 +1761,20 @@ export interface CompanyApiPostCompanyTariffRequest {
      * @memberof CompanyApiPostCompanyTariff
      */
     readonly companyTariffIn: CompanyTariffIn
+}
+
+/**
+ * Request parameters for postCompanyUpkeep operation in CompanyApi.
+ * @export
+ * @interface CompanyApiPostCompanyUpkeepRequest
+ */
+export interface CompanyApiPostCompanyUpkeepRequest {
+    /**
+     * 
+     * @type {CompanyUpkeepIn}
+     * @memberof CompanyApiPostCompanyUpkeep
+     */
+    readonly companyUpkeepIn: CompanyUpkeepIn
 }
 
 /**
@@ -1970,6 +2051,18 @@ export class CompanyApi extends BaseAPI {
      */
     public postCompanyTariff(requestParameters: CompanyApiPostCompanyTariffRequest, options?: RawAxiosRequestConfig) {
         return CompanyApiFp(this.configuration).postCompanyTariff(requestParameters.companyTariffIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reports what keeping this entity costs every year, itemised.  Each state line carries the authority that publishes it and the date it was checked, and a franchise tax that scales is marked a minimum rather than quoted as final.
+     * @summary Reports what keeping this entity costs every year, itemised.
+     * @param {CompanyApiPostCompanyUpkeepRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CompanyApi
+     */
+    public postCompanyUpkeep(requestParameters: CompanyApiPostCompanyUpkeepRequest, options?: RawAxiosRequestConfig) {
+        return CompanyApiFp(this.configuration).postCompanyUpkeep(requestParameters.companyUpkeepIn, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

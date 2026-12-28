@@ -57,7 +57,7 @@ export interface AutoFlowTrigger {
      */
     'strategy'?: string;
     /**
-     * PIECE_TRIGGER | EMPTY
+     * PLUGIN_TRIGGER | EMPTY
      * @type {string}
      * @memberof AutoFlowTrigger
      */

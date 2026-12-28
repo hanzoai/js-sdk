@@ -15,6 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { ResearchDerivation } from './research-derivation';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { ResearchReceiptEvidence } from './research-receipt-evidence';
 
 /**
@@ -53,6 +56,12 @@ export interface ResearchPromotionReceipt {
      * @memberof ResearchPromotionReceipt
      */
     'content_hash'?: string;
+    /**
+     * Derived is what research derived about the candidate when it decided: holdout_blind, provenance_clean and was_replicated, each with its basis.
+     * @type {Array<ResearchDerivation>}
+     * @memberof ResearchPromotionReceipt
+     */
+    'derived'?: Array<ResearchDerivation>;
     /**
      * Digest is sha256:<hex> of this receipt\'s RFC 8785 canonical JSON without the digest member.
      * @type {string}

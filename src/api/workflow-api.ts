@@ -21,12 +21,118 @@ import globalAxios from 'axios';
 import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
+// @ts-ignore
+import type { ProblemDetails } from '../models';
+// @ts-ignore
+import type { WorkflowFlowCreate } from '../models';
+// @ts-ignore
+import type { WorkflowFlowDeleted } from '../models';
+// @ts-ignore
+import type { WorkflowFlowRun } from '../models';
+// @ts-ignore
+import type { WorkflowFlowRunCancelIn } from '../models';
+// @ts-ignore
+import type { WorkflowFlowRunCanceled } from '../models';
+// @ts-ignore
+import type { WorkflowFlowRunView } from '../models';
+// @ts-ignore
+import type { WorkflowFlowStatus } from '../models';
+// @ts-ignore
+import type { WorkflowFlowTriggerRun } from '../models';
+// @ts-ignore
+import type { WorkflowFlowUpdate } from '../models';
+// @ts-ignore
+import type { WorkflowFlowWorkflow } from '../models';
+// @ts-ignore
+import type { WorkflowFlowWorkflowPage } from '../models';
 /**
  * WorkflowApi - axios parameter creator
  * @export
  */
 export const WorkflowApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * Cancels a queued or running execution in the caller\'s org by id. Already-completed runs return 409 Conflict; another tenant\'s run returns 404.
+         * @summary Cancels a queued or running execution in the caller\'s org by id.
+         * @param {string} id ID is the run identifier, bound from the URL path.
+         * @param {WorkflowFlowRunCancelIn} workflowFlowRunCancelIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        cancelFlowRun: async (id: string, workflowFlowRunCancelIn: WorkflowFlowRunCancelIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('cancelFlowRun', 'id', id)
+            // verify required parameter 'workflowFlowRunCancelIn' is not null or undefined
+            assertParamExists('cancelFlowRun', 'workflowFlowRunCancelIn', workflowFlowRunCancelIn)
+            const localVarPath = `/v1/flows/runs/{id}/cancel`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(workflowFlowRunCancelIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Deletes one of the caller\'s flows, disarms any durable schedule, and removes its run records. Ownership is verified first; a foreign id answers 404 and deletes nothing.
+         * @summary Deletes one of the caller\'s flows, disarms any durable schedule, and removes its run records.
+         * @param {string} flow Flow is the flow\&#39;s id, taken from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteFlowsByFlow: async (flow: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'flow' is not null or undefined
+            assertParamExists('deleteFlowsByFlow', 'flow', flow)
+            const localVarPath = `/v1/flows/{flow}`
+                .replace(`{${"flow"}}`, encodeURIComponent(String(flow)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * Answers 307 with Location /v1/workflow/ — this address serves nothing itself. The status and the Location are the same on every method; a GET additionally carries the short HTML body a browser falls back to when it does not follow the redirect itself.  A 307 preserves both the method and the body, so a client that follows redirects re-sends the request unchanged to /v1/workflow/ and nothing is lost. A client that does NOT follow redirects sees only the 307 and performs no work — address /v1/workflow/ directly and the hop disappears.
          * @summary Redirect to the workflow API root
@@ -43,6 +149,307 @@ export const WorkflowApiAxiosParamCreator = function (configuration?: Configurat
             }
 
             const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Inspects one durable run in the caller\'s org by id, including its closed lifecycle status, target device, claiming worker, failure cause, and completed JSON result (redacted for sealed eval.* runs).
+         * @summary Inspects one durable run in the caller\'s org by id, including its closed lifecycle status, target device, claiming worker, failure cause, and completed JSON result (redacted for sealed eval.* runs).
+         * @param {string} id ID is the run identifier, bound from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFlowRun: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getFlowRun', 'id', id)
+            const localVarPath = `/v1/flows/runs/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists the caller\'s flows, newest first, paged. The store is the org\'s own — the page can only ever hold the caller\'s flows.
+         * @summary Lists the caller\'s flows, newest first, paged.
+         * @param {string} [page] Page is the 1-based page of flows to return.
+         * @param {string} [size] Size is how many flows one page holds, at most 100.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFlows: async (page?: string, size?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/flows`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (size !== undefined) {
+                localVarQueryParameter['size'] = size;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reads one of the caller\'s flows — the full record, graph included. A flow outside the caller\'s org answers 404, indistinguishable from one that does not exist.
+         * @summary Reads one of the caller\'s flows — the full record, graph included.
+         * @param {string} flow Flow is the flow\&#39;s id, taken from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFlowsByFlow: async (flow: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'flow' is not null or undefined
+            assertParamExists('getFlowsByFlow', 'flow', flow)
+            const localVarPath = `/v1/flows/{flow}`
+                .replace(`{${"flow"}}`, encodeURIComponent(String(flow)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Holds one text/event-stream open and pushes a frame each time a durable flow, run, activity, or schedule in the caller\'s org transitions state (queued, started, heartbeat, completed, failed, canceled). Supports Last-Event-ID for lossless reconnect. Requires a validated principal with an org (403 otherwise) and filters every frame through the engine\'s per-caller machine-ownership guard. Canonical replacement for GET /v1/workflow/events; also reachable via /v1/flow/events and /v1/flow/runs/events.
+         * @summary Stream realtime durable flow and run events (SSE)
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFlowsEvents: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/flows/events`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists recorded executions on /v1/flow/runs (and /v1/flows/runs):   - Pass `?flow=wf_...` to read one saved flow\'s durable ledger rows and recent traces.   - Omit `flow` to list all durable async runs in the caller\'s org (optionally narrowed     by closed `status`, `target` device id or `\"any\"`, `type`, and `limit`).
+         * @summary Lists recorded executions on /v1/flow/runs (and /v1/flows/runs): - Pass `?flow=wf_...` to read one saved flow\'s durable ledger rows and recent traces.
+         * @param {string} [flow] Flow is the id of a saved flow (wf_...) whose run records to read. Omit to list org-wide async runs.
+         * @param {string} [workflow] Workflow is an alias for Flow on the query string.
+         * @param {string} [status] Status narrows org-wide async runs to one closed lifecycle state: queued, running, stalled, completed, failed, or canceled.
+         * @param {string} [target] Target narrows org-wide async runs to one linked device id (dev_...), or \&quot;any\&quot; for untargeted shared-lane runs.
+         * @param {string} [type] Type narrows org-wide async runs to one handler type (e.g. \&quot;hanzod.run\&quot;, \&quot;research.bench\&quot;).
+         * @param {number} [limit] Limit caps how many org-wide async runs to return (default 100, max 500).
+         * @param {string} [opportunityId] OpportunityID optionally filters durable saved-flow runs to one opportunity (exact match).
+         * @param {string} [idempotencyKey] IdempotencyKey optionally filters durable saved-flow runs to one exact idempotency key.
+         * @param {string} [stage] Stage optionally filters durable saved-flow runs to one exact stage name.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFlowsRuns: async (flow?: string, workflow?: string, status?: string, target?: string, type?: string, limit?: number, opportunityId?: string, idempotencyKey?: string, stage?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/flows/runs`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (flow !== undefined) {
+                localVarQueryParameter['flow'] = flow;
+            }
+
+            if (workflow !== undefined) {
+                localVarQueryParameter['workflow'] = workflow;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (target !== undefined) {
+                localVarQueryParameter['target'] = target;
+            }
+
+            if (type !== undefined) {
+                localVarQueryParameter['type'] = type;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (opportunityId !== undefined) {
+                localVarQueryParameter['opportunity_id'] = opportunityId;
+            }
+
+            if (idempotencyKey !== undefined) {
+                localVarQueryParameter['idempotency_key'] = idempotencyKey;
+            }
+
+            if (stage !== undefined) {
+                localVarQueryParameter['stage'] = stage;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Holds one text/event-stream open and pushes a frame each time a durable flow, run, activity, or schedule in the caller\'s org transitions state (queued, started, heartbeat, completed, failed, canceled). Supports Last-Event-ID for lossless reconnect. Requires a validated principal with an org (403 otherwise) and filters every frame through the engine\'s per-caller machine-ownership guard. Canonical replacement for GET /v1/workflow/events; also reachable via /v1/flow/events and /v1/flow/runs/events.
+         * @summary Stream realtime durable flow and run events (SSE)
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFlowsRunsEvents: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/flows/runs/events`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Names the engine and reports whether the caller\'s org store and shared durable scheduler are open. Durable is measured by opening the store, never assumed.
+         * @summary Names the engine and reports whether the caller\'s org store and shared durable scheduler are open.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFlowsStatus: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/flows/status`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -96,6 +503,50 @@ export const WorkflowApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
+         * Patches one of the caller\'s flows: name, description, graph, locked, enabled, or schedule — only the stated fields move. A locked flow refuses every edit but unlocking. Any change moves updated_at, so an approval granted on the previous version no longer binds. Updating enabled, schedule, or a trigger node synchronizes the durable hanzoai/tasks schedule.
+         * @summary Patches one of the caller\'s flows: name, description, graph, locked, enabled, or schedule — only the stated fields move.
+         * @param {string} flow Flow is the flow\&#39;s id, taken from the path.
+         * @param {WorkflowFlowUpdate} workflowFlowUpdate 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchFlowsByFlow: async (flow: string, workflowFlowUpdate: WorkflowFlowUpdate, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'flow' is not null or undefined
+            assertParamExists('patchFlowsByFlow', 'flow', flow)
+            // verify required parameter 'workflowFlowUpdate' is not null or undefined
+            assertParamExists('patchFlowsByFlow', 'workflowFlowUpdate', workflowFlowUpdate)
+            const localVarPath = `/v1/flows/{flow}`
+                .replace(`{${"flow"}}`, encodeURIComponent(String(flow)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(workflowFlowUpdate, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Answers 307 with Location /v1/workflow/ — this address serves nothing itself. The status and the Location are the same on every method; a GET additionally carries the short HTML body a browser falls back to when it does not follow the redirect itself.  A 307 preserves both the method and the body, so a client that follows redirects re-sends the request unchanged to /v1/workflow/ and nothing is lost. A client that does NOT follow redirects sees only the 307 and performs no work — address /v1/workflow/ directly and the hop disappears.
          * @summary Redirect to the workflow API root
          * @param {*} [options] Override http request option.
@@ -123,6 +574,206 @@ export const WorkflowApiAxiosParamCreator = function (configuration?: Configurat
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Creates a flow in the caller\'s org. The org comes from the validated principal — there is no field by which a caller could place a flow in another org. A graph, when given, must be a hanzo.flow/v1 document. If enabled (or carrying an enabled cron/schedule trigger node), its durable hanzoai/tasks schedule is armed immediately.
+         * @summary Creates a flow in the caller\'s org.
+         * @param {WorkflowFlowCreate} workflowFlowCreate 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postFlows: async (workflowFlowCreate: WorkflowFlowCreate, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workflowFlowCreate' is not null or undefined
+            assertParamExists('postFlows', 'workflowFlowCreate', workflowFlowCreate)
+            const localVarPath = `/v1/flows`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(workflowFlowCreate, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Disables one of the caller\'s flows and disarms any durable hanzoai/tasks schedule registered for it.
+         * @summary Disables one of the caller\'s flows and disarms any durable hanzoai/tasks schedule registered for it.
+         * @param {string} flow Flow is the flow\&#39;s id, taken from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postFlowsByFlowDisable: async (flow: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'flow' is not null or undefined
+            assertParamExists('postFlowsByFlowDisable', 'flow', flow)
+            const localVarPath = `/v1/flows/{flow}/disable`
+                .replace(`{${"flow"}}`, encodeURIComponent(String(flow)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Enables one of the caller\'s flows and arms a durable hanzoai/tasks schedule inside the caller\'s org shard whenever the flow carries a cron or schedule trigger.
+         * @summary Enables one of the caller\'s flows and arms a durable hanzoai/tasks schedule inside the caller\'s org shard whenever the flow carries a cron or schedule trigger.
+         * @param {string} flow Flow is the flow\&#39;s id, taken from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postFlowsByFlowEnable: async (flow: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'flow' is not null or undefined
+            assertParamExists('postFlowsByFlowEnable', 'flow', flow)
+            const localVarPath = `/v1/flows/{flow}/enable`
+                .replace(`{${"flow"}}`, encodeURIComponent(String(flow)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Executes the flow addressed by the URL path synchronously and returns its trace. Supports the same durable idempotency, stage uniqueness, and approval gates as POST /v1/flows/runs.
+         * @summary Executes the flow addressed by the URL path synchronously and returns its trace.
+         * @param {string} flow Flow is the flow\&#39;s id, taken from the path.
+         * @param {WorkflowFlowTriggerRun} workflowFlowTriggerRun 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postFlowsByFlowRun: async (flow: string, workflowFlowTriggerRun: WorkflowFlowTriggerRun, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'flow' is not null or undefined
+            assertParamExists('postFlowsByFlowRun', 'flow', flow)
+            // verify required parameter 'workflowFlowTriggerRun' is not null or undefined
+            assertParamExists('postFlowsByFlowRun', 'workflowFlowTriggerRun', workflowFlowTriggerRun)
+            const localVarPath = `/v1/flows/{flow}/run`
+                .replace(`{${"flow"}}`, encodeURIComponent(String(flow)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(workflowFlowTriggerRun, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Executes work on the unified /v1/flow/runs (and /v1/flows/runs) surface:   - When `flow` (wf_...) is present, runs that saved hanzo.flow/v1 graph     synchronously in Go and returns its trace.   - When `flow` is omitted and `type` (or async target/options) is present,     enqueues a durable async run onto the shared engine for any eligible org     device or a pinned `target` (`dev_...` from `GET /v1/devices`).
+         * @summary Executes work on the unified /v1/flow/runs (and /v1/flows/runs) surface: - When `flow` (wf_...) is present, runs that saved hanzo.flow/v1 graph synchronously in Go and returns its trace.
+         * @param {WorkflowFlowRun} workflowFlowRun 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postFlowsRuns: async (workflowFlowRun: WorkflowFlowRun, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'workflowFlowRun' is not null or undefined
+            assertParamExists('postFlowsRuns', 'workflowFlowRun', workflowFlowRun)
+            const localVarPath = `/v1/flows/runs`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(workflowFlowRun, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -208,6 +859,33 @@ export const WorkflowApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = WorkflowApiAxiosParamCreator(configuration)
     return {
         /**
+         * Cancels a queued or running execution in the caller\'s org by id. Already-completed runs return 409 Conflict; another tenant\'s run returns 404.
+         * @summary Cancels a queued or running execution in the caller\'s org by id.
+         * @param {string} id ID is the run identifier, bound from the URL path.
+         * @param {WorkflowFlowRunCancelIn} workflowFlowRunCancelIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async cancelFlowRun(id: string, workflowFlowRunCancelIn: WorkflowFlowRunCancelIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowFlowRunCanceled>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.cancelFlowRun(id, workflowFlowRunCancelIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['WorkflowApi.cancelFlowRun']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Deletes one of the caller\'s flows, disarms any durable schedule, and removes its run records. Ownership is verified first; a foreign id answers 404 and deletes nothing.
+         * @summary Deletes one of the caller\'s flows, disarms any durable schedule, and removes its run records.
+         * @param {string} flow Flow is the flow\&#39;s id, taken from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteFlowsByFlow(flow: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowFlowDeleted>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteFlowsByFlow(flow, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['WorkflowApi.deleteFlowsByFlow']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Answers 307 with Location /v1/workflow/ — this address serves nothing itself. The status and the Location are the same on every method; a GET additionally carries the short HTML body a browser falls back to when it does not follow the redirect itself.  A 307 preserves both the method and the body, so a client that follows redirects re-sends the request unchanged to /v1/workflow/ and nothing is lost. A client that does NOT follow redirects sees only the 307 and performs no work — address /v1/workflow/ directly and the hop disappears.
          * @summary Redirect to the workflow API root
          * @param {*} [options] Override http request option.
@@ -217,6 +895,103 @@ export const WorkflowApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deleteWorkflow(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['WorkflowApi.deleteWorkflow']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Inspects one durable run in the caller\'s org by id, including its closed lifecycle status, target device, claiming worker, failure cause, and completed JSON result (redacted for sealed eval.* runs).
+         * @summary Inspects one durable run in the caller\'s org by id, including its closed lifecycle status, target device, claiming worker, failure cause, and completed JSON result (redacted for sealed eval.* runs).
+         * @param {string} id ID is the run identifier, bound from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getFlowRun(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowFlowRunView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getFlowRun(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['WorkflowApi.getFlowRun']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists the caller\'s flows, newest first, paged. The store is the org\'s own — the page can only ever hold the caller\'s flows.
+         * @summary Lists the caller\'s flows, newest first, paged.
+         * @param {string} [page] Page is the 1-based page of flows to return.
+         * @param {string} [size] Size is how many flows one page holds, at most 100.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getFlows(page?: string, size?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowFlowWorkflowPage>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getFlows(page, size, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['WorkflowApi.getFlows']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reads one of the caller\'s flows — the full record, graph included. A flow outside the caller\'s org answers 404, indistinguishable from one that does not exist.
+         * @summary Reads one of the caller\'s flows — the full record, graph included.
+         * @param {string} flow Flow is the flow\&#39;s id, taken from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getFlowsByFlow(flow: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowFlowWorkflow>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getFlowsByFlow(flow, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['WorkflowApi.getFlowsByFlow']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Holds one text/event-stream open and pushes a frame each time a durable flow, run, activity, or schedule in the caller\'s org transitions state (queued, started, heartbeat, completed, failed, canceled). Supports Last-Event-ID for lossless reconnect. Requires a validated principal with an org (403 otherwise) and filters every frame through the engine\'s per-caller machine-ownership guard. Canonical replacement for GET /v1/workflow/events; also reachable via /v1/flow/events and /v1/flow/runs/events.
+         * @summary Stream realtime durable flow and run events (SSE)
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getFlowsEvents(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getFlowsEvents(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['WorkflowApi.getFlowsEvents']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists recorded executions on /v1/flow/runs (and /v1/flows/runs):   - Pass `?flow=wf_...` to read one saved flow\'s durable ledger rows and recent traces.   - Omit `flow` to list all durable async runs in the caller\'s org (optionally narrowed     by closed `status`, `target` device id or `\"any\"`, `type`, and `limit`).
+         * @summary Lists recorded executions on /v1/flow/runs (and /v1/flows/runs): - Pass `?flow=wf_...` to read one saved flow\'s durable ledger rows and recent traces.
+         * @param {string} [flow] Flow is the id of a saved flow (wf_...) whose run records to read. Omit to list org-wide async runs.
+         * @param {string} [workflow] Workflow is an alias for Flow on the query string.
+         * @param {string} [status] Status narrows org-wide async runs to one closed lifecycle state: queued, running, stalled, completed, failed, or canceled.
+         * @param {string} [target] Target narrows org-wide async runs to one linked device id (dev_...), or \&quot;any\&quot; for untargeted shared-lane runs.
+         * @param {string} [type] Type narrows org-wide async runs to one handler type (e.g. \&quot;hanzod.run\&quot;, \&quot;research.bench\&quot;).
+         * @param {number} [limit] Limit caps how many org-wide async runs to return (default 100, max 500).
+         * @param {string} [opportunityId] OpportunityID optionally filters durable saved-flow runs to one opportunity (exact match).
+         * @param {string} [idempotencyKey] IdempotencyKey optionally filters durable saved-flow runs to one exact idempotency key.
+         * @param {string} [stage] Stage optionally filters durable saved-flow runs to one exact stage name.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getFlowsRuns(flow?: string, workflow?: string, status?: string, target?: string, type?: string, limit?: number, opportunityId?: string, idempotencyKey?: string, stage?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getFlowsRuns(flow, workflow, status, target, type, limit, opportunityId, idempotencyKey, stage, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['WorkflowApi.getFlowsRuns']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Holds one text/event-stream open and pushes a frame each time a durable flow, run, activity, or schedule in the caller\'s org transitions state (queued, started, heartbeat, completed, failed, canceled). Supports Last-Event-ID for lossless reconnect. Requires a validated principal with an org (403 otherwise) and filters every frame through the engine\'s per-caller machine-ownership guard. Canonical replacement for GET /v1/workflow/events; also reachable via /v1/flow/events and /v1/flow/runs/events.
+         * @summary Stream realtime durable flow and run events (SSE)
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getFlowsRunsEvents(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getFlowsRunsEvents(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['WorkflowApi.getFlowsRunsEvents']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Names the engine and reports whether the caller\'s org store and shared durable scheduler are open. Durable is measured by opening the store, never assumed.
+         * @summary Names the engine and reports whether the caller\'s org store and shared durable scheduler are open.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getFlowsStatus(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowFlowStatus>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getFlowsStatus(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['WorkflowApi.getFlowsStatus']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -232,6 +1007,20 @@ export const WorkflowApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Patches one of the caller\'s flows: name, description, graph, locked, enabled, or schedule — only the stated fields move. A locked flow refuses every edit but unlocking. Any change moves updated_at, so an approval granted on the previous version no longer binds. Updating enabled, schedule, or a trigger node synchronizes the durable hanzoai/tasks schedule.
+         * @summary Patches one of the caller\'s flows: name, description, graph, locked, enabled, or schedule — only the stated fields move.
+         * @param {string} flow Flow is the flow\&#39;s id, taken from the path.
+         * @param {WorkflowFlowUpdate} workflowFlowUpdate 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async patchFlowsByFlow(flow: string, workflowFlowUpdate: WorkflowFlowUpdate, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowFlowWorkflow>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.patchFlowsByFlow(flow, workflowFlowUpdate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['WorkflowApi.patchFlowsByFlow']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Answers 307 with Location /v1/workflow/ — this address serves nothing itself. The status and the Location are the same on every method; a GET additionally carries the short HTML body a browser falls back to when it does not follow the redirect itself.  A 307 preserves both the method and the body, so a client that follows redirects re-sends the request unchanged to /v1/workflow/ and nothing is lost. A client that does NOT follow redirects sees only the 307 and performs no work — address /v1/workflow/ directly and the hop disappears.
          * @summary Redirect to the workflow API root
          * @param {*} [options] Override http request option.
@@ -241,6 +1030,72 @@ export const WorkflowApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.patchWorkflow(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['WorkflowApi.patchWorkflow']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Creates a flow in the caller\'s org. The org comes from the validated principal — there is no field by which a caller could place a flow in another org. A graph, when given, must be a hanzo.flow/v1 document. If enabled (or carrying an enabled cron/schedule trigger node), its durable hanzoai/tasks schedule is armed immediately.
+         * @summary Creates a flow in the caller\'s org.
+         * @param {WorkflowFlowCreate} workflowFlowCreate 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postFlows(workflowFlowCreate: WorkflowFlowCreate, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowFlowWorkflow>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postFlows(workflowFlowCreate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['WorkflowApi.postFlows']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Disables one of the caller\'s flows and disarms any durable hanzoai/tasks schedule registered for it.
+         * @summary Disables one of the caller\'s flows and disarms any durable hanzoai/tasks schedule registered for it.
+         * @param {string} flow Flow is the flow\&#39;s id, taken from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postFlowsByFlowDisable(flow: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowFlowWorkflow>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postFlowsByFlowDisable(flow, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['WorkflowApi.postFlowsByFlowDisable']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Enables one of the caller\'s flows and arms a durable hanzoai/tasks schedule inside the caller\'s org shard whenever the flow carries a cron or schedule trigger.
+         * @summary Enables one of the caller\'s flows and arms a durable hanzoai/tasks schedule inside the caller\'s org shard whenever the flow carries a cron or schedule trigger.
+         * @param {string} flow Flow is the flow\&#39;s id, taken from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postFlowsByFlowEnable(flow: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorkflowFlowWorkflow>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postFlowsByFlowEnable(flow, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['WorkflowApi.postFlowsByFlowEnable']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Executes the flow addressed by the URL path synchronously and returns its trace. Supports the same durable idempotency, stage uniqueness, and approval gates as POST /v1/flows/runs.
+         * @summary Executes the flow addressed by the URL path synchronously and returns its trace.
+         * @param {string} flow Flow is the flow\&#39;s id, taken from the path.
+         * @param {WorkflowFlowTriggerRun} workflowFlowTriggerRun 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postFlowsByFlowRun(flow: string, workflowFlowTriggerRun: WorkflowFlowTriggerRun, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postFlowsByFlowRun(flow, workflowFlowTriggerRun, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['WorkflowApi.postFlowsByFlowRun']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Executes work on the unified /v1/flow/runs (and /v1/flows/runs) surface:   - When `flow` (wf_...) is present, runs that saved hanzo.flow/v1 graph     synchronously in Go and returns its trace.   - When `flow` is omitted and `type` (or async target/options) is present,     enqueues a durable async run onto the shared engine for any eligible org     device or a pinned `target` (`dev_...` from `GET /v1/devices`).
+         * @summary Executes work on the unified /v1/flow/runs (and /v1/flows/runs) surface: - When `flow` (wf_...) is present, runs that saved hanzo.flow/v1 graph synchronously in Go and returns its trace.
+         * @param {WorkflowFlowRun} workflowFlowRun 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postFlowsRuns(workflowFlowRun: WorkflowFlowRun, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postFlowsRuns(workflowFlowRun, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['WorkflowApi.postFlowsRuns']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -278,6 +1133,26 @@ export const WorkflowApiFactory = function (configuration?: Configuration, baseP
     const localVarFp = WorkflowApiFp(configuration)
     return {
         /**
+         * Cancels a queued or running execution in the caller\'s org by id. Already-completed runs return 409 Conflict; another tenant\'s run returns 404.
+         * @summary Cancels a queued or running execution in the caller\'s org by id.
+         * @param {WorkflowApiCancelFlowRunRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        cancelFlowRun(requestParameters: WorkflowApiCancelFlowRunRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowFlowRunCanceled> {
+            return localVarFp.cancelFlowRun(requestParameters.id, requestParameters.workflowFlowRunCancelIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Deletes one of the caller\'s flows, disarms any durable schedule, and removes its run records. Ownership is verified first; a foreign id answers 404 and deletes nothing.
+         * @summary Deletes one of the caller\'s flows, disarms any durable schedule, and removes its run records.
+         * @param {WorkflowApiDeleteFlowsByFlowRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteFlowsByFlow(requestParameters: WorkflowApiDeleteFlowsByFlowRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowFlowDeleted> {
+            return localVarFp.deleteFlowsByFlow(requestParameters.flow, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Answers 307 with Location /v1/workflow/ — this address serves nothing itself. The status and the Location are the same on every method; a GET additionally carries the short HTML body a browser falls back to when it does not follow the redirect itself.  A 307 preserves both the method and the body, so a client that follows redirects re-sends the request unchanged to /v1/workflow/ and nothing is lost. A client that does NOT follow redirects sees only the 307 and performs no work — address /v1/workflow/ directly and the hop disappears.
          * @summary Redirect to the workflow API root
          * @param {*} [options] Override http request option.
@@ -285,6 +1160,73 @@ export const WorkflowApiFactory = function (configuration?: Configuration, baseP
          */
         deleteWorkflow(options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.deleteWorkflow(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Inspects one durable run in the caller\'s org by id, including its closed lifecycle status, target device, claiming worker, failure cause, and completed JSON result (redacted for sealed eval.* runs).
+         * @summary Inspects one durable run in the caller\'s org by id, including its closed lifecycle status, target device, claiming worker, failure cause, and completed JSON result (redacted for sealed eval.* runs).
+         * @param {WorkflowApiGetFlowRunRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFlowRun(requestParameters: WorkflowApiGetFlowRunRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowFlowRunView> {
+            return localVarFp.getFlowRun(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists the caller\'s flows, newest first, paged. The store is the org\'s own — the page can only ever hold the caller\'s flows.
+         * @summary Lists the caller\'s flows, newest first, paged.
+         * @param {WorkflowApiGetFlowsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFlows(requestParameters: WorkflowApiGetFlowsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowFlowWorkflowPage> {
+            return localVarFp.getFlows(requestParameters.page, requestParameters.size, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reads one of the caller\'s flows — the full record, graph included. A flow outside the caller\'s org answers 404, indistinguishable from one that does not exist.
+         * @summary Reads one of the caller\'s flows — the full record, graph included.
+         * @param {WorkflowApiGetFlowsByFlowRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFlowsByFlow(requestParameters: WorkflowApiGetFlowsByFlowRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowFlowWorkflow> {
+            return localVarFp.getFlowsByFlow(requestParameters.flow, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Holds one text/event-stream open and pushes a frame each time a durable flow, run, activity, or schedule in the caller\'s org transitions state (queued, started, heartbeat, completed, failed, canceled). Supports Last-Event-ID for lossless reconnect. Requires a validated principal with an org (403 otherwise) and filters every frame through the engine\'s per-caller machine-ownership guard. Canonical replacement for GET /v1/workflow/events; also reachable via /v1/flow/events and /v1/flow/runs/events.
+         * @summary Stream realtime durable flow and run events (SSE)
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFlowsEvents(options?: RawAxiosRequestConfig): AxiosPromise<File> {
+            return localVarFp.getFlowsEvents(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists recorded executions on /v1/flow/runs (and /v1/flows/runs):   - Pass `?flow=wf_...` to read one saved flow\'s durable ledger rows and recent traces.   - Omit `flow` to list all durable async runs in the caller\'s org (optionally narrowed     by closed `status`, `target` device id or `\"any\"`, `type`, and `limit`).
+         * @summary Lists recorded executions on /v1/flow/runs (and /v1/flows/runs): - Pass `?flow=wf_...` to read one saved flow\'s durable ledger rows and recent traces.
+         * @param {WorkflowApiGetFlowsRunsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFlowsRuns(requestParameters: WorkflowApiGetFlowsRunsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<any> {
+            return localVarFp.getFlowsRuns(requestParameters.flow, requestParameters.workflow, requestParameters.status, requestParameters.target, requestParameters.type, requestParameters.limit, requestParameters.opportunityId, requestParameters.idempotencyKey, requestParameters.stage, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Holds one text/event-stream open and pushes a frame each time a durable flow, run, activity, or schedule in the caller\'s org transitions state (queued, started, heartbeat, completed, failed, canceled). Supports Last-Event-ID for lossless reconnect. Requires a validated principal with an org (403 otherwise) and filters every frame through the engine\'s per-caller machine-ownership guard. Canonical replacement for GET /v1/workflow/events; also reachable via /v1/flow/events and /v1/flow/runs/events.
+         * @summary Stream realtime durable flow and run events (SSE)
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFlowsRunsEvents(options?: RawAxiosRequestConfig): AxiosPromise<File> {
+            return localVarFp.getFlowsRunsEvents(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Names the engine and reports whether the caller\'s org store and shared durable scheduler are open. Durable is measured by opening the store, never assumed.
+         * @summary Names the engine and reports whether the caller\'s org store and shared durable scheduler are open.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFlowsStatus(options?: RawAxiosRequestConfig): AxiosPromise<WorkflowFlowStatus> {
+            return localVarFp.getFlowsStatus(options).then((request) => request(axios, basePath));
         },
         /**
          * Answers 307 with Location /v1/workflow/ — this address serves nothing itself. The status and the Location are the same on every method; a GET additionally carries the short HTML body a browser falls back to when it does not follow the redirect itself.  A 307 preserves both the method and the body, so a client that follows redirects re-sends the request unchanged to /v1/workflow/ and nothing is lost. A client that does NOT follow redirects sees only the 307 and performs no work — address /v1/workflow/ directly and the hop disappears.
@@ -296,6 +1238,16 @@ export const WorkflowApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.getWorkflow(options).then((request) => request(axios, basePath));
         },
         /**
+         * Patches one of the caller\'s flows: name, description, graph, locked, enabled, or schedule — only the stated fields move. A locked flow refuses every edit but unlocking. Any change moves updated_at, so an approval granted on the previous version no longer binds. Updating enabled, schedule, or a trigger node synchronizes the durable hanzoai/tasks schedule.
+         * @summary Patches one of the caller\'s flows: name, description, graph, locked, enabled, or schedule — only the stated fields move.
+         * @param {WorkflowApiPatchFlowsByFlowRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchFlowsByFlow(requestParameters: WorkflowApiPatchFlowsByFlowRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowFlowWorkflow> {
+            return localVarFp.patchFlowsByFlow(requestParameters.flow, requestParameters.workflowFlowUpdate, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Answers 307 with Location /v1/workflow/ — this address serves nothing itself. The status and the Location are the same on every method; a GET additionally carries the short HTML body a browser falls back to when it does not follow the redirect itself.  A 307 preserves both the method and the body, so a client that follows redirects re-sends the request unchanged to /v1/workflow/ and nothing is lost. A client that does NOT follow redirects sees only the 307 and performs no work — address /v1/workflow/ directly and the hop disappears.
          * @summary Redirect to the workflow API root
          * @param {*} [options] Override http request option.
@@ -303,6 +1255,56 @@ export const WorkflowApiFactory = function (configuration?: Configuration, baseP
          */
         patchWorkflow(options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.patchWorkflow(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Creates a flow in the caller\'s org. The org comes from the validated principal — there is no field by which a caller could place a flow in another org. A graph, when given, must be a hanzo.flow/v1 document. If enabled (or carrying an enabled cron/schedule trigger node), its durable hanzoai/tasks schedule is armed immediately.
+         * @summary Creates a flow in the caller\'s org.
+         * @param {WorkflowApiPostFlowsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postFlows(requestParameters: WorkflowApiPostFlowsRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowFlowWorkflow> {
+            return localVarFp.postFlows(requestParameters.workflowFlowCreate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Disables one of the caller\'s flows and disarms any durable hanzoai/tasks schedule registered for it.
+         * @summary Disables one of the caller\'s flows and disarms any durable hanzoai/tasks schedule registered for it.
+         * @param {WorkflowApiPostFlowsByFlowDisableRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postFlowsByFlowDisable(requestParameters: WorkflowApiPostFlowsByFlowDisableRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowFlowWorkflow> {
+            return localVarFp.postFlowsByFlowDisable(requestParameters.flow, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Enables one of the caller\'s flows and arms a durable hanzoai/tasks schedule inside the caller\'s org shard whenever the flow carries a cron or schedule trigger.
+         * @summary Enables one of the caller\'s flows and arms a durable hanzoai/tasks schedule inside the caller\'s org shard whenever the flow carries a cron or schedule trigger.
+         * @param {WorkflowApiPostFlowsByFlowEnableRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postFlowsByFlowEnable(requestParameters: WorkflowApiPostFlowsByFlowEnableRequest, options?: RawAxiosRequestConfig): AxiosPromise<WorkflowFlowWorkflow> {
+            return localVarFp.postFlowsByFlowEnable(requestParameters.flow, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Executes the flow addressed by the URL path synchronously and returns its trace. Supports the same durable idempotency, stage uniqueness, and approval gates as POST /v1/flows/runs.
+         * @summary Executes the flow addressed by the URL path synchronously and returns its trace.
+         * @param {WorkflowApiPostFlowsByFlowRunRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postFlowsByFlowRun(requestParameters: WorkflowApiPostFlowsByFlowRunRequest, options?: RawAxiosRequestConfig): AxiosPromise<any> {
+            return localVarFp.postFlowsByFlowRun(requestParameters.flow, requestParameters.workflowFlowTriggerRun, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Executes work on the unified /v1/flow/runs (and /v1/flows/runs) surface:   - When `flow` (wf_...) is present, runs that saved hanzo.flow/v1 graph     synchronously in Go and returns its trace.   - When `flow` is omitted and `type` (or async target/options) is present,     enqueues a durable async run onto the shared engine for any eligible org     device or a pinned `target` (`dev_...` from `GET /v1/devices`).
+         * @summary Executes work on the unified /v1/flow/runs (and /v1/flows/runs) surface: - When `flow` (wf_...) is present, runs that saved hanzo.flow/v1 graph synchronously in Go and returns its trace.
+         * @param {WorkflowApiPostFlowsRunsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postFlowsRuns(requestParameters: WorkflowApiPostFlowsRunsRequest, options?: RawAxiosRequestConfig): AxiosPromise<any> {
+            return localVarFp.postFlowsRuns(requestParameters.workflowFlowRun, options).then((request) => request(axios, basePath));
         },
         /**
          * Answers 307 with Location /v1/workflow/ — this address serves nothing itself. The status and the Location are the same on every method; a GET additionally carries the short HTML body a browser falls back to when it does not follow the redirect itself.  A 307 preserves both the method and the body, so a client that follows redirects re-sends the request unchanged to /v1/workflow/ and nothing is lost. A client that does NOT follow redirects sees only the 307 and performs no work — address /v1/workflow/ directly and the hop disappears.
@@ -326,12 +1328,288 @@ export const WorkflowApiFactory = function (configuration?: Configuration, baseP
 };
 
 /**
+ * Request parameters for cancelFlowRun operation in WorkflowApi.
+ * @export
+ * @interface WorkflowApiCancelFlowRunRequest
+ */
+export interface WorkflowApiCancelFlowRunRequest {
+    /**
+     * ID is the run identifier, bound from the URL path.
+     * @type {string}
+     * @memberof WorkflowApiCancelFlowRun
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {WorkflowFlowRunCancelIn}
+     * @memberof WorkflowApiCancelFlowRun
+     */
+    readonly workflowFlowRunCancelIn: WorkflowFlowRunCancelIn
+}
+
+/**
+ * Request parameters for deleteFlowsByFlow operation in WorkflowApi.
+ * @export
+ * @interface WorkflowApiDeleteFlowsByFlowRequest
+ */
+export interface WorkflowApiDeleteFlowsByFlowRequest {
+    /**
+     * Flow is the flow\&#39;s id, taken from the path.
+     * @type {string}
+     * @memberof WorkflowApiDeleteFlowsByFlow
+     */
+    readonly flow: string
+}
+
+/**
+ * Request parameters for getFlowRun operation in WorkflowApi.
+ * @export
+ * @interface WorkflowApiGetFlowRunRequest
+ */
+export interface WorkflowApiGetFlowRunRequest {
+    /**
+     * ID is the run identifier, bound from the URL path.
+     * @type {string}
+     * @memberof WorkflowApiGetFlowRun
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getFlows operation in WorkflowApi.
+ * @export
+ * @interface WorkflowApiGetFlowsRequest
+ */
+export interface WorkflowApiGetFlowsRequest {
+    /**
+     * Page is the 1-based page of flows to return.
+     * @type {string}
+     * @memberof WorkflowApiGetFlows
+     */
+    readonly page?: string
+
+    /**
+     * Size is how many flows one page holds, at most 100.
+     * @type {string}
+     * @memberof WorkflowApiGetFlows
+     */
+    readonly size?: string
+}
+
+/**
+ * Request parameters for getFlowsByFlow operation in WorkflowApi.
+ * @export
+ * @interface WorkflowApiGetFlowsByFlowRequest
+ */
+export interface WorkflowApiGetFlowsByFlowRequest {
+    /**
+     * Flow is the flow\&#39;s id, taken from the path.
+     * @type {string}
+     * @memberof WorkflowApiGetFlowsByFlow
+     */
+    readonly flow: string
+}
+
+/**
+ * Request parameters for getFlowsRuns operation in WorkflowApi.
+ * @export
+ * @interface WorkflowApiGetFlowsRunsRequest
+ */
+export interface WorkflowApiGetFlowsRunsRequest {
+    /**
+     * Flow is the id of a saved flow (wf_...) whose run records to read. Omit to list org-wide async runs.
+     * @type {string}
+     * @memberof WorkflowApiGetFlowsRuns
+     */
+    readonly flow?: string
+
+    /**
+     * Workflow is an alias for Flow on the query string.
+     * @type {string}
+     * @memberof WorkflowApiGetFlowsRuns
+     */
+    readonly workflow?: string
+
+    /**
+     * Status narrows org-wide async runs to one closed lifecycle state: queued, running, stalled, completed, failed, or canceled.
+     * @type {string}
+     * @memberof WorkflowApiGetFlowsRuns
+     */
+    readonly status?: string
+
+    /**
+     * Target narrows org-wide async runs to one linked device id (dev_...), or \&quot;any\&quot; for untargeted shared-lane runs.
+     * @type {string}
+     * @memberof WorkflowApiGetFlowsRuns
+     */
+    readonly target?: string
+
+    /**
+     * Type narrows org-wide async runs to one handler type (e.g. \&quot;hanzod.run\&quot;, \&quot;research.bench\&quot;).
+     * @type {string}
+     * @memberof WorkflowApiGetFlowsRuns
+     */
+    readonly type?: string
+
+    /**
+     * Limit caps how many org-wide async runs to return (default 100, max 500).
+     * @type {number}
+     * @memberof WorkflowApiGetFlowsRuns
+     */
+    readonly limit?: number
+
+    /**
+     * OpportunityID optionally filters durable saved-flow runs to one opportunity (exact match).
+     * @type {string}
+     * @memberof WorkflowApiGetFlowsRuns
+     */
+    readonly opportunityId?: string
+
+    /**
+     * IdempotencyKey optionally filters durable saved-flow runs to one exact idempotency key.
+     * @type {string}
+     * @memberof WorkflowApiGetFlowsRuns
+     */
+    readonly idempotencyKey?: string
+
+    /**
+     * Stage optionally filters durable saved-flow runs to one exact stage name.
+     * @type {string}
+     * @memberof WorkflowApiGetFlowsRuns
+     */
+    readonly stage?: string
+}
+
+/**
+ * Request parameters for patchFlowsByFlow operation in WorkflowApi.
+ * @export
+ * @interface WorkflowApiPatchFlowsByFlowRequest
+ */
+export interface WorkflowApiPatchFlowsByFlowRequest {
+    /**
+     * Flow is the flow\&#39;s id, taken from the path.
+     * @type {string}
+     * @memberof WorkflowApiPatchFlowsByFlow
+     */
+    readonly flow: string
+
+    /**
+     * 
+     * @type {WorkflowFlowUpdate}
+     * @memberof WorkflowApiPatchFlowsByFlow
+     */
+    readonly workflowFlowUpdate: WorkflowFlowUpdate
+}
+
+/**
+ * Request parameters for postFlows operation in WorkflowApi.
+ * @export
+ * @interface WorkflowApiPostFlowsRequest
+ */
+export interface WorkflowApiPostFlowsRequest {
+    /**
+     * 
+     * @type {WorkflowFlowCreate}
+     * @memberof WorkflowApiPostFlows
+     */
+    readonly workflowFlowCreate: WorkflowFlowCreate
+}
+
+/**
+ * Request parameters for postFlowsByFlowDisable operation in WorkflowApi.
+ * @export
+ * @interface WorkflowApiPostFlowsByFlowDisableRequest
+ */
+export interface WorkflowApiPostFlowsByFlowDisableRequest {
+    /**
+     * Flow is the flow\&#39;s id, taken from the path.
+     * @type {string}
+     * @memberof WorkflowApiPostFlowsByFlowDisable
+     */
+    readonly flow: string
+}
+
+/**
+ * Request parameters for postFlowsByFlowEnable operation in WorkflowApi.
+ * @export
+ * @interface WorkflowApiPostFlowsByFlowEnableRequest
+ */
+export interface WorkflowApiPostFlowsByFlowEnableRequest {
+    /**
+     * Flow is the flow\&#39;s id, taken from the path.
+     * @type {string}
+     * @memberof WorkflowApiPostFlowsByFlowEnable
+     */
+    readonly flow: string
+}
+
+/**
+ * Request parameters for postFlowsByFlowRun operation in WorkflowApi.
+ * @export
+ * @interface WorkflowApiPostFlowsByFlowRunRequest
+ */
+export interface WorkflowApiPostFlowsByFlowRunRequest {
+    /**
+     * Flow is the flow\&#39;s id, taken from the path.
+     * @type {string}
+     * @memberof WorkflowApiPostFlowsByFlowRun
+     */
+    readonly flow: string
+
+    /**
+     * 
+     * @type {WorkflowFlowTriggerRun}
+     * @memberof WorkflowApiPostFlowsByFlowRun
+     */
+    readonly workflowFlowTriggerRun: WorkflowFlowTriggerRun
+}
+
+/**
+ * Request parameters for postFlowsRuns operation in WorkflowApi.
+ * @export
+ * @interface WorkflowApiPostFlowsRunsRequest
+ */
+export interface WorkflowApiPostFlowsRunsRequest {
+    /**
+     * 
+     * @type {WorkflowFlowRun}
+     * @memberof WorkflowApiPostFlowsRuns
+     */
+    readonly workflowFlowRun: WorkflowFlowRun
+}
+
+/**
  * WorkflowApi - object-oriented interface
  * @export
  * @class WorkflowApi
  * @extends {BaseAPI}
  */
 export class WorkflowApi extends BaseAPI {
+    /**
+     * Cancels a queued or running execution in the caller\'s org by id. Already-completed runs return 409 Conflict; another tenant\'s run returns 404.
+     * @summary Cancels a queued or running execution in the caller\'s org by id.
+     * @param {WorkflowApiCancelFlowRunRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WorkflowApi
+     */
+    public cancelFlowRun(requestParameters: WorkflowApiCancelFlowRunRequest, options?: RawAxiosRequestConfig) {
+        return WorkflowApiFp(this.configuration).cancelFlowRun(requestParameters.id, requestParameters.workflowFlowRunCancelIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Deletes one of the caller\'s flows, disarms any durable schedule, and removes its run records. Ownership is verified first; a foreign id answers 404 and deletes nothing.
+     * @summary Deletes one of the caller\'s flows, disarms any durable schedule, and removes its run records.
+     * @param {WorkflowApiDeleteFlowsByFlowRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WorkflowApi
+     */
+    public deleteFlowsByFlow(requestParameters: WorkflowApiDeleteFlowsByFlowRequest, options?: RawAxiosRequestConfig) {
+        return WorkflowApiFp(this.configuration).deleteFlowsByFlow(requestParameters.flow, options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * Answers 307 with Location /v1/workflow/ — this address serves nothing itself. The status and the Location are the same on every method; a GET additionally carries the short HTML body a browser falls back to when it does not follow the redirect itself.  A 307 preserves both the method and the body, so a client that follows redirects re-sends the request unchanged to /v1/workflow/ and nothing is lost. A client that does NOT follow redirects sees only the 307 and performs no work — address /v1/workflow/ directly and the hop disappears.
      * @summary Redirect to the workflow API root
@@ -341,6 +1619,87 @@ export class WorkflowApi extends BaseAPI {
      */
     public deleteWorkflow(options?: RawAxiosRequestConfig) {
         return WorkflowApiFp(this.configuration).deleteWorkflow(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Inspects one durable run in the caller\'s org by id, including its closed lifecycle status, target device, claiming worker, failure cause, and completed JSON result (redacted for sealed eval.* runs).
+     * @summary Inspects one durable run in the caller\'s org by id, including its closed lifecycle status, target device, claiming worker, failure cause, and completed JSON result (redacted for sealed eval.* runs).
+     * @param {WorkflowApiGetFlowRunRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WorkflowApi
+     */
+    public getFlowRun(requestParameters: WorkflowApiGetFlowRunRequest, options?: RawAxiosRequestConfig) {
+        return WorkflowApiFp(this.configuration).getFlowRun(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists the caller\'s flows, newest first, paged. The store is the org\'s own — the page can only ever hold the caller\'s flows.
+     * @summary Lists the caller\'s flows, newest first, paged.
+     * @param {WorkflowApiGetFlowsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WorkflowApi
+     */
+    public getFlows(requestParameters: WorkflowApiGetFlowsRequest = {}, options?: RawAxiosRequestConfig) {
+        return WorkflowApiFp(this.configuration).getFlows(requestParameters.page, requestParameters.size, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reads one of the caller\'s flows — the full record, graph included. A flow outside the caller\'s org answers 404, indistinguishable from one that does not exist.
+     * @summary Reads one of the caller\'s flows — the full record, graph included.
+     * @param {WorkflowApiGetFlowsByFlowRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WorkflowApi
+     */
+    public getFlowsByFlow(requestParameters: WorkflowApiGetFlowsByFlowRequest, options?: RawAxiosRequestConfig) {
+        return WorkflowApiFp(this.configuration).getFlowsByFlow(requestParameters.flow, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Holds one text/event-stream open and pushes a frame each time a durable flow, run, activity, or schedule in the caller\'s org transitions state (queued, started, heartbeat, completed, failed, canceled). Supports Last-Event-ID for lossless reconnect. Requires a validated principal with an org (403 otherwise) and filters every frame through the engine\'s per-caller machine-ownership guard. Canonical replacement for GET /v1/workflow/events; also reachable via /v1/flow/events and /v1/flow/runs/events.
+     * @summary Stream realtime durable flow and run events (SSE)
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WorkflowApi
+     */
+    public getFlowsEvents(options?: RawAxiosRequestConfig) {
+        return WorkflowApiFp(this.configuration).getFlowsEvents(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists recorded executions on /v1/flow/runs (and /v1/flows/runs):   - Pass `?flow=wf_...` to read one saved flow\'s durable ledger rows and recent traces.   - Omit `flow` to list all durable async runs in the caller\'s org (optionally narrowed     by closed `status`, `target` device id or `\"any\"`, `type`, and `limit`).
+     * @summary Lists recorded executions on /v1/flow/runs (and /v1/flows/runs): - Pass `?flow=wf_...` to read one saved flow\'s durable ledger rows and recent traces.
+     * @param {WorkflowApiGetFlowsRunsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WorkflowApi
+     */
+    public getFlowsRuns(requestParameters: WorkflowApiGetFlowsRunsRequest = {}, options?: RawAxiosRequestConfig) {
+        return WorkflowApiFp(this.configuration).getFlowsRuns(requestParameters.flow, requestParameters.workflow, requestParameters.status, requestParameters.target, requestParameters.type, requestParameters.limit, requestParameters.opportunityId, requestParameters.idempotencyKey, requestParameters.stage, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Holds one text/event-stream open and pushes a frame each time a durable flow, run, activity, or schedule in the caller\'s org transitions state (queued, started, heartbeat, completed, failed, canceled). Supports Last-Event-ID for lossless reconnect. Requires a validated principal with an org (403 otherwise) and filters every frame through the engine\'s per-caller machine-ownership guard. Canonical replacement for GET /v1/workflow/events; also reachable via /v1/flow/events and /v1/flow/runs/events.
+     * @summary Stream realtime durable flow and run events (SSE)
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WorkflowApi
+     */
+    public getFlowsRunsEvents(options?: RawAxiosRequestConfig) {
+        return WorkflowApiFp(this.configuration).getFlowsRunsEvents(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Names the engine and reports whether the caller\'s org store and shared durable scheduler are open. Durable is measured by opening the store, never assumed.
+     * @summary Names the engine and reports whether the caller\'s org store and shared durable scheduler are open.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WorkflowApi
+     */
+    public getFlowsStatus(options?: RawAxiosRequestConfig) {
+        return WorkflowApiFp(this.configuration).getFlowsStatus(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -355,6 +1714,18 @@ export class WorkflowApi extends BaseAPI {
     }
 
     /**
+     * Patches one of the caller\'s flows: name, description, graph, locked, enabled, or schedule — only the stated fields move. A locked flow refuses every edit but unlocking. Any change moves updated_at, so an approval granted on the previous version no longer binds. Updating enabled, schedule, or a trigger node synchronizes the durable hanzoai/tasks schedule.
+     * @summary Patches one of the caller\'s flows: name, description, graph, locked, enabled, or schedule — only the stated fields move.
+     * @param {WorkflowApiPatchFlowsByFlowRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WorkflowApi
+     */
+    public patchFlowsByFlow(requestParameters: WorkflowApiPatchFlowsByFlowRequest, options?: RawAxiosRequestConfig) {
+        return WorkflowApiFp(this.configuration).patchFlowsByFlow(requestParameters.flow, requestParameters.workflowFlowUpdate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Answers 307 with Location /v1/workflow/ — this address serves nothing itself. The status and the Location are the same on every method; a GET additionally carries the short HTML body a browser falls back to when it does not follow the redirect itself.  A 307 preserves both the method and the body, so a client that follows redirects re-sends the request unchanged to /v1/workflow/ and nothing is lost. A client that does NOT follow redirects sees only the 307 and performs no work — address /v1/workflow/ directly and the hop disappears.
      * @summary Redirect to the workflow API root
      * @param {*} [options] Override http request option.
@@ -363,6 +1734,66 @@ export class WorkflowApi extends BaseAPI {
      */
     public patchWorkflow(options?: RawAxiosRequestConfig) {
         return WorkflowApiFp(this.configuration).patchWorkflow(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creates a flow in the caller\'s org. The org comes from the validated principal — there is no field by which a caller could place a flow in another org. A graph, when given, must be a hanzo.flow/v1 document. If enabled (or carrying an enabled cron/schedule trigger node), its durable hanzoai/tasks schedule is armed immediately.
+     * @summary Creates a flow in the caller\'s org.
+     * @param {WorkflowApiPostFlowsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WorkflowApi
+     */
+    public postFlows(requestParameters: WorkflowApiPostFlowsRequest, options?: RawAxiosRequestConfig) {
+        return WorkflowApiFp(this.configuration).postFlows(requestParameters.workflowFlowCreate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Disables one of the caller\'s flows and disarms any durable hanzoai/tasks schedule registered for it.
+     * @summary Disables one of the caller\'s flows and disarms any durable hanzoai/tasks schedule registered for it.
+     * @param {WorkflowApiPostFlowsByFlowDisableRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WorkflowApi
+     */
+    public postFlowsByFlowDisable(requestParameters: WorkflowApiPostFlowsByFlowDisableRequest, options?: RawAxiosRequestConfig) {
+        return WorkflowApiFp(this.configuration).postFlowsByFlowDisable(requestParameters.flow, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Enables one of the caller\'s flows and arms a durable hanzoai/tasks schedule inside the caller\'s org shard whenever the flow carries a cron or schedule trigger.
+     * @summary Enables one of the caller\'s flows and arms a durable hanzoai/tasks schedule inside the caller\'s org shard whenever the flow carries a cron or schedule trigger.
+     * @param {WorkflowApiPostFlowsByFlowEnableRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WorkflowApi
+     */
+    public postFlowsByFlowEnable(requestParameters: WorkflowApiPostFlowsByFlowEnableRequest, options?: RawAxiosRequestConfig) {
+        return WorkflowApiFp(this.configuration).postFlowsByFlowEnable(requestParameters.flow, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Executes the flow addressed by the URL path synchronously and returns its trace. Supports the same durable idempotency, stage uniqueness, and approval gates as POST /v1/flows/runs.
+     * @summary Executes the flow addressed by the URL path synchronously and returns its trace.
+     * @param {WorkflowApiPostFlowsByFlowRunRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WorkflowApi
+     */
+    public postFlowsByFlowRun(requestParameters: WorkflowApiPostFlowsByFlowRunRequest, options?: RawAxiosRequestConfig) {
+        return WorkflowApiFp(this.configuration).postFlowsByFlowRun(requestParameters.flow, requestParameters.workflowFlowTriggerRun, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Executes work on the unified /v1/flow/runs (and /v1/flows/runs) surface:   - When `flow` (wf_...) is present, runs that saved hanzo.flow/v1 graph     synchronously in Go and returns its trace.   - When `flow` is omitted and `type` (or async target/options) is present,     enqueues a durable async run onto the shared engine for any eligible org     device or a pinned `target` (`dev_...` from `GET /v1/devices`).
+     * @summary Executes work on the unified /v1/flow/runs (and /v1/flows/runs) surface: - When `flow` (wf_...) is present, runs that saved hanzo.flow/v1 graph synchronously in Go and returns its trace.
+     * @param {WorkflowApiPostFlowsRunsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WorkflowApi
+     */
+    public postFlowsRuns(requestParameters: WorkflowApiPostFlowsRunsRequest, options?: RawAxiosRequestConfig) {
+        return WorkflowApiFp(this.configuration).postFlowsRuns(requestParameters.workflowFlowRun, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

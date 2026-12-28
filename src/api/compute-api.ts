@@ -22,11 +22,27 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
+import type { ComputeAccount } from '../models';
+// @ts-ignore
+import type { ComputeAccountDeleted } from '../models';
+// @ts-ignore
+import type { ComputeAccountList } from '../models';
+// @ts-ignore
+import type { ComputeAccountNew } from '../models';
+// @ts-ignore
+import type { ComputeAccountShare } from '../models';
+// @ts-ignore
+import type { ComputeAccountsUsage } from '../models';
+// @ts-ignore
 import type { ComputeAgentBinding } from '../models';
 // @ts-ignore
 import type { ComputeBindAgentReq } from '../models';
 // @ts-ignore
 import type { ComputeBindingList } from '../models';
+// @ts-ignore
+import type { ComputeBoardResp } from '../models';
+// @ts-ignore
+import type { ComputeCallNodeIn } from '../models';
 // @ts-ignore
 import type { ComputeClusterAttach } from '../models';
 // @ts-ignore
@@ -40,13 +56,51 @@ import type { ComputeClusterView } from '../models';
 // @ts-ignore
 import type { ComputeCreateClusterReq } from '../models';
 // @ts-ignore
+import type { ComputeCreateReservationIn } from '../models';
+// @ts-ignore
+import type { ComputeDevice } from '../models';
+// @ts-ignore
+import type { ComputeDeviceJobs } from '../models';
+// @ts-ignore
+import type { ComputeDeviceLink } from '../models';
+// @ts-ignore
+import type { ComputeDeviceLinked } from '../models';
+// @ts-ignore
+import type { ComputeDeviceList } from '../models';
+// @ts-ignore
+import type { ComputeDeviceRevoked } from '../models';
+// @ts-ignore
+import type { ComputeDeviceShare } from '../models';
+// @ts-ignore
+import type { ComputeDeviceView } from '../models';
+// @ts-ignore
+import type { ComputeEnrollReq } from '../models';
+// @ts-ignore
 import type { ComputeFleetBoard } from '../models';
 // @ts-ignore
+import type { ComputeFleetReservation } from '../models';
+// @ts-ignore
+import type { ComputeFleetRevoke } from '../models';
+// @ts-ignore
+import type { ComputeFleetRevoked } from '../models';
+// @ts-ignore
 import type { ComputeGpuAlertList } from '../models';
+// @ts-ignore
+import type { ComputeGpuDetail } from '../models';
 // @ts-ignore
 import type { ComputeGpuJob } from '../models';
 // @ts-ignore
 import type { ComputeGpuList } from '../models';
+// @ts-ignore
+import type { ComputeGpuRunByIDReq } from '../models';
+// @ts-ignore
+import type { ComputeGpuRunReq } from '../models';
+// @ts-ignore
+import type { ComputeIngestReq } from '../models';
+// @ts-ignore
+import type { ComputeIngestResp } from '../models';
+// @ts-ignore
+import type { ComputeInvokeView } from '../models';
 // @ts-ignore
 import type { ComputeJobCancel } from '../models';
 // @ts-ignore
@@ -58,6 +112,10 @@ import type { ComputeJobSubmit } from '../models';
 // @ts-ignore
 import type { ComputeJobSubmitted } from '../models';
 // @ts-ignore
+import type { ComputeLinkList } from '../models';
+// @ts-ignore
+import type { ComputeLinkView } from '../models';
+// @ts-ignore
 import type { ComputeMachineList } from '../models';
 // @ts-ignore
 import type { ComputeMachineView } from '../models';
@@ -66,15 +124,63 @@ import type { ComputeNodeList } from '../models';
 // @ts-ignore
 import type { ComputeNodePoolView } from '../models';
 // @ts-ignore
+import type { ComputeNodesView } from '../models';
+// @ts-ignore
+import type { ComputeOrgGPUList } from '../models';
+// @ts-ignore
 import type { ComputePoolCreate } from '../models';
 // @ts-ignore
 import type { ComputePoolScale } from '../models';
+// @ts-ignore
+import type { ComputeProviderList } from '../models';
+// @ts-ignore
+import type { ComputeProviderUpsertReq } from '../models';
+// @ts-ignore
+import type { ComputeProviderView } from '../models';
+// @ts-ignore
+import type { ComputeReservationList } from '../models';
+// @ts-ignore
+import type { ComputeRevokeResp } from '../models';
+// @ts-ignore
+import type { ComputeRoutePlan } from '../models';
 // @ts-ignore
 import type { ComputeSampleAccepted } from '../models';
 // @ts-ignore
 import type { ComputeSampleIngest } from '../models';
 // @ts-ignore
 import type { ComputeSampleList } from '../models';
+// @ts-ignore
+import type { ComputeShareLinkReq } from '../models';
+// @ts-ignore
+import type { ComputeSiAtHomeBindIn } from '../models';
+// @ts-ignore
+import type { ComputeSiAtHomeBindOut } from '../models';
+// @ts-ignore
+import type { ComputeSiAtHomeEvoCommitIn } from '../models';
+// @ts-ignore
+import type { ComputeSiAtHomeEvoCommitOut } from '../models';
+// @ts-ignore
+import type { ComputeSiAtHomeMarketRatesOut } from '../models';
+// @ts-ignore
+import type { ComputeSiAtHomeReceiptIn } from '../models';
+// @ts-ignore
+import type { ComputeSiAtHomeReceiptOut } from '../models';
+// @ts-ignore
+import type { ComputeSiAtHomeStatusOut } from '../models';
+// @ts-ignore
+import type { ComputeSourceBeat } from '../models';
+// @ts-ignore
+import type { ComputeSourceBeatReply } from '../models';
+// @ts-ignore
+import type { ComputeSourceDispatch } from '../models';
+// @ts-ignore
+import type { ComputeSourceReleased } from '../models';
+// @ts-ignore
+import type { ComputeSourceRoute } from '../models';
+// @ts-ignore
+import type { ComputeSummaryResp } from '../models';
+// @ts-ignore
+import type { ComputeUsageView } from '../models';
 // @ts-ignore
 import type { ComputeWorkerList } from '../models';
 // @ts-ignore
@@ -170,8 +276,8 @@ export const ComputeApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * Cancels a queued or running render in the caller\'s org. The engine cancel is org-scoped, so a tenant can only ever cancel its OWN job: a job in another tenant\'s shard is 404, exactly like one that never existed. An already-finished job is 409.
-         * @summary Cancels a queued or running render in the caller\'s org.
+         * Cancels a queued or running job in the caller\'s org, through the workflow app, which lets a caller cancel what they sent, what is on a machine they own, and, for an org admin, anything on the org\'s queues. A job that is another person\'s is 404, exactly like one in another tenant\'s shard or one that never existed. An already-finished job is 409.
+         * @summary Cancels a queued or running job in the caller\'s org, through the workflow app, which lets a caller cancel what they sent, what is on a machine they own, and, for an org admin, anything on the org\'s queues.
          * @param {string} id ID is the job (activity) id, from the URL path.
          * @param {ComputeJobCancel} computeJobCancel 
          * @param {*} [options] Override http request option.
@@ -207,6 +313,130 @@ export const ComputeApiAxiosParamCreator = function (configuration?: Configurati
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(computeJobCancel, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Cancels a queued or running job on the caller org\'s GPU queue, checking canonical \"gpu\" first and falling back to legacy \"gpu-jobs\" on 404.
+         * @summary Cancels a queued or running job on the caller org\'s GPU queue, checking canonical \"gpu\" first and falling back to legacy \"gpu-jobs\" on 404.
+         * @param {string} id ID is the job (activity) id, from the URL path.
+         * @param {ComputeJobCancel} computeJobCancel 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        cancelGpuQueueJob: async (id: string, computeJobCancel: ComputeJobCancel, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('cancelGpuQueueJob', 'id', id)
+            // verify required parameter 'computeJobCancel' is not null or undefined
+            assertParamExists('cancelGpuQueueJob', 'computeJobCancel', computeJobCancel)
+            const localVarPath = `/v1/gpus/queue/{id}/cancel`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeJobCancel, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Atomically acquires a timeboxed reservation across 1 to 16 fleet machines in the caller\'s org, each named by its device id. The caller must own each machine, or be an admin of the org for a machine of the org\'s fleet; a machine of another person is refused 403 and an id the org does not hold 400.  Targets are sorted canonically before lock acquisition inside a single serialized transaction, so contending multi-node requests (the same ids in either order) never deadlock: one receives 201 Created and the other receives 409 Conflict carrying blocking_reservation_ids, conflicting_targets, earliest_available_at, and retry_after_seconds. Expired leases auto-evict on access.
+         * @summary Atomically acquires a timeboxed reservation across 1 to 16 fleet machines in the caller\'s org, each named by its device id.
+         * @param {ComputeCreateReservationIn} computeCreateReservationIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createComputeReservation: async (computeCreateReservationIn: ComputeCreateReservationIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'computeCreateReservationIn' is not null or undefined
+            assertParamExists('createComputeReservation', 'computeCreateReservationIn', computeCreateReservationIn)
+            const localVarPath = `/v1/compute/reservations`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeCreateReservationIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Atomically acquires a timeboxed reservation across 1 to 16 fleet machines in the caller\'s org, each named by its device id. The caller must own each machine, or be an admin of the org for a machine of the org\'s fleet; a machine of another person is refused 403 and an id the org does not hold 400.  Targets are sorted canonically before lock acquisition inside a single serialized transaction, so contending multi-node requests (the same ids in either order) never deadlock: one receives 201 Created and the other receives 409 Conflict carrying blocking_reservation_ids, conflicting_targets, earliest_available_at, and retry_after_seconds. Expired leases auto-evict on access.
+         * @summary Atomically acquires a timeboxed reservation across 1 to 16 fleet machines in the caller\'s org, each named by its device id.
+         * @param {ComputeCreateReservationIn} computeCreateReservationIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createFleetReservation: async (computeCreateReservationIn: ComputeCreateReservationIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'computeCreateReservationIn' is not null or undefined
+            assertParamExists('createFleetReservation', 'computeCreateReservationIn', computeCreateReservationIn)
+            const localVarPath = `/v1/compute/fleet/reservations`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeCreateReservationIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -298,6 +528,286 @@ export const ComputeApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Removes a BYOC cloud provider from the caller\'s org in Cloud\'s native Postgres compute store. Admin-gated. Answers 204.
+         * @summary Removes a BYOC cloud provider from the caller\'s org in Cloud\'s native Postgres compute store.
+         * @param {string} name Name is the org-unique provider identifier from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteComputeProvider: async (name: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('deleteComputeProvider', 'name', name)
+            const localVarPath = `/v1/compute/providers/{name}`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Immediately releases an active fleet machine reservation.  Only the authenticated holder who acquired the reservation or a platform SuperAdmin may release it; other callers receive 403 Forbidden. Releasing an already-released or expired reservation is idempotent.
+         * @summary Immediately releases an active fleet machine reservation.
+         * @param {string} id ID is the reservation identifier bound from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteComputeReservation: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteComputeReservation', 'id', id)
+            const localVarPath = `/v1/compute/reservations/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Removes one of the signed-in person\'s own provider keys. KMS is asked to delete the secret first and the row goes only after it has; if KMS cannot, the answer is 502 and the account stays. Another person\'s id is 404. A login cannot be deleted here: it goes when the person logs out on its source.
+         * @summary Removes one of the signed-in person\'s own provider keys.
+         * @param {string} id ID is the account, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteDevicesAccountsById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteDevicesAccountsById', 'id', id)
+            const localVarPath = `/v1/devices/accounts/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Unlinks one of the caller\'s own devices, or, for an org admin acting in their own org, one of the org\'s fleet devices, and drops its active routing state so nothing dispatches to it. A revoked key cannot link again. An application token is refused: every seat of a fleet holds the same one.
+         * @summary Unlinks one of the caller\'s own devices, or, for an org admin acting in their own org, one of the org\'s fleet devices, and drops its active routing state so nothing dispatches to it.
+         * @param {string} id ID is the device identifier, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteDevicesById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteDevicesById', 'id', id)
+            const localVarPath = `/v1/devices/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Ends a run\'s hold on a login instance, so the next run can start before the lease lapses. Only the person who holds the lease can release it; any other lease or source is 404.
+         * @summary Ends a run\'s hold on a login instance, so the next run can start before the lease lapses.
+         * @param {string} id ID is the source, from the path.
+         * @param {string} lease Lease is the lease to release, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteDevicesByIdDispatchByLease: async (id: string, lease: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteDevicesByIdDispatchByLease', 'id', id)
+            // verify required parameter 'lease' is not null or undefined
+            assertParamExists('deleteDevicesByIdDispatchByLease', 'lease', lease)
+            const localVarPath = `/v1/devices/{id}/dispatch/{lease}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)))
+                .replace(`{${"lease"}}`, encodeURIComponent(String(lease)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Immediately releases an active fleet machine reservation.  Only the authenticated holder who acquired the reservation or a platform SuperAdmin may release it; other callers receive 403 Forbidden. Releasing an already-released or expired reservation is idempotent.
+         * @summary Immediately releases an active fleet machine reservation.
+         * @param {string} id ID is the reservation identifier bound from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteFleetReservation: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteFleetReservation', 'id', id)
+            const localVarPath = `/v1/compute/fleet/reservations/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Cancels a queued or running job on the caller org\'s GPU queue, checking canonical \"gpu\" first and falling back to legacy \"gpu-jobs\" on 404.
+         * @summary Cancels a queued or running job on the caller org\'s GPU queue, checking canonical \"gpu\" first and falling back to legacy \"gpu-jobs\" on 404.
+         * @param {string} id ID is the job (activity) id, from the URL path.
+         * @param {string} [run] Run is the run id; empty defaults to the job id, which is what the dispatcher sets (runId &#x3D;&#x3D; activityId &#x3D;&#x3D; prompt_id), so the common case sends no body.
+         * @param {string} [reason] Reason is recorded on the cancellation; empty records \&quot;canceled from console\&quot;.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteGpuQueueJob: async (id: string, run?: string, reason?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteGpuQueueJob', 'id', id)
+            const localVarPath = `/v1/gpus/queue/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (run !== undefined) {
+                localVarQueryParameter['run'] = run;
+            }
+
+            if (reason !== undefined) {
+                localVarQueryParameter['reason'] = reason;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Destroys a DOKS cluster by id and answers 204. ADMIN-GATED, like create. Visor scopes the delete to the org (refuses a foreign id), so this can only ever remove the caller org\'s own cluster.
          * @summary Destroys a DOKS cluster by id and answers 204.
          * @param {string} id ID is the provider\&#39;s DOKS cluster id. Visor scopes the lookup to the caller\&#39;s org, so another tenant\&#39;s id resolves to not-found rather than their cluster.
@@ -308,6 +818,44 @@ export const ComputeApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'id' is not null or undefined
             assertParamExists('deleteKubernetesCluster', 'id', id)
             const localVarPath = `/v1/compute/k8s/clusters/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Logs out one account and stops the sessions it was running.  It revokes a single linked account and stops the agent sessions that ran under it, answering with the revoked row and how many sessions stopped. The link is RETAINED with a revoked status rather than deleted, so its usage history and the audit trail survive the log-out — which also means a revoked account still appears in the list, and is excluded from the route plan rather than absent from it. The session stop is narrowed to the revoking user\'s own sessions on that device, provider and account, and a stop that fails does not fail the revoke: the revoked row is the durable truth. An id that does not exist, or belongs to another user or org, is the same 404.
+         * @summary Logs out one account and stops the sessions it was running.
+         * @param {string} id ID is the link to act on, from the path. It is scoped to the caller, so another user\&#39;s or org\&#39;s id is a 404.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteLinkById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteLinkById', 'id', id)
+            const localVarPath = `/v1/link/{id}`
                 .replace(`{${"id"}}`, encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -527,9 +1075,227 @@ export const ComputeApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * Returns one job from the caller org\'s `gpu-jobs` queue by id, including its normalized status, claiming worker, `failureCause` when failed, and `result` JSON once completed — the poll companion to `submitFleetJob`.
-         * @summary Returns one job from the caller org\'s `gpu-jobs` queue by id, including its normalized status, claiming worker, `failureCause` when failed, and `result` JSON once completed — the poll companion to `submitFleetJob`.
-         * @param {string} id ID is the job (activity) id on the gpu-jobs namespace, bound from the URL path.
+         * Returns the caller\'s active linked devices, newest heartbeat first. For a person, `scope=team` or `scope=all` also includes non-revoked devices in the same org whose `share_scope` is `team` or `org`, and the org\'s fleet devices (filtering out unshared providers). An application lists only the devices it linked. Does not include cloud compute VMs or provider API keys.
+         * @summary Returns the caller\'s active linked devices, newest heartbeat first.
+         * @param {string} [kind] 
+         * @param {string} [state] 
+         * @param {string} [scope] 
+         * @param {string} [executionClass] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDevices: async (kind?: string, state?: string, scope?: string, executionClass?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/devices`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (kind !== undefined) {
+                localVarQueryParameter['kind'] = kind;
+            }
+
+            if (state !== undefined) {
+                localVarQueryParameter['state'] = state;
+            }
+
+            if (scope !== undefined) {
+                localVarQueryParameter['scope'] = scope;
+            }
+
+            if (executionClass !== undefined) {
+                localVarQueryParameter['execution_class'] = executionClass;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns provider accounts with the route class each may run under: keys sealed into KMS, and logins/local AI engines reported by linked sources. With `scope=team` or `scope=all`, it also includes same-org accounts explicitly shared with the team/org (`owned: false`), never returning any secret values.
+         * @summary Returns provider accounts with the route class each may run under: keys sealed into KMS, and logins/local AI engines reported by linked sources.
+         * @param {string} [scope] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDevicesAccounts: async (scope?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/devices/accounts`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (scope !== undefined) {
+                localVarQueryParameter['scope'] = scope;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one of the caller\'s own linked devices (including a revoked one whose state reads `revoked`). A person may also read an active same-org device its owner shared with the team/org, and an active fleet device of the org. Another person\'s private or revoked device and an unknown id answer the same 404.
+         * @summary Returns one of the caller\'s own linked devices (including a revoked one whose state reads `revoked`).
+         * @param {string} id ID is the device identifier, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDevicesById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getDevicesById', 'id', id)
+            const localVarPath = `/v1/devices/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Upgrades GET /v1/devices/:id/zap to a binary WebSocket carrying ZAP RPC envelopes.
+         * @summary Upgrades GET /v1/devices/:id/zap to a binary WebSocket carrying ZAP RPC envelopes.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDevicesByIdZap: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getDevicesByIdZap', 'id', id)
+            const localVarPath = `/v1/devices/{id}/zap`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Totals the signed-in person\'s own reported usage by source, provider, model, day or user between two days, with their latest snapshot per source and provider. An org admin asking by=user gets every person\'s totals in the org (key is the person\'s subject) and nothing else of theirs: no source, snapshot, plan or label of another person is readable, and a SuperAdmin has no extra read. For anyone else by=user is their own single row.
+         * @summary Totals the signed-in person\'s own reported usage by source, provider, model, day or user between two days, with their latest snapshot per source and provider.
+         * @param {string} [by] By groups the rows: &#x60;source&#x60;, &#x60;provider&#x60;, &#x60;model&#x60;, &#x60;day&#x60; or &#x60;user&#x60;.
+         * @param {string} [from] From is the first day included, YYYY-MM-DD. Optional.
+         * @param {string} [to] To is the last day included, YYYY-MM-DD. Optional.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDevicesUsage: async (by?: string, from?: string, to?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/devices/usage`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (by !== undefined) {
+                localVarQueryParameter['by'] = by;
+            }
+
+            if (from !== undefined) {
+                localVarQueryParameter['from'] = from;
+            }
+
+            if (to !== undefined) {
+                localVarQueryParameter['to'] = to;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one job from the caller org\'s GPU queue by id, including its normalized status, claiming worker, `failureCause` when failed, and `result` JSON once completed — the poll companion to `submitFleetJob`.
+         * @summary Returns one job from the caller org\'s GPU queue by id, including its normalized status, claiming worker, `failureCause` when failed, and `result` JSON once completed — the poll companion to `submitFleetJob`.
+         * @param {string} id ID is the job (activity) id on the gpu namespace, bound from the URL path.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -537,6 +1303,44 @@ export const ComputeApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'id' is not null or undefined
             assertParamExists('getFleetJob', 'id', id)
             const localVarPath = `/v1/compute/fleet/jobs/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one job from the caller org\'s GPU queue by id, checking canonical \"gpu\" first and falling back to legacy \"gpu-jobs\" during rolling upgrades.
+         * @summary Returns one job from the caller org\'s GPU queue by id, checking canonical \"gpu\" first and falling back to legacy \"gpu-jobs\" during rolling upgrades.
+         * @param {string} id ID is the job (activity) id on the gpu namespace, bound from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getGpuQueueJob: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getGpuQueueJob', 'id', id)
+            const localVarPath = `/v1/gpus/queue/{id}`
                 .replace(`{${"id"}}`, encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -590,6 +1394,282 @@ export const ComputeApiAxiosParamCreator = function (configuration?: Configurati
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists your linked accounts and the devices they sit on.  It answers the caller\'s own links plus a devices projection of the same rows folded per machine — the cross-machine \"AI Providers / Accounts\" view. With `scope=team` or `scope=all`, it also includes active (`status=\'linked\'`) links in the same org whose `share_scope` is `team` or `org`, marking `owned: false` on teammates\' links. Private links of teammates and links from other orgs are never returned. Revoked own links are INCLUDED rather than dropped, because a logged-out account keeps its usage history and audit trail. Scoped to the caller: a validated principal and a non-empty org, else 403.
+         * @summary Lists your linked accounts and the devices they sit on.
+         * @param {string} [scope] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLink: async (scope?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/link`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (scope !== undefined) {
+                localVarQueryParameter['scope'] = scope;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reads one linked account.  It answers a single link — its device, provider, account, plan, how it bills, its status and its latest usage snapshot. An id that does not exist, or belongs to another user or org, is the same 404: the scope is a bound predicate on the read, so a wrong id and a foreign id are indistinguishable and neither confirms the other\'s existence. The static paths on this collection — route, usage, devices — register before this one and win first-match, so a link whose id collided with one of those words could not be addressed here.
+         * @summary Reads one linked account.
+         * @param {string} id ID is the link to act on, from the path. It is scoped to the caller, so another user\&#39;s or org\&#39;s id is a 404.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLinkById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getLinkById', 'id', id)
+            const localVarPath = `/v1/link/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Shows one machine: its accounts, usage and live sessions.  It answers one device — its host and OS labels, every account the caller has signed in on that machine with its latest usage, and how many agent sessions the caller currently has running on it. The device labels come from the most-recently-seen account, since a device is a projection of its links rather than a row of its own. A machine with none of the caller\'s accounts is 404, which is also the answer when the machine belongs to someone else — the scope makes the two indistinguishable, deliberately. The session count reports 0 where the agent plane is not mounted rather than failing the read.
+         * @summary Shows one machine: its accounts, usage and live sessions.
+         * @param {string} machine Machine is the machine to act on, from the path. It is scoped to the caller, so a machine with none of the caller\&#39;s accounts is a 404.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLinkDevicesByMachine: async (machine: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'machine' is not null or undefined
+            assertParamExists('getLinkDevicesByMachine', 'machine', machine)
+            const localVarPath = `/v1/link/devices/{machine}`
+                .replace(`{${"machine"}}`, encodeURIComponent(String(machine)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Gets the failover order across your linked accounts.  It answers an ordered redundancy plan over the caller\'s LINKED (not revoked) accounts: each candidate with its remaining rate-limit headroom, whether it is routable right now, how it BILLS (plan or commerce), and a reason when it is not — plus the primary to try first. It is what lets a router fail over from one subscription to another and fall back to the metered API as the always-available backstop, knowing the cost consequence before it dials.  It is POLICY, not execution: the plan is computed purely from the usage snapshots already in the registry, never by probing a provider, so it is a total function of the links and costs nothing to ask for. Actually dialing, detecting a live 429 and advancing to the next candidate belongs to the caller. A link with no snapshot counts as full headroom.
+         * @summary Gets the failover order across your linked accounts.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLinkRoute: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/link/route`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Shows one provider account\'s own usage dashboard.  It answers the time series for a SINGLE provider account — the windows in range plus the currently-open ones — as that provider\'s own meter reported it: \"my plan is 47% through its 6h window, resets at 14:20\". current is the newest instance of each lane (the headline); windows is the history behind it, both computed from ONE deduped read. provider is required; an unknown window class or range is 400, never a quiet fallback to a different one. When no series is available the response is a 200 with available:false and empty lists — an honest \"we have no data\", which is a different claim from zero usage.
+         * @summary Shows one provider account\'s own usage dashboard.
+         * @param {string} [provider] Provider is the provider whose meter to read. Required.
+         * @param {string} [account] Account narrows to one account when a user has several with the provider.
+         * @param {string} [window] Window selects a window class: 6h, day, week or month. Empty reads all.
+         * @param {string} [range] Range is the period, one of 1h, 24h, 7d or 30d; empty means 24h, and an unknown label is 400, never a quiet fallback.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLinkUsage: async (provider?: string, account?: string, window?: string, range?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/link/usage`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (provider !== undefined) {
+                localVarQueryParameter['provider'] = provider;
+            }
+
+            if (account !== undefined) {
+                localVarQueryParameter['account'] = account;
+            }
+
+            if (window !== undefined) {
+                localVarQueryParameter['window'] = window;
+            }
+
+            if (range !== undefined) {
+                localVarQueryParameter['range'] = range;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Breaks down what the gateway routed through each of your accounts.  It answers one row per linked account the GATEWAY actually routed through, plus their total — requests, prompt and completion tokens, and cost. This is the routed ledger, the read twin of the counter the router writes, and it is distinct from both of its neighbours: not the device collector\'s plan snapshots, and not the org money ledger. The source and scope fields on the response say so on every payload. The same shape answers in the billing namespace, from one shaping function, so the two mounts cannot drift.
+         * @summary Breaks down what the gateway routed through each of your accounts.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLinkUsageAccounts: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/link/usage/accounts`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Shows plan consumption and Hanzo spend side by side.  It answers the global usage board over one window: the caller\'s own linked accounts, metered from each provider\'s own login, alongside their org\'s Hanzo-routed inference. These come from different ledgers and mean different things, so every row is LABELLED by source, by scope and by availability, and THE TWO ARE NEVER SUMMED — a plan\'s percentage is not money, and a provider\'s own spend is not a Hanzo charge. The rows sit side by side and say what they are.  One resolver fixes the window for both halves, so the two sets always cover the same period. range is one of 1h, 24h, 7d or 30d and defaults to 24h; anything else is 400 rather than a silent substitution. A ledger that cannot answer reports available:false instead of a zero that would read as \"no usage\".
+         * @summary Shows plan consumption and Hanzo spend side by side.
+         * @param {string} [range] Range is the period, one of 1h, 24h, 7d or 30d; empty means 24h, and an unknown label is 400, never a silent substitution.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLinkUsageSummary: async (range?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/link/usage/summary`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (range !== undefined) {
+                localVarQueryParameter['range'] = range;
+            }
 
 
     
@@ -679,6 +1759,180 @@ export const ComputeApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Returns the caller org\'s currently connected bot nodes: what each one calls itself, the platform it runs on, its agent version, when its socket was established, and the capabilities and commands it reported.  Only this org\'s nodes are listed — the org is half of every key in the table it reads — and only nodes attached to THIS replica, because the list is of live sockets rather than of registrations. The capability and command lists are the node\'s own self-report: useful to show, never load-bearing, because what a node may actually be asked to do is decided at the socket against the deployment\'s allowlist.
+         * @summary Returns the caller org\'s currently connected bot nodes: what each one calls itself, the platform it runs on, its agent version, when its socket was established, and the capabilities and commands it reported.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNode: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/node`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Upgrades to a WebSocket and keeps it for the life of the node. cloud writes a challenge frame immediately; the node answers with a connect frame naming the protocol range it speaks, the role `node`, its own node id, and the display name, platform, agent version, capabilities and commands it reports for itself. On acceptance the session is registered, the node appears in this org\'s node list, and invocations begin arriving as frames on the same connection.  The upgrade needs a validated principal and answers 401 without one. The org is the gateway\'s verdict — injected after IAM validation and after any client copy is stripped — and is never read from the request itself, because a caller that could name an org could attach a machine into someone else\'s tenant.  A request carrying an Origin header is refused outright. A node is a daemon and a browser has no business here; since no same-origin policy applies to WebSockets, a page could otherwise ride a signed-in viewer\'s session into registering a node. Removing the whole category is the gate, not an allowlist of brand domains. The handshake deadline is one fixed instant rather than a per-read timer, so a peer cannot hold a pre-handshake socket open indefinitely by sending frames this endpoint ignores.  Two things to get right. Everything the node declares about itself — capabilities, commands, platform — is a SELF-REPORT: it is useful to show and never load-bearing, because what the node may actually be asked to run is decided at this socket against the deployment\'s allowlist. And a node can only ever answer calls placed on its own connection: correlation ids are minted under the connection id and checked against it, so naming another node\'s in-flight call resolves nothing.
+         * @summary The socket a bot node dials and holds open to become invokable.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNodeConnect: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/node/connect`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the canonical HIP-0310 §6.1 hanzo-open-ai-market-rates/v1 7-resource reference rate schedule used by SI @ Home nodes and PoUI verifiers. Safe for anonymous read.
+         * @summary Returns the canonical HIP-0310 §6.1 hanzo-open-ai-market-rates/v1 7-resource reference rate schedule used by SI @ Home nodes and PoUI verifiers.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNodeSiAtHomeMarketRates: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/node/si-at-home/market-rates`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the HIP-0310 / ZIP-0095 SI @ Home & Uniform-Subspace Evo public relay status, canonical Hanzo Mainnet (chainID 36963) contract addresses, uniform-subspace invariants, and live aggregate counters. Safe for anonymous read.
+         * @summary Returns the HIP-0310 / ZIP-0095 SI @ Home & Uniform-Subspace Evo public relay status, canonical Hanzo Mainnet (chainID 36963) contract addresses, uniform-subspace invariants, and live aggregate counters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNodeSiAtHomeStatus: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/node/si-at-home/status`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns detailed status for one physical GPU in the caller\'s org, including its linked /v1/devices metadata, latest telemetry, active job, active exclusive reservation, and queue depth. Accepts \"<device_id>:<index>\" or bare \"<device_id>\" (resolving to index 0).
+         * @summary Returns detailed status for one physical GPU in the caller\'s org, including its linked /v1/devices metadata, latest telemetry, active job, active exclusive reservation, and queue depth.
+         * @param {string} id ID is the physical GPU identifier (\&quot;&lt;device_id&gt;:&lt;index&gt;\&quot; or \&quot;&lt;device_id&gt;\&quot;), bound from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getOrgGpu: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getOrgGpu', 'id', id)
+            const localVarPath = `/v1/gpus/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Returns the caller org\'s clusters from both sources: the managed clusters projected from Visor\'s node pools, and the BYO clusters attached to the caller\'s project. A Visor outage costs the managed half only — the BYO half still lists, because a page that 502s on an optional provider is worse than a page that shows what it can.
          * @summary Returns the caller org\'s clusters from both sources: the managed clusters projected from Visor\'s node pools, and the BYO clusters attached to the caller\'s project.
          * @param {*} [options] Override http request option.
@@ -700,6 +1954,84 @@ export const ComputeApiAxiosParamCreator = function (configuration?: Configurati
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns every BYOC cloud provider registered under the caller\'s org in Cloud\'s native Postgres compute store. Secret material is never returned.
+         * @summary Returns every BYOC cloud provider registered under the caller\'s org in Cloud\'s native Postgres compute store.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listComputeProviders: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/compute/providers`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the caller org\'s active fleet machine reservations (or full history when include_expired=true) alongside computed per-target availability and next_free_at timestamps.
+         * @summary Returns the caller org\'s active fleet machine reservations (or full history when include_expired=true) alongside computed per-target availability and next_free_at timestamps.
+         * @param {boolean} [includeExpired] IncludeExpired includes released and expired reservations alongside active ones when true.
+         * @param {string} [target] Target narrows results and availability to one device id.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listComputeReservations: async (includeExpired?: boolean, target?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/compute/reservations`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (includeExpired !== undefined) {
+                localVarQueryParameter['include_expired'] = includeExpired;
+            }
+
+            if (target !== undefined) {
+                localVarQueryParameter['target'] = target;
+            }
 
 
     
@@ -747,9 +2079,9 @@ export const ComputeApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * Returns the caller org\'s gpu-jobs render queue, each row tagged with the GPU it targets (empty = the shared any-GPU lane) and the node claiming it, optionally narrowed to one GPU\'s queue and/or one status.  A job whose worker died — STARTED with an elapsed lease and not yet reclaimed — reads \"stalled\", not \"running\". Fail-soft: an unavailable tasks engine yields an empty queue rather than an error.
-         * @summary Returns the caller org\'s gpu-jobs render queue, each row tagged with the GPU it targets (empty = the shared any-GPU lane) and the node claiming it, optionally narrowed to one GPU\'s queue and/or one status.
-         * @param {string} [gpu] GPU selects one node\&#39;s lane: jobs TARGETED at it (gpu:&lt;node&gt;) or CLAIMED by it. The literal \&quot;shared\&quot; selects the any-GPU lane — no target, no claimant. Matched case-insensitively.
+         * Returns the caller org\'s GPU queue (canonical \"gpu\" + rolling-upgrade \"gpu-jobs\"), each row tagged with the GPU it targets (empty = the shared any-GPU lane) and the node claiming it, optionally narrowed to one GPU\'s queue and/or one status.  A job whose worker died — STARTED with an elapsed lease and not yet reclaimed — reads \"stalled\". An incomplete queue read returns 503.
+         * @summary Returns the caller org\'s GPU queue (canonical \"gpu\" + rolling-upgrade \"gpu-jobs\"), each row tagged with the GPU it targets (empty = the shared any-GPU lane) and the node claiming it, optionally narrowed to one GPU\'s queue and/or one status.
+         * @param {string} [gpu] GPU selects one machine\&#39;s lane: jobs TARGETED at it (gpu:&lt;device id&gt;) or CLAIMED by it. The literal \&quot;shared\&quot; selects the any-GPU lane — no target, no claimant. Matched case-insensitively.
          * @param {string} [status] Status selects one lifecycle state: queued, running, stalled, completed, failed or canceled.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -777,6 +2109,50 @@ export const ComputeApiAxiosParamCreator = function (configuration?: Configurati
 
             if (status !== undefined) {
                 localVarQueryParameter['status'] = status;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the caller org\'s active fleet machine reservations (or full history when include_expired=true) alongside computed per-target availability and next_free_at timestamps.
+         * @summary Returns the caller org\'s active fleet machine reservations (or full history when include_expired=true) alongside computed per-target availability and next_free_at timestamps.
+         * @param {boolean} [includeExpired] IncludeExpired includes released and expired reservations alongside active ones when true.
+         * @param {string} [target] Target narrows results and availability to one device id.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listFleetReservations: async (includeExpired?: boolean, target?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/compute/fleet/reservations`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (includeExpired !== undefined) {
+                localVarQueryParameter['include_expired'] = includeExpired;
+            }
+
+            if (target !== undefined) {
+                localVarQueryParameter['target'] = target;
             }
 
 
@@ -895,6 +2271,75 @@ export const ComputeApiAxiosParamCreator = function (configuration?: Configurati
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the caller org\'s unified GPU queue across canonical \"gpu\" and legacy rolling-upgrade \"gpu-jobs\", filterable by ?gpu=, ?device_id=, and ?status=. Returns 503 if either namespace cannot be read in full.
+         * @summary Returns the caller org\'s unified GPU queue across canonical \"gpu\" and legacy rolling-upgrade \"gpu-jobs\", filterable by ?gpu=, ?device_id=, and ?status=.
+         * @param {string} [gpu] GPU selects one GPU or device\&#39;s lane: \&quot;&lt;device_id&gt;:&lt;index&gt;\&quot;, \&quot;&lt;device_id&gt;\&quot;, \&quot;gpu:&lt;device_id&gt;\&quot;, or \&quot;shared\&quot; for the any-GPU lane.
+         * @param {string} [deviceId] DeviceID selects jobs targeted at or claimed by one device id (\&quot;dev_...\&quot;).
+         * @param {string} [status] Status selects one lifecycle state: queued, running, stalled, completed, failed, or canceled.
+         * @param {string} [zooFamily] ZooFamily selects jobs belonging to one canonical Zoo family (e.g. \&quot;zen6\&quot;, \&quot;zen7\&quot;, \&quot;kai\&quot;, \&quot;satori\&quot;).
+         * @param {string} [studyId] StudyID selects jobs linked to one Hanzo Research study identifier.
+         * @param {string} [experimentId] ExperimentID selects jobs linked to one Hanzo Research experiment identifier.
+         * @param {string} [lineageId] LineageID selects jobs linked to one Zoo model lineage or specimen ancestry identifier.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listGpuQueue: async (gpu?: string, deviceId?: string, status?: string, zooFamily?: string, studyId?: string, experimentId?: string, lineageId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/gpus/queue`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (gpu !== undefined) {
+                localVarQueryParameter['gpu'] = gpu;
+            }
+
+            if (deviceId !== undefined) {
+                localVarQueryParameter['device_id'] = deviceId;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (zooFamily !== undefined) {
+                localVarQueryParameter['zoo_family'] = zooFamily;
+            }
+
+            if (studyId !== undefined) {
+                localVarQueryParameter['study_id'] = studyId;
+            }
+
+            if (experimentId !== undefined) {
+                localVarQueryParameter['experiment_id'] = experimentId;
+            }
+
+            if (lineageId !== undefined) {
+                localVarQueryParameter['lineage_id'] = lineageId;
+            }
 
 
     
@@ -1083,6 +2528,236 @@ export const ComputeApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Returns the caller org\'s physical GPUs across all devices (linked /v1/devices nodes, dialed-in BYO workers, and Visor-provisioned cloud GPU machines), each as an independently addressable GPU object. Multi-GPU devices emit one entry per accelerator (index 0..N-1); legacy single-GPU devices synthesize index 0; CPU-only devices emit none.  Supports query filters ?device_id=, ?backend=, ?idle=true, and ?min_memory_gb=.
+         * @summary Returns the caller org\'s physical GPUs across all devices (linked /v1/devices nodes, dialed-in BYO workers, and Visor-provisioned cloud GPU machines), each as an independently addressable GPU object.
+         * @param {string} [deviceId] DeviceID narrows results to GPUs hosted on one device (matched against device_id).
+         * @param {string} [backend] Backend narrows results to one compute runtime backend (\&quot;cuda\&quot;, \&quot;rocm\&quot;, \&quot;metal\&quot;, or \&quot;vulkan\&quot;).
+         * @param {boolean} [idle] Idle, when true, returns only online GPUs that are currently idle (no active job, not busy).
+         * @param {number} [minMemoryGb] MinMemoryGB returns only GPUs with at least this many GiB of reported memory.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listOrgGpus: async (deviceId?: string, backend?: string, idle?: boolean, minMemoryGb?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/gpus`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (deviceId !== undefined) {
+                localVarQueryParameter['device_id'] = deviceId;
+            }
+
+            if (backend !== undefined) {
+                localVarQueryParameter['backend'] = backend;
+            }
+
+            if (idle !== undefined) {
+                localVarQueryParameter['idle'] = idle;
+            }
+
+            if (minMemoryGb !== undefined) {
+                localVarQueryParameter['min_memory_gb'] = minMemoryGb;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Updates the opt-in sharing scope (`private`, `devices`, `team`, or `org`) of one of the signed-in person\'s own KMS-sealed API key accounts. Strictly owner-only: another person\'s account answers 404. Never exposes key values. Audited.
+         * @summary Updates the opt-in sharing scope (`private`, `devices`, `team`, or `org`) of one of the signed-in person\'s own KMS-sealed API key accounts.
+         * @param {string} id ID is the account identifier, from the path.
+         * @param {ComputeAccountShare} computeAccountShare 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchDevicesAccountsByIdShare: async (id: string, computeAccountShare: ComputeAccountShare, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('patchDevicesAccountsByIdShare', 'id', id)
+            // verify required parameter 'computeAccountShare' is not null or undefined
+            assertParamExists('patchDevicesAccountsByIdShare', 'computeAccountShare', computeAccountShare)
+            const localVarPath = `/v1/devices/accounts/{id}/share`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeAccountShare, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Turns on or off teammates\' jobs running on one of the signed-in person\'s own active devices. It is the one switch for that: a job a teammate sent runs on a person\'s machine only when its owner turned this on, and sharing a model or a scope does not. Off at link. Owner-only (another person\'s device answers 404), refused for the org\'s fleet, whose devices the org owns, and audited.
+         * @summary Turns on or off teammates\' jobs running on one of the signed-in person\'s own active devices.
+         * @param {string} id ID is the device identifier, from the path.
+         * @param {ComputeDeviceJobs} computeDeviceJobs 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchDevicesByIdJobs: async (id: string, computeDeviceJobs: ComputeDeviceJobs, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('patchDevicesByIdJobs', 'id', id)
+            // verify required parameter 'computeDeviceJobs' is not null or undefined
+            assertParamExists('patchDevicesByIdJobs', 'computeDeviceJobs', computeDeviceJobs)
+            const localVarPath = `/v1/devices/{id}/jobs`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeDeviceJobs, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Sets the opt-in sharing scope (`private`, `devices`, `team`, `org`, or `network`) of one of the signed-in person\'s own active devices. Strictly owner-only: another person\'s device answers 404. Setting `network` opts only the device\'s public compute capability into the sandboxed community pool and never exposes personal provider accounts or shell execution. Audited.
+         * @summary Sets the opt-in sharing scope (`private`, `devices`, `team`, `org`, or `network`) of one of the signed-in person\'s own active devices.
+         * @param {string} id ID is the device identifier, from the path.
+         * @param {ComputeDeviceShare} computeDeviceShare 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchDevicesByIdShare: async (id: string, computeDeviceShare: ComputeDeviceShare, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('patchDevicesByIdShare', 'id', id)
+            // verify required parameter 'computeDeviceShare' is not null or undefined
+            assertParamExists('patchDevicesByIdShare', 'computeDeviceShare', computeDeviceShare)
+            const localVarPath = `/v1/devices/{id}/share`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeDeviceShare, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Updates the opt-in sharing scope (`private`, `team`, or `org`) of one of the caller\'s own linked accounts.  Strictly owner-only: another user\'s or another org\'s id answers 404 so cross-scope probes cannot confirm existence. Sharing is opt-in and defaults to `private`.
+         * @summary Updates the opt-in sharing scope (`private`, `team`, or `org`) of one of the caller\'s own linked accounts.
+         * @param {string} id ID is the link to update, from the path. Scoped to the caller, so another user\&#39;s or org\&#39;s id is a 404.
+         * @param {ComputeShareLinkReq} computeShareLinkReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchLinkByIdShare: async (id: string, computeShareLinkReq: ComputeShareLinkReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('patchLinkByIdShare', 'id', id)
+            // verify required parameter 'computeShareLinkReq' is not null or undefined
+            assertParamExists('patchLinkByIdShare', 'computeShareLinkReq', computeShareLinkReq)
+            const localVarPath = `/v1/link/{id}/share`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeShareLinkReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Provisions a machine owned by the caller\'s org and answers 201 with the machine. Send `dryRun: true` to get a PRICE QUOTE instead: 200 with the upstream quote passed through verbatim, nothing launched and nothing spent. Two response shapes on one address is the rule to know, and it is why this is not a typed op.  Metering is not this plane\'s: the launch fronts the compute provider\'s resell endpoint, which owns the balance gate and the per-hour meter, and cloud only forwards the tenant. Ownership is the validated principal\'s org and is never read from the body, so a launch always lands in the caller\'s OWN tenant and the machine it creates is only ever visible to that tenant. Fails closed: a validated principal is required (401 without one) and `size` (or its `instanceType` alias) is required (400).
          * @summary Launch a metered machine for your org, or price one first with dryRun
          * @param {*} [options] Override http request option.
@@ -1159,6 +2834,606 @@ export const ComputeApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Links a device to the caller, or refreshes the device that already holds the same ed25519 device key and answers with its existing id. A person\'s token links a personal device (desktop, mobile, tablet, browser, cli, or node); the org\'s application identity links a fleet node the org owns, and links only kind `node`. Identity comes from the validated token, never the body. A person holds at most 25 active devices and links 10 new ones an hour; the org\'s fleet holds at most 1024 and links 128 an hour.
+         * @summary Links a device to the caller, or refreshes the device that already holds the same ed25519 device key and answers with its existing id.
+         * @param {ComputeDeviceLink} computeDeviceLink 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDevices: async (computeDeviceLink: ComputeDeviceLink, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'computeDeviceLink' is not null or undefined
+            assertParamExists('postDevices', 'computeDeviceLink', computeDeviceLink)
+            const localVarPath = `/v1/devices`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeDeviceLink, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Seals a provider API key into KMS and records a reference to it. KMS keeps the value at kms://orgs/<org>/users/<person>/providers/<provider>/<id>; the row keeps that path, the label and a fingerprint, and nothing else. The value is in no response, log, trace or audit field, and not even the owner can read it back: the gateway resolves it at call time. Only `kind: \"key\"` is accepted, for a provider that takes a key.
+         * @summary Seals a provider API key into KMS and records a reference to it.
+         * @param {ComputeAccountNew} computeAccountNew 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDevicesAccounts: async (computeAccountNew: ComputeAccountNew, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'computeAccountNew' is not null or undefined
+            assertParamExists('postDevicesAccounts', 'computeAccountNew', computeAccountNew)
+            const localVarPath = `/v1/devices/accounts`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeAccountNew, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Looks up where a session may run on a linked device and takes the exclusive lease for it; it is the lookup the /v1/dev execution field calls, and frames then flow to the device, not through cloud. It grants when:   - the caller owns the device (desktop login with `desktop` class, or desktop/cli     `local_ai` engine with `local_ai` class), OR   - the caller is a validated member of the SAME org and the owner explicitly     shared the device and provider with the `team` or `org`.  Cross-org callers and non-owners targeting `private`, `devices`, or revoked devices answer 404 (fail-closed). Every grant and refusal is audited with both caller subject and device owner. A refusal carries `code`: revoked (410), class (403), no_endpoint, offline, not_ready, not_shared (409/403), busy (409).
+         * @summary Looks up where a session may run on a linked device and takes the exclusive lease for it; it is the lookup the /v1/dev execution field calls, and frames then flow to the device, not through cloud.
+         * @param {string} id ID is the source, from the path.
+         * @param {ComputeSourceDispatch} computeSourceDispatch 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDevicesByIdDispatch: async (id: string, computeSourceDispatch: ComputeSourceDispatch, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postDevicesByIdDispatch', 'id', id)
+            // verify required parameter 'computeSourceDispatch' is not null or undefined
+            assertParamExists('postDevicesByIdDispatch', 'computeSourceDispatch', computeSourceDispatch)
+            const localVarPath = `/v1/devices/{id}/dispatch`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeSourceDispatch, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Records that a device is alive and what its providers can do, and answers the interval and usage level. The beat document is signed by the device key, so a stolen token alone cannot impersonate it or rewrite what it reports: a bad or missing signature is 401. A revoked device is answered 410 and should stop beating; its key cannot link again. A device is online for 90 seconds after a beat; beats closer than 10 seconds are refused 429. A fleet device advertises no zap. Providers are state only and carry no token, email or key material.
+         * @summary Records that a device is alive and what its providers can do, and answers the interval and usage level.
+         * @param {string} id ID is the device, from the path.
+         * @param {ComputeSourceBeat} computeSourceBeat 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDevicesByIdHeartbeat: async (id: string, computeSourceBeat: ComputeSourceBeat, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postDevicesByIdHeartbeat', 'id', id)
+            // verify required parameter 'computeSourceBeat' is not null or undefined
+            assertParamExists('postDevicesByIdHeartbeat', 'computeSourceBeat', computeSourceBeat)
+            const localVarPath = `/v1/devices/{id}/heartbeat`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeSourceBeat, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * usage is the raw handler: the signature covers the exact body bytes and rides in a header, neither of which a typed op can see.
+         * @summary usage is the raw handler: the signature covers the exact body bytes and rides in a header, neither of which a typed op can see.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDevicesByIdUsage: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postDevicesByIdUsage', 'id', id)
+            const localVarPath = `/v1/devices/{id}/usage`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Revokes up to 1024 of the org\'s fleet devices at once, for an org admin acting in their own org; anyone else is 403. Each revoked key cannot link again, and each revoke is audited. An id that names no fleet device of the org is answered in missing, never as another person\'s device.
+         * @summary Revokes up to 1024 of the org\'s fleet devices at once, for an org admin acting in their own org; anyone else is 403.
+         * @param {ComputeFleetRevoke} computeFleetRevoke 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDevicesRevoke: async (computeFleetRevoke: ComputeFleetRevoke, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'computeFleetRevoke' is not null or undefined
+            assertParamExists('postDevicesRevoke', 'computeFleetRevoke', computeFleetRevoke)
+            const localVarPath = `/v1/devices/revoke`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeFleetRevoke, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Registers a signed-in AI provider account on a machine.  It records that a developer has signed into one provider account on one machine — a Claude Max or ChatGPT Plus subscription, a Hanzo key, a raw provider key — and answers 201 with the stored link. Re-reporting the same (machine, provider, account) UPDATES that link rather than creating a second, so a collector may call this on every heartbeat. machine and provider are required (400 otherwise), as is a valid kind, and every field is length-bounded. Scoped to the caller: a validated principal and a non-empty org, else 403, so a caller writes only their OWN accounts within their own org.
+         * @summary Registers a signed-in AI provider account on a machine.
+         * @param {ComputeEnrollReq} computeEnrollReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postLink: async (computeEnrollReq: ComputeEnrollReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'computeEnrollReq' is not null or undefined
+            assertParamExists('postLink', 'computeEnrollReq', computeEnrollReq)
+            const localVarPath = `/v1/link`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeEnrollReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Logs out every account on one machine and stops its sessions.  It revokes every one of the caller\'s accounts on one machine and stops the agent sessions they were running, answering with how many of each. This is the \"I lost that laptop\" button. Revoked links are RETAINED, not deleted, so usage history and the audit trail survive a log-out — the rows come back in the response with their new status. The session stop reaches only the REVOKING user\'s own sessions, so a shared machine name can never be used to stop a co-tenant\'s work, and a stop that fails does not fail the revoke: the revoked row is the durable truth and the count then honestly reports fewer. A machine with nothing left to revoke is 404.
+         * @summary Logs out every account on one machine and stops its sessions.
+         * @param {string} machine Machine is the machine to act on, from the path. It is scoped to the caller, so a machine with none of the caller\&#39;s accounts is a 404.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postLinkDevicesByMachineRevoke: async (machine: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'machine' is not null or undefined
+            assertParamExists('postLinkDevicesByMachineRevoke', 'machine', machine)
+            const localVarPath = `/v1/link/devices/{machine}/revoke`
+                .replace(`{${"machine"}}`, encodeURIComponent(String(machine)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reports usage samples from the device collector.  It ingests a batch of usage samples and answers with how many were accepted, whether history was durably stored, and the links they refreshed. A report also REFRESHES one link per distinct (machine, provider, account) it names, so a running collector keeps the accounts overview current without a separate registration call.  A caller can only ever report for THEMSELVES: org and subject come from the validated bearer, never from the body, so no sample can be attributed to another user or tenant. History is FAIL-SOFT and stored says which happened — a warehouse outage still accepts the report and refreshes the links rather than failing the device, and answers 202 either way. Send either one sample inline or up to 256 in samples; an empty batch or an over-long one is 400, as is a provider, window class or kind outside the closed vocabulary — an unrecognized window is refused rather than rewritten, because a silently reclassified sample would fill a dashboard with a class nobody reported.
+         * @summary Reports usage samples from the device collector.
+         * @param {ComputeIngestReq} computeIngestReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postLinkUsage: async (computeIngestReq: ComputeIngestReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'computeIngestReq' is not null or undefined
+            assertParamExists('postLinkUsage', 'computeIngestReq', computeIngestReq)
+            const localVarPath = `/v1/link/usage`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeIngestReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Asks one of the caller org\'s connected machines to execute a declared command (such as computer control, browser proxy, or local MCP tool call) and returns the node\'s JSON answer. Projected into POST /v1/mcp so mobile apps, cloud agents, and third-party MCP clients can control linked machines securely under the caller\'s IAM-validated organization.
+         * @summary Asks one of the caller org\'s connected machines to execute a declared command (such as computer control, browser proxy, or local MCP tool call) and returns the node\'s JSON answer.
+         * @param {string} id ID is the connected node\&#39;s identifier within the caller\&#39;s org (from GET /v1/node).
+         * @param {ComputeCallNodeIn} computeCallNodeIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNodeByIdCall: async (id: string, computeCallNodeIn: ComputeCallNodeIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postNodeByIdCall', 'id', id)
+            // verify required parameter 'computeCallNodeIn' is not null or undefined
+            assertParamExists('postNodeByIdCall', 'computeCallNodeIn', computeCallNodeIn)
+            const localVarPath = `/v1/node/{id}/call`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeCallNodeIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Sends {command, params, timeoutMs, idempotencyKey} to the named node and answers with what the node returned: {ok, payload, code, message}, where payload is the node\'s own JSON passed through — cloud routes the call, it does not interpret the result. A reply that is not valid JSON becomes an empty payload rather than corrupting the response, which ok and code already qualify.  Neither the node nor the org is a body field: the node is the path and the org is the caller\'s validated identity, and a field for either would be a field somebody could set to a stranger\'s. A validated principal is required (401 without one), and a node id that belongs to another org answers exactly like one that does not exist — not found — so this cannot be used to probe another tenant\'s fleet.  Authorization happened ONCE, at the socket, on the replica holding that node — the only place that knows what the node declared it can do. A node attached to a different replica is reached through the peer forward and is authorized by the same code with the same session in hand, so a local node and a forwarded one cannot get different answers. The timeout defaults to 30s and is clamped to 5 minutes, so one request can never pin a node\'s socket open indefinitely.  system.run is rewritten before dispatch: its approval control fields are re-derived from the approval record and whatever the caller claimed is discarded, because a caller that could pre-approve itself is the whole thing approvals exist to prevent. No approval registry is wired today, so an invocation CLAIMING an approval is refused while an ordinary one is unaffected.  The one thing to get right: a refusal is a 403 carrying a DOMAIN body — {error, code, reason} — not the flat error envelope the rest of cloud returns, and the same body comes back whether the pre-flight sanitize refused it or the node\'s own gate did. Switch on `code`. The remaining failures are ordinary statuses: the node not answering in time is 504, and a node that disconnected or could not be reached is 502.
+         * @summary Ask one of your connected machines to run a command, and get its answer back.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNodeByIdInvoke: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postNodeByIdInvoke', 'id', id)
+            const localVarPath = `/v1/node/{id}/invoke`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * A machine hop, not a caller-facing route. A node\'s socket lands on one replica while invocations land on any, so the replica that took the request forwards it here to the one that actually holds the node, and returns that answer as its own.  It authenticates with the shared peer token, compared in constant time, and carries no user identity at all. That is why the org arrives IN THE BODY here: the forwarding replica already derived it from a gateway-validated header, so the value is a fact being relayed rather than a claim being made. On any caller-facing route the same field would be a cross-tenant invoke primitive.  It fails closed on its own configuration: with no peer token set, or a half-wired cluster that has presence but no way to forward, it serves 503 and forwards nothing — an unauthenticated endpoint that takes an org from a body is precisely the hole. A missing or wrong token is 403, and the forwarded body is bounded.  Two things to get right. Its refusals are text/plain rather than the JSON every zip error uses, so a client decoding them as JSON will fail on the error path only. And an invocation that RAN but was denied still answers 200 here, carrying a stable error token in the JSON body — no such node, timeout, node gone, denied, failed — which the calling replica maps back onto the status codes a caller sees. Authorization already ran on this replica at the socket and is deliberately not repeated.
+         * @summary Replica-to-replica forward of one invocation to the pod holding the node\'s socket.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNodePeerInvoke: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/node/peer/invoke`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Validates a node identifier and public payout wallet address (0x 40-hex EVM or hanzo1... Bech32, rejecting private keys, mnemonics, and whitespace), records the binding on the relay, and returns a QR pairing URI for PouiSettlement.
+         * @summary Validates a node identifier and public payout wallet address (0x 40-hex EVM or hanzo1...
+         * @param {ComputeSiAtHomeBindIn} computeSiAtHomeBindIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNodeSiAtHomeBind: async (computeSiAtHomeBindIn: ComputeSiAtHomeBindIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'computeSiAtHomeBindIn' is not null or undefined
+            assertParamExists('postNodeSiAtHomeBind', 'computeSiAtHomeBindIn', computeSiAtHomeBindIn)
+            const localVarPath = `/v1/node/si-at-home/bind`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeSiAtHomeBindIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Validates a Uniform-Subspace Evo contribution (zero routed-expert diffs, orthogonal leak <= 10 ppm, cosine trust >= 2500 bps, valid node ID, 20-byte EVM recipient, non-zero hashes), computes its exact 241+N byte SHA-256 digest matching EvoEpochRegistry.sol and hanzod byte-for-byte, and rejects duplicate replays with 409 Conflict.
+         * @summary Validates a Uniform-Subspace Evo contribution (zero routed-expert diffs, orthogonal leak <= 10 ppm, cosine trust >= 2500 bps, valid node ID, 20-byte EVM recipient, non-zero hashes), computes its exact 241+N byte SHA-256 digest matching EvoEpochRegistry.sol and hanzod byte-for-byte, and rejects duplicate replays with 409 Conflict.
+         * @param {ComputeSiAtHomeEvoCommitIn} computeSiAtHomeEvoCommitIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNodeSiAtHomeEvoCommit: async (computeSiAtHomeEvoCommitIn: ComputeSiAtHomeEvoCommitIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'computeSiAtHomeEvoCommitIn' is not null or undefined
+            assertParamExists('postNodeSiAtHomeEvoCommit', 'computeSiAtHomeEvoCommitIn', computeSiAtHomeEvoCommitIn)
+            const localVarPath = `/v1/node/si-at-home/evo/commit`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeSiAtHomeEvoCommitIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Validates a Proof-of-Useful-Intelligence (PoUI) work receipt, computes its canonical SHA-256 PouiReceiptDomain digest matching PouiSettlement.sol and hanzod byte-for-byte, rejects duplicate replays with 409 Conflict, and accounts the deterministic capped $AI micro-unit reward.
+         * @summary Validates a Proof-of-Useful-Intelligence (PoUI) work receipt, computes its canonical SHA-256 PouiReceiptDomain digest matching PouiSettlement.sol and hanzod byte-for-byte, rejects duplicate replays with 409 Conflict, and accounts the deterministic capped $AI micro-unit reward.
+         * @param {ComputeSiAtHomeReceiptIn} computeSiAtHomeReceiptIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNodeSiAtHomeReceipts: async (computeSiAtHomeReceiptIn: ComputeSiAtHomeReceiptIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'computeSiAtHomeReceiptIn' is not null or undefined
+            assertParamExists('postNodeSiAtHomeReceipts', 'computeSiAtHomeReceiptIn', computeSiAtHomeReceiptIn)
+            const localVarPath = `/v1/node/si-at-home/receipts`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeSiAtHomeReceiptIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Records a BYO worker\'s live GPU utilization into the SAME series the fleet board overlays. The org is the validated principal and source/kind are fixed server-side, so a worker names only its own metrics — never another tenant or another source. Answers 202: the warehouse write is DETACHED (its own bounded context, never in the response path), so a slow or absent warehouse cannot stall a heartbeat.
          * @summary Records a BYO worker\'s live GPU utilization into the SAME series the fleet board overlays.
          * @param {ComputeSampleIngest} computeSampleIngest 
@@ -1192,6 +3467,90 @@ export const ComputeApiAxiosParamCreator = function (configuration?: Configurati
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(computeSampleIngest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Submits a workload onto the caller org\'s canonical \"gpu\" namespace, targeting either a specific GPU/device or the shared org \"gpu\" lane. Uses the workflow plane\'s IAM-vouched HMAC seal and org-member admission.
+         * @summary Submits a workload onto the caller org\'s canonical \"gpu\" namespace, targeting either a specific GPU/device or the shared org \"gpu\" lane.
+         * @param {ComputeGpuRunReq} computeGpuRunReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        runGpu: async (computeGpuRunReq: ComputeGpuRunReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'computeGpuRunReq' is not null or undefined
+            assertParamExists('runGpu', 'computeGpuRunReq', computeGpuRunReq)
+            const localVarPath = `/v1/gpus/run`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeGpuRunReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Submits a workload pinned to one GPU (\"<device_id>:<index>\") or device (\"<device_id>\") onto the caller org\'s canonical \"gpu\" namespace.
+         * @summary Submits a workload pinned to one GPU (\"<device_id>:<index>\") or device (\"<device_id>\") onto the caller org\'s canonical \"gpu\" namespace.
+         * @param {string} id ID is the target GPU identifier (\&quot;&lt;device_id&gt;:&lt;index&gt;\&quot;) or device identifier (\&quot;&lt;device_id&gt;\&quot;), bound from the URL path.
+         * @param {ComputeGpuRunByIDReq} computeGpuRunByIDReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        runGpuById: async (id: string, computeGpuRunByIDReq: ComputeGpuRunByIDReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('runGpuById', 'id', id)
+            // verify required parameter 'computeGpuRunByIDReq' is not null or undefined
+            assertParamExists('runGpuById', 'computeGpuRunByIDReq', computeGpuRunByIDReq)
+            const localVarPath = `/v1/gpus/{id}/run`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeGpuRunByIDReq, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1247,8 +3606,8 @@ export const ComputeApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * Enqueues a job onto the caller org\'s `gpu-jobs` fleet queue — targeting a specific linked node (`gpu: \"dgx\"` → queue `gpu:dgx`) or broadcasting on `gpu-jobs` when `gpu` is omitted. `type` defaults to `research.bench` when omitted. Idempotent on `id`: re-submitting an existing job id returns that job without duplicating or resetting an active claim.
-         * @summary Enqueues a job onto the caller org\'s `gpu-jobs` fleet queue — targeting a specific linked node (`gpu: \"dgx\"` → queue `gpu:dgx`) or broadcasting on `gpu-jobs` when `gpu` is omitted.
+         * Enqueues a job onto the caller org\'s canonical `gpu` fleet queue — targeting a specific linked machine (`gpu: \"dev_…\"` → queue `gpu:dev_…`) or broadcasting on `gpu` when `gpu` is omitted. `type` defaults to `research.bench` when omitted. Idempotent on `id`: re-submitting an existing job id returns that job without duplicating or resetting an active claim.
+         * @summary Enqueues a job onto the caller org\'s canonical `gpu` fleet queue — targeting a specific linked machine (`gpu: \"dev_…\"` → queue `gpu:dev_…`) or broadcasting on `gpu` when `gpu` is omitted.
          * @param {ComputeJobSubmit} computeJobSubmit 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1324,6 +3683,46 @@ export const ComputeApiAxiosParamCreator = function (configuration?: Configurati
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * Registers or updates a BYOC cloud provider for the caller\'s org in Cloud\'s native Postgres compute store. Admin-gated because provider rows authorize infrastructure provisioning.
+         * @summary Registers or updates a BYOC cloud provider for the caller\'s org in Cloud\'s native Postgres compute store.
+         * @param {ComputeProviderUpsertReq} computeProviderUpsertReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        upsertComputeProvider: async (computeProviderUpsertReq: ComputeProviderUpsertReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'computeProviderUpsertReq' is not null or undefined
+            assertParamExists('upsertComputeProvider', 'computeProviderUpsertReq', computeProviderUpsertReq)
+            const localVarPath = `/v1/compute/providers`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeProviderUpsertReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -1362,8 +3761,8 @@ export const ComputeApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Cancels a queued or running render in the caller\'s org. The engine cancel is org-scoped, so a tenant can only ever cancel its OWN job: a job in another tenant\'s shard is 404, exactly like one that never existed. An already-finished job is 409.
-         * @summary Cancels a queued or running render in the caller\'s org.
+         * Cancels a queued or running job in the caller\'s org, through the workflow app, which lets a caller cancel what they sent, what is on a machine they own, and, for an org admin, anything on the org\'s queues. A job that is another person\'s is 404, exactly like one in another tenant\'s shard or one that never existed. An already-finished job is 409.
+         * @summary Cancels a queued or running job in the caller\'s org, through the workflow app, which lets a caller cancel what they sent, what is on a machine they own, and, for an org admin, anything on the org\'s queues.
          * @param {string} id ID is the job (activity) id, from the URL path.
          * @param {ComputeJobCancel} computeJobCancel 
          * @param {*} [options] Override http request option.
@@ -1373,6 +3772,46 @@ export const ComputeApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.cancelFleetJob(id, computeJobCancel, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ComputeApi.cancelFleetJob']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Cancels a queued or running job on the caller org\'s GPU queue, checking canonical \"gpu\" first and falling back to legacy \"gpu-jobs\" on 404.
+         * @summary Cancels a queued or running job on the caller org\'s GPU queue, checking canonical \"gpu\" first and falling back to legacy \"gpu-jobs\" on 404.
+         * @param {string} id ID is the job (activity) id, from the URL path.
+         * @param {ComputeJobCancel} computeJobCancel 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async cancelGpuQueueJob(id: string, computeJobCancel: ComputeJobCancel, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeJobCanceled>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.cancelGpuQueueJob(id, computeJobCancel, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.cancelGpuQueueJob']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Atomically acquires a timeboxed reservation across 1 to 16 fleet machines in the caller\'s org, each named by its device id. The caller must own each machine, or be an admin of the org for a machine of the org\'s fleet; a machine of another person is refused 403 and an id the org does not hold 400.  Targets are sorted canonically before lock acquisition inside a single serialized transaction, so contending multi-node requests (the same ids in either order) never deadlock: one receives 201 Created and the other receives 409 Conflict carrying blocking_reservation_ids, conflicting_targets, earliest_available_at, and retry_after_seconds. Expired leases auto-evict on access.
+         * @summary Atomically acquires a timeboxed reservation across 1 to 16 fleet machines in the caller\'s org, each named by its device id.
+         * @param {ComputeCreateReservationIn} computeCreateReservationIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async createComputeReservation(computeCreateReservationIn: ComputeCreateReservationIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeFleetReservation>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.createComputeReservation(computeCreateReservationIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.createComputeReservation']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Atomically acquires a timeboxed reservation across 1 to 16 fleet machines in the caller\'s org, each named by its device id. The caller must own each machine, or be an admin of the org for a machine of the org\'s fleet; a machine of another person is refused 403 and an id the org does not hold 400.  Targets are sorted canonically before lock acquisition inside a single serialized transaction, so contending multi-node requests (the same ids in either order) never deadlock: one receives 201 Created and the other receives 409 Conflict carrying blocking_reservation_ids, conflicting_targets, earliest_available_at, and retry_after_seconds. Expired leases auto-evict on access.
+         * @summary Atomically acquires a timeboxed reservation across 1 to 16 fleet machines in the caller\'s org, each named by its device id.
+         * @param {ComputeCreateReservationIn} computeCreateReservationIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async createFleetReservation(computeCreateReservationIn: ComputeCreateReservationIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeFleetReservation>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.createFleetReservation(computeCreateReservationIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.createFleetReservation']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1403,6 +3842,100 @@ export const ComputeApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Removes a BYOC cloud provider from the caller\'s org in Cloud\'s native Postgres compute store. Admin-gated. Answers 204.
+         * @summary Removes a BYOC cloud provider from the caller\'s org in Cloud\'s native Postgres compute store.
+         * @param {string} name Name is the org-unique provider identifier from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteComputeProvider(name: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteComputeProvider(name, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.deleteComputeProvider']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Immediately releases an active fleet machine reservation.  Only the authenticated holder who acquired the reservation or a platform SuperAdmin may release it; other callers receive 403 Forbidden. Releasing an already-released or expired reservation is idempotent.
+         * @summary Immediately releases an active fleet machine reservation.
+         * @param {string} id ID is the reservation identifier bound from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteComputeReservation(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeFleetReservation>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteComputeReservation(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.deleteComputeReservation']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Removes one of the signed-in person\'s own provider keys. KMS is asked to delete the secret first and the row goes only after it has; if KMS cannot, the answer is 502 and the account stays. Another person\'s id is 404. A login cannot be deleted here: it goes when the person logs out on its source.
+         * @summary Removes one of the signed-in person\'s own provider keys.
+         * @param {string} id ID is the account, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteDevicesAccountsById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeAccountDeleted>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteDevicesAccountsById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.deleteDevicesAccountsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Unlinks one of the caller\'s own devices, or, for an org admin acting in their own org, one of the org\'s fleet devices, and drops its active routing state so nothing dispatches to it. A revoked key cannot link again. An application token is refused: every seat of a fleet holds the same one.
+         * @summary Unlinks one of the caller\'s own devices, or, for an org admin acting in their own org, one of the org\'s fleet devices, and drops its active routing state so nothing dispatches to it.
+         * @param {string} id ID is the device identifier, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteDevicesById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeDeviceRevoked>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteDevicesById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.deleteDevicesById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Ends a run\'s hold on a login instance, so the next run can start before the lease lapses. Only the person who holds the lease can release it; any other lease or source is 404.
+         * @summary Ends a run\'s hold on a login instance, so the next run can start before the lease lapses.
+         * @param {string} id ID is the source, from the path.
+         * @param {string} lease Lease is the lease to release, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteDevicesByIdDispatchByLease(id: string, lease: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeSourceReleased>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteDevicesByIdDispatchByLease(id, lease, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.deleteDevicesByIdDispatchByLease']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Immediately releases an active fleet machine reservation.  Only the authenticated holder who acquired the reservation or a platform SuperAdmin may release it; other callers receive 403 Forbidden. Releasing an already-released or expired reservation is idempotent.
+         * @summary Immediately releases an active fleet machine reservation.
+         * @param {string} id ID is the reservation identifier bound from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteFleetReservation(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeFleetReservation>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteFleetReservation(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.deleteFleetReservation']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Cancels a queued or running job on the caller org\'s GPU queue, checking canonical \"gpu\" first and falling back to legacy \"gpu-jobs\" on 404.
+         * @summary Cancels a queued or running job on the caller org\'s GPU queue, checking canonical \"gpu\" first and falling back to legacy \"gpu-jobs\" on 404.
+         * @param {string} id ID is the job (activity) id, from the URL path.
+         * @param {string} [run] Run is the run id; empty defaults to the job id, which is what the dispatcher sets (runId &#x3D;&#x3D; activityId &#x3D;&#x3D; prompt_id), so the common case sends no body.
+         * @param {string} [reason] Reason is recorded on the cancellation; empty records \&quot;canceled from console\&quot;.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteGpuQueueJob(id: string, run?: string, reason?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeJobCanceled>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteGpuQueueJob(id, run, reason, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.deleteGpuQueueJob']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Destroys a DOKS cluster by id and answers 204. ADMIN-GATED, like create. Visor scopes the delete to the org (refuses a foreign id), so this can only ever remove the caller org\'s own cluster.
          * @summary Destroys a DOKS cluster by id and answers 204.
          * @param {string} id ID is the provider\&#39;s DOKS cluster id. Visor scopes the lookup to the caller\&#39;s org, so another tenant\&#39;s id resolves to not-found rather than their cluster.
@@ -1413,6 +3946,19 @@ export const ComputeApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deleteKubernetesCluster(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ComputeApi.deleteKubernetesCluster']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Logs out one account and stops the sessions it was running.  It revokes a single linked account and stops the agent sessions that ran under it, answering with the revoked row and how many sessions stopped. The link is RETAINED with a revoked status rather than deleted, so its usage history and the audit trail survive the log-out — which also means a revoked account still appears in the list, and is excluded from the route plan rather than absent from it. The session stop is narrowed to the revoking user\'s own sessions on that device, provider and account, and a stop that fails does not fail the revoke: the revoked row is the durable truth. An id that does not exist, or belongs to another user or org, is the same 404.
+         * @summary Logs out one account and stops the sessions it was running.
+         * @param {string} id ID is the link to act on, from the path. It is scoped to the caller, so another user\&#39;s or org\&#39;s id is a 404.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteLinkById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeRevokeResp>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteLinkById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.deleteLinkById']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1481,9 +4027,79 @@ export const ComputeApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns one job from the caller org\'s `gpu-jobs` queue by id, including its normalized status, claiming worker, `failureCause` when failed, and `result` JSON once completed — the poll companion to `submitFleetJob`.
-         * @summary Returns one job from the caller org\'s `gpu-jobs` queue by id, including its normalized status, claiming worker, `failureCause` when failed, and `result` JSON once completed — the poll companion to `submitFleetJob`.
-         * @param {string} id ID is the job (activity) id on the gpu-jobs namespace, bound from the URL path.
+         * Returns the caller\'s active linked devices, newest heartbeat first. For a person, `scope=team` or `scope=all` also includes non-revoked devices in the same org whose `share_scope` is `team` or `org`, and the org\'s fleet devices (filtering out unshared providers). An application lists only the devices it linked. Does not include cloud compute VMs or provider API keys.
+         * @summary Returns the caller\'s active linked devices, newest heartbeat first.
+         * @param {string} [kind] 
+         * @param {string} [state] 
+         * @param {string} [scope] 
+         * @param {string} [executionClass] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getDevices(kind?: string, state?: string, scope?: string, executionClass?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeDeviceList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getDevices(kind, state, scope, executionClass, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.getDevices']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns provider accounts with the route class each may run under: keys sealed into KMS, and logins/local AI engines reported by linked sources. With `scope=team` or `scope=all`, it also includes same-org accounts explicitly shared with the team/org (`owned: false`), never returning any secret values.
+         * @summary Returns provider accounts with the route class each may run under: keys sealed into KMS, and logins/local AI engines reported by linked sources.
+         * @param {string} [scope] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getDevicesAccounts(scope?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeAccountList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getDevicesAccounts(scope, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.getDevicesAccounts']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one of the caller\'s own linked devices (including a revoked one whose state reads `revoked`). A person may also read an active same-org device its owner shared with the team/org, and an active fleet device of the org. Another person\'s private or revoked device and an unknown id answer the same 404.
+         * @summary Returns one of the caller\'s own linked devices (including a revoked one whose state reads `revoked`).
+         * @param {string} id ID is the device identifier, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getDevicesById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeDevice>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getDevicesById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.getDevicesById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Upgrades GET /v1/devices/:id/zap to a binary WebSocket carrying ZAP RPC envelopes.
+         * @summary Upgrades GET /v1/devices/:id/zap to a binary WebSocket carrying ZAP RPC envelopes.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getDevicesByIdZap(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getDevicesByIdZap(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.getDevicesByIdZap']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Totals the signed-in person\'s own reported usage by source, provider, model, day or user between two days, with their latest snapshot per source and provider. An org admin asking by=user gets every person\'s totals in the org (key is the person\'s subject) and nothing else of theirs: no source, snapshot, plan or label of another person is readable, and a SuperAdmin has no extra read. For anyone else by=user is their own single row.
+         * @summary Totals the signed-in person\'s own reported usage by source, provider, model, day or user between two days, with their latest snapshot per source and provider.
+         * @param {string} [by] By groups the rows: &#x60;source&#x60;, &#x60;provider&#x60;, &#x60;model&#x60;, &#x60;day&#x60; or &#x60;user&#x60;.
+         * @param {string} [from] From is the first day included, YYYY-MM-DD. Optional.
+         * @param {string} [to] To is the last day included, YYYY-MM-DD. Optional.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getDevicesUsage(by?: string, from?: string, to?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeUsageView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getDevicesUsage(by, from, to, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.getDevicesUsage']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one job from the caller org\'s GPU queue by id, including its normalized status, claiming worker, `failureCause` when failed, and `result` JSON once completed — the poll companion to `submitFleetJob`.
+         * @summary Returns one job from the caller org\'s GPU queue by id, including its normalized status, claiming worker, `failureCause` when failed, and `result` JSON once completed — the poll companion to `submitFleetJob`.
+         * @param {string} id ID is the job (activity) id on the gpu namespace, bound from the URL path.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -1491,6 +4107,19 @@ export const ComputeApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getFleetJob(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ComputeApi.getFleetJob']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one job from the caller org\'s GPU queue by id, checking canonical \"gpu\" first and falling back to legacy \"gpu-jobs\" during rolling upgrades.
+         * @summary Returns one job from the caller org\'s GPU queue by id, checking canonical \"gpu\" first and falling back to legacy \"gpu-jobs\" during rolling upgrades.
+         * @param {string} id ID is the job (activity) id on the gpu namespace, bound from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getGpuQueueJob(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeGpuJob>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getGpuQueueJob(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.getGpuQueueJob']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1504,6 +4133,98 @@ export const ComputeApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getKubernetesCluster(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ComputeApi.getKubernetesCluster']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists your linked accounts and the devices they sit on.  It answers the caller\'s own links plus a devices projection of the same rows folded per machine — the cross-machine \"AI Providers / Accounts\" view. With `scope=team` or `scope=all`, it also includes active (`status=\'linked\'`) links in the same org whose `share_scope` is `team` or `org`, marking `owned: false` on teammates\' links. Private links of teammates and links from other orgs are never returned. Revoked own links are INCLUDED rather than dropped, because a logged-out account keeps its usage history and audit trail. Scoped to the caller: a validated principal and a non-empty org, else 403.
+         * @summary Lists your linked accounts and the devices they sit on.
+         * @param {string} [scope] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLink(scope?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeLinkList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLink(scope, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.getLink']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reads one linked account.  It answers a single link — its device, provider, account, plan, how it bills, its status and its latest usage snapshot. An id that does not exist, or belongs to another user or org, is the same 404: the scope is a bound predicate on the read, so a wrong id and a foreign id are indistinguishable and neither confirms the other\'s existence. The static paths on this collection — route, usage, devices — register before this one and win first-match, so a link whose id collided with one of those words could not be addressed here.
+         * @summary Reads one linked account.
+         * @param {string} id ID is the link to act on, from the path. It is scoped to the caller, so another user\&#39;s or org\&#39;s id is a 404.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLinkById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeLinkView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLinkById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.getLinkById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Shows one machine: its accounts, usage and live sessions.  It answers one device — its host and OS labels, every account the caller has signed in on that machine with its latest usage, and how many agent sessions the caller currently has running on it. The device labels come from the most-recently-seen account, since a device is a projection of its links rather than a row of its own. A machine with none of the caller\'s accounts is 404, which is also the answer when the machine belongs to someone else — the scope makes the two indistinguishable, deliberately. The session count reports 0 where the agent plane is not mounted rather than failing the read.
+         * @summary Shows one machine: its accounts, usage and live sessions.
+         * @param {string} machine Machine is the machine to act on, from the path. It is scoped to the caller, so a machine with none of the caller\&#39;s accounts is a 404.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLinkDevicesByMachine(machine: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeDeviceView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLinkDevicesByMachine(machine, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.getLinkDevicesByMachine']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Gets the failover order across your linked accounts.  It answers an ordered redundancy plan over the caller\'s LINKED (not revoked) accounts: each candidate with its remaining rate-limit headroom, whether it is routable right now, how it BILLS (plan or commerce), and a reason when it is not — plus the primary to try first. It is what lets a router fail over from one subscription to another and fall back to the metered API as the always-available backstop, knowing the cost consequence before it dials.  It is POLICY, not execution: the plan is computed purely from the usage snapshots already in the registry, never by probing a provider, so it is a total function of the links and costs nothing to ask for. Actually dialing, detecting a live 429 and advancing to the next candidate belongs to the caller. A link with no snapshot counts as full headroom.
+         * @summary Gets the failover order across your linked accounts.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLinkRoute(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeRoutePlan>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLinkRoute(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.getLinkRoute']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Shows one provider account\'s own usage dashboard.  It answers the time series for a SINGLE provider account — the windows in range plus the currently-open ones — as that provider\'s own meter reported it: \"my plan is 47% through its 6h window, resets at 14:20\". current is the newest instance of each lane (the headline); windows is the history behind it, both computed from ONE deduped read. provider is required; an unknown window class or range is 400, never a quiet fallback to a different one. When no series is available the response is a 200 with available:false and empty lists — an honest \"we have no data\", which is a different claim from zero usage.
+         * @summary Shows one provider account\'s own usage dashboard.
+         * @param {string} [provider] Provider is the provider whose meter to read. Required.
+         * @param {string} [account] Account narrows to one account when a user has several with the provider.
+         * @param {string} [window] Window selects a window class: 6h, day, week or month. Empty reads all.
+         * @param {string} [range] Range is the period, one of 1h, 24h, 7d or 30d; empty means 24h, and an unknown label is 400, never a quiet fallback.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLinkUsage(provider?: string, account?: string, window?: string, range?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeBoardResp>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLinkUsage(provider, account, window, range, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.getLinkUsage']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Breaks down what the gateway routed through each of your accounts.  It answers one row per linked account the GATEWAY actually routed through, plus their total — requests, prompt and completion tokens, and cost. This is the routed ledger, the read twin of the counter the router writes, and it is distinct from both of its neighbours: not the device collector\'s plan snapshots, and not the org money ledger. The source and scope fields on the response say so on every payload. The same shape answers in the billing namespace, from one shaping function, so the two mounts cannot drift.
+         * @summary Breaks down what the gateway routed through each of your accounts.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLinkUsageAccounts(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeAccountsUsage>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLinkUsageAccounts(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.getLinkUsageAccounts']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Shows plan consumption and Hanzo spend side by side.  It answers the global usage board over one window: the caller\'s own linked accounts, metered from each provider\'s own login, alongside their org\'s Hanzo-routed inference. These come from different ledgers and mean different things, so every row is LABELLED by source, by scope and by availability, and THE TWO ARE NEVER SUMMED — a plan\'s percentage is not money, and a provider\'s own spend is not a Hanzo charge. The rows sit side by side and say what they are.  One resolver fixes the window for both halves, so the two sets always cover the same period. range is one of 1h, 24h, 7d or 30d and defaults to 24h; anything else is 400 rather than a silent substitution. A ledger that cannot answer reports available:false instead of a zero that would read as \"no usage\".
+         * @summary Shows plan consumption and Hanzo spend side by side.
+         * @param {string} [range] Range is the period, one of 1h, 24h, 7d or 30d; empty means 24h, and an unknown label is 400, never a silent substitution.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLinkUsageSummary(range?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeSummaryResp>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLinkUsageSummary(range, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.getLinkUsageSummary']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1533,6 +4254,67 @@ export const ComputeApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns the caller org\'s currently connected bot nodes: what each one calls itself, the platform it runs on, its agent version, when its socket was established, and the capabilities and commands it reported.  Only this org\'s nodes are listed — the org is half of every key in the table it reads — and only nodes attached to THIS replica, because the list is of live sockets rather than of registrations. The capability and command lists are the node\'s own self-report: useful to show, never load-bearing, because what a node may actually be asked to do is decided at the socket against the deployment\'s allowlist.
+         * @summary Returns the caller org\'s currently connected bot nodes: what each one calls itself, the platform it runs on, its agent version, when its socket was established, and the capabilities and commands it reported.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getNode(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeNodesView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getNode(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.getNode']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Upgrades to a WebSocket and keeps it for the life of the node. cloud writes a challenge frame immediately; the node answers with a connect frame naming the protocol range it speaks, the role `node`, its own node id, and the display name, platform, agent version, capabilities and commands it reports for itself. On acceptance the session is registered, the node appears in this org\'s node list, and invocations begin arriving as frames on the same connection.  The upgrade needs a validated principal and answers 401 without one. The org is the gateway\'s verdict — injected after IAM validation and after any client copy is stripped — and is never read from the request itself, because a caller that could name an org could attach a machine into someone else\'s tenant.  A request carrying an Origin header is refused outright. A node is a daemon and a browser has no business here; since no same-origin policy applies to WebSockets, a page could otherwise ride a signed-in viewer\'s session into registering a node. Removing the whole category is the gate, not an allowlist of brand domains. The handshake deadline is one fixed instant rather than a per-read timer, so a peer cannot hold a pre-handshake socket open indefinitely by sending frames this endpoint ignores.  Two things to get right. Everything the node declares about itself — capabilities, commands, platform — is a SELF-REPORT: it is useful to show and never load-bearing, because what the node may actually be asked to run is decided at this socket against the deployment\'s allowlist. And a node can only ever answer calls placed on its own connection: correlation ids are minted under the connection id and checked against it, so naming another node\'s in-flight call resolves nothing.
+         * @summary The socket a bot node dials and holds open to become invokable.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getNodeConnect(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getNodeConnect(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.getNodeConnect']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the canonical HIP-0310 §6.1 hanzo-open-ai-market-rates/v1 7-resource reference rate schedule used by SI @ Home nodes and PoUI verifiers. Safe for anonymous read.
+         * @summary Returns the canonical HIP-0310 §6.1 hanzo-open-ai-market-rates/v1 7-resource reference rate schedule used by SI @ Home nodes and PoUI verifiers.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getNodeSiAtHomeMarketRates(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeSiAtHomeMarketRatesOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getNodeSiAtHomeMarketRates(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.getNodeSiAtHomeMarketRates']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the HIP-0310 / ZIP-0095 SI @ Home & Uniform-Subspace Evo public relay status, canonical Hanzo Mainnet (chainID 36963) contract addresses, uniform-subspace invariants, and live aggregate counters. Safe for anonymous read.
+         * @summary Returns the HIP-0310 / ZIP-0095 SI @ Home & Uniform-Subspace Evo public relay status, canonical Hanzo Mainnet (chainID 36963) contract addresses, uniform-subspace invariants, and live aggregate counters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getNodeSiAtHomeStatus(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeSiAtHomeStatusOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getNodeSiAtHomeStatus(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.getNodeSiAtHomeStatus']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns detailed status for one physical GPU in the caller\'s org, including its linked /v1/devices metadata, latest telemetry, active job, active exclusive reservation, and queue depth. Accepts \"<device_id>:<index>\" or bare \"<device_id>\" (resolving to index 0).
+         * @summary Returns detailed status for one physical GPU in the caller\'s org, including its linked /v1/devices metadata, latest telemetry, active job, active exclusive reservation, and queue depth.
+         * @param {string} id ID is the physical GPU identifier (\&quot;&lt;device_id&gt;:&lt;index&gt;\&quot; or \&quot;&lt;device_id&gt;\&quot;), bound from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getOrgGpu(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeGpuDetail>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getOrgGpu(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.getOrgGpu']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns the caller org\'s clusters from both sources: the managed clusters projected from Visor\'s node pools, and the BYO clusters attached to the caller\'s project. A Visor outage costs the managed half only — the BYO half still lists, because a page that 502s on an optional provider is worse than a page that shows what it can.
          * @summary Returns the caller org\'s clusters from both sources: the managed clusters projected from Visor\'s node pools, and the BYO clusters attached to the caller\'s project.
          * @param {*} [options] Override http request option.
@@ -1542,6 +4324,32 @@ export const ComputeApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.listClusters(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ComputeApi.listClusters']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns every BYOC cloud provider registered under the caller\'s org in Cloud\'s native Postgres compute store. Secret material is never returned.
+         * @summary Returns every BYOC cloud provider registered under the caller\'s org in Cloud\'s native Postgres compute store.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async listComputeProviders(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeProviderList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listComputeProviders(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.listComputeProviders']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the caller org\'s active fleet machine reservations (or full history when include_expired=true) alongside computed per-target availability and next_free_at timestamps.
+         * @summary Returns the caller org\'s active fleet machine reservations (or full history when include_expired=true) alongside computed per-target availability and next_free_at timestamps.
+         * @param {boolean} [includeExpired] IncludeExpired includes released and expired reservations alongside active ones when true.
+         * @param {string} [target] Target narrows results and availability to one device id.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async listComputeReservations(includeExpired?: boolean, target?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeReservationList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listComputeReservations(includeExpired, target, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.listComputeReservations']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1557,9 +4365,9 @@ export const ComputeApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns the caller org\'s gpu-jobs render queue, each row tagged with the GPU it targets (empty = the shared any-GPU lane) and the node claiming it, optionally narrowed to one GPU\'s queue and/or one status.  A job whose worker died — STARTED with an elapsed lease and not yet reclaimed — reads \"stalled\", not \"running\". Fail-soft: an unavailable tasks engine yields an empty queue rather than an error.
-         * @summary Returns the caller org\'s gpu-jobs render queue, each row tagged with the GPU it targets (empty = the shared any-GPU lane) and the node claiming it, optionally narrowed to one GPU\'s queue and/or one status.
-         * @param {string} [gpu] GPU selects one node\&#39;s lane: jobs TARGETED at it (gpu:&lt;node&gt;) or CLAIMED by it. The literal \&quot;shared\&quot; selects the any-GPU lane — no target, no claimant. Matched case-insensitively.
+         * Returns the caller org\'s GPU queue (canonical \"gpu\" + rolling-upgrade \"gpu-jobs\"), each row tagged with the GPU it targets (empty = the shared any-GPU lane) and the node claiming it, optionally narrowed to one GPU\'s queue and/or one status.  A job whose worker died — STARTED with an elapsed lease and not yet reclaimed — reads \"stalled\". An incomplete queue read returns 503.
+         * @summary Returns the caller org\'s GPU queue (canonical \"gpu\" + rolling-upgrade \"gpu-jobs\"), each row tagged with the GPU it targets (empty = the shared any-GPU lane) and the node claiming it, optionally narrowed to one GPU\'s queue and/or one status.
+         * @param {string} [gpu] GPU selects one machine\&#39;s lane: jobs TARGETED at it (gpu:&lt;device id&gt;) or CLAIMED by it. The literal \&quot;shared\&quot; selects the any-GPU lane — no target, no claimant. Matched case-insensitively.
          * @param {string} [status] Status selects one lifecycle state: queued, running, stalled, completed, failed or canceled.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1568,6 +4376,20 @@ export const ComputeApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.listFleetJobs(gpu, status, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ComputeApi.listFleetJobs']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the caller org\'s active fleet machine reservations (or full history when include_expired=true) alongside computed per-target availability and next_free_at timestamps.
+         * @summary Returns the caller org\'s active fleet machine reservations (or full history when include_expired=true) alongside computed per-target availability and next_free_at timestamps.
+         * @param {boolean} [includeExpired] IncludeExpired includes released and expired reservations alongside active ones when true.
+         * @param {string} [target] Target narrows results and availability to one device id.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async listFleetReservations(includeExpired?: boolean, target?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeReservationList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listFleetReservations(includeExpired, target, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.listFleetReservations']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1607,6 +4429,25 @@ export const ComputeApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.listGpuAlerts(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ComputeApi.listGpuAlerts']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the caller org\'s unified GPU queue across canonical \"gpu\" and legacy rolling-upgrade \"gpu-jobs\", filterable by ?gpu=, ?device_id=, and ?status=. Returns 503 if either namespace cannot be read in full.
+         * @summary Returns the caller org\'s unified GPU queue across canonical \"gpu\" and legacy rolling-upgrade \"gpu-jobs\", filterable by ?gpu=, ?device_id=, and ?status=.
+         * @param {string} [gpu] GPU selects one GPU or device\&#39;s lane: \&quot;&lt;device_id&gt;:&lt;index&gt;\&quot;, \&quot;&lt;device_id&gt;\&quot;, \&quot;gpu:&lt;device_id&gt;\&quot;, or \&quot;shared\&quot; for the any-GPU lane.
+         * @param {string} [deviceId] DeviceID selects jobs targeted at or claimed by one device id (\&quot;dev_...\&quot;).
+         * @param {string} [status] Status selects one lifecycle state: queued, running, stalled, completed, failed, or canceled.
+         * @param {string} [zooFamily] ZooFamily selects jobs belonging to one canonical Zoo family (e.g. \&quot;zen6\&quot;, \&quot;zen7\&quot;, \&quot;kai\&quot;, \&quot;satori\&quot;).
+         * @param {string} [studyId] StudyID selects jobs linked to one Hanzo Research study identifier.
+         * @param {string} [experimentId] ExperimentID selects jobs linked to one Hanzo Research experiment identifier.
+         * @param {string} [lineageId] LineageID selects jobs linked to one Zoo model lineage or specimen ancestry identifier.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async listGpuQueue(gpu?: string, deviceId?: string, status?: string, zooFamily?: string, studyId?: string, experimentId?: string, lineageId?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeJobList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listGpuQueue(gpu, deviceId, status, zooFamily, studyId, experimentId, lineageId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.listGpuQueue']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1671,6 +4512,78 @@ export const ComputeApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns the caller org\'s physical GPUs across all devices (linked /v1/devices nodes, dialed-in BYO workers, and Visor-provisioned cloud GPU machines), each as an independently addressable GPU object. Multi-GPU devices emit one entry per accelerator (index 0..N-1); legacy single-GPU devices synthesize index 0; CPU-only devices emit none.  Supports query filters ?device_id=, ?backend=, ?idle=true, and ?min_memory_gb=.
+         * @summary Returns the caller org\'s physical GPUs across all devices (linked /v1/devices nodes, dialed-in BYO workers, and Visor-provisioned cloud GPU machines), each as an independently addressable GPU object.
+         * @param {string} [deviceId] DeviceID narrows results to GPUs hosted on one device (matched against device_id).
+         * @param {string} [backend] Backend narrows results to one compute runtime backend (\&quot;cuda\&quot;, \&quot;rocm\&quot;, \&quot;metal\&quot;, or \&quot;vulkan\&quot;).
+         * @param {boolean} [idle] Idle, when true, returns only online GPUs that are currently idle (no active job, not busy).
+         * @param {number} [minMemoryGb] MinMemoryGB returns only GPUs with at least this many GiB of reported memory.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async listOrgGpus(deviceId?: string, backend?: string, idle?: boolean, minMemoryGb?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeOrgGPUList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listOrgGpus(deviceId, backend, idle, minMemoryGb, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.listOrgGpus']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Updates the opt-in sharing scope (`private`, `devices`, `team`, or `org`) of one of the signed-in person\'s own KMS-sealed API key accounts. Strictly owner-only: another person\'s account answers 404. Never exposes key values. Audited.
+         * @summary Updates the opt-in sharing scope (`private`, `devices`, `team`, or `org`) of one of the signed-in person\'s own KMS-sealed API key accounts.
+         * @param {string} id ID is the account identifier, from the path.
+         * @param {ComputeAccountShare} computeAccountShare 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async patchDevicesAccountsByIdShare(id: string, computeAccountShare: ComputeAccountShare, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeAccount>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.patchDevicesAccountsByIdShare(id, computeAccountShare, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.patchDevicesAccountsByIdShare']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Turns on or off teammates\' jobs running on one of the signed-in person\'s own active devices. It is the one switch for that: a job a teammate sent runs on a person\'s machine only when its owner turned this on, and sharing a model or a scope does not. Off at link. Owner-only (another person\'s device answers 404), refused for the org\'s fleet, whose devices the org owns, and audited.
+         * @summary Turns on or off teammates\' jobs running on one of the signed-in person\'s own active devices.
+         * @param {string} id ID is the device identifier, from the path.
+         * @param {ComputeDeviceJobs} computeDeviceJobs 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async patchDevicesByIdJobs(id: string, computeDeviceJobs: ComputeDeviceJobs, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeDevice>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.patchDevicesByIdJobs(id, computeDeviceJobs, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.patchDevicesByIdJobs']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Sets the opt-in sharing scope (`private`, `devices`, `team`, `org`, or `network`) of one of the signed-in person\'s own active devices. Strictly owner-only: another person\'s device answers 404. Setting `network` opts only the device\'s public compute capability into the sandboxed community pool and never exposes personal provider accounts or shell execution. Audited.
+         * @summary Sets the opt-in sharing scope (`private`, `devices`, `team`, `org`, or `network`) of one of the signed-in person\'s own active devices.
+         * @param {string} id ID is the device identifier, from the path.
+         * @param {ComputeDeviceShare} computeDeviceShare 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async patchDevicesByIdShare(id: string, computeDeviceShare: ComputeDeviceShare, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeDevice>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.patchDevicesByIdShare(id, computeDeviceShare, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.patchDevicesByIdShare']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Updates the opt-in sharing scope (`private`, `team`, or `org`) of one of the caller\'s own linked accounts.  Strictly owner-only: another user\'s or another org\'s id answers 404 so cross-scope probes cannot confirm existence. Sharing is opt-in and defaults to `private`.
+         * @summary Updates the opt-in sharing scope (`private`, `team`, or `org`) of one of the caller\'s own linked accounts.
+         * @param {string} id ID is the link to update, from the path. Scoped to the caller, so another user\&#39;s or org\&#39;s id is a 404.
+         * @param {ComputeShareLinkReq} computeShareLinkReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async patchLinkByIdShare(id: string, computeShareLinkReq: ComputeShareLinkReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeLinkView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.patchLinkByIdShare(id, computeShareLinkReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.patchLinkByIdShare']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Provisions a machine owned by the caller\'s org and answers 201 with the machine. Send `dryRun: true` to get a PRICE QUOTE instead: 200 with the upstream quote passed through verbatim, nothing launched and nothing spent. Two response shapes on one address is the rule to know, and it is why this is not a typed op.  Metering is not this plane\'s: the launch fronts the compute provider\'s resell endpoint, which owns the balance gate and the per-hour meter, and cloud only forwards the tenant. Ownership is the validated principal\'s org and is never read from the body, so a launch always lands in the caller\'s OWN tenant and the machine it creates is only ever visible to that tenant. Fails closed: a validated principal is required (401 without one) and `size` (or its `instanceType` alias) is required (400).
          * @summary Launch a metered machine for your org, or price one first with dryRun
          * @param {*} [options] Override http request option.
@@ -1697,6 +4610,203 @@ export const ComputeApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Links a device to the caller, or refreshes the device that already holds the same ed25519 device key and answers with its existing id. A person\'s token links a personal device (desktop, mobile, tablet, browser, cli, or node); the org\'s application identity links a fleet node the org owns, and links only kind `node`. Identity comes from the validated token, never the body. A person holds at most 25 active devices and links 10 new ones an hour; the org\'s fleet holds at most 1024 and links 128 an hour.
+         * @summary Links a device to the caller, or refreshes the device that already holds the same ed25519 device key and answers with its existing id.
+         * @param {ComputeDeviceLink} computeDeviceLink 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postDevices(computeDeviceLink: ComputeDeviceLink, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeDeviceLinked>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postDevices(computeDeviceLink, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.postDevices']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Seals a provider API key into KMS and records a reference to it. KMS keeps the value at kms://orgs/<org>/users/<person>/providers/<provider>/<id>; the row keeps that path, the label and a fingerprint, and nothing else. The value is in no response, log, trace or audit field, and not even the owner can read it back: the gateway resolves it at call time. Only `kind: \"key\"` is accepted, for a provider that takes a key.
+         * @summary Seals a provider API key into KMS and records a reference to it.
+         * @param {ComputeAccountNew} computeAccountNew 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postDevicesAccounts(computeAccountNew: ComputeAccountNew, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeAccount>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postDevicesAccounts(computeAccountNew, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.postDevicesAccounts']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Looks up where a session may run on a linked device and takes the exclusive lease for it; it is the lookup the /v1/dev execution field calls, and frames then flow to the device, not through cloud. It grants when:   - the caller owns the device (desktop login with `desktop` class, or desktop/cli     `local_ai` engine with `local_ai` class), OR   - the caller is a validated member of the SAME org and the owner explicitly     shared the device and provider with the `team` or `org`.  Cross-org callers and non-owners targeting `private`, `devices`, or revoked devices answer 404 (fail-closed). Every grant and refusal is audited with both caller subject and device owner. A refusal carries `code`: revoked (410), class (403), no_endpoint, offline, not_ready, not_shared (409/403), busy (409).
+         * @summary Looks up where a session may run on a linked device and takes the exclusive lease for it; it is the lookup the /v1/dev execution field calls, and frames then flow to the device, not through cloud.
+         * @param {string} id ID is the source, from the path.
+         * @param {ComputeSourceDispatch} computeSourceDispatch 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postDevicesByIdDispatch(id: string, computeSourceDispatch: ComputeSourceDispatch, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeSourceRoute>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postDevicesByIdDispatch(id, computeSourceDispatch, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.postDevicesByIdDispatch']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Records that a device is alive and what its providers can do, and answers the interval and usage level. The beat document is signed by the device key, so a stolen token alone cannot impersonate it or rewrite what it reports: a bad or missing signature is 401. A revoked device is answered 410 and should stop beating; its key cannot link again. A device is online for 90 seconds after a beat; beats closer than 10 seconds are refused 429. A fleet device advertises no zap. Providers are state only and carry no token, email or key material.
+         * @summary Records that a device is alive and what its providers can do, and answers the interval and usage level.
+         * @param {string} id ID is the device, from the path.
+         * @param {ComputeSourceBeat} computeSourceBeat 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postDevicesByIdHeartbeat(id: string, computeSourceBeat: ComputeSourceBeat, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeSourceBeatReply>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postDevicesByIdHeartbeat(id, computeSourceBeat, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.postDevicesByIdHeartbeat']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * usage is the raw handler: the signature covers the exact body bytes and rides in a header, neither of which a typed op can see.
+         * @summary usage is the raw handler: the signature covers the exact body bytes and rides in a header, neither of which a typed op can see.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postDevicesByIdUsage(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postDevicesByIdUsage(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.postDevicesByIdUsage']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Revokes up to 1024 of the org\'s fleet devices at once, for an org admin acting in their own org; anyone else is 403. Each revoked key cannot link again, and each revoke is audited. An id that names no fleet device of the org is answered in missing, never as another person\'s device.
+         * @summary Revokes up to 1024 of the org\'s fleet devices at once, for an org admin acting in their own org; anyone else is 403.
+         * @param {ComputeFleetRevoke} computeFleetRevoke 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postDevicesRevoke(computeFleetRevoke: ComputeFleetRevoke, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeFleetRevoked>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postDevicesRevoke(computeFleetRevoke, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.postDevicesRevoke']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Registers a signed-in AI provider account on a machine.  It records that a developer has signed into one provider account on one machine — a Claude Max or ChatGPT Plus subscription, a Hanzo key, a raw provider key — and answers 201 with the stored link. Re-reporting the same (machine, provider, account) UPDATES that link rather than creating a second, so a collector may call this on every heartbeat. machine and provider are required (400 otherwise), as is a valid kind, and every field is length-bounded. Scoped to the caller: a validated principal and a non-empty org, else 403, so a caller writes only their OWN accounts within their own org.
+         * @summary Registers a signed-in AI provider account on a machine.
+         * @param {ComputeEnrollReq} computeEnrollReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postLink(computeEnrollReq: ComputeEnrollReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeLinkView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postLink(computeEnrollReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.postLink']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Logs out every account on one machine and stops its sessions.  It revokes every one of the caller\'s accounts on one machine and stops the agent sessions they were running, answering with how many of each. This is the \"I lost that laptop\" button. Revoked links are RETAINED, not deleted, so usage history and the audit trail survive a log-out — the rows come back in the response with their new status. The session stop reaches only the REVOKING user\'s own sessions, so a shared machine name can never be used to stop a co-tenant\'s work, and a stop that fails does not fail the revoke: the revoked row is the durable truth and the count then honestly reports fewer. A machine with nothing left to revoke is 404.
+         * @summary Logs out every account on one machine and stops its sessions.
+         * @param {string} machine Machine is the machine to act on, from the path. It is scoped to the caller, so a machine with none of the caller\&#39;s accounts is a 404.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postLinkDevicesByMachineRevoke(machine: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeRevokeResp>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postLinkDevicesByMachineRevoke(machine, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.postLinkDevicesByMachineRevoke']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reports usage samples from the device collector.  It ingests a batch of usage samples and answers with how many were accepted, whether history was durably stored, and the links they refreshed. A report also REFRESHES one link per distinct (machine, provider, account) it names, so a running collector keeps the accounts overview current without a separate registration call.  A caller can only ever report for THEMSELVES: org and subject come from the validated bearer, never from the body, so no sample can be attributed to another user or tenant. History is FAIL-SOFT and stored says which happened — a warehouse outage still accepts the report and refreshes the links rather than failing the device, and answers 202 either way. Send either one sample inline or up to 256 in samples; an empty batch or an over-long one is 400, as is a provider, window class or kind outside the closed vocabulary — an unrecognized window is refused rather than rewritten, because a silently reclassified sample would fill a dashboard with a class nobody reported.
+         * @summary Reports usage samples from the device collector.
+         * @param {ComputeIngestReq} computeIngestReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postLinkUsage(computeIngestReq: ComputeIngestReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeIngestResp>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postLinkUsage(computeIngestReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.postLinkUsage']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Asks one of the caller org\'s connected machines to execute a declared command (such as computer control, browser proxy, or local MCP tool call) and returns the node\'s JSON answer. Projected into POST /v1/mcp so mobile apps, cloud agents, and third-party MCP clients can control linked machines securely under the caller\'s IAM-validated organization.
+         * @summary Asks one of the caller org\'s connected machines to execute a declared command (such as computer control, browser proxy, or local MCP tool call) and returns the node\'s JSON answer.
+         * @param {string} id ID is the connected node\&#39;s identifier within the caller\&#39;s org (from GET /v1/node).
+         * @param {ComputeCallNodeIn} computeCallNodeIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postNodeByIdCall(id: string, computeCallNodeIn: ComputeCallNodeIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeInvokeView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postNodeByIdCall(id, computeCallNodeIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.postNodeByIdCall']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Sends {command, params, timeoutMs, idempotencyKey} to the named node and answers with what the node returned: {ok, payload, code, message}, where payload is the node\'s own JSON passed through — cloud routes the call, it does not interpret the result. A reply that is not valid JSON becomes an empty payload rather than corrupting the response, which ok and code already qualify.  Neither the node nor the org is a body field: the node is the path and the org is the caller\'s validated identity, and a field for either would be a field somebody could set to a stranger\'s. A validated principal is required (401 without one), and a node id that belongs to another org answers exactly like one that does not exist — not found — so this cannot be used to probe another tenant\'s fleet.  Authorization happened ONCE, at the socket, on the replica holding that node — the only place that knows what the node declared it can do. A node attached to a different replica is reached through the peer forward and is authorized by the same code with the same session in hand, so a local node and a forwarded one cannot get different answers. The timeout defaults to 30s and is clamped to 5 minutes, so one request can never pin a node\'s socket open indefinitely.  system.run is rewritten before dispatch: its approval control fields are re-derived from the approval record and whatever the caller claimed is discarded, because a caller that could pre-approve itself is the whole thing approvals exist to prevent. No approval registry is wired today, so an invocation CLAIMING an approval is refused while an ordinary one is unaffected.  The one thing to get right: a refusal is a 403 carrying a DOMAIN body — {error, code, reason} — not the flat error envelope the rest of cloud returns, and the same body comes back whether the pre-flight sanitize refused it or the node\'s own gate did. Switch on `code`. The remaining failures are ordinary statuses: the node not answering in time is 504, and a node that disconnected or could not be reached is 502.
+         * @summary Ask one of your connected machines to run a command, and get its answer back.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postNodeByIdInvoke(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postNodeByIdInvoke(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.postNodeByIdInvoke']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * A machine hop, not a caller-facing route. A node\'s socket lands on one replica while invocations land on any, so the replica that took the request forwards it here to the one that actually holds the node, and returns that answer as its own.  It authenticates with the shared peer token, compared in constant time, and carries no user identity at all. That is why the org arrives IN THE BODY here: the forwarding replica already derived it from a gateway-validated header, so the value is a fact being relayed rather than a claim being made. On any caller-facing route the same field would be a cross-tenant invoke primitive.  It fails closed on its own configuration: with no peer token set, or a half-wired cluster that has presence but no way to forward, it serves 503 and forwards nothing — an unauthenticated endpoint that takes an org from a body is precisely the hole. A missing or wrong token is 403, and the forwarded body is bounded.  Two things to get right. Its refusals are text/plain rather than the JSON every zip error uses, so a client decoding them as JSON will fail on the error path only. And an invocation that RAN but was denied still answers 200 here, carrying a stable error token in the JSON body — no such node, timeout, node gone, denied, failed — which the calling replica maps back onto the status codes a caller sees. Authorization already ran on this replica at the socket and is deliberately not repeated.
+         * @summary Replica-to-replica forward of one invocation to the pod holding the node\'s socket.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postNodePeerInvoke(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postNodePeerInvoke(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.postNodePeerInvoke']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Validates a node identifier and public payout wallet address (0x 40-hex EVM or hanzo1... Bech32, rejecting private keys, mnemonics, and whitespace), records the binding on the relay, and returns a QR pairing URI for PouiSettlement.
+         * @summary Validates a node identifier and public payout wallet address (0x 40-hex EVM or hanzo1...
+         * @param {ComputeSiAtHomeBindIn} computeSiAtHomeBindIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postNodeSiAtHomeBind(computeSiAtHomeBindIn: ComputeSiAtHomeBindIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeSiAtHomeBindOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postNodeSiAtHomeBind(computeSiAtHomeBindIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.postNodeSiAtHomeBind']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Validates a Uniform-Subspace Evo contribution (zero routed-expert diffs, orthogonal leak <= 10 ppm, cosine trust >= 2500 bps, valid node ID, 20-byte EVM recipient, non-zero hashes), computes its exact 241+N byte SHA-256 digest matching EvoEpochRegistry.sol and hanzod byte-for-byte, and rejects duplicate replays with 409 Conflict.
+         * @summary Validates a Uniform-Subspace Evo contribution (zero routed-expert diffs, orthogonal leak <= 10 ppm, cosine trust >= 2500 bps, valid node ID, 20-byte EVM recipient, non-zero hashes), computes its exact 241+N byte SHA-256 digest matching EvoEpochRegistry.sol and hanzod byte-for-byte, and rejects duplicate replays with 409 Conflict.
+         * @param {ComputeSiAtHomeEvoCommitIn} computeSiAtHomeEvoCommitIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postNodeSiAtHomeEvoCommit(computeSiAtHomeEvoCommitIn: ComputeSiAtHomeEvoCommitIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeSiAtHomeEvoCommitOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postNodeSiAtHomeEvoCommit(computeSiAtHomeEvoCommitIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.postNodeSiAtHomeEvoCommit']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Validates a Proof-of-Useful-Intelligence (PoUI) work receipt, computes its canonical SHA-256 PouiReceiptDomain digest matching PouiSettlement.sol and hanzod byte-for-byte, rejects duplicate replays with 409 Conflict, and accounts the deterministic capped $AI micro-unit reward.
+         * @summary Validates a Proof-of-Useful-Intelligence (PoUI) work receipt, computes its canonical SHA-256 PouiReceiptDomain digest matching PouiSettlement.sol and hanzod byte-for-byte, rejects duplicate replays with 409 Conflict, and accounts the deterministic capped $AI micro-unit reward.
+         * @param {ComputeSiAtHomeReceiptIn} computeSiAtHomeReceiptIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postNodeSiAtHomeReceipts(computeSiAtHomeReceiptIn: ComputeSiAtHomeReceiptIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeSiAtHomeReceiptOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postNodeSiAtHomeReceipts(computeSiAtHomeReceiptIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.postNodeSiAtHomeReceipts']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Records a BYO worker\'s live GPU utilization into the SAME series the fleet board overlays. The org is the validated principal and source/kind are fixed server-side, so a worker names only its own metrics — never another tenant or another source. Answers 202: the warehouse write is DETACHED (its own bounded context, never in the response path), so a slow or absent warehouse cannot stall a heartbeat.
          * @summary Records a BYO worker\'s live GPU utilization into the SAME series the fleet board overlays.
          * @param {ComputeSampleIngest} computeSampleIngest 
@@ -1707,6 +4817,33 @@ export const ComputeApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.recordFleetSample(computeSampleIngest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ComputeApi.recordFleetSample']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Submits a workload onto the caller org\'s canonical \"gpu\" namespace, targeting either a specific GPU/device or the shared org \"gpu\" lane. Uses the workflow plane\'s IAM-vouched HMAC seal and org-member admission.
+         * @summary Submits a workload onto the caller org\'s canonical \"gpu\" namespace, targeting either a specific GPU/device or the shared org \"gpu\" lane.
+         * @param {ComputeGpuRunReq} computeGpuRunReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async runGpu(computeGpuRunReq: ComputeGpuRunReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeJobSubmitted>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.runGpu(computeGpuRunReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.runGpu']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Submits a workload pinned to one GPU (\"<device_id>:<index>\") or device (\"<device_id>\") onto the caller org\'s canonical \"gpu\" namespace.
+         * @summary Submits a workload pinned to one GPU (\"<device_id>:<index>\") or device (\"<device_id>\") onto the caller org\'s canonical \"gpu\" namespace.
+         * @param {string} id ID is the target GPU identifier (\&quot;&lt;device_id&gt;:&lt;index&gt;\&quot;) or device identifier (\&quot;&lt;device_id&gt;\&quot;), bound from the URL path.
+         * @param {ComputeGpuRunByIDReq} computeGpuRunByIDReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async runGpuById(id: string, computeGpuRunByIDReq: ComputeGpuRunByIDReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeJobSubmitted>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.runGpuById(id, computeGpuRunByIDReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.runGpuById']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1725,8 +4862,8 @@ export const ComputeApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Enqueues a job onto the caller org\'s `gpu-jobs` fleet queue — targeting a specific linked node (`gpu: \"dgx\"` → queue `gpu:dgx`) or broadcasting on `gpu-jobs` when `gpu` is omitted. `type` defaults to `research.bench` when omitted. Idempotent on `id`: re-submitting an existing job id returns that job without duplicating or resetting an active claim.
-         * @summary Enqueues a job onto the caller org\'s `gpu-jobs` fleet queue — targeting a specific linked node (`gpu: \"dgx\"` → queue `gpu:dgx`) or broadcasting on `gpu-jobs` when `gpu` is omitted.
+         * Enqueues a job onto the caller org\'s canonical `gpu` fleet queue — targeting a specific linked machine (`gpu: \"dev_…\"` → queue `gpu:dev_…`) or broadcasting on `gpu` when `gpu` is omitted. `type` defaults to `research.bench` when omitted. Idempotent on `id`: re-submitting an existing job id returns that job without duplicating or resetting an active claim.
+         * @summary Enqueues a job onto the caller org\'s canonical `gpu` fleet queue — targeting a specific linked machine (`gpu: \"dev_…\"` → queue `gpu:dev_…`) or broadcasting on `gpu` when `gpu` is omitted.
          * @param {ComputeJobSubmit} computeJobSubmit 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1748,6 +4885,19 @@ export const ComputeApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.unbindMachineAgent(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ComputeApi.unbindMachineAgent']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Registers or updates a BYOC cloud provider for the caller\'s org in Cloud\'s native Postgres compute store. Admin-gated because provider rows authorize infrastructure provisioning.
+         * @summary Registers or updates a BYOC cloud provider for the caller\'s org in Cloud\'s native Postgres compute store.
+         * @param {ComputeProviderUpsertReq} computeProviderUpsertReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async upsertComputeProvider(computeProviderUpsertReq: ComputeProviderUpsertReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeProviderView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.upsertComputeProvider(computeProviderUpsertReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.upsertComputeProvider']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -1781,14 +4931,44 @@ export const ComputeApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.bindMachineAgent(requestParameters.id, requestParameters.computeBindAgentReq, options).then((request) => request(axios, basePath));
         },
         /**
-         * Cancels a queued or running render in the caller\'s org. The engine cancel is org-scoped, so a tenant can only ever cancel its OWN job: a job in another tenant\'s shard is 404, exactly like one that never existed. An already-finished job is 409.
-         * @summary Cancels a queued or running render in the caller\'s org.
+         * Cancels a queued or running job in the caller\'s org, through the workflow app, which lets a caller cancel what they sent, what is on a machine they own, and, for an org admin, anything on the org\'s queues. A job that is another person\'s is 404, exactly like one in another tenant\'s shard or one that never existed. An already-finished job is 409.
+         * @summary Cancels a queued or running job in the caller\'s org, through the workflow app, which lets a caller cancel what they sent, what is on a machine they own, and, for an org admin, anything on the org\'s queues.
          * @param {ComputeApiCancelFleetJobRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         cancelFleetJob(requestParameters: ComputeApiCancelFleetJobRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeJobCanceled> {
             return localVarFp.cancelFleetJob(requestParameters.id, requestParameters.computeJobCancel, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Cancels a queued or running job on the caller org\'s GPU queue, checking canonical \"gpu\" first and falling back to legacy \"gpu-jobs\" on 404.
+         * @summary Cancels a queued or running job on the caller org\'s GPU queue, checking canonical \"gpu\" first and falling back to legacy \"gpu-jobs\" on 404.
+         * @param {ComputeApiCancelGpuQueueJobRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        cancelGpuQueueJob(requestParameters: ComputeApiCancelGpuQueueJobRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeJobCanceled> {
+            return localVarFp.cancelGpuQueueJob(requestParameters.id, requestParameters.computeJobCancel, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Atomically acquires a timeboxed reservation across 1 to 16 fleet machines in the caller\'s org, each named by its device id. The caller must own each machine, or be an admin of the org for a machine of the org\'s fleet; a machine of another person is refused 403 and an id the org does not hold 400.  Targets are sorted canonically before lock acquisition inside a single serialized transaction, so contending multi-node requests (the same ids in either order) never deadlock: one receives 201 Created and the other receives 409 Conflict carrying blocking_reservation_ids, conflicting_targets, earliest_available_at, and retry_after_seconds. Expired leases auto-evict on access.
+         * @summary Atomically acquires a timeboxed reservation across 1 to 16 fleet machines in the caller\'s org, each named by its device id.
+         * @param {ComputeApiCreateComputeReservationRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createComputeReservation(requestParameters: ComputeApiCreateComputeReservationRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeFleetReservation> {
+            return localVarFp.createComputeReservation(requestParameters.computeCreateReservationIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Atomically acquires a timeboxed reservation across 1 to 16 fleet machines in the caller\'s org, each named by its device id. The caller must own each machine, or be an admin of the org for a machine of the org\'s fleet; a machine of another person is refused 403 and an id the org does not hold 400.  Targets are sorted canonically before lock acquisition inside a single serialized transaction, so contending multi-node requests (the same ids in either order) never deadlock: one receives 201 Created and the other receives 409 Conflict carrying blocking_reservation_ids, conflicting_targets, earliest_available_at, and retry_after_seconds. Expired leases auto-evict on access.
+         * @summary Atomically acquires a timeboxed reservation across 1 to 16 fleet machines in the caller\'s org, each named by its device id.
+         * @param {ComputeApiCreateFleetReservationRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createFleetReservation(requestParameters: ComputeApiCreateFleetReservationRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeFleetReservation> {
+            return localVarFp.createFleetReservation(requestParameters.computeCreateReservationIn, options).then((request) => request(axios, basePath));
         },
         /**
          * Provisions a DOKS cluster for the caller\'s org and answers 201. ADMIN-GATED — a SuperAdmin, or an OrgAdmin of the caller\'s own org — because provisioning spends real infrastructure on the house account. The request is validated at this boundary, then Visor owns provisioning and the hanzo-org ownership tag.
@@ -1811,6 +4991,76 @@ export const ComputeApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.createNodePool(requestParameters.clusterId, requestParameters.computePoolCreate, options).then((request) => request(axios, basePath));
         },
         /**
+         * Removes a BYOC cloud provider from the caller\'s org in Cloud\'s native Postgres compute store. Admin-gated. Answers 204.
+         * @summary Removes a BYOC cloud provider from the caller\'s org in Cloud\'s native Postgres compute store.
+         * @param {ComputeApiDeleteComputeProviderRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteComputeProvider(requestParameters: ComputeApiDeleteComputeProviderRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.deleteComputeProvider(requestParameters.name, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Immediately releases an active fleet machine reservation.  Only the authenticated holder who acquired the reservation or a platform SuperAdmin may release it; other callers receive 403 Forbidden. Releasing an already-released or expired reservation is idempotent.
+         * @summary Immediately releases an active fleet machine reservation.
+         * @param {ComputeApiDeleteComputeReservationRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteComputeReservation(requestParameters: ComputeApiDeleteComputeReservationRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeFleetReservation> {
+            return localVarFp.deleteComputeReservation(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Removes one of the signed-in person\'s own provider keys. KMS is asked to delete the secret first and the row goes only after it has; if KMS cannot, the answer is 502 and the account stays. Another person\'s id is 404. A login cannot be deleted here: it goes when the person logs out on its source.
+         * @summary Removes one of the signed-in person\'s own provider keys.
+         * @param {ComputeApiDeleteDevicesAccountsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteDevicesAccountsById(requestParameters: ComputeApiDeleteDevicesAccountsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeAccountDeleted> {
+            return localVarFp.deleteDevicesAccountsById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Unlinks one of the caller\'s own devices, or, for an org admin acting in their own org, one of the org\'s fleet devices, and drops its active routing state so nothing dispatches to it. A revoked key cannot link again. An application token is refused: every seat of a fleet holds the same one.
+         * @summary Unlinks one of the caller\'s own devices, or, for an org admin acting in their own org, one of the org\'s fleet devices, and drops its active routing state so nothing dispatches to it.
+         * @param {ComputeApiDeleteDevicesByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteDevicesById(requestParameters: ComputeApiDeleteDevicesByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeDeviceRevoked> {
+            return localVarFp.deleteDevicesById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Ends a run\'s hold on a login instance, so the next run can start before the lease lapses. Only the person who holds the lease can release it; any other lease or source is 404.
+         * @summary Ends a run\'s hold on a login instance, so the next run can start before the lease lapses.
+         * @param {ComputeApiDeleteDevicesByIdDispatchByLeaseRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteDevicesByIdDispatchByLease(requestParameters: ComputeApiDeleteDevicesByIdDispatchByLeaseRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeSourceReleased> {
+            return localVarFp.deleteDevicesByIdDispatchByLease(requestParameters.id, requestParameters.lease, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Immediately releases an active fleet machine reservation.  Only the authenticated holder who acquired the reservation or a platform SuperAdmin may release it; other callers receive 403 Forbidden. Releasing an already-released or expired reservation is idempotent.
+         * @summary Immediately releases an active fleet machine reservation.
+         * @param {ComputeApiDeleteFleetReservationRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteFleetReservation(requestParameters: ComputeApiDeleteFleetReservationRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeFleetReservation> {
+            return localVarFp.deleteFleetReservation(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Cancels a queued or running job on the caller org\'s GPU queue, checking canonical \"gpu\" first and falling back to legacy \"gpu-jobs\" on 404.
+         * @summary Cancels a queued or running job on the caller org\'s GPU queue, checking canonical \"gpu\" first and falling back to legacy \"gpu-jobs\" on 404.
+         * @param {ComputeApiDeleteGpuQueueJobRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteGpuQueueJob(requestParameters: ComputeApiDeleteGpuQueueJobRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeJobCanceled> {
+            return localVarFp.deleteGpuQueueJob(requestParameters.id, requestParameters.run, requestParameters.reason, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Destroys a DOKS cluster by id and answers 204. ADMIN-GATED, like create. Visor scopes the delete to the org (refuses a foreign id), so this can only ever remove the caller org\'s own cluster.
          * @summary Destroys a DOKS cluster by id and answers 204.
          * @param {ComputeApiDeleteKubernetesClusterRequest} requestParameters Request parameters.
@@ -1819,6 +5069,16 @@ export const ComputeApiFactory = function (configuration?: Configuration, basePa
          */
         deleteKubernetesCluster(requestParameters: ComputeApiDeleteKubernetesClusterRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.deleteKubernetesCluster(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Logs out one account and stops the sessions it was running.  It revokes a single linked account and stops the agent sessions that ran under it, answering with the revoked row and how many sessions stopped. The link is RETAINED with a revoked status rather than deleted, so its usage history and the audit trail survive the log-out — which also means a revoked account still appears in the list, and is excluded from the route plan rather than absent from it. The session stop is narrowed to the revoking user\'s own sessions on that device, provider and account, and a stop that fails does not fail the revoke: the revoked row is the durable truth. An id that does not exist, or belongs to another user or org, is the same 404.
+         * @summary Logs out one account and stops the sessions it was running.
+         * @param {ComputeApiDeleteLinkByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteLinkById(requestParameters: ComputeApiDeleteLinkByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeRevokeResp> {
+            return localVarFp.deleteLinkById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
          * Terminates one of the caller org\'s machines. Visor takes the machine identity as owner+name, and the owner is the validated principal, so a caller can only ever terminate its own tenant\'s machine. Answers 204.
@@ -1869,14 +5129,74 @@ export const ComputeApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getComputeSizes(options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns one job from the caller org\'s `gpu-jobs` queue by id, including its normalized status, claiming worker, `failureCause` when failed, and `result` JSON once completed — the poll companion to `submitFleetJob`.
-         * @summary Returns one job from the caller org\'s `gpu-jobs` queue by id, including its normalized status, claiming worker, `failureCause` when failed, and `result` JSON once completed — the poll companion to `submitFleetJob`.
+         * Returns the caller\'s active linked devices, newest heartbeat first. For a person, `scope=team` or `scope=all` also includes non-revoked devices in the same org whose `share_scope` is `team` or `org`, and the org\'s fleet devices (filtering out unshared providers). An application lists only the devices it linked. Does not include cloud compute VMs or provider API keys.
+         * @summary Returns the caller\'s active linked devices, newest heartbeat first.
+         * @param {ComputeApiGetDevicesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDevices(requestParameters: ComputeApiGetDevicesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ComputeDeviceList> {
+            return localVarFp.getDevices(requestParameters.kind, requestParameters.state, requestParameters.scope, requestParameters.executionClass, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns provider accounts with the route class each may run under: keys sealed into KMS, and logins/local AI engines reported by linked sources. With `scope=team` or `scope=all`, it also includes same-org accounts explicitly shared with the team/org (`owned: false`), never returning any secret values.
+         * @summary Returns provider accounts with the route class each may run under: keys sealed into KMS, and logins/local AI engines reported by linked sources.
+         * @param {ComputeApiGetDevicesAccountsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDevicesAccounts(requestParameters: ComputeApiGetDevicesAccountsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ComputeAccountList> {
+            return localVarFp.getDevicesAccounts(requestParameters.scope, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one of the caller\'s own linked devices (including a revoked one whose state reads `revoked`). A person may also read an active same-org device its owner shared with the team/org, and an active fleet device of the org. Another person\'s private or revoked device and an unknown id answer the same 404.
+         * @summary Returns one of the caller\'s own linked devices (including a revoked one whose state reads `revoked`).
+         * @param {ComputeApiGetDevicesByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDevicesById(requestParameters: ComputeApiGetDevicesByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeDevice> {
+            return localVarFp.getDevicesById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Upgrades GET /v1/devices/:id/zap to a binary WebSocket carrying ZAP RPC envelopes.
+         * @summary Upgrades GET /v1/devices/:id/zap to a binary WebSocket carrying ZAP RPC envelopes.
+         * @param {ComputeApiGetDevicesByIdZapRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDevicesByIdZap(requestParameters: ComputeApiGetDevicesByIdZapRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.getDevicesByIdZap(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Totals the signed-in person\'s own reported usage by source, provider, model, day or user between two days, with their latest snapshot per source and provider. An org admin asking by=user gets every person\'s totals in the org (key is the person\'s subject) and nothing else of theirs: no source, snapshot, plan or label of another person is readable, and a SuperAdmin has no extra read. For anyone else by=user is their own single row.
+         * @summary Totals the signed-in person\'s own reported usage by source, provider, model, day or user between two days, with their latest snapshot per source and provider.
+         * @param {ComputeApiGetDevicesUsageRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDevicesUsage(requestParameters: ComputeApiGetDevicesUsageRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ComputeUsageView> {
+            return localVarFp.getDevicesUsage(requestParameters.by, requestParameters.from, requestParameters.to, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one job from the caller org\'s GPU queue by id, including its normalized status, claiming worker, `failureCause` when failed, and `result` JSON once completed — the poll companion to `submitFleetJob`.
+         * @summary Returns one job from the caller org\'s GPU queue by id, including its normalized status, claiming worker, `failureCause` when failed, and `result` JSON once completed — the poll companion to `submitFleetJob`.
          * @param {ComputeApiGetFleetJobRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         getFleetJob(requestParameters: ComputeApiGetFleetJobRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeGpuJob> {
             return localVarFp.getFleetJob(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one job from the caller org\'s GPU queue by id, checking canonical \"gpu\" first and falling back to legacy \"gpu-jobs\" during rolling upgrades.
+         * @summary Returns one job from the caller org\'s GPU queue by id, checking canonical \"gpu\" first and falling back to legacy \"gpu-jobs\" during rolling upgrades.
+         * @param {ComputeApiGetGpuQueueJobRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getGpuQueueJob(requestParameters: ComputeApiGetGpuQueueJobRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeGpuJob> {
+            return localVarFp.getGpuQueueJob(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns one cluster\'s detail: node pools + worker nodes. Visor scopes the lookup to the org (a foreign or missing id resolves to not-found), so a tenant can never read another tenant\'s cluster by guessing an id.
@@ -1887,6 +5207,74 @@ export const ComputeApiFactory = function (configuration?: Configuration, basePa
          */
         getKubernetesCluster(requestParameters: ComputeApiGetKubernetesClusterRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeClusterDetailView> {
             return localVarFp.getKubernetesCluster(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists your linked accounts and the devices they sit on.  It answers the caller\'s own links plus a devices projection of the same rows folded per machine — the cross-machine \"AI Providers / Accounts\" view. With `scope=team` or `scope=all`, it also includes active (`status=\'linked\'`) links in the same org whose `share_scope` is `team` or `org`, marking `owned: false` on teammates\' links. Private links of teammates and links from other orgs are never returned. Revoked own links are INCLUDED rather than dropped, because a logged-out account keeps its usage history and audit trail. Scoped to the caller: a validated principal and a non-empty org, else 403.
+         * @summary Lists your linked accounts and the devices they sit on.
+         * @param {ComputeApiGetLinkRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLink(requestParameters: ComputeApiGetLinkRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ComputeLinkList> {
+            return localVarFp.getLink(requestParameters.scope, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reads one linked account.  It answers a single link — its device, provider, account, plan, how it bills, its status and its latest usage snapshot. An id that does not exist, or belongs to another user or org, is the same 404: the scope is a bound predicate on the read, so a wrong id and a foreign id are indistinguishable and neither confirms the other\'s existence. The static paths on this collection — route, usage, devices — register before this one and win first-match, so a link whose id collided with one of those words could not be addressed here.
+         * @summary Reads one linked account.
+         * @param {ComputeApiGetLinkByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLinkById(requestParameters: ComputeApiGetLinkByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeLinkView> {
+            return localVarFp.getLinkById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Shows one machine: its accounts, usage and live sessions.  It answers one device — its host and OS labels, every account the caller has signed in on that machine with its latest usage, and how many agent sessions the caller currently has running on it. The device labels come from the most-recently-seen account, since a device is a projection of its links rather than a row of its own. A machine with none of the caller\'s accounts is 404, which is also the answer when the machine belongs to someone else — the scope makes the two indistinguishable, deliberately. The session count reports 0 where the agent plane is not mounted rather than failing the read.
+         * @summary Shows one machine: its accounts, usage and live sessions.
+         * @param {ComputeApiGetLinkDevicesByMachineRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLinkDevicesByMachine(requestParameters: ComputeApiGetLinkDevicesByMachineRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeDeviceView> {
+            return localVarFp.getLinkDevicesByMachine(requestParameters.machine, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Gets the failover order across your linked accounts.  It answers an ordered redundancy plan over the caller\'s LINKED (not revoked) accounts: each candidate with its remaining rate-limit headroom, whether it is routable right now, how it BILLS (plan or commerce), and a reason when it is not — plus the primary to try first. It is what lets a router fail over from one subscription to another and fall back to the metered API as the always-available backstop, knowing the cost consequence before it dials.  It is POLICY, not execution: the plan is computed purely from the usage snapshots already in the registry, never by probing a provider, so it is a total function of the links and costs nothing to ask for. Actually dialing, detecting a live 429 and advancing to the next candidate belongs to the caller. A link with no snapshot counts as full headroom.
+         * @summary Gets the failover order across your linked accounts.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLinkRoute(options?: RawAxiosRequestConfig): AxiosPromise<ComputeRoutePlan> {
+            return localVarFp.getLinkRoute(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Shows one provider account\'s own usage dashboard.  It answers the time series for a SINGLE provider account — the windows in range plus the currently-open ones — as that provider\'s own meter reported it: \"my plan is 47% through its 6h window, resets at 14:20\". current is the newest instance of each lane (the headline); windows is the history behind it, both computed from ONE deduped read. provider is required; an unknown window class or range is 400, never a quiet fallback to a different one. When no series is available the response is a 200 with available:false and empty lists — an honest \"we have no data\", which is a different claim from zero usage.
+         * @summary Shows one provider account\'s own usage dashboard.
+         * @param {ComputeApiGetLinkUsageRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLinkUsage(requestParameters: ComputeApiGetLinkUsageRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ComputeBoardResp> {
+            return localVarFp.getLinkUsage(requestParameters.provider, requestParameters.account, requestParameters.window, requestParameters.range, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Breaks down what the gateway routed through each of your accounts.  It answers one row per linked account the GATEWAY actually routed through, plus their total — requests, prompt and completion tokens, and cost. This is the routed ledger, the read twin of the counter the router writes, and it is distinct from both of its neighbours: not the device collector\'s plan snapshots, and not the org money ledger. The source and scope fields on the response say so on every payload. The same shape answers in the billing namespace, from one shaping function, so the two mounts cannot drift.
+         * @summary Breaks down what the gateway routed through each of your accounts.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLinkUsageAccounts(options?: RawAxiosRequestConfig): AxiosPromise<ComputeAccountsUsage> {
+            return localVarFp.getLinkUsageAccounts(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Shows plan consumption and Hanzo spend side by side.  It answers the global usage board over one window: the caller\'s own linked accounts, metered from each provider\'s own login, alongside their org\'s Hanzo-routed inference. These come from different ledgers and mean different things, so every row is LABELLED by source, by scope and by availability, and THE TWO ARE NEVER SUMMED — a plan\'s percentage is not money, and a provider\'s own spend is not a Hanzo charge. The rows sit side by side and say what they are.  One resolver fixes the window for both halves, so the two sets always cover the same period. range is one of 1h, 24h, 7d or 30d and defaults to 24h; anything else is 400 rather than a silent substitution. A ledger that cannot answer reports available:false instead of a zero that would read as \"no usage\".
+         * @summary Shows plan consumption and Hanzo spend side by side.
+         * @param {ComputeApiGetLinkUsageSummaryRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLinkUsageSummary(requestParameters: ComputeApiGetLinkUsageSummaryRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ComputeSummaryResp> {
+            return localVarFp.getLinkUsageSummary(requestParameters.range, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns one of the caller org\'s machines by its org-scoped name. Visor keys the lookup by owner/name, so an id belonging to another tenant resolves to not-found rather than another org\'s machine.
@@ -1909,6 +5297,52 @@ export const ComputeApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getMachineAgent(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns the caller org\'s currently connected bot nodes: what each one calls itself, the platform it runs on, its agent version, when its socket was established, and the capabilities and commands it reported.  Only this org\'s nodes are listed — the org is half of every key in the table it reads — and only nodes attached to THIS replica, because the list is of live sockets rather than of registrations. The capability and command lists are the node\'s own self-report: useful to show, never load-bearing, because what a node may actually be asked to do is decided at the socket against the deployment\'s allowlist.
+         * @summary Returns the caller org\'s currently connected bot nodes: what each one calls itself, the platform it runs on, its agent version, when its socket was established, and the capabilities and commands it reported.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNode(options?: RawAxiosRequestConfig): AxiosPromise<ComputeNodesView> {
+            return localVarFp.getNode(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Upgrades to a WebSocket and keeps it for the life of the node. cloud writes a challenge frame immediately; the node answers with a connect frame naming the protocol range it speaks, the role `node`, its own node id, and the display name, platform, agent version, capabilities and commands it reports for itself. On acceptance the session is registered, the node appears in this org\'s node list, and invocations begin arriving as frames on the same connection.  The upgrade needs a validated principal and answers 401 without one. The org is the gateway\'s verdict — injected after IAM validation and after any client copy is stripped — and is never read from the request itself, because a caller that could name an org could attach a machine into someone else\'s tenant.  A request carrying an Origin header is refused outright. A node is a daemon and a browser has no business here; since no same-origin policy applies to WebSockets, a page could otherwise ride a signed-in viewer\'s session into registering a node. Removing the whole category is the gate, not an allowlist of brand domains. The handshake deadline is one fixed instant rather than a per-read timer, so a peer cannot hold a pre-handshake socket open indefinitely by sending frames this endpoint ignores.  Two things to get right. Everything the node declares about itself — capabilities, commands, platform — is a SELF-REPORT: it is useful to show and never load-bearing, because what the node may actually be asked to run is decided at this socket against the deployment\'s allowlist. And a node can only ever answer calls placed on its own connection: correlation ids are minted under the connection id and checked against it, so naming another node\'s in-flight call resolves nothing.
+         * @summary The socket a bot node dials and holds open to become invokable.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNodeConnect(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.getNodeConnect(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the canonical HIP-0310 §6.1 hanzo-open-ai-market-rates/v1 7-resource reference rate schedule used by SI @ Home nodes and PoUI verifiers. Safe for anonymous read.
+         * @summary Returns the canonical HIP-0310 §6.1 hanzo-open-ai-market-rates/v1 7-resource reference rate schedule used by SI @ Home nodes and PoUI verifiers.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNodeSiAtHomeMarketRates(options?: RawAxiosRequestConfig): AxiosPromise<ComputeSiAtHomeMarketRatesOut> {
+            return localVarFp.getNodeSiAtHomeMarketRates(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the HIP-0310 / ZIP-0095 SI @ Home & Uniform-Subspace Evo public relay status, canonical Hanzo Mainnet (chainID 36963) contract addresses, uniform-subspace invariants, and live aggregate counters. Safe for anonymous read.
+         * @summary Returns the HIP-0310 / ZIP-0095 SI @ Home & Uniform-Subspace Evo public relay status, canonical Hanzo Mainnet (chainID 36963) contract addresses, uniform-subspace invariants, and live aggregate counters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNodeSiAtHomeStatus(options?: RawAxiosRequestConfig): AxiosPromise<ComputeSiAtHomeStatusOut> {
+            return localVarFp.getNodeSiAtHomeStatus(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns detailed status for one physical GPU in the caller\'s org, including its linked /v1/devices metadata, latest telemetry, active job, active exclusive reservation, and queue depth. Accepts \"<device_id>:<index>\" or bare \"<device_id>\" (resolving to index 0).
+         * @summary Returns detailed status for one physical GPU in the caller\'s org, including its linked /v1/devices metadata, latest telemetry, active job, active exclusive reservation, and queue depth.
+         * @param {ComputeApiGetOrgGpuRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getOrgGpu(requestParameters: ComputeApiGetOrgGpuRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeGpuDetail> {
+            return localVarFp.getOrgGpu(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns the caller org\'s clusters from both sources: the managed clusters projected from Visor\'s node pools, and the BYO clusters attached to the caller\'s project. A Visor outage costs the managed half only — the BYO half still lists, because a page that 502s on an optional provider is worse than a page that shows what it can.
          * @summary Returns the caller org\'s clusters from both sources: the managed clusters projected from Visor\'s node pools, and the BYO clusters attached to the caller\'s project.
          * @param {*} [options] Override http request option.
@@ -1916,6 +5350,25 @@ export const ComputeApiFactory = function (configuration?: Configuration, basePa
          */
         listClusters(options?: RawAxiosRequestConfig): AxiosPromise<ComputeClusterList> {
             return localVarFp.listClusters(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns every BYOC cloud provider registered under the caller\'s org in Cloud\'s native Postgres compute store. Secret material is never returned.
+         * @summary Returns every BYOC cloud provider registered under the caller\'s org in Cloud\'s native Postgres compute store.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listComputeProviders(options?: RawAxiosRequestConfig): AxiosPromise<ComputeProviderList> {
+            return localVarFp.listComputeProviders(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the caller org\'s active fleet machine reservations (or full history when include_expired=true) alongside computed per-target availability and next_free_at timestamps.
+         * @summary Returns the caller org\'s active fleet machine reservations (or full history when include_expired=true) alongside computed per-target availability and next_free_at timestamps.
+         * @param {ComputeApiListComputeReservationsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listComputeReservations(requestParameters: ComputeApiListComputeReservationsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ComputeReservationList> {
+            return localVarFp.listComputeReservations(requestParameters.includeExpired, requestParameters.target, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns every compute unit the caller\'s org has, from every source, each carrying its latest utilization: agent run-targets, the BYO machines that dialed in, attached BYO clusters and Visor-provisioned machines.  A unit with a live snapshot of its own keeps it; the rest are overlaid from the utilization series, and only when the sample agrees about the SOURCE — two planes could mint the same unit id, and a board must never show one machine\'s load on another\'s row. BYO GPU units also carry their gpu-jobs queue depth. Every source is folded in independently: a broken one costs its own rows and nothing else.
@@ -1927,14 +5380,24 @@ export const ComputeApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.listFleet(options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns the caller org\'s gpu-jobs render queue, each row tagged with the GPU it targets (empty = the shared any-GPU lane) and the node claiming it, optionally narrowed to one GPU\'s queue and/or one status.  A job whose worker died — STARTED with an elapsed lease and not yet reclaimed — reads \"stalled\", not \"running\". Fail-soft: an unavailable tasks engine yields an empty queue rather than an error.
-         * @summary Returns the caller org\'s gpu-jobs render queue, each row tagged with the GPU it targets (empty = the shared any-GPU lane) and the node claiming it, optionally narrowed to one GPU\'s queue and/or one status.
+         * Returns the caller org\'s GPU queue (canonical \"gpu\" + rolling-upgrade \"gpu-jobs\"), each row tagged with the GPU it targets (empty = the shared any-GPU lane) and the node claiming it, optionally narrowed to one GPU\'s queue and/or one status.  A job whose worker died — STARTED with an elapsed lease and not yet reclaimed — reads \"stalled\". An incomplete queue read returns 503.
+         * @summary Returns the caller org\'s GPU queue (canonical \"gpu\" + rolling-upgrade \"gpu-jobs\"), each row tagged with the GPU it targets (empty = the shared any-GPU lane) and the node claiming it, optionally narrowed to one GPU\'s queue and/or one status.
          * @param {ComputeApiListFleetJobsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         listFleetJobs(requestParameters: ComputeApiListFleetJobsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ComputeJobList> {
             return localVarFp.listFleetJobs(requestParameters.gpu, requestParameters.status, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the caller org\'s active fleet machine reservations (or full history when include_expired=true) alongside computed per-target availability and next_free_at timestamps.
+         * @summary Returns the caller org\'s active fleet machine reservations (or full history when include_expired=true) alongside computed per-target availability and next_free_at timestamps.
+         * @param {ComputeApiListFleetReservationsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listFleetReservations(requestParameters: ComputeApiListFleetReservationsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ComputeReservationList> {
+            return localVarFp.listFleetReservations(requestParameters.includeExpired, requestParameters.target, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns the caller org\'s utilization series, oldest first.  A rejected narrower is a 400 carrying its own reason (the vocabulary is ours and safe to echo); a warehouse failure is logged and answered 503 \"unavailable\", because a chart that silently reads \"no load\" when the truth is \"we cannot tell\" is worse than one that says so. An ABSENT warehouse is different again: it returns an empty series, which renders honestly as \"no samples yet\".
@@ -1963,6 +5426,16 @@ export const ComputeApiFactory = function (configuration?: Configuration, basePa
          */
         listGpuAlerts(options?: RawAxiosRequestConfig): AxiosPromise<ComputeGpuAlertList> {
             return localVarFp.listGpuAlerts(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the caller org\'s unified GPU queue across canonical \"gpu\" and legacy rolling-upgrade \"gpu-jobs\", filterable by ?gpu=, ?device_id=, and ?status=. Returns 503 if either namespace cannot be read in full.
+         * @summary Returns the caller org\'s unified GPU queue across canonical \"gpu\" and legacy rolling-upgrade \"gpu-jobs\", filterable by ?gpu=, ?device_id=, and ?status=.
+         * @param {ComputeApiListGpuQueueRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listGpuQueue(requestParameters: ComputeApiListGpuQueueRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ComputeJobList> {
+            return localVarFp.listGpuQueue(requestParameters.gpu, requestParameters.deviceId, requestParameters.status, requestParameters.zooFamily, requestParameters.studyId, requestParameters.experimentId, requestParameters.lineageId, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns one row per physical accelerator the caller\'s org has, derived from its real GPU machines (the size slug says how many cards a node holds) and from the accelerators BYO workers report through nvidia-smi.  Live telemetry is absent on Visor rows because Visor\'s machine object carries none — an honest omission the console renders as \"—\", never a fabricated 0.
@@ -2011,6 +5484,56 @@ export const ComputeApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.listMachines(requestParameters.kind, options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns the caller org\'s physical GPUs across all devices (linked /v1/devices nodes, dialed-in BYO workers, and Visor-provisioned cloud GPU machines), each as an independently addressable GPU object. Multi-GPU devices emit one entry per accelerator (index 0..N-1); legacy single-GPU devices synthesize index 0; CPU-only devices emit none.  Supports query filters ?device_id=, ?backend=, ?idle=true, and ?min_memory_gb=.
+         * @summary Returns the caller org\'s physical GPUs across all devices (linked /v1/devices nodes, dialed-in BYO workers, and Visor-provisioned cloud GPU machines), each as an independently addressable GPU object.
+         * @param {ComputeApiListOrgGpusRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listOrgGpus(requestParameters: ComputeApiListOrgGpusRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ComputeOrgGPUList> {
+            return localVarFp.listOrgGpus(requestParameters.deviceId, requestParameters.backend, requestParameters.idle, requestParameters.minMemoryGb, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Updates the opt-in sharing scope (`private`, `devices`, `team`, or `org`) of one of the signed-in person\'s own KMS-sealed API key accounts. Strictly owner-only: another person\'s account answers 404. Never exposes key values. Audited.
+         * @summary Updates the opt-in sharing scope (`private`, `devices`, `team`, or `org`) of one of the signed-in person\'s own KMS-sealed API key accounts.
+         * @param {ComputeApiPatchDevicesAccountsByIdShareRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchDevicesAccountsByIdShare(requestParameters: ComputeApiPatchDevicesAccountsByIdShareRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeAccount> {
+            return localVarFp.patchDevicesAccountsByIdShare(requestParameters.id, requestParameters.computeAccountShare, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Turns on or off teammates\' jobs running on one of the signed-in person\'s own active devices. It is the one switch for that: a job a teammate sent runs on a person\'s machine only when its owner turned this on, and sharing a model or a scope does not. Off at link. Owner-only (another person\'s device answers 404), refused for the org\'s fleet, whose devices the org owns, and audited.
+         * @summary Turns on or off teammates\' jobs running on one of the signed-in person\'s own active devices.
+         * @param {ComputeApiPatchDevicesByIdJobsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchDevicesByIdJobs(requestParameters: ComputeApiPatchDevicesByIdJobsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeDevice> {
+            return localVarFp.patchDevicesByIdJobs(requestParameters.id, requestParameters.computeDeviceJobs, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Sets the opt-in sharing scope (`private`, `devices`, `team`, `org`, or `network`) of one of the signed-in person\'s own active devices. Strictly owner-only: another person\'s device answers 404. Setting `network` opts only the device\'s public compute capability into the sandboxed community pool and never exposes personal provider accounts or shell execution. Audited.
+         * @summary Sets the opt-in sharing scope (`private`, `devices`, `team`, `org`, or `network`) of one of the signed-in person\'s own active devices.
+         * @param {ComputeApiPatchDevicesByIdShareRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchDevicesByIdShare(requestParameters: ComputeApiPatchDevicesByIdShareRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeDevice> {
+            return localVarFp.patchDevicesByIdShare(requestParameters.id, requestParameters.computeDeviceShare, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Updates the opt-in sharing scope (`private`, `team`, or `org`) of one of the caller\'s own linked accounts.  Strictly owner-only: another user\'s or another org\'s id answers 404 so cross-scope probes cannot confirm existence. Sharing is opt-in and defaults to `private`.
+         * @summary Updates the opt-in sharing scope (`private`, `team`, or `org`) of one of the caller\'s own linked accounts.
+         * @param {ComputeApiPatchLinkByIdShareRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchLinkByIdShare(requestParameters: ComputeApiPatchLinkByIdShareRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeLinkView> {
+            return localVarFp.patchLinkByIdShare(requestParameters.id, requestParameters.computeShareLinkReq, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Provisions a machine owned by the caller\'s org and answers 201 with the machine. Send `dryRun: true` to get a PRICE QUOTE instead: 200 with the upstream quote passed through verbatim, nothing launched and nothing spent. Two response shapes on one address is the rule to know, and it is why this is not a typed op.  Metering is not this plane\'s: the launch fronts the compute provider\'s resell endpoint, which owns the balance gate and the per-hour meter, and cloud only forwards the tenant. Ownership is the validated principal\'s org and is never read from the body, so a launch always lands in the caller\'s OWN tenant and the machine it creates is only ever visible to that tenant. Fails closed: a validated principal is required (401 without one) and `size` (or its `instanceType` alias) is required (400).
          * @summary Launch a metered machine for your org, or price one first with dryRun
          * @param {*} [options] Override http request option.
@@ -2030,6 +5553,155 @@ export const ComputeApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.postComputeMachinesByIdByAction(requestParameters.id, requestParameters.action, options).then((request) => request(axios, basePath));
         },
         /**
+         * Links a device to the caller, or refreshes the device that already holds the same ed25519 device key and answers with its existing id. A person\'s token links a personal device (desktop, mobile, tablet, browser, cli, or node); the org\'s application identity links a fleet node the org owns, and links only kind `node`. Identity comes from the validated token, never the body. A person holds at most 25 active devices and links 10 new ones an hour; the org\'s fleet holds at most 1024 and links 128 an hour.
+         * @summary Links a device to the caller, or refreshes the device that already holds the same ed25519 device key and answers with its existing id.
+         * @param {ComputeApiPostDevicesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDevices(requestParameters: ComputeApiPostDevicesRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeDeviceLinked> {
+            return localVarFp.postDevices(requestParameters.computeDeviceLink, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Seals a provider API key into KMS and records a reference to it. KMS keeps the value at kms://orgs/<org>/users/<person>/providers/<provider>/<id>; the row keeps that path, the label and a fingerprint, and nothing else. The value is in no response, log, trace or audit field, and not even the owner can read it back: the gateway resolves it at call time. Only `kind: \"key\"` is accepted, for a provider that takes a key.
+         * @summary Seals a provider API key into KMS and records a reference to it.
+         * @param {ComputeApiPostDevicesAccountsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDevicesAccounts(requestParameters: ComputeApiPostDevicesAccountsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeAccount> {
+            return localVarFp.postDevicesAccounts(requestParameters.computeAccountNew, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Looks up where a session may run on a linked device and takes the exclusive lease for it; it is the lookup the /v1/dev execution field calls, and frames then flow to the device, not through cloud. It grants when:   - the caller owns the device (desktop login with `desktop` class, or desktop/cli     `local_ai` engine with `local_ai` class), OR   - the caller is a validated member of the SAME org and the owner explicitly     shared the device and provider with the `team` or `org`.  Cross-org callers and non-owners targeting `private`, `devices`, or revoked devices answer 404 (fail-closed). Every grant and refusal is audited with both caller subject and device owner. A refusal carries `code`: revoked (410), class (403), no_endpoint, offline, not_ready, not_shared (409/403), busy (409).
+         * @summary Looks up where a session may run on a linked device and takes the exclusive lease for it; it is the lookup the /v1/dev execution field calls, and frames then flow to the device, not through cloud.
+         * @param {ComputeApiPostDevicesByIdDispatchRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDevicesByIdDispatch(requestParameters: ComputeApiPostDevicesByIdDispatchRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeSourceRoute> {
+            return localVarFp.postDevicesByIdDispatch(requestParameters.id, requestParameters.computeSourceDispatch, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Records that a device is alive and what its providers can do, and answers the interval and usage level. The beat document is signed by the device key, so a stolen token alone cannot impersonate it or rewrite what it reports: a bad or missing signature is 401. A revoked device is answered 410 and should stop beating; its key cannot link again. A device is online for 90 seconds after a beat; beats closer than 10 seconds are refused 429. A fleet device advertises no zap. Providers are state only and carry no token, email or key material.
+         * @summary Records that a device is alive and what its providers can do, and answers the interval and usage level.
+         * @param {ComputeApiPostDevicesByIdHeartbeatRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDevicesByIdHeartbeat(requestParameters: ComputeApiPostDevicesByIdHeartbeatRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeSourceBeatReply> {
+            return localVarFp.postDevicesByIdHeartbeat(requestParameters.id, requestParameters.computeSourceBeat, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * usage is the raw handler: the signature covers the exact body bytes and rides in a header, neither of which a typed op can see.
+         * @summary usage is the raw handler: the signature covers the exact body bytes and rides in a header, neither of which a typed op can see.
+         * @param {ComputeApiPostDevicesByIdUsageRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDevicesByIdUsage(requestParameters: ComputeApiPostDevicesByIdUsageRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postDevicesByIdUsage(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Revokes up to 1024 of the org\'s fleet devices at once, for an org admin acting in their own org; anyone else is 403. Each revoked key cannot link again, and each revoke is audited. An id that names no fleet device of the org is answered in missing, never as another person\'s device.
+         * @summary Revokes up to 1024 of the org\'s fleet devices at once, for an org admin acting in their own org; anyone else is 403.
+         * @param {ComputeApiPostDevicesRevokeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDevicesRevoke(requestParameters: ComputeApiPostDevicesRevokeRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeFleetRevoked> {
+            return localVarFp.postDevicesRevoke(requestParameters.computeFleetRevoke, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Registers a signed-in AI provider account on a machine.  It records that a developer has signed into one provider account on one machine — a Claude Max or ChatGPT Plus subscription, a Hanzo key, a raw provider key — and answers 201 with the stored link. Re-reporting the same (machine, provider, account) UPDATES that link rather than creating a second, so a collector may call this on every heartbeat. machine and provider are required (400 otherwise), as is a valid kind, and every field is length-bounded. Scoped to the caller: a validated principal and a non-empty org, else 403, so a caller writes only their OWN accounts within their own org.
+         * @summary Registers a signed-in AI provider account on a machine.
+         * @param {ComputeApiPostLinkRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postLink(requestParameters: ComputeApiPostLinkRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeLinkView> {
+            return localVarFp.postLink(requestParameters.computeEnrollReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Logs out every account on one machine and stops its sessions.  It revokes every one of the caller\'s accounts on one machine and stops the agent sessions they were running, answering with how many of each. This is the \"I lost that laptop\" button. Revoked links are RETAINED, not deleted, so usage history and the audit trail survive a log-out — the rows come back in the response with their new status. The session stop reaches only the REVOKING user\'s own sessions, so a shared machine name can never be used to stop a co-tenant\'s work, and a stop that fails does not fail the revoke: the revoked row is the durable truth and the count then honestly reports fewer. A machine with nothing left to revoke is 404.
+         * @summary Logs out every account on one machine and stops its sessions.
+         * @param {ComputeApiPostLinkDevicesByMachineRevokeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postLinkDevicesByMachineRevoke(requestParameters: ComputeApiPostLinkDevicesByMachineRevokeRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeRevokeResp> {
+            return localVarFp.postLinkDevicesByMachineRevoke(requestParameters.machine, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reports usage samples from the device collector.  It ingests a batch of usage samples and answers with how many were accepted, whether history was durably stored, and the links they refreshed. A report also REFRESHES one link per distinct (machine, provider, account) it names, so a running collector keeps the accounts overview current without a separate registration call.  A caller can only ever report for THEMSELVES: org and subject come from the validated bearer, never from the body, so no sample can be attributed to another user or tenant. History is FAIL-SOFT and stored says which happened — a warehouse outage still accepts the report and refreshes the links rather than failing the device, and answers 202 either way. Send either one sample inline or up to 256 in samples; an empty batch or an over-long one is 400, as is a provider, window class or kind outside the closed vocabulary — an unrecognized window is refused rather than rewritten, because a silently reclassified sample would fill a dashboard with a class nobody reported.
+         * @summary Reports usage samples from the device collector.
+         * @param {ComputeApiPostLinkUsageRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postLinkUsage(requestParameters: ComputeApiPostLinkUsageRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeIngestResp> {
+            return localVarFp.postLinkUsage(requestParameters.computeIngestReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Asks one of the caller org\'s connected machines to execute a declared command (such as computer control, browser proxy, or local MCP tool call) and returns the node\'s JSON answer. Projected into POST /v1/mcp so mobile apps, cloud agents, and third-party MCP clients can control linked machines securely under the caller\'s IAM-validated organization.
+         * @summary Asks one of the caller org\'s connected machines to execute a declared command (such as computer control, browser proxy, or local MCP tool call) and returns the node\'s JSON answer.
+         * @param {ComputeApiPostNodeByIdCallRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNodeByIdCall(requestParameters: ComputeApiPostNodeByIdCallRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeInvokeView> {
+            return localVarFp.postNodeByIdCall(requestParameters.id, requestParameters.computeCallNodeIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Sends {command, params, timeoutMs, idempotencyKey} to the named node and answers with what the node returned: {ok, payload, code, message}, where payload is the node\'s own JSON passed through — cloud routes the call, it does not interpret the result. A reply that is not valid JSON becomes an empty payload rather than corrupting the response, which ok and code already qualify.  Neither the node nor the org is a body field: the node is the path and the org is the caller\'s validated identity, and a field for either would be a field somebody could set to a stranger\'s. A validated principal is required (401 without one), and a node id that belongs to another org answers exactly like one that does not exist — not found — so this cannot be used to probe another tenant\'s fleet.  Authorization happened ONCE, at the socket, on the replica holding that node — the only place that knows what the node declared it can do. A node attached to a different replica is reached through the peer forward and is authorized by the same code with the same session in hand, so a local node and a forwarded one cannot get different answers. The timeout defaults to 30s and is clamped to 5 minutes, so one request can never pin a node\'s socket open indefinitely.  system.run is rewritten before dispatch: its approval control fields are re-derived from the approval record and whatever the caller claimed is discarded, because a caller that could pre-approve itself is the whole thing approvals exist to prevent. No approval registry is wired today, so an invocation CLAIMING an approval is refused while an ordinary one is unaffected.  The one thing to get right: a refusal is a 403 carrying a DOMAIN body — {error, code, reason} — not the flat error envelope the rest of cloud returns, and the same body comes back whether the pre-flight sanitize refused it or the node\'s own gate did. Switch on `code`. The remaining failures are ordinary statuses: the node not answering in time is 504, and a node that disconnected or could not be reached is 502.
+         * @summary Ask one of your connected machines to run a command, and get its answer back.
+         * @param {ComputeApiPostNodeByIdInvokeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNodeByIdInvoke(requestParameters: ComputeApiPostNodeByIdInvokeRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postNodeByIdInvoke(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * A machine hop, not a caller-facing route. A node\'s socket lands on one replica while invocations land on any, so the replica that took the request forwards it here to the one that actually holds the node, and returns that answer as its own.  It authenticates with the shared peer token, compared in constant time, and carries no user identity at all. That is why the org arrives IN THE BODY here: the forwarding replica already derived it from a gateway-validated header, so the value is a fact being relayed rather than a claim being made. On any caller-facing route the same field would be a cross-tenant invoke primitive.  It fails closed on its own configuration: with no peer token set, or a half-wired cluster that has presence but no way to forward, it serves 503 and forwards nothing — an unauthenticated endpoint that takes an org from a body is precisely the hole. A missing or wrong token is 403, and the forwarded body is bounded.  Two things to get right. Its refusals are text/plain rather than the JSON every zip error uses, so a client decoding them as JSON will fail on the error path only. And an invocation that RAN but was denied still answers 200 here, carrying a stable error token in the JSON body — no such node, timeout, node gone, denied, failed — which the calling replica maps back onto the status codes a caller sees. Authorization already ran on this replica at the socket and is deliberately not repeated.
+         * @summary Replica-to-replica forward of one invocation to the pod holding the node\'s socket.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNodePeerInvoke(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postNodePeerInvoke(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Validates a node identifier and public payout wallet address (0x 40-hex EVM or hanzo1... Bech32, rejecting private keys, mnemonics, and whitespace), records the binding on the relay, and returns a QR pairing URI for PouiSettlement.
+         * @summary Validates a node identifier and public payout wallet address (0x 40-hex EVM or hanzo1...
+         * @param {ComputeApiPostNodeSiAtHomeBindRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNodeSiAtHomeBind(requestParameters: ComputeApiPostNodeSiAtHomeBindRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeSiAtHomeBindOut> {
+            return localVarFp.postNodeSiAtHomeBind(requestParameters.computeSiAtHomeBindIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Validates a Uniform-Subspace Evo contribution (zero routed-expert diffs, orthogonal leak <= 10 ppm, cosine trust >= 2500 bps, valid node ID, 20-byte EVM recipient, non-zero hashes), computes its exact 241+N byte SHA-256 digest matching EvoEpochRegistry.sol and hanzod byte-for-byte, and rejects duplicate replays with 409 Conflict.
+         * @summary Validates a Uniform-Subspace Evo contribution (zero routed-expert diffs, orthogonal leak <= 10 ppm, cosine trust >= 2500 bps, valid node ID, 20-byte EVM recipient, non-zero hashes), computes its exact 241+N byte SHA-256 digest matching EvoEpochRegistry.sol and hanzod byte-for-byte, and rejects duplicate replays with 409 Conflict.
+         * @param {ComputeApiPostNodeSiAtHomeEvoCommitRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNodeSiAtHomeEvoCommit(requestParameters: ComputeApiPostNodeSiAtHomeEvoCommitRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeSiAtHomeEvoCommitOut> {
+            return localVarFp.postNodeSiAtHomeEvoCommit(requestParameters.computeSiAtHomeEvoCommitIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Validates a Proof-of-Useful-Intelligence (PoUI) work receipt, computes its canonical SHA-256 PouiReceiptDomain digest matching PouiSettlement.sol and hanzod byte-for-byte, rejects duplicate replays with 409 Conflict, and accounts the deterministic capped $AI micro-unit reward.
+         * @summary Validates a Proof-of-Useful-Intelligence (PoUI) work receipt, computes its canonical SHA-256 PouiReceiptDomain digest matching PouiSettlement.sol and hanzod byte-for-byte, rejects duplicate replays with 409 Conflict, and accounts the deterministic capped $AI micro-unit reward.
+         * @param {ComputeApiPostNodeSiAtHomeReceiptsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNodeSiAtHomeReceipts(requestParameters: ComputeApiPostNodeSiAtHomeReceiptsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeSiAtHomeReceiptOut> {
+            return localVarFp.postNodeSiAtHomeReceipts(requestParameters.computeSiAtHomeReceiptIn, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Records a BYO worker\'s live GPU utilization into the SAME series the fleet board overlays. The org is the validated principal and source/kind are fixed server-side, so a worker names only its own metrics — never another tenant or another source. Answers 202: the warehouse write is DETACHED (its own bounded context, never in the response path), so a slow or absent warehouse cannot stall a heartbeat.
          * @summary Records a BYO worker\'s live GPU utilization into the SAME series the fleet board overlays.
          * @param {ComputeApiRecordFleetSampleRequest} requestParameters Request parameters.
@@ -2038,6 +5710,26 @@ export const ComputeApiFactory = function (configuration?: Configuration, basePa
          */
         recordFleetSample(requestParameters: ComputeApiRecordFleetSampleRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeSampleAccepted> {
             return localVarFp.recordFleetSample(requestParameters.computeSampleIngest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Submits a workload onto the caller org\'s canonical \"gpu\" namespace, targeting either a specific GPU/device or the shared org \"gpu\" lane. Uses the workflow plane\'s IAM-vouched HMAC seal and org-member admission.
+         * @summary Submits a workload onto the caller org\'s canonical \"gpu\" namespace, targeting either a specific GPU/device or the shared org \"gpu\" lane.
+         * @param {ComputeApiRunGpuRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        runGpu(requestParameters: ComputeApiRunGpuRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeJobSubmitted> {
+            return localVarFp.runGpu(requestParameters.computeGpuRunReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Submits a workload pinned to one GPU (\"<device_id>:<index>\") or device (\"<device_id>\") onto the caller org\'s canonical \"gpu\" namespace.
+         * @summary Submits a workload pinned to one GPU (\"<device_id>:<index>\") or device (\"<device_id>\") onto the caller org\'s canonical \"gpu\" namespace.
+         * @param {ComputeApiRunGpuByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        runGpuById(requestParameters: ComputeApiRunGpuByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeJobSubmitted> {
+            return localVarFp.runGpuById(requestParameters.id, requestParameters.computeGpuRunByIDReq, options).then((request) => request(axios, basePath));
         },
         /**
          * Resizes a node pool to an absolute node count and returns the pool as Visor reports it after the change.
@@ -2050,8 +5742,8 @@ export const ComputeApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.scaleNodePool(requestParameters.clusterId, requestParameters.poolId, requestParameters.computePoolScale, options).then((request) => request(axios, basePath));
         },
         /**
-         * Enqueues a job onto the caller org\'s `gpu-jobs` fleet queue — targeting a specific linked node (`gpu: \"dgx\"` → queue `gpu:dgx`) or broadcasting on `gpu-jobs` when `gpu` is omitted. `type` defaults to `research.bench` when omitted. Idempotent on `id`: re-submitting an existing job id returns that job without duplicating or resetting an active claim.
-         * @summary Enqueues a job onto the caller org\'s `gpu-jobs` fleet queue — targeting a specific linked node (`gpu: \"dgx\"` → queue `gpu:dgx`) or broadcasting on `gpu-jobs` when `gpu` is omitted.
+         * Enqueues a job onto the caller org\'s canonical `gpu` fleet queue — targeting a specific linked machine (`gpu: \"dev_…\"` → queue `gpu:dev_…`) or broadcasting on `gpu` when `gpu` is omitted. `type` defaults to `research.bench` when omitted. Idempotent on `id`: re-submitting an existing job id returns that job without duplicating or resetting an active claim.
+         * @summary Enqueues a job onto the caller org\'s canonical `gpu` fleet queue — targeting a specific linked machine (`gpu: \"dev_…\"` → queue `gpu:dev_…`) or broadcasting on `gpu` when `gpu` is omitted.
          * @param {ComputeApiSubmitFleetJobRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2068,6 +5760,16 @@ export const ComputeApiFactory = function (configuration?: Configuration, basePa
          */
         unbindMachineAgent(requestParameters: ComputeApiUnbindMachineAgentRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.unbindMachineAgent(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Registers or updates a BYOC cloud provider for the caller\'s org in Cloud\'s native Postgres compute store. Admin-gated because provider rows authorize infrastructure provisioning.
+         * @summary Registers or updates a BYOC cloud provider for the caller\'s org in Cloud\'s native Postgres compute store.
+         * @param {ComputeApiUpsertComputeProviderRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        upsertComputeProvider(requestParameters: ComputeApiUpsertComputeProviderRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeProviderView> {
+            return localVarFp.upsertComputeProvider(requestParameters.computeProviderUpsertReq, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -2129,6 +5831,55 @@ export interface ComputeApiCancelFleetJobRequest {
 }
 
 /**
+ * Request parameters for cancelGpuQueueJob operation in ComputeApi.
+ * @export
+ * @interface ComputeApiCancelGpuQueueJobRequest
+ */
+export interface ComputeApiCancelGpuQueueJobRequest {
+    /**
+     * ID is the job (activity) id, from the URL path.
+     * @type {string}
+     * @memberof ComputeApiCancelGpuQueueJob
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {ComputeJobCancel}
+     * @memberof ComputeApiCancelGpuQueueJob
+     */
+    readonly computeJobCancel: ComputeJobCancel
+}
+
+/**
+ * Request parameters for createComputeReservation operation in ComputeApi.
+ * @export
+ * @interface ComputeApiCreateComputeReservationRequest
+ */
+export interface ComputeApiCreateComputeReservationRequest {
+    /**
+     * 
+     * @type {ComputeCreateReservationIn}
+     * @memberof ComputeApiCreateComputeReservation
+     */
+    readonly computeCreateReservationIn: ComputeCreateReservationIn
+}
+
+/**
+ * Request parameters for createFleetReservation operation in ComputeApi.
+ * @export
+ * @interface ComputeApiCreateFleetReservationRequest
+ */
+export interface ComputeApiCreateFleetReservationRequest {
+    /**
+     * 
+     * @type {ComputeCreateReservationIn}
+     * @memberof ComputeApiCreateFleetReservation
+     */
+    readonly computeCreateReservationIn: ComputeCreateReservationIn
+}
+
+/**
  * Request parameters for createKubernetesCluster operation in ComputeApi.
  * @export
  * @interface ComputeApiCreateKubernetesClusterRequest
@@ -2164,6 +5915,125 @@ export interface ComputeApiCreateNodePoolRequest {
 }
 
 /**
+ * Request parameters for deleteComputeProvider operation in ComputeApi.
+ * @export
+ * @interface ComputeApiDeleteComputeProviderRequest
+ */
+export interface ComputeApiDeleteComputeProviderRequest {
+    /**
+     * Name is the org-unique provider identifier from the URL path.
+     * @type {string}
+     * @memberof ComputeApiDeleteComputeProvider
+     */
+    readonly name: string
+}
+
+/**
+ * Request parameters for deleteComputeReservation operation in ComputeApi.
+ * @export
+ * @interface ComputeApiDeleteComputeReservationRequest
+ */
+export interface ComputeApiDeleteComputeReservationRequest {
+    /**
+     * ID is the reservation identifier bound from the URL path.
+     * @type {string}
+     * @memberof ComputeApiDeleteComputeReservation
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for deleteDevicesAccountsById operation in ComputeApi.
+ * @export
+ * @interface ComputeApiDeleteDevicesAccountsByIdRequest
+ */
+export interface ComputeApiDeleteDevicesAccountsByIdRequest {
+    /**
+     * ID is the account, from the path.
+     * @type {string}
+     * @memberof ComputeApiDeleteDevicesAccountsById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for deleteDevicesById operation in ComputeApi.
+ * @export
+ * @interface ComputeApiDeleteDevicesByIdRequest
+ */
+export interface ComputeApiDeleteDevicesByIdRequest {
+    /**
+     * ID is the device identifier, from the path.
+     * @type {string}
+     * @memberof ComputeApiDeleteDevicesById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for deleteDevicesByIdDispatchByLease operation in ComputeApi.
+ * @export
+ * @interface ComputeApiDeleteDevicesByIdDispatchByLeaseRequest
+ */
+export interface ComputeApiDeleteDevicesByIdDispatchByLeaseRequest {
+    /**
+     * ID is the source, from the path.
+     * @type {string}
+     * @memberof ComputeApiDeleteDevicesByIdDispatchByLease
+     */
+    readonly id: string
+
+    /**
+     * Lease is the lease to release, from the path.
+     * @type {string}
+     * @memberof ComputeApiDeleteDevicesByIdDispatchByLease
+     */
+    readonly lease: string
+}
+
+/**
+ * Request parameters for deleteFleetReservation operation in ComputeApi.
+ * @export
+ * @interface ComputeApiDeleteFleetReservationRequest
+ */
+export interface ComputeApiDeleteFleetReservationRequest {
+    /**
+     * ID is the reservation identifier bound from the URL path.
+     * @type {string}
+     * @memberof ComputeApiDeleteFleetReservation
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for deleteGpuQueueJob operation in ComputeApi.
+ * @export
+ * @interface ComputeApiDeleteGpuQueueJobRequest
+ */
+export interface ComputeApiDeleteGpuQueueJobRequest {
+    /**
+     * ID is the job (activity) id, from the URL path.
+     * @type {string}
+     * @memberof ComputeApiDeleteGpuQueueJob
+     */
+    readonly id: string
+
+    /**
+     * Run is the run id; empty defaults to the job id, which is what the dispatcher sets (runId &#x3D;&#x3D; activityId &#x3D;&#x3D; prompt_id), so the common case sends no body.
+     * @type {string}
+     * @memberof ComputeApiDeleteGpuQueueJob
+     */
+    readonly run?: string
+
+    /**
+     * Reason is recorded on the cancellation; empty records \&quot;canceled from console\&quot;.
+     * @type {string}
+     * @memberof ComputeApiDeleteGpuQueueJob
+     */
+    readonly reason?: string
+}
+
+/**
  * Request parameters for deleteKubernetesCluster operation in ComputeApi.
  * @export
  * @interface ComputeApiDeleteKubernetesClusterRequest
@@ -2173,6 +6043,20 @@ export interface ComputeApiDeleteKubernetesClusterRequest {
      * ID is the provider\&#39;s DOKS cluster id. Visor scopes the lookup to the caller\&#39;s org, so another tenant\&#39;s id resolves to not-found rather than their cluster.
      * @type {string}
      * @memberof ComputeApiDeleteKubernetesCluster
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for deleteLinkById operation in ComputeApi.
+ * @export
+ * @interface ComputeApiDeleteLinkByIdRequest
+ */
+export interface ComputeApiDeleteLinkByIdRequest {
+    /**
+     * ID is the link to act on, from the path. It is scoped to the caller, so another user\&#39;s or org\&#39;s id is a 404.
+     * @type {string}
+     * @memberof ComputeApiDeleteLinkById
      */
     readonly id: string
 }
@@ -2234,15 +6118,134 @@ export interface ComputeApiDetachClusterRequest {
 }
 
 /**
+ * Request parameters for getDevices operation in ComputeApi.
+ * @export
+ * @interface ComputeApiGetDevicesRequest
+ */
+export interface ComputeApiGetDevicesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ComputeApiGetDevices
+     */
+    readonly kind?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ComputeApiGetDevices
+     */
+    readonly state?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ComputeApiGetDevices
+     */
+    readonly scope?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ComputeApiGetDevices
+     */
+    readonly executionClass?: string
+}
+
+/**
+ * Request parameters for getDevicesAccounts operation in ComputeApi.
+ * @export
+ * @interface ComputeApiGetDevicesAccountsRequest
+ */
+export interface ComputeApiGetDevicesAccountsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ComputeApiGetDevicesAccounts
+     */
+    readonly scope?: string
+}
+
+/**
+ * Request parameters for getDevicesById operation in ComputeApi.
+ * @export
+ * @interface ComputeApiGetDevicesByIdRequest
+ */
+export interface ComputeApiGetDevicesByIdRequest {
+    /**
+     * ID is the device identifier, from the path.
+     * @type {string}
+     * @memberof ComputeApiGetDevicesById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getDevicesByIdZap operation in ComputeApi.
+ * @export
+ * @interface ComputeApiGetDevicesByIdZapRequest
+ */
+export interface ComputeApiGetDevicesByIdZapRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ComputeApiGetDevicesByIdZap
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getDevicesUsage operation in ComputeApi.
+ * @export
+ * @interface ComputeApiGetDevicesUsageRequest
+ */
+export interface ComputeApiGetDevicesUsageRequest {
+    /**
+     * By groups the rows: &#x60;source&#x60;, &#x60;provider&#x60;, &#x60;model&#x60;, &#x60;day&#x60; or &#x60;user&#x60;.
+     * @type {string}
+     * @memberof ComputeApiGetDevicesUsage
+     */
+    readonly by?: string
+
+    /**
+     * From is the first day included, YYYY-MM-DD. Optional.
+     * @type {string}
+     * @memberof ComputeApiGetDevicesUsage
+     */
+    readonly from?: string
+
+    /**
+     * To is the last day included, YYYY-MM-DD. Optional.
+     * @type {string}
+     * @memberof ComputeApiGetDevicesUsage
+     */
+    readonly to?: string
+}
+
+/**
  * Request parameters for getFleetJob operation in ComputeApi.
  * @export
  * @interface ComputeApiGetFleetJobRequest
  */
 export interface ComputeApiGetFleetJobRequest {
     /**
-     * ID is the job (activity) id on the gpu-jobs namespace, bound from the URL path.
+     * ID is the job (activity) id on the gpu namespace, bound from the URL path.
      * @type {string}
      * @memberof ComputeApiGetFleetJob
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getGpuQueueJob operation in ComputeApi.
+ * @export
+ * @interface ComputeApiGetGpuQueueJobRequest
+ */
+export interface ComputeApiGetGpuQueueJobRequest {
+    /**
+     * ID is the job (activity) id on the gpu namespace, bound from the URL path.
+     * @type {string}
+     * @memberof ComputeApiGetGpuQueueJob
      */
     readonly id: string
 }
@@ -2259,6 +6262,97 @@ export interface ComputeApiGetKubernetesClusterRequest {
      * @memberof ComputeApiGetKubernetesCluster
      */
     readonly id: string
+}
+
+/**
+ * Request parameters for getLink operation in ComputeApi.
+ * @export
+ * @interface ComputeApiGetLinkRequest
+ */
+export interface ComputeApiGetLinkRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ComputeApiGetLink
+     */
+    readonly scope?: string
+}
+
+/**
+ * Request parameters for getLinkById operation in ComputeApi.
+ * @export
+ * @interface ComputeApiGetLinkByIdRequest
+ */
+export interface ComputeApiGetLinkByIdRequest {
+    /**
+     * ID is the link to act on, from the path. It is scoped to the caller, so another user\&#39;s or org\&#39;s id is a 404.
+     * @type {string}
+     * @memberof ComputeApiGetLinkById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getLinkDevicesByMachine operation in ComputeApi.
+ * @export
+ * @interface ComputeApiGetLinkDevicesByMachineRequest
+ */
+export interface ComputeApiGetLinkDevicesByMachineRequest {
+    /**
+     * Machine is the machine to act on, from the path. It is scoped to the caller, so a machine with none of the caller\&#39;s accounts is a 404.
+     * @type {string}
+     * @memberof ComputeApiGetLinkDevicesByMachine
+     */
+    readonly machine: string
+}
+
+/**
+ * Request parameters for getLinkUsage operation in ComputeApi.
+ * @export
+ * @interface ComputeApiGetLinkUsageRequest
+ */
+export interface ComputeApiGetLinkUsageRequest {
+    /**
+     * Provider is the provider whose meter to read. Required.
+     * @type {string}
+     * @memberof ComputeApiGetLinkUsage
+     */
+    readonly provider?: string
+
+    /**
+     * Account narrows to one account when a user has several with the provider.
+     * @type {string}
+     * @memberof ComputeApiGetLinkUsage
+     */
+    readonly account?: string
+
+    /**
+     * Window selects a window class: 6h, day, week or month. Empty reads all.
+     * @type {string}
+     * @memberof ComputeApiGetLinkUsage
+     */
+    readonly window?: string
+
+    /**
+     * Range is the period, one of 1h, 24h, 7d or 30d; empty means 24h, and an unknown label is 400, never a quiet fallback.
+     * @type {string}
+     * @memberof ComputeApiGetLinkUsage
+     */
+    readonly range?: string
+}
+
+/**
+ * Request parameters for getLinkUsageSummary operation in ComputeApi.
+ * @export
+ * @interface ComputeApiGetLinkUsageSummaryRequest
+ */
+export interface ComputeApiGetLinkUsageSummaryRequest {
+    /**
+     * Range is the period, one of 1h, 24h, 7d or 30d; empty means 24h, and an unknown label is 400, never a silent substitution.
+     * @type {string}
+     * @memberof ComputeApiGetLinkUsageSummary
+     */
+    readonly range?: string
 }
 
 /**
@@ -2290,13 +6384,48 @@ export interface ComputeApiGetMachineAgentRequest {
 }
 
 /**
+ * Request parameters for getOrgGpu operation in ComputeApi.
+ * @export
+ * @interface ComputeApiGetOrgGpuRequest
+ */
+export interface ComputeApiGetOrgGpuRequest {
+    /**
+     * ID is the physical GPU identifier (\&quot;&lt;device_id&gt;:&lt;index&gt;\&quot; or \&quot;&lt;device_id&gt;\&quot;), bound from the URL path.
+     * @type {string}
+     * @memberof ComputeApiGetOrgGpu
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for listComputeReservations operation in ComputeApi.
+ * @export
+ * @interface ComputeApiListComputeReservationsRequest
+ */
+export interface ComputeApiListComputeReservationsRequest {
+    /**
+     * IncludeExpired includes released and expired reservations alongside active ones when true.
+     * @type {boolean}
+     * @memberof ComputeApiListComputeReservations
+     */
+    readonly includeExpired?: boolean
+
+    /**
+     * Target narrows results and availability to one device id.
+     * @type {string}
+     * @memberof ComputeApiListComputeReservations
+     */
+    readonly target?: string
+}
+
+/**
  * Request parameters for listFleetJobs operation in ComputeApi.
  * @export
  * @interface ComputeApiListFleetJobsRequest
  */
 export interface ComputeApiListFleetJobsRequest {
     /**
-     * GPU selects one node\&#39;s lane: jobs TARGETED at it (gpu:&lt;node&gt;) or CLAIMED by it. The literal \&quot;shared\&quot; selects the any-GPU lane — no target, no claimant. Matched case-insensitively.
+     * GPU selects one machine\&#39;s lane: jobs TARGETED at it (gpu:&lt;device id&gt;) or CLAIMED by it. The literal \&quot;shared\&quot; selects the any-GPU lane — no target, no claimant. Matched case-insensitively.
      * @type {string}
      * @memberof ComputeApiListFleetJobs
      */
@@ -2308,6 +6437,27 @@ export interface ComputeApiListFleetJobsRequest {
      * @memberof ComputeApiListFleetJobs
      */
     readonly status?: string
+}
+
+/**
+ * Request parameters for listFleetReservations operation in ComputeApi.
+ * @export
+ * @interface ComputeApiListFleetReservationsRequest
+ */
+export interface ComputeApiListFleetReservationsRequest {
+    /**
+     * IncludeExpired includes released and expired reservations alongside active ones when true.
+     * @type {boolean}
+     * @memberof ComputeApiListFleetReservations
+     */
+    readonly includeExpired?: boolean
+
+    /**
+     * Target narrows results and availability to one device id.
+     * @type {string}
+     * @memberof ComputeApiListFleetReservations
+     */
+    readonly target?: string
 }
 
 /**
@@ -2339,6 +6489,62 @@ export interface ComputeApiListFleetSamplesRequest {
 }
 
 /**
+ * Request parameters for listGpuQueue operation in ComputeApi.
+ * @export
+ * @interface ComputeApiListGpuQueueRequest
+ */
+export interface ComputeApiListGpuQueueRequest {
+    /**
+     * GPU selects one GPU or device\&#39;s lane: \&quot;&lt;device_id&gt;:&lt;index&gt;\&quot;, \&quot;&lt;device_id&gt;\&quot;, \&quot;gpu:&lt;device_id&gt;\&quot;, or \&quot;shared\&quot; for the any-GPU lane.
+     * @type {string}
+     * @memberof ComputeApiListGpuQueue
+     */
+    readonly gpu?: string
+
+    /**
+     * DeviceID selects jobs targeted at or claimed by one device id (\&quot;dev_...\&quot;).
+     * @type {string}
+     * @memberof ComputeApiListGpuQueue
+     */
+    readonly deviceId?: string
+
+    /**
+     * Status selects one lifecycle state: queued, running, stalled, completed, failed, or canceled.
+     * @type {string}
+     * @memberof ComputeApiListGpuQueue
+     */
+    readonly status?: string
+
+    /**
+     * ZooFamily selects jobs belonging to one canonical Zoo family (e.g. \&quot;zen6\&quot;, \&quot;zen7\&quot;, \&quot;kai\&quot;, \&quot;satori\&quot;).
+     * @type {string}
+     * @memberof ComputeApiListGpuQueue
+     */
+    readonly zooFamily?: string
+
+    /**
+     * StudyID selects jobs linked to one Hanzo Research study identifier.
+     * @type {string}
+     * @memberof ComputeApiListGpuQueue
+     */
+    readonly studyId?: string
+
+    /**
+     * ExperimentID selects jobs linked to one Hanzo Research experiment identifier.
+     * @type {string}
+     * @memberof ComputeApiListGpuQueue
+     */
+    readonly experimentId?: string
+
+    /**
+     * LineageID selects jobs linked to one Zoo model lineage or specimen ancestry identifier.
+     * @type {string}
+     * @memberof ComputeApiListGpuQueue
+     */
+    readonly lineageId?: string
+}
+
+/**
  * Request parameters for listMachines operation in ComputeApi.
  * @export
  * @interface ComputeApiListMachinesRequest
@@ -2350,6 +6556,125 @@ export interface ComputeApiListMachinesRequest {
      * @memberof ComputeApiListMachines
      */
     readonly kind?: string
+}
+
+/**
+ * Request parameters for listOrgGpus operation in ComputeApi.
+ * @export
+ * @interface ComputeApiListOrgGpusRequest
+ */
+export interface ComputeApiListOrgGpusRequest {
+    /**
+     * DeviceID narrows results to GPUs hosted on one device (matched against device_id).
+     * @type {string}
+     * @memberof ComputeApiListOrgGpus
+     */
+    readonly deviceId?: string
+
+    /**
+     * Backend narrows results to one compute runtime backend (\&quot;cuda\&quot;, \&quot;rocm\&quot;, \&quot;metal\&quot;, or \&quot;vulkan\&quot;).
+     * @type {string}
+     * @memberof ComputeApiListOrgGpus
+     */
+    readonly backend?: string
+
+    /**
+     * Idle, when true, returns only online GPUs that are currently idle (no active job, not busy).
+     * @type {boolean}
+     * @memberof ComputeApiListOrgGpus
+     */
+    readonly idle?: boolean
+
+    /**
+     * MinMemoryGB returns only GPUs with at least this many GiB of reported memory.
+     * @type {number}
+     * @memberof ComputeApiListOrgGpus
+     */
+    readonly minMemoryGb?: number
+}
+
+/**
+ * Request parameters for patchDevicesAccountsByIdShare operation in ComputeApi.
+ * @export
+ * @interface ComputeApiPatchDevicesAccountsByIdShareRequest
+ */
+export interface ComputeApiPatchDevicesAccountsByIdShareRequest {
+    /**
+     * ID is the account identifier, from the path.
+     * @type {string}
+     * @memberof ComputeApiPatchDevicesAccountsByIdShare
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {ComputeAccountShare}
+     * @memberof ComputeApiPatchDevicesAccountsByIdShare
+     */
+    readonly computeAccountShare: ComputeAccountShare
+}
+
+/**
+ * Request parameters for patchDevicesByIdJobs operation in ComputeApi.
+ * @export
+ * @interface ComputeApiPatchDevicesByIdJobsRequest
+ */
+export interface ComputeApiPatchDevicesByIdJobsRequest {
+    /**
+     * ID is the device identifier, from the path.
+     * @type {string}
+     * @memberof ComputeApiPatchDevicesByIdJobs
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {ComputeDeviceJobs}
+     * @memberof ComputeApiPatchDevicesByIdJobs
+     */
+    readonly computeDeviceJobs: ComputeDeviceJobs
+}
+
+/**
+ * Request parameters for patchDevicesByIdShare operation in ComputeApi.
+ * @export
+ * @interface ComputeApiPatchDevicesByIdShareRequest
+ */
+export interface ComputeApiPatchDevicesByIdShareRequest {
+    /**
+     * ID is the device identifier, from the path.
+     * @type {string}
+     * @memberof ComputeApiPatchDevicesByIdShare
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {ComputeDeviceShare}
+     * @memberof ComputeApiPatchDevicesByIdShare
+     */
+    readonly computeDeviceShare: ComputeDeviceShare
+}
+
+/**
+ * Request parameters for patchLinkByIdShare operation in ComputeApi.
+ * @export
+ * @interface ComputeApiPatchLinkByIdShareRequest
+ */
+export interface ComputeApiPatchLinkByIdShareRequest {
+    /**
+     * ID is the link to update, from the path. Scoped to the caller, so another user\&#39;s or org\&#39;s id is a 404.
+     * @type {string}
+     * @memberof ComputeApiPatchLinkByIdShare
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {ComputeShareLinkReq}
+     * @memberof ComputeApiPatchLinkByIdShare
+     */
+    readonly computeShareLinkReq: ComputeShareLinkReq
 }
 
 /**
@@ -2374,6 +6699,223 @@ export interface ComputeApiPostComputeMachinesByIdByActionRequest {
 }
 
 /**
+ * Request parameters for postDevices operation in ComputeApi.
+ * @export
+ * @interface ComputeApiPostDevicesRequest
+ */
+export interface ComputeApiPostDevicesRequest {
+    /**
+     * 
+     * @type {ComputeDeviceLink}
+     * @memberof ComputeApiPostDevices
+     */
+    readonly computeDeviceLink: ComputeDeviceLink
+}
+
+/**
+ * Request parameters for postDevicesAccounts operation in ComputeApi.
+ * @export
+ * @interface ComputeApiPostDevicesAccountsRequest
+ */
+export interface ComputeApiPostDevicesAccountsRequest {
+    /**
+     * 
+     * @type {ComputeAccountNew}
+     * @memberof ComputeApiPostDevicesAccounts
+     */
+    readonly computeAccountNew: ComputeAccountNew
+}
+
+/**
+ * Request parameters for postDevicesByIdDispatch operation in ComputeApi.
+ * @export
+ * @interface ComputeApiPostDevicesByIdDispatchRequest
+ */
+export interface ComputeApiPostDevicesByIdDispatchRequest {
+    /**
+     * ID is the source, from the path.
+     * @type {string}
+     * @memberof ComputeApiPostDevicesByIdDispatch
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {ComputeSourceDispatch}
+     * @memberof ComputeApiPostDevicesByIdDispatch
+     */
+    readonly computeSourceDispatch: ComputeSourceDispatch
+}
+
+/**
+ * Request parameters for postDevicesByIdHeartbeat operation in ComputeApi.
+ * @export
+ * @interface ComputeApiPostDevicesByIdHeartbeatRequest
+ */
+export interface ComputeApiPostDevicesByIdHeartbeatRequest {
+    /**
+     * ID is the device, from the path.
+     * @type {string}
+     * @memberof ComputeApiPostDevicesByIdHeartbeat
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {ComputeSourceBeat}
+     * @memberof ComputeApiPostDevicesByIdHeartbeat
+     */
+    readonly computeSourceBeat: ComputeSourceBeat
+}
+
+/**
+ * Request parameters for postDevicesByIdUsage operation in ComputeApi.
+ * @export
+ * @interface ComputeApiPostDevicesByIdUsageRequest
+ */
+export interface ComputeApiPostDevicesByIdUsageRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ComputeApiPostDevicesByIdUsage
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for postDevicesRevoke operation in ComputeApi.
+ * @export
+ * @interface ComputeApiPostDevicesRevokeRequest
+ */
+export interface ComputeApiPostDevicesRevokeRequest {
+    /**
+     * 
+     * @type {ComputeFleetRevoke}
+     * @memberof ComputeApiPostDevicesRevoke
+     */
+    readonly computeFleetRevoke: ComputeFleetRevoke
+}
+
+/**
+ * Request parameters for postLink operation in ComputeApi.
+ * @export
+ * @interface ComputeApiPostLinkRequest
+ */
+export interface ComputeApiPostLinkRequest {
+    /**
+     * 
+     * @type {ComputeEnrollReq}
+     * @memberof ComputeApiPostLink
+     */
+    readonly computeEnrollReq: ComputeEnrollReq
+}
+
+/**
+ * Request parameters for postLinkDevicesByMachineRevoke operation in ComputeApi.
+ * @export
+ * @interface ComputeApiPostLinkDevicesByMachineRevokeRequest
+ */
+export interface ComputeApiPostLinkDevicesByMachineRevokeRequest {
+    /**
+     * Machine is the machine to act on, from the path. It is scoped to the caller, so a machine with none of the caller\&#39;s accounts is a 404.
+     * @type {string}
+     * @memberof ComputeApiPostLinkDevicesByMachineRevoke
+     */
+    readonly machine: string
+}
+
+/**
+ * Request parameters for postLinkUsage operation in ComputeApi.
+ * @export
+ * @interface ComputeApiPostLinkUsageRequest
+ */
+export interface ComputeApiPostLinkUsageRequest {
+    /**
+     * 
+     * @type {ComputeIngestReq}
+     * @memberof ComputeApiPostLinkUsage
+     */
+    readonly computeIngestReq: ComputeIngestReq
+}
+
+/**
+ * Request parameters for postNodeByIdCall operation in ComputeApi.
+ * @export
+ * @interface ComputeApiPostNodeByIdCallRequest
+ */
+export interface ComputeApiPostNodeByIdCallRequest {
+    /**
+     * ID is the connected node\&#39;s identifier within the caller\&#39;s org (from GET /v1/node).
+     * @type {string}
+     * @memberof ComputeApiPostNodeByIdCall
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {ComputeCallNodeIn}
+     * @memberof ComputeApiPostNodeByIdCall
+     */
+    readonly computeCallNodeIn: ComputeCallNodeIn
+}
+
+/**
+ * Request parameters for postNodeByIdInvoke operation in ComputeApi.
+ * @export
+ * @interface ComputeApiPostNodeByIdInvokeRequest
+ */
+export interface ComputeApiPostNodeByIdInvokeRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ComputeApiPostNodeByIdInvoke
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for postNodeSiAtHomeBind operation in ComputeApi.
+ * @export
+ * @interface ComputeApiPostNodeSiAtHomeBindRequest
+ */
+export interface ComputeApiPostNodeSiAtHomeBindRequest {
+    /**
+     * 
+     * @type {ComputeSiAtHomeBindIn}
+     * @memberof ComputeApiPostNodeSiAtHomeBind
+     */
+    readonly computeSiAtHomeBindIn: ComputeSiAtHomeBindIn
+}
+
+/**
+ * Request parameters for postNodeSiAtHomeEvoCommit operation in ComputeApi.
+ * @export
+ * @interface ComputeApiPostNodeSiAtHomeEvoCommitRequest
+ */
+export interface ComputeApiPostNodeSiAtHomeEvoCommitRequest {
+    /**
+     * 
+     * @type {ComputeSiAtHomeEvoCommitIn}
+     * @memberof ComputeApiPostNodeSiAtHomeEvoCommit
+     */
+    readonly computeSiAtHomeEvoCommitIn: ComputeSiAtHomeEvoCommitIn
+}
+
+/**
+ * Request parameters for postNodeSiAtHomeReceipts operation in ComputeApi.
+ * @export
+ * @interface ComputeApiPostNodeSiAtHomeReceiptsRequest
+ */
+export interface ComputeApiPostNodeSiAtHomeReceiptsRequest {
+    /**
+     * 
+     * @type {ComputeSiAtHomeReceiptIn}
+     * @memberof ComputeApiPostNodeSiAtHomeReceipts
+     */
+    readonly computeSiAtHomeReceiptIn: ComputeSiAtHomeReceiptIn
+}
+
+/**
  * Request parameters for recordFleetSample operation in ComputeApi.
  * @export
  * @interface ComputeApiRecordFleetSampleRequest
@@ -2385,6 +6927,41 @@ export interface ComputeApiRecordFleetSampleRequest {
      * @memberof ComputeApiRecordFleetSample
      */
     readonly computeSampleIngest: ComputeSampleIngest
+}
+
+/**
+ * Request parameters for runGpu operation in ComputeApi.
+ * @export
+ * @interface ComputeApiRunGpuRequest
+ */
+export interface ComputeApiRunGpuRequest {
+    /**
+     * 
+     * @type {ComputeGpuRunReq}
+     * @memberof ComputeApiRunGpu
+     */
+    readonly computeGpuRunReq: ComputeGpuRunReq
+}
+
+/**
+ * Request parameters for runGpuById operation in ComputeApi.
+ * @export
+ * @interface ComputeApiRunGpuByIdRequest
+ */
+export interface ComputeApiRunGpuByIdRequest {
+    /**
+     * ID is the target GPU identifier (\&quot;&lt;device_id&gt;:&lt;index&gt;\&quot;) or device identifier (\&quot;&lt;device_id&gt;\&quot;), bound from the URL path.
+     * @type {string}
+     * @memberof ComputeApiRunGpuById
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {ComputeGpuRunByIDReq}
+     * @memberof ComputeApiRunGpuById
+     */
+    readonly computeGpuRunByIDReq: ComputeGpuRunByIDReq
 }
 
 /**
@@ -2444,6 +7021,20 @@ export interface ComputeApiUnbindMachineAgentRequest {
 }
 
 /**
+ * Request parameters for upsertComputeProvider operation in ComputeApi.
+ * @export
+ * @interface ComputeApiUpsertComputeProviderRequest
+ */
+export interface ComputeApiUpsertComputeProviderRequest {
+    /**
+     * 
+     * @type {ComputeProviderUpsertReq}
+     * @memberof ComputeApiUpsertComputeProvider
+     */
+    readonly computeProviderUpsertReq: ComputeProviderUpsertReq
+}
+
+/**
  * ComputeApi - object-oriented interface
  * @export
  * @class ComputeApi
@@ -2475,8 +7066,8 @@ export class ComputeApi extends BaseAPI {
     }
 
     /**
-     * Cancels a queued or running render in the caller\'s org. The engine cancel is org-scoped, so a tenant can only ever cancel its OWN job: a job in another tenant\'s shard is 404, exactly like one that never existed. An already-finished job is 409.
-     * @summary Cancels a queued or running render in the caller\'s org.
+     * Cancels a queued or running job in the caller\'s org, through the workflow app, which lets a caller cancel what they sent, what is on a machine they own, and, for an org admin, anything on the org\'s queues. A job that is another person\'s is 404, exactly like one in another tenant\'s shard or one that never existed. An already-finished job is 409.
+     * @summary Cancels a queued or running job in the caller\'s org, through the workflow app, which lets a caller cancel what they sent, what is on a machine they own, and, for an org admin, anything on the org\'s queues.
      * @param {ComputeApiCancelFleetJobRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2484,6 +7075,42 @@ export class ComputeApi extends BaseAPI {
      */
     public cancelFleetJob(requestParameters: ComputeApiCancelFleetJobRequest, options?: RawAxiosRequestConfig) {
         return ComputeApiFp(this.configuration).cancelFleetJob(requestParameters.id, requestParameters.computeJobCancel, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Cancels a queued or running job on the caller org\'s GPU queue, checking canonical \"gpu\" first and falling back to legacy \"gpu-jobs\" on 404.
+     * @summary Cancels a queued or running job on the caller org\'s GPU queue, checking canonical \"gpu\" first and falling back to legacy \"gpu-jobs\" on 404.
+     * @param {ComputeApiCancelGpuQueueJobRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public cancelGpuQueueJob(requestParameters: ComputeApiCancelGpuQueueJobRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).cancelGpuQueueJob(requestParameters.id, requestParameters.computeJobCancel, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Atomically acquires a timeboxed reservation across 1 to 16 fleet machines in the caller\'s org, each named by its device id. The caller must own each machine, or be an admin of the org for a machine of the org\'s fleet; a machine of another person is refused 403 and an id the org does not hold 400.  Targets are sorted canonically before lock acquisition inside a single serialized transaction, so contending multi-node requests (the same ids in either order) never deadlock: one receives 201 Created and the other receives 409 Conflict carrying blocking_reservation_ids, conflicting_targets, earliest_available_at, and retry_after_seconds. Expired leases auto-evict on access.
+     * @summary Atomically acquires a timeboxed reservation across 1 to 16 fleet machines in the caller\'s org, each named by its device id.
+     * @param {ComputeApiCreateComputeReservationRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public createComputeReservation(requestParameters: ComputeApiCreateComputeReservationRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).createComputeReservation(requestParameters.computeCreateReservationIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Atomically acquires a timeboxed reservation across 1 to 16 fleet machines in the caller\'s org, each named by its device id. The caller must own each machine, or be an admin of the org for a machine of the org\'s fleet; a machine of another person is refused 403 and an id the org does not hold 400.  Targets are sorted canonically before lock acquisition inside a single serialized transaction, so contending multi-node requests (the same ids in either order) never deadlock: one receives 201 Created and the other receives 409 Conflict carrying blocking_reservation_ids, conflicting_targets, earliest_available_at, and retry_after_seconds. Expired leases auto-evict on access.
+     * @summary Atomically acquires a timeboxed reservation across 1 to 16 fleet machines in the caller\'s org, each named by its device id.
+     * @param {ComputeApiCreateFleetReservationRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public createFleetReservation(requestParameters: ComputeApiCreateFleetReservationRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).createFleetReservation(requestParameters.computeCreateReservationIn, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2511,6 +7138,90 @@ export class ComputeApi extends BaseAPI {
     }
 
     /**
+     * Removes a BYOC cloud provider from the caller\'s org in Cloud\'s native Postgres compute store. Admin-gated. Answers 204.
+     * @summary Removes a BYOC cloud provider from the caller\'s org in Cloud\'s native Postgres compute store.
+     * @param {ComputeApiDeleteComputeProviderRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public deleteComputeProvider(requestParameters: ComputeApiDeleteComputeProviderRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).deleteComputeProvider(requestParameters.name, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Immediately releases an active fleet machine reservation.  Only the authenticated holder who acquired the reservation or a platform SuperAdmin may release it; other callers receive 403 Forbidden. Releasing an already-released or expired reservation is idempotent.
+     * @summary Immediately releases an active fleet machine reservation.
+     * @param {ComputeApiDeleteComputeReservationRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public deleteComputeReservation(requestParameters: ComputeApiDeleteComputeReservationRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).deleteComputeReservation(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Removes one of the signed-in person\'s own provider keys. KMS is asked to delete the secret first and the row goes only after it has; if KMS cannot, the answer is 502 and the account stays. Another person\'s id is 404. A login cannot be deleted here: it goes when the person logs out on its source.
+     * @summary Removes one of the signed-in person\'s own provider keys.
+     * @param {ComputeApiDeleteDevicesAccountsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public deleteDevicesAccountsById(requestParameters: ComputeApiDeleteDevicesAccountsByIdRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).deleteDevicesAccountsById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Unlinks one of the caller\'s own devices, or, for an org admin acting in their own org, one of the org\'s fleet devices, and drops its active routing state so nothing dispatches to it. A revoked key cannot link again. An application token is refused: every seat of a fleet holds the same one.
+     * @summary Unlinks one of the caller\'s own devices, or, for an org admin acting in their own org, one of the org\'s fleet devices, and drops its active routing state so nothing dispatches to it.
+     * @param {ComputeApiDeleteDevicesByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public deleteDevicesById(requestParameters: ComputeApiDeleteDevicesByIdRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).deleteDevicesById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Ends a run\'s hold on a login instance, so the next run can start before the lease lapses. Only the person who holds the lease can release it; any other lease or source is 404.
+     * @summary Ends a run\'s hold on a login instance, so the next run can start before the lease lapses.
+     * @param {ComputeApiDeleteDevicesByIdDispatchByLeaseRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public deleteDevicesByIdDispatchByLease(requestParameters: ComputeApiDeleteDevicesByIdDispatchByLeaseRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).deleteDevicesByIdDispatchByLease(requestParameters.id, requestParameters.lease, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Immediately releases an active fleet machine reservation.  Only the authenticated holder who acquired the reservation or a platform SuperAdmin may release it; other callers receive 403 Forbidden. Releasing an already-released or expired reservation is idempotent.
+     * @summary Immediately releases an active fleet machine reservation.
+     * @param {ComputeApiDeleteFleetReservationRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public deleteFleetReservation(requestParameters: ComputeApiDeleteFleetReservationRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).deleteFleetReservation(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Cancels a queued or running job on the caller org\'s GPU queue, checking canonical \"gpu\" first and falling back to legacy \"gpu-jobs\" on 404.
+     * @summary Cancels a queued or running job on the caller org\'s GPU queue, checking canonical \"gpu\" first and falling back to legacy \"gpu-jobs\" on 404.
+     * @param {ComputeApiDeleteGpuQueueJobRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public deleteGpuQueueJob(requestParameters: ComputeApiDeleteGpuQueueJobRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).deleteGpuQueueJob(requestParameters.id, requestParameters.run, requestParameters.reason, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Destroys a DOKS cluster by id and answers 204. ADMIN-GATED, like create. Visor scopes the delete to the org (refuses a foreign id), so this can only ever remove the caller org\'s own cluster.
      * @summary Destroys a DOKS cluster by id and answers 204.
      * @param {ComputeApiDeleteKubernetesClusterRequest} requestParameters Request parameters.
@@ -2520,6 +7231,18 @@ export class ComputeApi extends BaseAPI {
      */
     public deleteKubernetesCluster(requestParameters: ComputeApiDeleteKubernetesClusterRequest, options?: RawAxiosRequestConfig) {
         return ComputeApiFp(this.configuration).deleteKubernetesCluster(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Logs out one account and stops the sessions it was running.  It revokes a single linked account and stops the agent sessions that ran under it, answering with the revoked row and how many sessions stopped. The link is RETAINED with a revoked status rather than deleted, so its usage history and the audit trail survive the log-out — which also means a revoked account still appears in the list, and is excluded from the route plan rather than absent from it. The session stop is narrowed to the revoking user\'s own sessions on that device, provider and account, and a stop that fails does not fail the revoke: the revoked row is the durable truth. An id that does not exist, or belongs to another user or org, is the same 404.
+     * @summary Logs out one account and stops the sessions it was running.
+     * @param {ComputeApiDeleteLinkByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public deleteLinkById(requestParameters: ComputeApiDeleteLinkByIdRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).deleteLinkById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2581,8 +7304,68 @@ export class ComputeApi extends BaseAPI {
     }
 
     /**
-     * Returns one job from the caller org\'s `gpu-jobs` queue by id, including its normalized status, claiming worker, `failureCause` when failed, and `result` JSON once completed — the poll companion to `submitFleetJob`.
-     * @summary Returns one job from the caller org\'s `gpu-jobs` queue by id, including its normalized status, claiming worker, `failureCause` when failed, and `result` JSON once completed — the poll companion to `submitFleetJob`.
+     * Returns the caller\'s active linked devices, newest heartbeat first. For a person, `scope=team` or `scope=all` also includes non-revoked devices in the same org whose `share_scope` is `team` or `org`, and the org\'s fleet devices (filtering out unshared providers). An application lists only the devices it linked. Does not include cloud compute VMs or provider API keys.
+     * @summary Returns the caller\'s active linked devices, newest heartbeat first.
+     * @param {ComputeApiGetDevicesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public getDevices(requestParameters: ComputeApiGetDevicesRequest = {}, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).getDevices(requestParameters.kind, requestParameters.state, requestParameters.scope, requestParameters.executionClass, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns provider accounts with the route class each may run under: keys sealed into KMS, and logins/local AI engines reported by linked sources. With `scope=team` or `scope=all`, it also includes same-org accounts explicitly shared with the team/org (`owned: false`), never returning any secret values.
+     * @summary Returns provider accounts with the route class each may run under: keys sealed into KMS, and logins/local AI engines reported by linked sources.
+     * @param {ComputeApiGetDevicesAccountsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public getDevicesAccounts(requestParameters: ComputeApiGetDevicesAccountsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).getDevicesAccounts(requestParameters.scope, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one of the caller\'s own linked devices (including a revoked one whose state reads `revoked`). A person may also read an active same-org device its owner shared with the team/org, and an active fleet device of the org. Another person\'s private or revoked device and an unknown id answer the same 404.
+     * @summary Returns one of the caller\'s own linked devices (including a revoked one whose state reads `revoked`).
+     * @param {ComputeApiGetDevicesByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public getDevicesById(requestParameters: ComputeApiGetDevicesByIdRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).getDevicesById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Upgrades GET /v1/devices/:id/zap to a binary WebSocket carrying ZAP RPC envelopes.
+     * @summary Upgrades GET /v1/devices/:id/zap to a binary WebSocket carrying ZAP RPC envelopes.
+     * @param {ComputeApiGetDevicesByIdZapRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public getDevicesByIdZap(requestParameters: ComputeApiGetDevicesByIdZapRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).getDevicesByIdZap(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Totals the signed-in person\'s own reported usage by source, provider, model, day or user between two days, with their latest snapshot per source and provider. An org admin asking by=user gets every person\'s totals in the org (key is the person\'s subject) and nothing else of theirs: no source, snapshot, plan or label of another person is readable, and a SuperAdmin has no extra read. For anyone else by=user is their own single row.
+     * @summary Totals the signed-in person\'s own reported usage by source, provider, model, day or user between two days, with their latest snapshot per source and provider.
+     * @param {ComputeApiGetDevicesUsageRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public getDevicesUsage(requestParameters: ComputeApiGetDevicesUsageRequest = {}, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).getDevicesUsage(requestParameters.by, requestParameters.from, requestParameters.to, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one job from the caller org\'s GPU queue by id, including its normalized status, claiming worker, `failureCause` when failed, and `result` JSON once completed — the poll companion to `submitFleetJob`.
+     * @summary Returns one job from the caller org\'s GPU queue by id, including its normalized status, claiming worker, `failureCause` when failed, and `result` JSON once completed — the poll companion to `submitFleetJob`.
      * @param {ComputeApiGetFleetJobRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2590,6 +7373,18 @@ export class ComputeApi extends BaseAPI {
      */
     public getFleetJob(requestParameters: ComputeApiGetFleetJobRequest, options?: RawAxiosRequestConfig) {
         return ComputeApiFp(this.configuration).getFleetJob(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one job from the caller org\'s GPU queue by id, checking canonical \"gpu\" first and falling back to legacy \"gpu-jobs\" during rolling upgrades.
+     * @summary Returns one job from the caller org\'s GPU queue by id, checking canonical \"gpu\" first and falling back to legacy \"gpu-jobs\" during rolling upgrades.
+     * @param {ComputeApiGetGpuQueueJobRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public getGpuQueueJob(requestParameters: ComputeApiGetGpuQueueJobRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).getGpuQueueJob(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2602,6 +7397,88 @@ export class ComputeApi extends BaseAPI {
      */
     public getKubernetesCluster(requestParameters: ComputeApiGetKubernetesClusterRequest, options?: RawAxiosRequestConfig) {
         return ComputeApiFp(this.configuration).getKubernetesCluster(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists your linked accounts and the devices they sit on.  It answers the caller\'s own links plus a devices projection of the same rows folded per machine — the cross-machine \"AI Providers / Accounts\" view. With `scope=team` or `scope=all`, it also includes active (`status=\'linked\'`) links in the same org whose `share_scope` is `team` or `org`, marking `owned: false` on teammates\' links. Private links of teammates and links from other orgs are never returned. Revoked own links are INCLUDED rather than dropped, because a logged-out account keeps its usage history and audit trail. Scoped to the caller: a validated principal and a non-empty org, else 403.
+     * @summary Lists your linked accounts and the devices they sit on.
+     * @param {ComputeApiGetLinkRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public getLink(requestParameters: ComputeApiGetLinkRequest = {}, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).getLink(requestParameters.scope, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reads one linked account.  It answers a single link — its device, provider, account, plan, how it bills, its status and its latest usage snapshot. An id that does not exist, or belongs to another user or org, is the same 404: the scope is a bound predicate on the read, so a wrong id and a foreign id are indistinguishable and neither confirms the other\'s existence. The static paths on this collection — route, usage, devices — register before this one and win first-match, so a link whose id collided with one of those words could not be addressed here.
+     * @summary Reads one linked account.
+     * @param {ComputeApiGetLinkByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public getLinkById(requestParameters: ComputeApiGetLinkByIdRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).getLinkById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Shows one machine: its accounts, usage and live sessions.  It answers one device — its host and OS labels, every account the caller has signed in on that machine with its latest usage, and how many agent sessions the caller currently has running on it. The device labels come from the most-recently-seen account, since a device is a projection of its links rather than a row of its own. A machine with none of the caller\'s accounts is 404, which is also the answer when the machine belongs to someone else — the scope makes the two indistinguishable, deliberately. The session count reports 0 where the agent plane is not mounted rather than failing the read.
+     * @summary Shows one machine: its accounts, usage and live sessions.
+     * @param {ComputeApiGetLinkDevicesByMachineRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public getLinkDevicesByMachine(requestParameters: ComputeApiGetLinkDevicesByMachineRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).getLinkDevicesByMachine(requestParameters.machine, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Gets the failover order across your linked accounts.  It answers an ordered redundancy plan over the caller\'s LINKED (not revoked) accounts: each candidate with its remaining rate-limit headroom, whether it is routable right now, how it BILLS (plan or commerce), and a reason when it is not — plus the primary to try first. It is what lets a router fail over from one subscription to another and fall back to the metered API as the always-available backstop, knowing the cost consequence before it dials.  It is POLICY, not execution: the plan is computed purely from the usage snapshots already in the registry, never by probing a provider, so it is a total function of the links and costs nothing to ask for. Actually dialing, detecting a live 429 and advancing to the next candidate belongs to the caller. A link with no snapshot counts as full headroom.
+     * @summary Gets the failover order across your linked accounts.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public getLinkRoute(options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).getLinkRoute(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Shows one provider account\'s own usage dashboard.  It answers the time series for a SINGLE provider account — the windows in range plus the currently-open ones — as that provider\'s own meter reported it: \"my plan is 47% through its 6h window, resets at 14:20\". current is the newest instance of each lane (the headline); windows is the history behind it, both computed from ONE deduped read. provider is required; an unknown window class or range is 400, never a quiet fallback to a different one. When no series is available the response is a 200 with available:false and empty lists — an honest \"we have no data\", which is a different claim from zero usage.
+     * @summary Shows one provider account\'s own usage dashboard.
+     * @param {ComputeApiGetLinkUsageRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public getLinkUsage(requestParameters: ComputeApiGetLinkUsageRequest = {}, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).getLinkUsage(requestParameters.provider, requestParameters.account, requestParameters.window, requestParameters.range, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Breaks down what the gateway routed through each of your accounts.  It answers one row per linked account the GATEWAY actually routed through, plus their total — requests, prompt and completion tokens, and cost. This is the routed ledger, the read twin of the counter the router writes, and it is distinct from both of its neighbours: not the device collector\'s plan snapshots, and not the org money ledger. The source and scope fields on the response say so on every payload. The same shape answers in the billing namespace, from one shaping function, so the two mounts cannot drift.
+     * @summary Breaks down what the gateway routed through each of your accounts.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public getLinkUsageAccounts(options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).getLinkUsageAccounts(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Shows plan consumption and Hanzo spend side by side.  It answers the global usage board over one window: the caller\'s own linked accounts, metered from each provider\'s own login, alongside their org\'s Hanzo-routed inference. These come from different ledgers and mean different things, so every row is LABELLED by source, by scope and by availability, and THE TWO ARE NEVER SUMMED — a plan\'s percentage is not money, and a provider\'s own spend is not a Hanzo charge. The rows sit side by side and say what they are.  One resolver fixes the window for both halves, so the two sets always cover the same period. range is one of 1h, 24h, 7d or 30d and defaults to 24h; anything else is 400 rather than a silent substitution. A ledger that cannot answer reports available:false instead of a zero that would read as \"no usage\".
+     * @summary Shows plan consumption and Hanzo spend side by side.
+     * @param {ComputeApiGetLinkUsageSummaryRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public getLinkUsageSummary(requestParameters: ComputeApiGetLinkUsageSummaryRequest = {}, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).getLinkUsageSummary(requestParameters.range, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2629,6 +7506,62 @@ export class ComputeApi extends BaseAPI {
     }
 
     /**
+     * Returns the caller org\'s currently connected bot nodes: what each one calls itself, the platform it runs on, its agent version, when its socket was established, and the capabilities and commands it reported.  Only this org\'s nodes are listed — the org is half of every key in the table it reads — and only nodes attached to THIS replica, because the list is of live sockets rather than of registrations. The capability and command lists are the node\'s own self-report: useful to show, never load-bearing, because what a node may actually be asked to do is decided at the socket against the deployment\'s allowlist.
+     * @summary Returns the caller org\'s currently connected bot nodes: what each one calls itself, the platform it runs on, its agent version, when its socket was established, and the capabilities and commands it reported.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public getNode(options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).getNode(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Upgrades to a WebSocket and keeps it for the life of the node. cloud writes a challenge frame immediately; the node answers with a connect frame naming the protocol range it speaks, the role `node`, its own node id, and the display name, platform, agent version, capabilities and commands it reports for itself. On acceptance the session is registered, the node appears in this org\'s node list, and invocations begin arriving as frames on the same connection.  The upgrade needs a validated principal and answers 401 without one. The org is the gateway\'s verdict — injected after IAM validation and after any client copy is stripped — and is never read from the request itself, because a caller that could name an org could attach a machine into someone else\'s tenant.  A request carrying an Origin header is refused outright. A node is a daemon and a browser has no business here; since no same-origin policy applies to WebSockets, a page could otherwise ride a signed-in viewer\'s session into registering a node. Removing the whole category is the gate, not an allowlist of brand domains. The handshake deadline is one fixed instant rather than a per-read timer, so a peer cannot hold a pre-handshake socket open indefinitely by sending frames this endpoint ignores.  Two things to get right. Everything the node declares about itself — capabilities, commands, platform — is a SELF-REPORT: it is useful to show and never load-bearing, because what the node may actually be asked to run is decided at this socket against the deployment\'s allowlist. And a node can only ever answer calls placed on its own connection: correlation ids are minted under the connection id and checked against it, so naming another node\'s in-flight call resolves nothing.
+     * @summary The socket a bot node dials and holds open to become invokable.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public getNodeConnect(options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).getNodeConnect(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the canonical HIP-0310 §6.1 hanzo-open-ai-market-rates/v1 7-resource reference rate schedule used by SI @ Home nodes and PoUI verifiers. Safe for anonymous read.
+     * @summary Returns the canonical HIP-0310 §6.1 hanzo-open-ai-market-rates/v1 7-resource reference rate schedule used by SI @ Home nodes and PoUI verifiers.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public getNodeSiAtHomeMarketRates(options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).getNodeSiAtHomeMarketRates(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the HIP-0310 / ZIP-0095 SI @ Home & Uniform-Subspace Evo public relay status, canonical Hanzo Mainnet (chainID 36963) contract addresses, uniform-subspace invariants, and live aggregate counters. Safe for anonymous read.
+     * @summary Returns the HIP-0310 / ZIP-0095 SI @ Home & Uniform-Subspace Evo public relay status, canonical Hanzo Mainnet (chainID 36963) contract addresses, uniform-subspace invariants, and live aggregate counters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public getNodeSiAtHomeStatus(options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).getNodeSiAtHomeStatus(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns detailed status for one physical GPU in the caller\'s org, including its linked /v1/devices metadata, latest telemetry, active job, active exclusive reservation, and queue depth. Accepts \"<device_id>:<index>\" or bare \"<device_id>\" (resolving to index 0).
+     * @summary Returns detailed status for one physical GPU in the caller\'s org, including its linked /v1/devices metadata, latest telemetry, active job, active exclusive reservation, and queue depth.
+     * @param {ComputeApiGetOrgGpuRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public getOrgGpu(requestParameters: ComputeApiGetOrgGpuRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).getOrgGpu(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns the caller org\'s clusters from both sources: the managed clusters projected from Visor\'s node pools, and the BYO clusters attached to the caller\'s project. A Visor outage costs the managed half only — the BYO half still lists, because a page that 502s on an optional provider is worse than a page that shows what it can.
      * @summary Returns the caller org\'s clusters from both sources: the managed clusters projected from Visor\'s node pools, and the BYO clusters attached to the caller\'s project.
      * @param {*} [options] Override http request option.
@@ -2637,6 +7570,29 @@ export class ComputeApi extends BaseAPI {
      */
     public listClusters(options?: RawAxiosRequestConfig) {
         return ComputeApiFp(this.configuration).listClusters(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns every BYOC cloud provider registered under the caller\'s org in Cloud\'s native Postgres compute store. Secret material is never returned.
+     * @summary Returns every BYOC cloud provider registered under the caller\'s org in Cloud\'s native Postgres compute store.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public listComputeProviders(options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).listComputeProviders(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the caller org\'s active fleet machine reservations (or full history when include_expired=true) alongside computed per-target availability and next_free_at timestamps.
+     * @summary Returns the caller org\'s active fleet machine reservations (or full history when include_expired=true) alongside computed per-target availability and next_free_at timestamps.
+     * @param {ComputeApiListComputeReservationsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public listComputeReservations(requestParameters: ComputeApiListComputeReservationsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).listComputeReservations(requestParameters.includeExpired, requestParameters.target, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2651,8 +7607,8 @@ export class ComputeApi extends BaseAPI {
     }
 
     /**
-     * Returns the caller org\'s gpu-jobs render queue, each row tagged with the GPU it targets (empty = the shared any-GPU lane) and the node claiming it, optionally narrowed to one GPU\'s queue and/or one status.  A job whose worker died — STARTED with an elapsed lease and not yet reclaimed — reads \"stalled\", not \"running\". Fail-soft: an unavailable tasks engine yields an empty queue rather than an error.
-     * @summary Returns the caller org\'s gpu-jobs render queue, each row tagged with the GPU it targets (empty = the shared any-GPU lane) and the node claiming it, optionally narrowed to one GPU\'s queue and/or one status.
+     * Returns the caller org\'s GPU queue (canonical \"gpu\" + rolling-upgrade \"gpu-jobs\"), each row tagged with the GPU it targets (empty = the shared any-GPU lane) and the node claiming it, optionally narrowed to one GPU\'s queue and/or one status.  A job whose worker died — STARTED with an elapsed lease and not yet reclaimed — reads \"stalled\". An incomplete queue read returns 503.
+     * @summary Returns the caller org\'s GPU queue (canonical \"gpu\" + rolling-upgrade \"gpu-jobs\"), each row tagged with the GPU it targets (empty = the shared any-GPU lane) and the node claiming it, optionally narrowed to one GPU\'s queue and/or one status.
      * @param {ComputeApiListFleetJobsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2660,6 +7616,18 @@ export class ComputeApi extends BaseAPI {
      */
     public listFleetJobs(requestParameters: ComputeApiListFleetJobsRequest = {}, options?: RawAxiosRequestConfig) {
         return ComputeApiFp(this.configuration).listFleetJobs(requestParameters.gpu, requestParameters.status, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the caller org\'s active fleet machine reservations (or full history when include_expired=true) alongside computed per-target availability and next_free_at timestamps.
+     * @summary Returns the caller org\'s active fleet machine reservations (or full history when include_expired=true) alongside computed per-target availability and next_free_at timestamps.
+     * @param {ComputeApiListFleetReservationsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public listFleetReservations(requestParameters: ComputeApiListFleetReservationsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).listFleetReservations(requestParameters.includeExpired, requestParameters.target, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2694,6 +7662,18 @@ export class ComputeApi extends BaseAPI {
      */
     public listGpuAlerts(options?: RawAxiosRequestConfig) {
         return ComputeApiFp(this.configuration).listGpuAlerts(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the caller org\'s unified GPU queue across canonical \"gpu\" and legacy rolling-upgrade \"gpu-jobs\", filterable by ?gpu=, ?device_id=, and ?status=. Returns 503 if either namespace cannot be read in full.
+     * @summary Returns the caller org\'s unified GPU queue across canonical \"gpu\" and legacy rolling-upgrade \"gpu-jobs\", filterable by ?gpu=, ?device_id=, and ?status=.
+     * @param {ComputeApiListGpuQueueRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public listGpuQueue(requestParameters: ComputeApiListGpuQueueRequest = {}, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).listGpuQueue(requestParameters.gpu, requestParameters.deviceId, requestParameters.status, requestParameters.zooFamily, requestParameters.studyId, requestParameters.experimentId, requestParameters.lineageId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2753,6 +7733,66 @@ export class ComputeApi extends BaseAPI {
     }
 
     /**
+     * Returns the caller org\'s physical GPUs across all devices (linked /v1/devices nodes, dialed-in BYO workers, and Visor-provisioned cloud GPU machines), each as an independently addressable GPU object. Multi-GPU devices emit one entry per accelerator (index 0..N-1); legacy single-GPU devices synthesize index 0; CPU-only devices emit none.  Supports query filters ?device_id=, ?backend=, ?idle=true, and ?min_memory_gb=.
+     * @summary Returns the caller org\'s physical GPUs across all devices (linked /v1/devices nodes, dialed-in BYO workers, and Visor-provisioned cloud GPU machines), each as an independently addressable GPU object.
+     * @param {ComputeApiListOrgGpusRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public listOrgGpus(requestParameters: ComputeApiListOrgGpusRequest = {}, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).listOrgGpus(requestParameters.deviceId, requestParameters.backend, requestParameters.idle, requestParameters.minMemoryGb, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Updates the opt-in sharing scope (`private`, `devices`, `team`, or `org`) of one of the signed-in person\'s own KMS-sealed API key accounts. Strictly owner-only: another person\'s account answers 404. Never exposes key values. Audited.
+     * @summary Updates the opt-in sharing scope (`private`, `devices`, `team`, or `org`) of one of the signed-in person\'s own KMS-sealed API key accounts.
+     * @param {ComputeApiPatchDevicesAccountsByIdShareRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public patchDevicesAccountsByIdShare(requestParameters: ComputeApiPatchDevicesAccountsByIdShareRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).patchDevicesAccountsByIdShare(requestParameters.id, requestParameters.computeAccountShare, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Turns on or off teammates\' jobs running on one of the signed-in person\'s own active devices. It is the one switch for that: a job a teammate sent runs on a person\'s machine only when its owner turned this on, and sharing a model or a scope does not. Off at link. Owner-only (another person\'s device answers 404), refused for the org\'s fleet, whose devices the org owns, and audited.
+     * @summary Turns on or off teammates\' jobs running on one of the signed-in person\'s own active devices.
+     * @param {ComputeApiPatchDevicesByIdJobsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public patchDevicesByIdJobs(requestParameters: ComputeApiPatchDevicesByIdJobsRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).patchDevicesByIdJobs(requestParameters.id, requestParameters.computeDeviceJobs, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Sets the opt-in sharing scope (`private`, `devices`, `team`, `org`, or `network`) of one of the signed-in person\'s own active devices. Strictly owner-only: another person\'s device answers 404. Setting `network` opts only the device\'s public compute capability into the sandboxed community pool and never exposes personal provider accounts or shell execution. Audited.
+     * @summary Sets the opt-in sharing scope (`private`, `devices`, `team`, `org`, or `network`) of one of the signed-in person\'s own active devices.
+     * @param {ComputeApiPatchDevicesByIdShareRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public patchDevicesByIdShare(requestParameters: ComputeApiPatchDevicesByIdShareRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).patchDevicesByIdShare(requestParameters.id, requestParameters.computeDeviceShare, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Updates the opt-in sharing scope (`private`, `team`, or `org`) of one of the caller\'s own linked accounts.  Strictly owner-only: another user\'s or another org\'s id answers 404 so cross-scope probes cannot confirm existence. Sharing is opt-in and defaults to `private`.
+     * @summary Updates the opt-in sharing scope (`private`, `team`, or `org`) of one of the caller\'s own linked accounts.
+     * @param {ComputeApiPatchLinkByIdShareRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public patchLinkByIdShare(requestParameters: ComputeApiPatchLinkByIdShareRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).patchLinkByIdShare(requestParameters.id, requestParameters.computeShareLinkReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Provisions a machine owned by the caller\'s org and answers 201 with the machine. Send `dryRun: true` to get a PRICE QUOTE instead: 200 with the upstream quote passed through verbatim, nothing launched and nothing spent. Two response shapes on one address is the rule to know, and it is why this is not a typed op.  Metering is not this plane\'s: the launch fronts the compute provider\'s resell endpoint, which owns the balance gate and the per-hour meter, and cloud only forwards the tenant. Ownership is the validated principal\'s org and is never read from the body, so a launch always lands in the caller\'s OWN tenant and the machine it creates is only ever visible to that tenant. Fails closed: a validated principal is required (401 without one) and `size` (or its `instanceType` alias) is required (400).
      * @summary Launch a metered machine for your org, or price one first with dryRun
      * @param {*} [options] Override http request option.
@@ -2776,6 +7816,185 @@ export class ComputeApi extends BaseAPI {
     }
 
     /**
+     * Links a device to the caller, or refreshes the device that already holds the same ed25519 device key and answers with its existing id. A person\'s token links a personal device (desktop, mobile, tablet, browser, cli, or node); the org\'s application identity links a fleet node the org owns, and links only kind `node`. Identity comes from the validated token, never the body. A person holds at most 25 active devices and links 10 new ones an hour; the org\'s fleet holds at most 1024 and links 128 an hour.
+     * @summary Links a device to the caller, or refreshes the device that already holds the same ed25519 device key and answers with its existing id.
+     * @param {ComputeApiPostDevicesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public postDevices(requestParameters: ComputeApiPostDevicesRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).postDevices(requestParameters.computeDeviceLink, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Seals a provider API key into KMS and records a reference to it. KMS keeps the value at kms://orgs/<org>/users/<person>/providers/<provider>/<id>; the row keeps that path, the label and a fingerprint, and nothing else. The value is in no response, log, trace or audit field, and not even the owner can read it back: the gateway resolves it at call time. Only `kind: \"key\"` is accepted, for a provider that takes a key.
+     * @summary Seals a provider API key into KMS and records a reference to it.
+     * @param {ComputeApiPostDevicesAccountsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public postDevicesAccounts(requestParameters: ComputeApiPostDevicesAccountsRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).postDevicesAccounts(requestParameters.computeAccountNew, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Looks up where a session may run on a linked device and takes the exclusive lease for it; it is the lookup the /v1/dev execution field calls, and frames then flow to the device, not through cloud. It grants when:   - the caller owns the device (desktop login with `desktop` class, or desktop/cli     `local_ai` engine with `local_ai` class), OR   - the caller is a validated member of the SAME org and the owner explicitly     shared the device and provider with the `team` or `org`.  Cross-org callers and non-owners targeting `private`, `devices`, or revoked devices answer 404 (fail-closed). Every grant and refusal is audited with both caller subject and device owner. A refusal carries `code`: revoked (410), class (403), no_endpoint, offline, not_ready, not_shared (409/403), busy (409).
+     * @summary Looks up where a session may run on a linked device and takes the exclusive lease for it; it is the lookup the /v1/dev execution field calls, and frames then flow to the device, not through cloud.
+     * @param {ComputeApiPostDevicesByIdDispatchRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public postDevicesByIdDispatch(requestParameters: ComputeApiPostDevicesByIdDispatchRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).postDevicesByIdDispatch(requestParameters.id, requestParameters.computeSourceDispatch, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Records that a device is alive and what its providers can do, and answers the interval and usage level. The beat document is signed by the device key, so a stolen token alone cannot impersonate it or rewrite what it reports: a bad or missing signature is 401. A revoked device is answered 410 and should stop beating; its key cannot link again. A device is online for 90 seconds after a beat; beats closer than 10 seconds are refused 429. A fleet device advertises no zap. Providers are state only and carry no token, email or key material.
+     * @summary Records that a device is alive and what its providers can do, and answers the interval and usage level.
+     * @param {ComputeApiPostDevicesByIdHeartbeatRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public postDevicesByIdHeartbeat(requestParameters: ComputeApiPostDevicesByIdHeartbeatRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).postDevicesByIdHeartbeat(requestParameters.id, requestParameters.computeSourceBeat, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * usage is the raw handler: the signature covers the exact body bytes and rides in a header, neither of which a typed op can see.
+     * @summary usage is the raw handler: the signature covers the exact body bytes and rides in a header, neither of which a typed op can see.
+     * @param {ComputeApiPostDevicesByIdUsageRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public postDevicesByIdUsage(requestParameters: ComputeApiPostDevicesByIdUsageRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).postDevicesByIdUsage(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Revokes up to 1024 of the org\'s fleet devices at once, for an org admin acting in their own org; anyone else is 403. Each revoked key cannot link again, and each revoke is audited. An id that names no fleet device of the org is answered in missing, never as another person\'s device.
+     * @summary Revokes up to 1024 of the org\'s fleet devices at once, for an org admin acting in their own org; anyone else is 403.
+     * @param {ComputeApiPostDevicesRevokeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public postDevicesRevoke(requestParameters: ComputeApiPostDevicesRevokeRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).postDevicesRevoke(requestParameters.computeFleetRevoke, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Registers a signed-in AI provider account on a machine.  It records that a developer has signed into one provider account on one machine — a Claude Max or ChatGPT Plus subscription, a Hanzo key, a raw provider key — and answers 201 with the stored link. Re-reporting the same (machine, provider, account) UPDATES that link rather than creating a second, so a collector may call this on every heartbeat. machine and provider are required (400 otherwise), as is a valid kind, and every field is length-bounded. Scoped to the caller: a validated principal and a non-empty org, else 403, so a caller writes only their OWN accounts within their own org.
+     * @summary Registers a signed-in AI provider account on a machine.
+     * @param {ComputeApiPostLinkRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public postLink(requestParameters: ComputeApiPostLinkRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).postLink(requestParameters.computeEnrollReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Logs out every account on one machine and stops its sessions.  It revokes every one of the caller\'s accounts on one machine and stops the agent sessions they were running, answering with how many of each. This is the \"I lost that laptop\" button. Revoked links are RETAINED, not deleted, so usage history and the audit trail survive a log-out — the rows come back in the response with their new status. The session stop reaches only the REVOKING user\'s own sessions, so a shared machine name can never be used to stop a co-tenant\'s work, and a stop that fails does not fail the revoke: the revoked row is the durable truth and the count then honestly reports fewer. A machine with nothing left to revoke is 404.
+     * @summary Logs out every account on one machine and stops its sessions.
+     * @param {ComputeApiPostLinkDevicesByMachineRevokeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public postLinkDevicesByMachineRevoke(requestParameters: ComputeApiPostLinkDevicesByMachineRevokeRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).postLinkDevicesByMachineRevoke(requestParameters.machine, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reports usage samples from the device collector.  It ingests a batch of usage samples and answers with how many were accepted, whether history was durably stored, and the links they refreshed. A report also REFRESHES one link per distinct (machine, provider, account) it names, so a running collector keeps the accounts overview current without a separate registration call.  A caller can only ever report for THEMSELVES: org and subject come from the validated bearer, never from the body, so no sample can be attributed to another user or tenant. History is FAIL-SOFT and stored says which happened — a warehouse outage still accepts the report and refreshes the links rather than failing the device, and answers 202 either way. Send either one sample inline or up to 256 in samples; an empty batch or an over-long one is 400, as is a provider, window class or kind outside the closed vocabulary — an unrecognized window is refused rather than rewritten, because a silently reclassified sample would fill a dashboard with a class nobody reported.
+     * @summary Reports usage samples from the device collector.
+     * @param {ComputeApiPostLinkUsageRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public postLinkUsage(requestParameters: ComputeApiPostLinkUsageRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).postLinkUsage(requestParameters.computeIngestReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Asks one of the caller org\'s connected machines to execute a declared command (such as computer control, browser proxy, or local MCP tool call) and returns the node\'s JSON answer. Projected into POST /v1/mcp so mobile apps, cloud agents, and third-party MCP clients can control linked machines securely under the caller\'s IAM-validated organization.
+     * @summary Asks one of the caller org\'s connected machines to execute a declared command (such as computer control, browser proxy, or local MCP tool call) and returns the node\'s JSON answer.
+     * @param {ComputeApiPostNodeByIdCallRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public postNodeByIdCall(requestParameters: ComputeApiPostNodeByIdCallRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).postNodeByIdCall(requestParameters.id, requestParameters.computeCallNodeIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Sends {command, params, timeoutMs, idempotencyKey} to the named node and answers with what the node returned: {ok, payload, code, message}, where payload is the node\'s own JSON passed through — cloud routes the call, it does not interpret the result. A reply that is not valid JSON becomes an empty payload rather than corrupting the response, which ok and code already qualify.  Neither the node nor the org is a body field: the node is the path and the org is the caller\'s validated identity, and a field for either would be a field somebody could set to a stranger\'s. A validated principal is required (401 without one), and a node id that belongs to another org answers exactly like one that does not exist — not found — so this cannot be used to probe another tenant\'s fleet.  Authorization happened ONCE, at the socket, on the replica holding that node — the only place that knows what the node declared it can do. A node attached to a different replica is reached through the peer forward and is authorized by the same code with the same session in hand, so a local node and a forwarded one cannot get different answers. The timeout defaults to 30s and is clamped to 5 minutes, so one request can never pin a node\'s socket open indefinitely.  system.run is rewritten before dispatch: its approval control fields are re-derived from the approval record and whatever the caller claimed is discarded, because a caller that could pre-approve itself is the whole thing approvals exist to prevent. No approval registry is wired today, so an invocation CLAIMING an approval is refused while an ordinary one is unaffected.  The one thing to get right: a refusal is a 403 carrying a DOMAIN body — {error, code, reason} — not the flat error envelope the rest of cloud returns, and the same body comes back whether the pre-flight sanitize refused it or the node\'s own gate did. Switch on `code`. The remaining failures are ordinary statuses: the node not answering in time is 504, and a node that disconnected or could not be reached is 502.
+     * @summary Ask one of your connected machines to run a command, and get its answer back.
+     * @param {ComputeApiPostNodeByIdInvokeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public postNodeByIdInvoke(requestParameters: ComputeApiPostNodeByIdInvokeRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).postNodeByIdInvoke(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * A machine hop, not a caller-facing route. A node\'s socket lands on one replica while invocations land on any, so the replica that took the request forwards it here to the one that actually holds the node, and returns that answer as its own.  It authenticates with the shared peer token, compared in constant time, and carries no user identity at all. That is why the org arrives IN THE BODY here: the forwarding replica already derived it from a gateway-validated header, so the value is a fact being relayed rather than a claim being made. On any caller-facing route the same field would be a cross-tenant invoke primitive.  It fails closed on its own configuration: with no peer token set, or a half-wired cluster that has presence but no way to forward, it serves 503 and forwards nothing — an unauthenticated endpoint that takes an org from a body is precisely the hole. A missing or wrong token is 403, and the forwarded body is bounded.  Two things to get right. Its refusals are text/plain rather than the JSON every zip error uses, so a client decoding them as JSON will fail on the error path only. And an invocation that RAN but was denied still answers 200 here, carrying a stable error token in the JSON body — no such node, timeout, node gone, denied, failed — which the calling replica maps back onto the status codes a caller sees. Authorization already ran on this replica at the socket and is deliberately not repeated.
+     * @summary Replica-to-replica forward of one invocation to the pod holding the node\'s socket.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public postNodePeerInvoke(options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).postNodePeerInvoke(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Validates a node identifier and public payout wallet address (0x 40-hex EVM or hanzo1... Bech32, rejecting private keys, mnemonics, and whitespace), records the binding on the relay, and returns a QR pairing URI for PouiSettlement.
+     * @summary Validates a node identifier and public payout wallet address (0x 40-hex EVM or hanzo1...
+     * @param {ComputeApiPostNodeSiAtHomeBindRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public postNodeSiAtHomeBind(requestParameters: ComputeApiPostNodeSiAtHomeBindRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).postNodeSiAtHomeBind(requestParameters.computeSiAtHomeBindIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Validates a Uniform-Subspace Evo contribution (zero routed-expert diffs, orthogonal leak <= 10 ppm, cosine trust >= 2500 bps, valid node ID, 20-byte EVM recipient, non-zero hashes), computes its exact 241+N byte SHA-256 digest matching EvoEpochRegistry.sol and hanzod byte-for-byte, and rejects duplicate replays with 409 Conflict.
+     * @summary Validates a Uniform-Subspace Evo contribution (zero routed-expert diffs, orthogonal leak <= 10 ppm, cosine trust >= 2500 bps, valid node ID, 20-byte EVM recipient, non-zero hashes), computes its exact 241+N byte SHA-256 digest matching EvoEpochRegistry.sol and hanzod byte-for-byte, and rejects duplicate replays with 409 Conflict.
+     * @param {ComputeApiPostNodeSiAtHomeEvoCommitRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public postNodeSiAtHomeEvoCommit(requestParameters: ComputeApiPostNodeSiAtHomeEvoCommitRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).postNodeSiAtHomeEvoCommit(requestParameters.computeSiAtHomeEvoCommitIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Validates a Proof-of-Useful-Intelligence (PoUI) work receipt, computes its canonical SHA-256 PouiReceiptDomain digest matching PouiSettlement.sol and hanzod byte-for-byte, rejects duplicate replays with 409 Conflict, and accounts the deterministic capped $AI micro-unit reward.
+     * @summary Validates a Proof-of-Useful-Intelligence (PoUI) work receipt, computes its canonical SHA-256 PouiReceiptDomain digest matching PouiSettlement.sol and hanzod byte-for-byte, rejects duplicate replays with 409 Conflict, and accounts the deterministic capped $AI micro-unit reward.
+     * @param {ComputeApiPostNodeSiAtHomeReceiptsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public postNodeSiAtHomeReceipts(requestParameters: ComputeApiPostNodeSiAtHomeReceiptsRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).postNodeSiAtHomeReceipts(requestParameters.computeSiAtHomeReceiptIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Records a BYO worker\'s live GPU utilization into the SAME series the fleet board overlays. The org is the validated principal and source/kind are fixed server-side, so a worker names only its own metrics — never another tenant or another source. Answers 202: the warehouse write is DETACHED (its own bounded context, never in the response path), so a slow or absent warehouse cannot stall a heartbeat.
      * @summary Records a BYO worker\'s live GPU utilization into the SAME series the fleet board overlays.
      * @param {ComputeApiRecordFleetSampleRequest} requestParameters Request parameters.
@@ -2785,6 +8004,30 @@ export class ComputeApi extends BaseAPI {
      */
     public recordFleetSample(requestParameters: ComputeApiRecordFleetSampleRequest, options?: RawAxiosRequestConfig) {
         return ComputeApiFp(this.configuration).recordFleetSample(requestParameters.computeSampleIngest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Submits a workload onto the caller org\'s canonical \"gpu\" namespace, targeting either a specific GPU/device or the shared org \"gpu\" lane. Uses the workflow plane\'s IAM-vouched HMAC seal and org-member admission.
+     * @summary Submits a workload onto the caller org\'s canonical \"gpu\" namespace, targeting either a specific GPU/device or the shared org \"gpu\" lane.
+     * @param {ComputeApiRunGpuRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public runGpu(requestParameters: ComputeApiRunGpuRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).runGpu(requestParameters.computeGpuRunReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Submits a workload pinned to one GPU (\"<device_id>:<index>\") or device (\"<device_id>\") onto the caller org\'s canonical \"gpu\" namespace.
+     * @summary Submits a workload pinned to one GPU (\"<device_id>:<index>\") or device (\"<device_id>\") onto the caller org\'s canonical \"gpu\" namespace.
+     * @param {ComputeApiRunGpuByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public runGpuById(requestParameters: ComputeApiRunGpuByIdRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).runGpuById(requestParameters.id, requestParameters.computeGpuRunByIDReq, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2800,8 +8043,8 @@ export class ComputeApi extends BaseAPI {
     }
 
     /**
-     * Enqueues a job onto the caller org\'s `gpu-jobs` fleet queue — targeting a specific linked node (`gpu: \"dgx\"` → queue `gpu:dgx`) or broadcasting on `gpu-jobs` when `gpu` is omitted. `type` defaults to `research.bench` when omitted. Idempotent on `id`: re-submitting an existing job id returns that job without duplicating or resetting an active claim.
-     * @summary Enqueues a job onto the caller org\'s `gpu-jobs` fleet queue — targeting a specific linked node (`gpu: \"dgx\"` → queue `gpu:dgx`) or broadcasting on `gpu-jobs` when `gpu` is omitted.
+     * Enqueues a job onto the caller org\'s canonical `gpu` fleet queue — targeting a specific linked machine (`gpu: \"dev_…\"` → queue `gpu:dev_…`) or broadcasting on `gpu` when `gpu` is omitted. `type` defaults to `research.bench` when omitted. Idempotent on `id`: re-submitting an existing job id returns that job without duplicating or resetting an active claim.
+     * @summary Enqueues a job onto the caller org\'s canonical `gpu` fleet queue — targeting a specific linked machine (`gpu: \"dev_…\"` → queue `gpu:dev_…`) or broadcasting on `gpu` when `gpu` is omitted.
      * @param {ComputeApiSubmitFleetJobRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2821,6 +8064,18 @@ export class ComputeApi extends BaseAPI {
      */
     public unbindMachineAgent(requestParameters: ComputeApiUnbindMachineAgentRequest, options?: RawAxiosRequestConfig) {
         return ComputeApiFp(this.configuration).unbindMachineAgent(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Registers or updates a BYOC cloud provider for the caller\'s org in Cloud\'s native Postgres compute store. Admin-gated because provider rows authorize infrastructure provisioning.
+     * @summary Registers or updates a BYOC cloud provider for the caller\'s org in Cloud\'s native Postgres compute store.
+     * @param {ComputeApiUpsertComputeProviderRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public upsertComputeProvider(requestParameters: ComputeApiUpsertComputeProviderRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).upsertComputeProvider(requestParameters.computeProviderUpsertReq, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

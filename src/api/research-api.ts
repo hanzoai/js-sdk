@@ -42,6 +42,8 @@ import type { ResearchBenchmarksOut } from '../models';
 // @ts-ignore
 import type { ResearchCandidateActIn } from '../models';
 // @ts-ignore
+import type { ResearchCandidateStatusOut } from '../models';
+// @ts-ignore
 import type { ResearchCandidatesOut } from '../models';
 // @ts-ignore
 import type { ResearchClaimsOut } from '../models';
@@ -59,6 +61,12 @@ import type { ResearchDecision } from '../models';
 import type { ResearchDecisionsOut } from '../models';
 // @ts-ignore
 import type { ResearchDependentsOut } from '../models';
+// @ts-ignore
+import type { ResearchDispatchRequest } from '../models';
+// @ts-ignore
+import type { ResearchDispatchResponse } from '../models';
+// @ts-ignore
+import type { ResearchDispatchResumeIn } from '../models';
 // @ts-ignore
 import type { ResearchEvaluation } from '../models';
 // @ts-ignore
@@ -90,6 +98,10 @@ import type { ResearchIngestOut } from '../models';
 // @ts-ignore
 import type { ResearchIngestRequest } from '../models';
 // @ts-ignore
+import type { ResearchLiveScientist } from '../models';
+// @ts-ignore
+import type { ResearchLiveScientistsOut } from '../models';
+// @ts-ignore
 import type { ResearchPaperBatch } from '../models';
 // @ts-ignore
 import type { ResearchPapersOut } from '../models';
@@ -99,6 +111,8 @@ import type { ResearchProjectsOut } from '../models';
 import type { ResearchPromotionsOut } from '../models';
 // @ts-ignore
 import type { ResearchQualifyCandidateIn } from '../models';
+// @ts-ignore
+import type { ResearchReceiptsOut } from '../models';
 // @ts-ignore
 import type { ResearchRecordBatch } from '../models';
 // @ts-ignore
@@ -120,6 +134,8 @@ import type { ResearchRetractIn } from '../models';
 // @ts-ignore
 import type { ResearchRunBatch } from '../models';
 // @ts-ignore
+import type { ResearchScientistHeartbeatIn } from '../models';
+// @ts-ignore
 import type { ResearchStandardManifest } from '../models';
 // @ts-ignore
 import type { ResearchStudiesOut } from '../models';
@@ -127,6 +143,10 @@ import type { ResearchStudiesOut } from '../models';
 import type { ResearchStudyBatch } from '../models';
 // @ts-ignore
 import type { ResearchSysmlIn } from '../models';
+// @ts-ignore
+import type { ResearchVerifyIn } from '../models';
+// @ts-ignore
+import type { ResearchVerifyOut } from '../models';
 // @ts-ignore
 import type { ResearchXpOut } from '../models';
 /**
@@ -410,6 +430,65 @@ export const ResearchApiAxiosParamCreator = function (configuration?: Configurat
 
             if (status !== undefined) {
                 localVarQueryParameter['status'] = status;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the structured 12-gate release matrix, lineage provenance, stale-receipt diagnostics, joined live GPU jobs (from /v1/workflow gpu-jobs and managed dispatch), and ordered path_to_qualified for every canonical EvolutionCandidate in the caller\'s organization.
+         * @summary Returns the structured 12-gate release matrix, lineage provenance, stale-receipt diagnostics, joined live GPU jobs (from /v1/workflow gpu-jobs and managed dispatch), and ordered path_to_qualified for every canonical EvolutionCandidate in the caller\'s organization.
+         * @param {string} [project] Project narrows to one project within the caller org. Empty reads all projects.
+         * @param {string} [family] Family narrows to one normalized model family (e.g. \&quot;zen6\&quot;, \&quot;zen7\&quot;, \&quot;zen8\&quot;).
+         * @param {string} [status] Status narrows to a candidate lifecycle status or derived readiness (\&quot;qualified\&quot;, \&quot;in_gate\&quot;, \&quot;blocked\&quot;, \&quot;promoted\&quot;).
+         * @param {string} [id] ID narrows to one candidate by candidate_id.
+         * @param {number} [maxReceiptAgeHours] MaxReceiptAgeHours overrides the receipt freshness window in hours (default 72).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getResearchCandidatesStatus: async (project?: string, family?: string, status?: string, id?: string, maxReceiptAgeHours?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/research/candidates/status`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (project !== undefined) {
+                localVarQueryParameter['project'] = project;
+            }
+
+            if (family !== undefined) {
+                localVarQueryParameter['family'] = family;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (id !== undefined) {
+                localVarQueryParameter['id'] = id;
+            }
+
+            if (maxReceiptAgeHours !== undefined) {
+                localVarQueryParameter['max_receipt_age_hours'] = maxReceiptAgeHours;
             }
 
 
@@ -716,6 +795,44 @@ export const ResearchApiAxiosParamCreator = function (configuration?: Configurat
             if (org !== undefined) {
                 localVarQueryParameter['org'] = org;
             }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the durable state, scheduler_id, and Science Ledger receipt for one managed science dispatch job.
+         * @summary Returns the durable state, scheduler_id, and Science Ledger receipt for one managed science dispatch job.
+         * @param {string} id ID is the dispatch job identifier from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getResearchDispatchById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getResearchDispatchById', 'id', id)
+            const localVarPath = `/v1/research/dispatch/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -1290,6 +1407,60 @@ export const ResearchApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
+         * Lists the run receipts the ledger holds for the caller\'s project, newest first: the artifacts filed as kind result whose bytes are JSON naming a hanzo-run-receipt schema. Each row carries the content address; the receipt itself is GET /v1/research/artifacts/{sha256}, byte for byte what was filed, so the address is the proof that nothing changed.
+         * @summary Lists the run receipts the ledger holds for the caller\'s project, newest first: the artifacts filed as kind result whose bytes are JSON naming a hanzo-run-receipt schema.
+         * @param {string} [project] Project narrows to one project. Empty takes the caller\&#39;s project scope.
+         * @param {string} [run] Run narrows to the receipts of one run, by its id.
+         * @param {string} [sha256] SHA256 narrows to one receipt by its content address, with or without the sha256: prefix.
+         * @param {number} [since] Since bounds the listing to receipts stored at or after this unix second.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getResearchReceipts: async (project?: string, run?: string, sha256?: string, since?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/research/receipts`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (project !== undefined) {
+                localVarQueryParameter['project'] = project;
+            }
+
+            if (run !== undefined) {
+                localVarQueryParameter['run'] = run;
+            }
+
+            if (sha256 !== undefined) {
+                localVarQueryParameter['sha256'] = sha256;
+            }
+
+            if (since !== undefined) {
+                localVarQueryParameter['since'] = since;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Returns the org\'s canonical HIP-1404 RegressionRecords newest-first.
          * @summary Returns the org\'s canonical HIP-1404 RegressionRecords newest-first.
          * @param {string} [project] Project narrows to one project; empty reads across every project in the org.
@@ -1342,6 +1513,7 @@ export const ResearchApiAxiosParamCreator = function (configuration?: Configurat
          * @param {string} [benchmark] Benchmark narrows to the runs measured against these tasks: one, or several separated by commas, any of which a run may have measured.
          * @param {string} [system] System narrows to the runs of one system under test — which is also how a baseline\&#39;s runs are listed, since a baseline is a system that was run.
          * @param {string} [study] Study narrows to the runs belonging to one study.
+         * @param {string} [candidate] Candidate narrows to the runs that name one candidate_id (sha256:&lt;hex&gt;): the runs the promotion gate reads for it.
          * @param {string} [agentModel] AgentModel narrows to runs executed by one or more comma-separated agent models.
          * @param {string} [agentHarness] AgentHarness narrows to runs executed by one or more comma-separated agent harnesses.
          * @param {string} [mcpClient] MCPClient narrows to runs submitted via a specific MCP client identifier.
@@ -1353,12 +1525,13 @@ export const ResearchApiAxiosParamCreator = function (configuration?: Configurat
          * @param {string} [category] Category keeps, of each run\&#39;s measures, those whose category is one of these (comma-separated) or lies under one: &#x60;vs-claude-code&#x60; keeps &#x60;vs-claude-code/search&#x60;. It narrows a run\&#39;s measures and never drops the run.
          * @param {string} [metric] Metric keeps, of each run\&#39;s measures, those whose metric is one of these (comma-separated). It narrows a run\&#39;s measures and never drops the run.
          * @param {string} [view] View is how much of each run the answer carries. Empty is the full record. &#x60;summary&#x60; is what a page draws: each run without its key, digests, prompt, embedder, reader, k, temperature, max_tokens, when, by, trainable or publishable, each measure without the interval and counts it does not state, and the listing without gaps. Anything else is refused.
+         * @param {string} [sort] Sort orders the returned runs: newest (default; aliases when_desc, created_at_desc, recent) orders newest-first by run timestamp with deterministic (project, id) tie-breaking; oldest (when_asc, created_at_asc) orders oldest-first; id (id_asc) orders alphabetically by (project, id); id_desc orders reverse alphabetically.
          * @param {number} [limit] Limit is how many runs one page carries, 1 to 200. Absent or 0, it is 100: a listing longer than that is read by its &#x60;next&#x60;.
          * @param {string} [cursor] Cursor continues a listing: pass back the previous page\&#39;s &#x60;next&#x60;, with the same query. Omit it for the first page.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getResearchRuns: async (project?: string, id?: string, key?: string, benchmark?: string, system?: string, study?: string, agentModel?: string, agentHarness?: string, mcpClient?: string, experimentGroup?: string, completion?: string, since?: string, until?: string, org?: string, category?: string, metric?: string, view?: string, limit?: number, cursor?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getResearchRuns: async (project?: string, id?: string, key?: string, benchmark?: string, system?: string, study?: string, candidate?: string, agentModel?: string, agentHarness?: string, mcpClient?: string, experimentGroup?: string, completion?: string, since?: string, until?: string, org?: string, category?: string, metric?: string, view?: string, sort?: string, limit?: number, cursor?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/research/runs`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -1397,6 +1570,10 @@ export const ResearchApiAxiosParamCreator = function (configuration?: Configurat
 
             if (study !== undefined) {
                 localVarQueryParameter['study'] = study;
+            }
+
+            if (candidate !== undefined) {
+                localVarQueryParameter['candidate'] = candidate;
             }
 
             if (agentModel !== undefined) {
@@ -1443,12 +1620,95 @@ export const ResearchApiAxiosParamCreator = function (configuration?: Configurat
                 localVarQueryParameter['view'] = view;
             }
 
+            if (sort !== undefined) {
+                localVarQueryParameter['sort'] = sort;
+            }
+
             if (limit !== undefined) {
                 localVarQueryParameter['limit'] = limit;
             }
 
             if (cursor !== undefined) {
                 localVarQueryParameter['cursor'] = cursor;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the live fleet-wide scientist snapshot for the caller\'s organization: TTL-fresh scientist agent heartbeats across machines combined with live BYO fleet workers, active gpu-jobs and managed dispatch jobs, and the newest canonical runs with normalized scientist attribution.
+         * @summary Returns the live fleet-wide scientist snapshot for the caller\'s organization: TTL-fresh scientist agent heartbeats across machines combined with live BYO fleet workers, active gpu-jobs and managed dispatch jobs, and the newest canonical runs with normalized scientist attribution.
+         * @param {string} [project] Project narrows scientists and recent runs to one project inside the org. Empty returns the whole org.
+         * @param {string} [host] Host narrows live scientists to one hostname (case-insensitive).
+         * @param {string} [harness] Harness narrows live scientists to one canonical harness identifier.
+         * @param {string} [model] Model narrows live scientists to one canonical model identifier.
+         * @param {string} [studyId] StudyID narrows live scientists, active jobs, and recent runs to one study id.
+         * @param {string} [status] Status narrows live scientists to one status (active, running, idle, busy, blocked, or offline).
+         * @param {boolean} [includeStale] IncludeStale includes expired or offline scientist heartbeats when true.
+         * @param {number} [ttlSeconds] TTLSeconds optionally overrides the liveness window in seconds when evaluating heartbeat freshness (0 uses each heartbeat\&#39;s recorded TTL, defaulting to 300 seconds).
+         * @param {number} [recentLimit] RecentLimit bounds how many recent runs appear in recent_runs (1 to 50; default 10).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getResearchScientistsLive: async (project?: string, host?: string, harness?: string, model?: string, studyId?: string, status?: string, includeStale?: boolean, ttlSeconds?: number, recentLimit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/research/scientists/live`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (project !== undefined) {
+                localVarQueryParameter['project'] = project;
+            }
+
+            if (host !== undefined) {
+                localVarQueryParameter['host'] = host;
+            }
+
+            if (harness !== undefined) {
+                localVarQueryParameter['harness'] = harness;
+            }
+
+            if (model !== undefined) {
+                localVarQueryParameter['model'] = model;
+            }
+
+            if (studyId !== undefined) {
+                localVarQueryParameter['study_id'] = studyId;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (includeStale !== undefined) {
+                localVarQueryParameter['include_stale'] = includeStale;
+            }
+
+            if (ttlSeconds !== undefined) {
+                localVarQueryParameter['ttl_seconds'] = ttlSeconds;
+            }
+
+            if (recentLimit !== undefined) {
+                localVarQueryParameter['recent_limit'] = recentLimit;
             }
 
 
@@ -2256,6 +2516,132 @@ export const ResearchApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
+         * Schedules a narrowly authorized build, test, train, or bench workload through the managed scheduler while enforcing server-side per-task ($0.50), monthly ($5.00), timeout (900s), concurrency (1 active run), and idempotency caps, and atomically records an attributable Science Ledger receipt.
+         * @summary Schedules a narrowly authorized build, test, train, or bench workload through the managed scheduler while enforcing server-side per-task ($0.50), monthly ($5.00), timeout (900s), concurrency (1 active run), and idempotency caps, and atomically records an attributable Science Ledger receipt.
+         * @param {ResearchDispatchRequest} researchDispatchRequest 
+         * @param {string} [idempotencyKey] IdempotencyKey makes duplicate submissions return the original job without double-charging budgets or launching a second scheduler job. Also read from the Idempotency-Key HTTP header.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postResearchDispatch: async (researchDispatchRequest: ResearchDispatchRequest, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'researchDispatchRequest' is not null or undefined
+            assertParamExists('postResearchDispatch', 'researchDispatchRequest', researchDispatchRequest)
+            const localVarPath = `/v1/research/dispatch`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            if (idempotencyKey != null) {
+                localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
+            }
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(researchDispatchRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Cancels a queued or running science dispatch job, terminates its child process group / cancel hook, and releases its concurrency slot and unspent monthly budget reservation.
+         * @summary Cancels a queued or running science dispatch job, terminates its child process group / cancel hook, and releases its concurrency slot and unspent monthly budget reservation.
+         * @param {string} id ID is the dispatch job identifier from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postResearchDispatchByIdCancel: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postResearchDispatchByIdCancel', 'id', id)
+            const localVarPath = `/v1/research/dispatch/{id}/cancel`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Resumes an interrupted in-flight science dispatch job after worker failure from durable state without creating a duplicate job or re-running already-completed or cancelled experiments.
+         * @summary Resumes an interrupted in-flight science dispatch job after worker failure from durable state without creating a duplicate job or re-running already-completed or cancelled experiments.
+         * @param {string} id ID is the dispatch job identifier from the URL path.
+         * @param {ResearchDispatchResumeIn} researchDispatchResumeIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postResearchDispatchByIdResume: async (id: string, researchDispatchResumeIn: ResearchDispatchResumeIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postResearchDispatchByIdResume', 'id', id)
+            // verify required parameter 'researchDispatchResumeIn' is not null or undefined
+            assertParamExists('postResearchDispatchByIdResume', 'researchDispatchResumeIn', researchDispatchResumeIn)
+            const localVarPath = `/v1/research/dispatch/{id}/resume`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(researchDispatchResumeIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Files a DDT Evaluation Run with the Decision Package Kai produced. The server checks that the run has an id; with a package, that the package\'s hash is its content hash as Kai computes it (every member but hash and trace), that the run\'s outputs.hash is that hash, so the package filed is the one Kai sealed, that the run\'s inputs, when sent, are what the package read, and that the run\'s outputs.readiness states the package\'s verdict. A run is bound to one package: a run id beginning RUN_KAI_ is Kai\'s name for its package\'s hash, and a filing naming another package hash under a run id already filed is refused 409 — a new package is a new run. It lifts the recommendation as Kai\'s DDT export does: the package\'s selection, ranking and flips, and readiness, its verdict on the policy outputs.readiness names; depends is every uri the package read (the run\'s inputs without one), with the hash it read. The same run filed with the same content is the evaluation filed; with other content it is another evaluation, and the earlier one is kept and readable by its id.
          * @summary Files a DDT Evaluation Run with the Decision Package Kai produced.
          * @param {ResearchEvaluation} researchEvaluation 
@@ -2616,8 +3002,8 @@ export const ResearchApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Records executions: what ran, against which task and split, under which configuration, frozen at which commit, over which dataset bytes, with the numbers it produced and — the field the rest is in service of — whether it reached the end of the questions it set out to answer.  Completion is DERIVED from `questions`, `answered` and `ended`, never taken from the body. A record that omits a count leaves completion `unknown` rather than reading as finished, which is the whole difference between this and a harness checkpoint published as a result. Consent is forced private: recording a run grants no training or publication right, which is a separate call.
-         * @summary Records executions: what ran, against which task and split, under which configuration, frozen at which commit, over which dataset bytes, with the numbers it produced and — the field the rest is in service of — whether it reached the end of the questions it set out to answer.
+         * Registers an execution before it is measured: what is to run, against which task and split, under which configuration, frozen at which commit, over which dataset bytes.  A run filed here carries no number. `measures`, `questions`, `answered`, `ended`, `when`, `by`, cost, duration and evidence are made by the server and refused with 422 when a body sets them: a scored run has one producer, the eval service (POST /v1/eval/runs), which files verdicts it graded itself and stamps the times from its own clock. `when` is the server\'s clock at this call and `by` is the validated caller. Completion is derived, so a run filed here reads `unknown`. Consent is forced private: recording a run grants no training or publication right, which is a separate call.
+         * @summary Registers an execution before it is measured: what is to run, against which task and split, under which configuration, frozen at which commit, over which dataset bytes.
          * @param {ResearchRunBatch} researchRunBatch 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2649,6 +3035,46 @@ export const ResearchApiAxiosParamCreator = function (configuration?: Configurat
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(researchRunBatch, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Registers or refreshes a live scientist agent\'s TTL-backed presence record across machines (host, agent_id, canonical harness, canonical model, model_revision, cwd, repo, study_id, active_job_id, task_summary, status). Heartbeats default to a 5-minute TTL and are scoped to the caller\'s validated organization.
+         * @summary Registers or refreshes a live scientist agent\'s TTL-backed presence record across machines (host, agent_id, canonical harness, canonical model, model_revision, cwd, repo, study_id, active_job_id, task_summary, status).
+         * @param {ResearchScientistHeartbeatIn} researchScientistHeartbeatIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postResearchScientistsHeartbeat: async (researchScientistHeartbeatIn: ResearchScientistHeartbeatIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'researchScientistHeartbeatIn' is not null or undefined
+            assertParamExists('postResearchScientistsHeartbeat', 'researchScientistHeartbeatIn', researchScientistHeartbeatIn)
+            const localVarPath = `/v1/research/scientists/heartbeat`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(researchScientistHeartbeatIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -2689,6 +3115,46 @@ export const ResearchApiAxiosParamCreator = function (configuration?: Configurat
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(researchStudyBatch, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Answers what a verifier needs of the ledger to check a run receipt: the hypothesis registration (when and by whom, both stamped by the server), the runs that have looked at the benchmark, and the stored receipts the lineages cite. Every answer is read from what research holds, never from the receipt under test.
+         * @summary Answers what a verifier needs of the ledger to check a run receipt: the hypothesis registration (when and by whom, both stamped by the server), the runs that have looked at the benchmark, and the stored receipts the lineages cite.
+         * @param {ResearchVerifyIn} researchVerifyIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postResearchVerifyInput: async (researchVerifyIn: ResearchVerifyIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'researchVerifyIn' is not null or undefined
+            assertParamExists('postResearchVerifyInput', 'researchVerifyIn', researchVerifyIn)
+            const localVarPath = `/v1/research/verify-input`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(researchVerifyIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -2795,6 +3261,23 @@ export const ResearchApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns the structured 12-gate release matrix, lineage provenance, stale-receipt diagnostics, joined live GPU jobs (from /v1/workflow gpu-jobs and managed dispatch), and ordered path_to_qualified for every canonical EvolutionCandidate in the caller\'s organization.
+         * @summary Returns the structured 12-gate release matrix, lineage provenance, stale-receipt diagnostics, joined live GPU jobs (from /v1/workflow gpu-jobs and managed dispatch), and ordered path_to_qualified for every canonical EvolutionCandidate in the caller\'s organization.
+         * @param {string} [project] Project narrows to one project within the caller org. Empty reads all projects.
+         * @param {string} [family] Family narrows to one normalized model family (e.g. \&quot;zen6\&quot;, \&quot;zen7\&quot;, \&quot;zen8\&quot;).
+         * @param {string} [status] Status narrows to a candidate lifecycle status or derived readiness (\&quot;qualified\&quot;, \&quot;in_gate\&quot;, \&quot;blocked\&quot;, \&quot;promoted\&quot;).
+         * @param {string} [id] ID narrows to one candidate by candidate_id.
+         * @param {number} [maxReceiptAgeHours] MaxReceiptAgeHours overrides the receipt freshness window in hours (default 72).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getResearchCandidatesStatus(project?: string, family?: string, status?: string, id?: string, maxReceiptAgeHours?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResearchCandidateStatusOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getResearchCandidatesStatus(project, family, status, id, maxReceiptAgeHours, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ResearchApi.getResearchCandidatesStatus']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns the org\'s canonical ResearchClaims newest-first.
          * @summary Returns the org\'s canonical ResearchClaims newest-first.
          * @param {string} [project] Project narrows to one project; empty reads across every project in the org.
@@ -2879,6 +3362,19 @@ export const ResearchApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getResearchDecisions(id, decision, org, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ResearchApi.getResearchDecisions']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the durable state, scheduler_id, and Science Ledger receipt for one managed science dispatch job.
+         * @summary Returns the durable state, scheduler_id, and Science Ledger receipt for one managed science dispatch job.
+         * @param {string} id ID is the dispatch job identifier from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getResearchDispatchById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResearchDispatchResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getResearchDispatchById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ResearchApi.getResearchDispatchById']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -3057,6 +3553,22 @@ export const ResearchApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Lists the run receipts the ledger holds for the caller\'s project, newest first: the artifacts filed as kind result whose bytes are JSON naming a hanzo-run-receipt schema. Each row carries the content address; the receipt itself is GET /v1/research/artifacts/{sha256}, byte for byte what was filed, so the address is the proof that nothing changed.
+         * @summary Lists the run receipts the ledger holds for the caller\'s project, newest first: the artifacts filed as kind result whose bytes are JSON naming a hanzo-run-receipt schema.
+         * @param {string} [project] Project narrows to one project. Empty takes the caller\&#39;s project scope.
+         * @param {string} [run] Run narrows to the receipts of one run, by its id.
+         * @param {string} [sha256] SHA256 narrows to one receipt by its content address, with or without the sha256: prefix.
+         * @param {number} [since] Since bounds the listing to receipts stored at or after this unix second.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getResearchReceipts(project?: string, run?: string, sha256?: string, since?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResearchReceiptsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getResearchReceipts(project, run, sha256, since, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ResearchApi.getResearchReceipts']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns the org\'s canonical HIP-1404 RegressionRecords newest-first.
          * @summary Returns the org\'s canonical HIP-1404 RegressionRecords newest-first.
          * @param {string} [project] Project narrows to one project; empty reads across every project in the org.
@@ -3079,6 +3591,7 @@ export const ResearchApiFp = function(configuration?: Configuration) {
          * @param {string} [benchmark] Benchmark narrows to the runs measured against these tasks: one, or several separated by commas, any of which a run may have measured.
          * @param {string} [system] System narrows to the runs of one system under test — which is also how a baseline\&#39;s runs are listed, since a baseline is a system that was run.
          * @param {string} [study] Study narrows to the runs belonging to one study.
+         * @param {string} [candidate] Candidate narrows to the runs that name one candidate_id (sha256:&lt;hex&gt;): the runs the promotion gate reads for it.
          * @param {string} [agentModel] AgentModel narrows to runs executed by one or more comma-separated agent models.
          * @param {string} [agentHarness] AgentHarness narrows to runs executed by one or more comma-separated agent harnesses.
          * @param {string} [mcpClient] MCPClient narrows to runs submitted via a specific MCP client identifier.
@@ -3090,15 +3603,37 @@ export const ResearchApiFp = function(configuration?: Configuration) {
          * @param {string} [category] Category keeps, of each run\&#39;s measures, those whose category is one of these (comma-separated) or lies under one: &#x60;vs-claude-code&#x60; keeps &#x60;vs-claude-code/search&#x60;. It narrows a run\&#39;s measures and never drops the run.
          * @param {string} [metric] Metric keeps, of each run\&#39;s measures, those whose metric is one of these (comma-separated). It narrows a run\&#39;s measures and never drops the run.
          * @param {string} [view] View is how much of each run the answer carries. Empty is the full record. &#x60;summary&#x60; is what a page draws: each run without its key, digests, prompt, embedder, reader, k, temperature, max_tokens, when, by, trainable or publishable, each measure without the interval and counts it does not state, and the listing without gaps. Anything else is refused.
+         * @param {string} [sort] Sort orders the returned runs: newest (default; aliases when_desc, created_at_desc, recent) orders newest-first by run timestamp with deterministic (project, id) tie-breaking; oldest (when_asc, created_at_asc) orders oldest-first; id (id_asc) orders alphabetically by (project, id); id_desc orders reverse alphabetically.
          * @param {number} [limit] Limit is how many runs one page carries, 1 to 200. Absent or 0, it is 100: a listing longer than that is read by its &#x60;next&#x60;.
          * @param {string} [cursor] Cursor continues a listing: pass back the previous page\&#39;s &#x60;next&#x60;, with the same query. Omit it for the first page.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getResearchRuns(project?: string, id?: string, key?: string, benchmark?: string, system?: string, study?: string, agentModel?: string, agentHarness?: string, mcpClient?: string, experimentGroup?: string, completion?: string, since?: string, until?: string, org?: string, category?: string, metric?: string, view?: string, limit?: number, cursor?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetResearchRuns200Response>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getResearchRuns(project, id, key, benchmark, system, study, agentModel, agentHarness, mcpClient, experimentGroup, completion, since, until, org, category, metric, view, limit, cursor, options);
+        async getResearchRuns(project?: string, id?: string, key?: string, benchmark?: string, system?: string, study?: string, candidate?: string, agentModel?: string, agentHarness?: string, mcpClient?: string, experimentGroup?: string, completion?: string, since?: string, until?: string, org?: string, category?: string, metric?: string, view?: string, sort?: string, limit?: number, cursor?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetResearchRuns200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getResearchRuns(project, id, key, benchmark, system, study, candidate, agentModel, agentHarness, mcpClient, experimentGroup, completion, since, until, org, category, metric, view, sort, limit, cursor, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ResearchApi.getResearchRuns']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the live fleet-wide scientist snapshot for the caller\'s organization: TTL-fresh scientist agent heartbeats across machines combined with live BYO fleet workers, active gpu-jobs and managed dispatch jobs, and the newest canonical runs with normalized scientist attribution.
+         * @summary Returns the live fleet-wide scientist snapshot for the caller\'s organization: TTL-fresh scientist agent heartbeats across machines combined with live BYO fleet workers, active gpu-jobs and managed dispatch jobs, and the newest canonical runs with normalized scientist attribution.
+         * @param {string} [project] Project narrows scientists and recent runs to one project inside the org. Empty returns the whole org.
+         * @param {string} [host] Host narrows live scientists to one hostname (case-insensitive).
+         * @param {string} [harness] Harness narrows live scientists to one canonical harness identifier.
+         * @param {string} [model] Model narrows live scientists to one canonical model identifier.
+         * @param {string} [studyId] StudyID narrows live scientists, active jobs, and recent runs to one study id.
+         * @param {string} [status] Status narrows live scientists to one status (active, running, idle, busy, blocked, or offline).
+         * @param {boolean} [includeStale] IncludeStale includes expired or offline scientist heartbeats when true.
+         * @param {number} [ttlSeconds] TTLSeconds optionally overrides the liveness window in seconds when evaluating heartbeat freshness (0 uses each heartbeat\&#39;s recorded TTL, defaulting to 300 seconds).
+         * @param {number} [recentLimit] RecentLimit bounds how many recent runs appear in recent_runs (1 to 50; default 10).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getResearchScientistsLive(project?: string, host?: string, harness?: string, model?: string, studyId?: string, status?: string, includeStale?: boolean, ttlSeconds?: number, recentLimit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResearchLiveScientistsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getResearchScientistsLive(project, host, harness, model, studyId, status, includeStale, ttlSeconds, recentLimit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ResearchApi.getResearchScientistsLive']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -3358,6 +3893,47 @@ export const ResearchApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Schedules a narrowly authorized build, test, train, or bench workload through the managed scheduler while enforcing server-side per-task ($0.50), monthly ($5.00), timeout (900s), concurrency (1 active run), and idempotency caps, and atomically records an attributable Science Ledger receipt.
+         * @summary Schedules a narrowly authorized build, test, train, or bench workload through the managed scheduler while enforcing server-side per-task ($0.50), monthly ($5.00), timeout (900s), concurrency (1 active run), and idempotency caps, and atomically records an attributable Science Ledger receipt.
+         * @param {ResearchDispatchRequest} researchDispatchRequest 
+         * @param {string} [idempotencyKey] IdempotencyKey makes duplicate submissions return the original job without double-charging budgets or launching a second scheduler job. Also read from the Idempotency-Key HTTP header.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postResearchDispatch(researchDispatchRequest: ResearchDispatchRequest, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResearchDispatchResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postResearchDispatch(researchDispatchRequest, idempotencyKey, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ResearchApi.postResearchDispatch']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Cancels a queued or running science dispatch job, terminates its child process group / cancel hook, and releases its concurrency slot and unspent monthly budget reservation.
+         * @summary Cancels a queued or running science dispatch job, terminates its child process group / cancel hook, and releases its concurrency slot and unspent monthly budget reservation.
+         * @param {string} id ID is the dispatch job identifier from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postResearchDispatchByIdCancel(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResearchDispatchResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postResearchDispatchByIdCancel(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ResearchApi.postResearchDispatchByIdCancel']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Resumes an interrupted in-flight science dispatch job after worker failure from durable state without creating a duplicate job or re-running already-completed or cancelled experiments.
+         * @summary Resumes an interrupted in-flight science dispatch job after worker failure from durable state without creating a duplicate job or re-running already-completed or cancelled experiments.
+         * @param {string} id ID is the dispatch job identifier from the URL path.
+         * @param {ResearchDispatchResumeIn} researchDispatchResumeIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postResearchDispatchByIdResume(id: string, researchDispatchResumeIn: ResearchDispatchResumeIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResearchDispatchResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postResearchDispatchByIdResume(id, researchDispatchResumeIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ResearchApi.postResearchDispatchByIdResume']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Files a DDT Evaluation Run with the Decision Package Kai produced. The server checks that the run has an id; with a package, that the package\'s hash is its content hash as Kai computes it (every member but hash and trace), that the run\'s outputs.hash is that hash, so the package filed is the one Kai sealed, that the run\'s inputs, when sent, are what the package read, and that the run\'s outputs.readiness states the package\'s verdict. A run is bound to one package: a run id beginning RUN_KAI_ is Kai\'s name for its package\'s hash, and a filing naming another package hash under a run id already filed is refused 409 — a new package is a new run. It lifts the recommendation as Kai\'s DDT export does: the package\'s selection, ranking and flips, and readiness, its verdict on the policy outputs.readiness names; depends is every uri the package read (the run\'s inputs without one), with the hash it read. The same run filed with the same content is the evaluation filed; with other content it is another evaluation, and the earlier one is kept and readable by its id.
          * @summary Files a DDT Evaluation Run with the Decision Package Kai produced.
          * @param {ResearchEvaluation} researchEvaluation 
@@ -3475,8 +4051,8 @@ export const ResearchApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Records executions: what ran, against which task and split, under which configuration, frozen at which commit, over which dataset bytes, with the numbers it produced and — the field the rest is in service of — whether it reached the end of the questions it set out to answer.  Completion is DERIVED from `questions`, `answered` and `ended`, never taken from the body. A record that omits a count leaves completion `unknown` rather than reading as finished, which is the whole difference between this and a harness checkpoint published as a result. Consent is forced private: recording a run grants no training or publication right, which is a separate call.
-         * @summary Records executions: what ran, against which task and split, under which configuration, frozen at which commit, over which dataset bytes, with the numbers it produced and — the field the rest is in service of — whether it reached the end of the questions it set out to answer.
+         * Registers an execution before it is measured: what is to run, against which task and split, under which configuration, frozen at which commit, over which dataset bytes.  A run filed here carries no number. `measures`, `questions`, `answered`, `ended`, `when`, `by`, cost, duration and evidence are made by the server and refused with 422 when a body sets them: a scored run has one producer, the eval service (POST /v1/eval/runs), which files verdicts it graded itself and stamps the times from its own clock. `when` is the server\'s clock at this call and `by` is the validated caller. Completion is derived, so a run filed here reads `unknown`. Consent is forced private: recording a run grants no training or publication right, which is a separate call.
+         * @summary Registers an execution before it is measured: what is to run, against which task and split, under which configuration, frozen at which commit, over which dataset bytes.
          * @param {ResearchRunBatch} researchRunBatch 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3485,6 +4061,19 @@ export const ResearchApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postResearchRuns(researchRunBatch, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ResearchApi.postResearchRuns']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Registers or refreshes a live scientist agent\'s TTL-backed presence record across machines (host, agent_id, canonical harness, canonical model, model_revision, cwd, repo, study_id, active_job_id, task_summary, status). Heartbeats default to a 5-minute TTL and are scoped to the caller\'s validated organization.
+         * @summary Registers or refreshes a live scientist agent\'s TTL-backed presence record across machines (host, agent_id, canonical harness, canonical model, model_revision, cwd, repo, study_id, active_job_id, task_summary, status).
+         * @param {ResearchScientistHeartbeatIn} researchScientistHeartbeatIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postResearchScientistsHeartbeat(researchScientistHeartbeatIn: ResearchScientistHeartbeatIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResearchLiveScientist>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postResearchScientistsHeartbeat(researchScientistHeartbeatIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ResearchApi.postResearchScientistsHeartbeat']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -3498,6 +4087,19 @@ export const ResearchApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postResearchStudies(researchStudyBatch, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ResearchApi.postResearchStudies']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Answers what a verifier needs of the ledger to check a run receipt: the hypothesis registration (when and by whom, both stamped by the server), the runs that have looked at the benchmark, and the stored receipts the lineages cite. Every answer is read from what research holds, never from the receipt under test.
+         * @summary Answers what a verifier needs of the ledger to check a run receipt: the hypothesis registration (when and by whom, both stamped by the server), the runs that have looked at the benchmark, and the stored receipts the lineages cite.
+         * @param {ResearchVerifyIn} researchVerifyIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postResearchVerifyInput(researchVerifyIn: ResearchVerifyIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResearchVerifyOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postResearchVerifyInput(researchVerifyIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ResearchApi.postResearchVerifyInput']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -3571,6 +4173,16 @@ export const ResearchApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.getResearchCandidatesFrontier(requestParameters.project, requestParameters.id, requestParameters.mutationSurface, requestParameters.status, options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns the structured 12-gate release matrix, lineage provenance, stale-receipt diagnostics, joined live GPU jobs (from /v1/workflow gpu-jobs and managed dispatch), and ordered path_to_qualified for every canonical EvolutionCandidate in the caller\'s organization.
+         * @summary Returns the structured 12-gate release matrix, lineage provenance, stale-receipt diagnostics, joined live GPU jobs (from /v1/workflow gpu-jobs and managed dispatch), and ordered path_to_qualified for every canonical EvolutionCandidate in the caller\'s organization.
+         * @param {ResearchApiGetResearchCandidatesStatusRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getResearchCandidatesStatus(requestParameters: ResearchApiGetResearchCandidatesStatusRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ResearchCandidateStatusOut> {
+            return localVarFp.getResearchCandidatesStatus(requestParameters.project, requestParameters.family, requestParameters.status, requestParameters.id, requestParameters.maxReceiptAgeHours, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns the org\'s canonical ResearchClaims newest-first.
          * @summary Returns the org\'s canonical ResearchClaims newest-first.
          * @param {ResearchApiGetResearchClaimsRequest} requestParameters Request parameters.
@@ -3619,6 +4231,16 @@ export const ResearchApiFactory = function (configuration?: Configuration, baseP
          */
         getResearchDecisions(requestParameters: ResearchApiGetResearchDecisionsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ResearchDecisionsOut> {
             return localVarFp.getResearchDecisions(requestParameters.id, requestParameters.decision, requestParameters.org, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the durable state, scheduler_id, and Science Ledger receipt for one managed science dispatch job.
+         * @summary Returns the durable state, scheduler_id, and Science Ledger receipt for one managed science dispatch job.
+         * @param {ResearchApiGetResearchDispatchByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getResearchDispatchById(requestParameters: ResearchApiGetResearchDispatchByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResearchDispatchResponse> {
+            return localVarFp.getResearchDispatchById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
          * Answers the org\'s evaluations, newest first, the latest filing of each Evaluation Run. ?decision= narrows to one DDT decision, and ?id= reads one filing, whether or not a later filing of its run replaced it. A caller with no org of its own reads the evaluations the org ?org= names granted public, and the 404 an unserved address gets until that org has granted one.
@@ -3740,6 +4362,16 @@ export const ResearchApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.getResearchPromotions(requestParameters.project, requestParameters.candidate, options).then((request) => request(axios, basePath));
         },
         /**
+         * Lists the run receipts the ledger holds for the caller\'s project, newest first: the artifacts filed as kind result whose bytes are JSON naming a hanzo-run-receipt schema. Each row carries the content address; the receipt itself is GET /v1/research/artifacts/{sha256}, byte for byte what was filed, so the address is the proof that nothing changed.
+         * @summary Lists the run receipts the ledger holds for the caller\'s project, newest first: the artifacts filed as kind result whose bytes are JSON naming a hanzo-run-receipt schema.
+         * @param {ResearchApiGetResearchReceiptsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getResearchReceipts(requestParameters: ResearchApiGetResearchReceiptsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ResearchReceiptsOut> {
+            return localVarFp.getResearchReceipts(requestParameters.project, requestParameters.run, requestParameters.sha256, requestParameters.since, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns the org\'s canonical HIP-1404 RegressionRecords newest-first.
          * @summary Returns the org\'s canonical HIP-1404 RegressionRecords newest-first.
          * @param {ResearchApiGetResearchRegressionsRequest} requestParameters Request parameters.
@@ -3757,7 +4389,17 @@ export const ResearchApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         getResearchRuns(requestParameters: ResearchApiGetResearchRunsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<GetResearchRuns200Response> {
-            return localVarFp.getResearchRuns(requestParameters.project, requestParameters.id, requestParameters.key, requestParameters.benchmark, requestParameters.system, requestParameters.study, requestParameters.agentModel, requestParameters.agentHarness, requestParameters.mcpClient, requestParameters.experimentGroup, requestParameters.completion, requestParameters.since, requestParameters.until, requestParameters.org, requestParameters.category, requestParameters.metric, requestParameters.view, requestParameters.limit, requestParameters.cursor, options).then((request) => request(axios, basePath));
+            return localVarFp.getResearchRuns(requestParameters.project, requestParameters.id, requestParameters.key, requestParameters.benchmark, requestParameters.system, requestParameters.study, requestParameters.candidate, requestParameters.agentModel, requestParameters.agentHarness, requestParameters.mcpClient, requestParameters.experimentGroup, requestParameters.completion, requestParameters.since, requestParameters.until, requestParameters.org, requestParameters.category, requestParameters.metric, requestParameters.view, requestParameters.sort, requestParameters.limit, requestParameters.cursor, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the live fleet-wide scientist snapshot for the caller\'s organization: TTL-fresh scientist agent heartbeats across machines combined with live BYO fleet workers, active gpu-jobs and managed dispatch jobs, and the newest canonical runs with normalized scientist attribution.
+         * @summary Returns the live fleet-wide scientist snapshot for the caller\'s organization: TTL-fresh scientist agent heartbeats across machines combined with live BYO fleet workers, active gpu-jobs and managed dispatch jobs, and the newest canonical runs with normalized scientist attribution.
+         * @param {ResearchApiGetResearchScientistsLiveRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getResearchScientistsLive(requestParameters: ResearchApiGetResearchScientistsLiveRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ResearchLiveScientistsOut> {
+            return localVarFp.getResearchScientistsLive(requestParameters.project, requestParameters.host, requestParameters.harness, requestParameters.model, requestParameters.studyId, requestParameters.status, requestParameters.includeStale, requestParameters.ttlSeconds, requestParameters.recentLimit, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns the HIP-1400 component conformance manifest for the research, evolution, evidence, and XP plane.
@@ -3949,6 +4591,36 @@ export const ResearchApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.postResearchDecisions(requestParameters.researchDecision, options).then((request) => request(axios, basePath));
         },
         /**
+         * Schedules a narrowly authorized build, test, train, or bench workload through the managed scheduler while enforcing server-side per-task ($0.50), monthly ($5.00), timeout (900s), concurrency (1 active run), and idempotency caps, and atomically records an attributable Science Ledger receipt.
+         * @summary Schedules a narrowly authorized build, test, train, or bench workload through the managed scheduler while enforcing server-side per-task ($0.50), monthly ($5.00), timeout (900s), concurrency (1 active run), and idempotency caps, and atomically records an attributable Science Ledger receipt.
+         * @param {ResearchApiPostResearchDispatchRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postResearchDispatch(requestParameters: ResearchApiPostResearchDispatchRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResearchDispatchResponse> {
+            return localVarFp.postResearchDispatch(requestParameters.researchDispatchRequest, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Cancels a queued or running science dispatch job, terminates its child process group / cancel hook, and releases its concurrency slot and unspent monthly budget reservation.
+         * @summary Cancels a queued or running science dispatch job, terminates its child process group / cancel hook, and releases its concurrency slot and unspent monthly budget reservation.
+         * @param {ResearchApiPostResearchDispatchByIdCancelRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postResearchDispatchByIdCancel(requestParameters: ResearchApiPostResearchDispatchByIdCancelRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResearchDispatchResponse> {
+            return localVarFp.postResearchDispatchByIdCancel(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Resumes an interrupted in-flight science dispatch job after worker failure from durable state without creating a duplicate job or re-running already-completed or cancelled experiments.
+         * @summary Resumes an interrupted in-flight science dispatch job after worker failure from durable state without creating a duplicate job or re-running already-completed or cancelled experiments.
+         * @param {ResearchApiPostResearchDispatchByIdResumeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postResearchDispatchByIdResume(requestParameters: ResearchApiPostResearchDispatchByIdResumeRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResearchDispatchResponse> {
+            return localVarFp.postResearchDispatchByIdResume(requestParameters.id, requestParameters.researchDispatchResumeIn, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Files a DDT Evaluation Run with the Decision Package Kai produced. The server checks that the run has an id; with a package, that the package\'s hash is its content hash as Kai computes it (every member but hash and trace), that the run\'s outputs.hash is that hash, so the package filed is the one Kai sealed, that the run\'s inputs, when sent, are what the package read, and that the run\'s outputs.readiness states the package\'s verdict. A run is bound to one package: a run id beginning RUN_KAI_ is Kai\'s name for its package\'s hash, and a filing naming another package hash under a run id already filed is refused 409 — a new package is a new run. It lifts the recommendation as Kai\'s DDT export does: the package\'s selection, ranking and flips, and readiness, its verdict on the policy outputs.readiness names; depends is every uri the package read (the run\'s inputs without one), with the hash it read. The same run filed with the same content is the evaluation filed; with other content it is another evaluation, and the earlier one is kept and readable by its id.
          * @summary Files a DDT Evaluation Run with the Decision Package Kai produced.
          * @param {ResearchApiPostResearchEvaluationsRequest} requestParameters Request parameters.
@@ -4039,14 +4711,24 @@ export const ResearchApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.postResearchRegressions(requestParameters.researchRegressionRecord, options).then((request) => request(axios, basePath));
         },
         /**
-         * Records executions: what ran, against which task and split, under which configuration, frozen at which commit, over which dataset bytes, with the numbers it produced and — the field the rest is in service of — whether it reached the end of the questions it set out to answer.  Completion is DERIVED from `questions`, `answered` and `ended`, never taken from the body. A record that omits a count leaves completion `unknown` rather than reading as finished, which is the whole difference between this and a harness checkpoint published as a result. Consent is forced private: recording a run grants no training or publication right, which is a separate call.
-         * @summary Records executions: what ran, against which task and split, under which configuration, frozen at which commit, over which dataset bytes, with the numbers it produced and — the field the rest is in service of — whether it reached the end of the questions it set out to answer.
+         * Registers an execution before it is measured: what is to run, against which task and split, under which configuration, frozen at which commit, over which dataset bytes.  A run filed here carries no number. `measures`, `questions`, `answered`, `ended`, `when`, `by`, cost, duration and evidence are made by the server and refused with 422 when a body sets them: a scored run has one producer, the eval service (POST /v1/eval/runs), which files verdicts it graded itself and stamps the times from its own clock. `when` is the server\'s clock at this call and `by` is the validated caller. Completion is derived, so a run filed here reads `unknown`. Consent is forced private: recording a run grants no training or publication right, which is a separate call.
+         * @summary Registers an execution before it is measured: what is to run, against which task and split, under which configuration, frozen at which commit, over which dataset bytes.
          * @param {ResearchApiPostResearchRunsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         postResearchRuns(requestParameters: ResearchApiPostResearchRunsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResearchRecordBatch> {
             return localVarFp.postResearchRuns(requestParameters.researchRunBatch, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Registers or refreshes a live scientist agent\'s TTL-backed presence record across machines (host, agent_id, canonical harness, canonical model, model_revision, cwd, repo, study_id, active_job_id, task_summary, status). Heartbeats default to a 5-minute TTL and are scoped to the caller\'s validated organization.
+         * @summary Registers or refreshes a live scientist agent\'s TTL-backed presence record across machines (host, agent_id, canonical harness, canonical model, model_revision, cwd, repo, study_id, active_job_id, task_summary, status).
+         * @param {ResearchApiPostResearchScientistsHeartbeatRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postResearchScientistsHeartbeat(requestParameters: ResearchApiPostResearchScientistsHeartbeatRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResearchLiveScientist> {
+            return localVarFp.postResearchScientistsHeartbeat(requestParameters.researchScientistHeartbeatIn, options).then((request) => request(axios, basePath));
         },
         /**
          * Records the questions runs were run to answer, and the findings they reached. A study is what keeps a run from being read as a standalone score.
@@ -4057,6 +4739,16 @@ export const ResearchApiFactory = function (configuration?: Configuration, baseP
          */
         postResearchStudies(requestParameters: ResearchApiPostResearchStudiesRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResearchRecordBatch> {
             return localVarFp.postResearchStudies(requestParameters.researchStudyBatch, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Answers what a verifier needs of the ledger to check a run receipt: the hypothesis registration (when and by whom, both stamped by the server), the runs that have looked at the benchmark, and the stored receipts the lineages cite. Every answer is read from what research holds, never from the receipt under test.
+         * @summary Answers what a verifier needs of the ledger to check a run receipt: the hypothesis registration (when and by whom, both stamped by the server), the runs that have looked at the benchmark, and the stored receipts the lineages cite.
+         * @param {ResearchApiPostResearchVerifyInputRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postResearchVerifyInput(requestParameters: ResearchApiPostResearchVerifyInputRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResearchVerifyOut> {
+            return localVarFp.postResearchVerifyInput(requestParameters.researchVerifyIn, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -4220,6 +4912,48 @@ export interface ResearchApiGetResearchCandidatesFrontierRequest {
      * @memberof ResearchApiGetResearchCandidatesFrontier
      */
     readonly status?: string
+}
+
+/**
+ * Request parameters for getResearchCandidatesStatus operation in ResearchApi.
+ * @export
+ * @interface ResearchApiGetResearchCandidatesStatusRequest
+ */
+export interface ResearchApiGetResearchCandidatesStatusRequest {
+    /**
+     * Project narrows to one project within the caller org. Empty reads all projects.
+     * @type {string}
+     * @memberof ResearchApiGetResearchCandidatesStatus
+     */
+    readonly project?: string
+
+    /**
+     * Family narrows to one normalized model family (e.g. \&quot;zen6\&quot;, \&quot;zen7\&quot;, \&quot;zen8\&quot;).
+     * @type {string}
+     * @memberof ResearchApiGetResearchCandidatesStatus
+     */
+    readonly family?: string
+
+    /**
+     * Status narrows to a candidate lifecycle status or derived readiness (\&quot;qualified\&quot;, \&quot;in_gate\&quot;, \&quot;blocked\&quot;, \&quot;promoted\&quot;).
+     * @type {string}
+     * @memberof ResearchApiGetResearchCandidatesStatus
+     */
+    readonly status?: string
+
+    /**
+     * ID narrows to one candidate by candidate_id.
+     * @type {string}
+     * @memberof ResearchApiGetResearchCandidatesStatus
+     */
+    readonly id?: string
+
+    /**
+     * MaxReceiptAgeHours overrides the receipt freshness window in hours (default 72).
+     * @type {number}
+     * @memberof ResearchApiGetResearchCandidatesStatus
+     */
+    readonly maxReceiptAgeHours?: number
 }
 
 /**
@@ -4444,6 +5178,20 @@ export interface ResearchApiGetResearchDecisionsRequest {
      * @memberof ResearchApiGetResearchDecisions
      */
     readonly org?: string
+}
+
+/**
+ * Request parameters for getResearchDispatchById operation in ResearchApi.
+ * @export
+ * @interface ResearchApiGetResearchDispatchByIdRequest
+ */
+export interface ResearchApiGetResearchDispatchByIdRequest {
+    /**
+     * ID is the dispatch job identifier from the URL path.
+     * @type {string}
+     * @memberof ResearchApiGetResearchDispatchById
+     */
+    readonly id: string
 }
 
 /**
@@ -4741,6 +5489,41 @@ export interface ResearchApiGetResearchPromotionsRequest {
 }
 
 /**
+ * Request parameters for getResearchReceipts operation in ResearchApi.
+ * @export
+ * @interface ResearchApiGetResearchReceiptsRequest
+ */
+export interface ResearchApiGetResearchReceiptsRequest {
+    /**
+     * Project narrows to one project. Empty takes the caller\&#39;s project scope.
+     * @type {string}
+     * @memberof ResearchApiGetResearchReceipts
+     */
+    readonly project?: string
+
+    /**
+     * Run narrows to the receipts of one run, by its id.
+     * @type {string}
+     * @memberof ResearchApiGetResearchReceipts
+     */
+    readonly run?: string
+
+    /**
+     * SHA256 narrows to one receipt by its content address, with or without the sha256: prefix.
+     * @type {string}
+     * @memberof ResearchApiGetResearchReceipts
+     */
+    readonly sha256?: string
+
+    /**
+     * Since bounds the listing to receipts stored at or after this unix second.
+     * @type {number}
+     * @memberof ResearchApiGetResearchReceipts
+     */
+    readonly since?: number
+}
+
+/**
  * Request parameters for getResearchRegressions operation in ResearchApi.
  * @export
  * @interface ResearchApiGetResearchRegressionsRequest
@@ -4808,6 +5591,13 @@ export interface ResearchApiGetResearchRunsRequest {
      * @memberof ResearchApiGetResearchRuns
      */
     readonly study?: string
+
+    /**
+     * Candidate narrows to the runs that name one candidate_id (sha256:&lt;hex&gt;): the runs the promotion gate reads for it.
+     * @type {string}
+     * @memberof ResearchApiGetResearchRuns
+     */
+    readonly candidate?: string
 
     /**
      * AgentModel narrows to runs executed by one or more comma-separated agent models.
@@ -4887,6 +5677,13 @@ export interface ResearchApiGetResearchRunsRequest {
     readonly view?: string
 
     /**
+     * Sort orders the returned runs: newest (default; aliases when_desc, created_at_desc, recent) orders newest-first by run timestamp with deterministic (project, id) tie-breaking; oldest (when_asc, created_at_asc) orders oldest-first; id (id_asc) orders alphabetically by (project, id); id_desc orders reverse alphabetically.
+     * @type {string}
+     * @memberof ResearchApiGetResearchRuns
+     */
+    readonly sort?: string
+
+    /**
      * Limit is how many runs one page carries, 1 to 200. Absent or 0, it is 100: a listing longer than that is read by its &#x60;next&#x60;.
      * @type {number}
      * @memberof ResearchApiGetResearchRuns
@@ -4899,6 +5696,76 @@ export interface ResearchApiGetResearchRunsRequest {
      * @memberof ResearchApiGetResearchRuns
      */
     readonly cursor?: string
+}
+
+/**
+ * Request parameters for getResearchScientistsLive operation in ResearchApi.
+ * @export
+ * @interface ResearchApiGetResearchScientistsLiveRequest
+ */
+export interface ResearchApiGetResearchScientistsLiveRequest {
+    /**
+     * Project narrows scientists and recent runs to one project inside the org. Empty returns the whole org.
+     * @type {string}
+     * @memberof ResearchApiGetResearchScientistsLive
+     */
+    readonly project?: string
+
+    /**
+     * Host narrows live scientists to one hostname (case-insensitive).
+     * @type {string}
+     * @memberof ResearchApiGetResearchScientistsLive
+     */
+    readonly host?: string
+
+    /**
+     * Harness narrows live scientists to one canonical harness identifier.
+     * @type {string}
+     * @memberof ResearchApiGetResearchScientistsLive
+     */
+    readonly harness?: string
+
+    /**
+     * Model narrows live scientists to one canonical model identifier.
+     * @type {string}
+     * @memberof ResearchApiGetResearchScientistsLive
+     */
+    readonly model?: string
+
+    /**
+     * StudyID narrows live scientists, active jobs, and recent runs to one study id.
+     * @type {string}
+     * @memberof ResearchApiGetResearchScientistsLive
+     */
+    readonly studyId?: string
+
+    /**
+     * Status narrows live scientists to one status (active, running, idle, busy, blocked, or offline).
+     * @type {string}
+     * @memberof ResearchApiGetResearchScientistsLive
+     */
+    readonly status?: string
+
+    /**
+     * IncludeStale includes expired or offline scientist heartbeats when true.
+     * @type {boolean}
+     * @memberof ResearchApiGetResearchScientistsLive
+     */
+    readonly includeStale?: boolean
+
+    /**
+     * TTLSeconds optionally overrides the liveness window in seconds when evaluating heartbeat freshness (0 uses each heartbeat\&#39;s recorded TTL, defaulting to 300 seconds).
+     * @type {number}
+     * @memberof ResearchApiGetResearchScientistsLive
+     */
+    readonly ttlSeconds?: number
+
+    /**
+     * RecentLimit bounds how many recent runs appear in recent_runs (1 to 50; default 10).
+     * @type {number}
+     * @memberof ResearchApiGetResearchScientistsLive
+     */
+    readonly recentLimit?: number
 }
 
 /**
@@ -5224,6 +6091,62 @@ export interface ResearchApiPostResearchDecisionsRequest {
 }
 
 /**
+ * Request parameters for postResearchDispatch operation in ResearchApi.
+ * @export
+ * @interface ResearchApiPostResearchDispatchRequest
+ */
+export interface ResearchApiPostResearchDispatchRequest {
+    /**
+     * 
+     * @type {ResearchDispatchRequest}
+     * @memberof ResearchApiPostResearchDispatch
+     */
+    readonly researchDispatchRequest: ResearchDispatchRequest
+
+    /**
+     * IdempotencyKey makes duplicate submissions return the original job without double-charging budgets or launching a second scheduler job. Also read from the Idempotency-Key HTTP header.
+     * @type {string}
+     * @memberof ResearchApiPostResearchDispatch
+     */
+    readonly idempotencyKey?: string
+}
+
+/**
+ * Request parameters for postResearchDispatchByIdCancel operation in ResearchApi.
+ * @export
+ * @interface ResearchApiPostResearchDispatchByIdCancelRequest
+ */
+export interface ResearchApiPostResearchDispatchByIdCancelRequest {
+    /**
+     * ID is the dispatch job identifier from the URL path.
+     * @type {string}
+     * @memberof ResearchApiPostResearchDispatchByIdCancel
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for postResearchDispatchByIdResume operation in ResearchApi.
+ * @export
+ * @interface ResearchApiPostResearchDispatchByIdResumeRequest
+ */
+export interface ResearchApiPostResearchDispatchByIdResumeRequest {
+    /**
+     * ID is the dispatch job identifier from the URL path.
+     * @type {string}
+     * @memberof ResearchApiPostResearchDispatchByIdResume
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {ResearchDispatchResumeIn}
+     * @memberof ResearchApiPostResearchDispatchByIdResume
+     */
+    readonly researchDispatchResumeIn: ResearchDispatchResumeIn
+}
+
+/**
  * Request parameters for postResearchEvaluations operation in ResearchApi.
  * @export
  * @interface ResearchApiPostResearchEvaluationsRequest
@@ -5364,6 +6287,20 @@ export interface ResearchApiPostResearchRunsRequest {
 }
 
 /**
+ * Request parameters for postResearchScientistsHeartbeat operation in ResearchApi.
+ * @export
+ * @interface ResearchApiPostResearchScientistsHeartbeatRequest
+ */
+export interface ResearchApiPostResearchScientistsHeartbeatRequest {
+    /**
+     * 
+     * @type {ResearchScientistHeartbeatIn}
+     * @memberof ResearchApiPostResearchScientistsHeartbeat
+     */
+    readonly researchScientistHeartbeatIn: ResearchScientistHeartbeatIn
+}
+
+/**
  * Request parameters for postResearchStudies operation in ResearchApi.
  * @export
  * @interface ResearchApiPostResearchStudiesRequest
@@ -5375,6 +6312,20 @@ export interface ResearchApiPostResearchStudiesRequest {
      * @memberof ResearchApiPostResearchStudies
      */
     readonly researchStudyBatch: ResearchStudyBatch
+}
+
+/**
+ * Request parameters for postResearchVerifyInput operation in ResearchApi.
+ * @export
+ * @interface ResearchApiPostResearchVerifyInputRequest
+ */
+export interface ResearchApiPostResearchVerifyInputRequest {
+    /**
+     * 
+     * @type {ResearchVerifyIn}
+     * @memberof ResearchApiPostResearchVerifyInput
+     */
+    readonly researchVerifyIn: ResearchVerifyIn
 }
 
 /**
@@ -5457,6 +6408,18 @@ export class ResearchApi extends BaseAPI {
     }
 
     /**
+     * Returns the structured 12-gate release matrix, lineage provenance, stale-receipt diagnostics, joined live GPU jobs (from /v1/workflow gpu-jobs and managed dispatch), and ordered path_to_qualified for every canonical EvolutionCandidate in the caller\'s organization.
+     * @summary Returns the structured 12-gate release matrix, lineage provenance, stale-receipt diagnostics, joined live GPU jobs (from /v1/workflow gpu-jobs and managed dispatch), and ordered path_to_qualified for every canonical EvolutionCandidate in the caller\'s organization.
+     * @param {ResearchApiGetResearchCandidatesStatusRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ResearchApi
+     */
+    public getResearchCandidatesStatus(requestParameters: ResearchApiGetResearchCandidatesStatusRequest = {}, options?: RawAxiosRequestConfig) {
+        return ResearchApiFp(this.configuration).getResearchCandidatesStatus(requestParameters.project, requestParameters.family, requestParameters.status, requestParameters.id, requestParameters.maxReceiptAgeHours, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns the org\'s canonical ResearchClaims newest-first.
      * @summary Returns the org\'s canonical ResearchClaims newest-first.
      * @param {ResearchApiGetResearchClaimsRequest} requestParameters Request parameters.
@@ -5514,6 +6477,18 @@ export class ResearchApi extends BaseAPI {
      */
     public getResearchDecisions(requestParameters: ResearchApiGetResearchDecisionsRequest = {}, options?: RawAxiosRequestConfig) {
         return ResearchApiFp(this.configuration).getResearchDecisions(requestParameters.id, requestParameters.decision, requestParameters.org, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the durable state, scheduler_id, and Science Ledger receipt for one managed science dispatch job.
+     * @summary Returns the durable state, scheduler_id, and Science Ledger receipt for one managed science dispatch job.
+     * @param {ResearchApiGetResearchDispatchByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ResearchApi
+     */
+    public getResearchDispatchById(requestParameters: ResearchApiGetResearchDispatchByIdRequest, options?: RawAxiosRequestConfig) {
+        return ResearchApiFp(this.configuration).getResearchDispatchById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -5660,6 +6635,18 @@ export class ResearchApi extends BaseAPI {
     }
 
     /**
+     * Lists the run receipts the ledger holds for the caller\'s project, newest first: the artifacts filed as kind result whose bytes are JSON naming a hanzo-run-receipt schema. Each row carries the content address; the receipt itself is GET /v1/research/artifacts/{sha256}, byte for byte what was filed, so the address is the proof that nothing changed.
+     * @summary Lists the run receipts the ledger holds for the caller\'s project, newest first: the artifacts filed as kind result whose bytes are JSON naming a hanzo-run-receipt schema.
+     * @param {ResearchApiGetResearchReceiptsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ResearchApi
+     */
+    public getResearchReceipts(requestParameters: ResearchApiGetResearchReceiptsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ResearchApiFp(this.configuration).getResearchReceipts(requestParameters.project, requestParameters.run, requestParameters.sha256, requestParameters.since, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns the org\'s canonical HIP-1404 RegressionRecords newest-first.
      * @summary Returns the org\'s canonical HIP-1404 RegressionRecords newest-first.
      * @param {ResearchApiGetResearchRegressionsRequest} requestParameters Request parameters.
@@ -5680,7 +6667,19 @@ export class ResearchApi extends BaseAPI {
      * @memberof ResearchApi
      */
     public getResearchRuns(requestParameters: ResearchApiGetResearchRunsRequest = {}, options?: RawAxiosRequestConfig) {
-        return ResearchApiFp(this.configuration).getResearchRuns(requestParameters.project, requestParameters.id, requestParameters.key, requestParameters.benchmark, requestParameters.system, requestParameters.study, requestParameters.agentModel, requestParameters.agentHarness, requestParameters.mcpClient, requestParameters.experimentGroup, requestParameters.completion, requestParameters.since, requestParameters.until, requestParameters.org, requestParameters.category, requestParameters.metric, requestParameters.view, requestParameters.limit, requestParameters.cursor, options).then((request) => request(this.axios, this.basePath));
+        return ResearchApiFp(this.configuration).getResearchRuns(requestParameters.project, requestParameters.id, requestParameters.key, requestParameters.benchmark, requestParameters.system, requestParameters.study, requestParameters.candidate, requestParameters.agentModel, requestParameters.agentHarness, requestParameters.mcpClient, requestParameters.experimentGroup, requestParameters.completion, requestParameters.since, requestParameters.until, requestParameters.org, requestParameters.category, requestParameters.metric, requestParameters.view, requestParameters.sort, requestParameters.limit, requestParameters.cursor, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the live fleet-wide scientist snapshot for the caller\'s organization: TTL-fresh scientist agent heartbeats across machines combined with live BYO fleet workers, active gpu-jobs and managed dispatch jobs, and the newest canonical runs with normalized scientist attribution.
+     * @summary Returns the live fleet-wide scientist snapshot for the caller\'s organization: TTL-fresh scientist agent heartbeats across machines combined with live BYO fleet workers, active gpu-jobs and managed dispatch jobs, and the newest canonical runs with normalized scientist attribution.
+     * @param {ResearchApiGetResearchScientistsLiveRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ResearchApi
+     */
+    public getResearchScientistsLive(requestParameters: ResearchApiGetResearchScientistsLiveRequest = {}, options?: RawAxiosRequestConfig) {
+        return ResearchApiFp(this.configuration).getResearchScientistsLive(requestParameters.project, requestParameters.host, requestParameters.harness, requestParameters.model, requestParameters.studyId, requestParameters.status, requestParameters.includeStale, requestParameters.ttlSeconds, requestParameters.recentLimit, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -5911,6 +6910,42 @@ export class ResearchApi extends BaseAPI {
     }
 
     /**
+     * Schedules a narrowly authorized build, test, train, or bench workload through the managed scheduler while enforcing server-side per-task ($0.50), monthly ($5.00), timeout (900s), concurrency (1 active run), and idempotency caps, and atomically records an attributable Science Ledger receipt.
+     * @summary Schedules a narrowly authorized build, test, train, or bench workload through the managed scheduler while enforcing server-side per-task ($0.50), monthly ($5.00), timeout (900s), concurrency (1 active run), and idempotency caps, and atomically records an attributable Science Ledger receipt.
+     * @param {ResearchApiPostResearchDispatchRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ResearchApi
+     */
+    public postResearchDispatch(requestParameters: ResearchApiPostResearchDispatchRequest, options?: RawAxiosRequestConfig) {
+        return ResearchApiFp(this.configuration).postResearchDispatch(requestParameters.researchDispatchRequest, requestParameters.idempotencyKey, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Cancels a queued or running science dispatch job, terminates its child process group / cancel hook, and releases its concurrency slot and unspent monthly budget reservation.
+     * @summary Cancels a queued or running science dispatch job, terminates its child process group / cancel hook, and releases its concurrency slot and unspent monthly budget reservation.
+     * @param {ResearchApiPostResearchDispatchByIdCancelRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ResearchApi
+     */
+    public postResearchDispatchByIdCancel(requestParameters: ResearchApiPostResearchDispatchByIdCancelRequest, options?: RawAxiosRequestConfig) {
+        return ResearchApiFp(this.configuration).postResearchDispatchByIdCancel(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Resumes an interrupted in-flight science dispatch job after worker failure from durable state without creating a duplicate job or re-running already-completed or cancelled experiments.
+     * @summary Resumes an interrupted in-flight science dispatch job after worker failure from durable state without creating a duplicate job or re-running already-completed or cancelled experiments.
+     * @param {ResearchApiPostResearchDispatchByIdResumeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ResearchApi
+     */
+    public postResearchDispatchByIdResume(requestParameters: ResearchApiPostResearchDispatchByIdResumeRequest, options?: RawAxiosRequestConfig) {
+        return ResearchApiFp(this.configuration).postResearchDispatchByIdResume(requestParameters.id, requestParameters.researchDispatchResumeIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Files a DDT Evaluation Run with the Decision Package Kai produced. The server checks that the run has an id; with a package, that the package\'s hash is its content hash as Kai computes it (every member but hash and trace), that the run\'s outputs.hash is that hash, so the package filed is the one Kai sealed, that the run\'s inputs, when sent, are what the package read, and that the run\'s outputs.readiness states the package\'s verdict. A run is bound to one package: a run id beginning RUN_KAI_ is Kai\'s name for its package\'s hash, and a filing naming another package hash under a run id already filed is refused 409 — a new package is a new run. It lifts the recommendation as Kai\'s DDT export does: the package\'s selection, ranking and flips, and readiness, its verdict on the policy outputs.readiness names; depends is every uri the package read (the run\'s inputs without one), with the hash it read. The same run filed with the same content is the evaluation filed; with other content it is another evaluation, and the earlier one is kept and readable by its id.
      * @summary Files a DDT Evaluation Run with the Decision Package Kai produced.
      * @param {ResearchApiPostResearchEvaluationsRequest} requestParameters Request parameters.
@@ -6019,8 +7054,8 @@ export class ResearchApi extends BaseAPI {
     }
 
     /**
-     * Records executions: what ran, against which task and split, under which configuration, frozen at which commit, over which dataset bytes, with the numbers it produced and — the field the rest is in service of — whether it reached the end of the questions it set out to answer.  Completion is DERIVED from `questions`, `answered` and `ended`, never taken from the body. A record that omits a count leaves completion `unknown` rather than reading as finished, which is the whole difference between this and a harness checkpoint published as a result. Consent is forced private: recording a run grants no training or publication right, which is a separate call.
-     * @summary Records executions: what ran, against which task and split, under which configuration, frozen at which commit, over which dataset bytes, with the numbers it produced and — the field the rest is in service of — whether it reached the end of the questions it set out to answer.
+     * Registers an execution before it is measured: what is to run, against which task and split, under which configuration, frozen at which commit, over which dataset bytes.  A run filed here carries no number. `measures`, `questions`, `answered`, `ended`, `when`, `by`, cost, duration and evidence are made by the server and refused with 422 when a body sets them: a scored run has one producer, the eval service (POST /v1/eval/runs), which files verdicts it graded itself and stamps the times from its own clock. `when` is the server\'s clock at this call and `by` is the validated caller. Completion is derived, so a run filed here reads `unknown`. Consent is forced private: recording a run grants no training or publication right, which is a separate call.
+     * @summary Registers an execution before it is measured: what is to run, against which task and split, under which configuration, frozen at which commit, over which dataset bytes.
      * @param {ResearchApiPostResearchRunsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -6028,6 +7063,18 @@ export class ResearchApi extends BaseAPI {
      */
     public postResearchRuns(requestParameters: ResearchApiPostResearchRunsRequest, options?: RawAxiosRequestConfig) {
         return ResearchApiFp(this.configuration).postResearchRuns(requestParameters.researchRunBatch, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Registers or refreshes a live scientist agent\'s TTL-backed presence record across machines (host, agent_id, canonical harness, canonical model, model_revision, cwd, repo, study_id, active_job_id, task_summary, status). Heartbeats default to a 5-minute TTL and are scoped to the caller\'s validated organization.
+     * @summary Registers or refreshes a live scientist agent\'s TTL-backed presence record across machines (host, agent_id, canonical harness, canonical model, model_revision, cwd, repo, study_id, active_job_id, task_summary, status).
+     * @param {ResearchApiPostResearchScientistsHeartbeatRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ResearchApi
+     */
+    public postResearchScientistsHeartbeat(requestParameters: ResearchApiPostResearchScientistsHeartbeatRequest, options?: RawAxiosRequestConfig) {
+        return ResearchApiFp(this.configuration).postResearchScientistsHeartbeat(requestParameters.researchScientistHeartbeatIn, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -6040,6 +7087,18 @@ export class ResearchApi extends BaseAPI {
      */
     public postResearchStudies(requestParameters: ResearchApiPostResearchStudiesRequest, options?: RawAxiosRequestConfig) {
         return ResearchApiFp(this.configuration).postResearchStudies(requestParameters.researchStudyBatch, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Answers what a verifier needs of the ledger to check a run receipt: the hypothesis registration (when and by whom, both stamped by the server), the runs that have looked at the benchmark, and the stored receipts the lineages cite. Every answer is read from what research holds, never from the receipt under test.
+     * @summary Answers what a verifier needs of the ledger to check a run receipt: the hypothesis registration (when and by whom, both stamped by the server), the runs that have looked at the benchmark, and the stored receipts the lineages cite.
+     * @param {ResearchApiPostResearchVerifyInputRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ResearchApi
+     */
+    public postResearchVerifyInput(requestParameters: ResearchApiPostResearchVerifyInputRequest, options?: RawAxiosRequestConfig) {
+        return ResearchApiFp(this.configuration).postResearchVerifyInput(requestParameters.researchVerifyIn, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

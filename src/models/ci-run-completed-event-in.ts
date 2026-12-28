@@ -81,7 +81,7 @@ export interface CiRunCompletedEventIn {
      */
     'status'?: string;
     /**
-     * 
+     * SupersededBy is the Forge run that superseded this one by cancelling its queued jobs, and 0 when none did. A superseded run\'s conclusion reads cancelled like any other cancel; this tells them apart.
      * @type {number}
      * @memberof CiRunCompletedEventIn
      */

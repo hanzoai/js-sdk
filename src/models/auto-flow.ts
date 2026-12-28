@@ -27,6 +27,12 @@ export interface AutoFlow {
      */
     'created'?: number;
     /**
+     * DisplayName is the flow\'s latest version display name when populated on list views.
+     * @type {string}
+     * @memberof AutoFlow
+     */
+    'displayName'?: string;
+    /**
      * 
      * @type {string}
      * @memberof AutoFlow

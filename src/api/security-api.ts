@@ -24,9 +24,85 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { ProblemDetails } from '../models';
 // @ts-ignore
+import type { SecurityAccList } from '../models';
+// @ts-ignore
+import type { SecurityAccView } from '../models';
+// @ts-ignore
+import type { SecurityAccreditationDecision } from '../models';
+// @ts-ignore
+import type { SecurityAccreditationReq } from '../models';
+// @ts-ignore
+import type { SecurityAddGraphNodeReq } from '../models';
+// @ts-ignore
+import type { SecurityApprovalList } from '../models';
+// @ts-ignore
+import type { SecurityApprovalView } from '../models';
+// @ts-ignore
+import type { SecurityAttackMatrixView } from '../models';
+// @ts-ignore
+import type { SecurityAuditList } from '../models';
+// @ts-ignore
+import type { SecurityCentre } from '../models';
+// @ts-ignore
+import type { SecurityChatEngagementReq } from '../models';
+// @ts-ignore
+import type { SecurityChatEngagementRes } from '../models';
+// @ts-ignore
+import type { SecurityCheckList } from '../models';
+// @ts-ignore
+import type { SecurityCheckView } from '../models';
+// @ts-ignore
+import type { SecurityClauseCoverage } from '../models';
+// @ts-ignore
+import type { SecurityCoaView } from '../models';
+// @ts-ignore
+import type { SecurityControlList } from '../models';
+// @ts-ignore
+import type { SecurityCreateEngagementReq } from '../models';
+// @ts-ignore
+import type { SecurityCreateFindingReq } from '../models';
+// @ts-ignore
+import type { SecurityCreateRuleReq } from '../models';
+// @ts-ignore
+import type { SecurityCreateTaskReq } from '../models';
+// @ts-ignore
+import type { SecurityCyberFindingList } from '../models';
+// @ts-ignore
+import type { SecurityCyberFindingView } from '../models';
+// @ts-ignore
+import type { SecurityCyberHealthView } from '../models';
+// @ts-ignore
+import type { SecurityCyberRuleList } from '../models';
+// @ts-ignore
+import type { SecurityCyberRuleView } from '../models';
+// @ts-ignore
+import type { SecurityDashboardView } from '../models';
+// @ts-ignore
+import type { SecurityDecideApprovalReq } from '../models';
+// @ts-ignore
+import type { SecurityDeleteRes } from '../models';
+// @ts-ignore
+import type { SecurityDropped } from '../models';
+// @ts-ignore
+import type { SecurityEngagementList } from '../models';
+// @ts-ignore
+import type { SecurityEngagementView } from '../models';
+// @ts-ignore
+import type { SecurityFaqList } from '../models';
+// @ts-ignore
 import type { SecurityFindingList } from '../models';
 // @ts-ignore
 import type { SecurityFindingView } from '../models';
+// @ts-ignore
+import type { SecurityFrameworkList } from '../models';
+// @ts-ignore
+import type { SecurityGraphNodeView } from '../models';
+// @ts-ignore
+import type { SecurityHardeningView } from '../models';
+// @ts-ignore
+import type { SecurityHealthView } from '../models';
+// @ts-ignore
+import type { SecurityMessageList } from '../models';
 // @ts-ignore
 import type { SecurityPgpDecryptReq } from '../models';
 // @ts-ignore
@@ -46,9 +122,23 @@ import type { SecurityPgpVerifyReq } from '../models';
 // @ts-ignore
 import type { SecurityPgpVerifyView } from '../models';
 // @ts-ignore
+import type { SecurityPolicyList } from '../models';
+// @ts-ignore
+import type { SecurityProvisionSandboxReq } from '../models';
+// @ts-ignore
+import type { SecurityRecordList } from '../models';
+// @ts-ignore
+import type { SecurityRecordTrafficReq } from '../models';
+// @ts-ignore
 import type { SecurityRuleList } from '../models';
 // @ts-ignore
 import type { SecurityRuleset } from '../models';
+// @ts-ignore
+import type { SecuritySandboxView } from '../models';
+// @ts-ignore
+import type { SecuritySbomHealth } from '../models';
+// @ts-ignore
+import type { SecuritySbomView } from '../models';
 // @ts-ignore
 import type { SecurityScanDetail } from '../models';
 // @ts-ignore
@@ -56,13 +146,1097 @@ import type { SecurityScanList } from '../models';
 // @ts-ignore
 import type { SecurityScanView } from '../models';
 // @ts-ignore
+import type { SecuritySectionWrite } from '../models';
+// @ts-ignore
+import type { SecurityStatusView } from '../models';
+// @ts-ignore
+import type { SecuritySubject } from '../models';
+// @ts-ignore
+import type { SecuritySubjectList } from '../models';
+// @ts-ignore
+import type { SecuritySubjectReq } from '../models';
+// @ts-ignore
+import type { SecuritySubmitApprovalReq } from '../models';
+// @ts-ignore
 import type { SecuritySubmitReq } from '../models';
+// @ts-ignore
+import type { SecuritySubprocessorList } from '../models';
+// @ts-ignore
+import type { SecurityTaskGraphView } from '../models';
+// @ts-ignore
+import type { SecurityTaskList } from '../models';
+// @ts-ignore
+import type { SecurityTaskView } from '../models';
+// @ts-ignore
+import type { SecurityTrafficList } from '../models';
+// @ts-ignore
+import type { SecurityTrafficView } from '../models';
+// @ts-ignore
+import type { SecurityTrustCoverage } from '../models';
+// @ts-ignore
+import type { SecurityTrustDocuments } from '../models';
+// @ts-ignore
+import type { SecurityUpdateFindingReq } from '../models';
+// @ts-ignore
+import type { SecurityUpdateList } from '../models';
+// @ts-ignore
+import type { SecurityVerificationDecision } from '../models';
+// @ts-ignore
+import type { SecurityVerificationReq } from '../models';
+// @ts-ignore
+import type { SecurityVerifyFindingReq } from '../models';
+// @ts-ignore
+import type { SecurityWritten } from '../models';
 /**
  * SecurityApi - axios parameter creator
  * @export
  */
 export const SecurityApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * Removes an org-scoped intercept rule.
+         * @summary Removes an org-scoped intercept rule.
+         * @param {string} id ID is the rule identifier from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteCyberInterceptRulesById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteCyberInterceptRulesById', 'id', id)
+            const localVarPath = `/v1/cyber/intercept/rules/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Removes one record from a section of your organization\'s trust centre. A record that is not there is a 404, never a silent success. A control that belongs to the deployment\'s own inventory is removed by a commit, not by a request.
+         * @summary Removes one record from a section of your organization\'s trust centre.
+         * @param {string} kind Kind is the section — profile, control, document, subprocessor, policy, faq, update or risk. Anything else is not found. The URL is the authority: a value here is bound from the path, which zip binds last.
+         * @param {string} id ID is the record\&#39;s id within that section. The single-valued sections (profile, risk) hold one record whatever id is named.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteTrustByKindById: async (kind: string, id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'kind' is not null or undefined
+            assertParamExists('deleteTrustByKindById', 'kind', kind)
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteTrustByKindById', 'id', id)
+            const localVarPath = `/v1/trust/{kind}/{id}`
+                .replace(`{${"kind"}}`, encodeURIComponent(String(kind)))
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the org\'s tracked accreditation-state records, newest first — evidence entries the org keeps, never a platform certification.
+         * @summary Returns the org\'s tracked accreditation-state records, newest first — evidence entries the org keeps, never a platform certification.
+         * @param {number} [limit] Limit caps the rows returned; non-positive means the server default.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getComplianceAccreditation: async (limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/compliance/accreditation`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one tracked accreditation record.
+         * @summary Returns one tracked accreditation record.
+         * @param {string} id ID is the accreditation record to read, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getComplianceAccreditationById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getComplianceAccreditationById', 'id', id)
+            const localVarPath = `/v1/compliance/accreditation/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * AuditRead is the compliance read of the SHARED tamper-evident audit plane — the SOC 2 posture surface (privileged actions: who started/decided what, when). The org is PINNED to the caller\'s validated org and the rows are narrowed to compliance.* actions. Fail-closed: no principal is a 401, no configured audit store a 501.
+         * @summary AuditRead is the compliance read of the SHARED tamper-evident audit plane — the SOC 2 posture surface (privileged actions: who started/decided what, when).
+         * @param {string} [result] Result filters rows by outcome result: success, deny, or error; empty means all.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getComplianceAudit: async (result?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/compliance/audit`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (result !== undefined) {
+                localVarQueryParameter['result'] = result;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reports subsystem liveness and the wired verification provider. Fail-open on purpose: it never probes the external provider, so a provider outage cannot fail liveness.
+         * @summary Reports subsystem liveness and the wired verification provider.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getComplianceHealth: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/compliance/health`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * ListRecords is the unified compliance-record view for the org: its verifications and accreditation records together, each provider-reported or tracked, never platform-asserted. PII stays in the subject store; records carry only opaque ids and statuses.
+         * @summary ListRecords is the unified compliance-record view for the org: its verifications and accreditation records together, each provider-reported or tracked, never platform-asserted.
+         * @param {number} [limit] Limit caps the rows returned; non-positive means the server default.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getComplianceRecords: async (limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/compliance/records`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Status is the org\'s honest posture read: the wired provider and the per-status tally of its verifications. It is deliberately NOT a boolean \"compliant\" — it reports counts of provider-reported states and carries the boundary disclaimer.
+         * @summary Status is the org\'s honest posture read: the wired provider and the per-status tally of its verifications.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getComplianceStatus: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/compliance/status`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the org\'s subjects as PII-MINIMIZED summaries — no name or email, only whether an email is on file. The full record is returned only by the explicit single-subject read.
+         * @summary Returns the org\'s subjects as PII-MINIMIZED summaries — no name or email, only whether an email is on file.
+         * @param {number} [limit] Limit caps the rows returned; non-positive means the server default.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getComplianceSubjects: async (limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/compliance/subjects`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one subject WITH its contact PII — the only surface that returns it, and only to the owning org. The response is never cached by any intermediary.
+         * @summary Returns one subject WITH its contact PII — the only surface that returns it, and only to the owning org.
+         * @param {string} id ID is the subject to read, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getComplianceSubjectsById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getComplianceSubjectsById', 'id', id)
+            const localVarPath = `/v1/compliance/subjects/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the org\'s KYC/KYB verifications, newest first — opaque subject references and provider-reported statuses only, no subject PII.
+         * @summary Returns the org\'s KYC/KYB verifications, newest first — opaque subject references and provider-reported statuses only, no subject PII.
+         * @param {number} [limit] Limit caps the rows returned; non-positive means the server default.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getComplianceVerifications: async (limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/compliance/verifications`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one verification — its opaque subject reference and provider-reported status, no subject PII.
+         * @summary Returns one verification — its opaque subject reference and provider-reported status, no subject PII.
+         * @param {string} id ID is the verification to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getComplianceVerificationsById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getComplianceVerificationsById', 'id', id)
+            const localVarPath = `/v1/compliance/verifications/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns risk-scored action approvals for the caller\'s org.
+         * @summary Returns risk-scored action approvals for the caller\'s org.
+         * @param {string} [engagementId] EngagementID narrows approvals to one engagement.
+         * @param {string} [status] Status narrows approvals to pending, approved, denied, or always_allow.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberApprovals: async (engagementId?: string, status?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/cyber/approvals`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (engagementId !== undefined) {
+                localVarQueryParameter['engagementId'] = engagementId;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Projects the org\'s findings onto MITRE ATT&CK tactics and techniques.
+         * @summary Projects the org\'s findings onto MITRE ATT&CK tactics and techniques.
+         * @param {string} [engagementId] EngagementID narrows results to one engagement when non-empty.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberAttack: async (engagementId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/cyber/attack`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (engagementId !== undefined) {
+                localVarQueryParameter['engagementId'] = engagementId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Computes prioritized Courses of Action ranked by severity and risk reduction.
+         * @summary Computes prioritized Courses of Action ranked by severity and risk reduction.
+         * @param {string} [engagementId] EngagementID narrows results to one engagement when non-empty.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberCoa: async (engagementId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/cyber/coa`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (engagementId !== undefined) {
+                localVarQueryParameter['engagementId'] = engagementId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Aggregates engagements, findings, verbatim proof coverage, risk-gate approvals, and traffic counts for the authenticated org.
+         * @summary Aggregates engagements, findings, verbatim proof coverage, risk-gate approvals, and traffic counts for the authenticated org.
+         * @param {string} [engagementId] EngagementID narrows results to one engagement when non-empty.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberDashboard: async (engagementId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/cyber/dashboard`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (engagementId !== undefined) {
+                localVarQueryParameter['engagementId'] = engagementId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns every authorized cyber engagement belonging to the caller\'s org.
+         * @summary Returns every authorized cyber engagement belonging to the caller\'s org.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberEngagements: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/cyber/engagements`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the chronological operator and assistant message transcript for an org-scoped engagement.
+         * @summary Returns the chronological operator and assistant message transcript for an org-scoped engagement.
+         * @param {string} id ID is the engagement identifier from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberEngagementsByIdMessages: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getCyberEngagementsByIdMessages', 'id', id)
+            const localVarPath = `/v1/cyber/engagements/{id}/messages`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns org-scoped findings optionally filtered by engagementId, severity, and status.
+         * @summary Returns org-scoped findings optionally filtered by engagementId, severity, and status.
+         * @param {string} [engagementId] EngagementID narrows findings to one engagement.
+         * @param {string} [severity] Severity narrows findings to critical, high, medium, low, or info.
+         * @param {string} [status] Status narrows findings to open, verified, remediated, or false_positive.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberFindings: async (engagementId?: string, severity?: string, status?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/cyber/findings`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (engagementId !== undefined) {
+                localVarQueryParameter['engagementId'] = engagementId;
+            }
+
+            if (severity !== undefined) {
+                localVarQueryParameter['severity'] = severity;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Evaluates enclave scope enforcement, verbatim proof coverage, and unresolved critical risk.
+         * @summary Evaluates enclave scope enforcement, verbatim proof coverage, and unresolved critical risk.
+         * @param {string} [engagementId] EngagementID narrows results to one engagement when non-empty.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberHardening: async (engagementId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/cyber/hardening`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (engagementId !== undefined) {
+                localVarQueryParameter['engagementId'] = engagementId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns liveness status for the native Hanzo Cyber cloud subsystem.
+         * @summary Returns liveness status for the native Hanzo Cyber cloud subsystem.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberHealth: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/cyber/health`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns scope and intercept governance rules for the caller\'s org.
+         * @summary Returns scope and intercept governance rules for the caller\'s org.
+         * @param {string} [engagementId] EngagementID narrows results to one engagement when non-empty.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberInterceptRules: async (engagementId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/cyber/intercept/rules`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (engagementId !== undefined) {
+                localVarQueryParameter['engagementId'] = engagementId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns cyber tasks belonging to the caller\'s org, optionally filtered by engagementId.
+         * @summary Returns cyber tasks belonging to the caller\'s org, optionally filtered by engagementId.
+         * @param {string} [engagementId] EngagementID narrows results to one engagement when non-empty.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberTasks: async (engagementId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/cyber/tasks`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (engagementId !== undefined) {
+                localVarQueryParameter['engagementId'] = engagementId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns a task together with its ordered GOAL -> INTENT -> FINDING -> HINT reasoning graph.
+         * @summary Returns a task together with its ordered GOAL -> INTENT -> FINDING -> HINT reasoning graph.
+         * @param {string} id ID is the task identifier from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberTasksByIdGraph: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getCyberTasksByIdGraph', 'id', id)
+            const localVarPath = `/v1/cyber/tasks/{id}/graph`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns captured HTTP exchanges belonging to the caller\'s org.
+         * @summary Returns captured HTTP exchanges belonging to the caller\'s org.
+         * @param {string} [engagementId] EngagementID narrows records to one engagement.
+         * @param {string} [host] Host filters captured exchanges by hostname.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberTraffic: async (engagementId?: string, host?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/cyber/traffic`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (engagementId !== undefined) {
+                localVarQueryParameter['engagementId'] = engagementId;
+            }
+
+            if (host !== undefined) {
+                localVarQueryParameter['host'] = host;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns everything inside one container image, addressed by its digest or by its image ref.  Each component comes back with its name, version, type, package URL and license.  This read is GLOBAL, not tenant-scoped, and deliberately so: a bill of materials belongs to a content-addressed digest rather than to an org, so every caller deploying the same image resolves the same components, and nothing tenant-owned is exposed by it. It still requires an attested caller — global is not public — and answers 401 without one. Ingest is the closed half of the pair.  A miss is not the end of the lookup. The registry is the source of truth, so an unmaterialized ref is pulled from the SBOM attached to that image, persisted, and answered from the store — the first read of a freshly built image pays for the pull, later ones do not. The pull reads OUR registries and nothing else, which is what makes one shared answer trustworthy for every tenant: an attached document is whoever controls that repository speaking, so a ref outside them answers 404 rather than a stranger\'s account of what is in their image. A bare digest with no repository is not pullable and answers an honest 404, as does a ref with no attached document. Repeated ingests collapse to the latest, components come back ordered by type then name, and a result over 5000 components is capped with `truncated` set. When the datastore is not connected the answer is 503 rather than a fabricated empty image.
+         * @summary Returns everything inside one container image, addressed by its digest or by its image ref.
+         * @param {string} wildcard1 Ref is the image to resolve, either its content-addressed digest (&#x60;sha256:…&#x60;) or its full reference (&#x60;oci.hanzo.ai/hanzo/cloud:v1&#x60;). Both are matched, so either spelling of one image answers the same components. It is the greedy tail of the address, so slashes, a tag and a digest all travel in it whole, and a percent-encoded ref is decoded before it is looked up. Empty is a 400, never a scan of the store.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSbomByWildcard1: async (wildcard1: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'wildcard1' is not null or undefined
+            assertParamExists('getSbomByWildcard1', 'wildcard1', wildcard1)
+            const localVarPath = `/v1/sbom/{wildcard1}`
+                .replace(`{${"wildcard1"}}`, encodeURIComponent(String(wildcard1)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Health is a pure liveness probe: the service is up; datastore reflects whether the datastore store is connected. Not JWT-gated, always 200 (a disconnected datastore is degraded-but-alive; the data endpoints report that as 503).
+         * @summary Health is a pure liveness probe: the service is up; datastore reflects whether the datastore store is connected.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSbomHealth: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/sbom/health`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * Is the org\'s findings — rule, severity, path, line, masked preview and fingerprint — newest first, across scans or within one.  A minSeverity outside critical|high|medium|low is refused rather than quietly ignored, so a filter typo cannot read as \"no findings\". Strictly org-scoped, and a caller with no validated org is refused.
          * @summary Is the org\'s findings — rule, severity, path, line, masked preview and fingerprint — newest first, across scans or within one.
@@ -330,6 +1504,1328 @@ export const SecurityApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
+         * Reads YOUR organization\'s whole trust centre, including the addresses of your own gated documents. Same shape as the published endpoint; the difference is that this one is resolved from your validated bearer and shows you your own artifacts.
+         * @summary Reads YOUR organization\'s whole trust centre, including the addresses of your own gated documents.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrust: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/trust`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists every control your organization publishes, with the counts.  A control names what it asserts, the mechanism behind it, the repository and file where that mechanism is enforced, how it is verified, and the framework clauses it maps to. Status is automated, partial or absent — and an absent one still names the clause it would satisfy, which is a roadmap, while never moving a coverage number.
+         * @summary Lists every control your organization publishes, with the counts.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustControls: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/trust/controls`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reads one control by id.
+         * @summary Reads one control by id.
+         * @param {string} id ID is the control\&#39;s id, dotted lowercase — \&quot;iam.pkce.s256\&quot;.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustControlsById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getTrustControlsById', 'id', id)
+            const localVarPath = `/v1/trust/controls/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reads coverage: per framework, how many clauses have an automated control behind them, how many are partial, and how many have none — each carrying the unit it is counted in, because \"12 of 20\" is not a fact until you know what the 20 are.  Nothing here is a verdict. There is no boolean, and a control that only a person has read counts one rung weaker than it claims to be, because only a check that can FAIL is evidence.
+         * @summary Reads coverage: per framework, how many clauses have an automated control behind them, how many are partial, and how many have none — each carrying the unit it is counted in, because \"12 of 20\" is not a fact until you know what the 20 are.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustCoverage: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/trust/coverage`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reads one framework clause by clause: every clause the standard publishes, what covers it, and which controls stand behind it — so a coverage number can be checked line by line rather than taken on trust.
+         * @summary Reads one framework clause by clause: every clause the standard publishes, what covers it, and which controls stand behind it — so a coverage number can be checked line by line rather than taken on trust.
+         * @param {string} framework Framework is the framework id — \&quot;soc2\&quot;, \&quot;iso27001\&quot;, \&quot;nist80053\&quot;.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustCoverageByFramework: async (framework: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'framework' is not null or undefined
+            assertParamExists('getTrustCoverageByFramework', 'framework', framework)
+            const localVarPath = `/v1/trust/coverage/{framework}`
+                .replace(`{${"framework"}}`, encodeURIComponent(String(framework)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists your organization\'s documents. Because this is your own centre, a gated artifact carries its address here; through the published endpoint it does not.
+         * @summary Lists your organization\'s documents.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustDocuments: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/trust/documents`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reads the audit rows that stand behind one control, over a window.  The inventory decides what evidences what: a control names the audit actions that are its trail, and this resolves the control id to those actions and reads them. So evidence cannot drift from the inventory, and it is scoped to your own organization — the query carries no organization field for a caller to fill in.  A control that nothing in the trail evidences says so plainly rather than answering an empty page, because an empty page reads like a clean quarter. A deployment with no audit store answers 501 and says the trail was not read, for the same reason.
+         * @summary Reads the audit rows that stand behind one control, over a window.
+         * @param {string} [control] Control is the control id whose trail to read. Required.
+         * @param {string} [from] From is the inclusive lower bound, an RFC 3339 date or instant (\&quot;2026-01-01\&quot; or \&quot;2026-01-01T00:00:00Z\&quot;). Empty leaves it unbounded. A malformed bound is refused rather than silently widening the window.
+         * @param {string} [to] To is the upper bound, same form and same tolerance.
+         * @param {string} [limit] Limit caps the rows returned, 1..1000, default 100. It is a string because an unparseable value is refused rather than read as zero.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustEvidence: async (control?: string, from?: string, to?: string, limit?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/trust/evidence`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (control !== undefined) {
+                localVarQueryParameter['control'] = control;
+            }
+
+            if (from !== undefined) {
+                localVarQueryParameter['from'] = from;
+            }
+
+            if (to !== undefined) {
+                localVarQueryParameter['to'] = to;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists your knowledge base — the questions a reviewer asks, answered once.
+         * @summary Lists your knowledge base — the questions a reviewer asks, answered once.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustFaq: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/trust/faq`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists the frameworks coverage is computed against, and how many clauses each publishes. That count is the denominator of every coverage number, which is what keeps an uncovered clause visible instead of dropping out of the fraction.
+         * @summary Lists the frameworks coverage is computed against, and how many clauses each publishes.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustFrameworks: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/trust/frameworks`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists your organization\'s published policies.
+         * @summary Lists your organization\'s published policies.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustPolicies: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/trust/policies`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reads your organization\'s trust-centre profile — the name, tagline and summary a visitor sees, whether the centre is published, and where to send somebody who wants a gated document.
+         * @summary Reads your organization\'s trust-centre profile — the name, tagline and summary a visitor sees, whether the centre is published, and where to send somebody who wants a gated document.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustProfile: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/trust/profile`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reads a published trust centre — the whole thing in one answer: the organization\'s profile, its control inventory, coverage computed against each framework\'s whole published clause list, its documents, subprocessors, policies, knowledge base, updates and risk profile.  This is the PUBLIC endpoint and needs no credential, because a published trust centre is a public document. It answers only for an organization that has published one — an organization that has not is not found rather than empty, since an empty centre and a centre nobody meant to show read the same and are not the same thing.  A gated document appears here with its title, its type and its date and NO address: the listing says the artifact exists and that reading it takes a grant. Nothing an independent auditor signed is ever released through this endpoint.
+         * @summary Reads a published trust centre — the whole thing in one answer: the organization\'s profile, its control inventory, coverage computed against each framework\'s whole published clause list, its documents, subprocessors, policies, knowledge base, updates and risk profile.
+         * @param {string} org Org is the organization\&#39;s slug — the name in its address.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustPublishedByOrg: async (org: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'org' is not null or undefined
+            assertParamExists('getTrustPublishedByOrg', 'org', org)
+            const localVarPath = `/v1/trust/published/{org}`
+                .replace(`{${"org"}}`, encodeURIComponent(String(org)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reads your risk profile — the label and value pairs describing what your organization handles and how.
+         * @summary Reads your risk profile — the label and value pairs describing what your organization handles and how.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustRisk: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/trust/risk`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists the third parties your organization sends data to, each naming what it is for.
+         * @summary Lists the third parties your organization sends data to, each naming what it is for.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustSubprocessors: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/trust/subprocessors`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists your trust-centre updates, newest as you ordered them.
+         * @summary Lists your trust-centre updates, newest as you ordered them.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustUpdates: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/trust/updates`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Updates a finding\'s status, bound traffic, evidence quote, or remediation text.
+         * @summary Updates a finding\'s status, bound traffic, evidence quote, or remediation text.
+         * @param {string} id ID is the finding identifier from the URL path.
+         * @param {SecurityUpdateFindingReq} securityUpdateFindingReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchCyberFindingsById: async (id: string, securityUpdateFindingReq: SecurityUpdateFindingReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('patchCyberFindingsById', 'id', id)
+            // verify required parameter 'securityUpdateFindingReq' is not null or undefined
+            assertParamExists('patchCyberFindingsById', 'securityUpdateFindingReq', securityUpdateFindingReq)
+            const localVarPath = `/v1/cyber/findings/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(securityUpdateFindingReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Records an ASSERTED accreditation state for a subject — the subject\'s own assertion, with no verifier. Every CONFIRMED state (provider_verified, reviewer_confirmed) and every rejected/expired state is a DECISION recorded via the decision endpoint, attributed to the reviewer — a create can never stamp a confirmation. The underlying figures (income, net worth) are never stored; only the method, category, and state.
+         * @summary Records an ASSERTED accreditation state for a subject — the subject\'s own assertion, with no verifier.
+         * @param {SecurityAccreditationReq} securityAccreditationReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postComplianceAccreditation: async (securityAccreditationReq: SecurityAccreditationReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'securityAccreditationReq' is not null or undefined
+            assertParamExists('postComplianceAccreditation', 'securityAccreditationReq', securityAccreditationReq)
+            const localVarPath = `/v1/compliance/accreditation`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(securityAccreditationReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Records an org reviewer\'s decision on an accreditation record — a reviewer confirmation, a provider verification the reviewer has evidence of (a CPA/attorney letter, a verifier report), a rejection, or an expiry. ROLE-GATED (an org admin or platform reviewer) and ATTRIBUTED: the reviewer\'s identity is recorded as ReviewerSub and audited. Human-in-the-loop: the platform never confirms on its own, and even a provider_verified state carries the reviewer who recorded it.
+         * @summary Records an org reviewer\'s decision on an accreditation record — a reviewer confirmation, a provider verification the reviewer has evidence of (a CPA/attorney letter, a verifier report), a rejection, or an expiry.
+         * @param {string} id ID is the accreditation record to decide, from the path.
+         * @param {SecurityAccreditationDecision} securityAccreditationDecision 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postComplianceAccreditationByIdDecision: async (id: string, securityAccreditationDecision: SecurityAccreditationDecision, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postComplianceAccreditationByIdDecision', 'id', id)
+            // verify required parameter 'securityAccreditationDecision' is not null or undefined
+            assertParamExists('postComplianceAccreditationByIdDecision', 'securityAccreditationDecision', securityAccreditationDecision)
+            const localVarPath = `/v1/compliance/accreditation/{id}/decision`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(securityAccreditationDecision, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Records a party the org is verifying as part of its own onboarding/compliance — a team member, vendor, customer, or counterparty. The subject\'s contact PII (name/email) is sealed at rest and returned only to the owning org; downstream records reference the subject by opaque id.
+         * @summary Records a party the org is verifying as part of its own onboarding/compliance — a team member, vendor, customer, or counterparty.
+         * @param {SecuritySubjectReq} securitySubjectReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postComplianceSubjects: async (securitySubjectReq: SecuritySubjectReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'securitySubjectReq' is not null or undefined
+            assertParamExists('postComplianceSubjects', 'securitySubjectReq', securitySubjectReq)
+            const localVarPath = `/v1/compliance/subjects`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(securitySubjectReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Begins a KYC/KYB verification of a subject through the wired provider — an existing subject by id, or one created inline from the request. The returned status is provider-reported and never terminal on a fresh start: starting a verification can never yield a verified record, and a provider error is a 502, never a verification.
+         * @summary Begins a KYC/KYB verification of a subject through the wired provider — an existing subject by id, or one created inline from the request.
+         * @param {SecurityVerificationReq} securityVerificationReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postComplianceVerifications: async (securityVerificationReq: SecurityVerificationReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'securityVerificationReq' is not null or undefined
+            assertParamExists('postComplianceVerifications', 'securityVerificationReq', securityVerificationReq)
+            const localVarPath = `/v1/compliance/verifications`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(securityVerificationReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Records a privileged reviewer\'s MANUAL decision on a verification — the human-in-the-loop path, and the ONLY route to a passing status when no real provider is wired. It produces a DISTINCT reviewer_confirmed, never a provider_verified (a provider decision is the provider\'s to report, via the webhook or a reconcile), and it is ROLE-GATED (an org admin or platform reviewer) AND ATTRIBUTED (the reviewer\'s user id is DecidedBy), so a manual pass is always accountable.
+         * @summary Records a privileged reviewer\'s MANUAL decision on a verification — the human-in-the-loop path, and the ONLY route to a passing status when no real provider is wired.
+         * @param {string} id ID is the verification to decide, from the path.
+         * @param {SecurityVerificationDecision} securityVerificationDecision 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postComplianceVerificationsByIdDecision: async (id: string, securityVerificationDecision: SecurityVerificationDecision, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postComplianceVerificationsByIdDecision', 'id', id)
+            // verify required parameter 'securityVerificationDecision' is not null or undefined
+            assertParamExists('postComplianceVerificationsByIdDecision', 'securityVerificationDecision', securityVerificationDecision)
+            const localVarPath = `/v1/compliance/verifications/{id}/decision`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(securityVerificationDecision, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Polls the wired provider for its current decision and records it, ATTRIBUTED to the provider — the internal PULL reconcile. For the Manual provider the check stays pending; for a hosted provider it reflects the provider\'s settled status. A poll error is a 502, never a verification.
+         * @summary Polls the wired provider for its current decision and records it, ATTRIBUTED to the provider — the internal PULL reconcile.
+         * @param {string} id ID is the verification to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postComplianceVerificationsByIdRefresh: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postComplianceVerificationsByIdRefresh', 'id', id)
+            const localVarPath = `/v1/compliance/verifications/{id}/refresh`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * The external PUSH reconcile: a verification provider (or a Hanzo relay) signals that a check settled, and the reconciled check comes back. It authenticates by an HMAC SIGNATURE over the RAW body bytes rather than by a principal — an external caller has no validated org — and the org is then resolved FROM the record the signed provider reference matches, so a call can only ever touch the one tenant that owns that reference.  The body carries NO trusted decision. A valid signature cannot force a status: the reference only says WHICH check to re-read, and the status is then pulled from the wired provider, which stays the source of truth. With no real provider configured a check stays pending, and the only route to a passing status is the role-gated, attributed reviewer decision.  An unknown reference is a benign 200 `{\"ignored\": ...}` no-op, not an error, so a provider replaying stale events neither retry-storms nor learns whether a reference exists in some other tenant. Fails closed otherwise: 501 unless a webhook secret is configured, 401 on a signature that does not verify, 400 with no provider reference, 413 over 1 MiB, and 502 if the secret or the provider is unreachable.
+         * @summary Provider push that settles a verification, authenticated by HMAC signature
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postComplianceVerificationsWebhook: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/compliance/verifications/webhook`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Evaluates a proposed cyber action with deterministic risk scoring and queues it for human approval.
+         * @summary Evaluates a proposed cyber action with deterministic risk scoring and queues it for human approval.
+         * @param {SecuritySubmitApprovalReq} securitySubmitApprovalReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCyberApprovals: async (securitySubmitApprovalReq: SecuritySubmitApprovalReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'securitySubmitApprovalReq' is not null or undefined
+            assertParamExists('postCyberApprovals', 'securitySubmitApprovalReq', securitySubmitApprovalReq)
+            const localVarPath = `/v1/cyber/approvals`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(securitySubmitApprovalReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Records a human Approve, Deny, or Always-Allow decision on a queued risk-gate approval.
+         * @summary Records a human Approve, Deny, or Always-Allow decision on a queued risk-gate approval.
+         * @param {string} id ID is the approval identifier from the URL path.
+         * @param {SecurityDecideApprovalReq} securityDecideApprovalReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCyberApprovalsByIdDecide: async (id: string, securityDecideApprovalReq: SecurityDecideApprovalReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postCyberApprovalsByIdDecide', 'id', id)
+            // verify required parameter 'securityDecideApprovalReq' is not null or undefined
+            assertParamExists('postCyberApprovalsByIdDecide', 'securityDecideApprovalReq', securityDecideApprovalReq)
+            const localVarPath = `/v1/cyber/approvals/{id}/decide`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(securityDecideApprovalReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Creates a new org-scoped cyber engagement workspace with explicit target scope.
+         * @summary Creates a new org-scoped cyber engagement workspace with explicit target scope.
+         * @param {SecurityCreateEngagementReq} securityCreateEngagementReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCyberEngagements: async (securityCreateEngagementReq: SecurityCreateEngagementReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'securityCreateEngagementReq' is not null or undefined
+            assertParamExists('postCyberEngagements', 'securityCreateEngagementReq', securityCreateEngagementReq)
+            const localVarPath = `/v1/cyber/engagements`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(securityCreateEngagementReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Processes an operator prompt or sandbox command with scope enforcement, risk-gate approvals, and isolated sandbox execution.
+         * @summary Processes an operator prompt or sandbox command with scope enforcement, risk-gate approvals, and isolated sandbox execution.
+         * @param {string} id ID is the engagement identifier from the URL path.
+         * @param {SecurityChatEngagementReq} securityChatEngagementReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCyberEngagementsByIdChat: async (id: string, securityChatEngagementReq: SecurityChatEngagementReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postCyberEngagementsByIdChat', 'id', id)
+            // verify required parameter 'securityChatEngagementReq' is not null or undefined
+            assertParamExists('postCyberEngagementsByIdChat', 'securityChatEngagementReq', securityChatEngagementReq)
+            const localVarPath = `/v1/cyber/engagements/{id}/chat`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(securityChatEngagementReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Provisions or resumes an isolated org-scoped sandbox for an engagement via the sandbox plane.
+         * @summary Provisions or resumes an isolated org-scoped sandbox for an engagement via the sandbox plane.
+         * @param {string} id ID is the engagement identifier from the URL path.
+         * @param {SecurityProvisionSandboxReq} securityProvisionSandboxReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCyberEngagementsByIdSandbox: async (id: string, securityProvisionSandboxReq: SecurityProvisionSandboxReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postCyberEngagementsByIdSandbox', 'id', id)
+            // verify required parameter 'securityProvisionSandboxReq' is not null or undefined
+            assertParamExists('postCyberEngagementsByIdSandbox', 'securityProvisionSandboxReq', securityProvisionSandboxReq)
+            const localVarPath = `/v1/cyber/engagements/{id}/sandbox`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(securityProvisionSandboxReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Records a security finding inside an authorized engagement.
+         * @summary Records a security finding inside an authorized engagement.
+         * @param {SecurityCreateFindingReq} securityCreateFindingReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCyberFindings: async (securityCreateFindingReq: SecurityCreateFindingReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'securityCreateFindingReq' is not null or undefined
+            assertParamExists('postCyberFindings', 'securityCreateFindingReq', securityCreateFindingReq)
+            const localVarPath = `/v1/cyber/findings`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(securityCreateFindingReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Performs deterministic verbatim substring verification of a finding\'s evidenceQuote against its bound captured HTTP traffic record.
+         * @summary Performs deterministic verbatim substring verification of a finding\'s evidenceQuote against its bound captured HTTP traffic record.
+         * @param {string} id ID is the finding identifier from the URL path.
+         * @param {SecurityVerifyFindingReq} securityVerifyFindingReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCyberFindingsByIdVerify: async (id: string, securityVerifyFindingReq: SecurityVerifyFindingReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postCyberFindingsByIdVerify', 'id', id)
+            // verify required parameter 'securityVerifyFindingReq' is not null or undefined
+            assertParamExists('postCyberFindingsByIdVerify', 'securityVerifyFindingReq', securityVerifyFindingReq)
+            const localVarPath = `/v1/cyber/findings/{id}/verify`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(securityVerifyFindingReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Adds a scope or intercept governance rule for the caller\'s org.
+         * @summary Adds a scope or intercept governance rule for the caller\'s org.
+         * @param {SecurityCreateRuleReq} securityCreateRuleReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCyberInterceptRules: async (securityCreateRuleReq: SecurityCreateRuleReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'securityCreateRuleReq' is not null or undefined
+            assertParamExists('postCyberInterceptRules', 'securityCreateRuleReq', securityCreateRuleReq)
+            const localVarPath = `/v1/cyber/intercept/rules`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(securityCreateRuleReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Creates a cyber task and initializes its root GOAL node in the reasoning graph.
+         * @summary Creates a cyber task and initializes its root GOAL node in the reasoning graph.
+         * @param {SecurityCreateTaskReq} securityCreateTaskReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCyberTasks: async (securityCreateTaskReq: SecurityCreateTaskReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'securityCreateTaskReq' is not null or undefined
+            assertParamExists('postCyberTasks', 'securityCreateTaskReq', securityCreateTaskReq)
+            const localVarPath = `/v1/cyber/tasks`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(securityCreateTaskReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Appends an intent, finding, hint, or action node to a task\'s reasoning graph.
+         * @summary Appends an intent, finding, hint, or action node to a task\'s reasoning graph.
+         * @param {string} id ID is the task identifier from the URL path.
+         * @param {SecurityAddGraphNodeReq} securityAddGraphNodeReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCyberTasksByIdNodes: async (id: string, securityAddGraphNodeReq: SecurityAddGraphNodeReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postCyberTasksByIdNodes', 'id', id)
+            // verify required parameter 'securityAddGraphNodeReq' is not null or undefined
+            assertParamExists('postCyberTasksByIdNodes', 'securityAddGraphNodeReq', securityAddGraphNodeReq)
+            const localVarPath = `/v1/cyber/tasks/{id}/nodes`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(securityAddGraphNodeReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Stores a captured HTTP exchange for inspection and verbatim finding proof binding.
+         * @summary Stores a captured HTTP exchange for inspection and verbatim finding proof binding.
+         * @param {SecurityRecordTrafficReq} securityRecordTrafficReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCyberTraffic: async (securityRecordTrafficReq: SecurityRecordTrafficReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'securityRecordTrafficReq' is not null or undefined
+            assertParamExists('postCyberTraffic', 'securityRecordTrafficReq', securityRecordTrafficReq)
+            const localVarPath = `/v1/cyber/traffic`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(securityRecordTrafficReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Decrypts an ASCII-armored OpenPGP message using the organization\'s KMS-sealed security key inside the server process, so private key material never leaves KMS/cloud or enters an agent prompt.  Requires org admin, SuperAdmin, or org machine-client authority (such as hanzo-grok-bot or hanzo-cyber-security). Every call is recorded in the organization\'s audit trail without storing plaintext or ciphertext.
          * @summary Decrypts an ASCII-armored OpenPGP message using the organization\'s KMS-sealed security key inside the server process, so private key material never leaves KMS/cloud or enters an agent prompt.
          * @param {SecurityPgpDecryptReq} securityPgpDecryptReq 
@@ -529,6 +3025,54 @@ export const SecurityApiAxiosParamCreator = function (configuration?: Configurat
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * Writes one record into a section of YOUR organization\'s trust centre — profile, control, document, subprocessor, policy, faq, update or risk.  A control written here is held to exactly the rule a control committed to the deployment\'s own inventory is held to, by the same validator: its prose may not claim a certificate and may not name a framework (a framework belongs in the mappings, where it arrives attached to a number), anything short of automated must say what is missing, and a mapping to a clause no framework declares is refused rather than scored as nothing.  A document defaults to GATED. An artifact an independent auditor signed — an attestation report, a certificate, a penetration test, an auditor letter — cannot be made public at all; it is released through a grant. A self-assessment can, because the organization is the one attesting it.  The deployment\'s OWN control inventory is governed in git and is not writable here: naming one of its ids is a conflict, not an overwrite.
+         * @summary Writes one record into a section of YOUR organization\'s trust centre — profile, control, document, subprocessor, policy, faq, update or risk.
+         * @param {string} kind Kind is the section being written. The URL is the authority.
+         * @param {string} id ID is the record\&#39;s id. Omit it on a create and one is minted; the single-valued sections (profile, risk) hold one record whatever is named.
+         * @param {SecuritySectionWrite} securitySectionWrite 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putTrustByKindById: async (kind: string, id: string, securitySectionWrite: SecuritySectionWrite, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'kind' is not null or undefined
+            assertParamExists('putTrustByKindById', 'kind', kind)
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('putTrustByKindById', 'id', id)
+            // verify required parameter 'securitySectionWrite' is not null or undefined
+            assertParamExists('putTrustByKindById', 'securitySectionWrite', securitySectionWrite)
+            const localVarPath = `/v1/trust/{kind}/{id}`
+                .replace(`{${"kind"}}`, encodeURIComponent(String(kind)))
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(securitySectionWrite, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -539,6 +3083,357 @@ export const SecurityApiAxiosParamCreator = function (configuration?: Configurat
 export const SecurityApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SecurityApiAxiosParamCreator(configuration)
     return {
+        /**
+         * Removes an org-scoped intercept rule.
+         * @summary Removes an org-scoped intercept rule.
+         * @param {string} id ID is the rule identifier from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteCyberInterceptRulesById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityDeleteRes>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteCyberInterceptRulesById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.deleteCyberInterceptRulesById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Removes one record from a section of your organization\'s trust centre. A record that is not there is a 404, never a silent success. A control that belongs to the deployment\'s own inventory is removed by a commit, not by a request.
+         * @summary Removes one record from a section of your organization\'s trust centre.
+         * @param {string} kind Kind is the section — profile, control, document, subprocessor, policy, faq, update or risk. Anything else is not found. The URL is the authority: a value here is bound from the path, which zip binds last.
+         * @param {string} id ID is the record\&#39;s id within that section. The single-valued sections (profile, risk) hold one record whatever id is named.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteTrustByKindById(kind: string, id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityDropped>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteTrustByKindById(kind, id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.deleteTrustByKindById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the org\'s tracked accreditation-state records, newest first — evidence entries the org keeps, never a platform certification.
+         * @summary Returns the org\'s tracked accreditation-state records, newest first — evidence entries the org keeps, never a platform certification.
+         * @param {number} [limit] Limit caps the rows returned; non-positive means the server default.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getComplianceAccreditation(limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityAccList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getComplianceAccreditation(limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getComplianceAccreditation']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one tracked accreditation record.
+         * @summary Returns one tracked accreditation record.
+         * @param {string} id ID is the accreditation record to read, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getComplianceAccreditationById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityAccView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getComplianceAccreditationById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getComplianceAccreditationById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * AuditRead is the compliance read of the SHARED tamper-evident audit plane — the SOC 2 posture surface (privileged actions: who started/decided what, when). The org is PINNED to the caller\'s validated org and the rows are narrowed to compliance.* actions. Fail-closed: no principal is a 401, no configured audit store a 501.
+         * @summary AuditRead is the compliance read of the SHARED tamper-evident audit plane — the SOC 2 posture surface (privileged actions: who started/decided what, when).
+         * @param {string} [result] Result filters rows by outcome result: success, deny, or error; empty means all.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getComplianceAudit(result?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityAuditList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getComplianceAudit(result, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getComplianceAudit']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reports subsystem liveness and the wired verification provider. Fail-open on purpose: it never probes the external provider, so a provider outage cannot fail liveness.
+         * @summary Reports subsystem liveness and the wired verification provider.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getComplianceHealth(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityHealthView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getComplianceHealth(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getComplianceHealth']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * ListRecords is the unified compliance-record view for the org: its verifications and accreditation records together, each provider-reported or tracked, never platform-asserted. PII stays in the subject store; records carry only opaque ids and statuses.
+         * @summary ListRecords is the unified compliance-record view for the org: its verifications and accreditation records together, each provider-reported or tracked, never platform-asserted.
+         * @param {number} [limit] Limit caps the rows returned; non-positive means the server default.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getComplianceRecords(limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityRecordList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getComplianceRecords(limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getComplianceRecords']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Status is the org\'s honest posture read: the wired provider and the per-status tally of its verifications. It is deliberately NOT a boolean \"compliant\" — it reports counts of provider-reported states and carries the boundary disclaimer.
+         * @summary Status is the org\'s honest posture read: the wired provider and the per-status tally of its verifications.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getComplianceStatus(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityStatusView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getComplianceStatus(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getComplianceStatus']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the org\'s subjects as PII-MINIMIZED summaries — no name or email, only whether an email is on file. The full record is returned only by the explicit single-subject read.
+         * @summary Returns the org\'s subjects as PII-MINIMIZED summaries — no name or email, only whether an email is on file.
+         * @param {number} [limit] Limit caps the rows returned; non-positive means the server default.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getComplianceSubjects(limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecuritySubjectList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getComplianceSubjects(limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getComplianceSubjects']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one subject WITH its contact PII — the only surface that returns it, and only to the owning org. The response is never cached by any intermediary.
+         * @summary Returns one subject WITH its contact PII — the only surface that returns it, and only to the owning org.
+         * @param {string} id ID is the subject to read, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getComplianceSubjectsById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecuritySubject>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getComplianceSubjectsById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getComplianceSubjectsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the org\'s KYC/KYB verifications, newest first — opaque subject references and provider-reported statuses only, no subject PII.
+         * @summary Returns the org\'s KYC/KYB verifications, newest first — opaque subject references and provider-reported statuses only, no subject PII.
+         * @param {number} [limit] Limit caps the rows returned; non-positive means the server default.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getComplianceVerifications(limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityCheckList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getComplianceVerifications(limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getComplianceVerifications']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one verification — its opaque subject reference and provider-reported status, no subject PII.
+         * @summary Returns one verification — its opaque subject reference and provider-reported status, no subject PII.
+         * @param {string} id ID is the verification to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getComplianceVerificationsById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityCheckView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getComplianceVerificationsById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getComplianceVerificationsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns risk-scored action approvals for the caller\'s org.
+         * @summary Returns risk-scored action approvals for the caller\'s org.
+         * @param {string} [engagementId] EngagementID narrows approvals to one engagement.
+         * @param {string} [status] Status narrows approvals to pending, approved, denied, or always_allow.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCyberApprovals(engagementId?: string, status?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityApprovalList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCyberApprovals(engagementId, status, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getCyberApprovals']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Projects the org\'s findings onto MITRE ATT&CK tactics and techniques.
+         * @summary Projects the org\'s findings onto MITRE ATT&CK tactics and techniques.
+         * @param {string} [engagementId] EngagementID narrows results to one engagement when non-empty.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCyberAttack(engagementId?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityAttackMatrixView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCyberAttack(engagementId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getCyberAttack']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Computes prioritized Courses of Action ranked by severity and risk reduction.
+         * @summary Computes prioritized Courses of Action ranked by severity and risk reduction.
+         * @param {string} [engagementId] EngagementID narrows results to one engagement when non-empty.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCyberCoa(engagementId?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityCoaView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCyberCoa(engagementId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getCyberCoa']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Aggregates engagements, findings, verbatim proof coverage, risk-gate approvals, and traffic counts for the authenticated org.
+         * @summary Aggregates engagements, findings, verbatim proof coverage, risk-gate approvals, and traffic counts for the authenticated org.
+         * @param {string} [engagementId] EngagementID narrows results to one engagement when non-empty.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCyberDashboard(engagementId?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityDashboardView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCyberDashboard(engagementId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getCyberDashboard']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns every authorized cyber engagement belonging to the caller\'s org.
+         * @summary Returns every authorized cyber engagement belonging to the caller\'s org.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCyberEngagements(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityEngagementList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCyberEngagements(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getCyberEngagements']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the chronological operator and assistant message transcript for an org-scoped engagement.
+         * @summary Returns the chronological operator and assistant message transcript for an org-scoped engagement.
+         * @param {string} id ID is the engagement identifier from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCyberEngagementsByIdMessages(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityMessageList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCyberEngagementsByIdMessages(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getCyberEngagementsByIdMessages']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns org-scoped findings optionally filtered by engagementId, severity, and status.
+         * @summary Returns org-scoped findings optionally filtered by engagementId, severity, and status.
+         * @param {string} [engagementId] EngagementID narrows findings to one engagement.
+         * @param {string} [severity] Severity narrows findings to critical, high, medium, low, or info.
+         * @param {string} [status] Status narrows findings to open, verified, remediated, or false_positive.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCyberFindings(engagementId?: string, severity?: string, status?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityCyberFindingList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCyberFindings(engagementId, severity, status, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getCyberFindings']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Evaluates enclave scope enforcement, verbatim proof coverage, and unresolved critical risk.
+         * @summary Evaluates enclave scope enforcement, verbatim proof coverage, and unresolved critical risk.
+         * @param {string} [engagementId] EngagementID narrows results to one engagement when non-empty.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCyberHardening(engagementId?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityHardeningView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCyberHardening(engagementId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getCyberHardening']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns liveness status for the native Hanzo Cyber cloud subsystem.
+         * @summary Returns liveness status for the native Hanzo Cyber cloud subsystem.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCyberHealth(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityCyberHealthView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCyberHealth(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getCyberHealth']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns scope and intercept governance rules for the caller\'s org.
+         * @summary Returns scope and intercept governance rules for the caller\'s org.
+         * @param {string} [engagementId] EngagementID narrows results to one engagement when non-empty.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCyberInterceptRules(engagementId?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityCyberRuleList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCyberInterceptRules(engagementId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getCyberInterceptRules']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns cyber tasks belonging to the caller\'s org, optionally filtered by engagementId.
+         * @summary Returns cyber tasks belonging to the caller\'s org, optionally filtered by engagementId.
+         * @param {string} [engagementId] EngagementID narrows results to one engagement when non-empty.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCyberTasks(engagementId?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityTaskList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCyberTasks(engagementId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getCyberTasks']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns a task together with its ordered GOAL -> INTENT -> FINDING -> HINT reasoning graph.
+         * @summary Returns a task together with its ordered GOAL -> INTENT -> FINDING -> HINT reasoning graph.
+         * @param {string} id ID is the task identifier from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCyberTasksByIdGraph(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityTaskGraphView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCyberTasksByIdGraph(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getCyberTasksByIdGraph']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns captured HTTP exchanges belonging to the caller\'s org.
+         * @summary Returns captured HTTP exchanges belonging to the caller\'s org.
+         * @param {string} [engagementId] EngagementID narrows records to one engagement.
+         * @param {string} [host] Host filters captured exchanges by hostname.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCyberTraffic(engagementId?: string, host?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityTrafficList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCyberTraffic(engagementId, host, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getCyberTraffic']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns everything inside one container image, addressed by its digest or by its image ref.  Each component comes back with its name, version, type, package URL and license.  This read is GLOBAL, not tenant-scoped, and deliberately so: a bill of materials belongs to a content-addressed digest rather than to an org, so every caller deploying the same image resolves the same components, and nothing tenant-owned is exposed by it. It still requires an attested caller — global is not public — and answers 401 without one. Ingest is the closed half of the pair.  A miss is not the end of the lookup. The registry is the source of truth, so an unmaterialized ref is pulled from the SBOM attached to that image, persisted, and answered from the store — the first read of a freshly built image pays for the pull, later ones do not. The pull reads OUR registries and nothing else, which is what makes one shared answer trustworthy for every tenant: an attached document is whoever controls that repository speaking, so a ref outside them answers 404 rather than a stranger\'s account of what is in their image. A bare digest with no repository is not pullable and answers an honest 404, as does a ref with no attached document. Repeated ingests collapse to the latest, components come back ordered by type then name, and a result over 5000 components is capped with `truncated` set. When the datastore is not connected the answer is 503 rather than a fabricated empty image.
+         * @summary Returns everything inside one container image, addressed by its digest or by its image ref.
+         * @param {string} wildcard1 Ref is the image to resolve, either its content-addressed digest (&#x60;sha256:…&#x60;) or its full reference (&#x60;oci.hanzo.ai/hanzo/cloud:v1&#x60;). Both are matched, so either spelling of one image answers the same components. It is the greedy tail of the address, so slashes, a tag and a digest all travel in it whole, and a percent-encoded ref is decoded before it is looked up. Empty is a 400, never a scan of the store.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getSbomByWildcard1(wildcard1: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecuritySbomView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getSbomByWildcard1(wildcard1, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getSbomByWildcard1']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Health is a pure liveness probe: the service is up; datastore reflects whether the datastore store is connected. Not JWT-gated, always 200 (a disconnected datastore is degraded-but-alive; the data endpoints report that as 503).
+         * @summary Health is a pure liveness probe: the service is up; datastore reflects whether the datastore store is connected.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getSbomHealth(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecuritySbomHealth>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getSbomHealth(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getSbomHealth']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
         /**
          * Is the org\'s findings — rule, severity, path, line, masked preview and fingerprint — newest first, across scans or within one.  A minSeverity outside critical|high|medium|low is refused rather than quietly ignored, so a filter typo cannot read as \"no findings\". Strictly org-scoped, and a caller with no validated org is refused.
          * @summary Is the org\'s findings — rule, severity, path, line, masked preview and fingerprint — newest first, across scans or within one.
@@ -630,6 +3525,447 @@ export const SecurityApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Reads YOUR organization\'s whole trust centre, including the addresses of your own gated documents. Same shape as the published endpoint; the difference is that this one is resolved from your validated bearer and shows you your own artifacts.
+         * @summary Reads YOUR organization\'s whole trust centre, including the addresses of your own gated documents.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getTrust(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityCentre>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTrust(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getTrust']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists every control your organization publishes, with the counts.  A control names what it asserts, the mechanism behind it, the repository and file where that mechanism is enforced, how it is verified, and the framework clauses it maps to. Status is automated, partial or absent — and an absent one still names the clause it would satisfy, which is a roadmap, while never moving a coverage number.
+         * @summary Lists every control your organization publishes, with the counts.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getTrustControls(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityControlList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTrustControls(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getTrustControls']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reads one control by id.
+         * @summary Reads one control by id.
+         * @param {string} id ID is the control\&#39;s id, dotted lowercase — \&quot;iam.pkce.s256\&quot;.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getTrustControlsById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTrustControlsById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getTrustControlsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reads coverage: per framework, how many clauses have an automated control behind them, how many are partial, and how many have none — each carrying the unit it is counted in, because \"12 of 20\" is not a fact until you know what the 20 are.  Nothing here is a verdict. There is no boolean, and a control that only a person has read counts one rung weaker than it claims to be, because only a check that can FAIL is evidence.
+         * @summary Reads coverage: per framework, how many clauses have an automated control behind them, how many are partial, and how many have none — each carrying the unit it is counted in, because \"12 of 20\" is not a fact until you know what the 20 are.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getTrustCoverage(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityTrustCoverage>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTrustCoverage(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getTrustCoverage']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reads one framework clause by clause: every clause the standard publishes, what covers it, and which controls stand behind it — so a coverage number can be checked line by line rather than taken on trust.
+         * @summary Reads one framework clause by clause: every clause the standard publishes, what covers it, and which controls stand behind it — so a coverage number can be checked line by line rather than taken on trust.
+         * @param {string} framework Framework is the framework id — \&quot;soc2\&quot;, \&quot;iso27001\&quot;, \&quot;nist80053\&quot;.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getTrustCoverageByFramework(framework: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityClauseCoverage>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTrustCoverageByFramework(framework, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getTrustCoverageByFramework']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists your organization\'s documents. Because this is your own centre, a gated artifact carries its address here; through the published endpoint it does not.
+         * @summary Lists your organization\'s documents.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getTrustDocuments(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityTrustDocuments>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTrustDocuments(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getTrustDocuments']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reads the audit rows that stand behind one control, over a window.  The inventory decides what evidences what: a control names the audit actions that are its trail, and this resolves the control id to those actions and reads them. So evidence cannot drift from the inventory, and it is scoped to your own organization — the query carries no organization field for a caller to fill in.  A control that nothing in the trail evidences says so plainly rather than answering an empty page, because an empty page reads like a clean quarter. A deployment with no audit store answers 501 and says the trail was not read, for the same reason.
+         * @summary Reads the audit rows that stand behind one control, over a window.
+         * @param {string} [control] Control is the control id whose trail to read. Required.
+         * @param {string} [from] From is the inclusive lower bound, an RFC 3339 date or instant (\&quot;2026-01-01\&quot; or \&quot;2026-01-01T00:00:00Z\&quot;). Empty leaves it unbounded. A malformed bound is refused rather than silently widening the window.
+         * @param {string} [to] To is the upper bound, same form and same tolerance.
+         * @param {string} [limit] Limit caps the rows returned, 1..1000, default 100. It is a string because an unparseable value is refused rather than read as zero.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getTrustEvidence(control?: string, from?: string, to?: string, limit?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTrustEvidence(control, from, to, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getTrustEvidence']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists your knowledge base — the questions a reviewer asks, answered once.
+         * @summary Lists your knowledge base — the questions a reviewer asks, answered once.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getTrustFaq(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityFaqList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTrustFaq(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getTrustFaq']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists the frameworks coverage is computed against, and how many clauses each publishes. That count is the denominator of every coverage number, which is what keeps an uncovered clause visible instead of dropping out of the fraction.
+         * @summary Lists the frameworks coverage is computed against, and how many clauses each publishes.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getTrustFrameworks(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityFrameworkList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTrustFrameworks(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getTrustFrameworks']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists your organization\'s published policies.
+         * @summary Lists your organization\'s published policies.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getTrustPolicies(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityPolicyList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTrustPolicies(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getTrustPolicies']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reads your organization\'s trust-centre profile — the name, tagline and summary a visitor sees, whether the centre is published, and where to send somebody who wants a gated document.
+         * @summary Reads your organization\'s trust-centre profile — the name, tagline and summary a visitor sees, whether the centre is published, and where to send somebody who wants a gated document.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getTrustProfile(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTrustProfile(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getTrustProfile']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reads a published trust centre — the whole thing in one answer: the organization\'s profile, its control inventory, coverage computed against each framework\'s whole published clause list, its documents, subprocessors, policies, knowledge base, updates and risk profile.  This is the PUBLIC endpoint and needs no credential, because a published trust centre is a public document. It answers only for an organization that has published one — an organization that has not is not found rather than empty, since an empty centre and a centre nobody meant to show read the same and are not the same thing.  A gated document appears here with its title, its type and its date and NO address: the listing says the artifact exists and that reading it takes a grant. Nothing an independent auditor signed is ever released through this endpoint.
+         * @summary Reads a published trust centre — the whole thing in one answer: the organization\'s profile, its control inventory, coverage computed against each framework\'s whole published clause list, its documents, subprocessors, policies, knowledge base, updates and risk profile.
+         * @param {string} org Org is the organization\&#39;s slug — the name in its address.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getTrustPublishedByOrg(org: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityCentre>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTrustPublishedByOrg(org, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getTrustPublishedByOrg']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reads your risk profile — the label and value pairs describing what your organization handles and how.
+         * @summary Reads your risk profile — the label and value pairs describing what your organization handles and how.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getTrustRisk(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTrustRisk(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getTrustRisk']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists the third parties your organization sends data to, each naming what it is for.
+         * @summary Lists the third parties your organization sends data to, each naming what it is for.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getTrustSubprocessors(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecuritySubprocessorList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTrustSubprocessors(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getTrustSubprocessors']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists your trust-centre updates, newest as you ordered them.
+         * @summary Lists your trust-centre updates, newest as you ordered them.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getTrustUpdates(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityUpdateList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTrustUpdates(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.getTrustUpdates']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Updates a finding\'s status, bound traffic, evidence quote, or remediation text.
+         * @summary Updates a finding\'s status, bound traffic, evidence quote, or remediation text.
+         * @param {string} id ID is the finding identifier from the URL path.
+         * @param {SecurityUpdateFindingReq} securityUpdateFindingReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async patchCyberFindingsById(id: string, securityUpdateFindingReq: SecurityUpdateFindingReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityCyberFindingView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.patchCyberFindingsById(id, securityUpdateFindingReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.patchCyberFindingsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Records an ASSERTED accreditation state for a subject — the subject\'s own assertion, with no verifier. Every CONFIRMED state (provider_verified, reviewer_confirmed) and every rejected/expired state is a DECISION recorded via the decision endpoint, attributed to the reviewer — a create can never stamp a confirmation. The underlying figures (income, net worth) are never stored; only the method, category, and state.
+         * @summary Records an ASSERTED accreditation state for a subject — the subject\'s own assertion, with no verifier.
+         * @param {SecurityAccreditationReq} securityAccreditationReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postComplianceAccreditation(securityAccreditationReq: SecurityAccreditationReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityAccView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postComplianceAccreditation(securityAccreditationReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.postComplianceAccreditation']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Records an org reviewer\'s decision on an accreditation record — a reviewer confirmation, a provider verification the reviewer has evidence of (a CPA/attorney letter, a verifier report), a rejection, or an expiry. ROLE-GATED (an org admin or platform reviewer) and ATTRIBUTED: the reviewer\'s identity is recorded as ReviewerSub and audited. Human-in-the-loop: the platform never confirms on its own, and even a provider_verified state carries the reviewer who recorded it.
+         * @summary Records an org reviewer\'s decision on an accreditation record — a reviewer confirmation, a provider verification the reviewer has evidence of (a CPA/attorney letter, a verifier report), a rejection, or an expiry.
+         * @param {string} id ID is the accreditation record to decide, from the path.
+         * @param {SecurityAccreditationDecision} securityAccreditationDecision 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postComplianceAccreditationByIdDecision(id: string, securityAccreditationDecision: SecurityAccreditationDecision, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityAccView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postComplianceAccreditationByIdDecision(id, securityAccreditationDecision, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.postComplianceAccreditationByIdDecision']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Records a party the org is verifying as part of its own onboarding/compliance — a team member, vendor, customer, or counterparty. The subject\'s contact PII (name/email) is sealed at rest and returned only to the owning org; downstream records reference the subject by opaque id.
+         * @summary Records a party the org is verifying as part of its own onboarding/compliance — a team member, vendor, customer, or counterparty.
+         * @param {SecuritySubjectReq} securitySubjectReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postComplianceSubjects(securitySubjectReq: SecuritySubjectReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecuritySubject>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postComplianceSubjects(securitySubjectReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.postComplianceSubjects']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Begins a KYC/KYB verification of a subject through the wired provider — an existing subject by id, or one created inline from the request. The returned status is provider-reported and never terminal on a fresh start: starting a verification can never yield a verified record, and a provider error is a 502, never a verification.
+         * @summary Begins a KYC/KYB verification of a subject through the wired provider — an existing subject by id, or one created inline from the request.
+         * @param {SecurityVerificationReq} securityVerificationReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postComplianceVerifications(securityVerificationReq: SecurityVerificationReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityCheckView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postComplianceVerifications(securityVerificationReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.postComplianceVerifications']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Records a privileged reviewer\'s MANUAL decision on a verification — the human-in-the-loop path, and the ONLY route to a passing status when no real provider is wired. It produces a DISTINCT reviewer_confirmed, never a provider_verified (a provider decision is the provider\'s to report, via the webhook or a reconcile), and it is ROLE-GATED (an org admin or platform reviewer) AND ATTRIBUTED (the reviewer\'s user id is DecidedBy), so a manual pass is always accountable.
+         * @summary Records a privileged reviewer\'s MANUAL decision on a verification — the human-in-the-loop path, and the ONLY route to a passing status when no real provider is wired.
+         * @param {string} id ID is the verification to decide, from the path.
+         * @param {SecurityVerificationDecision} securityVerificationDecision 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postComplianceVerificationsByIdDecision(id: string, securityVerificationDecision: SecurityVerificationDecision, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityCheckView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postComplianceVerificationsByIdDecision(id, securityVerificationDecision, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.postComplianceVerificationsByIdDecision']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Polls the wired provider for its current decision and records it, ATTRIBUTED to the provider — the internal PULL reconcile. For the Manual provider the check stays pending; for a hosted provider it reflects the provider\'s settled status. A poll error is a 502, never a verification.
+         * @summary Polls the wired provider for its current decision and records it, ATTRIBUTED to the provider — the internal PULL reconcile.
+         * @param {string} id ID is the verification to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postComplianceVerificationsByIdRefresh(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityCheckView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postComplianceVerificationsByIdRefresh(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.postComplianceVerificationsByIdRefresh']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * The external PUSH reconcile: a verification provider (or a Hanzo relay) signals that a check settled, and the reconciled check comes back. It authenticates by an HMAC SIGNATURE over the RAW body bytes rather than by a principal — an external caller has no validated org — and the org is then resolved FROM the record the signed provider reference matches, so a call can only ever touch the one tenant that owns that reference.  The body carries NO trusted decision. A valid signature cannot force a status: the reference only says WHICH check to re-read, and the status is then pulled from the wired provider, which stays the source of truth. With no real provider configured a check stays pending, and the only route to a passing status is the role-gated, attributed reviewer decision.  An unknown reference is a benign 200 `{\"ignored\": ...}` no-op, not an error, so a provider replaying stale events neither retry-storms nor learns whether a reference exists in some other tenant. Fails closed otherwise: 501 unless a webhook secret is configured, 401 on a signature that does not verify, 400 with no provider reference, 413 over 1 MiB, and 502 if the secret or the provider is unreachable.
+         * @summary Provider push that settles a verification, authenticated by HMAC signature
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postComplianceVerificationsWebhook(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postComplianceVerificationsWebhook(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.postComplianceVerificationsWebhook']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Evaluates a proposed cyber action with deterministic risk scoring and queues it for human approval.
+         * @summary Evaluates a proposed cyber action with deterministic risk scoring and queues it for human approval.
+         * @param {SecuritySubmitApprovalReq} securitySubmitApprovalReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postCyberApprovals(securitySubmitApprovalReq: SecuritySubmitApprovalReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityApprovalView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postCyberApprovals(securitySubmitApprovalReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.postCyberApprovals']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Records a human Approve, Deny, or Always-Allow decision on a queued risk-gate approval.
+         * @summary Records a human Approve, Deny, or Always-Allow decision on a queued risk-gate approval.
+         * @param {string} id ID is the approval identifier from the URL path.
+         * @param {SecurityDecideApprovalReq} securityDecideApprovalReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postCyberApprovalsByIdDecide(id: string, securityDecideApprovalReq: SecurityDecideApprovalReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityApprovalView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postCyberApprovalsByIdDecide(id, securityDecideApprovalReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.postCyberApprovalsByIdDecide']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Creates a new org-scoped cyber engagement workspace with explicit target scope.
+         * @summary Creates a new org-scoped cyber engagement workspace with explicit target scope.
+         * @param {SecurityCreateEngagementReq} securityCreateEngagementReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postCyberEngagements(securityCreateEngagementReq: SecurityCreateEngagementReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityEngagementView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postCyberEngagements(securityCreateEngagementReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.postCyberEngagements']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Processes an operator prompt or sandbox command with scope enforcement, risk-gate approvals, and isolated sandbox execution.
+         * @summary Processes an operator prompt or sandbox command with scope enforcement, risk-gate approvals, and isolated sandbox execution.
+         * @param {string} id ID is the engagement identifier from the URL path.
+         * @param {SecurityChatEngagementReq} securityChatEngagementReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postCyberEngagementsByIdChat(id: string, securityChatEngagementReq: SecurityChatEngagementReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityChatEngagementRes>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postCyberEngagementsByIdChat(id, securityChatEngagementReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.postCyberEngagementsByIdChat']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Provisions or resumes an isolated org-scoped sandbox for an engagement via the sandbox plane.
+         * @summary Provisions or resumes an isolated org-scoped sandbox for an engagement via the sandbox plane.
+         * @param {string} id ID is the engagement identifier from the URL path.
+         * @param {SecurityProvisionSandboxReq} securityProvisionSandboxReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postCyberEngagementsByIdSandbox(id: string, securityProvisionSandboxReq: SecurityProvisionSandboxReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecuritySandboxView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postCyberEngagementsByIdSandbox(id, securityProvisionSandboxReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.postCyberEngagementsByIdSandbox']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Records a security finding inside an authorized engagement.
+         * @summary Records a security finding inside an authorized engagement.
+         * @param {SecurityCreateFindingReq} securityCreateFindingReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postCyberFindings(securityCreateFindingReq: SecurityCreateFindingReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityCyberFindingView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postCyberFindings(securityCreateFindingReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.postCyberFindings']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Performs deterministic verbatim substring verification of a finding\'s evidenceQuote against its bound captured HTTP traffic record.
+         * @summary Performs deterministic verbatim substring verification of a finding\'s evidenceQuote against its bound captured HTTP traffic record.
+         * @param {string} id ID is the finding identifier from the URL path.
+         * @param {SecurityVerifyFindingReq} securityVerifyFindingReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postCyberFindingsByIdVerify(id: string, securityVerifyFindingReq: SecurityVerifyFindingReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityCyberFindingView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postCyberFindingsByIdVerify(id, securityVerifyFindingReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.postCyberFindingsByIdVerify']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Adds a scope or intercept governance rule for the caller\'s org.
+         * @summary Adds a scope or intercept governance rule for the caller\'s org.
+         * @param {SecurityCreateRuleReq} securityCreateRuleReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postCyberInterceptRules(securityCreateRuleReq: SecurityCreateRuleReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityCyberRuleView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postCyberInterceptRules(securityCreateRuleReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.postCyberInterceptRules']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Creates a cyber task and initializes its root GOAL node in the reasoning graph.
+         * @summary Creates a cyber task and initializes its root GOAL node in the reasoning graph.
+         * @param {SecurityCreateTaskReq} securityCreateTaskReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postCyberTasks(securityCreateTaskReq: SecurityCreateTaskReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityTaskView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postCyberTasks(securityCreateTaskReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.postCyberTasks']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Appends an intent, finding, hint, or action node to a task\'s reasoning graph.
+         * @summary Appends an intent, finding, hint, or action node to a task\'s reasoning graph.
+         * @param {string} id ID is the task identifier from the URL path.
+         * @param {SecurityAddGraphNodeReq} securityAddGraphNodeReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postCyberTasksByIdNodes(id: string, securityAddGraphNodeReq: SecurityAddGraphNodeReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityGraphNodeView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postCyberTasksByIdNodes(id, securityAddGraphNodeReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.postCyberTasksByIdNodes']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Stores a captured HTTP exchange for inspection and verbatim finding proof binding.
+         * @summary Stores a captured HTTP exchange for inspection and verbatim finding proof binding.
+         * @param {SecurityRecordTrafficReq} securityRecordTrafficReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postCyberTraffic(securityRecordTrafficReq: SecurityRecordTrafficReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityTrafficView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postCyberTraffic(securityRecordTrafficReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.postCyberTraffic']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Decrypts an ASCII-armored OpenPGP message using the organization\'s KMS-sealed security key inside the server process, so private key material never leaves KMS/cloud or enters an agent prompt.  Requires org admin, SuperAdmin, or org machine-client authority (such as hanzo-grok-bot or hanzo-cyber-security). Every call is recorded in the organization\'s audit trail without storing plaintext or ciphertext.
          * @summary Decrypts an ASCII-armored OpenPGP message using the organization\'s KMS-sealed security key inside the server process, so private key material never leaves KMS/cloud or enters an agent prompt.
          * @param {SecurityPgpDecryptReq} securityPgpDecryptReq 
@@ -694,6 +4030,21 @@ export const SecurityApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['SecurityApi.postSecurityScans']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * Writes one record into a section of YOUR organization\'s trust centre — profile, control, document, subprocessor, policy, faq, update or risk.  A control written here is held to exactly the rule a control committed to the deployment\'s own inventory is held to, by the same validator: its prose may not claim a certificate and may not name a framework (a framework belongs in the mappings, where it arrives attached to a number), anything short of automated must say what is missing, and a mapping to a clause no framework declares is refused rather than scored as nothing.  A document defaults to GATED. An artifact an independent auditor signed — an attestation report, a certificate, a penetration test, an auditor letter — cannot be made public at all; it is released through a grant. A self-assessment can, because the organization is the one attesting it.  The deployment\'s OWN control inventory is governed in git and is not writable here: naming one of its ids is a conflict, not an overwrite.
+         * @summary Writes one record into a section of YOUR organization\'s trust centre — profile, control, document, subprocessor, policy, faq, update or risk.
+         * @param {string} kind Kind is the section being written. The URL is the authority.
+         * @param {string} id ID is the record\&#39;s id. Omit it on a create and one is minted; the single-valued sections (profile, risk) hold one record whatever is named.
+         * @param {SecuritySectionWrite} securitySectionWrite 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async putTrustByKindById(kind: string, id: string, securitySectionWrite: SecuritySectionWrite, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SecurityWritten>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.putTrustByKindById(kind, id, securitySectionWrite, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SecurityApi.putTrustByKindById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -704,6 +4055,271 @@ export const SecurityApiFp = function(configuration?: Configuration) {
 export const SecurityApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = SecurityApiFp(configuration)
     return {
+        /**
+         * Removes an org-scoped intercept rule.
+         * @summary Removes an org-scoped intercept rule.
+         * @param {SecurityApiDeleteCyberInterceptRulesByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteCyberInterceptRulesById(requestParameters: SecurityApiDeleteCyberInterceptRulesByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityDeleteRes> {
+            return localVarFp.deleteCyberInterceptRulesById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Removes one record from a section of your organization\'s trust centre. A record that is not there is a 404, never a silent success. A control that belongs to the deployment\'s own inventory is removed by a commit, not by a request.
+         * @summary Removes one record from a section of your organization\'s trust centre.
+         * @param {SecurityApiDeleteTrustByKindByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteTrustByKindById(requestParameters: SecurityApiDeleteTrustByKindByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityDropped> {
+            return localVarFp.deleteTrustByKindById(requestParameters.kind, requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the org\'s tracked accreditation-state records, newest first — evidence entries the org keeps, never a platform certification.
+         * @summary Returns the org\'s tracked accreditation-state records, newest first — evidence entries the org keeps, never a platform certification.
+         * @param {SecurityApiGetComplianceAccreditationRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getComplianceAccreditation(requestParameters: SecurityApiGetComplianceAccreditationRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<SecurityAccList> {
+            return localVarFp.getComplianceAccreditation(requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one tracked accreditation record.
+         * @summary Returns one tracked accreditation record.
+         * @param {SecurityApiGetComplianceAccreditationByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getComplianceAccreditationById(requestParameters: SecurityApiGetComplianceAccreditationByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityAccView> {
+            return localVarFp.getComplianceAccreditationById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * AuditRead is the compliance read of the SHARED tamper-evident audit plane — the SOC 2 posture surface (privileged actions: who started/decided what, when). The org is PINNED to the caller\'s validated org and the rows are narrowed to compliance.* actions. Fail-closed: no principal is a 401, no configured audit store a 501.
+         * @summary AuditRead is the compliance read of the SHARED tamper-evident audit plane — the SOC 2 posture surface (privileged actions: who started/decided what, when).
+         * @param {SecurityApiGetComplianceAuditRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getComplianceAudit(requestParameters: SecurityApiGetComplianceAuditRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<SecurityAuditList> {
+            return localVarFp.getComplianceAudit(requestParameters.result, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reports subsystem liveness and the wired verification provider. Fail-open on purpose: it never probes the external provider, so a provider outage cannot fail liveness.
+         * @summary Reports subsystem liveness and the wired verification provider.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getComplianceHealth(options?: RawAxiosRequestConfig): AxiosPromise<SecurityHealthView> {
+            return localVarFp.getComplianceHealth(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * ListRecords is the unified compliance-record view for the org: its verifications and accreditation records together, each provider-reported or tracked, never platform-asserted. PII stays in the subject store; records carry only opaque ids and statuses.
+         * @summary ListRecords is the unified compliance-record view for the org: its verifications and accreditation records together, each provider-reported or tracked, never platform-asserted.
+         * @param {SecurityApiGetComplianceRecordsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getComplianceRecords(requestParameters: SecurityApiGetComplianceRecordsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<SecurityRecordList> {
+            return localVarFp.getComplianceRecords(requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Status is the org\'s honest posture read: the wired provider and the per-status tally of its verifications. It is deliberately NOT a boolean \"compliant\" — it reports counts of provider-reported states and carries the boundary disclaimer.
+         * @summary Status is the org\'s honest posture read: the wired provider and the per-status tally of its verifications.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getComplianceStatus(options?: RawAxiosRequestConfig): AxiosPromise<SecurityStatusView> {
+            return localVarFp.getComplianceStatus(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the org\'s subjects as PII-MINIMIZED summaries — no name or email, only whether an email is on file. The full record is returned only by the explicit single-subject read.
+         * @summary Returns the org\'s subjects as PII-MINIMIZED summaries — no name or email, only whether an email is on file.
+         * @param {SecurityApiGetComplianceSubjectsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getComplianceSubjects(requestParameters: SecurityApiGetComplianceSubjectsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<SecuritySubjectList> {
+            return localVarFp.getComplianceSubjects(requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one subject WITH its contact PII — the only surface that returns it, and only to the owning org. The response is never cached by any intermediary.
+         * @summary Returns one subject WITH its contact PII — the only surface that returns it, and only to the owning org.
+         * @param {SecurityApiGetComplianceSubjectsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getComplianceSubjectsById(requestParameters: SecurityApiGetComplianceSubjectsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecuritySubject> {
+            return localVarFp.getComplianceSubjectsById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the org\'s KYC/KYB verifications, newest first — opaque subject references and provider-reported statuses only, no subject PII.
+         * @summary Returns the org\'s KYC/KYB verifications, newest first — opaque subject references and provider-reported statuses only, no subject PII.
+         * @param {SecurityApiGetComplianceVerificationsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getComplianceVerifications(requestParameters: SecurityApiGetComplianceVerificationsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<SecurityCheckList> {
+            return localVarFp.getComplianceVerifications(requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one verification — its opaque subject reference and provider-reported status, no subject PII.
+         * @summary Returns one verification — its opaque subject reference and provider-reported status, no subject PII.
+         * @param {SecurityApiGetComplianceVerificationsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getComplianceVerificationsById(requestParameters: SecurityApiGetComplianceVerificationsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityCheckView> {
+            return localVarFp.getComplianceVerificationsById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns risk-scored action approvals for the caller\'s org.
+         * @summary Returns risk-scored action approvals for the caller\'s org.
+         * @param {SecurityApiGetCyberApprovalsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberApprovals(requestParameters: SecurityApiGetCyberApprovalsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<SecurityApprovalList> {
+            return localVarFp.getCyberApprovals(requestParameters.engagementId, requestParameters.status, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Projects the org\'s findings onto MITRE ATT&CK tactics and techniques.
+         * @summary Projects the org\'s findings onto MITRE ATT&CK tactics and techniques.
+         * @param {SecurityApiGetCyberAttackRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberAttack(requestParameters: SecurityApiGetCyberAttackRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<SecurityAttackMatrixView> {
+            return localVarFp.getCyberAttack(requestParameters.engagementId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Computes prioritized Courses of Action ranked by severity and risk reduction.
+         * @summary Computes prioritized Courses of Action ranked by severity and risk reduction.
+         * @param {SecurityApiGetCyberCoaRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberCoa(requestParameters: SecurityApiGetCyberCoaRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<SecurityCoaView> {
+            return localVarFp.getCyberCoa(requestParameters.engagementId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Aggregates engagements, findings, verbatim proof coverage, risk-gate approvals, and traffic counts for the authenticated org.
+         * @summary Aggregates engagements, findings, verbatim proof coverage, risk-gate approvals, and traffic counts for the authenticated org.
+         * @param {SecurityApiGetCyberDashboardRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberDashboard(requestParameters: SecurityApiGetCyberDashboardRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<SecurityDashboardView> {
+            return localVarFp.getCyberDashboard(requestParameters.engagementId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns every authorized cyber engagement belonging to the caller\'s org.
+         * @summary Returns every authorized cyber engagement belonging to the caller\'s org.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberEngagements(options?: RawAxiosRequestConfig): AxiosPromise<SecurityEngagementList> {
+            return localVarFp.getCyberEngagements(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the chronological operator and assistant message transcript for an org-scoped engagement.
+         * @summary Returns the chronological operator and assistant message transcript for an org-scoped engagement.
+         * @param {SecurityApiGetCyberEngagementsByIdMessagesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberEngagementsByIdMessages(requestParameters: SecurityApiGetCyberEngagementsByIdMessagesRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityMessageList> {
+            return localVarFp.getCyberEngagementsByIdMessages(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns org-scoped findings optionally filtered by engagementId, severity, and status.
+         * @summary Returns org-scoped findings optionally filtered by engagementId, severity, and status.
+         * @param {SecurityApiGetCyberFindingsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberFindings(requestParameters: SecurityApiGetCyberFindingsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<SecurityCyberFindingList> {
+            return localVarFp.getCyberFindings(requestParameters.engagementId, requestParameters.severity, requestParameters.status, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Evaluates enclave scope enforcement, verbatim proof coverage, and unresolved critical risk.
+         * @summary Evaluates enclave scope enforcement, verbatim proof coverage, and unresolved critical risk.
+         * @param {SecurityApiGetCyberHardeningRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberHardening(requestParameters: SecurityApiGetCyberHardeningRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<SecurityHardeningView> {
+            return localVarFp.getCyberHardening(requestParameters.engagementId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns liveness status for the native Hanzo Cyber cloud subsystem.
+         * @summary Returns liveness status for the native Hanzo Cyber cloud subsystem.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberHealth(options?: RawAxiosRequestConfig): AxiosPromise<SecurityCyberHealthView> {
+            return localVarFp.getCyberHealth(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns scope and intercept governance rules for the caller\'s org.
+         * @summary Returns scope and intercept governance rules for the caller\'s org.
+         * @param {SecurityApiGetCyberInterceptRulesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberInterceptRules(requestParameters: SecurityApiGetCyberInterceptRulesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<SecurityCyberRuleList> {
+            return localVarFp.getCyberInterceptRules(requestParameters.engagementId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns cyber tasks belonging to the caller\'s org, optionally filtered by engagementId.
+         * @summary Returns cyber tasks belonging to the caller\'s org, optionally filtered by engagementId.
+         * @param {SecurityApiGetCyberTasksRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberTasks(requestParameters: SecurityApiGetCyberTasksRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<SecurityTaskList> {
+            return localVarFp.getCyberTasks(requestParameters.engagementId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns a task together with its ordered GOAL -> INTENT -> FINDING -> HINT reasoning graph.
+         * @summary Returns a task together with its ordered GOAL -> INTENT -> FINDING -> HINT reasoning graph.
+         * @param {SecurityApiGetCyberTasksByIdGraphRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberTasksByIdGraph(requestParameters: SecurityApiGetCyberTasksByIdGraphRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityTaskGraphView> {
+            return localVarFp.getCyberTasksByIdGraph(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns captured HTTP exchanges belonging to the caller\'s org.
+         * @summary Returns captured HTTP exchanges belonging to the caller\'s org.
+         * @param {SecurityApiGetCyberTrafficRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCyberTraffic(requestParameters: SecurityApiGetCyberTrafficRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<SecurityTrafficList> {
+            return localVarFp.getCyberTraffic(requestParameters.engagementId, requestParameters.host, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns everything inside one container image, addressed by its digest or by its image ref.  Each component comes back with its name, version, type, package URL and license.  This read is GLOBAL, not tenant-scoped, and deliberately so: a bill of materials belongs to a content-addressed digest rather than to an org, so every caller deploying the same image resolves the same components, and nothing tenant-owned is exposed by it. It still requires an attested caller — global is not public — and answers 401 without one. Ingest is the closed half of the pair.  A miss is not the end of the lookup. The registry is the source of truth, so an unmaterialized ref is pulled from the SBOM attached to that image, persisted, and answered from the store — the first read of a freshly built image pays for the pull, later ones do not. The pull reads OUR registries and nothing else, which is what makes one shared answer trustworthy for every tenant: an attached document is whoever controls that repository speaking, so a ref outside them answers 404 rather than a stranger\'s account of what is in their image. A bare digest with no repository is not pullable and answers an honest 404, as does a ref with no attached document. Repeated ingests collapse to the latest, components come back ordered by type then name, and a result over 5000 components is capped with `truncated` set. When the datastore is not connected the answer is 503 rather than a fabricated empty image.
+         * @summary Returns everything inside one container image, addressed by its digest or by its image ref.
+         * @param {SecurityApiGetSbomByWildcard1Request} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSbomByWildcard1(requestParameters: SecurityApiGetSbomByWildcard1Request, options?: RawAxiosRequestConfig): AxiosPromise<SecuritySbomView> {
+            return localVarFp.getSbomByWildcard1(requestParameters.wildcard1, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Health is a pure liveness probe: the service is up; datastore reflects whether the datastore store is connected. Not JWT-gated, always 200 (a disconnected datastore is degraded-but-alive; the data endpoints report that as 503).
+         * @summary Health is a pure liveness probe: the service is up; datastore reflects whether the datastore store is connected.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSbomHealth(options?: RawAxiosRequestConfig): AxiosPromise<SecuritySbomHealth> {
+            return localVarFp.getSbomHealth(options).then((request) => request(axios, basePath));
+        },
         /**
          * Is the org\'s findings — rule, severity, path, line, masked preview and fingerprint — newest first, across scans or within one.  A minSeverity outside critical|high|medium|low is refused rather than quietly ignored, so a filter typo cannot read as \"no findings\". Strictly org-scoped, and a caller with no validated org is refused.
          * @summary Is the org\'s findings — rule, severity, path, line, masked preview and fingerprint — newest first, across scans or within one.
@@ -772,6 +4388,334 @@ export const SecurityApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.getSecurityScansById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
+         * Reads YOUR organization\'s whole trust centre, including the addresses of your own gated documents. Same shape as the published endpoint; the difference is that this one is resolved from your validated bearer and shows you your own artifacts.
+         * @summary Reads YOUR organization\'s whole trust centre, including the addresses of your own gated documents.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrust(options?: RawAxiosRequestConfig): AxiosPromise<SecurityCentre> {
+            return localVarFp.getTrust(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists every control your organization publishes, with the counts.  A control names what it asserts, the mechanism behind it, the repository and file where that mechanism is enforced, how it is verified, and the framework clauses it maps to. Status is automated, partial or absent — and an absent one still names the clause it would satisfy, which is a roadmap, while never moving a coverage number.
+         * @summary Lists every control your organization publishes, with the counts.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustControls(options?: RawAxiosRequestConfig): AxiosPromise<SecurityControlList> {
+            return localVarFp.getTrustControls(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reads one control by id.
+         * @summary Reads one control by id.
+         * @param {SecurityApiGetTrustControlsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustControlsById(requestParameters: SecurityApiGetTrustControlsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<any> {
+            return localVarFp.getTrustControlsById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reads coverage: per framework, how many clauses have an automated control behind them, how many are partial, and how many have none — each carrying the unit it is counted in, because \"12 of 20\" is not a fact until you know what the 20 are.  Nothing here is a verdict. There is no boolean, and a control that only a person has read counts one rung weaker than it claims to be, because only a check that can FAIL is evidence.
+         * @summary Reads coverage: per framework, how many clauses have an automated control behind them, how many are partial, and how many have none — each carrying the unit it is counted in, because \"12 of 20\" is not a fact until you know what the 20 are.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustCoverage(options?: RawAxiosRequestConfig): AxiosPromise<SecurityTrustCoverage> {
+            return localVarFp.getTrustCoverage(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reads one framework clause by clause: every clause the standard publishes, what covers it, and which controls stand behind it — so a coverage number can be checked line by line rather than taken on trust.
+         * @summary Reads one framework clause by clause: every clause the standard publishes, what covers it, and which controls stand behind it — so a coverage number can be checked line by line rather than taken on trust.
+         * @param {SecurityApiGetTrustCoverageByFrameworkRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustCoverageByFramework(requestParameters: SecurityApiGetTrustCoverageByFrameworkRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityClauseCoverage> {
+            return localVarFp.getTrustCoverageByFramework(requestParameters.framework, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists your organization\'s documents. Because this is your own centre, a gated artifact carries its address here; through the published endpoint it does not.
+         * @summary Lists your organization\'s documents.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustDocuments(options?: RawAxiosRequestConfig): AxiosPromise<SecurityTrustDocuments> {
+            return localVarFp.getTrustDocuments(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reads the audit rows that stand behind one control, over a window.  The inventory decides what evidences what: a control names the audit actions that are its trail, and this resolves the control id to those actions and reads them. So evidence cannot drift from the inventory, and it is scoped to your own organization — the query carries no organization field for a caller to fill in.  A control that nothing in the trail evidences says so plainly rather than answering an empty page, because an empty page reads like a clean quarter. A deployment with no audit store answers 501 and says the trail was not read, for the same reason.
+         * @summary Reads the audit rows that stand behind one control, over a window.
+         * @param {SecurityApiGetTrustEvidenceRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustEvidence(requestParameters: SecurityApiGetTrustEvidenceRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<any> {
+            return localVarFp.getTrustEvidence(requestParameters.control, requestParameters.from, requestParameters.to, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists your knowledge base — the questions a reviewer asks, answered once.
+         * @summary Lists your knowledge base — the questions a reviewer asks, answered once.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustFaq(options?: RawAxiosRequestConfig): AxiosPromise<SecurityFaqList> {
+            return localVarFp.getTrustFaq(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists the frameworks coverage is computed against, and how many clauses each publishes. That count is the denominator of every coverage number, which is what keeps an uncovered clause visible instead of dropping out of the fraction.
+         * @summary Lists the frameworks coverage is computed against, and how many clauses each publishes.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustFrameworks(options?: RawAxiosRequestConfig): AxiosPromise<SecurityFrameworkList> {
+            return localVarFp.getTrustFrameworks(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists your organization\'s published policies.
+         * @summary Lists your organization\'s published policies.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustPolicies(options?: RawAxiosRequestConfig): AxiosPromise<SecurityPolicyList> {
+            return localVarFp.getTrustPolicies(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reads your organization\'s trust-centre profile — the name, tagline and summary a visitor sees, whether the centre is published, and where to send somebody who wants a gated document.
+         * @summary Reads your organization\'s trust-centre profile — the name, tagline and summary a visitor sees, whether the centre is published, and where to send somebody who wants a gated document.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustProfile(options?: RawAxiosRequestConfig): AxiosPromise<any> {
+            return localVarFp.getTrustProfile(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reads a published trust centre — the whole thing in one answer: the organization\'s profile, its control inventory, coverage computed against each framework\'s whole published clause list, its documents, subprocessors, policies, knowledge base, updates and risk profile.  This is the PUBLIC endpoint and needs no credential, because a published trust centre is a public document. It answers only for an organization that has published one — an organization that has not is not found rather than empty, since an empty centre and a centre nobody meant to show read the same and are not the same thing.  A gated document appears here with its title, its type and its date and NO address: the listing says the artifact exists and that reading it takes a grant. Nothing an independent auditor signed is ever released through this endpoint.
+         * @summary Reads a published trust centre — the whole thing in one answer: the organization\'s profile, its control inventory, coverage computed against each framework\'s whole published clause list, its documents, subprocessors, policies, knowledge base, updates and risk profile.
+         * @param {SecurityApiGetTrustPublishedByOrgRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustPublishedByOrg(requestParameters: SecurityApiGetTrustPublishedByOrgRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityCentre> {
+            return localVarFp.getTrustPublishedByOrg(requestParameters.org, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reads your risk profile — the label and value pairs describing what your organization handles and how.
+         * @summary Reads your risk profile — the label and value pairs describing what your organization handles and how.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustRisk(options?: RawAxiosRequestConfig): AxiosPromise<any> {
+            return localVarFp.getTrustRisk(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists the third parties your organization sends data to, each naming what it is for.
+         * @summary Lists the third parties your organization sends data to, each naming what it is for.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustSubprocessors(options?: RawAxiosRequestConfig): AxiosPromise<SecuritySubprocessorList> {
+            return localVarFp.getTrustSubprocessors(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists your trust-centre updates, newest as you ordered them.
+         * @summary Lists your trust-centre updates, newest as you ordered them.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTrustUpdates(options?: RawAxiosRequestConfig): AxiosPromise<SecurityUpdateList> {
+            return localVarFp.getTrustUpdates(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Updates a finding\'s status, bound traffic, evidence quote, or remediation text.
+         * @summary Updates a finding\'s status, bound traffic, evidence quote, or remediation text.
+         * @param {SecurityApiPatchCyberFindingsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchCyberFindingsById(requestParameters: SecurityApiPatchCyberFindingsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityCyberFindingView> {
+            return localVarFp.patchCyberFindingsById(requestParameters.id, requestParameters.securityUpdateFindingReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Records an ASSERTED accreditation state for a subject — the subject\'s own assertion, with no verifier. Every CONFIRMED state (provider_verified, reviewer_confirmed) and every rejected/expired state is a DECISION recorded via the decision endpoint, attributed to the reviewer — a create can never stamp a confirmation. The underlying figures (income, net worth) are never stored; only the method, category, and state.
+         * @summary Records an ASSERTED accreditation state for a subject — the subject\'s own assertion, with no verifier.
+         * @param {SecurityApiPostComplianceAccreditationRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postComplianceAccreditation(requestParameters: SecurityApiPostComplianceAccreditationRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityAccView> {
+            return localVarFp.postComplianceAccreditation(requestParameters.securityAccreditationReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Records an org reviewer\'s decision on an accreditation record — a reviewer confirmation, a provider verification the reviewer has evidence of (a CPA/attorney letter, a verifier report), a rejection, or an expiry. ROLE-GATED (an org admin or platform reviewer) and ATTRIBUTED: the reviewer\'s identity is recorded as ReviewerSub and audited. Human-in-the-loop: the platform never confirms on its own, and even a provider_verified state carries the reviewer who recorded it.
+         * @summary Records an org reviewer\'s decision on an accreditation record — a reviewer confirmation, a provider verification the reviewer has evidence of (a CPA/attorney letter, a verifier report), a rejection, or an expiry.
+         * @param {SecurityApiPostComplianceAccreditationByIdDecisionRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postComplianceAccreditationByIdDecision(requestParameters: SecurityApiPostComplianceAccreditationByIdDecisionRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityAccView> {
+            return localVarFp.postComplianceAccreditationByIdDecision(requestParameters.id, requestParameters.securityAccreditationDecision, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Records a party the org is verifying as part of its own onboarding/compliance — a team member, vendor, customer, or counterparty. The subject\'s contact PII (name/email) is sealed at rest and returned only to the owning org; downstream records reference the subject by opaque id.
+         * @summary Records a party the org is verifying as part of its own onboarding/compliance — a team member, vendor, customer, or counterparty.
+         * @param {SecurityApiPostComplianceSubjectsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postComplianceSubjects(requestParameters: SecurityApiPostComplianceSubjectsRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecuritySubject> {
+            return localVarFp.postComplianceSubjects(requestParameters.securitySubjectReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Begins a KYC/KYB verification of a subject through the wired provider — an existing subject by id, or one created inline from the request. The returned status is provider-reported and never terminal on a fresh start: starting a verification can never yield a verified record, and a provider error is a 502, never a verification.
+         * @summary Begins a KYC/KYB verification of a subject through the wired provider — an existing subject by id, or one created inline from the request.
+         * @param {SecurityApiPostComplianceVerificationsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postComplianceVerifications(requestParameters: SecurityApiPostComplianceVerificationsRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityCheckView> {
+            return localVarFp.postComplianceVerifications(requestParameters.securityVerificationReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Records a privileged reviewer\'s MANUAL decision on a verification — the human-in-the-loop path, and the ONLY route to a passing status when no real provider is wired. It produces a DISTINCT reviewer_confirmed, never a provider_verified (a provider decision is the provider\'s to report, via the webhook or a reconcile), and it is ROLE-GATED (an org admin or platform reviewer) AND ATTRIBUTED (the reviewer\'s user id is DecidedBy), so a manual pass is always accountable.
+         * @summary Records a privileged reviewer\'s MANUAL decision on a verification — the human-in-the-loop path, and the ONLY route to a passing status when no real provider is wired.
+         * @param {SecurityApiPostComplianceVerificationsByIdDecisionRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postComplianceVerificationsByIdDecision(requestParameters: SecurityApiPostComplianceVerificationsByIdDecisionRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityCheckView> {
+            return localVarFp.postComplianceVerificationsByIdDecision(requestParameters.id, requestParameters.securityVerificationDecision, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Polls the wired provider for its current decision and records it, ATTRIBUTED to the provider — the internal PULL reconcile. For the Manual provider the check stays pending; for a hosted provider it reflects the provider\'s settled status. A poll error is a 502, never a verification.
+         * @summary Polls the wired provider for its current decision and records it, ATTRIBUTED to the provider — the internal PULL reconcile.
+         * @param {SecurityApiPostComplianceVerificationsByIdRefreshRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postComplianceVerificationsByIdRefresh(requestParameters: SecurityApiPostComplianceVerificationsByIdRefreshRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityCheckView> {
+            return localVarFp.postComplianceVerificationsByIdRefresh(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * The external PUSH reconcile: a verification provider (or a Hanzo relay) signals that a check settled, and the reconciled check comes back. It authenticates by an HMAC SIGNATURE over the RAW body bytes rather than by a principal — an external caller has no validated org — and the org is then resolved FROM the record the signed provider reference matches, so a call can only ever touch the one tenant that owns that reference.  The body carries NO trusted decision. A valid signature cannot force a status: the reference only says WHICH check to re-read, and the status is then pulled from the wired provider, which stays the source of truth. With no real provider configured a check stays pending, and the only route to a passing status is the role-gated, attributed reviewer decision.  An unknown reference is a benign 200 `{\"ignored\": ...}` no-op, not an error, so a provider replaying stale events neither retry-storms nor learns whether a reference exists in some other tenant. Fails closed otherwise: 501 unless a webhook secret is configured, 401 on a signature that does not verify, 400 with no provider reference, 413 over 1 MiB, and 502 if the secret or the provider is unreachable.
+         * @summary Provider push that settles a verification, authenticated by HMAC signature
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postComplianceVerificationsWebhook(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postComplianceVerificationsWebhook(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Evaluates a proposed cyber action with deterministic risk scoring and queues it for human approval.
+         * @summary Evaluates a proposed cyber action with deterministic risk scoring and queues it for human approval.
+         * @param {SecurityApiPostCyberApprovalsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCyberApprovals(requestParameters: SecurityApiPostCyberApprovalsRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityApprovalView> {
+            return localVarFp.postCyberApprovals(requestParameters.securitySubmitApprovalReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Records a human Approve, Deny, or Always-Allow decision on a queued risk-gate approval.
+         * @summary Records a human Approve, Deny, or Always-Allow decision on a queued risk-gate approval.
+         * @param {SecurityApiPostCyberApprovalsByIdDecideRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCyberApprovalsByIdDecide(requestParameters: SecurityApiPostCyberApprovalsByIdDecideRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityApprovalView> {
+            return localVarFp.postCyberApprovalsByIdDecide(requestParameters.id, requestParameters.securityDecideApprovalReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Creates a new org-scoped cyber engagement workspace with explicit target scope.
+         * @summary Creates a new org-scoped cyber engagement workspace with explicit target scope.
+         * @param {SecurityApiPostCyberEngagementsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCyberEngagements(requestParameters: SecurityApiPostCyberEngagementsRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityEngagementView> {
+            return localVarFp.postCyberEngagements(requestParameters.securityCreateEngagementReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Processes an operator prompt or sandbox command with scope enforcement, risk-gate approvals, and isolated sandbox execution.
+         * @summary Processes an operator prompt or sandbox command with scope enforcement, risk-gate approvals, and isolated sandbox execution.
+         * @param {SecurityApiPostCyberEngagementsByIdChatRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCyberEngagementsByIdChat(requestParameters: SecurityApiPostCyberEngagementsByIdChatRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityChatEngagementRes> {
+            return localVarFp.postCyberEngagementsByIdChat(requestParameters.id, requestParameters.securityChatEngagementReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Provisions or resumes an isolated org-scoped sandbox for an engagement via the sandbox plane.
+         * @summary Provisions or resumes an isolated org-scoped sandbox for an engagement via the sandbox plane.
+         * @param {SecurityApiPostCyberEngagementsByIdSandboxRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCyberEngagementsByIdSandbox(requestParameters: SecurityApiPostCyberEngagementsByIdSandboxRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecuritySandboxView> {
+            return localVarFp.postCyberEngagementsByIdSandbox(requestParameters.id, requestParameters.securityProvisionSandboxReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Records a security finding inside an authorized engagement.
+         * @summary Records a security finding inside an authorized engagement.
+         * @param {SecurityApiPostCyberFindingsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCyberFindings(requestParameters: SecurityApiPostCyberFindingsRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityCyberFindingView> {
+            return localVarFp.postCyberFindings(requestParameters.securityCreateFindingReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Performs deterministic verbatim substring verification of a finding\'s evidenceQuote against its bound captured HTTP traffic record.
+         * @summary Performs deterministic verbatim substring verification of a finding\'s evidenceQuote against its bound captured HTTP traffic record.
+         * @param {SecurityApiPostCyberFindingsByIdVerifyRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCyberFindingsByIdVerify(requestParameters: SecurityApiPostCyberFindingsByIdVerifyRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityCyberFindingView> {
+            return localVarFp.postCyberFindingsByIdVerify(requestParameters.id, requestParameters.securityVerifyFindingReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Adds a scope or intercept governance rule for the caller\'s org.
+         * @summary Adds a scope or intercept governance rule for the caller\'s org.
+         * @param {SecurityApiPostCyberInterceptRulesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCyberInterceptRules(requestParameters: SecurityApiPostCyberInterceptRulesRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityCyberRuleView> {
+            return localVarFp.postCyberInterceptRules(requestParameters.securityCreateRuleReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Creates a cyber task and initializes its root GOAL node in the reasoning graph.
+         * @summary Creates a cyber task and initializes its root GOAL node in the reasoning graph.
+         * @param {SecurityApiPostCyberTasksRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCyberTasks(requestParameters: SecurityApiPostCyberTasksRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityTaskView> {
+            return localVarFp.postCyberTasks(requestParameters.securityCreateTaskReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Appends an intent, finding, hint, or action node to a task\'s reasoning graph.
+         * @summary Appends an intent, finding, hint, or action node to a task\'s reasoning graph.
+         * @param {SecurityApiPostCyberTasksByIdNodesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCyberTasksByIdNodes(requestParameters: SecurityApiPostCyberTasksByIdNodesRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityGraphNodeView> {
+            return localVarFp.postCyberTasksByIdNodes(requestParameters.id, requestParameters.securityAddGraphNodeReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Stores a captured HTTP exchange for inspection and verbatim finding proof binding.
+         * @summary Stores a captured HTTP exchange for inspection and verbatim finding proof binding.
+         * @param {SecurityApiPostCyberTrafficRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCyberTraffic(requestParameters: SecurityApiPostCyberTrafficRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityTrafficView> {
+            return localVarFp.postCyberTraffic(requestParameters.securityRecordTrafficReq, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Decrypts an ASCII-armored OpenPGP message using the organization\'s KMS-sealed security key inside the server process, so private key material never leaves KMS/cloud or enters an agent prompt.  Requires org admin, SuperAdmin, or org machine-client authority (such as hanzo-grok-bot or hanzo-cyber-security). Every call is recorded in the organization\'s audit trail without storing plaintext or ciphertext.
          * @summary Decrypts an ASCII-armored OpenPGP message using the organization\'s KMS-sealed security key inside the server process, so private key material never leaves KMS/cloud or enters an agent prompt.
          * @param {SecurityApiPostSecurityPgpDecryptRequest} requestParameters Request parameters.
@@ -821,8 +4765,361 @@ export const SecurityApiFactory = function (configuration?: Configuration, baseP
         postSecurityScans(requestParameters: SecurityApiPostSecurityScansRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityScanView> {
             return localVarFp.postSecurityScans(requestParameters.securitySubmitReq, options).then((request) => request(axios, basePath));
         },
+        /**
+         * Writes one record into a section of YOUR organization\'s trust centre — profile, control, document, subprocessor, policy, faq, update or risk.  A control written here is held to exactly the rule a control committed to the deployment\'s own inventory is held to, by the same validator: its prose may not claim a certificate and may not name a framework (a framework belongs in the mappings, where it arrives attached to a number), anything short of automated must say what is missing, and a mapping to a clause no framework declares is refused rather than scored as nothing.  A document defaults to GATED. An artifact an independent auditor signed — an attestation report, a certificate, a penetration test, an auditor letter — cannot be made public at all; it is released through a grant. A self-assessment can, because the organization is the one attesting it.  The deployment\'s OWN control inventory is governed in git and is not writable here: naming one of its ids is a conflict, not an overwrite.
+         * @summary Writes one record into a section of YOUR organization\'s trust centre — profile, control, document, subprocessor, policy, faq, update or risk.
+         * @param {SecurityApiPutTrustByKindByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putTrustByKindById(requestParameters: SecurityApiPutTrustByKindByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<SecurityWritten> {
+            return localVarFp.putTrustByKindById(requestParameters.kind, requestParameters.id, requestParameters.securitySectionWrite, options).then((request) => request(axios, basePath));
+        },
     };
 };
+
+/**
+ * Request parameters for deleteCyberInterceptRulesById operation in SecurityApi.
+ * @export
+ * @interface SecurityApiDeleteCyberInterceptRulesByIdRequest
+ */
+export interface SecurityApiDeleteCyberInterceptRulesByIdRequest {
+    /**
+     * ID is the rule identifier from the URL path.
+     * @type {string}
+     * @memberof SecurityApiDeleteCyberInterceptRulesById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for deleteTrustByKindById operation in SecurityApi.
+ * @export
+ * @interface SecurityApiDeleteTrustByKindByIdRequest
+ */
+export interface SecurityApiDeleteTrustByKindByIdRequest {
+    /**
+     * Kind is the section — profile, control, document, subprocessor, policy, faq, update or risk. Anything else is not found. The URL is the authority: a value here is bound from the path, which zip binds last.
+     * @type {string}
+     * @memberof SecurityApiDeleteTrustByKindById
+     */
+    readonly kind: string
+
+    /**
+     * ID is the record\&#39;s id within that section. The single-valued sections (profile, risk) hold one record whatever id is named.
+     * @type {string}
+     * @memberof SecurityApiDeleteTrustByKindById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getComplianceAccreditation operation in SecurityApi.
+ * @export
+ * @interface SecurityApiGetComplianceAccreditationRequest
+ */
+export interface SecurityApiGetComplianceAccreditationRequest {
+    /**
+     * Limit caps the rows returned; non-positive means the server default.
+     * @type {number}
+     * @memberof SecurityApiGetComplianceAccreditation
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getComplianceAccreditationById operation in SecurityApi.
+ * @export
+ * @interface SecurityApiGetComplianceAccreditationByIdRequest
+ */
+export interface SecurityApiGetComplianceAccreditationByIdRequest {
+    /**
+     * ID is the accreditation record to read, from the path.
+     * @type {string}
+     * @memberof SecurityApiGetComplianceAccreditationById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getComplianceAudit operation in SecurityApi.
+ * @export
+ * @interface SecurityApiGetComplianceAuditRequest
+ */
+export interface SecurityApiGetComplianceAuditRequest {
+    /**
+     * Result filters rows by outcome result: success, deny, or error; empty means all.
+     * @type {string}
+     * @memberof SecurityApiGetComplianceAudit
+     */
+    readonly result?: string
+}
+
+/**
+ * Request parameters for getComplianceRecords operation in SecurityApi.
+ * @export
+ * @interface SecurityApiGetComplianceRecordsRequest
+ */
+export interface SecurityApiGetComplianceRecordsRequest {
+    /**
+     * Limit caps the rows returned; non-positive means the server default.
+     * @type {number}
+     * @memberof SecurityApiGetComplianceRecords
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getComplianceSubjects operation in SecurityApi.
+ * @export
+ * @interface SecurityApiGetComplianceSubjectsRequest
+ */
+export interface SecurityApiGetComplianceSubjectsRequest {
+    /**
+     * Limit caps the rows returned; non-positive means the server default.
+     * @type {number}
+     * @memberof SecurityApiGetComplianceSubjects
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getComplianceSubjectsById operation in SecurityApi.
+ * @export
+ * @interface SecurityApiGetComplianceSubjectsByIdRequest
+ */
+export interface SecurityApiGetComplianceSubjectsByIdRequest {
+    /**
+     * ID is the subject to read, from the path.
+     * @type {string}
+     * @memberof SecurityApiGetComplianceSubjectsById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getComplianceVerifications operation in SecurityApi.
+ * @export
+ * @interface SecurityApiGetComplianceVerificationsRequest
+ */
+export interface SecurityApiGetComplianceVerificationsRequest {
+    /**
+     * Limit caps the rows returned; non-positive means the server default.
+     * @type {number}
+     * @memberof SecurityApiGetComplianceVerifications
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getComplianceVerificationsById operation in SecurityApi.
+ * @export
+ * @interface SecurityApiGetComplianceVerificationsByIdRequest
+ */
+export interface SecurityApiGetComplianceVerificationsByIdRequest {
+    /**
+     * ID is the verification to act on, from the path.
+     * @type {string}
+     * @memberof SecurityApiGetComplianceVerificationsById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getCyberApprovals operation in SecurityApi.
+ * @export
+ * @interface SecurityApiGetCyberApprovalsRequest
+ */
+export interface SecurityApiGetCyberApprovalsRequest {
+    /**
+     * EngagementID narrows approvals to one engagement.
+     * @type {string}
+     * @memberof SecurityApiGetCyberApprovals
+     */
+    readonly engagementId?: string
+
+    /**
+     * Status narrows approvals to pending, approved, denied, or always_allow.
+     * @type {string}
+     * @memberof SecurityApiGetCyberApprovals
+     */
+    readonly status?: string
+}
+
+/**
+ * Request parameters for getCyberAttack operation in SecurityApi.
+ * @export
+ * @interface SecurityApiGetCyberAttackRequest
+ */
+export interface SecurityApiGetCyberAttackRequest {
+    /**
+     * EngagementID narrows results to one engagement when non-empty.
+     * @type {string}
+     * @memberof SecurityApiGetCyberAttack
+     */
+    readonly engagementId?: string
+}
+
+/**
+ * Request parameters for getCyberCoa operation in SecurityApi.
+ * @export
+ * @interface SecurityApiGetCyberCoaRequest
+ */
+export interface SecurityApiGetCyberCoaRequest {
+    /**
+     * EngagementID narrows results to one engagement when non-empty.
+     * @type {string}
+     * @memberof SecurityApiGetCyberCoa
+     */
+    readonly engagementId?: string
+}
+
+/**
+ * Request parameters for getCyberDashboard operation in SecurityApi.
+ * @export
+ * @interface SecurityApiGetCyberDashboardRequest
+ */
+export interface SecurityApiGetCyberDashboardRequest {
+    /**
+     * EngagementID narrows results to one engagement when non-empty.
+     * @type {string}
+     * @memberof SecurityApiGetCyberDashboard
+     */
+    readonly engagementId?: string
+}
+
+/**
+ * Request parameters for getCyberEngagementsByIdMessages operation in SecurityApi.
+ * @export
+ * @interface SecurityApiGetCyberEngagementsByIdMessagesRequest
+ */
+export interface SecurityApiGetCyberEngagementsByIdMessagesRequest {
+    /**
+     * ID is the engagement identifier from the URL path.
+     * @type {string}
+     * @memberof SecurityApiGetCyberEngagementsByIdMessages
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getCyberFindings operation in SecurityApi.
+ * @export
+ * @interface SecurityApiGetCyberFindingsRequest
+ */
+export interface SecurityApiGetCyberFindingsRequest {
+    /**
+     * EngagementID narrows findings to one engagement.
+     * @type {string}
+     * @memberof SecurityApiGetCyberFindings
+     */
+    readonly engagementId?: string
+
+    /**
+     * Severity narrows findings to critical, high, medium, low, or info.
+     * @type {string}
+     * @memberof SecurityApiGetCyberFindings
+     */
+    readonly severity?: string
+
+    /**
+     * Status narrows findings to open, verified, remediated, or false_positive.
+     * @type {string}
+     * @memberof SecurityApiGetCyberFindings
+     */
+    readonly status?: string
+}
+
+/**
+ * Request parameters for getCyberHardening operation in SecurityApi.
+ * @export
+ * @interface SecurityApiGetCyberHardeningRequest
+ */
+export interface SecurityApiGetCyberHardeningRequest {
+    /**
+     * EngagementID narrows results to one engagement when non-empty.
+     * @type {string}
+     * @memberof SecurityApiGetCyberHardening
+     */
+    readonly engagementId?: string
+}
+
+/**
+ * Request parameters for getCyberInterceptRules operation in SecurityApi.
+ * @export
+ * @interface SecurityApiGetCyberInterceptRulesRequest
+ */
+export interface SecurityApiGetCyberInterceptRulesRequest {
+    /**
+     * EngagementID narrows results to one engagement when non-empty.
+     * @type {string}
+     * @memberof SecurityApiGetCyberInterceptRules
+     */
+    readonly engagementId?: string
+}
+
+/**
+ * Request parameters for getCyberTasks operation in SecurityApi.
+ * @export
+ * @interface SecurityApiGetCyberTasksRequest
+ */
+export interface SecurityApiGetCyberTasksRequest {
+    /**
+     * EngagementID narrows results to one engagement when non-empty.
+     * @type {string}
+     * @memberof SecurityApiGetCyberTasks
+     */
+    readonly engagementId?: string
+}
+
+/**
+ * Request parameters for getCyberTasksByIdGraph operation in SecurityApi.
+ * @export
+ * @interface SecurityApiGetCyberTasksByIdGraphRequest
+ */
+export interface SecurityApiGetCyberTasksByIdGraphRequest {
+    /**
+     * ID is the task identifier from the URL path.
+     * @type {string}
+     * @memberof SecurityApiGetCyberTasksByIdGraph
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getCyberTraffic operation in SecurityApi.
+ * @export
+ * @interface SecurityApiGetCyberTrafficRequest
+ */
+export interface SecurityApiGetCyberTrafficRequest {
+    /**
+     * EngagementID narrows records to one engagement.
+     * @type {string}
+     * @memberof SecurityApiGetCyberTraffic
+     */
+    readonly engagementId?: string
+
+    /**
+     * Host filters captured exchanges by hostname.
+     * @type {string}
+     * @memberof SecurityApiGetCyberTraffic
+     */
+    readonly host?: string
+}
+
+/**
+ * Request parameters for getSbomByWildcard1 operation in SecurityApi.
+ * @export
+ * @interface SecurityApiGetSbomByWildcard1Request
+ */
+export interface SecurityApiGetSbomByWildcard1Request {
+    /**
+     * Ref is the image to resolve, either its content-addressed digest (&#x60;sha256:…&#x60;) or its full reference (&#x60;oci.hanzo.ai/hanzo/cloud:v1&#x60;). Both are matched, so either spelling of one image answers the same components. It is the greedy tail of the address, so slashes, a tag and a digest all travel in it whole, and a percent-encoded ref is decoded before it is looked up. Empty is a 400, never a scan of the store.
+     * @type {string}
+     * @memberof SecurityApiGetSbomByWildcard1
+     */
+    readonly wildcard1: string
+}
 
 /**
  * Request parameters for getSecurityFindings operation in SecurityApi.
@@ -892,6 +5189,391 @@ export interface SecurityApiGetSecurityScansByIdRequest {
      * @memberof SecurityApiGetSecurityScansById
      */
     readonly id: string
+}
+
+/**
+ * Request parameters for getTrustControlsById operation in SecurityApi.
+ * @export
+ * @interface SecurityApiGetTrustControlsByIdRequest
+ */
+export interface SecurityApiGetTrustControlsByIdRequest {
+    /**
+     * ID is the control\&#39;s id, dotted lowercase — \&quot;iam.pkce.s256\&quot;.
+     * @type {string}
+     * @memberof SecurityApiGetTrustControlsById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getTrustCoverageByFramework operation in SecurityApi.
+ * @export
+ * @interface SecurityApiGetTrustCoverageByFrameworkRequest
+ */
+export interface SecurityApiGetTrustCoverageByFrameworkRequest {
+    /**
+     * Framework is the framework id — \&quot;soc2\&quot;, \&quot;iso27001\&quot;, \&quot;nist80053\&quot;.
+     * @type {string}
+     * @memberof SecurityApiGetTrustCoverageByFramework
+     */
+    readonly framework: string
+}
+
+/**
+ * Request parameters for getTrustEvidence operation in SecurityApi.
+ * @export
+ * @interface SecurityApiGetTrustEvidenceRequest
+ */
+export interface SecurityApiGetTrustEvidenceRequest {
+    /**
+     * Control is the control id whose trail to read. Required.
+     * @type {string}
+     * @memberof SecurityApiGetTrustEvidence
+     */
+    readonly control?: string
+
+    /**
+     * From is the inclusive lower bound, an RFC 3339 date or instant (\&quot;2026-01-01\&quot; or \&quot;2026-01-01T00:00:00Z\&quot;). Empty leaves it unbounded. A malformed bound is refused rather than silently widening the window.
+     * @type {string}
+     * @memberof SecurityApiGetTrustEvidence
+     */
+    readonly from?: string
+
+    /**
+     * To is the upper bound, same form and same tolerance.
+     * @type {string}
+     * @memberof SecurityApiGetTrustEvidence
+     */
+    readonly to?: string
+
+    /**
+     * Limit caps the rows returned, 1..1000, default 100. It is a string because an unparseable value is refused rather than read as zero.
+     * @type {string}
+     * @memberof SecurityApiGetTrustEvidence
+     */
+    readonly limit?: string
+}
+
+/**
+ * Request parameters for getTrustPublishedByOrg operation in SecurityApi.
+ * @export
+ * @interface SecurityApiGetTrustPublishedByOrgRequest
+ */
+export interface SecurityApiGetTrustPublishedByOrgRequest {
+    /**
+     * Org is the organization\&#39;s slug — the name in its address.
+     * @type {string}
+     * @memberof SecurityApiGetTrustPublishedByOrg
+     */
+    readonly org: string
+}
+
+/**
+ * Request parameters for patchCyberFindingsById operation in SecurityApi.
+ * @export
+ * @interface SecurityApiPatchCyberFindingsByIdRequest
+ */
+export interface SecurityApiPatchCyberFindingsByIdRequest {
+    /**
+     * ID is the finding identifier from the URL path.
+     * @type {string}
+     * @memberof SecurityApiPatchCyberFindingsById
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {SecurityUpdateFindingReq}
+     * @memberof SecurityApiPatchCyberFindingsById
+     */
+    readonly securityUpdateFindingReq: SecurityUpdateFindingReq
+}
+
+/**
+ * Request parameters for postComplianceAccreditation operation in SecurityApi.
+ * @export
+ * @interface SecurityApiPostComplianceAccreditationRequest
+ */
+export interface SecurityApiPostComplianceAccreditationRequest {
+    /**
+     * 
+     * @type {SecurityAccreditationReq}
+     * @memberof SecurityApiPostComplianceAccreditation
+     */
+    readonly securityAccreditationReq: SecurityAccreditationReq
+}
+
+/**
+ * Request parameters for postComplianceAccreditationByIdDecision operation in SecurityApi.
+ * @export
+ * @interface SecurityApiPostComplianceAccreditationByIdDecisionRequest
+ */
+export interface SecurityApiPostComplianceAccreditationByIdDecisionRequest {
+    /**
+     * ID is the accreditation record to decide, from the path.
+     * @type {string}
+     * @memberof SecurityApiPostComplianceAccreditationByIdDecision
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {SecurityAccreditationDecision}
+     * @memberof SecurityApiPostComplianceAccreditationByIdDecision
+     */
+    readonly securityAccreditationDecision: SecurityAccreditationDecision
+}
+
+/**
+ * Request parameters for postComplianceSubjects operation in SecurityApi.
+ * @export
+ * @interface SecurityApiPostComplianceSubjectsRequest
+ */
+export interface SecurityApiPostComplianceSubjectsRequest {
+    /**
+     * 
+     * @type {SecuritySubjectReq}
+     * @memberof SecurityApiPostComplianceSubjects
+     */
+    readonly securitySubjectReq: SecuritySubjectReq
+}
+
+/**
+ * Request parameters for postComplianceVerifications operation in SecurityApi.
+ * @export
+ * @interface SecurityApiPostComplianceVerificationsRequest
+ */
+export interface SecurityApiPostComplianceVerificationsRequest {
+    /**
+     * 
+     * @type {SecurityVerificationReq}
+     * @memberof SecurityApiPostComplianceVerifications
+     */
+    readonly securityVerificationReq: SecurityVerificationReq
+}
+
+/**
+ * Request parameters for postComplianceVerificationsByIdDecision operation in SecurityApi.
+ * @export
+ * @interface SecurityApiPostComplianceVerificationsByIdDecisionRequest
+ */
+export interface SecurityApiPostComplianceVerificationsByIdDecisionRequest {
+    /**
+     * ID is the verification to decide, from the path.
+     * @type {string}
+     * @memberof SecurityApiPostComplianceVerificationsByIdDecision
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {SecurityVerificationDecision}
+     * @memberof SecurityApiPostComplianceVerificationsByIdDecision
+     */
+    readonly securityVerificationDecision: SecurityVerificationDecision
+}
+
+/**
+ * Request parameters for postComplianceVerificationsByIdRefresh operation in SecurityApi.
+ * @export
+ * @interface SecurityApiPostComplianceVerificationsByIdRefreshRequest
+ */
+export interface SecurityApiPostComplianceVerificationsByIdRefreshRequest {
+    /**
+     * ID is the verification to act on, from the path.
+     * @type {string}
+     * @memberof SecurityApiPostComplianceVerificationsByIdRefresh
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for postCyberApprovals operation in SecurityApi.
+ * @export
+ * @interface SecurityApiPostCyberApprovalsRequest
+ */
+export interface SecurityApiPostCyberApprovalsRequest {
+    /**
+     * 
+     * @type {SecuritySubmitApprovalReq}
+     * @memberof SecurityApiPostCyberApprovals
+     */
+    readonly securitySubmitApprovalReq: SecuritySubmitApprovalReq
+}
+
+/**
+ * Request parameters for postCyberApprovalsByIdDecide operation in SecurityApi.
+ * @export
+ * @interface SecurityApiPostCyberApprovalsByIdDecideRequest
+ */
+export interface SecurityApiPostCyberApprovalsByIdDecideRequest {
+    /**
+     * ID is the approval identifier from the URL path.
+     * @type {string}
+     * @memberof SecurityApiPostCyberApprovalsByIdDecide
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {SecurityDecideApprovalReq}
+     * @memberof SecurityApiPostCyberApprovalsByIdDecide
+     */
+    readonly securityDecideApprovalReq: SecurityDecideApprovalReq
+}
+
+/**
+ * Request parameters for postCyberEngagements operation in SecurityApi.
+ * @export
+ * @interface SecurityApiPostCyberEngagementsRequest
+ */
+export interface SecurityApiPostCyberEngagementsRequest {
+    /**
+     * 
+     * @type {SecurityCreateEngagementReq}
+     * @memberof SecurityApiPostCyberEngagements
+     */
+    readonly securityCreateEngagementReq: SecurityCreateEngagementReq
+}
+
+/**
+ * Request parameters for postCyberEngagementsByIdChat operation in SecurityApi.
+ * @export
+ * @interface SecurityApiPostCyberEngagementsByIdChatRequest
+ */
+export interface SecurityApiPostCyberEngagementsByIdChatRequest {
+    /**
+     * ID is the engagement identifier from the URL path.
+     * @type {string}
+     * @memberof SecurityApiPostCyberEngagementsByIdChat
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {SecurityChatEngagementReq}
+     * @memberof SecurityApiPostCyberEngagementsByIdChat
+     */
+    readonly securityChatEngagementReq: SecurityChatEngagementReq
+}
+
+/**
+ * Request parameters for postCyberEngagementsByIdSandbox operation in SecurityApi.
+ * @export
+ * @interface SecurityApiPostCyberEngagementsByIdSandboxRequest
+ */
+export interface SecurityApiPostCyberEngagementsByIdSandboxRequest {
+    /**
+     * ID is the engagement identifier from the URL path.
+     * @type {string}
+     * @memberof SecurityApiPostCyberEngagementsByIdSandbox
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {SecurityProvisionSandboxReq}
+     * @memberof SecurityApiPostCyberEngagementsByIdSandbox
+     */
+    readonly securityProvisionSandboxReq: SecurityProvisionSandboxReq
+}
+
+/**
+ * Request parameters for postCyberFindings operation in SecurityApi.
+ * @export
+ * @interface SecurityApiPostCyberFindingsRequest
+ */
+export interface SecurityApiPostCyberFindingsRequest {
+    /**
+     * 
+     * @type {SecurityCreateFindingReq}
+     * @memberof SecurityApiPostCyberFindings
+     */
+    readonly securityCreateFindingReq: SecurityCreateFindingReq
+}
+
+/**
+ * Request parameters for postCyberFindingsByIdVerify operation in SecurityApi.
+ * @export
+ * @interface SecurityApiPostCyberFindingsByIdVerifyRequest
+ */
+export interface SecurityApiPostCyberFindingsByIdVerifyRequest {
+    /**
+     * ID is the finding identifier from the URL path.
+     * @type {string}
+     * @memberof SecurityApiPostCyberFindingsByIdVerify
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {SecurityVerifyFindingReq}
+     * @memberof SecurityApiPostCyberFindingsByIdVerify
+     */
+    readonly securityVerifyFindingReq: SecurityVerifyFindingReq
+}
+
+/**
+ * Request parameters for postCyberInterceptRules operation in SecurityApi.
+ * @export
+ * @interface SecurityApiPostCyberInterceptRulesRequest
+ */
+export interface SecurityApiPostCyberInterceptRulesRequest {
+    /**
+     * 
+     * @type {SecurityCreateRuleReq}
+     * @memberof SecurityApiPostCyberInterceptRules
+     */
+    readonly securityCreateRuleReq: SecurityCreateRuleReq
+}
+
+/**
+ * Request parameters for postCyberTasks operation in SecurityApi.
+ * @export
+ * @interface SecurityApiPostCyberTasksRequest
+ */
+export interface SecurityApiPostCyberTasksRequest {
+    /**
+     * 
+     * @type {SecurityCreateTaskReq}
+     * @memberof SecurityApiPostCyberTasks
+     */
+    readonly securityCreateTaskReq: SecurityCreateTaskReq
+}
+
+/**
+ * Request parameters for postCyberTasksByIdNodes operation in SecurityApi.
+ * @export
+ * @interface SecurityApiPostCyberTasksByIdNodesRequest
+ */
+export interface SecurityApiPostCyberTasksByIdNodesRequest {
+    /**
+     * ID is the task identifier from the URL path.
+     * @type {string}
+     * @memberof SecurityApiPostCyberTasksByIdNodes
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {SecurityAddGraphNodeReq}
+     * @memberof SecurityApiPostCyberTasksByIdNodes
+     */
+    readonly securityAddGraphNodeReq: SecurityAddGraphNodeReq
+}
+
+/**
+ * Request parameters for postCyberTraffic operation in SecurityApi.
+ * @export
+ * @interface SecurityApiPostCyberTrafficRequest
+ */
+export interface SecurityApiPostCyberTrafficRequest {
+    /**
+     * 
+     * @type {SecurityRecordTrafficReq}
+     * @memberof SecurityApiPostCyberTraffic
+     */
+    readonly securityRecordTrafficReq: SecurityRecordTrafficReq
 }
 
 /**
@@ -965,12 +5647,359 @@ export interface SecurityApiPostSecurityScansRequest {
 }
 
 /**
+ * Request parameters for putTrustByKindById operation in SecurityApi.
+ * @export
+ * @interface SecurityApiPutTrustByKindByIdRequest
+ */
+export interface SecurityApiPutTrustByKindByIdRequest {
+    /**
+     * Kind is the section being written. The URL is the authority.
+     * @type {string}
+     * @memberof SecurityApiPutTrustByKindById
+     */
+    readonly kind: string
+
+    /**
+     * ID is the record\&#39;s id. Omit it on a create and one is minted; the single-valued sections (profile, risk) hold one record whatever is named.
+     * @type {string}
+     * @memberof SecurityApiPutTrustByKindById
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {SecuritySectionWrite}
+     * @memberof SecurityApiPutTrustByKindById
+     */
+    readonly securitySectionWrite: SecuritySectionWrite
+}
+
+/**
  * SecurityApi - object-oriented interface
  * @export
  * @class SecurityApi
  * @extends {BaseAPI}
  */
 export class SecurityApi extends BaseAPI {
+    /**
+     * Removes an org-scoped intercept rule.
+     * @summary Removes an org-scoped intercept rule.
+     * @param {SecurityApiDeleteCyberInterceptRulesByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public deleteCyberInterceptRulesById(requestParameters: SecurityApiDeleteCyberInterceptRulesByIdRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).deleteCyberInterceptRulesById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Removes one record from a section of your organization\'s trust centre. A record that is not there is a 404, never a silent success. A control that belongs to the deployment\'s own inventory is removed by a commit, not by a request.
+     * @summary Removes one record from a section of your organization\'s trust centre.
+     * @param {SecurityApiDeleteTrustByKindByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public deleteTrustByKindById(requestParameters: SecurityApiDeleteTrustByKindByIdRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).deleteTrustByKindById(requestParameters.kind, requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the org\'s tracked accreditation-state records, newest first — evidence entries the org keeps, never a platform certification.
+     * @summary Returns the org\'s tracked accreditation-state records, newest first — evidence entries the org keeps, never a platform certification.
+     * @param {SecurityApiGetComplianceAccreditationRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getComplianceAccreditation(requestParameters: SecurityApiGetComplianceAccreditationRequest = {}, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getComplianceAccreditation(requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one tracked accreditation record.
+     * @summary Returns one tracked accreditation record.
+     * @param {SecurityApiGetComplianceAccreditationByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getComplianceAccreditationById(requestParameters: SecurityApiGetComplianceAccreditationByIdRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getComplianceAccreditationById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * AuditRead is the compliance read of the SHARED tamper-evident audit plane — the SOC 2 posture surface (privileged actions: who started/decided what, when). The org is PINNED to the caller\'s validated org and the rows are narrowed to compliance.* actions. Fail-closed: no principal is a 401, no configured audit store a 501.
+     * @summary AuditRead is the compliance read of the SHARED tamper-evident audit plane — the SOC 2 posture surface (privileged actions: who started/decided what, when).
+     * @param {SecurityApiGetComplianceAuditRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getComplianceAudit(requestParameters: SecurityApiGetComplianceAuditRequest = {}, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getComplianceAudit(requestParameters.result, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reports subsystem liveness and the wired verification provider. Fail-open on purpose: it never probes the external provider, so a provider outage cannot fail liveness.
+     * @summary Reports subsystem liveness and the wired verification provider.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getComplianceHealth(options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getComplianceHealth(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * ListRecords is the unified compliance-record view for the org: its verifications and accreditation records together, each provider-reported or tracked, never platform-asserted. PII stays in the subject store; records carry only opaque ids and statuses.
+     * @summary ListRecords is the unified compliance-record view for the org: its verifications and accreditation records together, each provider-reported or tracked, never platform-asserted.
+     * @param {SecurityApiGetComplianceRecordsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getComplianceRecords(requestParameters: SecurityApiGetComplianceRecordsRequest = {}, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getComplianceRecords(requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Status is the org\'s honest posture read: the wired provider and the per-status tally of its verifications. It is deliberately NOT a boolean \"compliant\" — it reports counts of provider-reported states and carries the boundary disclaimer.
+     * @summary Status is the org\'s honest posture read: the wired provider and the per-status tally of its verifications.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getComplianceStatus(options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getComplianceStatus(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the org\'s subjects as PII-MINIMIZED summaries — no name or email, only whether an email is on file. The full record is returned only by the explicit single-subject read.
+     * @summary Returns the org\'s subjects as PII-MINIMIZED summaries — no name or email, only whether an email is on file.
+     * @param {SecurityApiGetComplianceSubjectsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getComplianceSubjects(requestParameters: SecurityApiGetComplianceSubjectsRequest = {}, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getComplianceSubjects(requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one subject WITH its contact PII — the only surface that returns it, and only to the owning org. The response is never cached by any intermediary.
+     * @summary Returns one subject WITH its contact PII — the only surface that returns it, and only to the owning org.
+     * @param {SecurityApiGetComplianceSubjectsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getComplianceSubjectsById(requestParameters: SecurityApiGetComplianceSubjectsByIdRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getComplianceSubjectsById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the org\'s KYC/KYB verifications, newest first — opaque subject references and provider-reported statuses only, no subject PII.
+     * @summary Returns the org\'s KYC/KYB verifications, newest first — opaque subject references and provider-reported statuses only, no subject PII.
+     * @param {SecurityApiGetComplianceVerificationsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getComplianceVerifications(requestParameters: SecurityApiGetComplianceVerificationsRequest = {}, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getComplianceVerifications(requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one verification — its opaque subject reference and provider-reported status, no subject PII.
+     * @summary Returns one verification — its opaque subject reference and provider-reported status, no subject PII.
+     * @param {SecurityApiGetComplianceVerificationsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getComplianceVerificationsById(requestParameters: SecurityApiGetComplianceVerificationsByIdRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getComplianceVerificationsById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns risk-scored action approvals for the caller\'s org.
+     * @summary Returns risk-scored action approvals for the caller\'s org.
+     * @param {SecurityApiGetCyberApprovalsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getCyberApprovals(requestParameters: SecurityApiGetCyberApprovalsRequest = {}, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getCyberApprovals(requestParameters.engagementId, requestParameters.status, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Projects the org\'s findings onto MITRE ATT&CK tactics and techniques.
+     * @summary Projects the org\'s findings onto MITRE ATT&CK tactics and techniques.
+     * @param {SecurityApiGetCyberAttackRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getCyberAttack(requestParameters: SecurityApiGetCyberAttackRequest = {}, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getCyberAttack(requestParameters.engagementId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Computes prioritized Courses of Action ranked by severity and risk reduction.
+     * @summary Computes prioritized Courses of Action ranked by severity and risk reduction.
+     * @param {SecurityApiGetCyberCoaRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getCyberCoa(requestParameters: SecurityApiGetCyberCoaRequest = {}, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getCyberCoa(requestParameters.engagementId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Aggregates engagements, findings, verbatim proof coverage, risk-gate approvals, and traffic counts for the authenticated org.
+     * @summary Aggregates engagements, findings, verbatim proof coverage, risk-gate approvals, and traffic counts for the authenticated org.
+     * @param {SecurityApiGetCyberDashboardRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getCyberDashboard(requestParameters: SecurityApiGetCyberDashboardRequest = {}, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getCyberDashboard(requestParameters.engagementId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns every authorized cyber engagement belonging to the caller\'s org.
+     * @summary Returns every authorized cyber engagement belonging to the caller\'s org.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getCyberEngagements(options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getCyberEngagements(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the chronological operator and assistant message transcript for an org-scoped engagement.
+     * @summary Returns the chronological operator and assistant message transcript for an org-scoped engagement.
+     * @param {SecurityApiGetCyberEngagementsByIdMessagesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getCyberEngagementsByIdMessages(requestParameters: SecurityApiGetCyberEngagementsByIdMessagesRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getCyberEngagementsByIdMessages(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns org-scoped findings optionally filtered by engagementId, severity, and status.
+     * @summary Returns org-scoped findings optionally filtered by engagementId, severity, and status.
+     * @param {SecurityApiGetCyberFindingsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getCyberFindings(requestParameters: SecurityApiGetCyberFindingsRequest = {}, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getCyberFindings(requestParameters.engagementId, requestParameters.severity, requestParameters.status, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Evaluates enclave scope enforcement, verbatim proof coverage, and unresolved critical risk.
+     * @summary Evaluates enclave scope enforcement, verbatim proof coverage, and unresolved critical risk.
+     * @param {SecurityApiGetCyberHardeningRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getCyberHardening(requestParameters: SecurityApiGetCyberHardeningRequest = {}, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getCyberHardening(requestParameters.engagementId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns liveness status for the native Hanzo Cyber cloud subsystem.
+     * @summary Returns liveness status for the native Hanzo Cyber cloud subsystem.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getCyberHealth(options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getCyberHealth(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns scope and intercept governance rules for the caller\'s org.
+     * @summary Returns scope and intercept governance rules for the caller\'s org.
+     * @param {SecurityApiGetCyberInterceptRulesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getCyberInterceptRules(requestParameters: SecurityApiGetCyberInterceptRulesRequest = {}, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getCyberInterceptRules(requestParameters.engagementId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns cyber tasks belonging to the caller\'s org, optionally filtered by engagementId.
+     * @summary Returns cyber tasks belonging to the caller\'s org, optionally filtered by engagementId.
+     * @param {SecurityApiGetCyberTasksRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getCyberTasks(requestParameters: SecurityApiGetCyberTasksRequest = {}, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getCyberTasks(requestParameters.engagementId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns a task together with its ordered GOAL -> INTENT -> FINDING -> HINT reasoning graph.
+     * @summary Returns a task together with its ordered GOAL -> INTENT -> FINDING -> HINT reasoning graph.
+     * @param {SecurityApiGetCyberTasksByIdGraphRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getCyberTasksByIdGraph(requestParameters: SecurityApiGetCyberTasksByIdGraphRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getCyberTasksByIdGraph(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns captured HTTP exchanges belonging to the caller\'s org.
+     * @summary Returns captured HTTP exchanges belonging to the caller\'s org.
+     * @param {SecurityApiGetCyberTrafficRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getCyberTraffic(requestParameters: SecurityApiGetCyberTrafficRequest = {}, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getCyberTraffic(requestParameters.engagementId, requestParameters.host, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns everything inside one container image, addressed by its digest or by its image ref.  Each component comes back with its name, version, type, package URL and license.  This read is GLOBAL, not tenant-scoped, and deliberately so: a bill of materials belongs to a content-addressed digest rather than to an org, so every caller deploying the same image resolves the same components, and nothing tenant-owned is exposed by it. It still requires an attested caller — global is not public — and answers 401 without one. Ingest is the closed half of the pair.  A miss is not the end of the lookup. The registry is the source of truth, so an unmaterialized ref is pulled from the SBOM attached to that image, persisted, and answered from the store — the first read of a freshly built image pays for the pull, later ones do not. The pull reads OUR registries and nothing else, which is what makes one shared answer trustworthy for every tenant: an attached document is whoever controls that repository speaking, so a ref outside them answers 404 rather than a stranger\'s account of what is in their image. A bare digest with no repository is not pullable and answers an honest 404, as does a ref with no attached document. Repeated ingests collapse to the latest, components come back ordered by type then name, and a result over 5000 components is capped with `truncated` set. When the datastore is not connected the answer is 503 rather than a fabricated empty image.
+     * @summary Returns everything inside one container image, addressed by its digest or by its image ref.
+     * @param {SecurityApiGetSbomByWildcard1Request} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getSbomByWildcard1(requestParameters: SecurityApiGetSbomByWildcard1Request, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getSbomByWildcard1(requestParameters.wildcard1, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Health is a pure liveness probe: the service is up; datastore reflects whether the datastore store is connected. Not JWT-gated, always 200 (a disconnected datastore is degraded-but-alive; the data endpoints report that as 503).
+     * @summary Health is a pure liveness probe: the service is up; datastore reflects whether the datastore store is connected.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getSbomHealth(options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getSbomHealth(options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * Is the org\'s findings — rule, severity, path, line, masked preview and fingerprint — newest first, across scans or within one.  A minSeverity outside critical|high|medium|low is refused rather than quietly ignored, so a filter typo cannot read as \"no findings\". Strictly org-scoped, and a caller with no validated org is refused.
      * @summary Is the org\'s findings — rule, severity, path, line, masked preview and fingerprint — newest first, across scans or within one.
@@ -1053,6 +6082,402 @@ export class SecurityApi extends BaseAPI {
     }
 
     /**
+     * Reads YOUR organization\'s whole trust centre, including the addresses of your own gated documents. Same shape as the published endpoint; the difference is that this one is resolved from your validated bearer and shows you your own artifacts.
+     * @summary Reads YOUR organization\'s whole trust centre, including the addresses of your own gated documents.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getTrust(options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getTrust(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists every control your organization publishes, with the counts.  A control names what it asserts, the mechanism behind it, the repository and file where that mechanism is enforced, how it is verified, and the framework clauses it maps to. Status is automated, partial or absent — and an absent one still names the clause it would satisfy, which is a roadmap, while never moving a coverage number.
+     * @summary Lists every control your organization publishes, with the counts.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getTrustControls(options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getTrustControls(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reads one control by id.
+     * @summary Reads one control by id.
+     * @param {SecurityApiGetTrustControlsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getTrustControlsById(requestParameters: SecurityApiGetTrustControlsByIdRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getTrustControlsById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reads coverage: per framework, how many clauses have an automated control behind them, how many are partial, and how many have none — each carrying the unit it is counted in, because \"12 of 20\" is not a fact until you know what the 20 are.  Nothing here is a verdict. There is no boolean, and a control that only a person has read counts one rung weaker than it claims to be, because only a check that can FAIL is evidence.
+     * @summary Reads coverage: per framework, how many clauses have an automated control behind them, how many are partial, and how many have none — each carrying the unit it is counted in, because \"12 of 20\" is not a fact until you know what the 20 are.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getTrustCoverage(options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getTrustCoverage(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reads one framework clause by clause: every clause the standard publishes, what covers it, and which controls stand behind it — so a coverage number can be checked line by line rather than taken on trust.
+     * @summary Reads one framework clause by clause: every clause the standard publishes, what covers it, and which controls stand behind it — so a coverage number can be checked line by line rather than taken on trust.
+     * @param {SecurityApiGetTrustCoverageByFrameworkRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getTrustCoverageByFramework(requestParameters: SecurityApiGetTrustCoverageByFrameworkRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getTrustCoverageByFramework(requestParameters.framework, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists your organization\'s documents. Because this is your own centre, a gated artifact carries its address here; through the published endpoint it does not.
+     * @summary Lists your organization\'s documents.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getTrustDocuments(options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getTrustDocuments(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reads the audit rows that stand behind one control, over a window.  The inventory decides what evidences what: a control names the audit actions that are its trail, and this resolves the control id to those actions and reads them. So evidence cannot drift from the inventory, and it is scoped to your own organization — the query carries no organization field for a caller to fill in.  A control that nothing in the trail evidences says so plainly rather than answering an empty page, because an empty page reads like a clean quarter. A deployment with no audit store answers 501 and says the trail was not read, for the same reason.
+     * @summary Reads the audit rows that stand behind one control, over a window.
+     * @param {SecurityApiGetTrustEvidenceRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getTrustEvidence(requestParameters: SecurityApiGetTrustEvidenceRequest = {}, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getTrustEvidence(requestParameters.control, requestParameters.from, requestParameters.to, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists your knowledge base — the questions a reviewer asks, answered once.
+     * @summary Lists your knowledge base — the questions a reviewer asks, answered once.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getTrustFaq(options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getTrustFaq(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists the frameworks coverage is computed against, and how many clauses each publishes. That count is the denominator of every coverage number, which is what keeps an uncovered clause visible instead of dropping out of the fraction.
+     * @summary Lists the frameworks coverage is computed against, and how many clauses each publishes.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getTrustFrameworks(options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getTrustFrameworks(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists your organization\'s published policies.
+     * @summary Lists your organization\'s published policies.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getTrustPolicies(options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getTrustPolicies(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reads your organization\'s trust-centre profile — the name, tagline and summary a visitor sees, whether the centre is published, and where to send somebody who wants a gated document.
+     * @summary Reads your organization\'s trust-centre profile — the name, tagline and summary a visitor sees, whether the centre is published, and where to send somebody who wants a gated document.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getTrustProfile(options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getTrustProfile(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reads a published trust centre — the whole thing in one answer: the organization\'s profile, its control inventory, coverage computed against each framework\'s whole published clause list, its documents, subprocessors, policies, knowledge base, updates and risk profile.  This is the PUBLIC endpoint and needs no credential, because a published trust centre is a public document. It answers only for an organization that has published one — an organization that has not is not found rather than empty, since an empty centre and a centre nobody meant to show read the same and are not the same thing.  A gated document appears here with its title, its type and its date and NO address: the listing says the artifact exists and that reading it takes a grant. Nothing an independent auditor signed is ever released through this endpoint.
+     * @summary Reads a published trust centre — the whole thing in one answer: the organization\'s profile, its control inventory, coverage computed against each framework\'s whole published clause list, its documents, subprocessors, policies, knowledge base, updates and risk profile.
+     * @param {SecurityApiGetTrustPublishedByOrgRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getTrustPublishedByOrg(requestParameters: SecurityApiGetTrustPublishedByOrgRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getTrustPublishedByOrg(requestParameters.org, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reads your risk profile — the label and value pairs describing what your organization handles and how.
+     * @summary Reads your risk profile — the label and value pairs describing what your organization handles and how.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getTrustRisk(options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getTrustRisk(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists the third parties your organization sends data to, each naming what it is for.
+     * @summary Lists the third parties your organization sends data to, each naming what it is for.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getTrustSubprocessors(options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getTrustSubprocessors(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists your trust-centre updates, newest as you ordered them.
+     * @summary Lists your trust-centre updates, newest as you ordered them.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public getTrustUpdates(options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).getTrustUpdates(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Updates a finding\'s status, bound traffic, evidence quote, or remediation text.
+     * @summary Updates a finding\'s status, bound traffic, evidence quote, or remediation text.
+     * @param {SecurityApiPatchCyberFindingsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public patchCyberFindingsById(requestParameters: SecurityApiPatchCyberFindingsByIdRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).patchCyberFindingsById(requestParameters.id, requestParameters.securityUpdateFindingReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Records an ASSERTED accreditation state for a subject — the subject\'s own assertion, with no verifier. Every CONFIRMED state (provider_verified, reviewer_confirmed) and every rejected/expired state is a DECISION recorded via the decision endpoint, attributed to the reviewer — a create can never stamp a confirmation. The underlying figures (income, net worth) are never stored; only the method, category, and state.
+     * @summary Records an ASSERTED accreditation state for a subject — the subject\'s own assertion, with no verifier.
+     * @param {SecurityApiPostComplianceAccreditationRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public postComplianceAccreditation(requestParameters: SecurityApiPostComplianceAccreditationRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).postComplianceAccreditation(requestParameters.securityAccreditationReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Records an org reviewer\'s decision on an accreditation record — a reviewer confirmation, a provider verification the reviewer has evidence of (a CPA/attorney letter, a verifier report), a rejection, or an expiry. ROLE-GATED (an org admin or platform reviewer) and ATTRIBUTED: the reviewer\'s identity is recorded as ReviewerSub and audited. Human-in-the-loop: the platform never confirms on its own, and even a provider_verified state carries the reviewer who recorded it.
+     * @summary Records an org reviewer\'s decision on an accreditation record — a reviewer confirmation, a provider verification the reviewer has evidence of (a CPA/attorney letter, a verifier report), a rejection, or an expiry.
+     * @param {SecurityApiPostComplianceAccreditationByIdDecisionRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public postComplianceAccreditationByIdDecision(requestParameters: SecurityApiPostComplianceAccreditationByIdDecisionRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).postComplianceAccreditationByIdDecision(requestParameters.id, requestParameters.securityAccreditationDecision, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Records a party the org is verifying as part of its own onboarding/compliance — a team member, vendor, customer, or counterparty. The subject\'s contact PII (name/email) is sealed at rest and returned only to the owning org; downstream records reference the subject by opaque id.
+     * @summary Records a party the org is verifying as part of its own onboarding/compliance — a team member, vendor, customer, or counterparty.
+     * @param {SecurityApiPostComplianceSubjectsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public postComplianceSubjects(requestParameters: SecurityApiPostComplianceSubjectsRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).postComplianceSubjects(requestParameters.securitySubjectReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Begins a KYC/KYB verification of a subject through the wired provider — an existing subject by id, or one created inline from the request. The returned status is provider-reported and never terminal on a fresh start: starting a verification can never yield a verified record, and a provider error is a 502, never a verification.
+     * @summary Begins a KYC/KYB verification of a subject through the wired provider — an existing subject by id, or one created inline from the request.
+     * @param {SecurityApiPostComplianceVerificationsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public postComplianceVerifications(requestParameters: SecurityApiPostComplianceVerificationsRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).postComplianceVerifications(requestParameters.securityVerificationReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Records a privileged reviewer\'s MANUAL decision on a verification — the human-in-the-loop path, and the ONLY route to a passing status when no real provider is wired. It produces a DISTINCT reviewer_confirmed, never a provider_verified (a provider decision is the provider\'s to report, via the webhook or a reconcile), and it is ROLE-GATED (an org admin or platform reviewer) AND ATTRIBUTED (the reviewer\'s user id is DecidedBy), so a manual pass is always accountable.
+     * @summary Records a privileged reviewer\'s MANUAL decision on a verification — the human-in-the-loop path, and the ONLY route to a passing status when no real provider is wired.
+     * @param {SecurityApiPostComplianceVerificationsByIdDecisionRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public postComplianceVerificationsByIdDecision(requestParameters: SecurityApiPostComplianceVerificationsByIdDecisionRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).postComplianceVerificationsByIdDecision(requestParameters.id, requestParameters.securityVerificationDecision, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Polls the wired provider for its current decision and records it, ATTRIBUTED to the provider — the internal PULL reconcile. For the Manual provider the check stays pending; for a hosted provider it reflects the provider\'s settled status. A poll error is a 502, never a verification.
+     * @summary Polls the wired provider for its current decision and records it, ATTRIBUTED to the provider — the internal PULL reconcile.
+     * @param {SecurityApiPostComplianceVerificationsByIdRefreshRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public postComplianceVerificationsByIdRefresh(requestParameters: SecurityApiPostComplianceVerificationsByIdRefreshRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).postComplianceVerificationsByIdRefresh(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * The external PUSH reconcile: a verification provider (or a Hanzo relay) signals that a check settled, and the reconciled check comes back. It authenticates by an HMAC SIGNATURE over the RAW body bytes rather than by a principal — an external caller has no validated org — and the org is then resolved FROM the record the signed provider reference matches, so a call can only ever touch the one tenant that owns that reference.  The body carries NO trusted decision. A valid signature cannot force a status: the reference only says WHICH check to re-read, and the status is then pulled from the wired provider, which stays the source of truth. With no real provider configured a check stays pending, and the only route to a passing status is the role-gated, attributed reviewer decision.  An unknown reference is a benign 200 `{\"ignored\": ...}` no-op, not an error, so a provider replaying stale events neither retry-storms nor learns whether a reference exists in some other tenant. Fails closed otherwise: 501 unless a webhook secret is configured, 401 on a signature that does not verify, 400 with no provider reference, 413 over 1 MiB, and 502 if the secret or the provider is unreachable.
+     * @summary Provider push that settles a verification, authenticated by HMAC signature
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public postComplianceVerificationsWebhook(options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).postComplianceVerificationsWebhook(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Evaluates a proposed cyber action with deterministic risk scoring and queues it for human approval.
+     * @summary Evaluates a proposed cyber action with deterministic risk scoring and queues it for human approval.
+     * @param {SecurityApiPostCyberApprovalsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public postCyberApprovals(requestParameters: SecurityApiPostCyberApprovalsRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).postCyberApprovals(requestParameters.securitySubmitApprovalReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Records a human Approve, Deny, or Always-Allow decision on a queued risk-gate approval.
+     * @summary Records a human Approve, Deny, or Always-Allow decision on a queued risk-gate approval.
+     * @param {SecurityApiPostCyberApprovalsByIdDecideRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public postCyberApprovalsByIdDecide(requestParameters: SecurityApiPostCyberApprovalsByIdDecideRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).postCyberApprovalsByIdDecide(requestParameters.id, requestParameters.securityDecideApprovalReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creates a new org-scoped cyber engagement workspace with explicit target scope.
+     * @summary Creates a new org-scoped cyber engagement workspace with explicit target scope.
+     * @param {SecurityApiPostCyberEngagementsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public postCyberEngagements(requestParameters: SecurityApiPostCyberEngagementsRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).postCyberEngagements(requestParameters.securityCreateEngagementReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Processes an operator prompt or sandbox command with scope enforcement, risk-gate approvals, and isolated sandbox execution.
+     * @summary Processes an operator prompt or sandbox command with scope enforcement, risk-gate approvals, and isolated sandbox execution.
+     * @param {SecurityApiPostCyberEngagementsByIdChatRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public postCyberEngagementsByIdChat(requestParameters: SecurityApiPostCyberEngagementsByIdChatRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).postCyberEngagementsByIdChat(requestParameters.id, requestParameters.securityChatEngagementReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Provisions or resumes an isolated org-scoped sandbox for an engagement via the sandbox plane.
+     * @summary Provisions or resumes an isolated org-scoped sandbox for an engagement via the sandbox plane.
+     * @param {SecurityApiPostCyberEngagementsByIdSandboxRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public postCyberEngagementsByIdSandbox(requestParameters: SecurityApiPostCyberEngagementsByIdSandboxRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).postCyberEngagementsByIdSandbox(requestParameters.id, requestParameters.securityProvisionSandboxReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Records a security finding inside an authorized engagement.
+     * @summary Records a security finding inside an authorized engagement.
+     * @param {SecurityApiPostCyberFindingsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public postCyberFindings(requestParameters: SecurityApiPostCyberFindingsRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).postCyberFindings(requestParameters.securityCreateFindingReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Performs deterministic verbatim substring verification of a finding\'s evidenceQuote against its bound captured HTTP traffic record.
+     * @summary Performs deterministic verbatim substring verification of a finding\'s evidenceQuote against its bound captured HTTP traffic record.
+     * @param {SecurityApiPostCyberFindingsByIdVerifyRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public postCyberFindingsByIdVerify(requestParameters: SecurityApiPostCyberFindingsByIdVerifyRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).postCyberFindingsByIdVerify(requestParameters.id, requestParameters.securityVerifyFindingReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Adds a scope or intercept governance rule for the caller\'s org.
+     * @summary Adds a scope or intercept governance rule for the caller\'s org.
+     * @param {SecurityApiPostCyberInterceptRulesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public postCyberInterceptRules(requestParameters: SecurityApiPostCyberInterceptRulesRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).postCyberInterceptRules(requestParameters.securityCreateRuleReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creates a cyber task and initializes its root GOAL node in the reasoning graph.
+     * @summary Creates a cyber task and initializes its root GOAL node in the reasoning graph.
+     * @param {SecurityApiPostCyberTasksRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public postCyberTasks(requestParameters: SecurityApiPostCyberTasksRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).postCyberTasks(requestParameters.securityCreateTaskReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Appends an intent, finding, hint, or action node to a task\'s reasoning graph.
+     * @summary Appends an intent, finding, hint, or action node to a task\'s reasoning graph.
+     * @param {SecurityApiPostCyberTasksByIdNodesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public postCyberTasksByIdNodes(requestParameters: SecurityApiPostCyberTasksByIdNodesRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).postCyberTasksByIdNodes(requestParameters.id, requestParameters.securityAddGraphNodeReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Stores a captured HTTP exchange for inspection and verbatim finding proof binding.
+     * @summary Stores a captured HTTP exchange for inspection and verbatim finding proof binding.
+     * @param {SecurityApiPostCyberTrafficRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public postCyberTraffic(requestParameters: SecurityApiPostCyberTrafficRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).postCyberTraffic(requestParameters.securityRecordTrafficReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Decrypts an ASCII-armored OpenPGP message using the organization\'s KMS-sealed security key inside the server process, so private key material never leaves KMS/cloud or enters an agent prompt.  Requires org admin, SuperAdmin, or org machine-client authority (such as hanzo-grok-bot or hanzo-cyber-security). Every call is recorded in the organization\'s audit trail without storing plaintext or ciphertext.
      * @summary Decrypts an ASCII-armored OpenPGP message using the organization\'s KMS-sealed security key inside the server process, so private key material never leaves KMS/cloud or enters an agent prompt.
      * @param {SecurityApiPostSecurityPgpDecryptRequest} requestParameters Request parameters.
@@ -1110,6 +6535,18 @@ export class SecurityApi extends BaseAPI {
      */
     public postSecurityScans(requestParameters: SecurityApiPostSecurityScansRequest, options?: RawAxiosRequestConfig) {
         return SecurityApiFp(this.configuration).postSecurityScans(requestParameters.securitySubmitReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Writes one record into a section of YOUR organization\'s trust centre — profile, control, document, subprocessor, policy, faq, update or risk.  A control written here is held to exactly the rule a control committed to the deployment\'s own inventory is held to, by the same validator: its prose may not claim a certificate and may not name a framework (a framework belongs in the mappings, where it arrives attached to a number), anything short of automated must say what is missing, and a mapping to a clause no framework declares is refused rather than scored as nothing.  A document defaults to GATED. An artifact an independent auditor signed — an attestation report, a certificate, a penetration test, an auditor letter — cannot be made public at all; it is released through a grant. A self-assessment can, because the organization is the one attesting it.  The deployment\'s OWN control inventory is governed in git and is not writable here: naming one of its ids is a conflict, not an overwrite.
+     * @summary Writes one record into a section of YOUR organization\'s trust centre — profile, control, document, subprocessor, policy, faq, update or risk.
+     * @param {SecurityApiPutTrustByKindByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SecurityApi
+     */
+    public putTrustByKindById(requestParameters: SecurityApiPutTrustByKindByIdRequest, options?: RawAxiosRequestConfig) {
+        return SecurityApiFp(this.configuration).putTrustByKindById(requestParameters.kind, requestParameters.id, requestParameters.securitySectionWrite, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

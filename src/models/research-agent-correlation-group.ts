@@ -48,6 +48,12 @@ export interface ResearchAgentCorrelationGroup {
      */
     'complete_count'?: number;
     /**
+     * ConfirmedImprovements counts verified improvement runs/experiments credited to this agent.
+     * @type {number}
+     * @memberof ResearchAgentCorrelationGroup
+     */
+    'confirmed_improvements'?: number;
+    /**
      * DeltaVsBaseline is MeanScore minus the baseline group\'s MeanScore.
      * @type {number}
      * @memberof ResearchAgentCorrelationGroup
@@ -59,6 +65,18 @@ export interface ResearchAgentCorrelationGroup {
      * @memberof ResearchAgentCorrelationGroup
      */
     'experiment_groups'?: Array<string>;
+    /**
+     * FalsificationBreakdown breaks down FalsificationDiscoveries by discovery kind.
+     * @type {{ [key: string]: number; }}
+     * @memberof ResearchAgentCorrelationGroup
+     */
+    'falsification_breakdown'?: { [key: string]: number; };
+    /**
+     * FalsificationDiscoveries counts first-class falsification and audit discoveries (contradicted claims, leaked holdouts, contamination findings, negative controls, verified audit runs) credited 1:1 alongside confirmed improvements.
+     * @type {number}
+     * @memberof ResearchAgentCorrelationGroup
+     */
+    'falsification_discoveries'?: number;
     /**
      * ImprovementPct is ((MeanScore - baseline) / |baseline|) * 100 when baseline != 0.
      * @type {number}
@@ -137,6 +155,12 @@ export interface ResearchAgentCorrelationGroup {
      * @memberof ResearchAgentCorrelationGroup
      */
     'run_ids'?: Array<string>;
+    /**
+     * ScientificCredit is the equal-weight sum ConfirmedImprovements + FalsificationDiscoveries.
+     * @type {number}
+     * @memberof ResearchAgentCorrelationGroup
+     */
+    'scientific_credit'?: number;
     /**
      * TotalCostUSD is the summed execution cost in USD across this group.
      * @type {number}

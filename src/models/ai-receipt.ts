@@ -33,7 +33,7 @@ export interface AiReceipt {
      */
     'fallback'?: string;
     /**
-     * 
+     * JinShadow is the validated non-mutating hanzo.enso.shadow_decision.v1 observation (X-Hanzo-Jin-Shadow), present only when shadow mode ran with route_override == false.
      * @type {string}
      * @memberof AiReceipt
      */

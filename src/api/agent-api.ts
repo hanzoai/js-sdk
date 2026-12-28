@@ -158,6 +158,8 @@ import type { AgentSessionView } from '../models';
 // @ts-ignore
 import type { AgentSessionWaitOut } from '../models';
 // @ts-ignore
+import type { AgentSessionsStreamOut } from '../models';
+// @ts-ignore
 import type { AgentSpendView } from '../models';
 // @ts-ignore
 import type { AgentSubmitBriefIn } from '../models';
@@ -1908,12 +1910,14 @@ export const AgentApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Holds the connection open as text/event-stream and pushes a frame each time the org\'s registry moves: an `event: session` frame carrying the same session shape the list and detail reads answer with (a registration, an update, or a login-manager revoke tearing a session down), and an `event: event` frame carrying one appended turn (with `id: <seq>`). Optional ?root=<session id> narrows the feed to a single subagent tree, and optional ?after=<seq> (or the `Last-Event-ID` request header) replays stored events with `seq > after` in order before streaming live updates without duplicates.  Requires a validated principal carrying an org: 401 without a principal, 403 without an org. Org-scoped fail-closed: the bus filters on tenant before it fans out, so a subscriber only ever receives its own org\'s updates, and ?root= narrows that further but can never widen it. Within the org a subscriber receives what GET /v1/agent/sessions/{id} would show them: a member the frames of the sessions they opened, an org admin or a SuperAdmin the org\'s.  Delivery is best-effort and the GET reads remain the source of truth. A subscriber that falls more than 256 frames behind is DROPPED — its channel is closed and the stream ends — so one stuck dashboard can never back-pressure a session write; the client reconnects and re-reads the session endpoints to resynchronise. A `: ping` comment every 25 seconds holds the connection open through proxies and is how a departed client is noticed.
-         * @summary Live session and event updates for the caller\'s org, as Server-Sent Events.
+         * Returns visibility-filtered session event replay (when ?after or Last-Event-ID is provided) plus the canonical binary ZAP realtime subscription metadata (/v1/zap + /v1/ws) for live session and event updates in the caller\'s validated org. Fail-closed: 401 without a principal, 403 without an org, 400 for an invalid cursor.
+         * @summary Returns visibility-filtered session event replay (when ?after or Last-Event-ID is provided) plus the canonical binary ZAP realtime subscription metadata (/v1/zap + /v1/ws) for live session and event updates in the caller\'s validated org.
+         * @param {string} [root] Root optionally scopes replayed events to one subagent tree root session ID.
+         * @param {string} [after] After optionally replays only stored events with seq strictly greater than this integer.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getAgentSessionsStream: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getAgentSessionsStream: async (root?: string, after?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/agent/sessions/stream`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -1929,6 +1933,14 @@ export const AgentApiAxiosParamCreator = function (configuration?: Configuration
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (root !== undefined) {
+                localVarQueryParameter['root'] = root;
+            }
+
+            if (after !== undefined) {
+                localVarQueryParameter['after'] = after;
+            }
 
 
     
@@ -4376,13 +4388,15 @@ export const AgentApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Holds the connection open as text/event-stream and pushes a frame each time the org\'s registry moves: an `event: session` frame carrying the same session shape the list and detail reads answer with (a registration, an update, or a login-manager revoke tearing a session down), and an `event: event` frame carrying one appended turn (with `id: <seq>`). Optional ?root=<session id> narrows the feed to a single subagent tree, and optional ?after=<seq> (or the `Last-Event-ID` request header) replays stored events with `seq > after` in order before streaming live updates without duplicates.  Requires a validated principal carrying an org: 401 without a principal, 403 without an org. Org-scoped fail-closed: the bus filters on tenant before it fans out, so a subscriber only ever receives its own org\'s updates, and ?root= narrows that further but can never widen it. Within the org a subscriber receives what GET /v1/agent/sessions/{id} would show them: a member the frames of the sessions they opened, an org admin or a SuperAdmin the org\'s.  Delivery is best-effort and the GET reads remain the source of truth. A subscriber that falls more than 256 frames behind is DROPPED — its channel is closed and the stream ends — so one stuck dashboard can never back-pressure a session write; the client reconnects and re-reads the session endpoints to resynchronise. A `: ping` comment every 25 seconds holds the connection open through proxies and is how a departed client is noticed.
-         * @summary Live session and event updates for the caller\'s org, as Server-Sent Events.
+         * Returns visibility-filtered session event replay (when ?after or Last-Event-ID is provided) plus the canonical binary ZAP realtime subscription metadata (/v1/zap + /v1/ws) for live session and event updates in the caller\'s validated org. Fail-closed: 401 without a principal, 403 without an org, 400 for an invalid cursor.
+         * @summary Returns visibility-filtered session event replay (when ?after or Last-Event-ID is provided) plus the canonical binary ZAP realtime subscription metadata (/v1/zap + /v1/ws) for live session and event updates in the caller\'s validated org.
+         * @param {string} [root] Root optionally scopes replayed events to one subagent tree root session ID.
+         * @param {string} [after] After optionally replays only stored events with seq strictly greater than this integer.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getAgentSessionsStream(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getAgentSessionsStream(options);
+        async getAgentSessionsStream(root?: string, after?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AgentSessionsStreamOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAgentSessionsStream(root, after, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AgentApi.getAgentSessionsStream']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -5424,13 +5438,14 @@ export const AgentApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.getAgentSessionsByIdTree(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Holds the connection open as text/event-stream and pushes a frame each time the org\'s registry moves: an `event: session` frame carrying the same session shape the list and detail reads answer with (a registration, an update, or a login-manager revoke tearing a session down), and an `event: event` frame carrying one appended turn (with `id: <seq>`). Optional ?root=<session id> narrows the feed to a single subagent tree, and optional ?after=<seq> (or the `Last-Event-ID` request header) replays stored events with `seq > after` in order before streaming live updates without duplicates.  Requires a validated principal carrying an org: 401 without a principal, 403 without an org. Org-scoped fail-closed: the bus filters on tenant before it fans out, so a subscriber only ever receives its own org\'s updates, and ?root= narrows that further but can never widen it. Within the org a subscriber receives what GET /v1/agent/sessions/{id} would show them: a member the frames of the sessions they opened, an org admin or a SuperAdmin the org\'s.  Delivery is best-effort and the GET reads remain the source of truth. A subscriber that falls more than 256 frames behind is DROPPED — its channel is closed and the stream ends — so one stuck dashboard can never back-pressure a session write; the client reconnects and re-reads the session endpoints to resynchronise. A `: ping` comment every 25 seconds holds the connection open through proxies and is how a departed client is noticed.
-         * @summary Live session and event updates for the caller\'s org, as Server-Sent Events.
+         * Returns visibility-filtered session event replay (when ?after or Last-Event-ID is provided) plus the canonical binary ZAP realtime subscription metadata (/v1/zap + /v1/ws) for live session and event updates in the caller\'s validated org. Fail-closed: 401 without a principal, 403 without an org, 400 for an invalid cursor.
+         * @summary Returns visibility-filtered session event replay (when ?after or Last-Event-ID is provided) plus the canonical binary ZAP realtime subscription metadata (/v1/zap + /v1/ws) for live session and event updates in the caller\'s validated org.
+         * @param {AgentApiGetAgentSessionsStreamRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getAgentSessionsStream(options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.getAgentSessionsStream(options).then((request) => request(axios, basePath));
+        getAgentSessionsStream(requestParameters: AgentApiGetAgentSessionsStreamRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<AgentSessionsStreamOut> {
+            return localVarFp.getAgentSessionsStream(requestParameters.root, requestParameters.after, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns every machine registered to the caller\'s org, newest first, each with its live session load. In a held org, where self-serve signups land beside the platform\'s staff, it is only the caller\'s own.
@@ -6521,6 +6536,27 @@ export interface AgentApiGetAgentSessionsByIdTreeRequest {
      * @memberof AgentApiGetAgentSessionsByIdTree
      */
     readonly id: string
+}
+
+/**
+ * Request parameters for getAgentSessionsStream operation in AgentApi.
+ * @export
+ * @interface AgentApiGetAgentSessionsStreamRequest
+ */
+export interface AgentApiGetAgentSessionsStreamRequest {
+    /**
+     * Root optionally scopes replayed events to one subagent tree root session ID.
+     * @type {string}
+     * @memberof AgentApiGetAgentSessionsStream
+     */
+    readonly root?: string
+
+    /**
+     * After optionally replays only stored events with seq strictly greater than this integer.
+     * @type {string}
+     * @memberof AgentApiGetAgentSessionsStream
+     */
+    readonly after?: string
 }
 
 /**
@@ -7766,14 +7802,15 @@ export class AgentApi extends BaseAPI {
     }
 
     /**
-     * Holds the connection open as text/event-stream and pushes a frame each time the org\'s registry moves: an `event: session` frame carrying the same session shape the list and detail reads answer with (a registration, an update, or a login-manager revoke tearing a session down), and an `event: event` frame carrying one appended turn (with `id: <seq>`). Optional ?root=<session id> narrows the feed to a single subagent tree, and optional ?after=<seq> (or the `Last-Event-ID` request header) replays stored events with `seq > after` in order before streaming live updates without duplicates.  Requires a validated principal carrying an org: 401 without a principal, 403 without an org. Org-scoped fail-closed: the bus filters on tenant before it fans out, so a subscriber only ever receives its own org\'s updates, and ?root= narrows that further but can never widen it. Within the org a subscriber receives what GET /v1/agent/sessions/{id} would show them: a member the frames of the sessions they opened, an org admin or a SuperAdmin the org\'s.  Delivery is best-effort and the GET reads remain the source of truth. A subscriber that falls more than 256 frames behind is DROPPED — its channel is closed and the stream ends — so one stuck dashboard can never back-pressure a session write; the client reconnects and re-reads the session endpoints to resynchronise. A `: ping` comment every 25 seconds holds the connection open through proxies and is how a departed client is noticed.
-     * @summary Live session and event updates for the caller\'s org, as Server-Sent Events.
+     * Returns visibility-filtered session event replay (when ?after or Last-Event-ID is provided) plus the canonical binary ZAP realtime subscription metadata (/v1/zap + /v1/ws) for live session and event updates in the caller\'s validated org. Fail-closed: 401 without a principal, 403 without an org, 400 for an invalid cursor.
+     * @summary Returns visibility-filtered session event replay (when ?after or Last-Event-ID is provided) plus the canonical binary ZAP realtime subscription metadata (/v1/zap + /v1/ws) for live session and event updates in the caller\'s validated org.
+     * @param {AgentApiGetAgentSessionsStreamRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof AgentApi
      */
-    public getAgentSessionsStream(options?: RawAxiosRequestConfig) {
-        return AgentApiFp(this.configuration).getAgentSessionsStream(options).then((request) => request(this.axios, this.basePath));
+    public getAgentSessionsStream(requestParameters: AgentApiGetAgentSessionsStreamRequest = {}, options?: RawAxiosRequestConfig) {
+        return AgentApiFp(this.configuration).getAgentSessionsStream(requestParameters.root, requestParameters.after, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

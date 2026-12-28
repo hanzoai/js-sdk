@@ -33,7 +33,7 @@ export interface SandboxLeaseIn {
      */
     'class'?: string;
     /**
-     * Cluster names one of the org\'s ATTACHED clusters to run the lease on — the fleet-local name a BYO cluster was registered under. Empty runs where leases have always run, the home cluster. The named cluster must carry the sandbox namespace and the required Kata runtime class. An unknown cluster returns 404.
+     * Cluster names one of the org\'s ATTACHED clusters to run the lease on — the fleet-local name a BYO cluster was registered under. Empty runs where leases have always run, the home cluster. The named cluster must carry the sandbox namespace and the required vm runtime class. An unknown cluster returns 404.
      * @type {string}
      * @memberof SandboxLeaseIn
      */
@@ -57,7 +57,7 @@ export interface SandboxLeaseIn {
      */
     'project'?: string;
     /**
-     * Runtime must match the lease class if set. Leases use kata-clh unless kata-fc is enabled for scratch. Zero Trust leases always use kata-clh.
+     * Runtime must be canonical \"vm\" (handler hanzo-vm). Visor, raw runsc, and Kata are retired.
      * @type {string}
      * @memberof SandboxLeaseIn
      */

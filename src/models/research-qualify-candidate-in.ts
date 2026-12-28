@@ -39,6 +39,12 @@ export interface ResearchQualifyCandidateIn {
      */
     'evolution_fitness'?: ResearchEvolutionFitness;
     /**
+     * HoldoutInfluencedSelection is the qualifier\'s report that holdout data influenced selection. It can only fail the promotion gate closed.
+     * @type {boolean}
+     * @memberof ResearchQualifyCandidateIn
+     */
+    'holdout_influenced_selection'?: boolean;
+    /**
      * ID is the target candidate\'s sha256:... candidate_id from the URL path.
      * @type {string}
      * @memberof ResearchQualifyCandidateIn
@@ -56,6 +62,12 @@ export interface ResearchQualifyCandidateIn {
      * @memberof ResearchQualifyCandidateIn
      */
     'promote'?: boolean;
+    /**
+     * ProvenanceAuditRef names the decontamination record in the store, an artifact by its sha256 or a piece of evidence by its uri, hash or id.
+     * @type {string}
+     * @memberof ResearchQualifyCandidateIn
+     */
+    'provenance_audit_ref'?: string;
     /**
      * Signature is the qualifier\'s optional cryptographic signature over candidate_id.
      * @type {string}

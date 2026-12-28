@@ -19,6 +19,9 @@ import type { ContentPublishResult } from './content-publish-result';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { ContentStorefrontResult } from './content-storefront-result';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { ContentZooBridgeResult } from './content-zoo-bridge-result';
 
 /**
  * 
@@ -62,5 +65,11 @@ export interface ContentTransitionResult {
      * @memberof ContentTransitionResult
      */
     'to'?: string;
+    /**
+     * Zoo is the /v1/zoo curated citation claims bridge outcome, present ONLY when a cms.Paper or cms.Post with non-empty zoo_models transitions to Published. Absent for Draft, In Review, Approved, and marketing DocTypes.
+     * @type {ContentZooBridgeResult}
+     * @memberof ContentTransitionResult
+     */
+    'zoo'?: ContentZooBridgeResult;
 }
 

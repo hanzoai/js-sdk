@@ -114,10 +114,10 @@ export interface EmailSendGridStatusResult {
      */
     'sent_last_24_hours'?: number;
     /**
-     * SeparateFromTwilioNotify confirms that SendGrid outreach uses its own dedicated API key, sender identity, and IP pool distinct from standard Twilio transactional notifications.
+     * SeparateFromTransactional confirms that SendGrid outreach uses its own dedicated API key, sender identity, and IP pool distinct from standard Twilio transactional notifications.
      * @type {boolean}
      * @memberof EmailSendGridStatusResult
      */
-    'separate_from_twilio_notify'?: boolean;
+    'separate_from_transactional'?: boolean;
 }
 

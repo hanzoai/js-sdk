@@ -48,6 +48,18 @@ export interface ScienceRunLineage {
      */
     'itemIds'?: Array<string>;
     /**
+     * MemoryCommits lists the ordered memory_id@commit_hash commits proven by attached recall receipts.
+     * @type {Array<string>}
+     * @memberof ScienceRunLineage
+     */
+    'memoryCommits'?: Array<string>;
+    /**
+     * MemoryReceiptIDs lists verified Pure-PQ ML-DSA-65 recall receipt IDs attached across this run.
+     * @type {Array<string>}
+     * @memberof ScienceRunLineage
+     */
+    'memoryReceiptIds'?: Array<string>;
+    /**
      * Operations are every append-only operation record linked to this run, chronological.
      * @type {Array<ScienceOperation>}
      * @memberof ScienceRunLineage

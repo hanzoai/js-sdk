@@ -230,8 +230,8 @@ export const GuideApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Returns the studio\'s portfolio operations rollup: stage, status, checklist progress, decisions waiting on people, latest evidence, failed runs, and spend for every venture in the studio the caller holds a seat on.
-         * @summary Returns the studio\'s portfolio operations rollup: stage, status, checklist progress, decisions waiting on people, latest evidence, failed runs, and spend for every venture in the studio the caller holds a seat on.
+         * Returns the studio\'s portfolio operations rollup: stage, status, checklist progress, decisions waiting on people, latest evidence, failed runs, and spend for every venture operated by the studio organization.
+         * @summary Returns the studio\'s portfolio operations rollup: stage, status, checklist progress, decisions waiting on people, latest evidence, failed runs, and spend for every venture operated by the studio organization.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -683,7 +683,7 @@ export const GuideApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Creates or imports a venture under the caller studio\'s portfolio, captures its thesis, sponsor, owner, initial budget and seed evidence, and enrolls its isolated venture organization in a versioned Guide playbook (defaulting to venture). Repeated or interrupted calls with the same slug resume idempotently without duplicating the venture, its team checkpoint, or its initial budget; resuming takes a seat on the venture, else 403, and never changes its sponsor, owner or seats.
+         * Creates or imports a venture under the caller studio\'s portfolio, captures its thesis, sponsor, owner, initial budget and seed evidence, and enrolls its isolated venture organization in a versioned Guide playbook (defaulting to venture). Repeated or interrupted calls with the same slug resume idempotently without duplicating the venture, its team checkpoint, or its initial budget.
          * @summary Creates or imports a venture under the caller studio\'s portfolio, captures its thesis, sponsor, owner, initial budget and seed evidence, and enrolls its isolated venture organization in a versioned Guide playbook (defaulting to venture).
          * @param {GuideCreateVentureIn} guideCreateVentureIn 
          * @param {*} [options] Override http request option.
@@ -723,8 +723,8 @@ export const GuideApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Executes a portfolio lifecycle operation on a venture the caller holds a seat on (pause, resume, advance, form, export, sync, offboard, assign_member, or revoke_member) and updates its operational telemetry (spend, pending decisions, failed runs, latest evidence, or company formation ID). A caller without a seat gets 403.
-         * @summary Executes a portfolio lifecycle operation on a venture the caller holds a seat on (pause, resume, advance, form, export, sync, offboard, assign_member, or revoke_member) and updates its operational telemetry (spend, pending decisions, failed runs, latest evidence, or company formation ID).
+         * Executes a portfolio lifecycle operation on a venture (pause, resume, advance, form, export, sync, offboard, assign_member, or revoke_member) and updates its operational telemetry (spend, pending decisions, failed runs, latest evidence, or company formation ID).
+         * @summary Executes a portfolio lifecycle operation on a venture (pause, resume, advance, form, export, sync, offboard, assign_member, or revoke_member) and updates its operational telemetry (spend, pending decisions, failed runs, latest evidence, or company formation ID).
          * @param {string} slug Slug is the venture handle from the URL path.
          * @param {GuideVentureLifecycleIn} guideVentureLifecycleIn 
          * @param {*} [options] Override http request option.
@@ -871,8 +871,8 @@ export const GuideApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns the studio\'s portfolio operations rollup: stage, status, checklist progress, decisions waiting on people, latest evidence, failed runs, and spend for every venture in the studio the caller holds a seat on.
-         * @summary Returns the studio\'s portfolio operations rollup: stage, status, checklist progress, decisions waiting on people, latest evidence, failed runs, and spend for every venture in the studio the caller holds a seat on.
+         * Returns the studio\'s portfolio operations rollup: stage, status, checklist progress, decisions waiting on people, latest evidence, failed runs, and spend for every venture operated by the studio organization.
+         * @summary Returns the studio\'s portfolio operations rollup: stage, status, checklist progress, decisions waiting on people, latest evidence, failed runs, and spend for every venture operated by the studio organization.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -1025,7 +1025,7 @@ export const GuideApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Creates or imports a venture under the caller studio\'s portfolio, captures its thesis, sponsor, owner, initial budget and seed evidence, and enrolls its isolated venture organization in a versioned Guide playbook (defaulting to venture). Repeated or interrupted calls with the same slug resume idempotently without duplicating the venture, its team checkpoint, or its initial budget; resuming takes a seat on the venture, else 403, and never changes its sponsor, owner or seats.
+         * Creates or imports a venture under the caller studio\'s portfolio, captures its thesis, sponsor, owner, initial budget and seed evidence, and enrolls its isolated venture organization in a versioned Guide playbook (defaulting to venture). Repeated or interrupted calls with the same slug resume idempotently without duplicating the venture, its team checkpoint, or its initial budget.
          * @summary Creates or imports a venture under the caller studio\'s portfolio, captures its thesis, sponsor, owner, initial budget and seed evidence, and enrolls its isolated venture organization in a versioned Guide playbook (defaulting to venture).
          * @param {GuideCreateVentureIn} guideCreateVentureIn 
          * @param {*} [options] Override http request option.
@@ -1038,8 +1038,8 @@ export const GuideApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Executes a portfolio lifecycle operation on a venture the caller holds a seat on (pause, resume, advance, form, export, sync, offboard, assign_member, or revoke_member) and updates its operational telemetry (spend, pending decisions, failed runs, latest evidence, or company formation ID). A caller without a seat gets 403.
-         * @summary Executes a portfolio lifecycle operation on a venture the caller holds a seat on (pause, resume, advance, form, export, sync, offboard, assign_member, or revoke_member) and updates its operational telemetry (spend, pending decisions, failed runs, latest evidence, or company formation ID).
+         * Executes a portfolio lifecycle operation on a venture (pause, resume, advance, form, export, sync, offboard, assign_member, or revoke_member) and updates its operational telemetry (spend, pending decisions, failed runs, latest evidence, or company formation ID).
+         * @summary Executes a portfolio lifecycle operation on a venture (pause, resume, advance, form, export, sync, offboard, assign_member, or revoke_member) and updates its operational telemetry (spend, pending decisions, failed runs, latest evidence, or company formation ID).
          * @param {string} slug Slug is the venture handle from the URL path.
          * @param {GuideVentureLifecycleIn} guideVentureLifecycleIn 
          * @param {*} [options] Override http request option.
@@ -1119,8 +1119,8 @@ export const GuideApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.getGuideCurriculum(options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns the studio\'s portfolio operations rollup: stage, status, checklist progress, decisions waiting on people, latest evidence, failed runs, and spend for every venture in the studio the caller holds a seat on.
-         * @summary Returns the studio\'s portfolio operations rollup: stage, status, checklist progress, decisions waiting on people, latest evidence, failed runs, and spend for every venture in the studio the caller holds a seat on.
+         * Returns the studio\'s portfolio operations rollup: stage, status, checklist progress, decisions waiting on people, latest evidence, failed runs, and spend for every venture operated by the studio organization.
+         * @summary Returns the studio\'s portfolio operations rollup: stage, status, checklist progress, decisions waiting on people, latest evidence, failed runs, and spend for every venture operated by the studio organization.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -1235,7 +1235,7 @@ export const GuideApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.postGuideStepsByIdStart(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Creates or imports a venture under the caller studio\'s portfolio, captures its thesis, sponsor, owner, initial budget and seed evidence, and enrolls its isolated venture organization in a versioned Guide playbook (defaulting to venture). Repeated or interrupted calls with the same slug resume idempotently without duplicating the venture, its team checkpoint, or its initial budget; resuming takes a seat on the venture, else 403, and never changes its sponsor, owner or seats.
+         * Creates or imports a venture under the caller studio\'s portfolio, captures its thesis, sponsor, owner, initial budget and seed evidence, and enrolls its isolated venture organization in a versioned Guide playbook (defaulting to venture). Repeated or interrupted calls with the same slug resume idempotently without duplicating the venture, its team checkpoint, or its initial budget.
          * @summary Creates or imports a venture under the caller studio\'s portfolio, captures its thesis, sponsor, owner, initial budget and seed evidence, and enrolls its isolated venture organization in a versioned Guide playbook (defaulting to venture).
          * @param {GuideApiPostGuideVenturesRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1245,8 +1245,8 @@ export const GuideApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.postGuideVentures(requestParameters.guideCreateVentureIn, options).then((request) => request(axios, basePath));
         },
         /**
-         * Executes a portfolio lifecycle operation on a venture the caller holds a seat on (pause, resume, advance, form, export, sync, offboard, assign_member, or revoke_member) and updates its operational telemetry (spend, pending decisions, failed runs, latest evidence, or company formation ID). A caller without a seat gets 403.
-         * @summary Executes a portfolio lifecycle operation on a venture the caller holds a seat on (pause, resume, advance, form, export, sync, offboard, assign_member, or revoke_member) and updates its operational telemetry (spend, pending decisions, failed runs, latest evidence, or company formation ID).
+         * Executes a portfolio lifecycle operation on a venture (pause, resume, advance, form, export, sync, offboard, assign_member, or revoke_member) and updates its operational telemetry (spend, pending decisions, failed runs, latest evidence, or company formation ID).
+         * @summary Executes a portfolio lifecycle operation on a venture (pause, resume, advance, form, export, sync, offboard, assign_member, or revoke_member) and updates its operational telemetry (spend, pending decisions, failed runs, latest evidence, or company formation ID).
          * @param {GuideApiPostGuideVenturesBySlugLifecycleRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1490,8 +1490,8 @@ export class GuideApi extends BaseAPI {
     }
 
     /**
-     * Returns the studio\'s portfolio operations rollup: stage, status, checklist progress, decisions waiting on people, latest evidence, failed runs, and spend for every venture in the studio the caller holds a seat on.
-     * @summary Returns the studio\'s portfolio operations rollup: stage, status, checklist progress, decisions waiting on people, latest evidence, failed runs, and spend for every venture in the studio the caller holds a seat on.
+     * Returns the studio\'s portfolio operations rollup: stage, status, checklist progress, decisions waiting on people, latest evidence, failed runs, and spend for every venture operated by the studio organization.
+     * @summary Returns the studio\'s portfolio operations rollup: stage, status, checklist progress, decisions waiting on people, latest evidence, failed runs, and spend for every venture operated by the studio organization.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof GuideApi
@@ -1630,7 +1630,7 @@ export class GuideApi extends BaseAPI {
     }
 
     /**
-     * Creates or imports a venture under the caller studio\'s portfolio, captures its thesis, sponsor, owner, initial budget and seed evidence, and enrolls its isolated venture organization in a versioned Guide playbook (defaulting to venture). Repeated or interrupted calls with the same slug resume idempotently without duplicating the venture, its team checkpoint, or its initial budget; resuming takes a seat on the venture, else 403, and never changes its sponsor, owner or seats.
+     * Creates or imports a venture under the caller studio\'s portfolio, captures its thesis, sponsor, owner, initial budget and seed evidence, and enrolls its isolated venture organization in a versioned Guide playbook (defaulting to venture). Repeated or interrupted calls with the same slug resume idempotently without duplicating the venture, its team checkpoint, or its initial budget.
      * @summary Creates or imports a venture under the caller studio\'s portfolio, captures its thesis, sponsor, owner, initial budget and seed evidence, and enrolls its isolated venture organization in a versioned Guide playbook (defaulting to venture).
      * @param {GuideApiPostGuideVenturesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1642,8 +1642,8 @@ export class GuideApi extends BaseAPI {
     }
 
     /**
-     * Executes a portfolio lifecycle operation on a venture the caller holds a seat on (pause, resume, advance, form, export, sync, offboard, assign_member, or revoke_member) and updates its operational telemetry (spend, pending decisions, failed runs, latest evidence, or company formation ID). A caller without a seat gets 403.
-     * @summary Executes a portfolio lifecycle operation on a venture the caller holds a seat on (pause, resume, advance, form, export, sync, offboard, assign_member, or revoke_member) and updates its operational telemetry (spend, pending decisions, failed runs, latest evidence, or company formation ID).
+     * Executes a portfolio lifecycle operation on a venture (pause, resume, advance, form, export, sync, offboard, assign_member, or revoke_member) and updates its operational telemetry (spend, pending decisions, failed runs, latest evidence, or company formation ID).
+     * @summary Executes a portfolio lifecycle operation on a venture (pause, resume, advance, form, export, sync, offboard, assign_member, or revoke_member) and updates its operational telemetry (spend, pending decisions, failed runs, latest evidence, or company formation ID).
      * @param {GuideApiPostGuideVenturesBySlugLifecycleRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

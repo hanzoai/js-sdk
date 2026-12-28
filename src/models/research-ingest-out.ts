@@ -68,11 +68,5 @@ export interface ResearchIngestOut {
      * @memberof ResearchIngestOut
      */
     'resolved_ids'?: { [key: string]: string; };
-    /**
-     * RolledUp is false when the OLAP roll-up was skipped; the SQLite write still stands.
-     * @type {boolean}
-     * @memberof ResearchIngestOut
-     */
-    'rolled_up'?: boolean;
 }
 

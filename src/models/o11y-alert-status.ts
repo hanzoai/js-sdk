@@ -31,6 +31,12 @@ export interface O11yAlertStatus {
      * @type {Array<string>}
      * @memberof O11yAlertStatus
      */
+    'mutedBy'?: Array<string>;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof O11yAlertStatus
+     */
     'silencedBy'?: Array<string>;
     /**
      * 

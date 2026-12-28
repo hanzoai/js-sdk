@@ -87,7 +87,7 @@ export interface SyncSyncView {
      */
     'target'?: SyncEndpointView;
     /**
-     * Trigger is what starts a reconcile: \"webhook\" (the provider tells us), \"poll\" (we ask on a schedule), or \"manual\" (only an explicit call).
+     * Trigger is what starts a reconcile: \"webhook\" (the provider tells us) or \"manual\" (only an explicit /run or on-demand refresh=true call).
      * @type {string}
      * @memberof SyncSyncView
      */

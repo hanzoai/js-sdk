@@ -21,6 +21,9 @@ import type { ResearchAttributionShare } from './research-attribution-share';
 import type { ResearchCandidateAttestation } from './research-candidate-attestation';
 // May contain unused imports in some cases
 // @ts-ignore
+import type { ResearchDerivation } from './research-derivation';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { ResearchEvolutionFitness } from './research-evolution-fitness';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -69,6 +72,12 @@ export interface ResearchEvolutionCandidate {
      */
     'created_at'?: string;
     /**
+     * Derived is how the server decided holdout_blind, provenance_clean and was_replicated: each value with its rule, its basis and the records it read. A listing derives them over the ledger as it stands, so runs filed since the candidate was written count. Qualification and promotion derive them again, and a promotion receipt keeps what it rested on.
+     * @type {Array<ResearchDerivation>}
+     * @memberof ResearchEvolutionCandidate
+     */
+    'derived'?: Array<ResearchDerivation>;
+    /**
      * DiffRef is the content-addressed unified diff or patch bundle against parent_ids[0].
      * @type {string}
      * @memberof ResearchEvolutionCandidate
@@ -99,6 +108,18 @@ export interface ResearchEvolutionCandidate {
      */
     'gate_ref'?: string;
     /**
+     * HoldoutBlind is DERIVED, never taken from a write: true only when at least one run names this candidate and every run that does derives holdout_blind (see Run). A value sent in a write is ignored; `derived` carries the basis.
+     * @type {boolean}
+     * @memberof ResearchEvolutionCandidate
+     */
+    'holdout_blind'?: boolean;
+    /**
+     * HoldoutInfluencedSelection is the filer\'s own report that holdout data influenced selection. It can only fail the promotion gate closed.
+     * @type {boolean}
+     * @memberof ResearchEvolutionCandidate
+     */
+    'holdout_influenced_selection'?: boolean;
+    /**
      * MutationSurface names the single permitted architectural surface modified: harness.policy, engine.strategy, router.cascade, model.adapter, or research.protocol.
      * @type {string}
      * @memberof ResearchEvolutionCandidate
@@ -128,6 +149,18 @@ export interface ResearchEvolutionCandidate {
      * @memberof ResearchEvolutionCandidate
      */
     'proposer'?: string;
+    /**
+     * ProvenanceAuditRef names the decontamination record in the store, an artifact by its sha256 or a piece of evidence by its uri, hash or id. Its runs fall back to it when they name none.
+     * @type {string}
+     * @memberof ResearchEvolutionCandidate
+     */
+    'provenance_audit_ref'?: string;
+    /**
+     * ProvenanceClean is DERIVED, never taken from a write: true only when at least one run names this candidate and every run that does derives provenance_clean from the decontamination record it or this candidate names. A value sent in a write is ignored; `derived` carries the basis.
+     * @type {boolean}
+     * @memberof ResearchEvolutionCandidate
+     */
+    'provenance_clean'?: boolean;
     /**
      * QualifiedAt is the RFC 3339 UTC timestamp when the candidate was qualified.
      * @type {string}
@@ -177,10 +210,22 @@ export interface ResearchEvolutionCandidate {
      */
     'status'?: string;
     /**
+     * TrainingDataRefs are the sha256:<hex> digests of the data this candidate was trained, tuned or selected on. The decontamination record must name every one of them, among the dev_digests it compared against the scored dataset, or provenance_clean derives false. They are fixed when the candidate is first filed; a candidate that names none cannot derive provenance_clean.
+     * @type {Array<string>}
+     * @memberof ResearchEvolutionCandidate
+     */
+    'training_data_refs'?: Array<string>;
+    /**
      * WasQualified records whether this candidate passed independent qualification before any subsequent retraction, enabling exact XP reversal.
      * @type {boolean}
      * @memberof ResearchEvolutionCandidate
      */
     'was_qualified'?: boolean;
+    /**
+     * WasReplicated is DERIVED, never taken from a write: true only when two runs that name this candidate, over one study, benchmark, split and dataset digest, were each filed by a person signed in as themselves, under identities that share nothing with each other or with this candidate\'s filer. A value sent in a write is ignored; `derived` carries the basis.
+     * @type {boolean}
+     * @memberof ResearchEvolutionCandidate
+     */
+    'was_replicated'?: boolean;
 }
 

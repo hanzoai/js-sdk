@@ -27,12 +27,6 @@ export interface TelCall {
      */
     'agent'?: string;
     /**
-     * ClientRef is the caller\'s own reference for this call, kept as given and listed by (GET /v1/tel/calls?clientRef=), so a caller whose answer was lost can tell whether the call was placed. It is the org\'s alone.
-     * @type {string}
-     * @memberof TelCall
-     */
-    'clientRef'?: string;
-    /**
      * From is the calling number in E.164. It must be one this org holds: a carrier refuses an origination from a number nobody proved they own.
      * @type {string}
      * @memberof TelCall

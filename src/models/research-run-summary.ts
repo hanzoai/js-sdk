@@ -16,6 +16,9 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { ResearchMeasureSummary } from './research-measure-summary';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { ResearchScientist } from './research-scientist';
 
 /**
  * 
@@ -125,6 +128,12 @@ export interface ResearchRunSummary {
      * @memberof ResearchRunSummary
      */
     'revision'?: string;
+    /**
+     * Scientist is the normalized structured scientist attribution block (harness, model, model_revision, host), when attributed.
+     * @type {ResearchScientist}
+     * @memberof ResearchRunSummary
+     */
+    'scientist'?: ResearchScientist;
     /**
      * Split is which of the benchmark\'s splits the run covered. Empty means the record does not say.
      * @type {string}

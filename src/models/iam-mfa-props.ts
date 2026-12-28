@@ -27,7 +27,7 @@ export interface IamMfaProps {
      */
     'countryCode'?: string;
     /**
-     * 
+     * Destination is where a delivered factor\'s code goes, masked for the screen (\"•••• 34\", \"z•••@hanzo.ai\"), so a person choosing \"send by email instead\" sees which address that is. Answer-time only, never stored.
      * @type {string}
      * @memberof IamMfaProps
      */
@@ -57,7 +57,7 @@ export interface IamMfaProps {
      */
     'mfaType'?: string;
     /**
-     * 
+     * Sent is set on the factors a login challenge answers with (NextMfa data2): true on the delivered factor whose code the gate sent for this challenge. It is an answer-time mark, never stored: deliver sets it on copies.
      * @type {boolean}
      * @memberof IamMfaProps
      */

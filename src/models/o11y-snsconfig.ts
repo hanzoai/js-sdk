@@ -19,9 +19,6 @@ import type { O11yHTTPClientConfig } from './o11y-httpclient-config';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { O11yNotifierConfig } from './o11y-notifier-config';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { O11ySigV4Config } from './o11y-sig-v4-config';
 
 /**
  * 
@@ -65,12 +62,6 @@ export interface O11ySNSConfig {
      * @memberof O11ySNSConfig
      */
     'phone_number'?: string;
-    /**
-     * 
-     * @type {O11ySigV4Config}
-     * @memberof O11ySNSConfig
-     */
-    'sigv4'?: O11ySigV4Config;
     /**
      * 
      * @type {string}

@@ -13,6 +13,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { ComputeGpuProgress } from './compute-gpu-progress';
 
 /**
  * 
@@ -21,17 +24,23 @@
  */
 export interface ComputeGpuJob {
     /**
-     * Attempt is which try this is, counting from 1. Above 1 means the job was retried after a failed or abandoned run.
+     * Attempt is which try this is, counting from 1.
      * @type {number}
      * @memberof ComputeGpuJob
      */
     'attempt'?: number;
     /**
-     * CloseTime is when the job reached a terminal state, RFC 3339. Empty means it is still live — queued, running or stalled.
+     * CloseTime is when the job reached a terminal state, RFC 3339.
      * @type {string}
      * @memberof ComputeGpuJob
      */
     'closeTime'?: string;
+    /**
+     * ExperimentID is the Hanzo Research experiment identifier associated with this job.
+     * @type {string}
+     * @memberof ComputeGpuJob
+     */
+    'experiment_id'?: string;
     /**
      * FailureCause is the engine\'s reason the job failed. Empty unless it did.
      * @type {string}
@@ -39,35 +48,65 @@ export interface ComputeGpuJob {
      */
     'failureCause'?: string;
     /**
-     * GPU is the node this job is aimed AT — the lane \"gpu:<node>\" it was submitted on. Empty means the shared any-GPU lane: it was not aimed anywhere and the first free worker takes it.
+     * GPU is the device id of the machine this job is aimed AT — the lane \"gpu:<id>\" it was submitted on. Empty means the shared any-GPU lane.
      * @type {string}
      * @memberof ComputeGpuJob
      */
     'gpu'?: string;
     /**
-     * ID is the job\'s id, and the id the cancel route takes. The dispatcher sets it equal to the render\'s prompt id, so it is the same value the studio knows the job by.
+     * GPUIndex is the zero-based physical GPU index targeted on a multi-GPU device, when pinned.
+     * @type {number}
+     * @memberof ComputeGpuJob
+     */
+    'gpu_index'?: number;
+    /**
+     * HypothesisID is the preregistered Science hypothesis identifier associated with this job.
+     * @type {string}
+     * @memberof ComputeGpuJob
+     */
+    'hypothesis_id'?: string;
+    /**
+     * ID is the job\'s id, and the id the cancel route takes.
      * @type {string}
      * @memberof ComputeGpuJob
      */
     'id'?: string;
     /**
-     * Label is the cheap human name for the render — the output filename prefix lifted out of the submitted graph. Empty when the graph carried none. The graph itself is never in this list; the tasks describe endpoint serves it.
+     * Label is the cheap human name for the job (e.g. benchmark name or SaveImage prefix).
      * @type {string}
      * @memberof ComputeGpuJob
      */
     'label'?: string;
     /**
-     * LastHeartbeat is the claiming worker\'s most recent beat on this job, RFC 3339 — the evidence a long render is still alive rather than wedged.
+     * LastHeartbeat is the claiming worker\'s most recent beat on this job, RFC 3339.
      * @type {string}
      * @memberof ComputeGpuJob
      */
     'lastHeartbeat'?: string;
     /**
-     * LeaseExpiry is when the worker\'s claim lapses, RFC 3339. Past it with the job still STARTED, the claimant is presumed dead and Status reads \"stalled\".
+     * LeaseExpiry is when the worker\'s claim lapses, RFC 3339.
      * @type {string}
      * @memberof ComputeGpuJob
      */
     'leaseExpiry'?: string;
+    /**
+     * LineageID is the Zoo model lineage or specimen ancestry identifier associated with this job.
+     * @type {string}
+     * @memberof ComputeGpuJob
+     */
+    'lineage_id'?: string;
+    /**
+     * Namespace is the durable engine namespace holding this job (\"gpu\", or legacy \"gpu-jobs\" for in-flight jobs submitted before rollout).
+     * @type {string}
+     * @memberof ComputeGpuJob
+     */
+    'namespace'?: string;
+    /**
+     * Progress carries the latest live worker progress extracted from activity heartbeat details.
+     * @type {ComputeGpuProgress}
+     * @memberof ComputeGpuJob
+     */
+    'progress'?: ComputeGpuProgress;
     /**
      * 
      * @type {any}
@@ -75,34 +114,58 @@ export interface ComputeGpuJob {
      */
     'result'?: any;
     /**
-     * RunID identifies this execution of the job. It equals ID for a job the dispatcher submitted, which is why a cancel that omits it still works.
+     * RunID identifies this execution of the job.
      * @type {string}
      * @memberof ComputeGpuJob
      */
     'runId'?: string;
     /**
-     * StartTime is when a worker began executing the job, RFC 3339. Empty while it is still queued.
+     * ScienceRunID is the Science Ledger run identifier associated with this job.
+     * @type {string}
+     * @memberof ComputeGpuJob
+     */
+    'science_run_id'?: string;
+    /**
+     * Species is the canonical Zoo top-level AI species associated with this job.
+     * @type {string}
+     * @memberof ComputeGpuJob
+     */
+    'species'?: string;
+    /**
+     * StartTime is when a worker began executing the job, RFC 3339.
      * @type {string}
      * @memberof ComputeGpuJob
      */
     'startTime'?: string;
     /**
-     * Status is the job\'s lifecycle state: queued, running, completed, failed or canceled — plus \"stalled\", which is this surface\'s own reading of a job that is STARTED whose worker died: its lease has elapsed and no reaper has taken it back yet. Without it such a job reads \"running\" forever. An engine state this surface does not recognize passes through lower-cased rather than being coerced into one of these.
+     * Status is the job\'s lifecycle state: queued, running, completed, failed or canceled — plus \"stalled\" when a STARTED job\'s lease has elapsed.
      * @type {string}
      * @memberof ComputeGpuJob
      */
     'status'?: string;
     /**
-     * Type is the work being done (\"studio.render\") — what the claiming worker has to be able to execute.
+     * StudyID is the Hanzo Research study identifier associated with this job.
+     * @type {string}
+     * @memberof ComputeGpuJob
+     */
+    'study_id'?: string;
+    /**
+     * Type is the work being done (\"research.bench\", \"engine.serve\", \"studio.render\", \"fn.run\", \"hanzod.run\") — what the claiming worker has to be able to execute.
      * @type {string}
      * @memberof ComputeGpuJob
      */
     'type'?: string;
     /**
-     * Worker is the node that actually CLAIMED the job, which is not always the one it was aimed at: a shared-lane job has no GPU but does have a Worker once picked up. Empty while the job is still waiting.
+     * Worker is the node that actually CLAIMED the job. Empty while still waiting.
      * @type {string}
      * @memberof ComputeGpuJob
      */
     'worker'?: string;
+    /**
+     * ZooFamily is the canonical Zoo model family identifier (explicitly supplied or deterministically inferred from species, model, label, or job id).
+     * @type {string}
+     * @memberof ComputeGpuJob
+     */
+    'zoo_family'?: string;
 }
 

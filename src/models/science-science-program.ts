@@ -13,6 +13,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { ScienceAcceptancePolicy } from './science-acceptance-policy';
 
 /**
  * 
@@ -21,46 +24,82 @@
  */
 export interface ScienceScienceProgram {
     /**
-     * 
+     * AcceptancePolicy defines the minimum rigor and approval gates for this program.
+     * @type {ScienceAcceptancePolicy}
+     * @memberof ScienceScienceProgram
+     */
+    'acceptancePolicy'?: ScienceAcceptancePolicy;
+    /**
+     * BuiltIn is true when served from the canonical Hanzo Science default catalog and not yet overridden in the tenant\'s store.
      * @type {boolean}
      * @memberof ScienceScienceProgram
      */
-    'canonical'?: boolean;
+    'builtIn'?: boolean;
     /**
-     * 
+     * Charter states the program\'s scientific scope and mission.
      * @type {string}
      * @memberof ScienceScienceProgram
      */
-    'description'?: string;
+    'charter'?: string;
     /**
-     * 
+     * ComputeBudgetUSD is the approved compute budget ceiling in USD.
+     * @type {number}
+     * @memberof ScienceScienceProgram
+     */
+    'computeBudgetUsd'?: number;
+    /**
+     * ComputeSpentUSD is the cumulative compute spend attributed to this program.
+     * @type {number}
+     * @memberof ScienceScienceProgram
+     */
+    'computeSpentUsd'?: number;
+    /**
+     * CreatedAt is when this program was registered, RFC3339 UTC.
+     * @type {string}
+     * @memberof ScienceScienceProgram
+     */
+    'createdAt'?: string;
+    /**
+     * CreatedBy is the credential that registered or updated this program.
+     * @type {string}
+     * @memberof ScienceScienceProgram
+     */
+    'createdBy'?: string;
+    /**
+     * ID is the program slug (e.g. zen, kai, enso, hanzo-engine, hanzo-agents).
      * @type {string}
      * @memberof ScienceScienceProgram
      */
     'id'?: string;
     /**
-     * 
-     * @type {string}
-     * @memberof ScienceScienceProgram
-     */
-    'lead'?: string;
-    /**
-     * 
+     * Name is the human-readable program title.
      * @type {string}
      * @memberof ScienceScienceProgram
      */
     'name'?: string;
     /**
-     * 
-     * @type {number}
+     * Owner is the accountable technical or research owner for this program.
+     * @type {string}
      * @memberof ScienceScienceProgram
      */
-    'study_count'?: number;
+    'owner'?: string;
     /**
-     * 
+     * Project is the server-stamped project scope within the org.
+     * @type {string}
+     * @memberof ScienceScienceProgram
+     */
+    'project'?: string;
+    /**
+     * Surfaces lists the existing Hanzo API prefixes this program composes.
      * @type {Array<string>}
      * @memberof ScienceScienceProgram
      */
-    'tags'?: Array<string>;
+    'surfaces'?: Array<string>;
+    /**
+     * UpdatedAt is when this program was last updated, RFC3339 UTC.
+     * @type {string}
+     * @memberof ScienceScienceProgram
+     */
+    'updatedAt'?: string;
 }
 

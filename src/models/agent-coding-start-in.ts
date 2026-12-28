@@ -54,6 +54,12 @@ export interface AgentCodingStartIn {
      */
     'branch'?: string;
     /**
+     * BudgetMicroUSD caps this coding run\'s spending in micro-USD (1 USD = 1_000_000 micro-USD), enforced server-side before first inference and across turns. Autonomous science runs enforce a $0.50/task (500_000 micro-USD) cap and a $5.00/month (5_000_000 micro-USD) org/principal cap. Both budget_micro_usd and camelCase budgetMicroUsd are accepted on JSON input.
+     * @type {number}
+     * @memberof AgentCodingStartIn
+     */
+    'budget_micro_usd'?: number;
+    /**
      * Conversation is the Dev conversation this run is part of (POST /v1/agent/turns): one of the caller\'s own. The run is held in its tree, so it is read, steered and written as the conversation is — by its person alone. The app writes it; a run that carries on one in a conversation (After) is in that conversation without naming it. Empty is a run of its own.
      * @type {string}
      * @memberof AgentCodingStartIn

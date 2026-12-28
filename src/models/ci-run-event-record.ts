@@ -117,7 +117,7 @@ export interface CiRunEventRecord {
      */
     'sha'?: string;
     /**
-     * 
+     * SupersededBy is the Forge run that superseded this one, or 0.
      * @type {number}
      * @memberof CiRunEventRecord
      */

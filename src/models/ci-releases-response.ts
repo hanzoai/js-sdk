@@ -24,23 +24,11 @@ import type { CiDeployRelease } from './ci-deploy-release';
  */
 export interface CiReleasesResponse {
     /**
-     * Installed reports whether the CD Application CRD is served in the cluster.
-     * @type {boolean}
-     * @memberof CiReleasesResponse
-     */
-    'installed'?: boolean;
-    /**
      * Live answers whether any returned service runs an image built from Commit.
      * @type {boolean}
      * @memberof CiReleasesResponse
      */
     'live'?: boolean;
-    /**
-     * Reason explains why the deploy plane is absent when Installed is false.
-     * @type {string}
-     * @memberof CiReleasesResponse
-     */
-    'reason'?: string;
     /**
      * Releases lists deployment and rollback state for each visible service.
      * @type {Array<CiDeployRelease>}

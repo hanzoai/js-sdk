@@ -15,7 +15,7 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { ScienceProgram } from './science-program';
+import type { ScienceScienceProgram } from './science-science-program';
 
 /**
  * 
@@ -25,10 +25,10 @@ import type { ScienceProgram } from './science-program';
 export interface ScienceProgramList {
     /**
      * Data holds the canonical and tenant-registered Hanzo Science programs, ordered by id.
-     * @type {Array<ScienceProgram>}
+     * @type {Array<ScienceScienceProgram>}
      * @memberof ScienceProgramList
      */
-    'data'?: Array<ScienceProgram>;
+    'data'?: Array<ScienceScienceProgram>;
     /**
      * Total is the number of programs returned.
      * @type {number}

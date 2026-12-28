@@ -43,6 +43,12 @@ export interface ScienceCreateRunIn {
     'answered'?: number;
     /**
      * 
+     * @type {Array<string>}
+     * @memberof ScienceCreateRunIn
+     */
+    'artifact_paths'?: Array<string>;
+    /**
+     * 
      * @type {string}
      * @memberof ScienceCreateRunIn
      */
@@ -186,7 +192,7 @@ export interface ScienceCreateRunIn {
      */
     'discovery_kind'?: string;
     /**
-     * Dispatch queues research.bench through /v1/compute/fleet/jobs AFTER pre-registering the expected run. Requires a command and backend.
+     * Dispatch queues the command on a machine; a measured run is pre-registered first. Requires a command.
      * @type {boolean}
      * @memberof ScienceCreateRunIn
      */
@@ -209,12 +215,6 @@ export interface ScienceCreateRunIn {
      * @memberof ScienceCreateRunIn
      */
     'evidence_refs'?: Array<string>;
-    /**
-     * ExecutionPool names a backend, an MLX profile, shared capacity, or one fleet device id the org holds.
-     * @type {string}
-     * @memberof ScienceCreateRunIn
-     */
-    'execution_pool'?: string;
     /**
      * 
      * @type {number}
@@ -264,7 +264,7 @@ export interface ScienceCreateRunIn {
      */
     'infra_errors'?: number;
     /**
-     * Anti-forgery & pre-registration linkage fields.
+     * Anti-forgery & pre-registration linkage fields. Kind is build, test, bench, eval (the default), train or serve; dataset and neural_edit record an artifact and do not run.
      * @type {string}
      * @memberof ScienceCreateRunIn
      */
@@ -305,6 +305,12 @@ export interface ScienceCreateRunIn {
      * @memberof ScienceCreateRunIn
      */
     'measures'?: Array<ScienceRunMeasure>;
+    /**
+     * MemoryGB is the memory the command needs, in GiB.
+     * @type {number}
+     * @memberof ScienceCreateRunIn
+     */
+    'memory_gb'?: number;
     /**
      * 
      * @type {string}
@@ -382,9 +388,21 @@ export interface ScienceCreateRunIn {
      * @type {string}
      * @memberof ScienceCreateRunIn
      */
+    'ref'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceCreateRunIn
+     */
     'replicated_from'?: string;
     /**
-     * RequiredBackend selects CPU, CUDA, NVFP4, METAL, ROCM or VULKAN. Required unless the pool specifies a backend.
+     * Repo and Ref name the source the command is about.
+     * @type {string}
+     * @memberof ScienceCreateRunIn
+     */
+    'repo'?: string;
+    /**
+     * RequiredBackend is CPU, CUDA, NVFP4, METAL, ROCM or VULKAN. Unasked, a build or test runs on the CPU and any other kind takes its machine\'s.
      * @type {string}
      * @memberof ScienceCreateRunIn
      */
@@ -456,11 +474,23 @@ export interface ScienceCreateRunIn {
      */
     'system'?: string;
     /**
+     * Target is a device id or a machine name; a name must belong to one live machine. Empty lets cloud choose one.
+     * @type {string}
+     * @memberof ScienceCreateRunIn
+     */
+    'target'?: string;
+    /**
      * 
      * @type {number}
      * @memberof ScienceCreateRunIn
      */
     'temperature'?: number;
+    /**
+     * TimeoutSeconds bounds one attempt (default 3600, max 14400).
+     * @type {number}
+     * @memberof ScienceCreateRunIn
+     */
+    'timeout_seconds'?: number;
     /**
      * 
      * @type {number}

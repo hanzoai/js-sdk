@@ -18,15 +18,6 @@
 import type { O11yHTTPClientConfig } from './o11y-httpclient-config';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { O11yMattermostAttachment } from './o11y-mattermost-attachment';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { O11yMattermostPriority } from './o11y-mattermost-priority';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { O11yMattermostProps } from './o11y-mattermost-props';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { O11yNotifierConfig } from './o11y-notifier-config';
 
 /**
@@ -41,12 +32,6 @@ export interface O11yMattermostConfig {
      * @memberof O11yMattermostConfig
      */
     'NotifierConfig'?: O11yNotifierConfig;
-    /**
-     * 
-     * @type {Array<O11yMattermostAttachment>}
-     * @memberof O11yMattermostConfig
-     */
-    'attachments'?: Array<O11yMattermostAttachment>;
     /**
      * 
      * @type {string}
@@ -64,37 +49,7 @@ export interface O11yMattermostConfig {
      * @type {string}
      * @memberof O11yMattermostConfig
      */
-    'icon_emoji'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof O11yMattermostConfig
-     */
-    'icon_url'?: string;
-    /**
-     * 
-     * @type {O11yMattermostPriority}
-     * @memberof O11yMattermostConfig
-     */
-    'priority'?: O11yMattermostPriority;
-    /**
-     * 
-     * @type {O11yMattermostProps}
-     * @memberof O11yMattermostConfig
-     */
-    'props'?: O11yMattermostProps;
-    /**
-     * 
-     * @type {string}
-     * @memberof O11yMattermostConfig
-     */
     'text'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof O11yMattermostConfig
-     */
-    'type'?: string;
     /**
      * 
      * @type {string}
@@ -107,11 +62,5 @@ export interface O11yMattermostConfig {
      * @memberof O11yMattermostConfig
      */
     'webhook_url'?: any;
-    /**
-     * 
-     * @type {string}
-     * @memberof O11yMattermostConfig
-     */
-    'webhook_url_file'?: string;
 }
 

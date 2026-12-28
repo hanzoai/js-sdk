@@ -32,6 +32,28 @@ import type { EdgeResult } from '../models';
 // @ts-ignore
 import type { EdgeTieredCacheSetIn } from '../models';
 // @ts-ignore
+import type { GatewayPolicy } from '../models';
+// @ts-ignore
+import type { GatewayTrafficView } from '../models';
+// @ts-ignore
+import type { IngressIngressMiddlewares } from '../models';
+// @ts-ignore
+import type { IngressIngressRoutes } from '../models';
+// @ts-ignore
+import type { IngressIngressServices } from '../models';
+// @ts-ignore
+import type { IngressIngressStatus } from '../models';
+// @ts-ignore
+import type { IngressIngressTLS } from '../models';
+// @ts-ignore
+import type { IngressMiddleware } from '../models';
+// @ts-ignore
+import type { IngressRoute } from '../models';
+// @ts-ignore
+import type { IngressTLSConfig } from '../models';
+// @ts-ignore
+import type { IngressUpstream } from '../models';
+// @ts-ignore
 import type { ProblemDetails } from '../models';
 /**
  * EdgeApi - axios parameter creator
@@ -39,6 +61,154 @@ import type { ProblemDetails } from '../models';
  */
 export const EdgeApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * Removes one of the caller org\'s edge transforms and hot-applies the change. Routes still naming it stop being served (they compile as skipped) until they name a transform that exists. Answers 204; an id this org does not hold is 404.
+         * @summary Removes one of the caller org\'s edge transforms and hot-applies the change.
+         * @param {string} id ID is the object to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteIngressMiddlewaresById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteIngressMiddlewaresById', 'id', id)
+            const localVarPath = `/v1/ingress/middlewares/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Removes one of the caller org\'s routing rules and hot-applies the shrunken table, freeing its host for another claim. Answers 204; an id this org does not hold is 404.
+         * @summary Removes one of the caller org\'s routing rules and hot-applies the shrunken table, freeing its host for another claim.
+         * @param {string} id ID is the object to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteIngressRoutesById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteIngressRoutesById', 'id', id)
+            const localVarPath = `/v1/ingress/routes/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Removes one of the caller org\'s backend pools and hot-applies the change. Routes still pointing at it stop being served (they compile as skipped) until they name a pool that exists. Answers 204; an id this org does not hold is 404.
+         * @summary Removes one of the caller org\'s backend pools and hot-applies the change.
+         * @param {string} id ID is the object to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteIngressServicesById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteIngressServicesById', 'id', id)
+            const localVarPath = `/v1/ingress/services/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reports who is calling this organization\'s API right now: the request count for the last minute split by AGENCY LANE — agent, human, bot, unknown — and the busiest callers behind it, each with its request count, its authentication-failure count, how many distinct paths it touched, and any verdict currently held against it.  The lane split is the answer to the question a generic bot filter cannot answer: which of this traffic is the customer\'s own automation and which is somebody working through a list. It is computed from credentials we issued, not from the client\'s self-description, so a scraper cannot move itself into the agent lane by editing a header.  A validated caller appears as a FINGERPRINT — a one-way, per-process digest. It is stable enough to recognise the same caller across a minute and cannot be turned back into a key, so this report is safe to read, screenshot and paste.  It also reports what the sensor\'s own ceilings are doing (strain, tracked, ceiling, refused) and how many screens the scorer did not answer (unscored), so a control that has stopped measuring or a judge that has stopped answering is a number here rather than a quiet day.  Scoped to the caller\'s own validated organization. A SuperAdmin may inspect a specific tenant with ?org=<slug>, or the lane that has no tenant — every caller the identity boundary could not validate — with an empty ?org=.
+         * @summary Report who is calling this org\'s API right now
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        gatewayTraffic: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/gateway/traffic`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * Lists registered Hanzo Edge provider adapters and reports which ones have KMS credentials connected for the caller\'s org. Any org member may read.
          * @summary Lists registered Hanzo Edge provider adapters and reports which ones have KMS credentials connected for the caller\'s org.
@@ -330,6 +500,324 @@ export const EdgeApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
+         * Returns the EFFECTIVE edge policy the caller is subject to: the platform CORS allowlist and pre-auth per-IP flood cap in force, plus the caller\'s own authenticated rate ceiling, edge-cache TTLs and accepted-method allowlist. A SuperAdmin may inspect a specific tenant\'s effective policy with ?org=<slug>.
+         * @summary Returns the EFFECTIVE edge policy the caller is subject to: the platform CORS allowlist and pre-auth per-IP flood cap in force, plus the caller\'s own authenticated rate ceiling, edge-cache TTLs and accepted-method allowlist.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getGatewayConfig: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/gateway/config`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns every edge transform the caller\'s org has configured, ordered by id. A route names the ones it wants, in order.
+         * @summary Returns every edge transform the caller\'s org has configured, ordered by id.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIngressMiddlewares: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/ingress/middlewares`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one of the caller org\'s edge transforms by id.
+         * @summary Returns one of the caller org\'s edge transforms by id.
+         * @param {string} id ID is the object to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIngressMiddlewaresById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getIngressMiddlewaresById', 'id', id)
+            const localVarPath = `/v1/ingress/middlewares/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns every routing rule the caller\'s org has configured, ordered by id. A route maps an exact Host (and optional path prefix) to a service.
+         * @summary Returns every routing rule the caller\'s org has configured, ordered by id.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIngressRoutes: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/ingress/routes`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one of the caller org\'s routing rules by id.
+         * @summary Returns one of the caller org\'s routing rules by id.
+         * @param {string} id ID is the object to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIngressRoutesById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getIngressRoutesById', 'id', id)
+            const localVarPath = `/v1/ingress/routes/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns every backend pool the caller\'s org has configured, ordered by id. A service is the weighted round-robin target a route dispatches to.
+         * @summary Returns every backend pool the caller\'s org has configured, ordered by id.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIngressServices: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/ingress/services`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one of the caller org\'s backend pools by id.
+         * @summary Returns one of the caller org\'s backend pools by id.
+         * @param {string} id ID is the object to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIngressServicesById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getIngressServicesById', 'id', id)
+            const localVarPath = `/v1/ingress/services/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reports the ingress edge\'s live posture: the role this instance runs in (app or edge), whether its listeners are bound and on which addresses, the ACME posture (staging flag and certificate cache directory), how many hosts the compiled route table currently serves, and how many the ACME HostPolicy will issue a certificate for.
+         * @summary Reports the ingress edge\'s live posture: the role this instance runs in (app or edge), whether its listeners are bound and on which addresses, the ACME posture (staging flag and certificate cache directory), how many hosts the compiled route table currently serves, and how many the ACME HostPolicy will issue a certificate for.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIngressStatus: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/ingress/status`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the caller org\'s ACME intent together with the edge-wide TLS facts it lands in: which role this instance runs in, whether its listeners are bound, every host the ACME HostPolicy will issue a certificate for (the union across ALL orgs of TLS-marked routes and configured extraHosts, because one process holds one certificate cache), and the ACME directory and account email the process was started with.
+         * @summary Returns the caller org\'s ACME intent together with the edge-wide TLS facts it lands in: which role this instance runs in, whether its listeners are bound, every host the ACME HostPolicy will issue a certificate for (the union across ALL orgs of TLS-marked routes and configured extraHosts, because one process holds one certificate cache), and the ACME directory and account email the process was started with.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIngressTls: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/ingress/tls`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Toggles tiered edge caching (or smart topology) on a zone using the org\'s KMS-sealed edge credentials. Requires org admin.
          * @summary Toggles tiered edge caching (or smart topology) on a zone using the org\'s KMS-sealed edge credentials.
          * @param {string} zone Zone is the edge zone identifier from the URL path.
@@ -418,6 +906,126 @@ export const EdgeApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
+         * Creates or replaces one edge transform and hot-applies it. POST mints an id when the body omits one; PUT takes the id from the URL, which wins over any id in the body. type must be one of redirectScheme, stripPrefix, addPrefix or headers, and stripPrefix/addPrefix each require their config key.
+         * @summary Creates or replaces one edge transform and hot-applies it.
+         * @param {IngressMiddleware} ingressMiddleware 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIngressMiddlewares: async (ingressMiddleware: IngressMiddleware, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'ingressMiddleware' is not null or undefined
+            assertParamExists('postIngressMiddlewares', 'ingressMiddleware', ingressMiddleware)
+            const localVarPath = `/v1/ingress/middlewares`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(ingressMiddleware, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Creates or replaces one routing rule and hot-applies the new table — there is no config file and no restart. POST mints an id when the body omits one; PUT takes the id from the URL, which wins over any id in the body. A route\'s host is a GLOBALLY unique DNS claim: a host another org\'s route already holds is refused 409, so no tenant can hijack another\'s hostname.
+         * @summary Creates or replaces one routing rule and hot-applies the new table — there is no config file and no restart.
+         * @param {IngressRoute} ingressRoute 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIngressRoutes: async (ingressRoute: IngressRoute, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'ingressRoute' is not null or undefined
+            assertParamExists('postIngressRoutes', 'ingressRoute', ingressRoute)
+            const localVarPath = `/v1/ingress/routes`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(ingressRoute, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Creates or replaces one backend pool and hot-applies it. POST mints an id when the body omits one; PUT takes the id from the URL, which wins over any id in the body. A pool needs at least one backend and every backend URL must be http(s)://host[:port].
+         * @summary Creates or replaces one backend pool and hot-applies it.
+         * @param {IngressUpstream} ingressUpstream 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIngressServices: async (ingressUpstream: IngressUpstream, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'ingressUpstream' is not null or undefined
+            assertParamExists('postIngressServices', 'ingressUpstream', ingressUpstream)
+            const localVarPath = `/v1/ingress/services`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(ingressUpstream, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Replaces a zone\'s edge cache ruleset using the org\'s KMS-sealed edge credentials. Validates every rule fail-closed before calling the provider. Requires org admin.
          * @summary Replaces a zone\'s edge cache ruleset using the org\'s KMS-sealed edge credentials.
          * @param {string} zone Zone is the edge zone identifier from the URL path.
@@ -461,6 +1069,218 @@ export const EdgeApiAxiosParamCreator = function (configuration?: Configuration)
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * Updates one policy scope and returns the policy in force after the write. Writing requires a signed-in admin of the organization, or a SuperAdmin; a member and every API key are refused 403, and so is a browser session\'s change that its own page did not send. A body carrying any PLATFORM field (cors_origins, per_ip_rpm, window_sec) is a platform write and requires SuperAdmin; otherwise it is a per-org write (org_rpm, cache_ttl_sec, cache_paths, methods) scoped to the caller\'s own org — or, for a SuperAdmin, the tenant named by ?org=<slug>. A body that sets nothing is a 400. The abuse gate\'s mode and an organization\'s rate cap (org_cap) are OPERATOR fields: setting either requires SuperAdmin, whichever organization it lands on, and an org_cap change is recorded on the audit trail with the cap before and after (gateway.org_cap), or refused (503) when the trail cannot take it. The platform\'s org_rpm is every organization\'s default cap, so moving it is recorded the same way (gateway.default_cap). An organization\'s own org_rpm may lower its ceiling but not raise it past its cap. updated_at and updated_by are server-stamped; a client-supplied value is ignored.
+         * @summary Updates one policy scope and returns the policy in force after the write.
+         * @param {GatewayPolicy} gatewayPolicy 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putGatewayConfig: async (gatewayPolicy: GatewayPolicy, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'gatewayPolicy' is not null or undefined
+            assertParamExists('putGatewayConfig', 'gatewayPolicy', gatewayPolicy)
+            const localVarPath = `/v1/gateway/config`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(gatewayPolicy, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Creates or replaces one edge transform and hot-applies it. POST mints an id when the body omits one; PUT takes the id from the URL, which wins over any id in the body. type must be one of redirectScheme, stripPrefix, addPrefix or headers, and stripPrefix/addPrefix each require their config key.
+         * @summary Creates or replaces one edge transform and hot-applies it.
+         * @param {string} id ID identifies the transform within the org: [A-Za-z0-9-_.], at most 128 chars. A create that omits it gets a generated one. Routes reference it by this id.
+         * @param {IngressMiddleware} ingressMiddleware 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putIngressMiddlewaresById: async (id: string, ingressMiddleware: IngressMiddleware, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('putIngressMiddlewaresById', 'id', id)
+            // verify required parameter 'ingressMiddleware' is not null or undefined
+            assertParamExists('putIngressMiddlewaresById', 'ingressMiddleware', ingressMiddleware)
+            const localVarPath = `/v1/ingress/middlewares/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(ingressMiddleware, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Creates or replaces one routing rule and hot-applies the new table — there is no config file and no restart. POST mints an id when the body omits one; PUT takes the id from the URL, which wins over any id in the body. A route\'s host is a GLOBALLY unique DNS claim: a host another org\'s route already holds is refused 409, so no tenant can hijack another\'s hostname.
+         * @summary Creates or replaces one routing rule and hot-applies the new table — there is no config file and no restart.
+         * @param {string} id ID identifies the route within the org: [A-Za-z0-9-_.], at most 128 chars. A create that omits it gets a generated one.
+         * @param {IngressRoute} ingressRoute 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putIngressRoutesById: async (id: string, ingressRoute: IngressRoute, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('putIngressRoutesById', 'id', id)
+            // verify required parameter 'ingressRoute' is not null or undefined
+            assertParamExists('putIngressRoutesById', 'ingressRoute', ingressRoute)
+            const localVarPath = `/v1/ingress/routes/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(ingressRoute, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Creates or replaces one backend pool and hot-applies it. POST mints an id when the body omits one; PUT takes the id from the URL, which wins over any id in the body. A pool needs at least one backend and every backend URL must be http(s)://host[:port].
+         * @summary Creates or replaces one backend pool and hot-applies it.
+         * @param {string} id ID identifies the pool within the org: [A-Za-z0-9-_.], at most 128 chars. A create that omits it gets a generated one. Routes reference it by this id.
+         * @param {IngressUpstream} ingressUpstream 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putIngressServicesById: async (id: string, ingressUpstream: IngressUpstream, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('putIngressServicesById', 'id', id)
+            // verify required parameter 'ingressUpstream' is not null or undefined
+            assertParamExists('putIngressServicesById', 'ingressUpstream', ingressUpstream)
+            const localVarPath = `/v1/ingress/services/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(ingressUpstream, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Replaces the caller org\'s ACME intent and hot-applies what can be hot-applied. extraHosts are normalized and validated, then feed the ACME HostPolicy on the reload this op performs, alongside the per-route tls flags. acmeEmail and staging bind an ACME account for the lifetime of an edge process, so they only take effect when the edge (re)starts — the returned note says so.
+         * @summary Replaces the caller org\'s ACME intent and hot-applies what can be hot-applied.
+         * @param {IngressTLSConfig} ingressTLSConfig 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putIngressTls: async (ingressTLSConfig: IngressTLSConfig, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'ingressTLSConfig' is not null or undefined
+            assertParamExists('putIngressTls', 'ingressTLSConfig', ingressTLSConfig)
+            const localVarPath = `/v1/ingress/tls`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(ingressTLSConfig, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -471,6 +1291,57 @@ export const EdgeApiAxiosParamCreator = function (configuration?: Configuration)
 export const EdgeApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = EdgeApiAxiosParamCreator(configuration)
     return {
+        /**
+         * Removes one of the caller org\'s edge transforms and hot-applies the change. Routes still naming it stop being served (they compile as skipped) until they name a transform that exists. Answers 204; an id this org does not hold is 404.
+         * @summary Removes one of the caller org\'s edge transforms and hot-applies the change.
+         * @param {string} id ID is the object to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteIngressMiddlewaresById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteIngressMiddlewaresById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EdgeApi.deleteIngressMiddlewaresById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Removes one of the caller org\'s routing rules and hot-applies the shrunken table, freeing its host for another claim. Answers 204; an id this org does not hold is 404.
+         * @summary Removes one of the caller org\'s routing rules and hot-applies the shrunken table, freeing its host for another claim.
+         * @param {string} id ID is the object to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteIngressRoutesById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteIngressRoutesById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EdgeApi.deleteIngressRoutesById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Removes one of the caller org\'s backend pools and hot-applies the change. Routes still pointing at it stop being served (they compile as skipped) until they name a pool that exists. Answers 204; an id this org does not hold is 404.
+         * @summary Removes one of the caller org\'s backend pools and hot-applies the change.
+         * @param {string} id ID is the object to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteIngressServicesById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteIngressServicesById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EdgeApi.deleteIngressServicesById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reports who is calling this organization\'s API right now: the request count for the last minute split by AGENCY LANE — agent, human, bot, unknown — and the busiest callers behind it, each with its request count, its authentication-failure count, how many distinct paths it touched, and any verdict currently held against it.  The lane split is the answer to the question a generic bot filter cannot answer: which of this traffic is the customer\'s own automation and which is somebody working through a list. It is computed from credentials we issued, not from the client\'s self-description, so a scraper cannot move itself into the agent lane by editing a header.  A validated caller appears as a FINGERPRINT — a one-way, per-process digest. It is stable enough to recognise the same caller across a minute and cannot be turned back into a key, so this report is safe to read, screenshot and paste.  It also reports what the sensor\'s own ceilings are doing (strain, tracked, ceiling, refused) and how many screens the scorer did not answer (unscored), so a control that has stopped measuring or a judge that has stopped answering is a number here rather than a quiet day.  Scoped to the caller\'s own validated organization. A SuperAdmin may inspect a specific tenant with ?org=<slug>, or the lane that has no tenant — every caller the identity boundary could not validate — with an empty ?org=.
+         * @summary Report who is calling this org\'s API right now
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async gatewayTraffic(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GatewayTrafficView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.gatewayTraffic(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EdgeApi.gatewayTraffic']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
         /**
          * Lists registered Hanzo Edge provider adapters and reports which ones have KMS credentials connected for the caller\'s org. Any org member may read.
          * @summary Lists registered Hanzo Edge provider adapters and reports which ones have KMS credentials connected for the caller\'s org.
@@ -562,6 +1433,117 @@ export const EdgeApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns the EFFECTIVE edge policy the caller is subject to: the platform CORS allowlist and pre-auth per-IP flood cap in force, plus the caller\'s own authenticated rate ceiling, edge-cache TTLs and accepted-method allowlist. A SuperAdmin may inspect a specific tenant\'s effective policy with ?org=<slug>.
+         * @summary Returns the EFFECTIVE edge policy the caller is subject to: the platform CORS allowlist and pre-auth per-IP flood cap in force, plus the caller\'s own authenticated rate ceiling, edge-cache TTLs and accepted-method allowlist.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getGatewayConfig(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GatewayPolicy>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getGatewayConfig(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EdgeApi.getGatewayConfig']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns every edge transform the caller\'s org has configured, ordered by id. A route names the ones it wants, in order.
+         * @summary Returns every edge transform the caller\'s org has configured, ordered by id.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getIngressMiddlewares(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IngressIngressMiddlewares>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getIngressMiddlewares(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EdgeApi.getIngressMiddlewares']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one of the caller org\'s edge transforms by id.
+         * @summary Returns one of the caller org\'s edge transforms by id.
+         * @param {string} id ID is the object to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getIngressMiddlewaresById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IngressMiddleware>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getIngressMiddlewaresById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EdgeApi.getIngressMiddlewaresById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns every routing rule the caller\'s org has configured, ordered by id. A route maps an exact Host (and optional path prefix) to a service.
+         * @summary Returns every routing rule the caller\'s org has configured, ordered by id.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getIngressRoutes(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IngressIngressRoutes>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getIngressRoutes(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EdgeApi.getIngressRoutes']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one of the caller org\'s routing rules by id.
+         * @summary Returns one of the caller org\'s routing rules by id.
+         * @param {string} id ID is the object to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getIngressRoutesById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IngressRoute>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getIngressRoutesById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EdgeApi.getIngressRoutesById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns every backend pool the caller\'s org has configured, ordered by id. A service is the weighted round-robin target a route dispatches to.
+         * @summary Returns every backend pool the caller\'s org has configured, ordered by id.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getIngressServices(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IngressIngressServices>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getIngressServices(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EdgeApi.getIngressServices']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one of the caller org\'s backend pools by id.
+         * @summary Returns one of the caller org\'s backend pools by id.
+         * @param {string} id ID is the object to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getIngressServicesById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IngressUpstream>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getIngressServicesById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EdgeApi.getIngressServicesById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reports the ingress edge\'s live posture: the role this instance runs in (app or edge), whether its listeners are bound and on which addresses, the ACME posture (staging flag and certificate cache directory), how many hosts the compiled route table currently serves, and how many the ACME HostPolicy will issue a certificate for.
+         * @summary Reports the ingress edge\'s live posture: the role this instance runs in (app or edge), whether its listeners are bound and on which addresses, the ACME posture (staging flag and certificate cache directory), how many hosts the compiled route table currently serves, and how many the ACME HostPolicy will issue a certificate for.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getIngressStatus(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IngressIngressStatus>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getIngressStatus(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EdgeApi.getIngressStatus']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the caller org\'s ACME intent together with the edge-wide TLS facts it lands in: which role this instance runs in, whether its listeners are bound, every host the ACME HostPolicy will issue a certificate for (the union across ALL orgs of TLS-marked routes and configured extraHosts, because one process holds one certificate cache), and the ACME directory and account email the process was started with.
+         * @summary Returns the caller org\'s ACME intent together with the edge-wide TLS facts it lands in: which role this instance runs in, whether its listeners are bound, every host the ACME HostPolicy will issue a certificate for (the union across ALL orgs of TLS-marked routes and configured extraHosts, because one process holds one certificate cache), and the ACME directory and account email the process was started with.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getIngressTls(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IngressIngressTLS>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getIngressTls(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EdgeApi.getIngressTls']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Toggles tiered edge caching (or smart topology) on a zone using the org\'s KMS-sealed edge credentials. Requires org admin.
          * @summary Toggles tiered edge caching (or smart topology) on a zone using the org\'s KMS-sealed edge credentials.
          * @param {string} zone Zone is the edge zone identifier from the URL path.
@@ -590,6 +1572,45 @@ export const EdgeApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Creates or replaces one edge transform and hot-applies it. POST mints an id when the body omits one; PUT takes the id from the URL, which wins over any id in the body. type must be one of redirectScheme, stripPrefix, addPrefix or headers, and stripPrefix/addPrefix each require their config key.
+         * @summary Creates or replaces one edge transform and hot-applies it.
+         * @param {IngressMiddleware} ingressMiddleware 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postIngressMiddlewares(ingressMiddleware: IngressMiddleware, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IngressMiddleware>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postIngressMiddlewares(ingressMiddleware, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EdgeApi.postIngressMiddlewares']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Creates or replaces one routing rule and hot-applies the new table — there is no config file and no restart. POST mints an id when the body omits one; PUT takes the id from the URL, which wins over any id in the body. A route\'s host is a GLOBALLY unique DNS claim: a host another org\'s route already holds is refused 409, so no tenant can hijack another\'s hostname.
+         * @summary Creates or replaces one routing rule and hot-applies the new table — there is no config file and no restart.
+         * @param {IngressRoute} ingressRoute 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postIngressRoutes(ingressRoute: IngressRoute, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IngressRoute>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postIngressRoutes(ingressRoute, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EdgeApi.postIngressRoutes']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Creates or replaces one backend pool and hot-applies it. POST mints an id when the body omits one; PUT takes the id from the URL, which wins over any id in the body. A pool needs at least one backend and every backend URL must be http(s)://host[:port].
+         * @summary Creates or replaces one backend pool and hot-applies it.
+         * @param {IngressUpstream} ingressUpstream 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postIngressServices(ingressUpstream: IngressUpstream, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IngressUpstream>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postIngressServices(ingressUpstream, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EdgeApi.postIngressServices']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Replaces a zone\'s edge cache ruleset using the org\'s KMS-sealed edge credentials. Validates every rule fail-closed before calling the provider. Requires org admin.
          * @summary Replaces a zone\'s edge cache ruleset using the org\'s KMS-sealed edge credentials.
          * @param {string} zone Zone is the edge zone identifier from the URL path.
@@ -603,6 +1624,74 @@ export const EdgeApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['EdgeApi.putEdgeZonesByZoneCacheRules']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * Updates one policy scope and returns the policy in force after the write. Writing requires a signed-in admin of the organization, or a SuperAdmin; a member and every API key are refused 403, and so is a browser session\'s change that its own page did not send. A body carrying any PLATFORM field (cors_origins, per_ip_rpm, window_sec) is a platform write and requires SuperAdmin; otherwise it is a per-org write (org_rpm, cache_ttl_sec, cache_paths, methods) scoped to the caller\'s own org — or, for a SuperAdmin, the tenant named by ?org=<slug>. A body that sets nothing is a 400. The abuse gate\'s mode and an organization\'s rate cap (org_cap) are OPERATOR fields: setting either requires SuperAdmin, whichever organization it lands on, and an org_cap change is recorded on the audit trail with the cap before and after (gateway.org_cap), or refused (503) when the trail cannot take it. The platform\'s org_rpm is every organization\'s default cap, so moving it is recorded the same way (gateway.default_cap). An organization\'s own org_rpm may lower its ceiling but not raise it past its cap. updated_at and updated_by are server-stamped; a client-supplied value is ignored.
+         * @summary Updates one policy scope and returns the policy in force after the write.
+         * @param {GatewayPolicy} gatewayPolicy 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async putGatewayConfig(gatewayPolicy: GatewayPolicy, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GatewayPolicy>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.putGatewayConfig(gatewayPolicy, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EdgeApi.putGatewayConfig']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Creates or replaces one edge transform and hot-applies it. POST mints an id when the body omits one; PUT takes the id from the URL, which wins over any id in the body. type must be one of redirectScheme, stripPrefix, addPrefix or headers, and stripPrefix/addPrefix each require their config key.
+         * @summary Creates or replaces one edge transform and hot-applies it.
+         * @param {string} id ID identifies the transform within the org: [A-Za-z0-9-_.], at most 128 chars. A create that omits it gets a generated one. Routes reference it by this id.
+         * @param {IngressMiddleware} ingressMiddleware 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async putIngressMiddlewaresById(id: string, ingressMiddleware: IngressMiddleware, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IngressMiddleware>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.putIngressMiddlewaresById(id, ingressMiddleware, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EdgeApi.putIngressMiddlewaresById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Creates or replaces one routing rule and hot-applies the new table — there is no config file and no restart. POST mints an id when the body omits one; PUT takes the id from the URL, which wins over any id in the body. A route\'s host is a GLOBALLY unique DNS claim: a host another org\'s route already holds is refused 409, so no tenant can hijack another\'s hostname.
+         * @summary Creates or replaces one routing rule and hot-applies the new table — there is no config file and no restart.
+         * @param {string} id ID identifies the route within the org: [A-Za-z0-9-_.], at most 128 chars. A create that omits it gets a generated one.
+         * @param {IngressRoute} ingressRoute 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async putIngressRoutesById(id: string, ingressRoute: IngressRoute, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IngressRoute>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.putIngressRoutesById(id, ingressRoute, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EdgeApi.putIngressRoutesById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Creates or replaces one backend pool and hot-applies it. POST mints an id when the body omits one; PUT takes the id from the URL, which wins over any id in the body. A pool needs at least one backend and every backend URL must be http(s)://host[:port].
+         * @summary Creates or replaces one backend pool and hot-applies it.
+         * @param {string} id ID identifies the pool within the org: [A-Za-z0-9-_.], at most 128 chars. A create that omits it gets a generated one. Routes reference it by this id.
+         * @param {IngressUpstream} ingressUpstream 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async putIngressServicesById(id: string, ingressUpstream: IngressUpstream, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IngressUpstream>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.putIngressServicesById(id, ingressUpstream, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EdgeApi.putIngressServicesById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Replaces the caller org\'s ACME intent and hot-applies what can be hot-applied. extraHosts are normalized and validated, then feed the ACME HostPolicy on the reload this op performs, alongside the per-route tls flags. acmeEmail and staging bind an ACME account for the lifetime of an edge process, so they only take effect when the edge (re)starts — the returned note says so.
+         * @summary Replaces the caller org\'s ACME intent and hot-applies what can be hot-applied.
+         * @param {IngressTLSConfig} ingressTLSConfig 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async putIngressTls(ingressTLSConfig: IngressTLSConfig, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IngressTLSConfig>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.putIngressTls(ingressTLSConfig, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EdgeApi.putIngressTls']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -613,6 +1702,45 @@ export const EdgeApiFp = function(configuration?: Configuration) {
 export const EdgeApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = EdgeApiFp(configuration)
     return {
+        /**
+         * Removes one of the caller org\'s edge transforms and hot-applies the change. Routes still naming it stop being served (they compile as skipped) until they name a transform that exists. Answers 204; an id this org does not hold is 404.
+         * @summary Removes one of the caller org\'s edge transforms and hot-applies the change.
+         * @param {EdgeApiDeleteIngressMiddlewaresByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteIngressMiddlewaresById(requestParameters: EdgeApiDeleteIngressMiddlewaresByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.deleteIngressMiddlewaresById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Removes one of the caller org\'s routing rules and hot-applies the shrunken table, freeing its host for another claim. Answers 204; an id this org does not hold is 404.
+         * @summary Removes one of the caller org\'s routing rules and hot-applies the shrunken table, freeing its host for another claim.
+         * @param {EdgeApiDeleteIngressRoutesByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteIngressRoutesById(requestParameters: EdgeApiDeleteIngressRoutesByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.deleteIngressRoutesById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Removes one of the caller org\'s backend pools and hot-applies the change. Routes still pointing at it stop being served (they compile as skipped) until they name a pool that exists. Answers 204; an id this org does not hold is 404.
+         * @summary Removes one of the caller org\'s backend pools and hot-applies the change.
+         * @param {EdgeApiDeleteIngressServicesByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteIngressServicesById(requestParameters: EdgeApiDeleteIngressServicesByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.deleteIngressServicesById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reports who is calling this organization\'s API right now: the request count for the last minute split by AGENCY LANE — agent, human, bot, unknown — and the busiest callers behind it, each with its request count, its authentication-failure count, how many distinct paths it touched, and any verdict currently held against it.  The lane split is the answer to the question a generic bot filter cannot answer: which of this traffic is the customer\'s own automation and which is somebody working through a list. It is computed from credentials we issued, not from the client\'s self-description, so a scraper cannot move itself into the agent lane by editing a header.  A validated caller appears as a FINGERPRINT — a one-way, per-process digest. It is stable enough to recognise the same caller across a minute and cannot be turned back into a key, so this report is safe to read, screenshot and paste.  It also reports what the sensor\'s own ceilings are doing (strain, tracked, ceiling, refused) and how many screens the scorer did not answer (unscored), so a control that has stopped measuring or a judge that has stopped answering is a number here rather than a quiet day.  Scoped to the caller\'s own validated organization. A SuperAdmin may inspect a specific tenant with ?org=<slug>, or the lane that has no tenant — every caller the identity boundary could not validate — with an empty ?org=.
+         * @summary Report who is calling this org\'s API right now
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        gatewayTraffic(options?: RawAxiosRequestConfig): AxiosPromise<GatewayTrafficView> {
+            return localVarFp.gatewayTraffic(options).then((request) => request(axios, basePath));
+        },
         /**
          * Lists registered Hanzo Edge provider adapters and reports which ones have KMS credentials connected for the caller\'s org. Any org member may read.
          * @summary Lists registered Hanzo Edge provider adapters and reports which ones have KMS credentials connected for the caller\'s org.
@@ -673,6 +1801,90 @@ export const EdgeApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.getEdgeZonesByZoneTieredCache(requestParameters.zone, requestParameters.provider, options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns the EFFECTIVE edge policy the caller is subject to: the platform CORS allowlist and pre-auth per-IP flood cap in force, plus the caller\'s own authenticated rate ceiling, edge-cache TTLs and accepted-method allowlist. A SuperAdmin may inspect a specific tenant\'s effective policy with ?org=<slug>.
+         * @summary Returns the EFFECTIVE edge policy the caller is subject to: the platform CORS allowlist and pre-auth per-IP flood cap in force, plus the caller\'s own authenticated rate ceiling, edge-cache TTLs and accepted-method allowlist.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getGatewayConfig(options?: RawAxiosRequestConfig): AxiosPromise<GatewayPolicy> {
+            return localVarFp.getGatewayConfig(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns every edge transform the caller\'s org has configured, ordered by id. A route names the ones it wants, in order.
+         * @summary Returns every edge transform the caller\'s org has configured, ordered by id.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIngressMiddlewares(options?: RawAxiosRequestConfig): AxiosPromise<IngressIngressMiddlewares> {
+            return localVarFp.getIngressMiddlewares(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one of the caller org\'s edge transforms by id.
+         * @summary Returns one of the caller org\'s edge transforms by id.
+         * @param {EdgeApiGetIngressMiddlewaresByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIngressMiddlewaresById(requestParameters: EdgeApiGetIngressMiddlewaresByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<IngressMiddleware> {
+            return localVarFp.getIngressMiddlewaresById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns every routing rule the caller\'s org has configured, ordered by id. A route maps an exact Host (and optional path prefix) to a service.
+         * @summary Returns every routing rule the caller\'s org has configured, ordered by id.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIngressRoutes(options?: RawAxiosRequestConfig): AxiosPromise<IngressIngressRoutes> {
+            return localVarFp.getIngressRoutes(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one of the caller org\'s routing rules by id.
+         * @summary Returns one of the caller org\'s routing rules by id.
+         * @param {EdgeApiGetIngressRoutesByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIngressRoutesById(requestParameters: EdgeApiGetIngressRoutesByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<IngressRoute> {
+            return localVarFp.getIngressRoutesById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns every backend pool the caller\'s org has configured, ordered by id. A service is the weighted round-robin target a route dispatches to.
+         * @summary Returns every backend pool the caller\'s org has configured, ordered by id.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIngressServices(options?: RawAxiosRequestConfig): AxiosPromise<IngressIngressServices> {
+            return localVarFp.getIngressServices(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one of the caller org\'s backend pools by id.
+         * @summary Returns one of the caller org\'s backend pools by id.
+         * @param {EdgeApiGetIngressServicesByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIngressServicesById(requestParameters: EdgeApiGetIngressServicesByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<IngressUpstream> {
+            return localVarFp.getIngressServicesById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reports the ingress edge\'s live posture: the role this instance runs in (app or edge), whether its listeners are bound and on which addresses, the ACME posture (staging flag and certificate cache directory), how many hosts the compiled route table currently serves, and how many the ACME HostPolicy will issue a certificate for.
+         * @summary Reports the ingress edge\'s live posture: the role this instance runs in (app or edge), whether its listeners are bound and on which addresses, the ACME posture (staging flag and certificate cache directory), how many hosts the compiled route table currently serves, and how many the ACME HostPolicy will issue a certificate for.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIngressStatus(options?: RawAxiosRequestConfig): AxiosPromise<IngressIngressStatus> {
+            return localVarFp.getIngressStatus(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the caller org\'s ACME intent together with the edge-wide TLS facts it lands in: which role this instance runs in, whether its listeners are bound, every host the ACME HostPolicy will issue a certificate for (the union across ALL orgs of TLS-marked routes and configured extraHosts, because one process holds one certificate cache), and the ACME directory and account email the process was started with.
+         * @summary Returns the caller org\'s ACME intent together with the edge-wide TLS facts it lands in: which role this instance runs in, whether its listeners are bound, every host the ACME HostPolicy will issue a certificate for (the union across ALL orgs of TLS-marked routes and configured extraHosts, because one process holds one certificate cache), and the ACME directory and account email the process was started with.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIngressTls(options?: RawAxiosRequestConfig): AxiosPromise<IngressIngressTLS> {
+            return localVarFp.getIngressTls(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Toggles tiered edge caching (or smart topology) on a zone using the org\'s KMS-sealed edge credentials. Requires org admin.
          * @summary Toggles tiered edge caching (or smart topology) on a zone using the org\'s KMS-sealed edge credentials.
          * @param {EdgeApiPatchEdgeZonesByZoneTieredCacheRequest} requestParameters Request parameters.
@@ -693,6 +1905,36 @@ export const EdgeApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.postEdgeZonesByZonePurge(requestParameters.zone, requestParameters.edgePurgeIn, options).then((request) => request(axios, basePath));
         },
         /**
+         * Creates or replaces one edge transform and hot-applies it. POST mints an id when the body omits one; PUT takes the id from the URL, which wins over any id in the body. type must be one of redirectScheme, stripPrefix, addPrefix or headers, and stripPrefix/addPrefix each require their config key.
+         * @summary Creates or replaces one edge transform and hot-applies it.
+         * @param {EdgeApiPostIngressMiddlewaresRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIngressMiddlewares(requestParameters: EdgeApiPostIngressMiddlewaresRequest, options?: RawAxiosRequestConfig): AxiosPromise<IngressMiddleware> {
+            return localVarFp.postIngressMiddlewares(requestParameters.ingressMiddleware, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Creates or replaces one routing rule and hot-applies the new table — there is no config file and no restart. POST mints an id when the body omits one; PUT takes the id from the URL, which wins over any id in the body. A route\'s host is a GLOBALLY unique DNS claim: a host another org\'s route already holds is refused 409, so no tenant can hijack another\'s hostname.
+         * @summary Creates or replaces one routing rule and hot-applies the new table — there is no config file and no restart.
+         * @param {EdgeApiPostIngressRoutesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIngressRoutes(requestParameters: EdgeApiPostIngressRoutesRequest, options?: RawAxiosRequestConfig): AxiosPromise<IngressRoute> {
+            return localVarFp.postIngressRoutes(requestParameters.ingressRoute, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Creates or replaces one backend pool and hot-applies it. POST mints an id when the body omits one; PUT takes the id from the URL, which wins over any id in the body. A pool needs at least one backend and every backend URL must be http(s)://host[:port].
+         * @summary Creates or replaces one backend pool and hot-applies it.
+         * @param {EdgeApiPostIngressServicesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIngressServices(requestParameters: EdgeApiPostIngressServicesRequest, options?: RawAxiosRequestConfig): AxiosPromise<IngressUpstream> {
+            return localVarFp.postIngressServices(requestParameters.ingressUpstream, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Replaces a zone\'s edge cache ruleset using the org\'s KMS-sealed edge credentials. Validates every rule fail-closed before calling the provider. Requires org admin.
          * @summary Replaces a zone\'s edge cache ruleset using the org\'s KMS-sealed edge credentials.
          * @param {EdgeApiPutEdgeZonesByZoneCacheRulesRequest} requestParameters Request parameters.
@@ -702,8 +1944,100 @@ export const EdgeApiFactory = function (configuration?: Configuration, basePath?
         putEdgeZonesByZoneCacheRules(requestParameters: EdgeApiPutEdgeZonesByZoneCacheRulesRequest, options?: RawAxiosRequestConfig): AxiosPromise<EdgeResult> {
             return localVarFp.putEdgeZonesByZoneCacheRules(requestParameters.zone, requestParameters.edgeCacheRulesPutIn, options).then((request) => request(axios, basePath));
         },
+        /**
+         * Updates one policy scope and returns the policy in force after the write. Writing requires a signed-in admin of the organization, or a SuperAdmin; a member and every API key are refused 403, and so is a browser session\'s change that its own page did not send. A body carrying any PLATFORM field (cors_origins, per_ip_rpm, window_sec) is a platform write and requires SuperAdmin; otherwise it is a per-org write (org_rpm, cache_ttl_sec, cache_paths, methods) scoped to the caller\'s own org — or, for a SuperAdmin, the tenant named by ?org=<slug>. A body that sets nothing is a 400. The abuse gate\'s mode and an organization\'s rate cap (org_cap) are OPERATOR fields: setting either requires SuperAdmin, whichever organization it lands on, and an org_cap change is recorded on the audit trail with the cap before and after (gateway.org_cap), or refused (503) when the trail cannot take it. The platform\'s org_rpm is every organization\'s default cap, so moving it is recorded the same way (gateway.default_cap). An organization\'s own org_rpm may lower its ceiling but not raise it past its cap. updated_at and updated_by are server-stamped; a client-supplied value is ignored.
+         * @summary Updates one policy scope and returns the policy in force after the write.
+         * @param {EdgeApiPutGatewayConfigRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putGatewayConfig(requestParameters: EdgeApiPutGatewayConfigRequest, options?: RawAxiosRequestConfig): AxiosPromise<GatewayPolicy> {
+            return localVarFp.putGatewayConfig(requestParameters.gatewayPolicy, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Creates or replaces one edge transform and hot-applies it. POST mints an id when the body omits one; PUT takes the id from the URL, which wins over any id in the body. type must be one of redirectScheme, stripPrefix, addPrefix or headers, and stripPrefix/addPrefix each require their config key.
+         * @summary Creates or replaces one edge transform and hot-applies it.
+         * @param {EdgeApiPutIngressMiddlewaresByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putIngressMiddlewaresById(requestParameters: EdgeApiPutIngressMiddlewaresByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<IngressMiddleware> {
+            return localVarFp.putIngressMiddlewaresById(requestParameters.id, requestParameters.ingressMiddleware, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Creates or replaces one routing rule and hot-applies the new table — there is no config file and no restart. POST mints an id when the body omits one; PUT takes the id from the URL, which wins over any id in the body. A route\'s host is a GLOBALLY unique DNS claim: a host another org\'s route already holds is refused 409, so no tenant can hijack another\'s hostname.
+         * @summary Creates or replaces one routing rule and hot-applies the new table — there is no config file and no restart.
+         * @param {EdgeApiPutIngressRoutesByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putIngressRoutesById(requestParameters: EdgeApiPutIngressRoutesByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<IngressRoute> {
+            return localVarFp.putIngressRoutesById(requestParameters.id, requestParameters.ingressRoute, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Creates or replaces one backend pool and hot-applies it. POST mints an id when the body omits one; PUT takes the id from the URL, which wins over any id in the body. A pool needs at least one backend and every backend URL must be http(s)://host[:port].
+         * @summary Creates or replaces one backend pool and hot-applies it.
+         * @param {EdgeApiPutIngressServicesByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putIngressServicesById(requestParameters: EdgeApiPutIngressServicesByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<IngressUpstream> {
+            return localVarFp.putIngressServicesById(requestParameters.id, requestParameters.ingressUpstream, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Replaces the caller org\'s ACME intent and hot-applies what can be hot-applied. extraHosts are normalized and validated, then feed the ACME HostPolicy on the reload this op performs, alongside the per-route tls flags. acmeEmail and staging bind an ACME account for the lifetime of an edge process, so they only take effect when the edge (re)starts — the returned note says so.
+         * @summary Replaces the caller org\'s ACME intent and hot-applies what can be hot-applied.
+         * @param {EdgeApiPutIngressTlsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putIngressTls(requestParameters: EdgeApiPutIngressTlsRequest, options?: RawAxiosRequestConfig): AxiosPromise<IngressTLSConfig> {
+            return localVarFp.putIngressTls(requestParameters.ingressTLSConfig, options).then((request) => request(axios, basePath));
+        },
     };
 };
+
+/**
+ * Request parameters for deleteIngressMiddlewaresById operation in EdgeApi.
+ * @export
+ * @interface EdgeApiDeleteIngressMiddlewaresByIdRequest
+ */
+export interface EdgeApiDeleteIngressMiddlewaresByIdRequest {
+    /**
+     * ID is the object to act on, from the path.
+     * @type {string}
+     * @memberof EdgeApiDeleteIngressMiddlewaresById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for deleteIngressRoutesById operation in EdgeApi.
+ * @export
+ * @interface EdgeApiDeleteIngressRoutesByIdRequest
+ */
+export interface EdgeApiDeleteIngressRoutesByIdRequest {
+    /**
+     * ID is the object to act on, from the path.
+     * @type {string}
+     * @memberof EdgeApiDeleteIngressRoutesById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for deleteIngressServicesById operation in EdgeApi.
+ * @export
+ * @interface EdgeApiDeleteIngressServicesByIdRequest
+ */
+export interface EdgeApiDeleteIngressServicesByIdRequest {
+    /**
+     * ID is the object to act on, from the path.
+     * @type {string}
+     * @memberof EdgeApiDeleteIngressServicesById
+     */
+    readonly id: string
+}
 
 /**
  * Request parameters for getEdgeZones operation in EdgeApi.
@@ -867,6 +2201,48 @@ export interface EdgeApiGetEdgeZonesByZoneTieredCacheRequest {
 }
 
 /**
+ * Request parameters for getIngressMiddlewaresById operation in EdgeApi.
+ * @export
+ * @interface EdgeApiGetIngressMiddlewaresByIdRequest
+ */
+export interface EdgeApiGetIngressMiddlewaresByIdRequest {
+    /**
+     * ID is the object to act on, from the path.
+     * @type {string}
+     * @memberof EdgeApiGetIngressMiddlewaresById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getIngressRoutesById operation in EdgeApi.
+ * @export
+ * @interface EdgeApiGetIngressRoutesByIdRequest
+ */
+export interface EdgeApiGetIngressRoutesByIdRequest {
+    /**
+     * ID is the object to act on, from the path.
+     * @type {string}
+     * @memberof EdgeApiGetIngressRoutesById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getIngressServicesById operation in EdgeApi.
+ * @export
+ * @interface EdgeApiGetIngressServicesByIdRequest
+ */
+export interface EdgeApiGetIngressServicesByIdRequest {
+    /**
+     * ID is the object to act on, from the path.
+     * @type {string}
+     * @memberof EdgeApiGetIngressServicesById
+     */
+    readonly id: string
+}
+
+/**
  * Request parameters for patchEdgeZonesByZoneTieredCache operation in EdgeApi.
  * @export
  * @interface EdgeApiPatchEdgeZonesByZoneTieredCacheRequest
@@ -909,6 +2285,48 @@ export interface EdgeApiPostEdgeZonesByZonePurgeRequest {
 }
 
 /**
+ * Request parameters for postIngressMiddlewares operation in EdgeApi.
+ * @export
+ * @interface EdgeApiPostIngressMiddlewaresRequest
+ */
+export interface EdgeApiPostIngressMiddlewaresRequest {
+    /**
+     * 
+     * @type {IngressMiddleware}
+     * @memberof EdgeApiPostIngressMiddlewares
+     */
+    readonly ingressMiddleware: IngressMiddleware
+}
+
+/**
+ * Request parameters for postIngressRoutes operation in EdgeApi.
+ * @export
+ * @interface EdgeApiPostIngressRoutesRequest
+ */
+export interface EdgeApiPostIngressRoutesRequest {
+    /**
+     * 
+     * @type {IngressRoute}
+     * @memberof EdgeApiPostIngressRoutes
+     */
+    readonly ingressRoute: IngressRoute
+}
+
+/**
+ * Request parameters for postIngressServices operation in EdgeApi.
+ * @export
+ * @interface EdgeApiPostIngressServicesRequest
+ */
+export interface EdgeApiPostIngressServicesRequest {
+    /**
+     * 
+     * @type {IngressUpstream}
+     * @memberof EdgeApiPostIngressServices
+     */
+    readonly ingressUpstream: IngressUpstream
+}
+
+/**
  * Request parameters for putEdgeZonesByZoneCacheRules operation in EdgeApi.
  * @export
  * @interface EdgeApiPutEdgeZonesByZoneCacheRulesRequest
@@ -930,12 +2348,150 @@ export interface EdgeApiPutEdgeZonesByZoneCacheRulesRequest {
 }
 
 /**
+ * Request parameters for putGatewayConfig operation in EdgeApi.
+ * @export
+ * @interface EdgeApiPutGatewayConfigRequest
+ */
+export interface EdgeApiPutGatewayConfigRequest {
+    /**
+     * 
+     * @type {GatewayPolicy}
+     * @memberof EdgeApiPutGatewayConfig
+     */
+    readonly gatewayPolicy: GatewayPolicy
+}
+
+/**
+ * Request parameters for putIngressMiddlewaresById operation in EdgeApi.
+ * @export
+ * @interface EdgeApiPutIngressMiddlewaresByIdRequest
+ */
+export interface EdgeApiPutIngressMiddlewaresByIdRequest {
+    /**
+     * ID identifies the transform within the org: [A-Za-z0-9-_.], at most 128 chars. A create that omits it gets a generated one. Routes reference it by this id.
+     * @type {string}
+     * @memberof EdgeApiPutIngressMiddlewaresById
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {IngressMiddleware}
+     * @memberof EdgeApiPutIngressMiddlewaresById
+     */
+    readonly ingressMiddleware: IngressMiddleware
+}
+
+/**
+ * Request parameters for putIngressRoutesById operation in EdgeApi.
+ * @export
+ * @interface EdgeApiPutIngressRoutesByIdRequest
+ */
+export interface EdgeApiPutIngressRoutesByIdRequest {
+    /**
+     * ID identifies the route within the org: [A-Za-z0-9-_.], at most 128 chars. A create that omits it gets a generated one.
+     * @type {string}
+     * @memberof EdgeApiPutIngressRoutesById
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {IngressRoute}
+     * @memberof EdgeApiPutIngressRoutesById
+     */
+    readonly ingressRoute: IngressRoute
+}
+
+/**
+ * Request parameters for putIngressServicesById operation in EdgeApi.
+ * @export
+ * @interface EdgeApiPutIngressServicesByIdRequest
+ */
+export interface EdgeApiPutIngressServicesByIdRequest {
+    /**
+     * ID identifies the pool within the org: [A-Za-z0-9-_.], at most 128 chars. A create that omits it gets a generated one. Routes reference it by this id.
+     * @type {string}
+     * @memberof EdgeApiPutIngressServicesById
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {IngressUpstream}
+     * @memberof EdgeApiPutIngressServicesById
+     */
+    readonly ingressUpstream: IngressUpstream
+}
+
+/**
+ * Request parameters for putIngressTls operation in EdgeApi.
+ * @export
+ * @interface EdgeApiPutIngressTlsRequest
+ */
+export interface EdgeApiPutIngressTlsRequest {
+    /**
+     * 
+     * @type {IngressTLSConfig}
+     * @memberof EdgeApiPutIngressTls
+     */
+    readonly ingressTLSConfig: IngressTLSConfig
+}
+
+/**
  * EdgeApi - object-oriented interface
  * @export
  * @class EdgeApi
  * @extends {BaseAPI}
  */
 export class EdgeApi extends BaseAPI {
+    /**
+     * Removes one of the caller org\'s edge transforms and hot-applies the change. Routes still naming it stop being served (they compile as skipped) until they name a transform that exists. Answers 204; an id this org does not hold is 404.
+     * @summary Removes one of the caller org\'s edge transforms and hot-applies the change.
+     * @param {EdgeApiDeleteIngressMiddlewaresByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EdgeApi
+     */
+    public deleteIngressMiddlewaresById(requestParameters: EdgeApiDeleteIngressMiddlewaresByIdRequest, options?: RawAxiosRequestConfig) {
+        return EdgeApiFp(this.configuration).deleteIngressMiddlewaresById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Removes one of the caller org\'s routing rules and hot-applies the shrunken table, freeing its host for another claim. Answers 204; an id this org does not hold is 404.
+     * @summary Removes one of the caller org\'s routing rules and hot-applies the shrunken table, freeing its host for another claim.
+     * @param {EdgeApiDeleteIngressRoutesByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EdgeApi
+     */
+    public deleteIngressRoutesById(requestParameters: EdgeApiDeleteIngressRoutesByIdRequest, options?: RawAxiosRequestConfig) {
+        return EdgeApiFp(this.configuration).deleteIngressRoutesById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Removes one of the caller org\'s backend pools and hot-applies the change. Routes still pointing at it stop being served (they compile as skipped) until they name a pool that exists. Answers 204; an id this org does not hold is 404.
+     * @summary Removes one of the caller org\'s backend pools and hot-applies the change.
+     * @param {EdgeApiDeleteIngressServicesByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EdgeApi
+     */
+    public deleteIngressServicesById(requestParameters: EdgeApiDeleteIngressServicesByIdRequest, options?: RawAxiosRequestConfig) {
+        return EdgeApiFp(this.configuration).deleteIngressServicesById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reports who is calling this organization\'s API right now: the request count for the last minute split by AGENCY LANE — agent, human, bot, unknown — and the busiest callers behind it, each with its request count, its authentication-failure count, how many distinct paths it touched, and any verdict currently held against it.  The lane split is the answer to the question a generic bot filter cannot answer: which of this traffic is the customer\'s own automation and which is somebody working through a list. It is computed from credentials we issued, not from the client\'s self-description, so a scraper cannot move itself into the agent lane by editing a header.  A validated caller appears as a FINGERPRINT — a one-way, per-process digest. It is stable enough to recognise the same caller across a minute and cannot be turned back into a key, so this report is safe to read, screenshot and paste.  It also reports what the sensor\'s own ceilings are doing (strain, tracked, ceiling, refused) and how many screens the scorer did not answer (unscored), so a control that has stopped measuring or a judge that has stopped answering is a number here rather than a quiet day.  Scoped to the caller\'s own validated organization. A SuperAdmin may inspect a specific tenant with ?org=<slug>, or the lane that has no tenant — every caller the identity boundary could not validate — with an empty ?org=.
+     * @summary Report who is calling this org\'s API right now
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EdgeApi
+     */
+    public gatewayTraffic(options?: RawAxiosRequestConfig) {
+        return EdgeApiFp(this.configuration).gatewayTraffic(options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * Lists registered Hanzo Edge provider adapters and reports which ones have KMS credentials connected for the caller\'s org. Any org member may read.
      * @summary Lists registered Hanzo Edge provider adapters and reports which ones have KMS credentials connected for the caller\'s org.
@@ -1008,6 +2564,108 @@ export class EdgeApi extends BaseAPI {
     }
 
     /**
+     * Returns the EFFECTIVE edge policy the caller is subject to: the platform CORS allowlist and pre-auth per-IP flood cap in force, plus the caller\'s own authenticated rate ceiling, edge-cache TTLs and accepted-method allowlist. A SuperAdmin may inspect a specific tenant\'s effective policy with ?org=<slug>.
+     * @summary Returns the EFFECTIVE edge policy the caller is subject to: the platform CORS allowlist and pre-auth per-IP flood cap in force, plus the caller\'s own authenticated rate ceiling, edge-cache TTLs and accepted-method allowlist.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EdgeApi
+     */
+    public getGatewayConfig(options?: RawAxiosRequestConfig) {
+        return EdgeApiFp(this.configuration).getGatewayConfig(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns every edge transform the caller\'s org has configured, ordered by id. A route names the ones it wants, in order.
+     * @summary Returns every edge transform the caller\'s org has configured, ordered by id.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EdgeApi
+     */
+    public getIngressMiddlewares(options?: RawAxiosRequestConfig) {
+        return EdgeApiFp(this.configuration).getIngressMiddlewares(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one of the caller org\'s edge transforms by id.
+     * @summary Returns one of the caller org\'s edge transforms by id.
+     * @param {EdgeApiGetIngressMiddlewaresByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EdgeApi
+     */
+    public getIngressMiddlewaresById(requestParameters: EdgeApiGetIngressMiddlewaresByIdRequest, options?: RawAxiosRequestConfig) {
+        return EdgeApiFp(this.configuration).getIngressMiddlewaresById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns every routing rule the caller\'s org has configured, ordered by id. A route maps an exact Host (and optional path prefix) to a service.
+     * @summary Returns every routing rule the caller\'s org has configured, ordered by id.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EdgeApi
+     */
+    public getIngressRoutes(options?: RawAxiosRequestConfig) {
+        return EdgeApiFp(this.configuration).getIngressRoutes(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one of the caller org\'s routing rules by id.
+     * @summary Returns one of the caller org\'s routing rules by id.
+     * @param {EdgeApiGetIngressRoutesByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EdgeApi
+     */
+    public getIngressRoutesById(requestParameters: EdgeApiGetIngressRoutesByIdRequest, options?: RawAxiosRequestConfig) {
+        return EdgeApiFp(this.configuration).getIngressRoutesById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns every backend pool the caller\'s org has configured, ordered by id. A service is the weighted round-robin target a route dispatches to.
+     * @summary Returns every backend pool the caller\'s org has configured, ordered by id.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EdgeApi
+     */
+    public getIngressServices(options?: RawAxiosRequestConfig) {
+        return EdgeApiFp(this.configuration).getIngressServices(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one of the caller org\'s backend pools by id.
+     * @summary Returns one of the caller org\'s backend pools by id.
+     * @param {EdgeApiGetIngressServicesByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EdgeApi
+     */
+    public getIngressServicesById(requestParameters: EdgeApiGetIngressServicesByIdRequest, options?: RawAxiosRequestConfig) {
+        return EdgeApiFp(this.configuration).getIngressServicesById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reports the ingress edge\'s live posture: the role this instance runs in (app or edge), whether its listeners are bound and on which addresses, the ACME posture (staging flag and certificate cache directory), how many hosts the compiled route table currently serves, and how many the ACME HostPolicy will issue a certificate for.
+     * @summary Reports the ingress edge\'s live posture: the role this instance runs in (app or edge), whether its listeners are bound and on which addresses, the ACME posture (staging flag and certificate cache directory), how many hosts the compiled route table currently serves, and how many the ACME HostPolicy will issue a certificate for.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EdgeApi
+     */
+    public getIngressStatus(options?: RawAxiosRequestConfig) {
+        return EdgeApiFp(this.configuration).getIngressStatus(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the caller org\'s ACME intent together with the edge-wide TLS facts it lands in: which role this instance runs in, whether its listeners are bound, every host the ACME HostPolicy will issue a certificate for (the union across ALL orgs of TLS-marked routes and configured extraHosts, because one process holds one certificate cache), and the ACME directory and account email the process was started with.
+     * @summary Returns the caller org\'s ACME intent together with the edge-wide TLS facts it lands in: which role this instance runs in, whether its listeners are bound, every host the ACME HostPolicy will issue a certificate for (the union across ALL orgs of TLS-marked routes and configured extraHosts, because one process holds one certificate cache), and the ACME directory and account email the process was started with.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EdgeApi
+     */
+    public getIngressTls(options?: RawAxiosRequestConfig) {
+        return EdgeApiFp(this.configuration).getIngressTls(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Toggles tiered edge caching (or smart topology) on a zone using the org\'s KMS-sealed edge credentials. Requires org admin.
      * @summary Toggles tiered edge caching (or smart topology) on a zone using the org\'s KMS-sealed edge credentials.
      * @param {EdgeApiPatchEdgeZonesByZoneTieredCacheRequest} requestParameters Request parameters.
@@ -1032,6 +2690,42 @@ export class EdgeApi extends BaseAPI {
     }
 
     /**
+     * Creates or replaces one edge transform and hot-applies it. POST mints an id when the body omits one; PUT takes the id from the URL, which wins over any id in the body. type must be one of redirectScheme, stripPrefix, addPrefix or headers, and stripPrefix/addPrefix each require their config key.
+     * @summary Creates or replaces one edge transform and hot-applies it.
+     * @param {EdgeApiPostIngressMiddlewaresRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EdgeApi
+     */
+    public postIngressMiddlewares(requestParameters: EdgeApiPostIngressMiddlewaresRequest, options?: RawAxiosRequestConfig) {
+        return EdgeApiFp(this.configuration).postIngressMiddlewares(requestParameters.ingressMiddleware, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creates or replaces one routing rule and hot-applies the new table — there is no config file and no restart. POST mints an id when the body omits one; PUT takes the id from the URL, which wins over any id in the body. A route\'s host is a GLOBALLY unique DNS claim: a host another org\'s route already holds is refused 409, so no tenant can hijack another\'s hostname.
+     * @summary Creates or replaces one routing rule and hot-applies the new table — there is no config file and no restart.
+     * @param {EdgeApiPostIngressRoutesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EdgeApi
+     */
+    public postIngressRoutes(requestParameters: EdgeApiPostIngressRoutesRequest, options?: RawAxiosRequestConfig) {
+        return EdgeApiFp(this.configuration).postIngressRoutes(requestParameters.ingressRoute, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creates or replaces one backend pool and hot-applies it. POST mints an id when the body omits one; PUT takes the id from the URL, which wins over any id in the body. A pool needs at least one backend and every backend URL must be http(s)://host[:port].
+     * @summary Creates or replaces one backend pool and hot-applies it.
+     * @param {EdgeApiPostIngressServicesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EdgeApi
+     */
+    public postIngressServices(requestParameters: EdgeApiPostIngressServicesRequest, options?: RawAxiosRequestConfig) {
+        return EdgeApiFp(this.configuration).postIngressServices(requestParameters.ingressUpstream, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Replaces a zone\'s edge cache ruleset using the org\'s KMS-sealed edge credentials. Validates every rule fail-closed before calling the provider. Requires org admin.
      * @summary Replaces a zone\'s edge cache ruleset using the org\'s KMS-sealed edge credentials.
      * @param {EdgeApiPutEdgeZonesByZoneCacheRulesRequest} requestParameters Request parameters.
@@ -1041,6 +2735,66 @@ export class EdgeApi extends BaseAPI {
      */
     public putEdgeZonesByZoneCacheRules(requestParameters: EdgeApiPutEdgeZonesByZoneCacheRulesRequest, options?: RawAxiosRequestConfig) {
         return EdgeApiFp(this.configuration).putEdgeZonesByZoneCacheRules(requestParameters.zone, requestParameters.edgeCacheRulesPutIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Updates one policy scope and returns the policy in force after the write. Writing requires a signed-in admin of the organization, or a SuperAdmin; a member and every API key are refused 403, and so is a browser session\'s change that its own page did not send. A body carrying any PLATFORM field (cors_origins, per_ip_rpm, window_sec) is a platform write and requires SuperAdmin; otherwise it is a per-org write (org_rpm, cache_ttl_sec, cache_paths, methods) scoped to the caller\'s own org — or, for a SuperAdmin, the tenant named by ?org=<slug>. A body that sets nothing is a 400. The abuse gate\'s mode and an organization\'s rate cap (org_cap) are OPERATOR fields: setting either requires SuperAdmin, whichever organization it lands on, and an org_cap change is recorded on the audit trail with the cap before and after (gateway.org_cap), or refused (503) when the trail cannot take it. The platform\'s org_rpm is every organization\'s default cap, so moving it is recorded the same way (gateway.default_cap). An organization\'s own org_rpm may lower its ceiling but not raise it past its cap. updated_at and updated_by are server-stamped; a client-supplied value is ignored.
+     * @summary Updates one policy scope and returns the policy in force after the write.
+     * @param {EdgeApiPutGatewayConfigRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EdgeApi
+     */
+    public putGatewayConfig(requestParameters: EdgeApiPutGatewayConfigRequest, options?: RawAxiosRequestConfig) {
+        return EdgeApiFp(this.configuration).putGatewayConfig(requestParameters.gatewayPolicy, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creates or replaces one edge transform and hot-applies it. POST mints an id when the body omits one; PUT takes the id from the URL, which wins over any id in the body. type must be one of redirectScheme, stripPrefix, addPrefix or headers, and stripPrefix/addPrefix each require their config key.
+     * @summary Creates or replaces one edge transform and hot-applies it.
+     * @param {EdgeApiPutIngressMiddlewaresByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EdgeApi
+     */
+    public putIngressMiddlewaresById(requestParameters: EdgeApiPutIngressMiddlewaresByIdRequest, options?: RawAxiosRequestConfig) {
+        return EdgeApiFp(this.configuration).putIngressMiddlewaresById(requestParameters.id, requestParameters.ingressMiddleware, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creates or replaces one routing rule and hot-applies the new table — there is no config file and no restart. POST mints an id when the body omits one; PUT takes the id from the URL, which wins over any id in the body. A route\'s host is a GLOBALLY unique DNS claim: a host another org\'s route already holds is refused 409, so no tenant can hijack another\'s hostname.
+     * @summary Creates or replaces one routing rule and hot-applies the new table — there is no config file and no restart.
+     * @param {EdgeApiPutIngressRoutesByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EdgeApi
+     */
+    public putIngressRoutesById(requestParameters: EdgeApiPutIngressRoutesByIdRequest, options?: RawAxiosRequestConfig) {
+        return EdgeApiFp(this.configuration).putIngressRoutesById(requestParameters.id, requestParameters.ingressRoute, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creates or replaces one backend pool and hot-applies it. POST mints an id when the body omits one; PUT takes the id from the URL, which wins over any id in the body. A pool needs at least one backend and every backend URL must be http(s)://host[:port].
+     * @summary Creates or replaces one backend pool and hot-applies it.
+     * @param {EdgeApiPutIngressServicesByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EdgeApi
+     */
+    public putIngressServicesById(requestParameters: EdgeApiPutIngressServicesByIdRequest, options?: RawAxiosRequestConfig) {
+        return EdgeApiFp(this.configuration).putIngressServicesById(requestParameters.id, requestParameters.ingressUpstream, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Replaces the caller org\'s ACME intent and hot-applies what can be hot-applied. extraHosts are normalized and validated, then feed the ACME HostPolicy on the reload this op performs, alongside the per-route tls flags. acmeEmail and staging bind an ACME account for the lifetime of an edge process, so they only take effect when the edge (re)starts — the returned note says so.
+     * @summary Replaces the caller org\'s ACME intent and hot-applies what can be hot-applied.
+     * @param {EdgeApiPutIngressTlsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EdgeApi
+     */
+    public putIngressTls(requestParameters: EdgeApiPutIngressTlsRequest, options?: RawAxiosRequestConfig) {
+        return EdgeApiFp(this.configuration).putIngressTls(requestParameters.ingressTLSConfig, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

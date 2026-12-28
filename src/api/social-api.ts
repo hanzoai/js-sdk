@@ -56,6 +56,8 @@ import type { SocialPostItem } from '../models';
 // @ts-ignore
 import type { SocialPostList } from '../models';
 // @ts-ignore
+import type { SocialPostPatchIn } from '../models';
+// @ts-ignore
 import type { SocialPostUpdateIn } from '../models';
 // @ts-ignore
 import type { SocialSocialAccount } from '../models';
@@ -122,8 +124,8 @@ export const SocialApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
-         * Removes one social post record from the caller\'s organization.
-         * @summary Removes one social post record from the caller\'s organization.
+         * Removes one post record from the caller\'s organization.
+         * @summary Removes one post record from the caller\'s organization.
          * @param {string} id ID is the post identifier from the URL path.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -434,9 +436,9 @@ export const SocialApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
-         * Returns the caller organization\'s social posts, optionally filtered by status, network channel, specific channel ID (`accountId`), or employee/brand `group`.
-         * @summary Returns the caller organization\'s social posts, optionally filtered by status, network channel, specific channel ID (`accountId`), or employee/brand `group`.
-         * @param {string} [status] Status keeps only posts in one state (draft, scheduled, published, failed, or mirrored).
+         * Returns the caller organization\'s posts, optionally filtered by status, network channel, specific channel ID (`accountId`), or employee/brand `group`.
+         * @summary Returns the caller organization\'s posts, optionally filtered by status, network channel, specific channel ID (`accountId`), or employee/brand `group`.
+         * @param {string} [status] Status keeps only posts in one state (draft, scheduled, published, or failed).
          * @param {string} [channel] Channel keeps only posts targeting one social network (for example \&quot;x\&quot; or \&quot;linkedin\&quot;).
          * @param {string} [accountId] AccountID keeps only posts targeting or published by one specific connected channel ID.
          * @param {string} [group] Group keeps only posts belonging to one employee or brand channel group (for example \&quot;Antje Worring\&quot; or \&quot;Hanzo AI\&quot;).
@@ -493,8 +495,8 @@ export const SocialApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
-         * Returns one social post by id for the caller\'s organization.
-         * @summary Returns one social post by id for the caller\'s organization.
+         * Returns one post by id for the caller\'s organization.
+         * @summary Returns one post by id for the caller\'s organization.
          * @param {string} id ID is the post identifier from the URL path.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -556,6 +558,55 @@ export const SocialApiAxiosParamCreator = function (configuration?: Configuratio
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the caller organization\'s connected publishing channels, optionally filtered by provider (`?provider=x`) or employee/brand group (`?group=Hanzo%20AI`).
+         * @summary Returns the caller organization\'s connected publishing channels, optionally filtered by provider (`?provider=x`) or employee/brand group (`?group=Hanzo%20AI`).
+         * @param {string} [provider] Provider keeps only channels on the named network (for example \&quot;x\&quot; or \&quot;linkedin\&quot;). Omit for all networks.
+         * @param {string} [group] Group keeps only channels belonging to the named employee or brand group (matching groupId or case-insensitive groupName).
+         * @param {string} [limit] Limit bounds the maximum number of channels returned (default 200, max 1000).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPostChannels: async (provider?: string, group?: string, limit?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/post/channels`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (provider !== undefined) {
+                localVarQueryParameter['provider'] = provider;
+            }
+
+            if (group !== undefined) {
+                localVarQueryParameter['group'] = group;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
 
 
     
@@ -835,6 +886,50 @@ export const SocialApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
+         * Partially updates one post\'s content, target channel, schedule, status, or media while preserving omitted fields.
+         * @summary Partially updates one post\'s content, target channel, schedule, status, or media while preserving omitted fields.
+         * @param {string} id 
+         * @param {SocialPostPatchIn} socialPostPatchIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchPostById: async (id: string, socialPostPatchIn: SocialPostPatchIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('patchPostById', 'id', id)
+            // verify required parameter 'socialPostPatchIn' is not null or undefined
+            assertParamExists('patchPostById', 'socialPostPatchIn', socialPostPatchIn)
+            const localVarPath = `/v1/post/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(socialPostPatchIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Initiates a 3-legged OAuth flow (returning `authorizeUrl`) or immediately seals and connects a credentialed social channel into Hanzo KMS, optionally assigning it to an employee or brand group (`group`).
          * @summary Initiates a 3-legged OAuth flow (returning `authorizeUrl`) or immediately seals and connects a credentialed social channel into Hanzo KMS, optionally assigning it to an employee or brand group (`group`).
          * @param {SocialChannelConnectIn} socialChannelConnectIn 
@@ -993,44 +1088,6 @@ export const SocialApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
-         * Adapts ingestPostiz to a zip handler: it reads the bearer-free path token, decodes the body, and delegates. It runs outside Bridge auth because the token IS the credential — no org, no bearer, nothing to validate upstream.
-         * @summary Adapts ingestPostiz to a zip handler: it reads the bearer-free path token, decodes the body, and delegates.
-         * @param {string} ingestToken 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        postSocialIngestPostizByIngesttoken: async (ingestToken: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'ingestToken' is not null or undefined
-            assertParamExists('postSocialIngestPostizByIngesttoken', 'ingestToken', ingestToken)
-            const localVarPath = `/v1/social/ingest/postiz/{ingestToken}`
-                .replace(`{${"ingestToken"}}`, encodeURIComponent(String(ingestToken)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
          * Stores a post for the org and answers 201 with the stored row.  A post created as scheduled for a time that has already passed is published IMMEDIATELY, and the row returned carries that outcome — this is the one behaviour a reader would otherwise miss. A future-scheduled post is left for the scheduler, and a draft is left alone. Publishing never fails the creation: the post is stored either way, and a publish that could not run leaves the row for the scheduler to retry.
          * @summary Stores a post for the org and answers 201 with the stored row.
          * @param {SocialSocialPostBody} socialSocialPostBody 
@@ -1153,8 +1210,8 @@ export const SocialApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
-         * Assigns a channel to an employee or brand group (or clears the group when empty), keeping /v1/channel and post.hanzo.ai sidebar groups synchronized.
-         * @summary Assigns a channel to an employee or brand group (or clears the group when empty), keeping /v1/channel and post.hanzo.ai sidebar groups synchronized.
+         * Assigns a channel to an employee or brand group (or clears the group when empty).
+         * @summary Assigns a channel to an employee or brand group (or clears the group when empty).
          * @param {string} id 
          * @param {SocialChannelSetGroupIn} socialChannelSetGroupIn 
          * @param {*} [options] Override http request option.
@@ -1197,8 +1254,8 @@ export const SocialApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
-         * Replaces one social post\'s content, target channel, schedule, status, and media.
-         * @summary Replaces one social post\'s content, target channel, schedule, status, and media.
+         * Replaces one post\'s content, target channel, schedule, status, and media.
+         * @summary Replaces one post\'s content, target channel, schedule, status, and media.
          * @param {string} id 
          * @param {SocialPostUpdateIn} socialPostUpdateIn 
          * @param {*} [options] Override http request option.
@@ -1392,8 +1449,8 @@ export const SocialApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Removes one social post record from the caller\'s organization.
-         * @summary Removes one social post record from the caller\'s organization.
+         * Removes one post record from the caller\'s organization.
+         * @summary Removes one post record from the caller\'s organization.
          * @param {string} id ID is the post identifier from the URL path.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1497,9 +1554,9 @@ export const SocialApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns the caller organization\'s social posts, optionally filtered by status, network channel, specific channel ID (`accountId`), or employee/brand `group`.
-         * @summary Returns the caller organization\'s social posts, optionally filtered by status, network channel, specific channel ID (`accountId`), or employee/brand `group`.
-         * @param {string} [status] Status keeps only posts in one state (draft, scheduled, published, failed, or mirrored).
+         * Returns the caller organization\'s posts, optionally filtered by status, network channel, specific channel ID (`accountId`), or employee/brand `group`.
+         * @summary Returns the caller organization\'s posts, optionally filtered by status, network channel, specific channel ID (`accountId`), or employee/brand `group`.
+         * @param {string} [status] Status keeps only posts in one state (draft, scheduled, published, or failed).
          * @param {string} [channel] Channel keeps only posts targeting one social network (for example \&quot;x\&quot; or \&quot;linkedin\&quot;).
          * @param {string} [accountId] AccountID keeps only posts targeting or published by one specific connected channel ID.
          * @param {string} [group] Group keeps only posts belonging to one employee or brand channel group (for example \&quot;Antje Worring\&quot; or \&quot;Hanzo AI\&quot;).
@@ -1514,8 +1571,8 @@ export const SocialApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns one social post by id for the caller\'s organization.
-         * @summary Returns one social post by id for the caller\'s organization.
+         * Returns one post by id for the caller\'s organization.
+         * @summary Returns one post by id for the caller\'s organization.
          * @param {string} id ID is the post identifier from the URL path.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1537,6 +1594,21 @@ export const SocialApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getPostByIdAnalytics(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['SocialApi.getPostByIdAnalytics']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the caller organization\'s connected publishing channels, optionally filtered by provider (`?provider=x`) or employee/brand group (`?group=Hanzo%20AI`).
+         * @summary Returns the caller organization\'s connected publishing channels, optionally filtered by provider (`?provider=x`) or employee/brand group (`?group=Hanzo%20AI`).
+         * @param {string} [provider] Provider keeps only channels on the named network (for example \&quot;x\&quot; or \&quot;linkedin\&quot;). Omit for all networks.
+         * @param {string} [group] Group keeps only channels belonging to the named employee or brand group (matching groupId or case-insensitive groupName).
+         * @param {string} [limit] Limit bounds the maximum number of channels returned (default 200, max 1000).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPostChannels(provider?: string, group?: string, limit?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SocialChannelList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPostChannels(provider, group, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SocialApi.getPostChannels']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1630,6 +1702,20 @@ export const SocialApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Partially updates one post\'s content, target channel, schedule, status, or media while preserving omitted fields.
+         * @summary Partially updates one post\'s content, target channel, schedule, status, or media while preserving omitted fields.
+         * @param {string} id 
+         * @param {SocialPostPatchIn} socialPostPatchIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async patchPostById(id: string, socialPostPatchIn: SocialPostPatchIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SocialPostItem>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.patchPostById(id, socialPostPatchIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SocialApi.patchPostById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Initiates a 3-legged OAuth flow (returning `authorizeUrl`) or immediately seals and connects a credentialed social channel into Hanzo KMS, optionally assigning it to an employee or brand group (`group`).
          * @summary Initiates a 3-legged OAuth flow (returning `authorizeUrl`) or immediately seals and connects a credentialed social channel into Hanzo KMS, optionally assigning it to an employee or brand group (`group`).
          * @param {SocialChannelConnectIn} socialChannelConnectIn 
@@ -1682,19 +1768,6 @@ export const SocialApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Adapts ingestPostiz to a zip handler: it reads the bearer-free path token, decodes the body, and delegates. It runs outside Bridge auth because the token IS the credential — no org, no bearer, nothing to validate upstream.
-         * @summary Adapts ingestPostiz to a zip handler: it reads the bearer-free path token, decodes the body, and delegates.
-         * @param {string} ingestToken 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async postSocialIngestPostizByIngesttoken(ingestToken: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.postSocialIngestPostizByIngesttoken(ingestToken, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['SocialApi.postSocialIngestPostizByIngesttoken']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
          * Stores a post for the org and answers 201 with the stored row.  A post created as scheduled for a time that has already passed is published IMMEDIATELY, and the row returned carries that outcome — this is the one behaviour a reader would otherwise miss. A future-scheduled post is left for the scheduler, and a draft is left alone. Publishing never fails the creation: the post is stored either way, and a publish that could not run leaves the row for the scheduler to retry.
          * @summary Stores a post for the org and answers 201 with the stored row.
          * @param {SocialSocialPostBody} socialSocialPostBody 
@@ -1735,8 +1808,8 @@ export const SocialApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Assigns a channel to an employee or brand group (or clears the group when empty), keeping /v1/channel and post.hanzo.ai sidebar groups synchronized.
-         * @summary Assigns a channel to an employee or brand group (or clears the group when empty), keeping /v1/channel and post.hanzo.ai sidebar groups synchronized.
+         * Assigns a channel to an employee or brand group (or clears the group when empty).
+         * @summary Assigns a channel to an employee or brand group (or clears the group when empty).
          * @param {string} id 
          * @param {SocialChannelSetGroupIn} socialChannelSetGroupIn 
          * @param {*} [options] Override http request option.
@@ -1749,8 +1822,8 @@ export const SocialApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Replaces one social post\'s content, target channel, schedule, status, and media.
-         * @summary Replaces one social post\'s content, target channel, schedule, status, and media.
+         * Replaces one post\'s content, target channel, schedule, status, and media.
+         * @summary Replaces one post\'s content, target channel, schedule, status, and media.
          * @param {string} id 
          * @param {SocialPostUpdateIn} socialPostUpdateIn 
          * @param {*} [options] Override http request option.
@@ -1824,8 +1897,8 @@ export const SocialApiFactory = function (configuration?: Configuration, basePat
             return localVarFp.deleteChannelById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Removes one social post record from the caller\'s organization.
-         * @summary Removes one social post record from the caller\'s organization.
+         * Removes one post record from the caller\'s organization.
+         * @summary Removes one post record from the caller\'s organization.
          * @param {SocialApiDeletePostByIdRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1902,8 +1975,8 @@ export const SocialApiFactory = function (configuration?: Configuration, basePat
             return localVarFp.getChannelProviders(options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns the caller organization\'s social posts, optionally filtered by status, network channel, specific channel ID (`accountId`), or employee/brand `group`.
-         * @summary Returns the caller organization\'s social posts, optionally filtered by status, network channel, specific channel ID (`accountId`), or employee/brand `group`.
+         * Returns the caller organization\'s posts, optionally filtered by status, network channel, specific channel ID (`accountId`), or employee/brand `group`.
+         * @summary Returns the caller organization\'s posts, optionally filtered by status, network channel, specific channel ID (`accountId`), or employee/brand `group`.
          * @param {SocialApiGetPostRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1912,8 +1985,8 @@ export const SocialApiFactory = function (configuration?: Configuration, basePat
             return localVarFp.getPost(requestParameters.status, requestParameters.channel, requestParameters.accountId, requestParameters.group, requestParameters.limit, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns one social post by id for the caller\'s organization.
-         * @summary Returns one social post by id for the caller\'s organization.
+         * Returns one post by id for the caller\'s organization.
+         * @summary Returns one post by id for the caller\'s organization.
          * @param {SocialApiGetPostByIdRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1930,6 +2003,16 @@ export const SocialApiFactory = function (configuration?: Configuration, basePat
          */
         getPostByIdAnalytics(requestParameters: SocialApiGetPostByIdAnalyticsRequest, options?: RawAxiosRequestConfig): AxiosPromise<SocialPostAnalyticsOut> {
             return localVarFp.getPostByIdAnalytics(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the caller organization\'s connected publishing channels, optionally filtered by provider (`?provider=x`) or employee/brand group (`?group=Hanzo%20AI`).
+         * @summary Returns the caller organization\'s connected publishing channels, optionally filtered by provider (`?provider=x`) or employee/brand group (`?group=Hanzo%20AI`).
+         * @param {SocialApiGetPostChannelsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPostChannels(requestParameters: SocialApiGetPostChannelsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<SocialChannelList> {
+            return localVarFp.getPostChannels(requestParameters.provider, requestParameters.group, requestParameters.limit, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns the org\'s connected accounts — each one\'s id, network, handle, status and timestamps, most-recently-updated first.  An account\'s provider access token is NEVER included in any response on this surface. Only the publisher reads it.
@@ -1999,6 +2082,16 @@ export const SocialApiFactory = function (configuration?: Configuration, basePat
             return localVarFp.getSocialSummary(options).then((request) => request(axios, basePath));
         },
         /**
+         * Partially updates one post\'s content, target channel, schedule, status, or media while preserving omitted fields.
+         * @summary Partially updates one post\'s content, target channel, schedule, status, or media while preserving omitted fields.
+         * @param {SocialApiPatchPostByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchPostById(requestParameters: SocialApiPatchPostByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<SocialPostItem> {
+            return localVarFp.patchPostById(requestParameters.id, requestParameters.socialPostPatchIn, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Initiates a 3-legged OAuth flow (returning `authorizeUrl`) or immediately seals and connects a credentialed social channel into Hanzo KMS, optionally assigning it to an employee or brand group (`group`).
          * @summary Initiates a 3-legged OAuth flow (returning `authorizeUrl`) or immediately seals and connects a credentialed social channel into Hanzo KMS, optionally assigning it to an employee or brand group (`group`).
          * @param {SocialApiPostChannelConnectRequest} requestParameters Request parameters.
@@ -2039,16 +2132,6 @@ export const SocialApiFactory = function (configuration?: Configuration, basePat
             return localVarFp.postSocialAccounts(requestParameters.socialSocialAccountBody, options).then((request) => request(axios, basePath));
         },
         /**
-         * Adapts ingestPostiz to a zip handler: it reads the bearer-free path token, decodes the body, and delegates. It runs outside Bridge auth because the token IS the credential — no org, no bearer, nothing to validate upstream.
-         * @summary Adapts ingestPostiz to a zip handler: it reads the bearer-free path token, decodes the body, and delegates.
-         * @param {SocialApiPostSocialIngestPostizByIngesttokenRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        postSocialIngestPostizByIngesttoken(requestParameters: SocialApiPostSocialIngestPostizByIngesttokenRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.postSocialIngestPostizByIngesttoken(requestParameters.ingestToken, options).then((request) => request(axios, basePath));
-        },
-        /**
          * Stores a post for the org and answers 201 with the stored row.  A post created as scheduled for a time that has already passed is published IMMEDIATELY, and the row returned carries that outcome — this is the one behaviour a reader would otherwise miss. A future-scheduled post is left for the scheduler, and a draft is left alone. Publishing never fails the creation: the post is stored either way, and a publish that could not run leaves the row for the scheduler to retry.
          * @summary Stores a post for the org and answers 201 with the stored row.
          * @param {SocialApiPostSocialPostsRequest} requestParameters Request parameters.
@@ -2079,8 +2162,8 @@ export const SocialApiFactory = function (configuration?: Configuration, basePat
             return localVarFp.putChannelById(requestParameters.id, requestParameters.socialChannelUpdateIn, options).then((request) => request(axios, basePath));
         },
         /**
-         * Assigns a channel to an employee or brand group (or clears the group when empty), keeping /v1/channel and post.hanzo.ai sidebar groups synchronized.
-         * @summary Assigns a channel to an employee or brand group (or clears the group when empty), keeping /v1/channel and post.hanzo.ai sidebar groups synchronized.
+         * Assigns a channel to an employee or brand group (or clears the group when empty).
+         * @summary Assigns a channel to an employee or brand group (or clears the group when empty).
          * @param {SocialApiPutChannelByIdGroupRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2089,8 +2172,8 @@ export const SocialApiFactory = function (configuration?: Configuration, basePat
             return localVarFp.putChannelByIdGroup(requestParameters.id, requestParameters.socialChannelSetGroupIn, options).then((request) => request(axios, basePath));
         },
         /**
-         * Replaces one social post\'s content, target channel, schedule, status, and media.
-         * @summary Replaces one social post\'s content, target channel, schedule, status, and media.
+         * Replaces one post\'s content, target channel, schedule, status, and media.
+         * @summary Replaces one post\'s content, target channel, schedule, status, and media.
          * @param {SocialApiPutPostByIdRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2257,7 +2340,7 @@ export interface SocialApiGetChannelByIdAnalyticsRequest {
  */
 export interface SocialApiGetPostRequest {
     /**
-     * Status keeps only posts in one state (draft, scheduled, published, failed, or mirrored).
+     * Status keeps only posts in one state (draft, scheduled, published, or failed).
      * @type {string}
      * @memberof SocialApiGetPost
      */
@@ -2318,6 +2401,34 @@ export interface SocialApiGetPostByIdAnalyticsRequest {
      * @memberof SocialApiGetPostByIdAnalytics
      */
     readonly id: string
+}
+
+/**
+ * Request parameters for getPostChannels operation in SocialApi.
+ * @export
+ * @interface SocialApiGetPostChannelsRequest
+ */
+export interface SocialApiGetPostChannelsRequest {
+    /**
+     * Provider keeps only channels on the named network (for example \&quot;x\&quot; or \&quot;linkedin\&quot;). Omit for all networks.
+     * @type {string}
+     * @memberof SocialApiGetPostChannels
+     */
+    readonly provider?: string
+
+    /**
+     * Group keeps only channels belonging to the named employee or brand group (matching groupId or case-insensitive groupName).
+     * @type {string}
+     * @memberof SocialApiGetPostChannels
+     */
+    readonly group?: string
+
+    /**
+     * Limit bounds the maximum number of channels returned (default 200, max 1000).
+     * @type {string}
+     * @memberof SocialApiGetPostChannels
+     */
+    readonly limit?: string
 }
 
 /**
@@ -2391,6 +2502,27 @@ export interface SocialApiGetSocialPostsByIdRequest {
 }
 
 /**
+ * Request parameters for patchPostById operation in SocialApi.
+ * @export
+ * @interface SocialApiPatchPostByIdRequest
+ */
+export interface SocialApiPatchPostByIdRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof SocialApiPatchPostById
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {SocialPostPatchIn}
+     * @memberof SocialApiPatchPostById
+     */
+    readonly socialPostPatchIn: SocialPostPatchIn
+}
+
+/**
  * Request parameters for postChannelConnect operation in SocialApi.
  * @export
  * @interface SocialApiPostChannelConnectRequest
@@ -2444,20 +2576,6 @@ export interface SocialApiPostSocialAccountsRequest {
      * @memberof SocialApiPostSocialAccounts
      */
     readonly socialSocialAccountBody: SocialSocialAccountBody
-}
-
-/**
- * Request parameters for postSocialIngestPostizByIngesttoken operation in SocialApi.
- * @export
- * @interface SocialApiPostSocialIngestPostizByIngesttokenRequest
- */
-export interface SocialApiPostSocialIngestPostizByIngesttokenRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof SocialApiPostSocialIngestPostizByIngesttoken
-     */
-    readonly ingestToken: string
 }
 
 /**
@@ -2627,8 +2745,8 @@ export class SocialApi extends BaseAPI {
     }
 
     /**
-     * Removes one social post record from the caller\'s organization.
-     * @summary Removes one social post record from the caller\'s organization.
+     * Removes one post record from the caller\'s organization.
+     * @summary Removes one post record from the caller\'s organization.
      * @param {SocialApiDeletePostByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2721,8 +2839,8 @@ export class SocialApi extends BaseAPI {
     }
 
     /**
-     * Returns the caller organization\'s social posts, optionally filtered by status, network channel, specific channel ID (`accountId`), or employee/brand `group`.
-     * @summary Returns the caller organization\'s social posts, optionally filtered by status, network channel, specific channel ID (`accountId`), or employee/brand `group`.
+     * Returns the caller organization\'s posts, optionally filtered by status, network channel, specific channel ID (`accountId`), or employee/brand `group`.
+     * @summary Returns the caller organization\'s posts, optionally filtered by status, network channel, specific channel ID (`accountId`), or employee/brand `group`.
      * @param {SocialApiGetPostRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2733,8 +2851,8 @@ export class SocialApi extends BaseAPI {
     }
 
     /**
-     * Returns one social post by id for the caller\'s organization.
-     * @summary Returns one social post by id for the caller\'s organization.
+     * Returns one post by id for the caller\'s organization.
+     * @summary Returns one post by id for the caller\'s organization.
      * @param {SocialApiGetPostByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2754,6 +2872,18 @@ export class SocialApi extends BaseAPI {
      */
     public getPostByIdAnalytics(requestParameters: SocialApiGetPostByIdAnalyticsRequest, options?: RawAxiosRequestConfig) {
         return SocialApiFp(this.configuration).getPostByIdAnalytics(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the caller organization\'s connected publishing channels, optionally filtered by provider (`?provider=x`) or employee/brand group (`?group=Hanzo%20AI`).
+     * @summary Returns the caller organization\'s connected publishing channels, optionally filtered by provider (`?provider=x`) or employee/brand group (`?group=Hanzo%20AI`).
+     * @param {SocialApiGetPostChannelsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SocialApi
+     */
+    public getPostChannels(requestParameters: SocialApiGetPostChannelsRequest = {}, options?: RawAxiosRequestConfig) {
+        return SocialApiFp(this.configuration).getPostChannels(requestParameters.provider, requestParameters.group, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2838,6 +2968,18 @@ export class SocialApi extends BaseAPI {
     }
 
     /**
+     * Partially updates one post\'s content, target channel, schedule, status, or media while preserving omitted fields.
+     * @summary Partially updates one post\'s content, target channel, schedule, status, or media while preserving omitted fields.
+     * @param {SocialApiPatchPostByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SocialApi
+     */
+    public patchPostById(requestParameters: SocialApiPatchPostByIdRequest, options?: RawAxiosRequestConfig) {
+        return SocialApiFp(this.configuration).patchPostById(requestParameters.id, requestParameters.socialPostPatchIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Initiates a 3-legged OAuth flow (returning `authorizeUrl`) or immediately seals and connects a credentialed social channel into Hanzo KMS, optionally assigning it to an employee or brand group (`group`).
      * @summary Initiates a 3-legged OAuth flow (returning `authorizeUrl`) or immediately seals and connects a credentialed social channel into Hanzo KMS, optionally assigning it to an employee or brand group (`group`).
      * @param {SocialApiPostChannelConnectRequest} requestParameters Request parameters.
@@ -2886,18 +3028,6 @@ export class SocialApi extends BaseAPI {
     }
 
     /**
-     * Adapts ingestPostiz to a zip handler: it reads the bearer-free path token, decodes the body, and delegates. It runs outside Bridge auth because the token IS the credential — no org, no bearer, nothing to validate upstream.
-     * @summary Adapts ingestPostiz to a zip handler: it reads the bearer-free path token, decodes the body, and delegates.
-     * @param {SocialApiPostSocialIngestPostizByIngesttokenRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof SocialApi
-     */
-    public postSocialIngestPostizByIngesttoken(requestParameters: SocialApiPostSocialIngestPostizByIngesttokenRequest, options?: RawAxiosRequestConfig) {
-        return SocialApiFp(this.configuration).postSocialIngestPostizByIngesttoken(requestParameters.ingestToken, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
      * Stores a post for the org and answers 201 with the stored row.  A post created as scheduled for a time that has already passed is published IMMEDIATELY, and the row returned carries that outcome — this is the one behaviour a reader would otherwise miss. A future-scheduled post is left for the scheduler, and a draft is left alone. Publishing never fails the creation: the post is stored either way, and a publish that could not run leaves the row for the scheduler to retry.
      * @summary Stores a post for the org and answers 201 with the stored row.
      * @param {SocialApiPostSocialPostsRequest} requestParameters Request parameters.
@@ -2934,8 +3064,8 @@ export class SocialApi extends BaseAPI {
     }
 
     /**
-     * Assigns a channel to an employee or brand group (or clears the group when empty), keeping /v1/channel and post.hanzo.ai sidebar groups synchronized.
-     * @summary Assigns a channel to an employee or brand group (or clears the group when empty), keeping /v1/channel and post.hanzo.ai sidebar groups synchronized.
+     * Assigns a channel to an employee or brand group (or clears the group when empty).
+     * @summary Assigns a channel to an employee or brand group (or clears the group when empty).
      * @param {SocialApiPutChannelByIdGroupRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2946,8 +3076,8 @@ export class SocialApi extends BaseAPI {
     }
 
     /**
-     * Replaces one social post\'s content, target channel, schedule, status, and media.
-     * @summary Replaces one social post\'s content, target channel, schedule, status, and media.
+     * Replaces one post\'s content, target channel, schedule, status, and media.
+     * @summary Replaces one post\'s content, target channel, schedule, status, and media.
      * @param {SocialApiPutPostByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

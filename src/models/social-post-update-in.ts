@@ -51,7 +51,7 @@ export interface SocialPostUpdateIn {
      */
     'scheduleAt'?: number;
     /**
-     * Status is the post lifecycle state (draft, scheduled, published, or failed; defaults to draft).
+     * Status is the post lifecycle state (draft or scheduled; defaults to draft).
      * @type {string}
      * @memberof SocialPostUpdateIn
      */

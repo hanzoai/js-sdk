@@ -21,13 +21,13 @@
  */
 export interface AnalyticsStreamStatus {
     /**
-     * ActiveScopes is the number of scopes with an active background refresh ticker.
+     * ActiveScopes is the number of scopes that have published at least one revision onto /v1/zap.
      * @type {number}
      * @memberof AnalyticsStreamStatus
      */
     'activeScopes'?: number;
     /**
-     * ActiveStreams is the total number of currently connected SSE subscribers across all scopes.
+     * ActiveStreams is the count of legacy per-app SSE streams (always 0; live events ride /v1/zap and /v1/ws).
      * @type {number}
      * @memberof AnalyticsStreamStatus
      */

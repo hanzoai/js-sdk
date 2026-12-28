@@ -60,7 +60,7 @@ export interface ResearchHypothesisRecord {
      */
     'project'?: string;
     /**
-     * Proposer is the human or agent principal (did:hanzo:... or IAM user) filing the hypothesis; stamped from the authenticated caller when omitted.
+     * Proposer is the human or agent principal (did:hanzo:... or IAM user) filing the hypothesis: the authenticated caller, stamped when omitted. A write that names anyone else is refused.
      * @type {string}
      * @memberof ResearchHypothesisRecord
      */

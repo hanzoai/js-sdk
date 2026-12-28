@@ -236,13 +236,12 @@ export const EventApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live). It runs a bounded-timeout query against the analytics Datastore to verify connectivity and inspect the newest stored fact timestamp, returning 200 when ready and 503 when storage is unreachable. It reads no tenant-specific rows and requires no principal.
-         * @summary Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live).
-         * @param {string} [mode] Mode selects the probe semantics: \&quot;live\&quot; reports process liveness without querying storage (always 200); empty or \&quot;ready\&quot; verifies Datastore connectivity and data freshness (503 when storage is unreachable).
+         * Reports that the unified insights surface is serving. It reads no tenant data and consults no dependency, so it answers 200 unconditionally and needs no principal — liveness must be probe-able. The warehouse-connectivity probe is a different question and lives at GET /v1/event/health.
+         * @summary Reports that the unified insights surface is serving.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getEventInsightsHealth: async (mode?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getEventInsightsHealth: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/event/insights/health`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -258,83 +257,6 @@ export const EventApiAxiosParamCreator = function (configuration?: Configuration
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            if (mode !== undefined) {
-                localVarQueryParameter['mode'] = mode;
-            }
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Reports pure process liveness for the unified insights surface. It reads no tenant data and touches no dependency, so it answers 200 unconditionally without a principal.
-         * @summary Reports pure process liveness for the unified insights surface.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getEventInsightsLivez: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/v1/event/insights/livez`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live). It runs a bounded-timeout query against the analytics Datastore to verify connectivity and inspect the newest stored fact timestamp, returning 200 when ready and 503 when storage is unreachable. It reads no tenant-specific rows and requires no principal.
-         * @summary Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live).
-         * @param {string} [mode] Mode selects the probe semantics: \&quot;live\&quot; reports process liveness without querying storage (always 200); empty or \&quot;ready\&quot; verifies Datastore connectivity and data freshness (503 when storage is unreachable).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getEventInsightsReadyz: async (mode?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/v1/event/insights/readyz`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            if (mode !== undefined) {
-                localVarQueryParameter['mode'] = mode;
-            }
 
 
     
@@ -816,41 +738,15 @@ export const EventApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live). It runs a bounded-timeout query against the analytics Datastore to verify connectivity and inspect the newest stored fact timestamp, returning 200 when ready and 503 when storage is unreachable. It reads no tenant-specific rows and requires no principal.
-         * @summary Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live).
-         * @param {string} [mode] Mode selects the probe semantics: \&quot;live\&quot; reports process liveness without querying storage (always 200); empty or \&quot;ready\&quot; verifies Datastore connectivity and data freshness (503 when storage is unreachable).
+         * Reports that the unified insights surface is serving. It reads no tenant data and consults no dependency, so it answers 200 unconditionally and needs no principal — liveness must be probe-able. The warehouse-connectivity probe is a different question and lives at GET /v1/event/health.
+         * @summary Reports that the unified insights surface is serving.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getEventInsightsHealth(mode?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EventInsightsStatus>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getEventInsightsHealth(mode, options);
+        async getEventInsightsHealth(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EventInsightsStatus>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEventInsightsHealth(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['EventApi.getEventInsightsHealth']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Reports pure process liveness for the unified insights surface. It reads no tenant data and touches no dependency, so it answers 200 unconditionally without a principal.
-         * @summary Reports pure process liveness for the unified insights surface.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getEventInsightsLivez(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EventInsightsStatus>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getEventInsightsLivez(options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['EventApi.getEventInsightsLivez']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live). It runs a bounded-timeout query against the analytics Datastore to verify connectivity and inspect the newest stored fact timestamp, returning 200 when ready and 503 when storage is unreachable. It reads no tenant-specific rows and requires no principal.
-         * @summary Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live).
-         * @param {string} [mode] Mode selects the probe semantics: \&quot;live\&quot; reports process liveness without querying storage (always 200); empty or \&quot;ready\&quot; verifies Datastore connectivity and data freshness (503 when storage is unreachable).
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getEventInsightsReadyz(mode?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EventInsightsStatus>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getEventInsightsReadyz(mode, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['EventApi.getEventInsightsReadyz']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1030,33 +926,13 @@ export const EventApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.getEventInsightsEvents(requestParameters.limit, requestParameters.impersonated, options).then((request) => request(axios, basePath));
         },
         /**
-         * Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live). It runs a bounded-timeout query against the analytics Datastore to verify connectivity and inspect the newest stored fact timestamp, returning 200 when ready and 503 when storage is unreachable. It reads no tenant-specific rows and requires no principal.
-         * @summary Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live).
-         * @param {EventApiGetEventInsightsHealthRequest} requestParameters Request parameters.
+         * Reports that the unified insights surface is serving. It reads no tenant data and consults no dependency, so it answers 200 unconditionally and needs no principal — liveness must be probe-able. The warehouse-connectivity probe is a different question and lives at GET /v1/event/health.
+         * @summary Reports that the unified insights surface is serving.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getEventInsightsHealth(requestParameters: EventApiGetEventInsightsHealthRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<EventInsightsStatus> {
-            return localVarFp.getEventInsightsHealth(requestParameters.mode, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Reports pure process liveness for the unified insights surface. It reads no tenant data and touches no dependency, so it answers 200 unconditionally without a principal.
-         * @summary Reports pure process liveness for the unified insights surface.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getEventInsightsLivez(options?: RawAxiosRequestConfig): AxiosPromise<EventInsightsStatus> {
-            return localVarFp.getEventInsightsLivez(options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live). It runs a bounded-timeout query against the analytics Datastore to verify connectivity and inspect the newest stored fact timestamp, returning 200 when ready and 503 when storage is unreachable. It reads no tenant-specific rows and requires no principal.
-         * @summary Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live).
-         * @param {EventApiGetEventInsightsReadyzRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getEventInsightsReadyz(requestParameters: EventApiGetEventInsightsReadyzRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<EventInsightsStatus> {
-            return localVarFp.getEventInsightsReadyz(requestParameters.mode, options).then((request) => request(axios, basePath));
+        getEventInsightsHealth(options?: RawAxiosRequestConfig): AxiosPromise<EventInsightsStatus> {
+            return localVarFp.getEventInsightsHealth(options).then((request) => request(axios, basePath));
         },
         /**
          * Returns the caller org\'s analytics KPIs for one time window. Three lenses over one warehouse: llm is the live per-org LLM usage ledger (requests, tokens, spend, models, providers, errors) and is always real; web (pageviews, visitors, sessions) and commerce (orders, revenue, AOV) read the product-event table and report available=false rather than fabricating zeros when it holds nothing yet.  The web and commerce lenses count the tenant\'s own traffic: what a platform operator did while acting as someone else is left out unless impersonated asks for it (include, or only). The LLM lens reads the usage ledger, which carries no such mark, and counts every call.  The org is the validated principal\'s — never a parameter — so a caller can only ever read its own tenant. 401 without a validated bearer, 400 on an unknown range or impersonated value, 503 when the warehouse is unreachable.
@@ -1225,34 +1101,6 @@ export interface EventApiGetEventInsightsEventsRequest {
      * @memberof EventApiGetEventInsightsEvents
      */
     readonly impersonated?: string
-}
-
-/**
- * Request parameters for getEventInsightsHealth operation in EventApi.
- * @export
- * @interface EventApiGetEventInsightsHealthRequest
- */
-export interface EventApiGetEventInsightsHealthRequest {
-    /**
-     * Mode selects the probe semantics: \&quot;live\&quot; reports process liveness without querying storage (always 200); empty or \&quot;ready\&quot; verifies Datastore connectivity and data freshness (503 when storage is unreachable).
-     * @type {string}
-     * @memberof EventApiGetEventInsightsHealth
-     */
-    readonly mode?: string
-}
-
-/**
- * Request parameters for getEventInsightsReadyz operation in EventApi.
- * @export
- * @interface EventApiGetEventInsightsReadyzRequest
- */
-export interface EventApiGetEventInsightsReadyzRequest {
-    /**
-     * Mode selects the probe semantics: \&quot;live\&quot; reports process liveness without querying storage (always 200); empty or \&quot;ready\&quot; verifies Datastore connectivity and data freshness (503 when storage is unreachable).
-     * @type {string}
-     * @memberof EventApiGetEventInsightsReadyz
-     */
-    readonly mode?: string
 }
 
 /**
@@ -1499,38 +1347,14 @@ export class EventApi extends BaseAPI {
     }
 
     /**
-     * Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live). It runs a bounded-timeout query against the analytics Datastore to verify connectivity and inspect the newest stored fact timestamp, returning 200 when ready and 503 when storage is unreachable. It reads no tenant-specific rows and requires no principal.
-     * @summary Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live).
-     * @param {EventApiGetEventInsightsHealthRequest} requestParameters Request parameters.
+     * Reports that the unified insights surface is serving. It reads no tenant data and consults no dependency, so it answers 200 unconditionally and needs no principal — liveness must be probe-able. The warehouse-connectivity probe is a different question and lives at GET /v1/event/health.
+     * @summary Reports that the unified insights surface is serving.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof EventApi
      */
-    public getEventInsightsHealth(requestParameters: EventApiGetEventInsightsHealthRequest = {}, options?: RawAxiosRequestConfig) {
-        return EventApiFp(this.configuration).getEventInsightsHealth(requestParameters.mode, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Reports pure process liveness for the unified insights surface. It reads no tenant data and touches no dependency, so it answers 200 unconditionally without a principal.
-     * @summary Reports pure process liveness for the unified insights surface.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof EventApi
-     */
-    public getEventInsightsLivez(options?: RawAxiosRequestConfig) {
-        return EventApiFp(this.configuration).getEventInsightsLivez(options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live). It runs a bounded-timeout query against the analytics Datastore to verify connectivity and inspect the newest stored fact timestamp, returning 200 when ready and 503 when storage is unreachable. It reads no tenant-specific rows and requires no principal.
-     * @summary Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live).
-     * @param {EventApiGetEventInsightsReadyzRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof EventApi
-     */
-    public getEventInsightsReadyz(requestParameters: EventApiGetEventInsightsReadyzRequest = {}, options?: RawAxiosRequestConfig) {
-        return EventApiFp(this.configuration).getEventInsightsReadyz(requestParameters.mode, options).then((request) => request(this.axios, this.basePath));
+    public getEventInsightsHealth(options?: RawAxiosRequestConfig) {
+        return EventApiFp(this.configuration).getEventInsightsHealth(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

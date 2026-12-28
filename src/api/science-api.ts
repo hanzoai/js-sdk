@@ -24,13 +24,69 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { ProblemDetails } from '../models';
 // @ts-ignore
+import type { ScienceActivityView } from '../models';
+// @ts-ignore
+import type { ScienceAgentDeleteOut } from '../models';
+// @ts-ignore
+import type { ScienceAgentHeartbeatIn } from '../models';
+// @ts-ignore
+import type { ScienceAgentHeartbeatOut } from '../models';
+// @ts-ignore
+import type { ScienceAnalysis } from '../models';
+// @ts-ignore
+import type { ScienceAnalyzeQuery } from '../models';
+// @ts-ignore
+import type { ScienceAssignment } from '../models';
+// @ts-ignore
+import type { ScienceBenchmarkBoardOut } from '../models';
+// @ts-ignore
+import type { ScienceBenchmarkCardOut } from '../models';
+// @ts-ignore
+import type { ScienceBenchmarkCatalog } from '../models';
+// @ts-ignore
+import type { ScienceBenchmarkChallengeIn } from '../models';
+// @ts-ignore
+import type { ScienceBenchmarkChallengeOut } from '../models';
+// @ts-ignore
+import type { ScienceBenchmarkRun } from '../models';
+// @ts-ignore
 import type { ScienceBenchmarkSpecList } from '../models';
+// @ts-ignore
+import type { ScienceBenchmarkSubmitIn } from '../models';
+// @ts-ignore
+import type { ScienceBenchmarkSubmitOut } from '../models';
+// @ts-ignore
+import type { ScienceBenchmarkSummaryOut } from '../models';
+// @ts-ignore
+import type { ScienceBetaBoard } from '../models';
+// @ts-ignore
+import type { ScienceBoard } from '../models';
+// @ts-ignore
+import type { ScienceBountyBoard } from '../models';
+// @ts-ignore
+import type { ScienceCancelRunIn } from '../models';
+// @ts-ignore
+import type { ScienceCancelRunOut } from '../models';
 // @ts-ignore
 import type { ScienceCanonicalBenchmarkSpec } from '../models';
 // @ts-ignore
 import type { ScienceCanonicalProtocolSpec } from '../models';
 // @ts-ignore
+import type { ScienceChainOut } from '../models';
+// @ts-ignore
+import type { ScienceClaimLeaseIn } from '../models';
+// @ts-ignore
+import type { ScienceClaimsOut } from '../models';
+// @ts-ignore
+import type { ScienceCommonsArtifact } from '../models';
+// @ts-ignore
+import type { ScienceCommonsOut } from '../models';
+// @ts-ignore
 import type { ScienceCompareOut } from '../models';
+// @ts-ignore
+import type { ScienceConfirmWeightAuditIn } from '../models';
+// @ts-ignore
+import type { ScienceCreateBody } from '../models';
 // @ts-ignore
 import type { ScienceCreateHypothesisIn } from '../models';
 // @ts-ignore
@@ -38,13 +94,71 @@ import type { ScienceCreateRunIn } from '../models';
 // @ts-ignore
 import type { ScienceCreateRunOut } from '../models';
 // @ts-ignore
+import type { ScienceDatasetList } from '../models';
+// @ts-ignore
+import type { ScienceDatasetReq } from '../models';
+// @ts-ignore
+import type { ScienceDatasetView } from '../models';
+// @ts-ignore
+import type { ScienceDatasetsOut } from '../models';
+// @ts-ignore
+import type { ScienceDecideBody } from '../models';
+// @ts-ignore
+import type { ScienceEvaluatorList } from '../models';
+// @ts-ignore
+import type { ScienceEvaluatorReq } from '../models';
+// @ts-ignore
+import type { ScienceEvaluatorView } from '../models';
+// @ts-ignore
+import type { ScienceExperimentList } from '../models';
+// @ts-ignore
+import type { ScienceFamiliesOut } from '../models';
+// @ts-ignore
+import type { ScienceFamilyDetailOut } from '../models';
+// @ts-ignore
+import type { ScienceFederatedOut } from '../models';
+// @ts-ignore
+import type { ScienceFleetOut } from '../models';
+// @ts-ignore
+import type { ScienceGalaxyView } from '../models';
+// @ts-ignore
+import type { ScienceGenerationDetailOut } from '../models';
+// @ts-ignore
+import type { ScienceHealth } from '../models';
+// @ts-ignore
 import type { ScienceHealthOut } from '../models';
+// @ts-ignore
+import type { ScienceHistoryOut } from '../models';
 // @ts-ignore
 import type { ScienceHypothesesOut } from '../models';
 // @ts-ignore
 import type { ScienceHypothesisOut } from '../models';
 // @ts-ignore
+import type { ScienceItemList } from '../models';
+// @ts-ignore
+import type { ScienceItemReq } from '../models';
+// @ts-ignore
+import type { ScienceItemView } from '../models';
+// @ts-ignore
+import type { ScienceLeaderboard } from '../models';
+// @ts-ignore
+import type { ScienceLeaderboardView } from '../models';
+// @ts-ignore
+import type { ScienceLeaseOut } from '../models';
+// @ts-ignore
+import type { ScienceMachinesOut } from '../models';
+// @ts-ignore
 import type { ScienceManifestOut } from '../models';
+// @ts-ignore
+import type { ScienceMeasurements } from '../models';
+// @ts-ignore
+import type { ScienceMemoryBank } from '../models';
+// @ts-ignore
+import type { ScienceMemoryBanksOut } from '../models';
+// @ts-ignore
+import type { ScienceModelDetailOut } from '../models';
+// @ts-ignore
+import type { ScienceModelsOut } from '../models';
 // @ts-ignore
 import type { ScienceOperation } from '../models';
 // @ts-ignore
@@ -52,7 +166,27 @@ import type { ScienceOperationIn } from '../models';
 // @ts-ignore
 import type { ScienceOperationList } from '../models';
 // @ts-ignore
-import type { ScienceProgram } from '../models';
+import type { ScienceOptinView } from '../models';
+// @ts-ignore
+import type { ScienceOrgOptinReq } from '../models';
+// @ts-ignore
+import type { ScienceOrgOptinView } from '../models';
+// @ts-ignore
+import type { ScienceOverviewOut } from '../models';
+// @ts-ignore
+import type { SciencePairing } from '../models';
+// @ts-ignore
+import type { SciencePayoutsOut } from '../models';
+// @ts-ignore
+import type { SciencePostUpdateIn } from '../models';
+// @ts-ignore
+import type { SciencePostUpdateOut } from '../models';
+// @ts-ignore
+import type { SciencePreset } from '../models';
+// @ts-ignore
+import type { SciencePresetList } from '../models';
+// @ts-ignore
+import type { SciencePresetStored } from '../models';
 // @ts-ignore
 import type { ScienceProgramIn } from '../models';
 // @ts-ignore
@@ -66,15 +200,55 @@ import type { SciencePublishIn } from '../models';
 // @ts-ignore
 import type { SciencePublishOut } from '../models';
 // @ts-ignore
+import type { SciencePulseView } from '../models';
+// @ts-ignore
+import type { SciencePutClaimsIn } from '../models';
+// @ts-ignore
+import type { SciencePutClaimsOut } from '../models';
+// @ts-ignore
+import type { ScienceReleaseIndexOut } from '../models';
+// @ts-ignore
+import type { ScienceReleaseLeaseIn } from '../models';
+// @ts-ignore
+import type { ScienceRenewLeaseIn } from '../models';
+// @ts-ignore
+import type { ScienceResearchAllocationUpdate } from '../models';
+// @ts-ignore
+import type { ScienceResearchAllocationView } from '../models';
+// @ts-ignore
 import type { ScienceReviewIn } from '../models';
 // @ts-ignore
 import type { ScienceReviewOut } from '../models';
 // @ts-ignore
 import type { ScienceRunLineage } from '../models';
 // @ts-ignore
+import type { ScienceRunRequest } from '../models';
+// @ts-ignore
+import type { ScienceRunSummary } from '../models';
+// @ts-ignore
+import type { ScienceRuns } from '../models';
+// @ts-ignore
 import type { ScienceRunsOut } from '../models';
 // @ts-ignore
+import type { ScienceScienceHealthOut } from '../models';
+// @ts-ignore
+import type { ScienceScienceProgram } from '../models';
+// @ts-ignore
 import type { ScienceScientificCreditsOut } from '../models';
+// @ts-ignore
+import type { ScienceScoreConfigList } from '../models';
+// @ts-ignore
+import type { ScienceScoreConfigReq } from '../models';
+// @ts-ignore
+import type { ScienceScoreConfigView } from '../models';
+// @ts-ignore
+import type { ScienceScoreList } from '../models';
+// @ts-ignore
+import type { ScienceScoreReq } from '../models';
+// @ts-ignore
+import type { ScienceScoreView } from '../models';
+// @ts-ignore
+import type { ScienceStandingView } from '../models';
 // @ts-ignore
 import type { ScienceStudy } from '../models';
 // @ts-ignore
@@ -84,13 +258,1616 @@ import type { ScienceStudyList } from '../models';
 // @ts-ignore
 import type { ScienceStudyReconciliation } from '../models';
 // @ts-ignore
+import type { ScienceSuite } from '../models';
+// @ts-ignore
 import type { ScienceTopology } from '../models';
+// @ts-ignore
+import type { ScienceTraceList } from '../models';
+// @ts-ignore
+import type { ScienceTrial } from '../models';
+// @ts-ignore
+import type { ScienceUpdateGenerationIn } from '../models';
+// @ts-ignore
+import type { ScienceUpdatesOut } from '../models';
+// @ts-ignore
+import type { ScienceUpsertWeightAuditIn } from '../models';
+// @ts-ignore
+import type { ScienceUserOptinReq } from '../models';
+// @ts-ignore
+import type { ScienceUserOptinView } from '../models';
+// @ts-ignore
+import type { ScienceWeightAuditOut } from '../models';
+// @ts-ignore
+import type { ScienceZooAncestorsOut } from '../models';
+// @ts-ignore
+import type { ScienceZooDescendantsOut } from '../models';
+// @ts-ignore
+import type { ScienceZooGateUpdateIn } from '../models';
+// @ts-ignore
+import type { ScienceZooGenerationDetailOut } from '../models';
+// @ts-ignore
+import type { ScienceZooGenerationsOut } from '../models';
+// @ts-ignore
+import type { ScienceZooHomeOut } from '../models';
+// @ts-ignore
+import type { ScienceZooPublishUpdateIn } from '../models';
+// @ts-ignore
+import type { ScienceZooRunsOut } from '../models';
+// @ts-ignore
+import type { ScienceZooSpecimenOut } from '../models';
+// @ts-ignore
+import type { ScienceZooStatusUpdateIn } from '../models';
+// @ts-ignore
+import type { ScienceZooUpdateEntry } from '../models';
+// @ts-ignore
+import type { ScienceZooUpdatePostIn } from '../models';
 /**
  * ScienceApi - axios parameter creator
  * @export
  */
 export const ScienceApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * Removes the named dataset of the caller\'s org AND all of its examples, in one transaction.  This is not a detach: the examples are gone with the set, so a dataset cannot be resurrected by re-creating the name. A name this org does not have is 404 — never a silent success — and a name belonging to another tenant is the same 404, because the delete is predicated on the validated org. Requires a validated principal; 401 without one. Runs and scores already recorded against the dataset are telemetry events and are NOT deleted with it.
+         * @summary Removes the named dataset of the caller\'s org AND all of its examples, in one transaction.
+         * @param {string} name Name is the dataset the URL names.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteEvalDatasetsByName: async (name: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('deleteEvalDatasetsByName', 'name', name)
+            const localVarPath = `/v1/eval/datasets/{name}`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Cleanly deregisters an autonomous agent session and broadcasts an internal-only agent_heartbeat completion frame.
+         * @summary Cleanly deregisters an autonomous agent session and broadcasts an internal-only agent_heartbeat completion frame.
+         * @param {string} agentId 
+         * @param {string} [org] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteZooAgentsByAgentId: async (agentId: string, org?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'agentId' is not null or undefined
+            assertParamExists('deleteZooAgentsByAgentId', 'agentId', agentId)
+            const localVarPath = `/v1/zoo/agents/{agent_id}`
+                .replace(`{${"agent_id"}}`, encodeURIComponent(String(agentId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Immediately removes a published claim by ID from a model\'s editorial publication state, persists the retraction, and broadcasts publication_updated via /v1/zap and /v1/ws.
+         * @summary Immediately removes a published claim by ID from a model\'s editorial publication state, persists the retraction, and broadcasts publication_updated via /v1/zap and /v1/ws.
+         * @param {string} id 
+         * @param {string} claimId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteZooModelsByIdPublishByClaimId: async (id: string, claimId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteZooModelsByIdPublishByClaimId', 'id', id)
+            // verify required parameter 'claimId' is not null or undefined
+            assertParamExists('deleteZooModelsByIdPublishByClaimId', 'claimId', claimId)
+            const localVarPath = `/v1/zoo/models/{id}/publish/{claim_id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)))
+                .replace(`{${"claim_id"}}`, encodeURIComponent(String(claimId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Is the canonical benchmarks this arena reads — the id, title, axis, item count, upstream source and direction of each, with native marking the ones the standardized harness runs today. The first 14 are the public set every major provider reports; the next 4 are the tests coding agents are judged on — DeepSWE, Terminal-Bench 4.0, SWE-Atlas QnA and SWE-Bench Pro v2 — published as claims; the rest are the Decision Suite, scored by Kai\'s own harness and published as claims citing the research run each number came from.  direction is \"higher\" or \"lower\": which way a score improves, and so which way the leaderboard orders its rows. Every score is a percentage; a latency is a fact about serving and lives in the research plane\'s runs, not here.  These ids are the vocabulary the rest of the surface takes: a run and a claim name them, and the leaderboard and compare read them from ?benchmark=. The catalog is deployment-wide and identical for every caller — there is no tenant in it.
+         * @summary Is the canonical benchmarks this arena reads — the id, title, axis, item count, upstream source and direction of each, with native marking the ones the standardized harness runs today.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getBenchmarkCatalog: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/benchmark/catalog`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists the effective claims the caller may read, each labelled with the org that made it and the user who recorded it.  Anyone reads the public claims. A signed-in caller also reads its own org\'s private ones. No caller reads another org\'s private claims — a SuperAdmin acting in that org included, since acting in an org is not membership of it. Rows under org \"admin\" are the platform\'s own curated readings: the compiled seed and any correction a SuperAdmin wrote.  Effective values only. The history of a key lives in the append-only file and is not what this op is for; a list that returned every superseded row would make the common question the hard one.
+         * @summary Lists the effective claims the caller may read, each labelled with the org that made it and the user who recorded it.
+         * @param {string} [benchmark] Benchmark filters to one benchmark id. Empty returns every benchmark.
+         * @param {string} [model] Model filters to one model. Empty returns every model.
+         * @param {string} [provider] Provider filters to one lab or leaderboard — the way to read what a single source claims across every model it covers.
+         * @param {string} [source] Source filters to one citation, which is the finest grain there is: a source is what makes two claims about one model independent rather than a restatement of each other.
+         * @param {string} [protocol] Protocol filters by HOW a claim was scored, so provider cards can be read apart from third parties running their own harness.
+         * @param {string} [org] Org filters to the claims one org made; \&quot;admin\&quot; reads the platform\&#39;s own. It narrows what the caller may already read and never widens it.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getBenchmarkClaims: async (benchmark?: string, model?: string, provider?: string, source?: string, protocol?: string, org?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/benchmark/claims`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (benchmark !== undefined) {
+                localVarQueryParameter['Benchmark'] = benchmark;
+            }
+
+            if (model !== undefined) {
+                localVarQueryParameter['Model'] = model;
+            }
+
+            if (provider !== undefined) {
+                localVarQueryParameter['Provider'] = provider;
+            }
+
+            if (source !== undefined) {
+                localVarQueryParameter['Source'] = source;
+            }
+
+            if (protocol !== undefined) {
+                localVarQueryParameter['Protocol'] = protocol;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['Org'] = org;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Is the ONLY valid arm-vs-arm test: it pairs the two models on the items BOTH completed, and answers rescue and damage counts with an exact-McNemar p.  Pairing is what prevents the subset artifact — comparing one model\'s easy subset against another\'s full run — so n_common, not either arm\'s own coverage, is the number to read this by.  Both a and b are required. The benchmark defaults to gpqa_diamond.
+         * @summary Is the ONLY valid arm-vs-arm test: it pairs the two models on the items BOTH completed, and answers rescue and damage counts with an exact-McNemar p.
+         * @param {string} a A is the first model id. It is required.
+         * @param {string} b B is the second model id. It is required.
+         * @param {string} [benchmark] Benchmark is the catalog id to compare on, defaulting to gpqa_diamond.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getBenchmarkCompare: async (a: string, b: string, benchmark?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'a' is not null or undefined
+            assertParamExists('getBenchmarkCompare', 'a', a)
+            // verify required parameter 'b' is not null or undefined
+            assertParamExists('getBenchmarkCompare', 'b', b)
+            const localVarPath = `/v1/benchmark/compare`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (benchmark !== undefined) {
+                localVarQueryParameter['benchmark'] = benchmark;
+            }
+
+            if (a !== undefined) {
+                localVarQueryParameter['a'] = a;
+            }
+
+            if (b !== undefined) {
+                localVarQueryParameter['b'] = b;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns each model\'s measured score per run over time, oldest first, with the change between runs.  This is the counterweight to a leaderboard: the board shows the latest run because that is what \"how good is it\" means, and a single latest number cannot distinguish a model that has always been strong from one that just improved, or from one that regressed after a provider changed something. Both matter for routing, and only one of them is visible on a board.  Runs with no id — attempts recorded before runs existed — group under the empty run, which is honestly what they are: one undated measurement.
+         * @summary Returns each model\'s measured score per run over time, oldest first, with the change between runs.
+         * @param {string} [benchmark] Benchmark is the catalog id to read, defaulting to gpqa_diamond.
+         * @param {string} [model] Model filters to one model. Empty returns every model measured.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getBenchmarkHistory: async (benchmark?: string, model?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/benchmark/history`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (benchmark !== undefined) {
+                localVarQueryParameter['Benchmark'] = benchmark;
+            }
+
+            if (model !== undefined) {
+                localVarQueryParameter['Model'] = model;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Answers one row per model for the benchmark named — what our own harness measured, beside what the vendor claims, and the gap between them.  The gap is the point of the arena; provider-reported claims have run materially hot against one standardized harness.  The two planes are NEVER blended, and that is the rule to read the rows by: a model we have measured but no vendor has claimed for shows published null, a model with only a claim shows measured null, and gap exists only where both do.  Published, Claims, Spread and Mean read the platform\'s own public claims (org \"admin\") and nothing else, whoever asks. Other orgs\' claims are at /v1/benchmark/claims, labelled, and reach this board only when a SuperAdmin publishes them: writing under org admin, or promoting an org\'s public claims with POST /v1/benchmark/claims/promote, which keeps the org they came from in the row\'s from.  Rows are best first. A benchmark whose score improves downward — a false-alarm rate, a share of answers that moved — is ordered lowest first, and the answer says which with direction.  n is coverage and is not decoration: two measured numbers taken over different item counts are not comparable, so read the row\'s n before reading its accuracy.
+         * @summary Answers one row per model for the benchmark named — what our own harness measured, beside what the vendor claims, and the gap between them.
+         * @param {string} [benchmark] Benchmark is the catalog id to read, defaulting to gpqa_diamond.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getBenchmarkLeaderboard: async (benchmark?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/benchmark/leaderboard`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (benchmark !== undefined) {
+                localVarQueryParameter['benchmark'] = benchmark;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Are the router blends available to compose from — a named set of model arms, the rank they escalate through and the panel width that bounds fan-out — each named for the model layer as enso-<name>.  The first row is the reference blend: a worked example written in models we name, published as an example of the FORM. It is deliberately not the composition of a Hanzo-served tier — the tier name exists to abstract that — so fork it and swap arms by what the leaderboard measures on your own tasks rather than reading it as a disclosure.  The rows after it are the caller\'s org\'s stored blends, by name, the latest version of each. Anyone reads the reference; only a member of the org reads the org\'s own, and a SuperAdmin acting in an org it does not belong to reads what a stranger reads.
+         * @summary Are the router blends available to compose from — a named set of model arms, the rank they escalate through and the panel width that bounds fan-out — each named for the model layer as enso-<name>.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getBenchmarkPresets: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/benchmark/presets`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Is the datasets your org has, each with its name, description, metadata and timestamps.  It is the only way to enumerate what an org holds. Requires a validated principal; 401 without one. Every row is filtered on the validated org, so there is no parameter that reaches another tenant\'s datasets. The item count is NOT populated here — read one dataset to get it.
+         * @summary Is the datasets your org has, each with its name, description, metadata and timestamps.
+         * @param {number} [limit] Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEvalDatasets: async (limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/eval/datasets`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one dataset of the caller\'s org by name, together with its live item count — the one read that answers how big the set actually is.  A name this org does not have is 404, which is also what another tenant\'s dataset looks like from here. Requires a validated principal; 401 without one.
+         * @summary Returns one dataset of the caller\'s org by name, together with its live item count — the one read that answers how big the set actually is.
+         * @param {string} name Name is the dataset the URL names.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEvalDatasetsByName: async (name: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('getEvalDatasetsByName', 'name', name)
+            const localVarPath = `/v1/eval/datasets/{name}`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Is the examples in one of your datasets — the set is named in the path, because this collection only exists inside one.  Archived examples are included, so the caller sees the whole set rather than only what a run would use. Requires a validated principal; 401 without one, and the read is filtered on the validated org, so naming another tenant\'s dataset returns nothing rather than its contents.
+         * @summary Is the examples in one of your datasets — the set is named in the path, because this collection only exists inside one.
+         * @param {string} name Dataset is the set to read, from the path — this collection only exists inside one.
+         * @param {number} [limit] Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEvalDatasetsByNameItems: async (name: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('getEvalDatasetsByNameItems', 'name', name)
+            const localVarPath = `/v1/eval/datasets/{name}/items`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Is the judges your org has defined, each with its judge model, criteria and the score name it writes under.  Requires a validated principal; 401 without one, and the listing is filtered on the validated org.
+         * @summary Is the judges your org has defined, each with its judge model, criteria and the score name it writes under.
+         * @param {number} [limit] Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEvalEvaluators: async (limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/eval/evaluators`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Is your org\'s AI overview board over a window: totals (generations, prompt and completion tokens, cost in cents, errors, success rate, distinct models and users), a gap-filled time series, a per-model breakdown with the long tail folded into \"other\", and latency percentiles read from the GenAI spans.  The window the answer was actually computed over is echoed back, so a client never has to infer it. A platform admin sees the board across ALL orgs; everyone else sees their own.  The board is HONEST-EMPTY where it cannot be computed: with no datastore wired, or under a named project scope the usage ledger does not yet carry, it answers a valid board with zero totals and a flat series rather than a fabricated number or a 500. Requires a validated principal; 401 without one.
+         * @summary Is your org\'s AI overview board over a window: totals (generations, prompt and completion tokens, cost in cents, errors, success rate, distinct models and users), a gap-filled time series, a per-model breakdown with the long tail folded into \"other\", and latency percentiles read from the GenAI spans.
+         * @param {string} [range] Range is 24h (the default), 7d or 30d. Anything else normalises to 24h rather than failing, so the board always has a valid window.
+         * @param {string} [interval] Interval overrides the bucket the series is grouped into: \&quot;hour\&quot; or \&quot;day\&quot;. Any other value leaves the range\&#39;s own default in place.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEvalMetrics: async (range?: string, interval?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/eval/metrics`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (range !== undefined) {
+                localVarQueryParameter['range'] = range;
+            }
+
+            if (interval !== undefined) {
+                localVarQueryParameter['interval'] = interval;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Is the score shapes your org has declared — each name\'s data type, its numeric bounds and its allowed categories.  Requires a validated principal; 401 without one, and the listing is filtered on the validated org.
+         * @summary Is the score shapes your org has declared — each name\'s data type, its numeric bounds and its allowed categories.
+         * @param {number} [limit] Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEvalRubrics: async (limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/eval/rubrics`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Is your past runs and how they scored — the dataset and model, the judge model, how many examples were attempted and how many scored, the average score, and when it happened.  Requires a validated principal; 401 without one, and rows are filtered on the validated org. These records come from the metastore rather than the datastore, so they are readable on a deployment with no telemetry wired — but a run\'s traces and scores are not.
+         * @summary Is your past runs and how they scored — the dataset and model, the judge model, how many examples were attempted and how many scored, the average score, and when it happened.
+         * @param {string} [datasetName] Dataset narrows to the runs against one dataset.
+         * @param {number} [limit] Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEvalRuns: async (datasetName?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/eval/runs`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (datasetName !== undefined) {
+                localVarQueryParameter['datasetName'] = datasetName;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Answers a benchmark run of the caller\'s org: its status, and once graded each arm\'s counts, share and Wilson interval, the pair\'s exact McNemar p, and the ledger ids and receipts. It never carries an item, a prompt, a gold answer or a completion; the items are sealed. Any run that is not the caller org\'s is 404, which is what another tenant\'s run looks like from here.
+         * @summary Answers a benchmark run of the caller\'s org: its status, and once graded each arm\'s counts, share and Wilson interval, the pair\'s exact McNemar p, and the ledger ids and receipts.
+         * @param {string} id ID is the run\&#39;s eval id, from the URL.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEvalRunsById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getEvalRunsById', 'id', id)
+            const localVarPath = `/v1/eval/runs/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Is the score events your org has recorded, narrowed by any of name, runName and traceId.  The org is bound as an authoritative predicate on the query, never taken from a header, so a filter can narrow the caller\'s own scores but can never widen past them. Requires a validated principal; 401 without one. Scores live in the datastore, so a deployment with none wired answers 503 rather than an empty page that would read as \"no scores\".
+         * @summary Is the score events your org has recorded, narrowed by any of name, runName and traceId.
+         * @param {string} [name] Name narrows to one score name.
+         * @param {string} [runName] RunName narrows to the scores of one run.
+         * @param {string} [traceId] TraceID narrows to the scores on one model call.
+         * @param {string} [runId] RunID narrows to scores linked to one shared execution run id.
+         * @param {string} [studyId] StudyID narrows to scores linked to one study id.
+         * @param {string} [benchmarkId] BenchmarkID narrows to scores linked to one benchmark id.
+         * @param {string} [candidateId] CandidateID narrows to scores linked to one evolution candidate id.
+         * @param {number} [limit] Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEvalScores: async (name?: string, runName?: string, traceId?: string, runId?: string, studyId?: string, benchmarkId?: string, candidateId?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/eval/scores`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (name !== undefined) {
+                localVarQueryParameter['name'] = name;
+            }
+
+            if (runName !== undefined) {
+                localVarQueryParameter['runName'] = runName;
+            }
+
+            if (traceId !== undefined) {
+                localVarQueryParameter['traceId'] = traceId;
+            }
+
+            if (runId !== undefined) {
+                localVarQueryParameter['runId'] = runId;
+            }
+
+            if (studyId !== undefined) {
+                localVarQueryParameter['studyId'] = studyId;
+            }
+
+            if (benchmarkId !== undefined) {
+                localVarQueryParameter['benchmarkId'] = benchmarkId;
+            }
+
+            if (candidateId !== undefined) {
+                localVarQueryParameter['candidateId'] = candidateId;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Is the traces behind your evaluations — one per model call an evaluation made, carrying its input, output, model and timing — narrowed by any of sessionId, runName and datasetName.  Scoped by org AND by project: the project is the caller\'s server-minted scope, not a parameter, so it cannot be widened by asking. Requires a validated principal; 401 without one. Traces live in the datastore, so a deployment with none wired answers 503 rather than an empty page.
+         * @summary Is the traces behind your evaluations — one per model call an evaluation made, carrying its input, output, model and timing — narrowed by any of sessionId, runName and datasetName.
+         * @param {string} [sessionId] SessionID narrows to one session, which for an evaluation is one run.
+         * @param {string} [runName] RunName narrows to the calls one run made.
+         * @param {string} [datasetName] Dataset narrows to the calls made against one dataset.
+         * @param {string} [runId] RunID narrows to traces linked to one shared execution run id.
+         * @param {string} [studyId] StudyID narrows to traces linked to one study id.
+         * @param {string} [benchmarkId] BenchmarkID narrows to traces linked to one benchmark id.
+         * @param {string} [candidateId] CandidateID narrows to traces linked to one evolution candidate id.
+         * @param {number} [limit] Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEvalTraces: async (sessionId?: string, runName?: string, datasetName?: string, runId?: string, studyId?: string, benchmarkId?: string, candidateId?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/eval/traces`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (sessionId !== undefined) {
+                localVarQueryParameter['sessionId'] = sessionId;
+            }
+
+            if (runName !== undefined) {
+                localVarQueryParameter['runName'] = runName;
+            }
+
+            if (datasetName !== undefined) {
+                localVarQueryParameter['datasetName'] = datasetName;
+            }
+
+            if (runId !== undefined) {
+                localVarQueryParameter['runId'] = runId;
+            }
+
+            if (studyId !== undefined) {
+                localVarQueryParameter['studyId'] = studyId;
+            }
+
+            if (benchmarkId !== undefined) {
+                localVarQueryParameter['benchmarkId'] = benchmarkId;
+            }
+
+            if (candidateId !== undefined) {
+                localVarQueryParameter['candidateId'] = candidateId;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Is every experiment in the caller\'s org, with its variants, status and decision, ordered by project then id.  Scoped to the org resolved from the validated principal — a distinct org is a distinct physical store, so no query here can reach another tenant\'s rows — and further narrowed to the caller\'s project scope when the credential carries one. A principal with NO project scope sees the org\'s experiments across all of its projects, which is the answer a reader most often expects to be filtered and is not.  Requires a validated principal; refuses without one rather than answering an empty list.
+         * @summary Is every experiment in the caller\'s org, with its variants, status and decision, ordered by project then id.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getExperiment: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/experiment`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Is one experiment\'s definition and lifecycle: variants, weights, control arm, status and winner.  It reads the registry row only — the definition and the decision, never live measurements. Assignment lives in the flags plane and outcomes in analytics; this is the value that names both.  Scoped to the caller\'s org and project from the validated principal, so another tenant\'s experiment of the same id is simply not found. An id that is not a legal slug is answered the same way, without a store read — the shape check and the existence check are one answer, so neither leaks the other.
+         * @summary Is one experiment\'s definition and lifecycle: variants, weights, control arm, status and winner.
+         * @param {string} id ID is the experiment the URL names.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getExperimentById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getExperimentById', 'id', id)
+            const localVarPath = `/v1/experiment/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Is the variant one subject is bucketed into, and the payload that variant carries.  The bucketing is a deterministic hash of the subject under the experiment\'s current policy version. Whenever the subject is enrolled (on=true, non-empty variant), assign persists an immutable ExperimentExposure fact stamped with the active policy version so future analysis attributes the subject to the exact arm it saw even if rollout weights or targeting rules later change.  An empty variant with on false is not an error — it means the flag returned nothing for this subject, so the subject is not enrolled. A flags engine that is unavailable refuses rather than defaulting to an arm. Requires a validated principal, and the experiment must exist in the caller\'s org and project.
+         * @summary Is the variant one subject is bucketed into, and the payload that variant carries.
+         * @param {string} id ID is the experiment the URL names.
+         * @param {string} subject Subject is the unit to bucket — a user, org, session or audience key, matching the experiment\&#39;s subjectKind.
+         * @param {string} [props] Props is a JSON object of person properties for targeting. A value that is not valid JSON is dropped rather than refused, so a malformed one changes the bucketing without saying so.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getExperimentByIdAssign: async (id: string, subject: string, props?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getExperimentByIdAssign', 'id', id)
+            // verify required parameter 'subject' is not null or undefined
+            assertParamExists('getExperimentByIdAssign', 'subject', subject)
+            const localVarPath = `/v1/experiment/{id}/assign`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (subject !== undefined) {
+                localVarQueryParameter['subject'] = subject;
+            }
+
+            if (props !== undefined) {
+                localVarQueryParameter['props'] = props;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Is whether the experiments subsystem is mounted and serving in this process.  It answers unconditionally. It proves exactly one thing — that this binary registered the experiments routes and is dispatching them — and deliberately no more: it reads no principal, opens no per-org registry, and touches neither the flags engine nor the analytics plane, so a 200 here says nothing about whether a given tenant\'s store will open or whether an analysis can run. It is the only route on this surface that needs no org.  The static path is registered ahead of the /:id read, so it always wins the first-match scan. \"health\" is a legal experiment id, which means an experiment created under that id can never be fetched by id — pick another.
+         * @summary Is whether the experiments subsystem is mounted and serving in this process.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getExperimentHealth: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/experiment/health`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Ranks AI usage over a window, either the users of the caller\'s own org or organizations against each other, and always reports the caller\'s own standing even when it falls outside the returned page. Identities are private by default: a caller sees themselves, plus the peers or orgs that opted into public listing, and only an admin sees their own org\'s members named. Cross-org spend is restricted to platform admins. When the warehouse is not connected the board answers empty with available=false rather than a fabricated rank.
+         * @summary Ranks AI usage over a window, either the users of the caller\'s own org or organizations against each other, and always reports the caller\'s own standing even when it falls outside the returned page.
+         * @param {string} [scope] Scope picks the board: \&quot;personal\&quot; (default) ranks the caller among their own org\&#39;s users, \&quot;org\&quot; is that same org board named for an admin, \&quot;global\&quot; ranks organizations against each other.
+         * @param {string} [metric] Metric is the value ranked: tokens (default), requests, or cost.
+         * @param {string} [period] Period is the window ranked: day, week, month (default) or all.
+         * @param {number} [limit] Limit caps the rows returned, clamped to 100. Defaults to 10, which is also what a non-positive or unparseable value takes.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboard: async (scope?: string, metric?: string, period?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/leaderboard`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (scope !== undefined) {
+                localVarQueryParameter['scope'] = scope;
+            }
+
+            if (metric !== undefined) {
+                localVarQueryParameter['metric'] = metric;
+            }
+
+            if (period !== undefined) {
+                localVarQueryParameter['period'] = period;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the per-day usage series for ONE authorized subject — the points a contribution heatmap and a timeline are drawn from, gap-filled so every day in the range is present. Authorization is resolved server-side from the validated principal, so a caller can never widen the subject past what they are entitled to: a non-admin reads only themselves and their own org. subject=project answers empty with a note, because the usage ledger records no project column yet. When the warehouse is not connected the series answers empty with available=false rather than fabricated days.
+         * @summary Returns the per-day usage series for ONE authorized subject — the points a contribution heatmap and a timeline are drawn from, gap-filled so every day in the range is present.
+         * @param {string} [subject] Subject is what the series is about: \&quot;user\&quot; (default), \&quot;org\&quot; or \&quot;project\&quot;.
+         * @param {string} [id] ID names the subject within what the caller is entitled to see. Omitted (or \&quot;me\&quot;) it is the caller themselves, or their own org. Another user requires org admin and must belong to the caller\&#39;s org; another org requires a SuperAdmin.
+         * @param {string} [from] From is the first day of the range, \&quot;2006-01-02\&quot;. Defaults to 90 days back.
+         * @param {string} [to] To is the last day of the range, \&quot;2006-01-02\&quot;. Defaults to today; the span is clamped to 366 days.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardActivity: async (subject?: string, id?: string, from?: string, to?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/leaderboard/activity`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (subject !== undefined) {
+                localVarQueryParameter['subject'] = subject;
+            }
+
+            if (id !== undefined) {
+                localVarQueryParameter['id'] = id;
+            }
+
+            if (from !== undefined) {
+                localVarQueryParameter['from'] = from;
+            }
+
+            if (to !== undefined) {
+                localVarQueryParameter['to'] = to;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the signed-in caller\'s active open-research allocation split (defaulting to the DAO policy of 20% open research / 80% contributor payout).
+         * @summary Returns the signed-in caller\'s active open-research allocation split (defaulting to the DAO policy of 20% open research / 80% contributor payout).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardAllocation: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/leaderboard/allocation`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Public once the org opts into the public leaderboard (PUT /v1/leaderboard/optin or PUT /v1/leaderboard/optin/org). Name the handle or org slug with the .svg extension. theme=dark|light, style=flat|card, fields= and label= (at most 24 characters) choose the look. Cached hourly in-process and at the edge (stale-while-revalidate 24h) and answers 304 to a matching ETag; every word on it is escaped. An unlisted org and an unknown handle are the same 404. No credential is needed.
+         * @summary The README badge of a listed org\'s leaderboard rank, as an SVG
+         * @param {string} handle 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardBadgeByHandle: async (handle: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'handle' is not null or undefined
+            assertParamExists('getLeaderboardBadgeByHandle', 'handle', handle)
+            const localVarPath = `/v1/leaderboard/badge/{handle}`
+                .replace(`{${"handle"}}`, encodeURIComponent(String(handle)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the ranked Fastest Tokens/sec hardware leaderboard ordered by decode_tok_per_sec descending. Filters to verified signed-binary / TEE-attested runs by default so unverified builds cannot climb the official rankings.
+         * @summary Returns the ranked Fastest Tokens/sec hardware leaderboard ordered by decode_tok_per_sec descending.
+         * @param {string} [gpuVendor] 
+         * @param {string} [gpuArch] 
+         * @param {string} [model] 
+         * @param {string} [quant] 
+         * @param {string} [includeUnverified] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardBenchmarks: async (gpuVendor?: string, gpuArch?: string, model?: string, quant?: string, includeUnverified?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/leaderboard/benchmarks`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (gpuVendor !== undefined) {
+                localVarQueryParameter['gpu_vendor'] = gpuVendor;
+            }
+
+            if (gpuArch !== undefined) {
+                localVarQueryParameter['gpu_arch'] = gpuArch;
+            }
+
+            if (model !== undefined) {
+                localVarQueryParameter['model'] = model;
+            }
+
+            if (quant !== undefined) {
+                localVarQueryParameter['quant'] = quant;
+            }
+
+            if (includeUnverified !== undefined) {
+                localVarQueryParameter['include_unverified'] = includeUnverified;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one public shareable benchmark result card by id, including its global rank, hardware specs, trust tier, and public PoAI research-split summary.
+         * @summary Returns one public shareable benchmark result card by id, including its global rank, hardware specs, trust tier, and public PoAI research-split summary.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardBenchmarksById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getLeaderboardBenchmarksById', 'id', id)
+            const localVarPath = `/v1/leaderboard/benchmarks/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Aggregates verified (signed_binary / tee_attested) benchmark telemetry by (gpu_arch, gpu_name, runtime_backend, model, quant, engine_version), returning sample counts, median/max decode tok/s, median prefill tok/s, and median TTFT.
+         * @summary Aggregates verified (signed_binary / tee_attested) benchmark telemetry by (gpu_arch, gpu_name, runtime_backend, model, quant, engine_version), returning sample counts, median/max decode tok/s, median prefill tok/s, and median TTFT.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardBenchmarksSummary: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/leaderboard/benchmarks/summary`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Ranks everyone on the hanzo.ai/beta waitlist by one score: 1 per star on GitHub verified for the record and 1 per founder link followed, plus 1 per org that signed up with its referral code, plus 20 per such org that has made metered spend, plus 1 per 100,000 tokens the person used, all time. Ties go to the earlier application. Share clicks count for nothing.  Everyone who ever applied is on it. A form filed before the person had an account is a row of its own (no name, score 0, the day it was filed) until their account\'s record claims it, and the record then begins when the form did.  A row is named only for a person who opted into the public board (PUT /v1/leaderboard/optin); the caller always sees their own row named. Tokens are a range on every row and exact on a named row and the caller\'s. `tokens` and `referrals` say whether the warehouse and the referral service answered; a term that did not is left out of every score alike.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
+         * @summary Ranks everyone on the hanzo.ai/beta waitlist by one score: 1 per star on GitHub verified for the record and 1 per founder link followed, plus 1 per org that signed up with its referral code, plus 20 per such org that has made metered spend, plus 1 per 100,000 tokens the person used, all time.
+         * @param {number} [limit] Limit caps the rows, clamped to 1..100. Defaults to 25, which is also what a non-positive value takes.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardBeta: async (limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/leaderboard/beta`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the ranked bug hunters and bounty contributors, and the recent bug and bounty awards. It is public: no credential is needed, and a signed-in reader also gets their own standing. Only an org that listed itself is named, under the handle it chose, and only an org on the standing\'s line (confirmed, and not one the platform holds for itself) is ranked; every score is the standing\'s own. Nothing is typed in: every row is an award in the ledger.
+         * @summary Returns the ranked bug hunters and bounty contributors, and the recent bug and bounty awards.
+         * @param {number} [limit] Limit caps the hunter and award rows returned, clamped to 1..100. Defaults to 25.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardBounty: async (limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/leaderboard/bounty`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Holds one text/event-stream open and pushes a `message` frame for each line as it happens, after replaying the last 20. `data` is `{id, kind, at, handle, detail}`, where kind is joined, referred, tried, milestone, hour, bounty, level or expert. `handle` is masked in the middle, whole for an org that listed itself and empty for one that withdrew. At most 30 lines a minute. A `: ping` comment is written every 25 seconds. There is no resume: a reader that reconnects is replayed the last 20. No credential is needed to read it.
+         * @summary Stream the board\'s live lines to anyone as Server-Sent Events
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardFeed: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/leaderboard/feed`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns every ranked org as a star, for a page to draw the community as a galaxy: each star holds its band in the reward program\'s level table, a coarse size (a factor of two), the star of the org that referred it, if any, and, only for the ranks the reader has earned a view of, its exact points and the name the standing shows for it. The window is the standing\'s: a signed-in reader sees their own star, five ranks below it and as many above as their points have earned; a reader who is not signed in sees the last ranks, where a newcomer starts. Every other star has `points` of -1 and no name, and is still drawn. The stars are columns of equal length, best first, and `center` is the tokens used and the orgs active in the last 24 hours. A star\'s id is opaque: it is the same wherever this answer mentions that star, names no org, and is replaced on the next read, about a minute later. A signed-in reader gets `self`, the id of their own star. Names are the standing\'s: masked in the middle, whole where the org listed itself, empty where it withdrew. No org id, handle or email is sent. No credential is needed to read it.
+         * @summary Returns every ranked org as a star, for a page to draw the community as a galaxy: each star holds its band in the reward program\'s level table, a coarse size (a factor of two), the star of the org that referred it, if any, and, only for the ranks the reader has earned a view of, its exact points and the name the standing shows for it.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardGalaxy: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/leaderboard/galaxy`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the caller\'s own public-listing preference and their org\'s, each with whether the caller may change it. Public listing is opt-in and private by default, so a fresh caller reads listed=false for both.
+         * @summary Returns the caller\'s own public-listing preference and their org\'s, each with whether the caller may change it.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardOptin: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/leaderboard/optin`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the signed-in caller\'s settled PoAI benchmark/mining receipts and cumulative contributor vs open-research totals.
+         * @summary Returns the signed-in caller\'s settled PoAI benchmark/mining receipts and cumulative contributor vs open-research totals.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardPayouts: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/leaderboard/payouts`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns how fast the platform is being used and is spreading, as counts by day for thirty days and by hour for the last day: tokens used, orgs active, orgs signed up, orgs that came through a referral link, orgs using a model for the first time (with the models most tried), and how many different models were in use (variety). Every series is read from where cloud records it; one that cannot be read is left out and named in `missing`, and the ones nothing records today (orgs trying a product, shares) are always named there. Counts only: no org, no name. No credential is needed to read it.
+         * @summary Returns how fast the platform is being used and is spreading, as counts by day for thirty days and by hour for the last day: tokens used, orgs active, orgs signed up, orgs that came through a referral link, orgs using a model for the first time (with the models most tried), and how many different models were in use (variety).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardPulse: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/leaderboard/pulse`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the public board of who has used and built the most on Hanzo, shown as a window around the reader. Every org IAM holds is ranked, by points: tokens used, referrals, verified stars, follows and bounty awards. A signed-in reader sees their own rank, the ranks just below it and as many above it as their points have earned; the rest are counted in `locked` and never sent. A reader who is not signed in sees the last ranks, where a newcomer starts. Names are masked in the middle; the reader\'s own is whole, an org that listed itself is whole, and one that withdrew has none. No credential is needed to read it.
+         * @summary Returns the public board of who has used and built the most on Hanzo, shown as a window around the reader.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardStanding: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/leaderboard/standing`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * Returns the /v1/science service manifest and capability discovery payload.
          * @summary Returns the /v1/science service manifest and capability discovery payload.
@@ -143,10 +1920,6 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -428,10 +2201,6 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -475,6 +2244,40 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
             if (designHash !== undefined) {
                 localVarQueryParameter['design_hash'] = designHash;
             }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists the org\'s computers, each once, under the device id its worker claims under.
+         * @summary Lists the org\'s computers, each once, under the device id its worker claims under.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getScienceMachines: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/science/machines`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -667,10 +2470,6 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -839,8 +2638,8 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * Lists benchmark runs from /v1/research/runs enriched with authoritative server-side look counts and hypothesis registration metadata.
-         * @summary Lists benchmark runs from /v1/research/runs enriched with authoritative server-side look counts and hypothesis registration metadata.
+         * Lists the runs on the fleet queue, with their machine, who asked and why they wait, beside the /v1/research/runs ledger enriched with server-side look counts and hypothesis registration metadata.
+         * @summary Lists the runs on the fleet queue, with their machine, who asked and why they wait, beside the /v1/research/runs ledger enriched with server-side look counts and hypothesis registration metadata.
          * @param {string} [study] 
          * @param {string} [benchmark] 
          * @param {string} [candidate] 
@@ -1089,15 +2888,1802 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the full Frontier LLM Model Zoo overview summary (KPIs, all 8 generations zen1..zen8, specialist family counts, recent updates, and hardware classes). Browsers sending Accept: text/html receive the dashboard.
+         * @summary Returns the full Frontier LLM Model Zoo overview summary (KPIs, all 8 generations zen1..zen8, specialist family counts, recent updates, and hardware classes).
+         * @param {string} [org] Org optionally selects the target organization (defaults to the public org \&quot;hanzo\&quot; for public reads, or the caller\&#39;s acting org when authenticated).
+         * @param {boolean} [includePrivate] IncludePrivate requests private lab runs, studies, datasets, and org/personal memory banks. Refused 403 unless the caller is a SuperAdmin (owner&#x3D;&#x3D;\&quot;admin\&quot;) or authenticated into the target organization.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZoo: async (org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
 
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns live on-chain Zoo/Hanzo L1 and Quasar consensus state (15s TTL cached, graceful degradation on timeout), PoAI anchor receipts, and ZIP links.
+         * @summary Returns live on-chain Zoo/Hanzo L1 and Quasar consensus state (15s TTL cached, graceful degradation on timeout), PoAI anchor receipts, and ZIP links.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooChain: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/chain`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the unified zoo.network Open Network Social Commons feed across all shareable AI artifact kinds (weight, mem, agent, dataset, policy, system, study). Accepts ?kind=hmem as a backwards-compatible alias for mem.
+         * @summary Returns the unified zoo.network Open Network Social Commons feed across all shareable AI artifact kinds (weight, mem, agent, dataset, policy, system, study).
+         * @param {string} [kind] 
+         * @param {string} [compatibleModel] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooCommons: async (kind?: string, compatibleModel?: string, q?: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/commons`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (kind !== undefined) {
+                localVarQueryParameter['kind'] = kind;
+            }
+
+            if (compatibleModel !== undefined) {
+                localVarQueryParameter['compatible_model'] = compatibleModel;
+            }
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one Open Network Social Commons artifact by ID.
+         * @summary Returns one Open Network Social Commons artifact by ID.
+         * @param {string} id 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooCommonsById: async (id: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getZooCommonsById', 'id', id)
+            const localVarPath = `/v1/zoo/commons/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Self-contained interactive dark research dashboard covering all 10 AI species (Zen 1–8, Kai, Enso, Sekai, Jin, Satori, Zoo, Search, Guard, Agents), 12/12 dual-format hanzo-gate readiness, live SSE status feed, and authenticated management controls.
+         * @summary Serve the Hanzo × Zoo Global AI Zoo Dashboard
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooDashboard: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/dashboard`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Indexes training & evaluation datasets referenced across visible research studies, benchmarks, runs, and artifacts.
+         * @summary Indexes training & evaluation datasets referenced across visible research studies, benchmarks, runs, and artifacts.
+         * @param {string} [domain] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooDatasets: async (domain?: string, q?: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/datasets`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (domain !== undefined) {
+                localVarQueryParameter['domain'] = domain;
+            }
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns all canonical AI species (Zen, Kai, Enso, Sekai, Jin, Satori, Zoo, Search, Guard, Agents) with generation counts, release readiness, format coverage, and 12/12 hanzo-gate dual-format status.
+         * @summary Returns all canonical AI species (Zen, Kai, Enso, Sekai, Jin, Satori, Zoo, Search, Guard, Agents) with generation counts, release readiness, format coverage, and 12/12 hanzo-gate dual-format status.
+         * @param {string} [species] 
+         * @param {string} [family] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooFamilies: async (species?: string, family?: string, q?: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/families`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (species !== undefined) {
+                localVarQueryParameter['species'] = species;
+            }
+
+            if (family !== undefined) {
+                localVarQueryParameter['family'] = family;
+            }
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns full detail for one canonical AI species, including every generation card, documentation, formats, 12/12 gate progress, live joined science runs, and recent status updates.
+         * @summary Returns full detail for one canonical AI species, including every generation card, documentation, formats, 12/12 gate progress, live joined science runs, and recent status updates.
+         * @param {string} family 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooFamiliesByFamily: async (family: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'family' is not null or undefined
+            assertParamExists('getZooFamiliesByFamily', 'family', family)
+            const localVarPath = `/v1/zoo/families/{family}`
+                .replace(`{${"family"}}`, encodeURIComponent(String(family)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns a deep view of one generation inside an AI species, including full documentation, formats, gate receipts, benchmarks, blockers, live runs, and status update timeline.
+         * @summary Returns a deep view of one generation inside an AI species, including full documentation, formats, gate receipts, benchmarks, blockers, live runs, and status update timeline.
+         * @param {string} family 
+         * @param {string} gen 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooFamiliesByFamilyGenerationsByGen: async (family: string, gen: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'family' is not null or undefined
+            assertParamExists('getZooFamiliesByFamilyGenerationsByGen', 'family', family)
+            // verify required parameter 'gen' is not null or undefined
+            assertParamExists('getZooFamiliesByFamilyGenerationsByGen', 'gen', gen)
+            const localVarPath = `/v1/zoo/families/{family}/generations/{gen}`
+                .replace(`{${"family"}}`, encodeURIComponent(String(family)))
+                .replace(`{${"gen"}}`, encodeURIComponent(String(gen)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns open network federated training & DSO status (ZIP-0410 / ZIP-0423), honestly distinguishing spec_and_reference from live_rounds.
+         * @summary Returns open network federated training & DSO status (ZIP-0410 / ZIP-0423), honestly distinguishing spec_and_reference from live_rounds.
+         * @param {string} [org] Org optionally selects the target organization (defaults to the public org \&quot;hanzo\&quot; for public reads, or the caller\&#39;s acting org when authenticated).
+         * @param {boolean} [includePrivate] IncludePrivate requests private lab runs, studies, datasets, and org/personal memory banks. Refused 403 unless the caller is a SuperAdmin (owner&#x3D;&#x3D;\&quot;admin\&quot;) or authenticated into the target organization.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooFederated: async (org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/federated`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the authenticated Autonomous Science Fleet summary, live agent attribution table, correlated active leases, and structured alerts.
+         * @summary Returns the authenticated Autonomous Science Fleet summary, live agent attribution table, correlated active leases, and structured alerts.
+         * @param {string} [org] 
+         * @param {string} [status] 
+         * @param {string} [targetModel] 
+         * @param {string} [machineId] 
+         * @param {string} [phase] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooFleet: async (org?: string, status?: string, targetModel?: string, machineId?: string, phase?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/fleet`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (targetModel !== undefined) {
+                localVarQueryParameter['target_model'] = targetModel;
+            }
+
+            if (machineId !== undefined) {
+                localVarQueryParameter['machine_id'] = machineId;
+            }
+
+            if (phase !== undefined) {
+                localVarQueryParameter['phase'] = phase;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns all 8 core generations (zen1..zen8) and all 6 permanent specialist families with aggregate gate, format, and release progress.
+         * @summary Returns all 8 core generations (zen1..zen8) and all 6 permanent specialist families with aggregate gate, format, and release progress.
+         * @param {string} [org] Org optionally selects the target organization (defaults to the public org \&quot;hanzo\&quot; for public reads, or the caller\&#39;s acting org when authenticated).
+         * @param {boolean} [includePrivate] IncludePrivate requests private lab runs, studies, datasets, and org/personal memory banks. Refused 403 unless the caller is a SuperAdmin (owner&#x3D;&#x3D;\&quot;admin\&quot;) or authenticated into the target organization.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooGenerations: async (org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/generations`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns full generation or specialist family detail including every model, paired format 12/12 gate breakdown (G1..G12), blockers, ETA, and updates (strictly redacting Zen 8 internals on public reads).
+         * @summary Returns full generation or specialist family detail including every model, paired format 12/12 gate breakdown (G1..G12), blockers, ETA, and updates (strictly redacting Zen 8 internals on public reads).
+         * @param {string} gen 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooGenerationsByGen: async (gen: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'gen' is not null or undefined
+            assertParamExists('getZooGenerationsByGen', 'gen', gen)
+            const localVarPath = `/v1/zoo/generations/{gen}`
+                .replace(`{${"gen"}}`, encodeURIComponent(String(gen)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reports liveness of /v1/zoo and live readiness of its composed upstream sources (research, models, and chain).
+         * @summary Reports liveness of /v1/zoo and live readiness of its composed upstream sources (research, models, and chain).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooHealth: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/health`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns cross-model Shared Memory Banks mountable across compatible Zoo models and monetizable on zoo.network.
+         * @summary Returns cross-model Shared Memory Banks mountable across compatible Zoo models and monetizable on zoo.network.
+         * @param {string} [kind] 
+         * @param {string} [compatibleModel] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooMemoryBanks: async (kind?: string, compatibleModel?: string, q?: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/memory-banks`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (kind !== undefined) {
+                localVarQueryParameter['kind'] = kind;
+            }
+
+            if (compatibleModel !== undefined) {
+                localVarQueryParameter['compatible_model'] = compatibleModel;
+            }
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one Shared Memory Bank by ID, enforcing scope visibility.
+         * @summary Returns one Shared Memory Bank by ID, enforcing scope visibility.
+         * @param {string} id 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooMemoryBanksById: async (id: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getZooMemoryBanksById', 'id', id)
+            const localVarPath = `/v1/zoo/memory-banks/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns every model in the Model Zoo with real benchmark scores, strictly measured 0..100 radar axes (null when unmeasured), telemetry, and compatible shared memory banks.
+         * @summary Returns every model in the Model Zoo with real benchmark scores, strictly measured 0..100 radar axes (null when unmeasured), telemetry, and compatible shared memory banks.
+         * @param {string} [family] 
+         * @param {string} [tier] 
+         * @param {string} [status] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooModels: async (family?: string, tier?: string, status?: string, q?: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/models`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (family !== undefined) {
+                localVarQueryParameter['family'] = family;
+            }
+
+            if (tier !== undefined) {
+                localVarQueryParameter['tier'] = tier;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one Zoo model by ID, including radar axes, benchmarks, telemetry, recent runs, shared memory banks, 12-gate format status, provenance, and chronological updates (strictly redacting Zen 8 internals on public reads).
+         * @summary Returns one Zoo model by ID, including radar axes, benchmarks, telemetry, recent runs, shared memory banks, 12-gate format status, provenance, and chronological updates (strictly redacting Zen 8 internals on public reads).
+         * @param {string} id 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooModelsById: async (id: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getZooModelsById', 'id', id)
+            const localVarPath = `/v1/zoo/models/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the aggregated Zoo summary across models, studies, runs, datasets, verified discoveries, Satori milestones, federated DSO status, shared memory banks / social commons, and live chain state.
+         * @summary Returns the aggregated Zoo summary across models, studies, runs, datasets, verified discoveries, Satori milestones, federated DSO status, shared memory banks / social commons, and live chain state.
+         * @param {string} [org] Org optionally selects the target organization (defaults to the public org \&quot;hanzo\&quot; for public reads, or the caller\&#39;s acting org when authenticated).
+         * @param {boolean} [includePrivate] IncludePrivate requests private lab runs, studies, datasets, and org/personal memory banks. Refused 403 unless the caller is a SuperAdmin (owner&#x3D;&#x3D;\&quot;admin\&quot;) or authenticated into the target organization.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooOverview: async (org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/overview`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the complete flat and lineage-indexed Release Audit Matrix across every visible AI species and generation (Zen 1–8 + specialist species), combining catalog weights, per-weight audit checks, active leases, and confirmation sign-offs while strictly enforcing privacy isolation.
+         * @summary Returns the complete flat and lineage-indexed Release Audit Matrix across every visible AI species and generation (Zen 1–8 + specialist species), combining catalog weights, per-weight audit checks, active leases, and confirmation sign-offs while strictly enforcing privacy isolation.
+         * @param {string} [species] 
+         * @param {string} [family] 
+         * @param {string} [status] 
+         * @param {string} [confirmed] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooReleaseIndex: async (species?: string, family?: string, status?: string, confirmed?: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/release-index`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (species !== undefined) {
+                localVarQueryParameter['species'] = species;
+            }
+
+            if (family !== undefined) {
+                localVarQueryParameter['family'] = family;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (confirmed !== undefined) {
+                localVarQueryParameter['confirmed'] = confirmed;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Provides a filterable, cursor-paginated explorer across all visible training, evolution, inference, systems, memory, federated, and benchmark runs.
+         * @summary Provides a filterable, cursor-paginated explorer across all visible training, evolution, inference, systems, memory, federated, and benchmark runs.
+         * @param {string} [domain] 
+         * @param {string} [model] 
+         * @param {string} [study] 
+         * @param {string} [benchmark] 
+         * @param {string} [scientist] 
+         * @param {string} [outcome] 
+         * @param {string} [q] 
+         * @param {number} [limit] 
+         * @param {string} [cursor] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooRuns: async (domain?: string, model?: string, study?: string, benchmark?: string, scientist?: string, outcome?: string, q?: string, limit?: number, cursor?: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/runs`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (domain !== undefined) {
+                localVarQueryParameter['domain'] = domain;
+            }
+
+            if (model !== undefined) {
+                localVarQueryParameter['model'] = model;
+            }
+
+            if (study !== undefined) {
+                localVarQueryParameter['study'] = study;
+            }
+
+            if (benchmark !== undefined) {
+                localVarQueryParameter['benchmark'] = benchmark;
+            }
+
+            if (scientist !== undefined) {
+                localVarQueryParameter['scientist'] = scientist;
+            }
+
+            if (outcome !== undefined) {
+                localVarQueryParameter['outcome'] = outcome;
+            }
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (cursor !== undefined) {
+                localVarQueryParameter['cursor'] = cursor;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one model specimen or checkpoint by ID with parameter counts (null when unknown), observed weights metadata, dataset tags, explicit parent lineage, lineage policy, DAO governance, benchmarks, and recent runs.
+         * @summary Returns one model specimen or checkpoint by ID with parameter counts (null when unknown), observed weights metadata, dataset tags, explicit parent lineage, lineage policy, DAO governance, benchmarks, and recent runs.
+         * @param {string} id ID is the canonical specimen or checkpoint identifier (URL-unescaped, case-insensitive fallback).
+         * @param {string} [org] Org optionally selects the target organization.
+         * @param {boolean} [includePrivate] IncludePrivate requests private lab checkpoints and internal base-model edges (403 unless authorized).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooSpecimensById: async (id: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getZooSpecimensById', 'id', id)
+            const localVarPath = `/v1/zoo/specimens/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Performs a cycle-safe upstream BFS walk over a specimen\'s base models, merged parents, and pretraining corpora with transitive license and decontamination summaries.
+         * @summary Performs a cycle-safe upstream BFS walk over a specimen\'s base models, merged parents, and pretraining corpora with transitive license and decontamination summaries.
+         * @param {string} id ID is the canonical specimen or checkpoint identifier (URL-unescaped, case-insensitive fallback).
+         * @param {string} [org] Org optionally selects the target organization.
+         * @param {boolean} [includePrivate] IncludePrivate requests private lab checkpoints and internal base-model edges (403 unless authorized).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooSpecimensByIdAncestors: async (id: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getZooSpecimensByIdAncestors', 'id', id)
+            const localVarPath = `/v1/zoo/specimens/{id}/ancestors`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Performs a cycle-safe downstream walk over derived specimens (finetune, adapter, merge, quantized), supporting optional ?relation= filtering (returns 422 on invalid relation).
+         * @summary Performs a cycle-safe downstream walk over derived specimens (finetune, adapter, merge, quantized), supporting optional ?relation= filtering (returns 422 on invalid relation).
+         * @param {string} id ID is the root specimen identifier whose downstream branches are traversed.
+         * @param {string} [relation] Relation optionally filters descendants by derivation relation: finetune, adapter, merge, or quantized.
+         * @param {string} [org] Org optionally selects the target organization.
+         * @param {boolean} [includePrivate] IncludePrivate requests private lab checkpoints and internal branches (403 unless authorized).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooSpecimensByIdDescendants: async (id: string, relation?: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getZooSpecimensByIdDescendants', 'id', id)
+            const localVarPath = `/v1/zoo/specimens/{id}/descendants`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (relation !== undefined) {
+                localVarQueryParameter['relation'] = relation;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the filterable live status update activity stream across all AI species and generations, strictly filtered by visibility and sanitized on public reads.
+         * @summary Returns the filterable live status update activity stream across all AI species and generations, strictly filtered by visibility and sanitized on public reads.
+         * @param {string} [species] 
+         * @param {string} [family] 
+         * @param {string} [generation] 
+         * @param {string} [kind] 
+         * @param {number} [limit] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooUpdates: async (species?: string, family?: string, generation?: string, kind?: string, limit?: number, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/updates`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (species !== undefined) {
+                localVarQueryParameter['species'] = species;
+            }
+
+            if (family !== undefined) {
+                localVarQueryParameter['family'] = family;
+            }
+
+            if (generation !== undefined) {
+                localVarQueryParameter['generation'] = generation;
+            }
+
+            if (kind !== undefined) {
+                localVarQueryParameter['kind'] = kind;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Records claims for the caller\'s org: one to correct a number, many to import a leaderboard. Any signed-in caller may write; a caller with no verified principal is refused 401.  The org and the author are the verified caller\'s. Nothing in the body names either, and a body that tries is not read. Claims are private to that org unless visibility is \"public\". Writing as org \"admin\" curates the leaderboard, so it takes a SuperAdmin; anyone else acting there is refused 403, and the refusal is audited.  Every row must carry a Source, because a claim without its citation is a number nobody can check, and a benchmark id from /catalog, because an unknown id would sit in the store invisible to every read. A row names its benchmark, model, provider and protocol in at most 128 characters each, cites a source of at most 2048 bytes, and scores a percentage from 0 to 100; a row outside that is rejected by number.  A request carries at most 500 rows in at most 1 MiB (413 past either), and an org writes at most 2000 rows per UTC day (429 past that, and nothing from the request is written).  The trail takes the call\'s intent, naming every row, BEFORE the first row lands; a trail that cannot take it answers 503 and nothing is written. A second record then names which rows were stored and which failed.  Writes are append-only, so this never destroys the value it replaces. A vendor restating a score leaves both rows on disk, which is how the restating itself becomes visible.
+         * @summary Records claims for the caller\'s org: one to correct a number, many to import a leaderboard.
+         * @param {SciencePutClaimsIn} sciencePutClaimsIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postBenchmarkClaims: async (sciencePutClaimsIn: SciencePutClaimsIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'sciencePutClaimsIn' is not null or undefined
+            assertParamExists('postBenchmarkClaims', 'sciencePutClaimsIn', sciencePutClaimsIn)
+            const localVarPath = `/v1/benchmark/claims`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(sciencePutClaimsIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Stores a router blend for the caller\'s org — its name, its arms, the rank they escalate through and the panel fan-out width — and answers with the stored blend and the enso-<name> it would be resolved under.  Storing is not serving: the model layer resolves no stored preset, and the answer\'s note says so.  Any signed-in caller may compose; a caller with no verified principal is refused 401. Owner, At and By are the server\'s, whatever the body says, so a blend is never stored as another org\'s. Posting a name the org already holds replaces that blend; an org holds at most 100 names and stores at most 500 versions per UTC day (429 past that).  Defaults fill the shape rather than refusing it: an omitted rank becomes the arms in declared order and a panel below 1 becomes 1. A blend with no name or no arms is a 400. A name is the part after enso-: 1 to 64 lowercase letters, digits and inner hyphens, never one of Hanzo\'s own tiers (auto, flash, pro, ultra, free, embed) and never beginning with enso-, or it is a 422. So is a blend of more than 32 arms, an arm named twice or past 128 characters, a rank naming an arm the blend does not declare, a panel wider than the rank, or a note past 1024 characters.
+         * @summary Stores a router blend for the caller\'s org — its name, its arms, the rank they escalate through and the panel fan-out width — and answers with the stored blend and the enso-<name> it would be resolved under.
+         * @param {SciencePreset} sciencePreset 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postBenchmarkPresets: async (sciencePreset: SciencePreset, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'sciencePreset' is not null or undefined
+            assertParamExists('postBenchmarkPresets', 'sciencePreset', sciencePreset)
+            const localVarPath = `/v1/benchmark/presets`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(sciencePreset, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Answers what the arena already holds for a model on each benchmark asked about, and spends nothing.  For a benchmark the store holds attempts for, the answer is the model\'s latest run — its id, when it was recorded, its accuracy and how many items it covered — served from the attempts already recorded. A measurement held is never run again from here.  For a benchmark it holds none for, nothing is queued, because this arena has no executor: the answer says so and names the harness that measures the benchmark, or, where none here does, the import a published run\'s items take. There is no flag to force a run, because nothing here would act on it.  Any signed-in caller may ask; a caller with no verified principal is refused 401. The answer names the caller\'s verified org and user — nothing in the body names either — and stores nothing.  Validation is up front and total — a request with no model is a 400, one with no benchmarks is a 400, and any benchmark id outside the catalog is a 422 naming exactly which ids were unknown.
+         * @summary Answers what the arena already holds for a model on each benchmark asked about, and spends nothing.
+         * @param {ScienceSuite} scienceSuite 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postBenchmarkRuns: async (scienceSuite: ScienceSuite, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'scienceSuite' is not null or undefined
+            assertParamExists('postBenchmarkRuns', 'scienceSuite', scienceSuite)
+            const localVarPath = `/v1/benchmark/runs`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceSuite, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Writes a dataset — the named set of graded examples a run scores a model against — under the caller\'s org and answers 201 with it.  The NAME is the key, not an id: posting a name the org already has updates that dataset\'s description and metadata and keeps its original creation time, so this is create-or-edit and never a duplicate. Its items are untouched.  Requires a validated principal; 401 without one. The org comes from the validated owner claim, never from a client X-Org-Id, so a dataset can only ever be written under the caller\'s own tenant. A description over 64 KiB is 400.
+         * @summary Writes a dataset — the named set of graded examples a run scores a model against — under the caller\'s org and answers 201 with it.
+         * @param {ScienceDatasetReq} scienceDatasetReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postEvalDatasets: async (scienceDatasetReq: ScienceDatasetReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'scienceDatasetReq' is not null or undefined
+            assertParamExists('postEvalDatasets', 'scienceDatasetReq', scienceDatasetReq)
+            const localVarPath = `/v1/eval/datasets`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceDatasetReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Writes one graded example — its input, its expected output, free-form metadata and a status — into the dataset named in the path, and answers 201 with it.  That dataset MUST already exist for this org: an unknown one is 404, never a silent create. Requires a validated principal; 401 without one.
+         * @summary Writes one graded example — its input, its expected output, free-form metadata and a status — into the dataset named in the path, and answers 201 with it.
+         * @param {string} name 
+         * @param {ScienceItemReq} scienceItemReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postEvalDatasetsByNameItems: async (name: string, scienceItemReq: ScienceItemReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('postEvalDatasetsByNameItems', 'name', name)
+            // verify required parameter 'scienceItemReq' is not null or undefined
+            assertParamExists('postEvalDatasetsByNameItems', 'scienceItemReq', scienceItemReq)
+            const localVarPath = `/v1/eval/datasets/{name}/items`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceItemReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Saves a reusable judge for the caller\'s org — the judge model and the written criteria it grades against — and answers 201 with it.  Like a dataset, the NAME is the key: re-posting a name edits that judge rather than adding a second one. Requires a validated principal; 401 without one.
+         * @summary Saves a reusable judge for the caller\'s org — the judge model and the written criteria it grades against — and answers 201 with it.
+         * @param {ScienceEvaluatorReq} scienceEvaluatorReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postEvalEvaluators: async (scienceEvaluatorReq: ScienceEvaluatorReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'scienceEvaluatorReq' is not null or undefined
+            assertParamExists('postEvalEvaluators', 'scienceEvaluatorReq', scienceEvaluatorReq)
+            const localVarPath = `/v1/eval/evaluators`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceEvaluatorReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Defines the shape of one score name for the caller\'s org and answers 201 with it.  This is the integrity contract, not documentation: once a rubric exists for a name, every score recorded under that name is checked against it and the rubric\'s data type is AUTHORITATIVE — a caller cannot claim a different one. Out-of-range values, unlisted labels and non-finite numbers are refused at write time.  A CATEGORICAL rubric with no categories is 400, as is a non-finite bound or a minValue above maxValue. Requires a validated principal; 401 without one.
+         * @summary Defines the shape of one score name for the caller\'s org and answers 201 with it.
+         * @param {ScienceScoreConfigReq} scienceScoreConfigReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postEvalRubrics: async (scienceScoreConfigReq: ScienceScoreConfigReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'scienceScoreConfigReq' is not null or undefined
+            assertParamExists('postEvalRubrics', 'scienceScoreConfigReq', scienceScoreConfigReq)
+            const localVarPath = `/v1/eval/rubrics`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceScoreConfigReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Runs a real evaluation and answers the summary when it is finished — this is synchronous work, not a job id.  For each ACTIVE example in the dataset it calls the model under test, records a trace, calls the LLM-as-judge, and records the judge\'s score with its reasoning. The answer carries the per-item results (item id, trace id, score, output or error) alongside items, scored and avgScore.  The dataset must belong to the caller\'s org (404 otherwise) and must have at least one ACTIVE example (422 otherwise).  A body that names a `benchmark` instead of a dataset starts a benchmark run: the cloud draws the items from a registry the caller cannot read, has a worker answer them, grades the answers with the registry\'s pinned grader and files the verdicts in the research ledger, which derives every number. It answers 202 with the eval id and the run is read back with GET /v1/eval/runs/{id}. A caller sends no item, no score, no grader and no time, and has no field to.  It runs as YOU: the caller\'s own Authorization bearer drives the model gateway, so a request without one is 401 rather than a run made anonymously or under a service identity. Only a non-reversible hash of that credential is recorded on the traces.  Bounded and honest about it: an org may have at most 4 runs in flight and the fifth is 429 rather than queued, and the whole run is capped at 10 minutes — examples past the deadline come back with an error instead of a score, and scored counts only real successes. A run where NOTHING scored answers 502, not a 200 that looks like an evaluation. A run must be able to persist what it produces, so a deployment with no datastore wired is 503 up front. Requires a validated principal; 401 without one.
+         * @summary Runs a real evaluation and answers the summary when it is finished — this is synchronous work, not a job id.
+         * @param {ScienceRunRequest} scienceRunRequest 
+         * @param {string} [authorization] 
+         * @param {string} [idempotencyKey] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postEvalRuns: async (scienceRunRequest: ScienceRunRequest, authorization?: string, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'scienceRunRequest' is not null or undefined
+            assertParamExists('postEvalRuns', 'scienceRunRequest', scienceRunRequest)
+            const localVarPath = `/v1/eval/runs`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            if (authorization != null) {
+                localVarHeaderParameter['Authorization'] = String(authorization);
+            }
+            if (idempotencyKey != null) {
+                localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
+            }
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceRunRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Files one score event for the caller\'s org and answers 201 with it.  This is how human review and out-of-band graders land beside the automatic ones: name the score, give it a value (or a stringValue for a categorical label), and attach it to a trace, a run, a dataset example, or any combination.  Scores are validated fail-closed. A value must be FINITE — NaN and Inf are 400 — and if the org has declared a rubric for this name, that rubric decides the type and the value must satisfy it: inside the numeric bounds, or one of the allowed categories. A caller cannot override the declared type by sending a different dataType.  A score is TELEMETRY, not metadata, so it needs the datastore: a deployment with none wired answers 503 rather than accepting a score it cannot persist. Requires a validated principal; 401 without one, and the org is stamped from the validated claim rather than read off the body.
+         * @summary Files one score event for the caller\'s org and answers 201 with it.
+         * @param {ScienceScoreReq} scienceScoreReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postEvalScores: async (scienceScoreReq: ScienceScoreReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'scienceScoreReq' is not null or undefined
+            assertParamExists('postEvalScores', 'scienceScoreReq', scienceScoreReq)
+            const localVarPath = `/v1/eval/scores`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceScoreReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Registers a controlled experiment AND puts its assignment flag live, in that order, so the arms start bucketing subjects the moment this returns 201 — the flag is created active at 100% rollout, with each variant weighted as declared. There is no separate start call; creating IS starting.  A variant carries an opaque payload this primitive never interprets: a feature config, an ad-creative id, a subject line, a model id.  Requires a validated principal, and refuses without one. The org and project are taken from that principal and the creator is stamped from the credential — none of the three is a body field, so an experiment cannot be filed against another tenant. An id already used in this project is a conflict, never a silent overwrite: re-creating would stomp the assignment flag of a run in progress.  It fails closed on the flag write. An experiment whose assignment flag does not exist would assign nobody, so if that write fails nothing is registered.
+         * @summary Registers a controlled experiment AND puts its assignment flag live, in that order, so the arms start bucketing subjects the moment this returns 201 — the flag is created active at 100% rollout, with each variant weighted as declared.
+         * @param {ScienceCreateBody} scienceCreateBody 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postExperiment: async (scienceCreateBody: ScienceCreateBody, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'scienceCreateBody' is not null or undefined
+            assertParamExists('postExperiment', 'scienceCreateBody', scienceCreateBody)
+            const localVarPath = `/v1/experiment`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceCreateBody, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Is per-variant conversion, lift and statistical significance against the control arm.  It reads per-subject outcomes from the analytics plane over a window, folds them into per-variant samples, and returns each arm\'s exposed count, conversions, rate, lift versus control, two-proportion z, two-tailed p-value and whether it clears alpha. Arms with no data still appear with zero exposed, so the read is complete over the experiment\'s declared arms; the control arm sorts first. The pooled-variance estimator is used and the p-value is exact; a degenerate comparison (an empty arm, no variance) answers z 0 and p 1 — not significant, never an error.  Only EXPOSED subjects are counted, and each is attributed strictly from its recorded immutable ExperimentExposure fact (first exposure per subject wins, preserving historical PolicyVersion cohorts across rollout weight changes, targeting updates, and winner promotion). Legacy pre-exposure rows without a recorded exposure fact fall back to live flag evaluation and are explicitly counted in legacyFallbackCount. A subject that cannot be placed is dropped rather than allowed to poison the fold.  The winner in the response is ADVISORY — the significant, control-beating arm with the highest rate, or empty when inconclusive. It promotes nothing; the decision is a separate, explicit act.  Every plane read is scoped to the caller\'s org. Per-variant samples are also written to the research evidence plane as immutable ab rows, best-effort: the analysis is still returned if that write fails, because the samples are recomputable, and the failure is logged rather than swallowed.
+         * @summary Is per-variant conversion, lift and statistical significance against the control arm.
+         * @param {string} id ID is the experiment the URL names.
+         * @param {ScienceAnalyzeQuery} scienceAnalyzeQuery 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postExperimentByIdAnalyze: async (id: string, scienceAnalyzeQuery: ScienceAnalyzeQuery, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postExperimentByIdAnalyze', 'id', id)
+            // verify required parameter 'scienceAnalyzeQuery' is not null or undefined
+            assertParamExists('postExperimentByIdAnalyze', 'scienceAnalyzeQuery', scienceAnalyzeQuery)
+            const localVarPath = `/v1/experiment/{id}/analyze`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceAnalyzeQuery, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Promotes one variant to the whole rollout and records who decided.  It rewrites the assignment flag so the named winner serves 100% of the rollout and every other arm 0%, preserving the flag\'s targeting groups and payloads, then stamps the experiment decided with the winner, the deciding credential and the time. This is a production behaviour change that takes effect immediately for every subject the flag evaluates.  It requires an ORG ADMIN of the caller\'s own org — a stricter gate than the rest of this surface, matching the flags write plane, because promoting is a flag write. The admin check runs AFTER the experiment is found, so a caller from another tenant is answered not-found rather than forbidden and learns nothing about what exists.  An experiment whose assignment flag has gone missing is a conflict rather than a silent no-op — there is nothing to promote.  Deciding is terminal. An experiment that is already decided answers 409 and keeps its recorded winner. Nothing here reverts the flag to its original weights either, so an experiment cannot be un-decided through this route — restoring a split means writing the flag definition back through the flags plane.
+         * @summary Promotes one variant to the whole rollout and records who decided.
+         * @param {string} id 
+         * @param {ScienceDecideBody} scienceDecideBody 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postExperimentByIdDecide: async (id: string, scienceDecideBody: ScienceDecideBody, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postExperimentByIdDecide', 'id', id)
+            // verify required parameter 'scienceDecideBody' is not null or undefined
+            assertParamExists('postExperimentByIdDecide', 'scienceDecideBody', scienceDecideBody)
+            const localVarPath = `/v1/experiment/{id}/decide`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceDecideBody, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Verifies an IAM-linked, challenge-bound useful-work benchmark submission, enforces Ed25519 device signature + official release SHA-256 + server wall-clock plausibility, ranks the GPU on the Fastest Tokens/sec leaderboard, and atomically settles the PoAI work receipt with the caller\'s open-research split.
+         * @summary Verifies an IAM-linked, challenge-bound useful-work benchmark submission, enforces Ed25519 device signature + official release SHA-256 + server wall-clock plausibility, ranks the GPU on the Fastest Tokens/sec leaderboard, and atomically settles the PoAI work receipt with the caller\'s open-research split.
+         * @param {ScienceBenchmarkSubmitIn} scienceBenchmarkSubmitIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postLeaderboardBenchmarks: async (scienceBenchmarkSubmitIn: ScienceBenchmarkSubmitIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'scienceBenchmarkSubmitIn' is not null or undefined
+            assertParamExists('postLeaderboardBenchmarks', 'scienceBenchmarkSubmitIn', scienceBenchmarkSubmitIn)
+            const localVarPath = `/v1/leaderboard/benchmarks`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceBenchmarkSubmitIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Dispatches a single-use 60s-TTL real useful open-network work challenge (inference, open-research eval, or training step) for an authenticated contributor to execute on their linked Hanzo executable.
+         * @summary Dispatches a single-use 60s-TTL real useful open-network work challenge (inference, open-research eval, or training step) for an authenticated contributor to execute on their linked Hanzo executable.
+         * @param {ScienceBenchmarkChallengeIn} scienceBenchmarkChallengeIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postLeaderboardBenchmarksChallenge: async (scienceBenchmarkChallengeIn: ScienceBenchmarkChallengeIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'scienceBenchmarkChallengeIn' is not null or undefined
+            assertParamExists('postLeaderboardBenchmarksChallenge', 'scienceBenchmarkChallengeIn', scienceBenchmarkChallengeIn)
+            const localVarPath = `/v1/leaderboard/benchmarks/challenge`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceBenchmarkChallengeIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1305,8 +4891,8 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * Enforces distinct study_id and benchmark_id, pre-registers the expected run in /v1/research/runs, and optionally queues execution on the compute fleet (/v1/compute/fleet/jobs).
-         * @summary Enforces distinct study_id and benchmark_id, pre-registers the expected run in /v1/research/runs, and optionally queues execution on the compute fleet (/v1/compute/fleet/jobs).
+         * Runs a command on a machine through the compute fleet (/v1/compute/fleet/jobs). A bench, eval or train names a study and a distinct benchmark and is pre-registered in /v1/research/runs before it is queued; a build, test or serve needs neither.
+         * @summary Runs a command on a machine through the compute fleet (/v1/compute/fleet/jobs).
          * @param {ScienceCreateRunIn} scienceCreateRunIn 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1338,6 +4924,50 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(scienceCreateRunIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Cancels a queued or running run. The fleet queue decides who may: the one who asked, the machine\'s owner, or an org admin.
+         * @summary Cancels a queued or running run.
+         * @param {string} runId 
+         * @param {ScienceCancelRunIn} scienceCancelRunIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postScienceRunsByRunIdCancel: async (runId: string, scienceCancelRunIn: ScienceCancelRunIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'runId' is not null or undefined
+            assertParamExists('postScienceRunsByRunIdCancel', 'runId', runId)
+            // verify required parameter 'scienceCancelRunIn' is not null or undefined
+            assertParamExists('postScienceRunsByRunIdCancel', 'scienceCancelRunIn', scienceCancelRunIn)
+            const localVarPath = `/v1/science/runs/{run_id}/cancel`
+                .replace(`{${"run_id"}}`, encodeURIComponent(String(runId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceCancelRunIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1384,6 +5014,674 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * Upserts an autonomous agent heartbeat into OrgStore and broadcasts an internal-only agent_heartbeat SSE event.
+         * @summary Upserts an autonomous agent heartbeat into OrgStore and broadcasts an internal-only agent_heartbeat SSE event.
+         * @param {ScienceAgentHeartbeatIn} scienceAgentHeartbeatIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooAgentsHeartbeat: async (scienceAgentHeartbeatIn: ScienceAgentHeartbeatIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'scienceAgentHeartbeatIn' is not null or undefined
+            assertParamExists('postZooAgentsHeartbeat', 'scienceAgentHeartbeatIn', scienceAgentHeartbeatIn)
+            const localVarPath = `/v1/zoo/agents/heartbeat`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceAgentHeartbeatIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Upserts a per-weight audit record strictly bound to weight_sha256, rejects 2-bit ternary pretenders (422), automatically flags stale/copied receipts when measured_sha256 != weight_sha256, and broadcasts an event-driven SSE audit_updated event.
+         * @summary Upserts a per-weight audit record strictly bound to weight_sha256, rejects 2-bit ternary pretenders (422), automatically flags stale/copied receipts when measured_sha256 != weight_sha256, and broadcasts an event-driven SSE audit_updated event.
+         * @param {string} family 
+         * @param {string} gen 
+         * @param {ScienceUpsertWeightAuditIn} scienceUpsertWeightAuditIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooFamiliesByFamilyGenerationsByGenAudits: async (family: string, gen: string, scienceUpsertWeightAuditIn: ScienceUpsertWeightAuditIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'family' is not null or undefined
+            assertParamExists('postZooFamiliesByFamilyGenerationsByGenAudits', 'family', family)
+            // verify required parameter 'gen' is not null or undefined
+            assertParamExists('postZooFamiliesByFamilyGenerationsByGenAudits', 'gen', gen)
+            // verify required parameter 'scienceUpsertWeightAuditIn' is not null or undefined
+            assertParamExists('postZooFamiliesByFamilyGenerationsByGenAudits', 'scienceUpsertWeightAuditIn', scienceUpsertWeightAuditIn)
+            const localVarPath = `/v1/zoo/families/{family}/generations/{gen}/audits`
+                .replace(`{${"family"}}`, encodeURIComponent(String(family)))
+                .replace(`{${"gen"}}`, encodeURIComponent(String(gen)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceUpsertWeightAuditIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Atomically claims or idempotently renews a generation lease (exclusive when track==\"\", or parallel branch track when track!=\"\") with TTL and a monotonically increasing fencing token.
+         * @summary Atomically claims or idempotently renews a generation lease (exclusive when track==\"\", or parallel branch track when track!=\"\") with TTL and a monotonically increasing fencing token.
+         * @param {string} family Family is the canonical AI species slug (e.g. zen, kai, jin).
+         * @param {string} gen Gen is the canonical generation slug (e.g. zen6, zen7, zen8).
+         * @param {ScienceClaimLeaseIn} scienceClaimLeaseIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooFamiliesByFamilyGenerationsByGenClaim: async (family: string, gen: string, scienceClaimLeaseIn: ScienceClaimLeaseIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'family' is not null or undefined
+            assertParamExists('postZooFamiliesByFamilyGenerationsByGenClaim', 'family', family)
+            // verify required parameter 'gen' is not null or undefined
+            assertParamExists('postZooFamiliesByFamilyGenerationsByGenClaim', 'gen', gen)
+            // verify required parameter 'scienceClaimLeaseIn' is not null or undefined
+            assertParamExists('postZooFamiliesByFamilyGenerationsByGenClaim', 'scienceClaimLeaseIn', scienceClaimLeaseIn)
+            const localVarPath = `/v1/zoo/families/{family}/generations/{gen}/claim`
+                .replace(`{${"family"}}`, encodeURIComponent(String(family)))
+                .replace(`{${"gen"}}`, encodeURIComponent(String(gen)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceClaimLeaseIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Records or revokes explicit release sign-off for a specific audited weight artifact, verifying weight_sha256 matches the current audited digest (409 Conflict on digest mismatch or stale checks).
+         * @summary Records or revokes explicit release sign-off for a specific audited weight artifact, verifying weight_sha256 matches the current audited digest (409 Conflict on digest mismatch or stale checks).
+         * @param {string} family 
+         * @param {string} gen 
+         * @param {ScienceConfirmWeightAuditIn} scienceConfirmWeightAuditIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooFamiliesByFamilyGenerationsByGenConfirm: async (family: string, gen: string, scienceConfirmWeightAuditIn: ScienceConfirmWeightAuditIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'family' is not null or undefined
+            assertParamExists('postZooFamiliesByFamilyGenerationsByGenConfirm', 'family', family)
+            // verify required parameter 'gen' is not null or undefined
+            assertParamExists('postZooFamiliesByFamilyGenerationsByGenConfirm', 'gen', gen)
+            // verify required parameter 'scienceConfirmWeightAuditIn' is not null or undefined
+            assertParamExists('postZooFamiliesByFamilyGenerationsByGenConfirm', 'scienceConfirmWeightAuditIn', scienceConfirmWeightAuditIn)
+            const localVarPath = `/v1/zoo/families/{family}/generations/{gen}/confirm`
+                .replace(`{${"family"}}`, encodeURIComponent(String(family)))
+                .replace(`{${"gen"}}`, encodeURIComponent(String(gen)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceConfirmWeightAuditIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Atomically releases an active generation lease when holder and fencing_token match (or SuperAdmin sets force: true).
+         * @summary Atomically releases an active generation lease when holder and fencing_token match (or SuperAdmin sets force: true).
+         * @param {string} family 
+         * @param {string} gen 
+         * @param {ScienceReleaseLeaseIn} scienceReleaseLeaseIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooFamiliesByFamilyGenerationsByGenRelease: async (family: string, gen: string, scienceReleaseLeaseIn: ScienceReleaseLeaseIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'family' is not null or undefined
+            assertParamExists('postZooFamiliesByFamilyGenerationsByGenRelease', 'family', family)
+            // verify required parameter 'gen' is not null or undefined
+            assertParamExists('postZooFamiliesByFamilyGenerationsByGenRelease', 'gen', gen)
+            // verify required parameter 'scienceReleaseLeaseIn' is not null or undefined
+            assertParamExists('postZooFamiliesByFamilyGenerationsByGenRelease', 'scienceReleaseLeaseIn', scienceReleaseLeaseIn)
+            const localVarPath = `/v1/zoo/families/{family}/generations/{gen}/release`
+                .replace(`{${"family"}}`, encodeURIComponent(String(family)))
+                .replace(`{${"gen"}}`, encodeURIComponent(String(gen)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceReleaseLeaseIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Atomically extends an active lease if and only if the caller matches both holder and current fencing_token and the lease is live.
+         * @summary Atomically extends an active lease if and only if the caller matches both holder and current fencing_token and the lease is live.
+         * @param {string} family 
+         * @param {string} gen 
+         * @param {ScienceRenewLeaseIn} scienceRenewLeaseIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooFamiliesByFamilyGenerationsByGenRenew: async (family: string, gen: string, scienceRenewLeaseIn: ScienceRenewLeaseIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'family' is not null or undefined
+            assertParamExists('postZooFamiliesByFamilyGenerationsByGenRenew', 'family', family)
+            // verify required parameter 'gen' is not null or undefined
+            assertParamExists('postZooFamiliesByFamilyGenerationsByGenRenew', 'gen', gen)
+            // verify required parameter 'scienceRenewLeaseIn' is not null or undefined
+            assertParamExists('postZooFamiliesByFamilyGenerationsByGenRenew', 'scienceRenewLeaseIn', scienceRenewLeaseIn)
+            const localVarPath = `/v1/zoo/families/{family}/generations/{gen}/renew`
+                .replace(`{${"family"}}`, encodeURIComponent(String(family)))
+                .replace(`{${"gen"}}`, encodeURIComponent(String(gen)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceRenewLeaseIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Appends a timestamped status update to a generation, attributes the actor from the validated principal, persists to SQL, and immediately pushes a live status_update event via /v1/zap and /v1/ws.
+         * @summary Appends a timestamped status update to a generation, attributes the actor from the validated principal, persists to SQL, and immediately pushes a live status_update event via /v1/zap and /v1/ws.
+         * @param {string} family 
+         * @param {string} gen 
+         * @param {SciencePostUpdateIn} sciencePostUpdateIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooFamiliesByFamilyGenerationsByGenUpdates: async (family: string, gen: string, sciencePostUpdateIn: SciencePostUpdateIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'family' is not null or undefined
+            assertParamExists('postZooFamiliesByFamilyGenerationsByGenUpdates', 'family', family)
+            // verify required parameter 'gen' is not null or undefined
+            assertParamExists('postZooFamiliesByFamilyGenerationsByGenUpdates', 'gen', gen)
+            // verify required parameter 'sciencePostUpdateIn' is not null or undefined
+            assertParamExists('postZooFamiliesByFamilyGenerationsByGenUpdates', 'sciencePostUpdateIn', sciencePostUpdateIn)
+            const localVarPath = `/v1/zoo/families/{family}/generations/{gen}/updates`
+                .replace(`{${"family"}}`, encodeURIComponent(String(family)))
+                .replace(`{${"gen"}}`, encodeURIComponent(String(gen)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(sciencePostUpdateIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Upserts one or more one-gate (G1..G12) results for a model format, recomputes GatesPassed and strict dual-format Certified status, persists the receipt, appends an update, and publishes a gate_updated SSE event.
+         * @summary Upserts one or more one-gate (G1..G12) results for a model format, recomputes GatesPassed and strict dual-format Certified status, persists the receipt, appends an update, and publishes a gate_updated SSE event.
+         * @param {string} id 
+         * @param {ScienceZooGateUpdateIn} scienceZooGateUpdateIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooModelsByIdGates: async (id: string, scienceZooGateUpdateIn: ScienceZooGateUpdateIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postZooModelsByIdGates', 'id', id)
+            // verify required parameter 'scienceZooGateUpdateIn' is not null or undefined
+            assertParamExists('postZooModelsByIdGates', 'scienceZooGateUpdateIn', scienceZooGateUpdateIn)
+            const localVarPath = `/v1/zoo/models/{id}/gates`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceZooGateUpdateIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Upserts curated editorial claims, sets the public summary, or toggles publish_gate_receipts (strictly requiring dual-format 12/12 certification before gate receipts may be published). Persists durably and broadcasts a live publication_updated event via /v1/zap and /v1/ws.
+         * @summary Upserts curated editorial claims, sets the public summary, or toggles publish_gate_receipts (strictly requiring dual-format 12/12 certification before gate receipts may be published).
+         * @param {string} id 
+         * @param {ScienceZooPublishUpdateIn} scienceZooPublishUpdateIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooModelsByIdPublish: async (id: string, scienceZooPublishUpdateIn: ScienceZooPublishUpdateIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postZooModelsByIdPublish', 'id', id)
+            // verify required parameter 'scienceZooPublishUpdateIn' is not null or undefined
+            assertParamExists('postZooModelsByIdPublish', 'scienceZooPublishUpdateIn', scienceZooPublishUpdateIn)
+            const localVarPath = `/v1/zoo/models/{id}/publish`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceZooPublishUpdateIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Updates a model\'s release status, owner, ETA, blockers, active GPU job ID, or notes, appends an audit entry, and publishes a live model_updated event via /v1/zap and /v1/ws.
+         * @summary Updates a model\'s release status, owner, ETA, blockers, active GPU job ID, or notes, appends an audit entry, and publishes a live model_updated event via /v1/zap and /v1/ws.
+         * @param {string} id 
+         * @param {ScienceZooStatusUpdateIn} scienceZooStatusUpdateIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooModelsByIdStatus: async (id: string, scienceZooStatusUpdateIn: ScienceZooStatusUpdateIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postZooModelsByIdStatus', 'id', id)
+            // verify required parameter 'scienceZooStatusUpdateIn' is not null or undefined
+            assertParamExists('postZooModelsByIdStatus', 'scienceZooStatusUpdateIn', scienceZooStatusUpdateIn)
+            const localVarPath = `/v1/zoo/models/{id}/status`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceZooStatusUpdateIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Appends a chronological milestone or operator update to the shared Zoo feed and broadcasts an update_posted event to live SSE clients.
+         * @summary Appends a chronological milestone or operator update to the shared Zoo feed and broadcasts an update_posted event to live SSE clients.
+         * @param {ScienceZooUpdatePostIn} scienceZooUpdatePostIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooUpdates: async (scienceZooUpdatePostIn: ScienceZooUpdatePostIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'scienceZooUpdatePostIn' is not null or undefined
+            assertParamExists('postZooUpdates', 'scienceZooUpdatePostIn', scienceZooUpdatePostIn)
+            const localVarPath = `/v1/zoo/updates`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceZooUpdatePostIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Updates the signed-in caller\'s open-research allocation percentage (0..100%) applied to all subsequent verified PoAI work receipts.
+         * @summary Updates the signed-in caller\'s open-research allocation percentage (0..100%) applied to all subsequent verified PoAI work receipts.
+         * @param {ScienceResearchAllocationUpdate} scienceResearchAllocationUpdate 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putLeaderboardAllocation: async (scienceResearchAllocationUpdate: ScienceResearchAllocationUpdate, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'scienceResearchAllocationUpdate' is not null or undefined
+            assertParamExists('putLeaderboardAllocation', 'scienceResearchAllocationUpdate', scienceResearchAllocationUpdate)
+            const localVarPath = `/v1/leaderboard/allocation`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceResearchAllocationUpdate, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Sets the CALLER\'s own public-listing preference on the leaderboard. Self only: the row written is keyed by the caller\'s validated ledger identity, so this can never edit another member\'s visibility whatever the request says. A caller opting in with no handle is given their username, so a listed row never renders as \"Anonymous\" to its own owner.
+         * @summary Sets the CALLER\'s own public-listing preference on the leaderboard.
+         * @param {ScienceUserOptinReq} scienceUserOptinReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putLeaderboardOptin: async (scienceUserOptinReq: ScienceUserOptinReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'scienceUserOptinReq' is not null or undefined
+            assertParamExists('putLeaderboardOptin', 'scienceUserOptinReq', scienceUserOptinReq)
+            const localVarPath = `/v1/leaderboard/optin`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceUserOptinReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Sets the ORG\'s listing on the cross-org global board. Only an admin of the caller\'s own org — an org admin or a platform SuperAdmin — may change it, and the org written is the caller\'s validated tenant, never a value from the request. Listing consents to publishing the org\'s usage VOLUME; cross-org spend stays restricted to platform admins regardless.
+         * @summary Sets the ORG\'s listing on the cross-org global board.
+         * @param {ScienceOrgOptinReq} scienceOrgOptinReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putLeaderboardOptinOrg: async (scienceOrgOptinReq: ScienceOrgOptinReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'scienceOrgOptinReq' is not null or undefined
+            assertParamExists('putLeaderboardOptinOrg', 'scienceOrgOptinReq', scienceOrgOptinReq)
+            const localVarPath = `/v1/leaderboard/optin/org`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceOrgOptinReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Persists authenticated updates to a generation\'s stage, docs, owner, formats, 12/12 gate progress, blockers, and next milestone, and immediately broadcasts a live SSE generation_updated event.
+         * @summary Persists authenticated updates to a generation\'s stage, docs, owner, formats, 12/12 gate progress, blockers, and next milestone, and immediately broadcasts a live SSE generation_updated event.
+         * @param {string} family 
+         * @param {string} gen 
+         * @param {ScienceUpdateGenerationIn} scienceUpdateGenerationIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putZooFamiliesByFamilyGenerationsByGen: async (family: string, gen: string, scienceUpdateGenerationIn: ScienceUpdateGenerationIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'family' is not null or undefined
+            assertParamExists('putZooFamiliesByFamilyGenerationsByGen', 'family', family)
+            // verify required parameter 'gen' is not null or undefined
+            assertParamExists('putZooFamiliesByFamilyGenerationsByGen', 'gen', gen)
+            // verify required parameter 'scienceUpdateGenerationIn' is not null or undefined
+            assertParamExists('putZooFamiliesByFamilyGenerationsByGen', 'scienceUpdateGenerationIn', scienceUpdateGenerationIn)
+            const localVarPath = `/v1/zoo/families/{family}/generations/{gen}`
+                .replace(`{${"family"}}`, encodeURIComponent(String(family)))
+                .replace(`{${"gen"}}`, encodeURIComponent(String(gen)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceUpdateGenerationIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -1394,6 +5692,528 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
 export const ScienceApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = ScienceApiAxiosParamCreator(configuration)
     return {
+        /**
+         * Removes the named dataset of the caller\'s org AND all of its examples, in one transaction.  This is not a detach: the examples are gone with the set, so a dataset cannot be resurrected by re-creating the name. A name this org does not have is 404 — never a silent success — and a name belonging to another tenant is the same 404, because the delete is predicated on the validated org. Requires a validated principal; 401 without one. Runs and scores already recorded against the dataset are telemetry events and are NOT deleted with it.
+         * @summary Removes the named dataset of the caller\'s org AND all of its examples, in one transaction.
+         * @param {string} name Name is the dataset the URL names.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteEvalDatasetsByName(name: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteEvalDatasetsByName(name, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.deleteEvalDatasetsByName']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Cleanly deregisters an autonomous agent session and broadcasts an internal-only agent_heartbeat completion frame.
+         * @summary Cleanly deregisters an autonomous agent session and broadcasts an internal-only agent_heartbeat completion frame.
+         * @param {string} agentId 
+         * @param {string} [org] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteZooAgentsByAgentId(agentId: string, org?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceAgentDeleteOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteZooAgentsByAgentId(agentId, org, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.deleteZooAgentsByAgentId']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Immediately removes a published claim by ID from a model\'s editorial publication state, persists the retraction, and broadcasts publication_updated via /v1/zap and /v1/ws.
+         * @summary Immediately removes a published claim by ID from a model\'s editorial publication state, persists the retraction, and broadcasts publication_updated via /v1/zap and /v1/ws.
+         * @param {string} id 
+         * @param {string} claimId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteZooModelsByIdPublishByClaimId(id: string, claimId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceModelDetailOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteZooModelsByIdPublishByClaimId(id, claimId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.deleteZooModelsByIdPublishByClaimId']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Is the canonical benchmarks this arena reads — the id, title, axis, item count, upstream source and direction of each, with native marking the ones the standardized harness runs today. The first 14 are the public set every major provider reports; the next 4 are the tests coding agents are judged on — DeepSWE, Terminal-Bench 4.0, SWE-Atlas QnA and SWE-Bench Pro v2 — published as claims; the rest are the Decision Suite, scored by Kai\'s own harness and published as claims citing the research run each number came from.  direction is \"higher\" or \"lower\": which way a score improves, and so which way the leaderboard orders its rows. Every score is a percentage; a latency is a fact about serving and lives in the research plane\'s runs, not here.  These ids are the vocabulary the rest of the surface takes: a run and a claim name them, and the leaderboard and compare read them from ?benchmark=. The catalog is deployment-wide and identical for every caller — there is no tenant in it.
+         * @summary Is the canonical benchmarks this arena reads — the id, title, axis, item count, upstream source and direction of each, with native marking the ones the standardized harness runs today.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getBenchmarkCatalog(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceBenchmarkCatalog>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getBenchmarkCatalog(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getBenchmarkCatalog']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists the effective claims the caller may read, each labelled with the org that made it and the user who recorded it.  Anyone reads the public claims. A signed-in caller also reads its own org\'s private ones. No caller reads another org\'s private claims — a SuperAdmin acting in that org included, since acting in an org is not membership of it. Rows under org \"admin\" are the platform\'s own curated readings: the compiled seed and any correction a SuperAdmin wrote.  Effective values only. The history of a key lives in the append-only file and is not what this op is for; a list that returned every superseded row would make the common question the hard one.
+         * @summary Lists the effective claims the caller may read, each labelled with the org that made it and the user who recorded it.
+         * @param {string} [benchmark] Benchmark filters to one benchmark id. Empty returns every benchmark.
+         * @param {string} [model] Model filters to one model. Empty returns every model.
+         * @param {string} [provider] Provider filters to one lab or leaderboard — the way to read what a single source claims across every model it covers.
+         * @param {string} [source] Source filters to one citation, which is the finest grain there is: a source is what makes two claims about one model independent rather than a restatement of each other.
+         * @param {string} [protocol] Protocol filters by HOW a claim was scored, so provider cards can be read apart from third parties running their own harness.
+         * @param {string} [org] Org filters to the claims one org made; \&quot;admin\&quot; reads the platform\&#39;s own. It narrows what the caller may already read and never widens it.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getBenchmarkClaims(benchmark?: string, model?: string, provider?: string, source?: string, protocol?: string, org?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceClaimsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getBenchmarkClaims(benchmark, model, provider, source, protocol, org, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getBenchmarkClaims']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Is the ONLY valid arm-vs-arm test: it pairs the two models on the items BOTH completed, and answers rescue and damage counts with an exact-McNemar p.  Pairing is what prevents the subset artifact — comparing one model\'s easy subset against another\'s full run — so n_common, not either arm\'s own coverage, is the number to read this by.  Both a and b are required. The benchmark defaults to gpqa_diamond.
+         * @summary Is the ONLY valid arm-vs-arm test: it pairs the two models on the items BOTH completed, and answers rescue and damage counts with an exact-McNemar p.
+         * @param {string} a A is the first model id. It is required.
+         * @param {string} b B is the second model id. It is required.
+         * @param {string} [benchmark] Benchmark is the catalog id to compare on, defaulting to gpqa_diamond.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getBenchmarkCompare(a: string, b: string, benchmark?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SciencePairing>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getBenchmarkCompare(a, b, benchmark, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getBenchmarkCompare']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns each model\'s measured score per run over time, oldest first, with the change between runs.  This is the counterweight to a leaderboard: the board shows the latest run because that is what \"how good is it\" means, and a single latest number cannot distinguish a model that has always been strong from one that just improved, or from one that regressed after a provider changed something. Both matter for routing, and only one of them is visible on a board.  Runs with no id — attempts recorded before runs existed — group under the empty run, which is honestly what they are: one undated measurement.
+         * @summary Returns each model\'s measured score per run over time, oldest first, with the change between runs.
+         * @param {string} [benchmark] Benchmark is the catalog id to read, defaulting to gpqa_diamond.
+         * @param {string} [model] Model filters to one model. Empty returns every model measured.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getBenchmarkHistory(benchmark?: string, model?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceHistoryOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getBenchmarkHistory(benchmark, model, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getBenchmarkHistory']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Answers one row per model for the benchmark named — what our own harness measured, beside what the vendor claims, and the gap between them.  The gap is the point of the arena; provider-reported claims have run materially hot against one standardized harness.  The two planes are NEVER blended, and that is the rule to read the rows by: a model we have measured but no vendor has claimed for shows published null, a model with only a claim shows measured null, and gap exists only where both do.  Published, Claims, Spread and Mean read the platform\'s own public claims (org \"admin\") and nothing else, whoever asks. Other orgs\' claims are at /v1/benchmark/claims, labelled, and reach this board only when a SuperAdmin publishes them: writing under org admin, or promoting an org\'s public claims with POST /v1/benchmark/claims/promote, which keeps the org they came from in the row\'s from.  Rows are best first. A benchmark whose score improves downward — a false-alarm rate, a share of answers that moved — is ordered lowest first, and the answer says which with direction.  n is coverage and is not decoration: two measured numbers taken over different item counts are not comparable, so read the row\'s n before reading its accuracy.
+         * @summary Answers one row per model for the benchmark named — what our own harness measured, beside what the vendor claims, and the gap between them.
+         * @param {string} [benchmark] Benchmark is the catalog id to read, defaulting to gpqa_diamond.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getBenchmarkLeaderboard(benchmark?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceLeaderboard>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getBenchmarkLeaderboard(benchmark, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getBenchmarkLeaderboard']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Are the router blends available to compose from — a named set of model arms, the rank they escalate through and the panel width that bounds fan-out — each named for the model layer as enso-<name>.  The first row is the reference blend: a worked example written in models we name, published as an example of the FORM. It is deliberately not the composition of a Hanzo-served tier — the tier name exists to abstract that — so fork it and swap arms by what the leaderboard measures on your own tasks rather than reading it as a disclosure.  The rows after it are the caller\'s org\'s stored blends, by name, the latest version of each. Anyone reads the reference; only a member of the org reads the org\'s own, and a SuperAdmin acting in an org it does not belong to reads what a stranger reads.
+         * @summary Are the router blends available to compose from — a named set of model arms, the rank they escalate through and the panel width that bounds fan-out — each named for the model layer as enso-<name>.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getBenchmarkPresets(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SciencePresetList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getBenchmarkPresets(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getBenchmarkPresets']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Is the datasets your org has, each with its name, description, metadata and timestamps.  It is the only way to enumerate what an org holds. Requires a validated principal; 401 without one. Every row is filtered on the validated org, so there is no parameter that reaches another tenant\'s datasets. The item count is NOT populated here — read one dataset to get it.
+         * @summary Is the datasets your org has, each with its name, description, metadata and timestamps.
+         * @param {number} [limit] Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getEvalDatasets(limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceDatasetList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEvalDatasets(limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getEvalDatasets']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one dataset of the caller\'s org by name, together with its live item count — the one read that answers how big the set actually is.  A name this org does not have is 404, which is also what another tenant\'s dataset looks like from here. Requires a validated principal; 401 without one.
+         * @summary Returns one dataset of the caller\'s org by name, together with its live item count — the one read that answers how big the set actually is.
+         * @param {string} name Name is the dataset the URL names.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getEvalDatasetsByName(name: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceDatasetView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEvalDatasetsByName(name, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getEvalDatasetsByName']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Is the examples in one of your datasets — the set is named in the path, because this collection only exists inside one.  Archived examples are included, so the caller sees the whole set rather than only what a run would use. Requires a validated principal; 401 without one, and the read is filtered on the validated org, so naming another tenant\'s dataset returns nothing rather than its contents.
+         * @summary Is the examples in one of your datasets — the set is named in the path, because this collection only exists inside one.
+         * @param {string} name Dataset is the set to read, from the path — this collection only exists inside one.
+         * @param {number} [limit] Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getEvalDatasetsByNameItems(name: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceItemList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEvalDatasetsByNameItems(name, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getEvalDatasetsByNameItems']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Is the judges your org has defined, each with its judge model, criteria and the score name it writes under.  Requires a validated principal; 401 without one, and the listing is filtered on the validated org.
+         * @summary Is the judges your org has defined, each with its judge model, criteria and the score name it writes under.
+         * @param {number} [limit] Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getEvalEvaluators(limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceEvaluatorList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEvalEvaluators(limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getEvalEvaluators']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Is your org\'s AI overview board over a window: totals (generations, prompt and completion tokens, cost in cents, errors, success rate, distinct models and users), a gap-filled time series, a per-model breakdown with the long tail folded into \"other\", and latency percentiles read from the GenAI spans.  The window the answer was actually computed over is echoed back, so a client never has to infer it. A platform admin sees the board across ALL orgs; everyone else sees their own.  The board is HONEST-EMPTY where it cannot be computed: with no datastore wired, or under a named project scope the usage ledger does not yet carry, it answers a valid board with zero totals and a flat series rather than a fabricated number or a 500. Requires a validated principal; 401 without one.
+         * @summary Is your org\'s AI overview board over a window: totals (generations, prompt and completion tokens, cost in cents, errors, success rate, distinct models and users), a gap-filled time series, a per-model breakdown with the long tail folded into \"other\", and latency percentiles read from the GenAI spans.
+         * @param {string} [range] Range is 24h (the default), 7d or 30d. Anything else normalises to 24h rather than failing, so the board always has a valid window.
+         * @param {string} [interval] Interval overrides the bucket the series is grouped into: \&quot;hour\&quot; or \&quot;day\&quot;. Any other value leaves the range\&#39;s own default in place.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getEvalMetrics(range?: string, interval?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceBoard>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEvalMetrics(range, interval, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getEvalMetrics']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Is the score shapes your org has declared — each name\'s data type, its numeric bounds and its allowed categories.  Requires a validated principal; 401 without one, and the listing is filtered on the validated org.
+         * @summary Is the score shapes your org has declared — each name\'s data type, its numeric bounds and its allowed categories.
+         * @param {number} [limit] Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getEvalRubrics(limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceScoreConfigList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEvalRubrics(limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getEvalRubrics']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Is your past runs and how they scored — the dataset and model, the judge model, how many examples were attempted and how many scored, the average score, and when it happened.  Requires a validated principal; 401 without one, and rows are filtered on the validated org. These records come from the metastore rather than the datastore, so they are readable on a deployment with no telemetry wired — but a run\'s traces and scores are not.
+         * @summary Is your past runs and how they scored — the dataset and model, the judge model, how many examples were attempted and how many scored, the average score, and when it happened.
+         * @param {string} [datasetName] Dataset narrows to the runs against one dataset.
+         * @param {number} [limit] Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getEvalRuns(datasetName?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceRuns>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEvalRuns(datasetName, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getEvalRuns']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Answers a benchmark run of the caller\'s org: its status, and once graded each arm\'s counts, share and Wilson interval, the pair\'s exact McNemar p, and the ledger ids and receipts. It never carries an item, a prompt, a gold answer or a completion; the items are sealed. Any run that is not the caller org\'s is 404, which is what another tenant\'s run looks like from here.
+         * @summary Answers a benchmark run of the caller\'s org: its status, and once graded each arm\'s counts, share and Wilson interval, the pair\'s exact McNemar p, and the ledger ids and receipts.
+         * @param {string} id ID is the run\&#39;s eval id, from the URL.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getEvalRunsById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceBenchmarkRun>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEvalRunsById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getEvalRunsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Is the score events your org has recorded, narrowed by any of name, runName and traceId.  The org is bound as an authoritative predicate on the query, never taken from a header, so a filter can narrow the caller\'s own scores but can never widen past them. Requires a validated principal; 401 without one. Scores live in the datastore, so a deployment with none wired answers 503 rather than an empty page that would read as \"no scores\".
+         * @summary Is the score events your org has recorded, narrowed by any of name, runName and traceId.
+         * @param {string} [name] Name narrows to one score name.
+         * @param {string} [runName] RunName narrows to the scores of one run.
+         * @param {string} [traceId] TraceID narrows to the scores on one model call.
+         * @param {string} [runId] RunID narrows to scores linked to one shared execution run id.
+         * @param {string} [studyId] StudyID narrows to scores linked to one study id.
+         * @param {string} [benchmarkId] BenchmarkID narrows to scores linked to one benchmark id.
+         * @param {string} [candidateId] CandidateID narrows to scores linked to one evolution candidate id.
+         * @param {number} [limit] Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getEvalScores(name?: string, runName?: string, traceId?: string, runId?: string, studyId?: string, benchmarkId?: string, candidateId?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceScoreList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEvalScores(name, runName, traceId, runId, studyId, benchmarkId, candidateId, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getEvalScores']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Is the traces behind your evaluations — one per model call an evaluation made, carrying its input, output, model and timing — narrowed by any of sessionId, runName and datasetName.  Scoped by org AND by project: the project is the caller\'s server-minted scope, not a parameter, so it cannot be widened by asking. Requires a validated principal; 401 without one. Traces live in the datastore, so a deployment with none wired answers 503 rather than an empty page.
+         * @summary Is the traces behind your evaluations — one per model call an evaluation made, carrying its input, output, model and timing — narrowed by any of sessionId, runName and datasetName.
+         * @param {string} [sessionId] SessionID narrows to one session, which for an evaluation is one run.
+         * @param {string} [runName] RunName narrows to the calls one run made.
+         * @param {string} [datasetName] Dataset narrows to the calls made against one dataset.
+         * @param {string} [runId] RunID narrows to traces linked to one shared execution run id.
+         * @param {string} [studyId] StudyID narrows to traces linked to one study id.
+         * @param {string} [benchmarkId] BenchmarkID narrows to traces linked to one benchmark id.
+         * @param {string} [candidateId] CandidateID narrows to traces linked to one evolution candidate id.
+         * @param {number} [limit] Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getEvalTraces(sessionId?: string, runName?: string, datasetName?: string, runId?: string, studyId?: string, benchmarkId?: string, candidateId?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceTraceList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEvalTraces(sessionId, runName, datasetName, runId, studyId, benchmarkId, candidateId, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getEvalTraces']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Is every experiment in the caller\'s org, with its variants, status and decision, ordered by project then id.  Scoped to the org resolved from the validated principal — a distinct org is a distinct physical store, so no query here can reach another tenant\'s rows — and further narrowed to the caller\'s project scope when the credential carries one. A principal with NO project scope sees the org\'s experiments across all of its projects, which is the answer a reader most often expects to be filtered and is not.  Requires a validated principal; refuses without one rather than answering an empty list.
+         * @summary Is every experiment in the caller\'s org, with its variants, status and decision, ordered by project then id.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getExperiment(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceExperimentList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getExperiment(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getExperiment']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Is one experiment\'s definition and lifecycle: variants, weights, control arm, status and winner.  It reads the registry row only — the definition and the decision, never live measurements. Assignment lives in the flags plane and outcomes in analytics; this is the value that names both.  Scoped to the caller\'s org and project from the validated principal, so another tenant\'s experiment of the same id is simply not found. An id that is not a legal slug is answered the same way, without a store read — the shape check and the existence check are one answer, so neither leaks the other.
+         * @summary Is one experiment\'s definition and lifecycle: variants, weights, control arm, status and winner.
+         * @param {string} id ID is the experiment the URL names.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getExperimentById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceTrial>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getExperimentById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getExperimentById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Is the variant one subject is bucketed into, and the payload that variant carries.  The bucketing is a deterministic hash of the subject under the experiment\'s current policy version. Whenever the subject is enrolled (on=true, non-empty variant), assign persists an immutable ExperimentExposure fact stamped with the active policy version so future analysis attributes the subject to the exact arm it saw even if rollout weights or targeting rules later change.  An empty variant with on false is not an error — it means the flag returned nothing for this subject, so the subject is not enrolled. A flags engine that is unavailable refuses rather than defaulting to an arm. Requires a validated principal, and the experiment must exist in the caller\'s org and project.
+         * @summary Is the variant one subject is bucketed into, and the payload that variant carries.
+         * @param {string} id ID is the experiment the URL names.
+         * @param {string} subject Subject is the unit to bucket — a user, org, session or audience key, matching the experiment\&#39;s subjectKind.
+         * @param {string} [props] Props is a JSON object of person properties for targeting. A value that is not valid JSON is dropped rather than refused, so a malformed one changes the bucketing without saying so.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getExperimentByIdAssign(id: string, subject: string, props?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceAssignment>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getExperimentByIdAssign(id, subject, props, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getExperimentByIdAssign']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Is whether the experiments subsystem is mounted and serving in this process.  It answers unconditionally. It proves exactly one thing — that this binary registered the experiments routes and is dispatching them — and deliberately no more: it reads no principal, opens no per-org registry, and touches neither the flags engine nor the analytics plane, so a 200 here says nothing about whether a given tenant\'s store will open or whether an analysis can run. It is the only route on this surface that needs no org.  The static path is registered ahead of the /:id read, so it always wins the first-match scan. \"health\" is a legal experiment id, which means an experiment created under that id can never be fetched by id — pick another.
+         * @summary Is whether the experiments subsystem is mounted and serving in this process.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getExperimentHealth(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceHealth>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getExperimentHealth(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getExperimentHealth']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Ranks AI usage over a window, either the users of the caller\'s own org or organizations against each other, and always reports the caller\'s own standing even when it falls outside the returned page. Identities are private by default: a caller sees themselves, plus the peers or orgs that opted into public listing, and only an admin sees their own org\'s members named. Cross-org spend is restricted to platform admins. When the warehouse is not connected the board answers empty with available=false rather than a fabricated rank.
+         * @summary Ranks AI usage over a window, either the users of the caller\'s own org or organizations against each other, and always reports the caller\'s own standing even when it falls outside the returned page.
+         * @param {string} [scope] Scope picks the board: \&quot;personal\&quot; (default) ranks the caller among their own org\&#39;s users, \&quot;org\&quot; is that same org board named for an admin, \&quot;global\&quot; ranks organizations against each other.
+         * @param {string} [metric] Metric is the value ranked: tokens (default), requests, or cost.
+         * @param {string} [period] Period is the window ranked: day, week, month (default) or all.
+         * @param {number} [limit] Limit caps the rows returned, clamped to 100. Defaults to 10, which is also what a non-positive or unparseable value takes.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLeaderboard(scope?: string, metric?: string, period?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceLeaderboardView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLeaderboard(scope, metric, period, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getLeaderboard']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the per-day usage series for ONE authorized subject — the points a contribution heatmap and a timeline are drawn from, gap-filled so every day in the range is present. Authorization is resolved server-side from the validated principal, so a caller can never widen the subject past what they are entitled to: a non-admin reads only themselves and their own org. subject=project answers empty with a note, because the usage ledger records no project column yet. When the warehouse is not connected the series answers empty with available=false rather than fabricated days.
+         * @summary Returns the per-day usage series for ONE authorized subject — the points a contribution heatmap and a timeline are drawn from, gap-filled so every day in the range is present.
+         * @param {string} [subject] Subject is what the series is about: \&quot;user\&quot; (default), \&quot;org\&quot; or \&quot;project\&quot;.
+         * @param {string} [id] ID names the subject within what the caller is entitled to see. Omitted (or \&quot;me\&quot;) it is the caller themselves, or their own org. Another user requires org admin and must belong to the caller\&#39;s org; another org requires a SuperAdmin.
+         * @param {string} [from] From is the first day of the range, \&quot;2006-01-02\&quot;. Defaults to 90 days back.
+         * @param {string} [to] To is the last day of the range, \&quot;2006-01-02\&quot;. Defaults to today; the span is clamped to 366 days.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLeaderboardActivity(subject?: string, id?: string, from?: string, to?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceActivityView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLeaderboardActivity(subject, id, from, to, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getLeaderboardActivity']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the signed-in caller\'s active open-research allocation split (defaulting to the DAO policy of 20% open research / 80% contributor payout).
+         * @summary Returns the signed-in caller\'s active open-research allocation split (defaulting to the DAO policy of 20% open research / 80% contributor payout).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLeaderboardAllocation(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceResearchAllocationView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLeaderboardAllocation(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getLeaderboardAllocation']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Public once the org opts into the public leaderboard (PUT /v1/leaderboard/optin or PUT /v1/leaderboard/optin/org). Name the handle or org slug with the .svg extension. theme=dark|light, style=flat|card, fields= and label= (at most 24 characters) choose the look. Cached hourly in-process and at the edge (stale-while-revalidate 24h) and answers 304 to a matching ETag; every word on it is escaped. An unlisted org and an unknown handle are the same 404. No credential is needed.
+         * @summary The README badge of a listed org\'s leaderboard rank, as an SVG
+         * @param {string} handle 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLeaderboardBadgeByHandle(handle: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLeaderboardBadgeByHandle(handle, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getLeaderboardBadgeByHandle']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the ranked Fastest Tokens/sec hardware leaderboard ordered by decode_tok_per_sec descending. Filters to verified signed-binary / TEE-attested runs by default so unverified builds cannot climb the official rankings.
+         * @summary Returns the ranked Fastest Tokens/sec hardware leaderboard ordered by decode_tok_per_sec descending.
+         * @param {string} [gpuVendor] 
+         * @param {string} [gpuArch] 
+         * @param {string} [model] 
+         * @param {string} [quant] 
+         * @param {string} [includeUnverified] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLeaderboardBenchmarks(gpuVendor?: string, gpuArch?: string, model?: string, quant?: string, includeUnverified?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceBenchmarkBoardOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLeaderboardBenchmarks(gpuVendor, gpuArch, model, quant, includeUnverified, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getLeaderboardBenchmarks']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one public shareable benchmark result card by id, including its global rank, hardware specs, trust tier, and public PoAI research-split summary.
+         * @summary Returns one public shareable benchmark result card by id, including its global rank, hardware specs, trust tier, and public PoAI research-split summary.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLeaderboardBenchmarksById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceBenchmarkCardOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLeaderboardBenchmarksById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getLeaderboardBenchmarksById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Aggregates verified (signed_binary / tee_attested) benchmark telemetry by (gpu_arch, gpu_name, runtime_backend, model, quant, engine_version), returning sample counts, median/max decode tok/s, median prefill tok/s, and median TTFT.
+         * @summary Aggregates verified (signed_binary / tee_attested) benchmark telemetry by (gpu_arch, gpu_name, runtime_backend, model, quant, engine_version), returning sample counts, median/max decode tok/s, median prefill tok/s, and median TTFT.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLeaderboardBenchmarksSummary(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceBenchmarkSummaryOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLeaderboardBenchmarksSummary(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getLeaderboardBenchmarksSummary']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Ranks everyone on the hanzo.ai/beta waitlist by one score: 1 per star on GitHub verified for the record and 1 per founder link followed, plus 1 per org that signed up with its referral code, plus 20 per such org that has made metered spend, plus 1 per 100,000 tokens the person used, all time. Ties go to the earlier application. Share clicks count for nothing.  Everyone who ever applied is on it. A form filed before the person had an account is a row of its own (no name, score 0, the day it was filed) until their account\'s record claims it, and the record then begins when the form did.  A row is named only for a person who opted into the public board (PUT /v1/leaderboard/optin); the caller always sees their own row named. Tokens are a range on every row and exact on a named row and the caller\'s. `tokens` and `referrals` say whether the warehouse and the referral service answered; a term that did not is left out of every score alike.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
+         * @summary Ranks everyone on the hanzo.ai/beta waitlist by one score: 1 per star on GitHub verified for the record and 1 per founder link followed, plus 1 per org that signed up with its referral code, plus 20 per such org that has made metered spend, plus 1 per 100,000 tokens the person used, all time.
+         * @param {number} [limit] Limit caps the rows, clamped to 1..100. Defaults to 25, which is also what a non-positive value takes.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLeaderboardBeta(limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceBetaBoard>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLeaderboardBeta(limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getLeaderboardBeta']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the ranked bug hunters and bounty contributors, and the recent bug and bounty awards. It is public: no credential is needed, and a signed-in reader also gets their own standing. Only an org that listed itself is named, under the handle it chose, and only an org on the standing\'s line (confirmed, and not one the platform holds for itself) is ranked; every score is the standing\'s own. Nothing is typed in: every row is an award in the ledger.
+         * @summary Returns the ranked bug hunters and bounty contributors, and the recent bug and bounty awards.
+         * @param {number} [limit] Limit caps the hunter and award rows returned, clamped to 1..100. Defaults to 25.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLeaderboardBounty(limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceBountyBoard>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLeaderboardBounty(limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getLeaderboardBounty']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Holds one text/event-stream open and pushes a `message` frame for each line as it happens, after replaying the last 20. `data` is `{id, kind, at, handle, detail}`, where kind is joined, referred, tried, milestone, hour, bounty, level or expert. `handle` is masked in the middle, whole for an org that listed itself and empty for one that withdrew. At most 30 lines a minute. A `: ping` comment is written every 25 seconds. There is no resume: a reader that reconnects is replayed the last 20. No credential is needed to read it.
+         * @summary Stream the board\'s live lines to anyone as Server-Sent Events
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLeaderboardFeed(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLeaderboardFeed(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getLeaderboardFeed']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns every ranked org as a star, for a page to draw the community as a galaxy: each star holds its band in the reward program\'s level table, a coarse size (a factor of two), the star of the org that referred it, if any, and, only for the ranks the reader has earned a view of, its exact points and the name the standing shows for it. The window is the standing\'s: a signed-in reader sees their own star, five ranks below it and as many above as their points have earned; a reader who is not signed in sees the last ranks, where a newcomer starts. Every other star has `points` of -1 and no name, and is still drawn. The stars are columns of equal length, best first, and `center` is the tokens used and the orgs active in the last 24 hours. A star\'s id is opaque: it is the same wherever this answer mentions that star, names no org, and is replaced on the next read, about a minute later. A signed-in reader gets `self`, the id of their own star. Names are the standing\'s: masked in the middle, whole where the org listed itself, empty where it withdrew. No org id, handle or email is sent. No credential is needed to read it.
+         * @summary Returns every ranked org as a star, for a page to draw the community as a galaxy: each star holds its band in the reward program\'s level table, a coarse size (a factor of two), the star of the org that referred it, if any, and, only for the ranks the reader has earned a view of, its exact points and the name the standing shows for it.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLeaderboardGalaxy(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceGalaxyView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLeaderboardGalaxy(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getLeaderboardGalaxy']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the caller\'s own public-listing preference and their org\'s, each with whether the caller may change it. Public listing is opt-in and private by default, so a fresh caller reads listed=false for both.
+         * @summary Returns the caller\'s own public-listing preference and their org\'s, each with whether the caller may change it.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLeaderboardOptin(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceOptinView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLeaderboardOptin(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getLeaderboardOptin']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the signed-in caller\'s settled PoAI benchmark/mining receipts and cumulative contributor vs open-research totals.
+         * @summary Returns the signed-in caller\'s settled PoAI benchmark/mining receipts and cumulative contributor vs open-research totals.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLeaderboardPayouts(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SciencePayoutsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLeaderboardPayouts(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getLeaderboardPayouts']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns how fast the platform is being used and is spreading, as counts by day for thirty days and by hour for the last day: tokens used, orgs active, orgs signed up, orgs that came through a referral link, orgs using a model for the first time (with the models most tried), and how many different models were in use (variety). Every series is read from where cloud records it; one that cannot be read is left out and named in `missing`, and the ones nothing records today (orgs trying a product, shares) are always named there. Counts only: no org, no name. No credential is needed to read it.
+         * @summary Returns how fast the platform is being used and is spreading, as counts by day for thirty days and by hour for the last day: tokens used, orgs active, orgs signed up, orgs that came through a referral link, orgs using a model for the first time (with the models most tried), and how many different models were in use (variety).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLeaderboardPulse(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SciencePulseView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLeaderboardPulse(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getLeaderboardPulse']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the public board of who has used and built the most on Hanzo, shown as a window around the reader. Every org IAM holds is ranked, by points: tokens used, referrals, verified stars, follows and bounty awards. A signed-in reader sees their own rank, the ranks just below it and as many above it as their points have earned; the rest are counted in `locked` and never sent. A reader who is not signed in sees the last ranks, where a newcomer starts. Names are masked in the middle; the reader\'s own is whole, an org that listed itself is whole, and one that withdrew has none. No credential is needed to read it.
+         * @summary Returns the public board of who has used and built the most on Hanzo, shown as a window around the reader.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getLeaderboardStanding(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceStandingView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getLeaderboardStanding(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getLeaderboardStanding']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
         /**
          * Returns the /v1/science service manifest and capability discovery payload.
          * @summary Returns the /v1/science service manifest and capability discovery payload.
@@ -1495,7 +6315,7 @@ export const ScienceApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getScienceHealth(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceHealthOut>> {
+        async getScienceHealth(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceScienceHealthOut>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getScienceHealth(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ScienceApi.getScienceHealth']?.[localVarOperationServerIndex]?.url;
@@ -1513,6 +6333,18 @@ export const ScienceApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getScienceHypotheses(id, designHash, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ScienceApi.getScienceHypotheses']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists the org\'s computers, each once, under the device id its worker claims under.
+         * @summary Lists the org\'s computers, each once, under the device id its worker claims under.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getScienceMachines(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceMachinesOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getScienceMachines(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getScienceMachines']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1557,7 +6389,7 @@ export const ScienceApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getScienceProgramsById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceProgram>> {
+        async getScienceProgramsById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceScienceProgram>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getScienceProgramsById(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ScienceApi.getScienceProgramsById']?.[localVarOperationServerIndex]?.url;
@@ -1623,8 +6455,8 @@ export const ScienceApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Lists benchmark runs from /v1/research/runs enriched with authoritative server-side look counts and hypothesis registration metadata.
-         * @summary Lists benchmark runs from /v1/research/runs enriched with authoritative server-side look counts and hypothesis registration metadata.
+         * Lists the runs on the fleet queue, with their machine, who asked and why they wait, beside the /v1/research/runs ledger enriched with server-side look counts and hypothesis registration metadata.
+         * @summary Lists the runs on the fleet queue, with their machine, who asked and why they wait, beside the /v1/research/runs ledger enriched with server-side look counts and hypothesis registration metadata.
          * @param {string} [study] 
          * @param {string} [benchmark] 
          * @param {string} [candidate] 
@@ -1708,6 +6540,584 @@ export const ScienceApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns the full Frontier LLM Model Zoo overview summary (KPIs, all 8 generations zen1..zen8, specialist family counts, recent updates, and hardware classes). Browsers sending Accept: text/html receive the dashboard.
+         * @summary Returns the full Frontier LLM Model Zoo overview summary (KPIs, all 8 generations zen1..zen8, specialist family counts, recent updates, and hardware classes).
+         * @param {string} [org] Org optionally selects the target organization (defaults to the public org \&quot;hanzo\&quot; for public reads, or the caller\&#39;s acting org when authenticated).
+         * @param {boolean} [includePrivate] IncludePrivate requests private lab runs, studies, datasets, and org/personal memory banks. Refused 403 unless the caller is a SuperAdmin (owner&#x3D;&#x3D;\&quot;admin\&quot;) or authenticated into the target organization.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZoo(org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceZooHomeOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZoo(org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZoo']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns live on-chain Zoo/Hanzo L1 and Quasar consensus state (15s TTL cached, graceful degradation on timeout), PoAI anchor receipts, and ZIP links.
+         * @summary Returns live on-chain Zoo/Hanzo L1 and Quasar consensus state (15s TTL cached, graceful degradation on timeout), PoAI anchor receipts, and ZIP links.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooChain(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceChainOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooChain(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooChain']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the unified zoo.network Open Network Social Commons feed across all shareable AI artifact kinds (weight, mem, agent, dataset, policy, system, study). Accepts ?kind=hmem as a backwards-compatible alias for mem.
+         * @summary Returns the unified zoo.network Open Network Social Commons feed across all shareable AI artifact kinds (weight, mem, agent, dataset, policy, system, study).
+         * @param {string} [kind] 
+         * @param {string} [compatibleModel] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooCommons(kind?: string, compatibleModel?: string, q?: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceCommonsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooCommons(kind, compatibleModel, q, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooCommons']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one Open Network Social Commons artifact by ID.
+         * @summary Returns one Open Network Social Commons artifact by ID.
+         * @param {string} id 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooCommonsById(id: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceCommonsArtifact>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooCommonsById(id, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooCommonsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Self-contained interactive dark research dashboard covering all 10 AI species (Zen 1–8, Kai, Enso, Sekai, Jin, Satori, Zoo, Search, Guard, Agents), 12/12 dual-format hanzo-gate readiness, live SSE status feed, and authenticated management controls.
+         * @summary Serve the Hanzo × Zoo Global AI Zoo Dashboard
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooDashboard(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooDashboard(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooDashboard']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Indexes training & evaluation datasets referenced across visible research studies, benchmarks, runs, and artifacts.
+         * @summary Indexes training & evaluation datasets referenced across visible research studies, benchmarks, runs, and artifacts.
+         * @param {string} [domain] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooDatasets(domain?: string, q?: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceDatasetsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooDatasets(domain, q, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooDatasets']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns all canonical AI species (Zen, Kai, Enso, Sekai, Jin, Satori, Zoo, Search, Guard, Agents) with generation counts, release readiness, format coverage, and 12/12 hanzo-gate dual-format status.
+         * @summary Returns all canonical AI species (Zen, Kai, Enso, Sekai, Jin, Satori, Zoo, Search, Guard, Agents) with generation counts, release readiness, format coverage, and 12/12 hanzo-gate dual-format status.
+         * @param {string} [species] 
+         * @param {string} [family] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooFamilies(species?: string, family?: string, q?: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceFamiliesOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooFamilies(species, family, q, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooFamilies']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns full detail for one canonical AI species, including every generation card, documentation, formats, 12/12 gate progress, live joined science runs, and recent status updates.
+         * @summary Returns full detail for one canonical AI species, including every generation card, documentation, formats, 12/12 gate progress, live joined science runs, and recent status updates.
+         * @param {string} family 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooFamiliesByFamily(family: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceFamilyDetailOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooFamiliesByFamily(family, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooFamiliesByFamily']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns a deep view of one generation inside an AI species, including full documentation, formats, gate receipts, benchmarks, blockers, live runs, and status update timeline.
+         * @summary Returns a deep view of one generation inside an AI species, including full documentation, formats, gate receipts, benchmarks, blockers, live runs, and status update timeline.
+         * @param {string} family 
+         * @param {string} gen 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooFamiliesByFamilyGenerationsByGen(family: string, gen: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceGenerationDetailOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooFamiliesByFamilyGenerationsByGen(family, gen, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooFamiliesByFamilyGenerationsByGen']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns open network federated training & DSO status (ZIP-0410 / ZIP-0423), honestly distinguishing spec_and_reference from live_rounds.
+         * @summary Returns open network federated training & DSO status (ZIP-0410 / ZIP-0423), honestly distinguishing spec_and_reference from live_rounds.
+         * @param {string} [org] Org optionally selects the target organization (defaults to the public org \&quot;hanzo\&quot; for public reads, or the caller\&#39;s acting org when authenticated).
+         * @param {boolean} [includePrivate] IncludePrivate requests private lab runs, studies, datasets, and org/personal memory banks. Refused 403 unless the caller is a SuperAdmin (owner&#x3D;&#x3D;\&quot;admin\&quot;) or authenticated into the target organization.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooFederated(org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceFederatedOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooFederated(org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooFederated']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the authenticated Autonomous Science Fleet summary, live agent attribution table, correlated active leases, and structured alerts.
+         * @summary Returns the authenticated Autonomous Science Fleet summary, live agent attribution table, correlated active leases, and structured alerts.
+         * @param {string} [org] 
+         * @param {string} [status] 
+         * @param {string} [targetModel] 
+         * @param {string} [machineId] 
+         * @param {string} [phase] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooFleet(org?: string, status?: string, targetModel?: string, machineId?: string, phase?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceFleetOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooFleet(org, status, targetModel, machineId, phase, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooFleet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns all 8 core generations (zen1..zen8) and all 6 permanent specialist families with aggregate gate, format, and release progress.
+         * @summary Returns all 8 core generations (zen1..zen8) and all 6 permanent specialist families with aggregate gate, format, and release progress.
+         * @param {string} [org] Org optionally selects the target organization (defaults to the public org \&quot;hanzo\&quot; for public reads, or the caller\&#39;s acting org when authenticated).
+         * @param {boolean} [includePrivate] IncludePrivate requests private lab runs, studies, datasets, and org/personal memory banks. Refused 403 unless the caller is a SuperAdmin (owner&#x3D;&#x3D;\&quot;admin\&quot;) or authenticated into the target organization.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooGenerations(org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceZooGenerationsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooGenerations(org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooGenerations']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns full generation or specialist family detail including every model, paired format 12/12 gate breakdown (G1..G12), blockers, ETA, and updates (strictly redacting Zen 8 internals on public reads).
+         * @summary Returns full generation or specialist family detail including every model, paired format 12/12 gate breakdown (G1..G12), blockers, ETA, and updates (strictly redacting Zen 8 internals on public reads).
+         * @param {string} gen 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooGenerationsByGen(gen: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceZooGenerationDetailOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooGenerationsByGen(gen, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooGenerationsByGen']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reports liveness of /v1/zoo and live readiness of its composed upstream sources (research, models, and chain).
+         * @summary Reports liveness of /v1/zoo and live readiness of its composed upstream sources (research, models, and chain).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooHealth(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceHealthOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooHealth(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooHealth']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns cross-model Shared Memory Banks mountable across compatible Zoo models and monetizable on zoo.network.
+         * @summary Returns cross-model Shared Memory Banks mountable across compatible Zoo models and monetizable on zoo.network.
+         * @param {string} [kind] 
+         * @param {string} [compatibleModel] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooMemoryBanks(kind?: string, compatibleModel?: string, q?: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceMemoryBanksOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooMemoryBanks(kind, compatibleModel, q, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooMemoryBanks']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one Shared Memory Bank by ID, enforcing scope visibility.
+         * @summary Returns one Shared Memory Bank by ID, enforcing scope visibility.
+         * @param {string} id 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooMemoryBanksById(id: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceMemoryBank>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooMemoryBanksById(id, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooMemoryBanksById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns every model in the Model Zoo with real benchmark scores, strictly measured 0..100 radar axes (null when unmeasured), telemetry, and compatible shared memory banks.
+         * @summary Returns every model in the Model Zoo with real benchmark scores, strictly measured 0..100 radar axes (null when unmeasured), telemetry, and compatible shared memory banks.
+         * @param {string} [family] 
+         * @param {string} [tier] 
+         * @param {string} [status] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooModels(family?: string, tier?: string, status?: string, q?: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceModelsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooModels(family, tier, status, q, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooModels']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one Zoo model by ID, including radar axes, benchmarks, telemetry, recent runs, shared memory banks, 12-gate format status, provenance, and chronological updates (strictly redacting Zen 8 internals on public reads).
+         * @summary Returns one Zoo model by ID, including radar axes, benchmarks, telemetry, recent runs, shared memory banks, 12-gate format status, provenance, and chronological updates (strictly redacting Zen 8 internals on public reads).
+         * @param {string} id 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooModelsById(id: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceModelDetailOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooModelsById(id, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooModelsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the aggregated Zoo summary across models, studies, runs, datasets, verified discoveries, Satori milestones, federated DSO status, shared memory banks / social commons, and live chain state.
+         * @summary Returns the aggregated Zoo summary across models, studies, runs, datasets, verified discoveries, Satori milestones, federated DSO status, shared memory banks / social commons, and live chain state.
+         * @param {string} [org] Org optionally selects the target organization (defaults to the public org \&quot;hanzo\&quot; for public reads, or the caller\&#39;s acting org when authenticated).
+         * @param {boolean} [includePrivate] IncludePrivate requests private lab runs, studies, datasets, and org/personal memory banks. Refused 403 unless the caller is a SuperAdmin (owner&#x3D;&#x3D;\&quot;admin\&quot;) or authenticated into the target organization.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooOverview(org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceOverviewOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooOverview(org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooOverview']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the complete flat and lineage-indexed Release Audit Matrix across every visible AI species and generation (Zen 1–8 + specialist species), combining catalog weights, per-weight audit checks, active leases, and confirmation sign-offs while strictly enforcing privacy isolation.
+         * @summary Returns the complete flat and lineage-indexed Release Audit Matrix across every visible AI species and generation (Zen 1–8 + specialist species), combining catalog weights, per-weight audit checks, active leases, and confirmation sign-offs while strictly enforcing privacy isolation.
+         * @param {string} [species] 
+         * @param {string} [family] 
+         * @param {string} [status] 
+         * @param {string} [confirmed] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooReleaseIndex(species?: string, family?: string, status?: string, confirmed?: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceReleaseIndexOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooReleaseIndex(species, family, status, confirmed, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooReleaseIndex']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Provides a filterable, cursor-paginated explorer across all visible training, evolution, inference, systems, memory, federated, and benchmark runs.
+         * @summary Provides a filterable, cursor-paginated explorer across all visible training, evolution, inference, systems, memory, federated, and benchmark runs.
+         * @param {string} [domain] 
+         * @param {string} [model] 
+         * @param {string} [study] 
+         * @param {string} [benchmark] 
+         * @param {string} [scientist] 
+         * @param {string} [outcome] 
+         * @param {string} [q] 
+         * @param {number} [limit] 
+         * @param {string} [cursor] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooRuns(domain?: string, model?: string, study?: string, benchmark?: string, scientist?: string, outcome?: string, q?: string, limit?: number, cursor?: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceZooRunsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooRuns(domain, model, study, benchmark, scientist, outcome, q, limit, cursor, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooRuns']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one model specimen or checkpoint by ID with parameter counts (null when unknown), observed weights metadata, dataset tags, explicit parent lineage, lineage policy, DAO governance, benchmarks, and recent runs.
+         * @summary Returns one model specimen or checkpoint by ID with parameter counts (null when unknown), observed weights metadata, dataset tags, explicit parent lineage, lineage policy, DAO governance, benchmarks, and recent runs.
+         * @param {string} id ID is the canonical specimen or checkpoint identifier (URL-unescaped, case-insensitive fallback).
+         * @param {string} [org] Org optionally selects the target organization.
+         * @param {boolean} [includePrivate] IncludePrivate requests private lab checkpoints and internal base-model edges (403 unless authorized).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooSpecimensById(id: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceZooSpecimenOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooSpecimensById(id, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooSpecimensById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Performs a cycle-safe upstream BFS walk over a specimen\'s base models, merged parents, and pretraining corpora with transitive license and decontamination summaries.
+         * @summary Performs a cycle-safe upstream BFS walk over a specimen\'s base models, merged parents, and pretraining corpora with transitive license and decontamination summaries.
+         * @param {string} id ID is the canonical specimen or checkpoint identifier (URL-unescaped, case-insensitive fallback).
+         * @param {string} [org] Org optionally selects the target organization.
+         * @param {boolean} [includePrivate] IncludePrivate requests private lab checkpoints and internal base-model edges (403 unless authorized).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooSpecimensByIdAncestors(id: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceZooAncestorsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooSpecimensByIdAncestors(id, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooSpecimensByIdAncestors']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Performs a cycle-safe downstream walk over derived specimens (finetune, adapter, merge, quantized), supporting optional ?relation= filtering (returns 422 on invalid relation).
+         * @summary Performs a cycle-safe downstream walk over derived specimens (finetune, adapter, merge, quantized), supporting optional ?relation= filtering (returns 422 on invalid relation).
+         * @param {string} id ID is the root specimen identifier whose downstream branches are traversed.
+         * @param {string} [relation] Relation optionally filters descendants by derivation relation: finetune, adapter, merge, or quantized.
+         * @param {string} [org] Org optionally selects the target organization.
+         * @param {boolean} [includePrivate] IncludePrivate requests private lab checkpoints and internal branches (403 unless authorized).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooSpecimensByIdDescendants(id: string, relation?: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceZooDescendantsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooSpecimensByIdDescendants(id, relation, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooSpecimensByIdDescendants']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the filterable live status update activity stream across all AI species and generations, strictly filtered by visibility and sanitized on public reads.
+         * @summary Returns the filterable live status update activity stream across all AI species and generations, strictly filtered by visibility and sanitized on public reads.
+         * @param {string} [species] 
+         * @param {string} [family] 
+         * @param {string} [generation] 
+         * @param {string} [kind] 
+         * @param {number} [limit] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooUpdates(species?: string, family?: string, generation?: string, kind?: string, limit?: number, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceUpdatesOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooUpdates(species, family, generation, kind, limit, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooUpdates']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Records claims for the caller\'s org: one to correct a number, many to import a leaderboard. Any signed-in caller may write; a caller with no verified principal is refused 401.  The org and the author are the verified caller\'s. Nothing in the body names either, and a body that tries is not read. Claims are private to that org unless visibility is \"public\". Writing as org \"admin\" curates the leaderboard, so it takes a SuperAdmin; anyone else acting there is refused 403, and the refusal is audited.  Every row must carry a Source, because a claim without its citation is a number nobody can check, and a benchmark id from /catalog, because an unknown id would sit in the store invisible to every read. A row names its benchmark, model, provider and protocol in at most 128 characters each, cites a source of at most 2048 bytes, and scores a percentage from 0 to 100; a row outside that is rejected by number.  A request carries at most 500 rows in at most 1 MiB (413 past either), and an org writes at most 2000 rows per UTC day (429 past that, and nothing from the request is written).  The trail takes the call\'s intent, naming every row, BEFORE the first row lands; a trail that cannot take it answers 503 and nothing is written. A second record then names which rows were stored and which failed.  Writes are append-only, so this never destroys the value it replaces. A vendor restating a score leaves both rows on disk, which is how the restating itself becomes visible.
+         * @summary Records claims for the caller\'s org: one to correct a number, many to import a leaderboard.
+         * @param {SciencePutClaimsIn} sciencePutClaimsIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postBenchmarkClaims(sciencePutClaimsIn: SciencePutClaimsIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SciencePutClaimsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postBenchmarkClaims(sciencePutClaimsIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postBenchmarkClaims']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Stores a router blend for the caller\'s org — its name, its arms, the rank they escalate through and the panel fan-out width — and answers with the stored blend and the enso-<name> it would be resolved under.  Storing is not serving: the model layer resolves no stored preset, and the answer\'s note says so.  Any signed-in caller may compose; a caller with no verified principal is refused 401. Owner, At and By are the server\'s, whatever the body says, so a blend is never stored as another org\'s. Posting a name the org already holds replaces that blend; an org holds at most 100 names and stores at most 500 versions per UTC day (429 past that).  Defaults fill the shape rather than refusing it: an omitted rank becomes the arms in declared order and a panel below 1 becomes 1. A blend with no name or no arms is a 400. A name is the part after enso-: 1 to 64 lowercase letters, digits and inner hyphens, never one of Hanzo\'s own tiers (auto, flash, pro, ultra, free, embed) and never beginning with enso-, or it is a 422. So is a blend of more than 32 arms, an arm named twice or past 128 characters, a rank naming an arm the blend does not declare, a panel wider than the rank, or a note past 1024 characters.
+         * @summary Stores a router blend for the caller\'s org — its name, its arms, the rank they escalate through and the panel fan-out width — and answers with the stored blend and the enso-<name> it would be resolved under.
+         * @param {SciencePreset} sciencePreset 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postBenchmarkPresets(sciencePreset: SciencePreset, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SciencePresetStored>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postBenchmarkPresets(sciencePreset, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postBenchmarkPresets']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Answers what the arena already holds for a model on each benchmark asked about, and spends nothing.  For a benchmark the store holds attempts for, the answer is the model\'s latest run — its id, when it was recorded, its accuracy and how many items it covered — served from the attempts already recorded. A measurement held is never run again from here.  For a benchmark it holds none for, nothing is queued, because this arena has no executor: the answer says so and names the harness that measures the benchmark, or, where none here does, the import a published run\'s items take. There is no flag to force a run, because nothing here would act on it.  Any signed-in caller may ask; a caller with no verified principal is refused 401. The answer names the caller\'s verified org and user — nothing in the body names either — and stores nothing.  Validation is up front and total — a request with no model is a 400, one with no benchmarks is a 400, and any benchmark id outside the catalog is a 422 naming exactly which ids were unknown.
+         * @summary Answers what the arena already holds for a model on each benchmark asked about, and spends nothing.
+         * @param {ScienceSuite} scienceSuite 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postBenchmarkRuns(scienceSuite: ScienceSuite, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceMeasurements>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postBenchmarkRuns(scienceSuite, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postBenchmarkRuns']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Writes a dataset — the named set of graded examples a run scores a model against — under the caller\'s org and answers 201 with it.  The NAME is the key, not an id: posting a name the org already has updates that dataset\'s description and metadata and keeps its original creation time, so this is create-or-edit and never a duplicate. Its items are untouched.  Requires a validated principal; 401 without one. The org comes from the validated owner claim, never from a client X-Org-Id, so a dataset can only ever be written under the caller\'s own tenant. A description over 64 KiB is 400.
+         * @summary Writes a dataset — the named set of graded examples a run scores a model against — under the caller\'s org and answers 201 with it.
+         * @param {ScienceDatasetReq} scienceDatasetReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postEvalDatasets(scienceDatasetReq: ScienceDatasetReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceDatasetView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postEvalDatasets(scienceDatasetReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postEvalDatasets']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Writes one graded example — its input, its expected output, free-form metadata and a status — into the dataset named in the path, and answers 201 with it.  That dataset MUST already exist for this org: an unknown one is 404, never a silent create. Requires a validated principal; 401 without one.
+         * @summary Writes one graded example — its input, its expected output, free-form metadata and a status — into the dataset named in the path, and answers 201 with it.
+         * @param {string} name 
+         * @param {ScienceItemReq} scienceItemReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postEvalDatasetsByNameItems(name: string, scienceItemReq: ScienceItemReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceItemView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postEvalDatasetsByNameItems(name, scienceItemReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postEvalDatasetsByNameItems']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Saves a reusable judge for the caller\'s org — the judge model and the written criteria it grades against — and answers 201 with it.  Like a dataset, the NAME is the key: re-posting a name edits that judge rather than adding a second one. Requires a validated principal; 401 without one.
+         * @summary Saves a reusable judge for the caller\'s org — the judge model and the written criteria it grades against — and answers 201 with it.
+         * @param {ScienceEvaluatorReq} scienceEvaluatorReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postEvalEvaluators(scienceEvaluatorReq: ScienceEvaluatorReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceEvaluatorView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postEvalEvaluators(scienceEvaluatorReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postEvalEvaluators']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Defines the shape of one score name for the caller\'s org and answers 201 with it.  This is the integrity contract, not documentation: once a rubric exists for a name, every score recorded under that name is checked against it and the rubric\'s data type is AUTHORITATIVE — a caller cannot claim a different one. Out-of-range values, unlisted labels and non-finite numbers are refused at write time.  A CATEGORICAL rubric with no categories is 400, as is a non-finite bound or a minValue above maxValue. Requires a validated principal; 401 without one.
+         * @summary Defines the shape of one score name for the caller\'s org and answers 201 with it.
+         * @param {ScienceScoreConfigReq} scienceScoreConfigReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postEvalRubrics(scienceScoreConfigReq: ScienceScoreConfigReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceScoreConfigView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postEvalRubrics(scienceScoreConfigReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postEvalRubrics']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Runs a real evaluation and answers the summary when it is finished — this is synchronous work, not a job id.  For each ACTIVE example in the dataset it calls the model under test, records a trace, calls the LLM-as-judge, and records the judge\'s score with its reasoning. The answer carries the per-item results (item id, trace id, score, output or error) alongside items, scored and avgScore.  The dataset must belong to the caller\'s org (404 otherwise) and must have at least one ACTIVE example (422 otherwise).  A body that names a `benchmark` instead of a dataset starts a benchmark run: the cloud draws the items from a registry the caller cannot read, has a worker answer them, grades the answers with the registry\'s pinned grader and files the verdicts in the research ledger, which derives every number. It answers 202 with the eval id and the run is read back with GET /v1/eval/runs/{id}. A caller sends no item, no score, no grader and no time, and has no field to.  It runs as YOU: the caller\'s own Authorization bearer drives the model gateway, so a request without one is 401 rather than a run made anonymously or under a service identity. Only a non-reversible hash of that credential is recorded on the traces.  Bounded and honest about it: an org may have at most 4 runs in flight and the fifth is 429 rather than queued, and the whole run is capped at 10 minutes — examples past the deadline come back with an error instead of a score, and scored counts only real successes. A run where NOTHING scored answers 502, not a 200 that looks like an evaluation. A run must be able to persist what it produces, so a deployment with no datastore wired is 503 up front. Requires a validated principal; 401 without one.
+         * @summary Runs a real evaluation and answers the summary when it is finished — this is synchronous work, not a job id.
+         * @param {ScienceRunRequest} scienceRunRequest 
+         * @param {string} [authorization] 
+         * @param {string} [idempotencyKey] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postEvalRuns(scienceRunRequest: ScienceRunRequest, authorization?: string, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceRunSummary>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postEvalRuns(scienceRunRequest, authorization, idempotencyKey, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postEvalRuns']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Files one score event for the caller\'s org and answers 201 with it.  This is how human review and out-of-band graders land beside the automatic ones: name the score, give it a value (or a stringValue for a categorical label), and attach it to a trace, a run, a dataset example, or any combination.  Scores are validated fail-closed. A value must be FINITE — NaN and Inf are 400 — and if the org has declared a rubric for this name, that rubric decides the type and the value must satisfy it: inside the numeric bounds, or one of the allowed categories. A caller cannot override the declared type by sending a different dataType.  A score is TELEMETRY, not metadata, so it needs the datastore: a deployment with none wired answers 503 rather than accepting a score it cannot persist. Requires a validated principal; 401 without one, and the org is stamped from the validated claim rather than read off the body.
+         * @summary Files one score event for the caller\'s org and answers 201 with it.
+         * @param {ScienceScoreReq} scienceScoreReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postEvalScores(scienceScoreReq: ScienceScoreReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceScoreView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postEvalScores(scienceScoreReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postEvalScores']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Registers a controlled experiment AND puts its assignment flag live, in that order, so the arms start bucketing subjects the moment this returns 201 — the flag is created active at 100% rollout, with each variant weighted as declared. There is no separate start call; creating IS starting.  A variant carries an opaque payload this primitive never interprets: a feature config, an ad-creative id, a subject line, a model id.  Requires a validated principal, and refuses without one. The org and project are taken from that principal and the creator is stamped from the credential — none of the three is a body field, so an experiment cannot be filed against another tenant. An id already used in this project is a conflict, never a silent overwrite: re-creating would stomp the assignment flag of a run in progress.  It fails closed on the flag write. An experiment whose assignment flag does not exist would assign nobody, so if that write fails nothing is registered.
+         * @summary Registers a controlled experiment AND puts its assignment flag live, in that order, so the arms start bucketing subjects the moment this returns 201 — the flag is created active at 100% rollout, with each variant weighted as declared.
+         * @param {ScienceCreateBody} scienceCreateBody 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postExperiment(scienceCreateBody: ScienceCreateBody, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceTrial>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postExperiment(scienceCreateBody, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postExperiment']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Is per-variant conversion, lift and statistical significance against the control arm.  It reads per-subject outcomes from the analytics plane over a window, folds them into per-variant samples, and returns each arm\'s exposed count, conversions, rate, lift versus control, two-proportion z, two-tailed p-value and whether it clears alpha. Arms with no data still appear with zero exposed, so the read is complete over the experiment\'s declared arms; the control arm sorts first. The pooled-variance estimator is used and the p-value is exact; a degenerate comparison (an empty arm, no variance) answers z 0 and p 1 — not significant, never an error.  Only EXPOSED subjects are counted, and each is attributed strictly from its recorded immutable ExperimentExposure fact (first exposure per subject wins, preserving historical PolicyVersion cohorts across rollout weight changes, targeting updates, and winner promotion). Legacy pre-exposure rows without a recorded exposure fact fall back to live flag evaluation and are explicitly counted in legacyFallbackCount. A subject that cannot be placed is dropped rather than allowed to poison the fold.  The winner in the response is ADVISORY — the significant, control-beating arm with the highest rate, or empty when inconclusive. It promotes nothing; the decision is a separate, explicit act.  Every plane read is scoped to the caller\'s org. Per-variant samples are also written to the research evidence plane as immutable ab rows, best-effort: the analysis is still returned if that write fails, because the samples are recomputable, and the failure is logged rather than swallowed.
+         * @summary Is per-variant conversion, lift and statistical significance against the control arm.
+         * @param {string} id ID is the experiment the URL names.
+         * @param {ScienceAnalyzeQuery} scienceAnalyzeQuery 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postExperimentByIdAnalyze(id: string, scienceAnalyzeQuery: ScienceAnalyzeQuery, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceAnalysis>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postExperimentByIdAnalyze(id, scienceAnalyzeQuery, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postExperimentByIdAnalyze']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Promotes one variant to the whole rollout and records who decided.  It rewrites the assignment flag so the named winner serves 100% of the rollout and every other arm 0%, preserving the flag\'s targeting groups and payloads, then stamps the experiment decided with the winner, the deciding credential and the time. This is a production behaviour change that takes effect immediately for every subject the flag evaluates.  It requires an ORG ADMIN of the caller\'s own org — a stricter gate than the rest of this surface, matching the flags write plane, because promoting is a flag write. The admin check runs AFTER the experiment is found, so a caller from another tenant is answered not-found rather than forbidden and learns nothing about what exists.  An experiment whose assignment flag has gone missing is a conflict rather than a silent no-op — there is nothing to promote.  Deciding is terminal. An experiment that is already decided answers 409 and keeps its recorded winner. Nothing here reverts the flag to its original weights either, so an experiment cannot be un-decided through this route — restoring a split means writing the flag definition back through the flags plane.
+         * @summary Promotes one variant to the whole rollout and records who decided.
+         * @param {string} id 
+         * @param {ScienceDecideBody} scienceDecideBody 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postExperimentByIdDecide(id: string, scienceDecideBody: ScienceDecideBody, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceTrial>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postExperimentByIdDecide(id, scienceDecideBody, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postExperimentByIdDecide']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Verifies an IAM-linked, challenge-bound useful-work benchmark submission, enforces Ed25519 device signature + official release SHA-256 + server wall-clock plausibility, ranks the GPU on the Fastest Tokens/sec leaderboard, and atomically settles the PoAI work receipt with the caller\'s open-research split.
+         * @summary Verifies an IAM-linked, challenge-bound useful-work benchmark submission, enforces Ed25519 device signature + official release SHA-256 + server wall-clock plausibility, ranks the GPU on the Fastest Tokens/sec leaderboard, and atomically settles the PoAI work receipt with the caller\'s open-research split.
+         * @param {ScienceBenchmarkSubmitIn} scienceBenchmarkSubmitIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postLeaderboardBenchmarks(scienceBenchmarkSubmitIn: ScienceBenchmarkSubmitIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceBenchmarkSubmitOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postLeaderboardBenchmarks(scienceBenchmarkSubmitIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postLeaderboardBenchmarks']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Dispatches a single-use 60s-TTL real useful open-network work challenge (inference, open-research eval, or training step) for an authenticated contributor to execute on their linked Hanzo executable.
+         * @summary Dispatches a single-use 60s-TTL real useful open-network work challenge (inference, open-research eval, or training step) for an authenticated contributor to execute on their linked Hanzo executable.
+         * @param {ScienceBenchmarkChallengeIn} scienceBenchmarkChallengeIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postLeaderboardBenchmarksChallenge(scienceBenchmarkChallengeIn: ScienceBenchmarkChallengeIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceBenchmarkChallengeOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postLeaderboardBenchmarksChallenge(scienceBenchmarkChallengeIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postLeaderboardBenchmarksChallenge']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Pre-registers a falsifiable hypothesis with an immutable server-stamped registered_at and IAM proposer, refusing any mutation to an existing hypothesis id with 409 Conflict.
          * @summary Pre-registers a falsifiable hypothesis with an immutable server-stamped registered_at and IAM proposer, refusing any mutation to an existing hypothesis id with 409 Conflict.
          * @param {ScienceCreateHypothesisIn} scienceCreateHypothesisIn 
@@ -1740,7 +7150,7 @@ export const ScienceApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async postSciencePrograms(scienceProgramIn: ScienceProgramIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceProgram>> {
+        async postSciencePrograms(scienceProgramIn: ScienceProgramIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceScienceProgram>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postSciencePrograms(scienceProgramIn, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ScienceApi.postSciencePrograms']?.[localVarOperationServerIndex]?.url;
@@ -1773,8 +7183,8 @@ export const ScienceApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Enforces distinct study_id and benchmark_id, pre-registers the expected run in /v1/research/runs, and optionally queues execution on the compute fleet (/v1/compute/fleet/jobs).
-         * @summary Enforces distinct study_id and benchmark_id, pre-registers the expected run in /v1/research/runs, and optionally queues execution on the compute fleet (/v1/compute/fleet/jobs).
+         * Runs a command on a machine through the compute fleet (/v1/compute/fleet/jobs). A bench, eval or train names a study and a distinct benchmark and is pre-registered in /v1/research/runs before it is queued; a build, test or serve needs neither.
+         * @summary Runs a command on a machine through the compute fleet (/v1/compute/fleet/jobs).
          * @param {ScienceCreateRunIn} scienceCreateRunIn 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1783,6 +7193,20 @@ export const ScienceApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postScienceRuns(scienceCreateRunIn, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ScienceApi.postScienceRuns']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Cancels a queued or running run. The fleet queue decides who may: the one who asked, the machine\'s owner, or an org admin.
+         * @summary Cancels a queued or running run.
+         * @param {string} runId 
+         * @param {ScienceCancelRunIn} scienceCancelRunIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postScienceRunsByRunIdCancel(runId: string, scienceCancelRunIn: ScienceCancelRunIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceCancelRunOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postScienceRunsByRunIdCancel(runId, scienceCancelRunIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postScienceRunsByRunIdCancel']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1798,6 +7222,218 @@ export const ScienceApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['ScienceApi.postScienceStudies']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * Upserts an autonomous agent heartbeat into OrgStore and broadcasts an internal-only agent_heartbeat SSE event.
+         * @summary Upserts an autonomous agent heartbeat into OrgStore and broadcasts an internal-only agent_heartbeat SSE event.
+         * @param {ScienceAgentHeartbeatIn} scienceAgentHeartbeatIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postZooAgentsHeartbeat(scienceAgentHeartbeatIn: ScienceAgentHeartbeatIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceAgentHeartbeatOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postZooAgentsHeartbeat(scienceAgentHeartbeatIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postZooAgentsHeartbeat']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Upserts a per-weight audit record strictly bound to weight_sha256, rejects 2-bit ternary pretenders (422), automatically flags stale/copied receipts when measured_sha256 != weight_sha256, and broadcasts an event-driven SSE audit_updated event.
+         * @summary Upserts a per-weight audit record strictly bound to weight_sha256, rejects 2-bit ternary pretenders (422), automatically flags stale/copied receipts when measured_sha256 != weight_sha256, and broadcasts an event-driven SSE audit_updated event.
+         * @param {string} family 
+         * @param {string} gen 
+         * @param {ScienceUpsertWeightAuditIn} scienceUpsertWeightAuditIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postZooFamiliesByFamilyGenerationsByGenAudits(family: string, gen: string, scienceUpsertWeightAuditIn: ScienceUpsertWeightAuditIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceWeightAuditOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postZooFamiliesByFamilyGenerationsByGenAudits(family, gen, scienceUpsertWeightAuditIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postZooFamiliesByFamilyGenerationsByGenAudits']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Atomically claims or idempotently renews a generation lease (exclusive when track==\"\", or parallel branch track when track!=\"\") with TTL and a monotonically increasing fencing token.
+         * @summary Atomically claims or idempotently renews a generation lease (exclusive when track==\"\", or parallel branch track when track!=\"\") with TTL and a monotonically increasing fencing token.
+         * @param {string} family Family is the canonical AI species slug (e.g. zen, kai, jin).
+         * @param {string} gen Gen is the canonical generation slug (e.g. zen6, zen7, zen8).
+         * @param {ScienceClaimLeaseIn} scienceClaimLeaseIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postZooFamiliesByFamilyGenerationsByGenClaim(family: string, gen: string, scienceClaimLeaseIn: ScienceClaimLeaseIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceLeaseOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postZooFamiliesByFamilyGenerationsByGenClaim(family, gen, scienceClaimLeaseIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postZooFamiliesByFamilyGenerationsByGenClaim']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Records or revokes explicit release sign-off for a specific audited weight artifact, verifying weight_sha256 matches the current audited digest (409 Conflict on digest mismatch or stale checks).
+         * @summary Records or revokes explicit release sign-off for a specific audited weight artifact, verifying weight_sha256 matches the current audited digest (409 Conflict on digest mismatch or stale checks).
+         * @param {string} family 
+         * @param {string} gen 
+         * @param {ScienceConfirmWeightAuditIn} scienceConfirmWeightAuditIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postZooFamiliesByFamilyGenerationsByGenConfirm(family: string, gen: string, scienceConfirmWeightAuditIn: ScienceConfirmWeightAuditIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceWeightAuditOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postZooFamiliesByFamilyGenerationsByGenConfirm(family, gen, scienceConfirmWeightAuditIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postZooFamiliesByFamilyGenerationsByGenConfirm']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Atomically releases an active generation lease when holder and fencing_token match (or SuperAdmin sets force: true).
+         * @summary Atomically releases an active generation lease when holder and fencing_token match (or SuperAdmin sets force: true).
+         * @param {string} family 
+         * @param {string} gen 
+         * @param {ScienceReleaseLeaseIn} scienceReleaseLeaseIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postZooFamiliesByFamilyGenerationsByGenRelease(family: string, gen: string, scienceReleaseLeaseIn: ScienceReleaseLeaseIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceLeaseOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postZooFamiliesByFamilyGenerationsByGenRelease(family, gen, scienceReleaseLeaseIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postZooFamiliesByFamilyGenerationsByGenRelease']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Atomically extends an active lease if and only if the caller matches both holder and current fencing_token and the lease is live.
+         * @summary Atomically extends an active lease if and only if the caller matches both holder and current fencing_token and the lease is live.
+         * @param {string} family 
+         * @param {string} gen 
+         * @param {ScienceRenewLeaseIn} scienceRenewLeaseIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postZooFamiliesByFamilyGenerationsByGenRenew(family: string, gen: string, scienceRenewLeaseIn: ScienceRenewLeaseIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceLeaseOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postZooFamiliesByFamilyGenerationsByGenRenew(family, gen, scienceRenewLeaseIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postZooFamiliesByFamilyGenerationsByGenRenew']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Appends a timestamped status update to a generation, attributes the actor from the validated principal, persists to SQL, and immediately pushes a live status_update event via /v1/zap and /v1/ws.
+         * @summary Appends a timestamped status update to a generation, attributes the actor from the validated principal, persists to SQL, and immediately pushes a live status_update event via /v1/zap and /v1/ws.
+         * @param {string} family 
+         * @param {string} gen 
+         * @param {SciencePostUpdateIn} sciencePostUpdateIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postZooFamiliesByFamilyGenerationsByGenUpdates(family: string, gen: string, sciencePostUpdateIn: SciencePostUpdateIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SciencePostUpdateOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postZooFamiliesByFamilyGenerationsByGenUpdates(family, gen, sciencePostUpdateIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postZooFamiliesByFamilyGenerationsByGenUpdates']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Upserts one or more one-gate (G1..G12) results for a model format, recomputes GatesPassed and strict dual-format Certified status, persists the receipt, appends an update, and publishes a gate_updated SSE event.
+         * @summary Upserts one or more one-gate (G1..G12) results for a model format, recomputes GatesPassed and strict dual-format Certified status, persists the receipt, appends an update, and publishes a gate_updated SSE event.
+         * @param {string} id 
+         * @param {ScienceZooGateUpdateIn} scienceZooGateUpdateIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postZooModelsByIdGates(id: string, scienceZooGateUpdateIn: ScienceZooGateUpdateIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceModelDetailOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postZooModelsByIdGates(id, scienceZooGateUpdateIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postZooModelsByIdGates']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Upserts curated editorial claims, sets the public summary, or toggles publish_gate_receipts (strictly requiring dual-format 12/12 certification before gate receipts may be published). Persists durably and broadcasts a live publication_updated event via /v1/zap and /v1/ws.
+         * @summary Upserts curated editorial claims, sets the public summary, or toggles publish_gate_receipts (strictly requiring dual-format 12/12 certification before gate receipts may be published).
+         * @param {string} id 
+         * @param {ScienceZooPublishUpdateIn} scienceZooPublishUpdateIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postZooModelsByIdPublish(id: string, scienceZooPublishUpdateIn: ScienceZooPublishUpdateIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceModelDetailOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postZooModelsByIdPublish(id, scienceZooPublishUpdateIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postZooModelsByIdPublish']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Updates a model\'s release status, owner, ETA, blockers, active GPU job ID, or notes, appends an audit entry, and publishes a live model_updated event via /v1/zap and /v1/ws.
+         * @summary Updates a model\'s release status, owner, ETA, blockers, active GPU job ID, or notes, appends an audit entry, and publishes a live model_updated event via /v1/zap and /v1/ws.
+         * @param {string} id 
+         * @param {ScienceZooStatusUpdateIn} scienceZooStatusUpdateIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postZooModelsByIdStatus(id: string, scienceZooStatusUpdateIn: ScienceZooStatusUpdateIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceModelDetailOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postZooModelsByIdStatus(id, scienceZooStatusUpdateIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postZooModelsByIdStatus']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Appends a chronological milestone or operator update to the shared Zoo feed and broadcasts an update_posted event to live SSE clients.
+         * @summary Appends a chronological milestone or operator update to the shared Zoo feed and broadcasts an update_posted event to live SSE clients.
+         * @param {ScienceZooUpdatePostIn} scienceZooUpdatePostIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postZooUpdates(scienceZooUpdatePostIn: ScienceZooUpdatePostIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceZooUpdateEntry>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postZooUpdates(scienceZooUpdatePostIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postZooUpdates']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Updates the signed-in caller\'s open-research allocation percentage (0..100%) applied to all subsequent verified PoAI work receipts.
+         * @summary Updates the signed-in caller\'s open-research allocation percentage (0..100%) applied to all subsequent verified PoAI work receipts.
+         * @param {ScienceResearchAllocationUpdate} scienceResearchAllocationUpdate 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async putLeaderboardAllocation(scienceResearchAllocationUpdate: ScienceResearchAllocationUpdate, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceResearchAllocationView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.putLeaderboardAllocation(scienceResearchAllocationUpdate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.putLeaderboardAllocation']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Sets the CALLER\'s own public-listing preference on the leaderboard. Self only: the row written is keyed by the caller\'s validated ledger identity, so this can never edit another member\'s visibility whatever the request says. A caller opting in with no handle is given their username, so a listed row never renders as \"Anonymous\" to its own owner.
+         * @summary Sets the CALLER\'s own public-listing preference on the leaderboard.
+         * @param {ScienceUserOptinReq} scienceUserOptinReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async putLeaderboardOptin(scienceUserOptinReq: ScienceUserOptinReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceUserOptinView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.putLeaderboardOptin(scienceUserOptinReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.putLeaderboardOptin']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Sets the ORG\'s listing on the cross-org global board. Only an admin of the caller\'s own org — an org admin or a platform SuperAdmin — may change it, and the org written is the caller\'s validated tenant, never a value from the request. Listing consents to publishing the org\'s usage VOLUME; cross-org spend stays restricted to platform admins regardless.
+         * @summary Sets the ORG\'s listing on the cross-org global board.
+         * @param {ScienceOrgOptinReq} scienceOrgOptinReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async putLeaderboardOptinOrg(scienceOrgOptinReq: ScienceOrgOptinReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceOrgOptinView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.putLeaderboardOptinOrg(scienceOrgOptinReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.putLeaderboardOptinOrg']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Persists authenticated updates to a generation\'s stage, docs, owner, formats, 12/12 gate progress, blockers, and next milestone, and immediately broadcasts a live SSE generation_updated event.
+         * @summary Persists authenticated updates to a generation\'s stage, docs, owner, formats, 12/12 gate progress, blockers, and next milestone, and immediately broadcasts a live SSE generation_updated event.
+         * @param {string} family 
+         * @param {string} gen 
+         * @param {ScienceUpdateGenerationIn} scienceUpdateGenerationIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async putZooFamiliesByFamilyGenerationsByGen(family: string, gen: string, scienceUpdateGenerationIn: ScienceUpdateGenerationIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceGenerationDetailOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.putZooFamiliesByFamilyGenerationsByGen(family, gen, scienceUpdateGenerationIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.putZooFamiliesByFamilyGenerationsByGen']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -1808,6 +7444,374 @@ export const ScienceApiFp = function(configuration?: Configuration) {
 export const ScienceApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = ScienceApiFp(configuration)
     return {
+        /**
+         * Removes the named dataset of the caller\'s org AND all of its examples, in one transaction.  This is not a detach: the examples are gone with the set, so a dataset cannot be resurrected by re-creating the name. A name this org does not have is 404 — never a silent success — and a name belonging to another tenant is the same 404, because the delete is predicated on the validated org. Requires a validated principal; 401 without one. Runs and scores already recorded against the dataset are telemetry events and are NOT deleted with it.
+         * @summary Removes the named dataset of the caller\'s org AND all of its examples, in one transaction.
+         * @param {ScienceApiDeleteEvalDatasetsByNameRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteEvalDatasetsByName(requestParameters: ScienceApiDeleteEvalDatasetsByNameRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.deleteEvalDatasetsByName(requestParameters.name, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Cleanly deregisters an autonomous agent session and broadcasts an internal-only agent_heartbeat completion frame.
+         * @summary Cleanly deregisters an autonomous agent session and broadcasts an internal-only agent_heartbeat completion frame.
+         * @param {ScienceApiDeleteZooAgentsByAgentIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteZooAgentsByAgentId(requestParameters: ScienceApiDeleteZooAgentsByAgentIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceAgentDeleteOut> {
+            return localVarFp.deleteZooAgentsByAgentId(requestParameters.agentId, requestParameters.org, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Immediately removes a published claim by ID from a model\'s editorial publication state, persists the retraction, and broadcasts publication_updated via /v1/zap and /v1/ws.
+         * @summary Immediately removes a published claim by ID from a model\'s editorial publication state, persists the retraction, and broadcasts publication_updated via /v1/zap and /v1/ws.
+         * @param {ScienceApiDeleteZooModelsByIdPublishByClaimIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteZooModelsByIdPublishByClaimId(requestParameters: ScienceApiDeleteZooModelsByIdPublishByClaimIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceModelDetailOut> {
+            return localVarFp.deleteZooModelsByIdPublishByClaimId(requestParameters.id, requestParameters.claimId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Is the canonical benchmarks this arena reads — the id, title, axis, item count, upstream source and direction of each, with native marking the ones the standardized harness runs today. The first 14 are the public set every major provider reports; the next 4 are the tests coding agents are judged on — DeepSWE, Terminal-Bench 4.0, SWE-Atlas QnA and SWE-Bench Pro v2 — published as claims; the rest are the Decision Suite, scored by Kai\'s own harness and published as claims citing the research run each number came from.  direction is \"higher\" or \"lower\": which way a score improves, and so which way the leaderboard orders its rows. Every score is a percentage; a latency is a fact about serving and lives in the research plane\'s runs, not here.  These ids are the vocabulary the rest of the surface takes: a run and a claim name them, and the leaderboard and compare read them from ?benchmark=. The catalog is deployment-wide and identical for every caller — there is no tenant in it.
+         * @summary Is the canonical benchmarks this arena reads — the id, title, axis, item count, upstream source and direction of each, with native marking the ones the standardized harness runs today.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getBenchmarkCatalog(options?: RawAxiosRequestConfig): AxiosPromise<ScienceBenchmarkCatalog> {
+            return localVarFp.getBenchmarkCatalog(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists the effective claims the caller may read, each labelled with the org that made it and the user who recorded it.  Anyone reads the public claims. A signed-in caller also reads its own org\'s private ones. No caller reads another org\'s private claims — a SuperAdmin acting in that org included, since acting in an org is not membership of it. Rows under org \"admin\" are the platform\'s own curated readings: the compiled seed and any correction a SuperAdmin wrote.  Effective values only. The history of a key lives in the append-only file and is not what this op is for; a list that returned every superseded row would make the common question the hard one.
+         * @summary Lists the effective claims the caller may read, each labelled with the org that made it and the user who recorded it.
+         * @param {ScienceApiGetBenchmarkClaimsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getBenchmarkClaims(requestParameters: ScienceApiGetBenchmarkClaimsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceClaimsOut> {
+            return localVarFp.getBenchmarkClaims(requestParameters.benchmark, requestParameters.model, requestParameters.provider, requestParameters.source, requestParameters.protocol, requestParameters.org, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Is the ONLY valid arm-vs-arm test: it pairs the two models on the items BOTH completed, and answers rescue and damage counts with an exact-McNemar p.  Pairing is what prevents the subset artifact — comparing one model\'s easy subset against another\'s full run — so n_common, not either arm\'s own coverage, is the number to read this by.  Both a and b are required. The benchmark defaults to gpqa_diamond.
+         * @summary Is the ONLY valid arm-vs-arm test: it pairs the two models on the items BOTH completed, and answers rescue and damage counts with an exact-McNemar p.
+         * @param {ScienceApiGetBenchmarkCompareRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getBenchmarkCompare(requestParameters: ScienceApiGetBenchmarkCompareRequest, options?: RawAxiosRequestConfig): AxiosPromise<SciencePairing> {
+            return localVarFp.getBenchmarkCompare(requestParameters.a, requestParameters.b, requestParameters.benchmark, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns each model\'s measured score per run over time, oldest first, with the change between runs.  This is the counterweight to a leaderboard: the board shows the latest run because that is what \"how good is it\" means, and a single latest number cannot distinguish a model that has always been strong from one that just improved, or from one that regressed after a provider changed something. Both matter for routing, and only one of them is visible on a board.  Runs with no id — attempts recorded before runs existed — group under the empty run, which is honestly what they are: one undated measurement.
+         * @summary Returns each model\'s measured score per run over time, oldest first, with the change between runs.
+         * @param {ScienceApiGetBenchmarkHistoryRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getBenchmarkHistory(requestParameters: ScienceApiGetBenchmarkHistoryRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceHistoryOut> {
+            return localVarFp.getBenchmarkHistory(requestParameters.benchmark, requestParameters.model, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Answers one row per model for the benchmark named — what our own harness measured, beside what the vendor claims, and the gap between them.  The gap is the point of the arena; provider-reported claims have run materially hot against one standardized harness.  The two planes are NEVER blended, and that is the rule to read the rows by: a model we have measured but no vendor has claimed for shows published null, a model with only a claim shows measured null, and gap exists only where both do.  Published, Claims, Spread and Mean read the platform\'s own public claims (org \"admin\") and nothing else, whoever asks. Other orgs\' claims are at /v1/benchmark/claims, labelled, and reach this board only when a SuperAdmin publishes them: writing under org admin, or promoting an org\'s public claims with POST /v1/benchmark/claims/promote, which keeps the org they came from in the row\'s from.  Rows are best first. A benchmark whose score improves downward — a false-alarm rate, a share of answers that moved — is ordered lowest first, and the answer says which with direction.  n is coverage and is not decoration: two measured numbers taken over different item counts are not comparable, so read the row\'s n before reading its accuracy.
+         * @summary Answers one row per model for the benchmark named — what our own harness measured, beside what the vendor claims, and the gap between them.
+         * @param {ScienceApiGetBenchmarkLeaderboardRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getBenchmarkLeaderboard(requestParameters: ScienceApiGetBenchmarkLeaderboardRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceLeaderboard> {
+            return localVarFp.getBenchmarkLeaderboard(requestParameters.benchmark, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Are the router blends available to compose from — a named set of model arms, the rank they escalate through and the panel width that bounds fan-out — each named for the model layer as enso-<name>.  The first row is the reference blend: a worked example written in models we name, published as an example of the FORM. It is deliberately not the composition of a Hanzo-served tier — the tier name exists to abstract that — so fork it and swap arms by what the leaderboard measures on your own tasks rather than reading it as a disclosure.  The rows after it are the caller\'s org\'s stored blends, by name, the latest version of each. Anyone reads the reference; only a member of the org reads the org\'s own, and a SuperAdmin acting in an org it does not belong to reads what a stranger reads.
+         * @summary Are the router blends available to compose from — a named set of model arms, the rank they escalate through and the panel width that bounds fan-out — each named for the model layer as enso-<name>.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getBenchmarkPresets(options?: RawAxiosRequestConfig): AxiosPromise<SciencePresetList> {
+            return localVarFp.getBenchmarkPresets(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Is the datasets your org has, each with its name, description, metadata and timestamps.  It is the only way to enumerate what an org holds. Requires a validated principal; 401 without one. Every row is filtered on the validated org, so there is no parameter that reaches another tenant\'s datasets. The item count is NOT populated here — read one dataset to get it.
+         * @summary Is the datasets your org has, each with its name, description, metadata and timestamps.
+         * @param {ScienceApiGetEvalDatasetsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEvalDatasets(requestParameters: ScienceApiGetEvalDatasetsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceDatasetList> {
+            return localVarFp.getEvalDatasets(requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one dataset of the caller\'s org by name, together with its live item count — the one read that answers how big the set actually is.  A name this org does not have is 404, which is also what another tenant\'s dataset looks like from here. Requires a validated principal; 401 without one.
+         * @summary Returns one dataset of the caller\'s org by name, together with its live item count — the one read that answers how big the set actually is.
+         * @param {ScienceApiGetEvalDatasetsByNameRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEvalDatasetsByName(requestParameters: ScienceApiGetEvalDatasetsByNameRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceDatasetView> {
+            return localVarFp.getEvalDatasetsByName(requestParameters.name, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Is the examples in one of your datasets — the set is named in the path, because this collection only exists inside one.  Archived examples are included, so the caller sees the whole set rather than only what a run would use. Requires a validated principal; 401 without one, and the read is filtered on the validated org, so naming another tenant\'s dataset returns nothing rather than its contents.
+         * @summary Is the examples in one of your datasets — the set is named in the path, because this collection only exists inside one.
+         * @param {ScienceApiGetEvalDatasetsByNameItemsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEvalDatasetsByNameItems(requestParameters: ScienceApiGetEvalDatasetsByNameItemsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceItemList> {
+            return localVarFp.getEvalDatasetsByNameItems(requestParameters.name, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Is the judges your org has defined, each with its judge model, criteria and the score name it writes under.  Requires a validated principal; 401 without one, and the listing is filtered on the validated org.
+         * @summary Is the judges your org has defined, each with its judge model, criteria and the score name it writes under.
+         * @param {ScienceApiGetEvalEvaluatorsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEvalEvaluators(requestParameters: ScienceApiGetEvalEvaluatorsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceEvaluatorList> {
+            return localVarFp.getEvalEvaluators(requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Is your org\'s AI overview board over a window: totals (generations, prompt and completion tokens, cost in cents, errors, success rate, distinct models and users), a gap-filled time series, a per-model breakdown with the long tail folded into \"other\", and latency percentiles read from the GenAI spans.  The window the answer was actually computed over is echoed back, so a client never has to infer it. A platform admin sees the board across ALL orgs; everyone else sees their own.  The board is HONEST-EMPTY where it cannot be computed: with no datastore wired, or under a named project scope the usage ledger does not yet carry, it answers a valid board with zero totals and a flat series rather than a fabricated number or a 500. Requires a validated principal; 401 without one.
+         * @summary Is your org\'s AI overview board over a window: totals (generations, prompt and completion tokens, cost in cents, errors, success rate, distinct models and users), a gap-filled time series, a per-model breakdown with the long tail folded into \"other\", and latency percentiles read from the GenAI spans.
+         * @param {ScienceApiGetEvalMetricsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEvalMetrics(requestParameters: ScienceApiGetEvalMetricsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceBoard> {
+            return localVarFp.getEvalMetrics(requestParameters.range, requestParameters.interval, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Is the score shapes your org has declared — each name\'s data type, its numeric bounds and its allowed categories.  Requires a validated principal; 401 without one, and the listing is filtered on the validated org.
+         * @summary Is the score shapes your org has declared — each name\'s data type, its numeric bounds and its allowed categories.
+         * @param {ScienceApiGetEvalRubricsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEvalRubrics(requestParameters: ScienceApiGetEvalRubricsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceScoreConfigList> {
+            return localVarFp.getEvalRubrics(requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Is your past runs and how they scored — the dataset and model, the judge model, how many examples were attempted and how many scored, the average score, and when it happened.  Requires a validated principal; 401 without one, and rows are filtered on the validated org. These records come from the metastore rather than the datastore, so they are readable on a deployment with no telemetry wired — but a run\'s traces and scores are not.
+         * @summary Is your past runs and how they scored — the dataset and model, the judge model, how many examples were attempted and how many scored, the average score, and when it happened.
+         * @param {ScienceApiGetEvalRunsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEvalRuns(requestParameters: ScienceApiGetEvalRunsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceRuns> {
+            return localVarFp.getEvalRuns(requestParameters.datasetName, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Answers a benchmark run of the caller\'s org: its status, and once graded each arm\'s counts, share and Wilson interval, the pair\'s exact McNemar p, and the ledger ids and receipts. It never carries an item, a prompt, a gold answer or a completion; the items are sealed. Any run that is not the caller org\'s is 404, which is what another tenant\'s run looks like from here.
+         * @summary Answers a benchmark run of the caller\'s org: its status, and once graded each arm\'s counts, share and Wilson interval, the pair\'s exact McNemar p, and the ledger ids and receipts.
+         * @param {ScienceApiGetEvalRunsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEvalRunsById(requestParameters: ScienceApiGetEvalRunsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceBenchmarkRun> {
+            return localVarFp.getEvalRunsById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Is the score events your org has recorded, narrowed by any of name, runName and traceId.  The org is bound as an authoritative predicate on the query, never taken from a header, so a filter can narrow the caller\'s own scores but can never widen past them. Requires a validated principal; 401 without one. Scores live in the datastore, so a deployment with none wired answers 503 rather than an empty page that would read as \"no scores\".
+         * @summary Is the score events your org has recorded, narrowed by any of name, runName and traceId.
+         * @param {ScienceApiGetEvalScoresRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEvalScores(requestParameters: ScienceApiGetEvalScoresRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceScoreList> {
+            return localVarFp.getEvalScores(requestParameters.name, requestParameters.runName, requestParameters.traceId, requestParameters.runId, requestParameters.studyId, requestParameters.benchmarkId, requestParameters.candidateId, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Is the traces behind your evaluations — one per model call an evaluation made, carrying its input, output, model and timing — narrowed by any of sessionId, runName and datasetName.  Scoped by org AND by project: the project is the caller\'s server-minted scope, not a parameter, so it cannot be widened by asking. Requires a validated principal; 401 without one. Traces live in the datastore, so a deployment with none wired answers 503 rather than an empty page.
+         * @summary Is the traces behind your evaluations — one per model call an evaluation made, carrying its input, output, model and timing — narrowed by any of sessionId, runName and datasetName.
+         * @param {ScienceApiGetEvalTracesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEvalTraces(requestParameters: ScienceApiGetEvalTracesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceTraceList> {
+            return localVarFp.getEvalTraces(requestParameters.sessionId, requestParameters.runName, requestParameters.datasetName, requestParameters.runId, requestParameters.studyId, requestParameters.benchmarkId, requestParameters.candidateId, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Is every experiment in the caller\'s org, with its variants, status and decision, ordered by project then id.  Scoped to the org resolved from the validated principal — a distinct org is a distinct physical store, so no query here can reach another tenant\'s rows — and further narrowed to the caller\'s project scope when the credential carries one. A principal with NO project scope sees the org\'s experiments across all of its projects, which is the answer a reader most often expects to be filtered and is not.  Requires a validated principal; refuses without one rather than answering an empty list.
+         * @summary Is every experiment in the caller\'s org, with its variants, status and decision, ordered by project then id.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getExperiment(options?: RawAxiosRequestConfig): AxiosPromise<ScienceExperimentList> {
+            return localVarFp.getExperiment(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Is one experiment\'s definition and lifecycle: variants, weights, control arm, status and winner.  It reads the registry row only — the definition and the decision, never live measurements. Assignment lives in the flags plane and outcomes in analytics; this is the value that names both.  Scoped to the caller\'s org and project from the validated principal, so another tenant\'s experiment of the same id is simply not found. An id that is not a legal slug is answered the same way, without a store read — the shape check and the existence check are one answer, so neither leaks the other.
+         * @summary Is one experiment\'s definition and lifecycle: variants, weights, control arm, status and winner.
+         * @param {ScienceApiGetExperimentByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getExperimentById(requestParameters: ScienceApiGetExperimentByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceTrial> {
+            return localVarFp.getExperimentById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Is the variant one subject is bucketed into, and the payload that variant carries.  The bucketing is a deterministic hash of the subject under the experiment\'s current policy version. Whenever the subject is enrolled (on=true, non-empty variant), assign persists an immutable ExperimentExposure fact stamped with the active policy version so future analysis attributes the subject to the exact arm it saw even if rollout weights or targeting rules later change.  An empty variant with on false is not an error — it means the flag returned nothing for this subject, so the subject is not enrolled. A flags engine that is unavailable refuses rather than defaulting to an arm. Requires a validated principal, and the experiment must exist in the caller\'s org and project.
+         * @summary Is the variant one subject is bucketed into, and the payload that variant carries.
+         * @param {ScienceApiGetExperimentByIdAssignRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getExperimentByIdAssign(requestParameters: ScienceApiGetExperimentByIdAssignRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceAssignment> {
+            return localVarFp.getExperimentByIdAssign(requestParameters.id, requestParameters.subject, requestParameters.props, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Is whether the experiments subsystem is mounted and serving in this process.  It answers unconditionally. It proves exactly one thing — that this binary registered the experiments routes and is dispatching them — and deliberately no more: it reads no principal, opens no per-org registry, and touches neither the flags engine nor the analytics plane, so a 200 here says nothing about whether a given tenant\'s store will open or whether an analysis can run. It is the only route on this surface that needs no org.  The static path is registered ahead of the /:id read, so it always wins the first-match scan. \"health\" is a legal experiment id, which means an experiment created under that id can never be fetched by id — pick another.
+         * @summary Is whether the experiments subsystem is mounted and serving in this process.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getExperimentHealth(options?: RawAxiosRequestConfig): AxiosPromise<ScienceHealth> {
+            return localVarFp.getExperimentHealth(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Ranks AI usage over a window, either the users of the caller\'s own org or organizations against each other, and always reports the caller\'s own standing even when it falls outside the returned page. Identities are private by default: a caller sees themselves, plus the peers or orgs that opted into public listing, and only an admin sees their own org\'s members named. Cross-org spend is restricted to platform admins. When the warehouse is not connected the board answers empty with available=false rather than a fabricated rank.
+         * @summary Ranks AI usage over a window, either the users of the caller\'s own org or organizations against each other, and always reports the caller\'s own standing even when it falls outside the returned page.
+         * @param {ScienceApiGetLeaderboardRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboard(requestParameters: ScienceApiGetLeaderboardRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceLeaderboardView> {
+            return localVarFp.getLeaderboard(requestParameters.scope, requestParameters.metric, requestParameters.period, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the per-day usage series for ONE authorized subject — the points a contribution heatmap and a timeline are drawn from, gap-filled so every day in the range is present. Authorization is resolved server-side from the validated principal, so a caller can never widen the subject past what they are entitled to: a non-admin reads only themselves and their own org. subject=project answers empty with a note, because the usage ledger records no project column yet. When the warehouse is not connected the series answers empty with available=false rather than fabricated days.
+         * @summary Returns the per-day usage series for ONE authorized subject — the points a contribution heatmap and a timeline are drawn from, gap-filled so every day in the range is present.
+         * @param {ScienceApiGetLeaderboardActivityRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardActivity(requestParameters: ScienceApiGetLeaderboardActivityRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceActivityView> {
+            return localVarFp.getLeaderboardActivity(requestParameters.subject, requestParameters.id, requestParameters.from, requestParameters.to, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the signed-in caller\'s active open-research allocation split (defaulting to the DAO policy of 20% open research / 80% contributor payout).
+         * @summary Returns the signed-in caller\'s active open-research allocation split (defaulting to the DAO policy of 20% open research / 80% contributor payout).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardAllocation(options?: RawAxiosRequestConfig): AxiosPromise<ScienceResearchAllocationView> {
+            return localVarFp.getLeaderboardAllocation(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Public once the org opts into the public leaderboard (PUT /v1/leaderboard/optin or PUT /v1/leaderboard/optin/org). Name the handle or org slug with the .svg extension. theme=dark|light, style=flat|card, fields= and label= (at most 24 characters) choose the look. Cached hourly in-process and at the edge (stale-while-revalidate 24h) and answers 304 to a matching ETag; every word on it is escaped. An unlisted org and an unknown handle are the same 404. No credential is needed.
+         * @summary The README badge of a listed org\'s leaderboard rank, as an SVG
+         * @param {ScienceApiGetLeaderboardBadgeByHandleRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardBadgeByHandle(requestParameters: ScienceApiGetLeaderboardBadgeByHandleRequest, options?: RawAxiosRequestConfig): AxiosPromise<File> {
+            return localVarFp.getLeaderboardBadgeByHandle(requestParameters.handle, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the ranked Fastest Tokens/sec hardware leaderboard ordered by decode_tok_per_sec descending. Filters to verified signed-binary / TEE-attested runs by default so unverified builds cannot climb the official rankings.
+         * @summary Returns the ranked Fastest Tokens/sec hardware leaderboard ordered by decode_tok_per_sec descending.
+         * @param {ScienceApiGetLeaderboardBenchmarksRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardBenchmarks(requestParameters: ScienceApiGetLeaderboardBenchmarksRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceBenchmarkBoardOut> {
+            return localVarFp.getLeaderboardBenchmarks(requestParameters.gpuVendor, requestParameters.gpuArch, requestParameters.model, requestParameters.quant, requestParameters.includeUnverified, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one public shareable benchmark result card by id, including its global rank, hardware specs, trust tier, and public PoAI research-split summary.
+         * @summary Returns one public shareable benchmark result card by id, including its global rank, hardware specs, trust tier, and public PoAI research-split summary.
+         * @param {ScienceApiGetLeaderboardBenchmarksByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardBenchmarksById(requestParameters: ScienceApiGetLeaderboardBenchmarksByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceBenchmarkCardOut> {
+            return localVarFp.getLeaderboardBenchmarksById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Aggregates verified (signed_binary / tee_attested) benchmark telemetry by (gpu_arch, gpu_name, runtime_backend, model, quant, engine_version), returning sample counts, median/max decode tok/s, median prefill tok/s, and median TTFT.
+         * @summary Aggregates verified (signed_binary / tee_attested) benchmark telemetry by (gpu_arch, gpu_name, runtime_backend, model, quant, engine_version), returning sample counts, median/max decode tok/s, median prefill tok/s, and median TTFT.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardBenchmarksSummary(options?: RawAxiosRequestConfig): AxiosPromise<ScienceBenchmarkSummaryOut> {
+            return localVarFp.getLeaderboardBenchmarksSummary(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Ranks everyone on the hanzo.ai/beta waitlist by one score: 1 per star on GitHub verified for the record and 1 per founder link followed, plus 1 per org that signed up with its referral code, plus 20 per such org that has made metered spend, plus 1 per 100,000 tokens the person used, all time. Ties go to the earlier application. Share clicks count for nothing.  Everyone who ever applied is on it. A form filed before the person had an account is a row of its own (no name, score 0, the day it was filed) until their account\'s record claims it, and the record then begins when the form did.  A row is named only for a person who opted into the public board (PUT /v1/leaderboard/optin); the caller always sees their own row named. Tokens are a range on every row and exact on a named row and the caller\'s. `tokens` and `referrals` say whether the warehouse and the referral service answered; a term that did not is left out of every score alike.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
+         * @summary Ranks everyone on the hanzo.ai/beta waitlist by one score: 1 per star on GitHub verified for the record and 1 per founder link followed, plus 1 per org that signed up with its referral code, plus 20 per such org that has made metered spend, plus 1 per 100,000 tokens the person used, all time.
+         * @param {ScienceApiGetLeaderboardBetaRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardBeta(requestParameters: ScienceApiGetLeaderboardBetaRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceBetaBoard> {
+            return localVarFp.getLeaderboardBeta(requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the ranked bug hunters and bounty contributors, and the recent bug and bounty awards. It is public: no credential is needed, and a signed-in reader also gets their own standing. Only an org that listed itself is named, under the handle it chose, and only an org on the standing\'s line (confirmed, and not one the platform holds for itself) is ranked; every score is the standing\'s own. Nothing is typed in: every row is an award in the ledger.
+         * @summary Returns the ranked bug hunters and bounty contributors, and the recent bug and bounty awards.
+         * @param {ScienceApiGetLeaderboardBountyRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardBounty(requestParameters: ScienceApiGetLeaderboardBountyRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceBountyBoard> {
+            return localVarFp.getLeaderboardBounty(requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Holds one text/event-stream open and pushes a `message` frame for each line as it happens, after replaying the last 20. `data` is `{id, kind, at, handle, detail}`, where kind is joined, referred, tried, milestone, hour, bounty, level or expert. `handle` is masked in the middle, whole for an org that listed itself and empty for one that withdrew. At most 30 lines a minute. A `: ping` comment is written every 25 seconds. There is no resume: a reader that reconnects is replayed the last 20. No credential is needed to read it.
+         * @summary Stream the board\'s live lines to anyone as Server-Sent Events
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardFeed(options?: RawAxiosRequestConfig): AxiosPromise<File> {
+            return localVarFp.getLeaderboardFeed(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns every ranked org as a star, for a page to draw the community as a galaxy: each star holds its band in the reward program\'s level table, a coarse size (a factor of two), the star of the org that referred it, if any, and, only for the ranks the reader has earned a view of, its exact points and the name the standing shows for it. The window is the standing\'s: a signed-in reader sees their own star, five ranks below it and as many above as their points have earned; a reader who is not signed in sees the last ranks, where a newcomer starts. Every other star has `points` of -1 and no name, and is still drawn. The stars are columns of equal length, best first, and `center` is the tokens used and the orgs active in the last 24 hours. A star\'s id is opaque: it is the same wherever this answer mentions that star, names no org, and is replaced on the next read, about a minute later. A signed-in reader gets `self`, the id of their own star. Names are the standing\'s: masked in the middle, whole where the org listed itself, empty where it withdrew. No org id, handle or email is sent. No credential is needed to read it.
+         * @summary Returns every ranked org as a star, for a page to draw the community as a galaxy: each star holds its band in the reward program\'s level table, a coarse size (a factor of two), the star of the org that referred it, if any, and, only for the ranks the reader has earned a view of, its exact points and the name the standing shows for it.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardGalaxy(options?: RawAxiosRequestConfig): AxiosPromise<ScienceGalaxyView> {
+            return localVarFp.getLeaderboardGalaxy(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the caller\'s own public-listing preference and their org\'s, each with whether the caller may change it. Public listing is opt-in and private by default, so a fresh caller reads listed=false for both.
+         * @summary Returns the caller\'s own public-listing preference and their org\'s, each with whether the caller may change it.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardOptin(options?: RawAxiosRequestConfig): AxiosPromise<ScienceOptinView> {
+            return localVarFp.getLeaderboardOptin(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the signed-in caller\'s settled PoAI benchmark/mining receipts and cumulative contributor vs open-research totals.
+         * @summary Returns the signed-in caller\'s settled PoAI benchmark/mining receipts and cumulative contributor vs open-research totals.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardPayouts(options?: RawAxiosRequestConfig): AxiosPromise<SciencePayoutsOut> {
+            return localVarFp.getLeaderboardPayouts(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns how fast the platform is being used and is spreading, as counts by day for thirty days and by hour for the last day: tokens used, orgs active, orgs signed up, orgs that came through a referral link, orgs using a model for the first time (with the models most tried), and how many different models were in use (variety). Every series is read from where cloud records it; one that cannot be read is left out and named in `missing`, and the ones nothing records today (orgs trying a product, shares) are always named there. Counts only: no org, no name. No credential is needed to read it.
+         * @summary Returns how fast the platform is being used and is spreading, as counts by day for thirty days and by hour for the last day: tokens used, orgs active, orgs signed up, orgs that came through a referral link, orgs using a model for the first time (with the models most tried), and how many different models were in use (variety).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardPulse(options?: RawAxiosRequestConfig): AxiosPromise<SciencePulseView> {
+            return localVarFp.getLeaderboardPulse(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the public board of who has used and built the most on Hanzo, shown as a window around the reader. Every org IAM holds is ranked, by points: tokens used, referrals, verified stars, follows and bounty awards. A signed-in reader sees their own rank, the ranks just below it and as many above it as their points have earned; the rest are counted in `locked` and never sent. A reader who is not signed in sees the last ranks, where a newcomer starts. Names are masked in the middle; the reader\'s own is whole, an org that listed itself is whole, and one that withdrew has none. No credential is needed to read it.
+         * @summary Returns the public board of who has used and built the most on Hanzo, shown as a window around the reader.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getLeaderboardStanding(options?: RawAxiosRequestConfig): AxiosPromise<ScienceStandingView> {
+            return localVarFp.getLeaderboardStanding(options).then((request) => request(axios, basePath));
+        },
         /**
          * Returns the /v1/science service manifest and capability discovery payload.
          * @summary Returns the /v1/science service manifest and capability discovery payload.
@@ -1872,7 +7876,7 @@ export const ScienceApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getScienceHealth(options?: RawAxiosRequestConfig): AxiosPromise<ScienceHealthOut> {
+        getScienceHealth(options?: RawAxiosRequestConfig): AxiosPromise<ScienceScienceHealthOut> {
             return localVarFp.getScienceHealth(options).then((request) => request(axios, basePath));
         },
         /**
@@ -1884,6 +7888,15 @@ export const ScienceApiFactory = function (configuration?: Configuration, basePa
          */
         getScienceHypotheses(requestParameters: ScienceApiGetScienceHypothesesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceHypothesesOut> {
             return localVarFp.getScienceHypotheses(requestParameters.id, requestParameters.designHash, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists the org\'s computers, each once, under the device id its worker claims under.
+         * @summary Lists the org\'s computers, each once, under the device id its worker claims under.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getScienceMachines(options?: RawAxiosRequestConfig): AxiosPromise<ScienceMachinesOut> {
+            return localVarFp.getScienceMachines(options).then((request) => request(axios, basePath));
         },
         /**
          * Returns append-only science operation pointers filtered by program, runId, studyId, benchmarkId, candidateId, kind, or status.
@@ -1911,7 +7924,7 @@ export const ScienceApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getScienceProgramsById(requestParameters: ScienceApiGetScienceProgramsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceProgram> {
+        getScienceProgramsById(requestParameters: ScienceApiGetScienceProgramsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceScienceProgram> {
             return localVarFp.getScienceProgramsById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1954,8 +7967,8 @@ export const ScienceApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getScienceReview(requestParameters.studyId, requestParameters.candidateId, requestParameters.requiredMode, requestParameters.expectedBenchmarks, options).then((request) => request(axios, basePath));
         },
         /**
-         * Lists benchmark runs from /v1/research/runs enriched with authoritative server-side look counts and hypothesis registration metadata.
-         * @summary Lists benchmark runs from /v1/research/runs enriched with authoritative server-side look counts and hypothesis registration metadata.
+         * Lists the runs on the fleet queue, with their machine, who asked and why they wait, beside the /v1/research/runs ledger enriched with server-side look counts and hypothesis registration metadata.
+         * @summary Lists the runs on the fleet queue, with their machine, who asked and why they wait, beside the /v1/research/runs ledger enriched with server-side look counts and hypothesis registration metadata.
          * @param {ScienceApiGetScienceRunsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2013,6 +8026,393 @@ export const ScienceApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getScienceTopology(options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns the full Frontier LLM Model Zoo overview summary (KPIs, all 8 generations zen1..zen8, specialist family counts, recent updates, and hardware classes). Browsers sending Accept: text/html receive the dashboard.
+         * @summary Returns the full Frontier LLM Model Zoo overview summary (KPIs, all 8 generations zen1..zen8, specialist family counts, recent updates, and hardware classes).
+         * @param {ScienceApiGetZooRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZoo(requestParameters: ScienceApiGetZooRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceZooHomeOut> {
+            return localVarFp.getZoo(requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns live on-chain Zoo/Hanzo L1 and Quasar consensus state (15s TTL cached, graceful degradation on timeout), PoAI anchor receipts, and ZIP links.
+         * @summary Returns live on-chain Zoo/Hanzo L1 and Quasar consensus state (15s TTL cached, graceful degradation on timeout), PoAI anchor receipts, and ZIP links.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooChain(options?: RawAxiosRequestConfig): AxiosPromise<ScienceChainOut> {
+            return localVarFp.getZooChain(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the unified zoo.network Open Network Social Commons feed across all shareable AI artifact kinds (weight, mem, agent, dataset, policy, system, study). Accepts ?kind=hmem as a backwards-compatible alias for mem.
+         * @summary Returns the unified zoo.network Open Network Social Commons feed across all shareable AI artifact kinds (weight, mem, agent, dataset, policy, system, study).
+         * @param {ScienceApiGetZooCommonsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooCommons(requestParameters: ScienceApiGetZooCommonsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceCommonsOut> {
+            return localVarFp.getZooCommons(requestParameters.kind, requestParameters.compatibleModel, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one Open Network Social Commons artifact by ID.
+         * @summary Returns one Open Network Social Commons artifact by ID.
+         * @param {ScienceApiGetZooCommonsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooCommonsById(requestParameters: ScienceApiGetZooCommonsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceCommonsArtifact> {
+            return localVarFp.getZooCommonsById(requestParameters.id, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Self-contained interactive dark research dashboard covering all 10 AI species (Zen 1–8, Kai, Enso, Sekai, Jin, Satori, Zoo, Search, Guard, Agents), 12/12 dual-format hanzo-gate readiness, live SSE status feed, and authenticated management controls.
+         * @summary Serve the Hanzo × Zoo Global AI Zoo Dashboard
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooDashboard(options?: RawAxiosRequestConfig): AxiosPromise<File> {
+            return localVarFp.getZooDashboard(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Indexes training & evaluation datasets referenced across visible research studies, benchmarks, runs, and artifacts.
+         * @summary Indexes training & evaluation datasets referenced across visible research studies, benchmarks, runs, and artifacts.
+         * @param {ScienceApiGetZooDatasetsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooDatasets(requestParameters: ScienceApiGetZooDatasetsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceDatasetsOut> {
+            return localVarFp.getZooDatasets(requestParameters.domain, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns all canonical AI species (Zen, Kai, Enso, Sekai, Jin, Satori, Zoo, Search, Guard, Agents) with generation counts, release readiness, format coverage, and 12/12 hanzo-gate dual-format status.
+         * @summary Returns all canonical AI species (Zen, Kai, Enso, Sekai, Jin, Satori, Zoo, Search, Guard, Agents) with generation counts, release readiness, format coverage, and 12/12 hanzo-gate dual-format status.
+         * @param {ScienceApiGetZooFamiliesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooFamilies(requestParameters: ScienceApiGetZooFamiliesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceFamiliesOut> {
+            return localVarFp.getZooFamilies(requestParameters.species, requestParameters.family, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns full detail for one canonical AI species, including every generation card, documentation, formats, 12/12 gate progress, live joined science runs, and recent status updates.
+         * @summary Returns full detail for one canonical AI species, including every generation card, documentation, formats, 12/12 gate progress, live joined science runs, and recent status updates.
+         * @param {ScienceApiGetZooFamiliesByFamilyRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooFamiliesByFamily(requestParameters: ScienceApiGetZooFamiliesByFamilyRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceFamilyDetailOut> {
+            return localVarFp.getZooFamiliesByFamily(requestParameters.family, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns a deep view of one generation inside an AI species, including full documentation, formats, gate receipts, benchmarks, blockers, live runs, and status update timeline.
+         * @summary Returns a deep view of one generation inside an AI species, including full documentation, formats, gate receipts, benchmarks, blockers, live runs, and status update timeline.
+         * @param {ScienceApiGetZooFamiliesByFamilyGenerationsByGenRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooFamiliesByFamilyGenerationsByGen(requestParameters: ScienceApiGetZooFamiliesByFamilyGenerationsByGenRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceGenerationDetailOut> {
+            return localVarFp.getZooFamiliesByFamilyGenerationsByGen(requestParameters.family, requestParameters.gen, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns open network federated training & DSO status (ZIP-0410 / ZIP-0423), honestly distinguishing spec_and_reference from live_rounds.
+         * @summary Returns open network federated training & DSO status (ZIP-0410 / ZIP-0423), honestly distinguishing spec_and_reference from live_rounds.
+         * @param {ScienceApiGetZooFederatedRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooFederated(requestParameters: ScienceApiGetZooFederatedRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceFederatedOut> {
+            return localVarFp.getZooFederated(requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the authenticated Autonomous Science Fleet summary, live agent attribution table, correlated active leases, and structured alerts.
+         * @summary Returns the authenticated Autonomous Science Fleet summary, live agent attribution table, correlated active leases, and structured alerts.
+         * @param {ScienceApiGetZooFleetRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooFleet(requestParameters: ScienceApiGetZooFleetRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceFleetOut> {
+            return localVarFp.getZooFleet(requestParameters.org, requestParameters.status, requestParameters.targetModel, requestParameters.machineId, requestParameters.phase, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns all 8 core generations (zen1..zen8) and all 6 permanent specialist families with aggregate gate, format, and release progress.
+         * @summary Returns all 8 core generations (zen1..zen8) and all 6 permanent specialist families with aggregate gate, format, and release progress.
+         * @param {ScienceApiGetZooGenerationsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooGenerations(requestParameters: ScienceApiGetZooGenerationsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceZooGenerationsOut> {
+            return localVarFp.getZooGenerations(requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns full generation or specialist family detail including every model, paired format 12/12 gate breakdown (G1..G12), blockers, ETA, and updates (strictly redacting Zen 8 internals on public reads).
+         * @summary Returns full generation or specialist family detail including every model, paired format 12/12 gate breakdown (G1..G12), blockers, ETA, and updates (strictly redacting Zen 8 internals on public reads).
+         * @param {ScienceApiGetZooGenerationsByGenRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooGenerationsByGen(requestParameters: ScienceApiGetZooGenerationsByGenRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceZooGenerationDetailOut> {
+            return localVarFp.getZooGenerationsByGen(requestParameters.gen, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reports liveness of /v1/zoo and live readiness of its composed upstream sources (research, models, and chain).
+         * @summary Reports liveness of /v1/zoo and live readiness of its composed upstream sources (research, models, and chain).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooHealth(options?: RawAxiosRequestConfig): AxiosPromise<ScienceHealthOut> {
+            return localVarFp.getZooHealth(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns cross-model Shared Memory Banks mountable across compatible Zoo models and monetizable on zoo.network.
+         * @summary Returns cross-model Shared Memory Banks mountable across compatible Zoo models and monetizable on zoo.network.
+         * @param {ScienceApiGetZooMemoryBanksRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooMemoryBanks(requestParameters: ScienceApiGetZooMemoryBanksRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceMemoryBanksOut> {
+            return localVarFp.getZooMemoryBanks(requestParameters.kind, requestParameters.compatibleModel, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one Shared Memory Bank by ID, enforcing scope visibility.
+         * @summary Returns one Shared Memory Bank by ID, enforcing scope visibility.
+         * @param {ScienceApiGetZooMemoryBanksByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooMemoryBanksById(requestParameters: ScienceApiGetZooMemoryBanksByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceMemoryBank> {
+            return localVarFp.getZooMemoryBanksById(requestParameters.id, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns every model in the Model Zoo with real benchmark scores, strictly measured 0..100 radar axes (null when unmeasured), telemetry, and compatible shared memory banks.
+         * @summary Returns every model in the Model Zoo with real benchmark scores, strictly measured 0..100 radar axes (null when unmeasured), telemetry, and compatible shared memory banks.
+         * @param {ScienceApiGetZooModelsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooModels(requestParameters: ScienceApiGetZooModelsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceModelsOut> {
+            return localVarFp.getZooModels(requestParameters.family, requestParameters.tier, requestParameters.status, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one Zoo model by ID, including radar axes, benchmarks, telemetry, recent runs, shared memory banks, 12-gate format status, provenance, and chronological updates (strictly redacting Zen 8 internals on public reads).
+         * @summary Returns one Zoo model by ID, including radar axes, benchmarks, telemetry, recent runs, shared memory banks, 12-gate format status, provenance, and chronological updates (strictly redacting Zen 8 internals on public reads).
+         * @param {ScienceApiGetZooModelsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooModelsById(requestParameters: ScienceApiGetZooModelsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceModelDetailOut> {
+            return localVarFp.getZooModelsById(requestParameters.id, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the aggregated Zoo summary across models, studies, runs, datasets, verified discoveries, Satori milestones, federated DSO status, shared memory banks / social commons, and live chain state.
+         * @summary Returns the aggregated Zoo summary across models, studies, runs, datasets, verified discoveries, Satori milestones, federated DSO status, shared memory banks / social commons, and live chain state.
+         * @param {ScienceApiGetZooOverviewRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooOverview(requestParameters: ScienceApiGetZooOverviewRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceOverviewOut> {
+            return localVarFp.getZooOverview(requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the complete flat and lineage-indexed Release Audit Matrix across every visible AI species and generation (Zen 1–8 + specialist species), combining catalog weights, per-weight audit checks, active leases, and confirmation sign-offs while strictly enforcing privacy isolation.
+         * @summary Returns the complete flat and lineage-indexed Release Audit Matrix across every visible AI species and generation (Zen 1–8 + specialist species), combining catalog weights, per-weight audit checks, active leases, and confirmation sign-offs while strictly enforcing privacy isolation.
+         * @param {ScienceApiGetZooReleaseIndexRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooReleaseIndex(requestParameters: ScienceApiGetZooReleaseIndexRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceReleaseIndexOut> {
+            return localVarFp.getZooReleaseIndex(requestParameters.species, requestParameters.family, requestParameters.status, requestParameters.confirmed, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Provides a filterable, cursor-paginated explorer across all visible training, evolution, inference, systems, memory, federated, and benchmark runs.
+         * @summary Provides a filterable, cursor-paginated explorer across all visible training, evolution, inference, systems, memory, federated, and benchmark runs.
+         * @param {ScienceApiGetZooRunsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooRuns(requestParameters: ScienceApiGetZooRunsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceZooRunsOut> {
+            return localVarFp.getZooRuns(requestParameters.domain, requestParameters.model, requestParameters.study, requestParameters.benchmark, requestParameters.scientist, requestParameters.outcome, requestParameters.q, requestParameters.limit, requestParameters.cursor, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one model specimen or checkpoint by ID with parameter counts (null when unknown), observed weights metadata, dataset tags, explicit parent lineage, lineage policy, DAO governance, benchmarks, and recent runs.
+         * @summary Returns one model specimen or checkpoint by ID with parameter counts (null when unknown), observed weights metadata, dataset tags, explicit parent lineage, lineage policy, DAO governance, benchmarks, and recent runs.
+         * @param {ScienceApiGetZooSpecimensByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooSpecimensById(requestParameters: ScienceApiGetZooSpecimensByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceZooSpecimenOut> {
+            return localVarFp.getZooSpecimensById(requestParameters.id, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Performs a cycle-safe upstream BFS walk over a specimen\'s base models, merged parents, and pretraining corpora with transitive license and decontamination summaries.
+         * @summary Performs a cycle-safe upstream BFS walk over a specimen\'s base models, merged parents, and pretraining corpora with transitive license and decontamination summaries.
+         * @param {ScienceApiGetZooSpecimensByIdAncestorsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooSpecimensByIdAncestors(requestParameters: ScienceApiGetZooSpecimensByIdAncestorsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceZooAncestorsOut> {
+            return localVarFp.getZooSpecimensByIdAncestors(requestParameters.id, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Performs a cycle-safe downstream walk over derived specimens (finetune, adapter, merge, quantized), supporting optional ?relation= filtering (returns 422 on invalid relation).
+         * @summary Performs a cycle-safe downstream walk over derived specimens (finetune, adapter, merge, quantized), supporting optional ?relation= filtering (returns 422 on invalid relation).
+         * @param {ScienceApiGetZooSpecimensByIdDescendantsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooSpecimensByIdDescendants(requestParameters: ScienceApiGetZooSpecimensByIdDescendantsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceZooDescendantsOut> {
+            return localVarFp.getZooSpecimensByIdDescendants(requestParameters.id, requestParameters.relation, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the filterable live status update activity stream across all AI species and generations, strictly filtered by visibility and sanitized on public reads.
+         * @summary Returns the filterable live status update activity stream across all AI species and generations, strictly filtered by visibility and sanitized on public reads.
+         * @param {ScienceApiGetZooUpdatesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooUpdates(requestParameters: ScienceApiGetZooUpdatesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceUpdatesOut> {
+            return localVarFp.getZooUpdates(requestParameters.species, requestParameters.family, requestParameters.generation, requestParameters.kind, requestParameters.limit, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Records claims for the caller\'s org: one to correct a number, many to import a leaderboard. Any signed-in caller may write; a caller with no verified principal is refused 401.  The org and the author are the verified caller\'s. Nothing in the body names either, and a body that tries is not read. Claims are private to that org unless visibility is \"public\". Writing as org \"admin\" curates the leaderboard, so it takes a SuperAdmin; anyone else acting there is refused 403, and the refusal is audited.  Every row must carry a Source, because a claim without its citation is a number nobody can check, and a benchmark id from /catalog, because an unknown id would sit in the store invisible to every read. A row names its benchmark, model, provider and protocol in at most 128 characters each, cites a source of at most 2048 bytes, and scores a percentage from 0 to 100; a row outside that is rejected by number.  A request carries at most 500 rows in at most 1 MiB (413 past either), and an org writes at most 2000 rows per UTC day (429 past that, and nothing from the request is written).  The trail takes the call\'s intent, naming every row, BEFORE the first row lands; a trail that cannot take it answers 503 and nothing is written. A second record then names which rows were stored and which failed.  Writes are append-only, so this never destroys the value it replaces. A vendor restating a score leaves both rows on disk, which is how the restating itself becomes visible.
+         * @summary Records claims for the caller\'s org: one to correct a number, many to import a leaderboard.
+         * @param {ScienceApiPostBenchmarkClaimsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postBenchmarkClaims(requestParameters: ScienceApiPostBenchmarkClaimsRequest, options?: RawAxiosRequestConfig): AxiosPromise<SciencePutClaimsOut> {
+            return localVarFp.postBenchmarkClaims(requestParameters.sciencePutClaimsIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Stores a router blend for the caller\'s org — its name, its arms, the rank they escalate through and the panel fan-out width — and answers with the stored blend and the enso-<name> it would be resolved under.  Storing is not serving: the model layer resolves no stored preset, and the answer\'s note says so.  Any signed-in caller may compose; a caller with no verified principal is refused 401. Owner, At and By are the server\'s, whatever the body says, so a blend is never stored as another org\'s. Posting a name the org already holds replaces that blend; an org holds at most 100 names and stores at most 500 versions per UTC day (429 past that).  Defaults fill the shape rather than refusing it: an omitted rank becomes the arms in declared order and a panel below 1 becomes 1. A blend with no name or no arms is a 400. A name is the part after enso-: 1 to 64 lowercase letters, digits and inner hyphens, never one of Hanzo\'s own tiers (auto, flash, pro, ultra, free, embed) and never beginning with enso-, or it is a 422. So is a blend of more than 32 arms, an arm named twice or past 128 characters, a rank naming an arm the blend does not declare, a panel wider than the rank, or a note past 1024 characters.
+         * @summary Stores a router blend for the caller\'s org — its name, its arms, the rank they escalate through and the panel fan-out width — and answers with the stored blend and the enso-<name> it would be resolved under.
+         * @param {ScienceApiPostBenchmarkPresetsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postBenchmarkPresets(requestParameters: ScienceApiPostBenchmarkPresetsRequest, options?: RawAxiosRequestConfig): AxiosPromise<SciencePresetStored> {
+            return localVarFp.postBenchmarkPresets(requestParameters.sciencePreset, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Answers what the arena already holds for a model on each benchmark asked about, and spends nothing.  For a benchmark the store holds attempts for, the answer is the model\'s latest run — its id, when it was recorded, its accuracy and how many items it covered — served from the attempts already recorded. A measurement held is never run again from here.  For a benchmark it holds none for, nothing is queued, because this arena has no executor: the answer says so and names the harness that measures the benchmark, or, where none here does, the import a published run\'s items take. There is no flag to force a run, because nothing here would act on it.  Any signed-in caller may ask; a caller with no verified principal is refused 401. The answer names the caller\'s verified org and user — nothing in the body names either — and stores nothing.  Validation is up front and total — a request with no model is a 400, one with no benchmarks is a 400, and any benchmark id outside the catalog is a 422 naming exactly which ids were unknown.
+         * @summary Answers what the arena already holds for a model on each benchmark asked about, and spends nothing.
+         * @param {ScienceApiPostBenchmarkRunsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postBenchmarkRuns(requestParameters: ScienceApiPostBenchmarkRunsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceMeasurements> {
+            return localVarFp.postBenchmarkRuns(requestParameters.scienceSuite, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Writes a dataset — the named set of graded examples a run scores a model against — under the caller\'s org and answers 201 with it.  The NAME is the key, not an id: posting a name the org already has updates that dataset\'s description and metadata and keeps its original creation time, so this is create-or-edit and never a duplicate. Its items are untouched.  Requires a validated principal; 401 without one. The org comes from the validated owner claim, never from a client X-Org-Id, so a dataset can only ever be written under the caller\'s own tenant. A description over 64 KiB is 400.
+         * @summary Writes a dataset — the named set of graded examples a run scores a model against — under the caller\'s org and answers 201 with it.
+         * @param {ScienceApiPostEvalDatasetsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postEvalDatasets(requestParameters: ScienceApiPostEvalDatasetsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceDatasetView> {
+            return localVarFp.postEvalDatasets(requestParameters.scienceDatasetReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Writes one graded example — its input, its expected output, free-form metadata and a status — into the dataset named in the path, and answers 201 with it.  That dataset MUST already exist for this org: an unknown one is 404, never a silent create. Requires a validated principal; 401 without one.
+         * @summary Writes one graded example — its input, its expected output, free-form metadata and a status — into the dataset named in the path, and answers 201 with it.
+         * @param {ScienceApiPostEvalDatasetsByNameItemsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postEvalDatasetsByNameItems(requestParameters: ScienceApiPostEvalDatasetsByNameItemsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceItemView> {
+            return localVarFp.postEvalDatasetsByNameItems(requestParameters.name, requestParameters.scienceItemReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Saves a reusable judge for the caller\'s org — the judge model and the written criteria it grades against — and answers 201 with it.  Like a dataset, the NAME is the key: re-posting a name edits that judge rather than adding a second one. Requires a validated principal; 401 without one.
+         * @summary Saves a reusable judge for the caller\'s org — the judge model and the written criteria it grades against — and answers 201 with it.
+         * @param {ScienceApiPostEvalEvaluatorsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postEvalEvaluators(requestParameters: ScienceApiPostEvalEvaluatorsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceEvaluatorView> {
+            return localVarFp.postEvalEvaluators(requestParameters.scienceEvaluatorReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Defines the shape of one score name for the caller\'s org and answers 201 with it.  This is the integrity contract, not documentation: once a rubric exists for a name, every score recorded under that name is checked against it and the rubric\'s data type is AUTHORITATIVE — a caller cannot claim a different one. Out-of-range values, unlisted labels and non-finite numbers are refused at write time.  A CATEGORICAL rubric with no categories is 400, as is a non-finite bound or a minValue above maxValue. Requires a validated principal; 401 without one.
+         * @summary Defines the shape of one score name for the caller\'s org and answers 201 with it.
+         * @param {ScienceApiPostEvalRubricsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postEvalRubrics(requestParameters: ScienceApiPostEvalRubricsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceScoreConfigView> {
+            return localVarFp.postEvalRubrics(requestParameters.scienceScoreConfigReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Runs a real evaluation and answers the summary when it is finished — this is synchronous work, not a job id.  For each ACTIVE example in the dataset it calls the model under test, records a trace, calls the LLM-as-judge, and records the judge\'s score with its reasoning. The answer carries the per-item results (item id, trace id, score, output or error) alongside items, scored and avgScore.  The dataset must belong to the caller\'s org (404 otherwise) and must have at least one ACTIVE example (422 otherwise).  A body that names a `benchmark` instead of a dataset starts a benchmark run: the cloud draws the items from a registry the caller cannot read, has a worker answer them, grades the answers with the registry\'s pinned grader and files the verdicts in the research ledger, which derives every number. It answers 202 with the eval id and the run is read back with GET /v1/eval/runs/{id}. A caller sends no item, no score, no grader and no time, and has no field to.  It runs as YOU: the caller\'s own Authorization bearer drives the model gateway, so a request without one is 401 rather than a run made anonymously or under a service identity. Only a non-reversible hash of that credential is recorded on the traces.  Bounded and honest about it: an org may have at most 4 runs in flight and the fifth is 429 rather than queued, and the whole run is capped at 10 minutes — examples past the deadline come back with an error instead of a score, and scored counts only real successes. A run where NOTHING scored answers 502, not a 200 that looks like an evaluation. A run must be able to persist what it produces, so a deployment with no datastore wired is 503 up front. Requires a validated principal; 401 without one.
+         * @summary Runs a real evaluation and answers the summary when it is finished — this is synchronous work, not a job id.
+         * @param {ScienceApiPostEvalRunsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postEvalRuns(requestParameters: ScienceApiPostEvalRunsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceRunSummary> {
+            return localVarFp.postEvalRuns(requestParameters.scienceRunRequest, requestParameters.authorization, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Files one score event for the caller\'s org and answers 201 with it.  This is how human review and out-of-band graders land beside the automatic ones: name the score, give it a value (or a stringValue for a categorical label), and attach it to a trace, a run, a dataset example, or any combination.  Scores are validated fail-closed. A value must be FINITE — NaN and Inf are 400 — and if the org has declared a rubric for this name, that rubric decides the type and the value must satisfy it: inside the numeric bounds, or one of the allowed categories. A caller cannot override the declared type by sending a different dataType.  A score is TELEMETRY, not metadata, so it needs the datastore: a deployment with none wired answers 503 rather than accepting a score it cannot persist. Requires a validated principal; 401 without one, and the org is stamped from the validated claim rather than read off the body.
+         * @summary Files one score event for the caller\'s org and answers 201 with it.
+         * @param {ScienceApiPostEvalScoresRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postEvalScores(requestParameters: ScienceApiPostEvalScoresRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceScoreView> {
+            return localVarFp.postEvalScores(requestParameters.scienceScoreReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Registers a controlled experiment AND puts its assignment flag live, in that order, so the arms start bucketing subjects the moment this returns 201 — the flag is created active at 100% rollout, with each variant weighted as declared. There is no separate start call; creating IS starting.  A variant carries an opaque payload this primitive never interprets: a feature config, an ad-creative id, a subject line, a model id.  Requires a validated principal, and refuses without one. The org and project are taken from that principal and the creator is stamped from the credential — none of the three is a body field, so an experiment cannot be filed against another tenant. An id already used in this project is a conflict, never a silent overwrite: re-creating would stomp the assignment flag of a run in progress.  It fails closed on the flag write. An experiment whose assignment flag does not exist would assign nobody, so if that write fails nothing is registered.
+         * @summary Registers a controlled experiment AND puts its assignment flag live, in that order, so the arms start bucketing subjects the moment this returns 201 — the flag is created active at 100% rollout, with each variant weighted as declared.
+         * @param {ScienceApiPostExperimentRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postExperiment(requestParameters: ScienceApiPostExperimentRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceTrial> {
+            return localVarFp.postExperiment(requestParameters.scienceCreateBody, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Is per-variant conversion, lift and statistical significance against the control arm.  It reads per-subject outcomes from the analytics plane over a window, folds them into per-variant samples, and returns each arm\'s exposed count, conversions, rate, lift versus control, two-proportion z, two-tailed p-value and whether it clears alpha. Arms with no data still appear with zero exposed, so the read is complete over the experiment\'s declared arms; the control arm sorts first. The pooled-variance estimator is used and the p-value is exact; a degenerate comparison (an empty arm, no variance) answers z 0 and p 1 — not significant, never an error.  Only EXPOSED subjects are counted, and each is attributed strictly from its recorded immutable ExperimentExposure fact (first exposure per subject wins, preserving historical PolicyVersion cohorts across rollout weight changes, targeting updates, and winner promotion). Legacy pre-exposure rows without a recorded exposure fact fall back to live flag evaluation and are explicitly counted in legacyFallbackCount. A subject that cannot be placed is dropped rather than allowed to poison the fold.  The winner in the response is ADVISORY — the significant, control-beating arm with the highest rate, or empty when inconclusive. It promotes nothing; the decision is a separate, explicit act.  Every plane read is scoped to the caller\'s org. Per-variant samples are also written to the research evidence plane as immutable ab rows, best-effort: the analysis is still returned if that write fails, because the samples are recomputable, and the failure is logged rather than swallowed.
+         * @summary Is per-variant conversion, lift and statistical significance against the control arm.
+         * @param {ScienceApiPostExperimentByIdAnalyzeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postExperimentByIdAnalyze(requestParameters: ScienceApiPostExperimentByIdAnalyzeRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceAnalysis> {
+            return localVarFp.postExperimentByIdAnalyze(requestParameters.id, requestParameters.scienceAnalyzeQuery, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Promotes one variant to the whole rollout and records who decided.  It rewrites the assignment flag so the named winner serves 100% of the rollout and every other arm 0%, preserving the flag\'s targeting groups and payloads, then stamps the experiment decided with the winner, the deciding credential and the time. This is a production behaviour change that takes effect immediately for every subject the flag evaluates.  It requires an ORG ADMIN of the caller\'s own org — a stricter gate than the rest of this surface, matching the flags write plane, because promoting is a flag write. The admin check runs AFTER the experiment is found, so a caller from another tenant is answered not-found rather than forbidden and learns nothing about what exists.  An experiment whose assignment flag has gone missing is a conflict rather than a silent no-op — there is nothing to promote.  Deciding is terminal. An experiment that is already decided answers 409 and keeps its recorded winner. Nothing here reverts the flag to its original weights either, so an experiment cannot be un-decided through this route — restoring a split means writing the flag definition back through the flags plane.
+         * @summary Promotes one variant to the whole rollout and records who decided.
+         * @param {ScienceApiPostExperimentByIdDecideRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postExperimentByIdDecide(requestParameters: ScienceApiPostExperimentByIdDecideRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceTrial> {
+            return localVarFp.postExperimentByIdDecide(requestParameters.id, requestParameters.scienceDecideBody, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Verifies an IAM-linked, challenge-bound useful-work benchmark submission, enforces Ed25519 device signature + official release SHA-256 + server wall-clock plausibility, ranks the GPU on the Fastest Tokens/sec leaderboard, and atomically settles the PoAI work receipt with the caller\'s open-research split.
+         * @summary Verifies an IAM-linked, challenge-bound useful-work benchmark submission, enforces Ed25519 device signature + official release SHA-256 + server wall-clock plausibility, ranks the GPU on the Fastest Tokens/sec leaderboard, and atomically settles the PoAI work receipt with the caller\'s open-research split.
+         * @param {ScienceApiPostLeaderboardBenchmarksRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postLeaderboardBenchmarks(requestParameters: ScienceApiPostLeaderboardBenchmarksRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceBenchmarkSubmitOut> {
+            return localVarFp.postLeaderboardBenchmarks(requestParameters.scienceBenchmarkSubmitIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Dispatches a single-use 60s-TTL real useful open-network work challenge (inference, open-research eval, or training step) for an authenticated contributor to execute on their linked Hanzo executable.
+         * @summary Dispatches a single-use 60s-TTL real useful open-network work challenge (inference, open-research eval, or training step) for an authenticated contributor to execute on their linked Hanzo executable.
+         * @param {ScienceApiPostLeaderboardBenchmarksChallengeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postLeaderboardBenchmarksChallenge(requestParameters: ScienceApiPostLeaderboardBenchmarksChallengeRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceBenchmarkChallengeOut> {
+            return localVarFp.postLeaderboardBenchmarksChallenge(requestParameters.scienceBenchmarkChallengeIn, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Pre-registers a falsifiable hypothesis with an immutable server-stamped registered_at and IAM proposer, refusing any mutation to an existing hypothesis id with 409 Conflict.
          * @summary Pre-registers a falsifiable hypothesis with an immutable server-stamped registered_at and IAM proposer, refusing any mutation to an existing hypothesis id with 409 Conflict.
          * @param {ScienceApiPostScienceHypothesesRequest} requestParameters Request parameters.
@@ -2039,7 +8439,7 @@ export const ScienceApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        postSciencePrograms(requestParameters: ScienceApiPostScienceProgramsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceProgram> {
+        postSciencePrograms(requestParameters: ScienceApiPostScienceProgramsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceScienceProgram> {
             return localVarFp.postSciencePrograms(requestParameters.scienceProgramIn, options).then((request) => request(axios, basePath));
         },
         /**
@@ -2063,14 +8463,24 @@ export const ScienceApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.postScienceReview(requestParameters.scienceReviewIn, options).then((request) => request(axios, basePath));
         },
         /**
-         * Enforces distinct study_id and benchmark_id, pre-registers the expected run in /v1/research/runs, and optionally queues execution on the compute fleet (/v1/compute/fleet/jobs).
-         * @summary Enforces distinct study_id and benchmark_id, pre-registers the expected run in /v1/research/runs, and optionally queues execution on the compute fleet (/v1/compute/fleet/jobs).
+         * Runs a command on a machine through the compute fleet (/v1/compute/fleet/jobs). A bench, eval or train names a study and a distinct benchmark and is pre-registered in /v1/research/runs before it is queued; a build, test or serve needs neither.
+         * @summary Runs a command on a machine through the compute fleet (/v1/compute/fleet/jobs).
          * @param {ScienceApiPostScienceRunsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         postScienceRuns(requestParameters: ScienceApiPostScienceRunsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceCreateRunOut> {
             return localVarFp.postScienceRuns(requestParameters.scienceCreateRunIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Cancels a queued or running run. The fleet queue decides who may: the one who asked, the machine\'s owner, or an org admin.
+         * @summary Cancels a queued or running run.
+         * @param {ScienceApiPostScienceRunsByRunIdCancelRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postScienceRunsByRunIdCancel(requestParameters: ScienceApiPostScienceRunsByRunIdCancelRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceCancelRunOut> {
+            return localVarFp.postScienceRunsByRunIdCancel(requestParameters.runId, requestParameters.scienceCancelRunIn, options).then((request) => request(axios, basePath));
         },
         /**
          * Registers or updates a scientific study while strictly enforcing epistemic mode invariants: exploratory studies can NEVER silently become confirmatory, replication, or qualification studies, and confirmatory-class studies freeze a deterministic pre-registration hash.
@@ -2082,8 +8492,802 @@ export const ScienceApiFactory = function (configuration?: Configuration, basePa
         postScienceStudies(requestParameters: ScienceApiPostScienceStudiesRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceStudy> {
             return localVarFp.postScienceStudies(requestParameters.scienceStudyIn, options).then((request) => request(axios, basePath));
         },
+        /**
+         * Upserts an autonomous agent heartbeat into OrgStore and broadcasts an internal-only agent_heartbeat SSE event.
+         * @summary Upserts an autonomous agent heartbeat into OrgStore and broadcasts an internal-only agent_heartbeat SSE event.
+         * @param {ScienceApiPostZooAgentsHeartbeatRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooAgentsHeartbeat(requestParameters: ScienceApiPostZooAgentsHeartbeatRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceAgentHeartbeatOut> {
+            return localVarFp.postZooAgentsHeartbeat(requestParameters.scienceAgentHeartbeatIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Upserts a per-weight audit record strictly bound to weight_sha256, rejects 2-bit ternary pretenders (422), automatically flags stale/copied receipts when measured_sha256 != weight_sha256, and broadcasts an event-driven SSE audit_updated event.
+         * @summary Upserts a per-weight audit record strictly bound to weight_sha256, rejects 2-bit ternary pretenders (422), automatically flags stale/copied receipts when measured_sha256 != weight_sha256, and broadcasts an event-driven SSE audit_updated event.
+         * @param {ScienceApiPostZooFamiliesByFamilyGenerationsByGenAuditsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooFamiliesByFamilyGenerationsByGenAudits(requestParameters: ScienceApiPostZooFamiliesByFamilyGenerationsByGenAuditsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceWeightAuditOut> {
+            return localVarFp.postZooFamiliesByFamilyGenerationsByGenAudits(requestParameters.family, requestParameters.gen, requestParameters.scienceUpsertWeightAuditIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Atomically claims or idempotently renews a generation lease (exclusive when track==\"\", or parallel branch track when track!=\"\") with TTL and a monotonically increasing fencing token.
+         * @summary Atomically claims or idempotently renews a generation lease (exclusive when track==\"\", or parallel branch track when track!=\"\") with TTL and a monotonically increasing fencing token.
+         * @param {ScienceApiPostZooFamiliesByFamilyGenerationsByGenClaimRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooFamiliesByFamilyGenerationsByGenClaim(requestParameters: ScienceApiPostZooFamiliesByFamilyGenerationsByGenClaimRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceLeaseOut> {
+            return localVarFp.postZooFamiliesByFamilyGenerationsByGenClaim(requestParameters.family, requestParameters.gen, requestParameters.scienceClaimLeaseIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Records or revokes explicit release sign-off for a specific audited weight artifact, verifying weight_sha256 matches the current audited digest (409 Conflict on digest mismatch or stale checks).
+         * @summary Records or revokes explicit release sign-off for a specific audited weight artifact, verifying weight_sha256 matches the current audited digest (409 Conflict on digest mismatch or stale checks).
+         * @param {ScienceApiPostZooFamiliesByFamilyGenerationsByGenConfirmRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooFamiliesByFamilyGenerationsByGenConfirm(requestParameters: ScienceApiPostZooFamiliesByFamilyGenerationsByGenConfirmRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceWeightAuditOut> {
+            return localVarFp.postZooFamiliesByFamilyGenerationsByGenConfirm(requestParameters.family, requestParameters.gen, requestParameters.scienceConfirmWeightAuditIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Atomically releases an active generation lease when holder and fencing_token match (or SuperAdmin sets force: true).
+         * @summary Atomically releases an active generation lease when holder and fencing_token match (or SuperAdmin sets force: true).
+         * @param {ScienceApiPostZooFamiliesByFamilyGenerationsByGenReleaseRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooFamiliesByFamilyGenerationsByGenRelease(requestParameters: ScienceApiPostZooFamiliesByFamilyGenerationsByGenReleaseRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceLeaseOut> {
+            return localVarFp.postZooFamiliesByFamilyGenerationsByGenRelease(requestParameters.family, requestParameters.gen, requestParameters.scienceReleaseLeaseIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Atomically extends an active lease if and only if the caller matches both holder and current fencing_token and the lease is live.
+         * @summary Atomically extends an active lease if and only if the caller matches both holder and current fencing_token and the lease is live.
+         * @param {ScienceApiPostZooFamiliesByFamilyGenerationsByGenRenewRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooFamiliesByFamilyGenerationsByGenRenew(requestParameters: ScienceApiPostZooFamiliesByFamilyGenerationsByGenRenewRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceLeaseOut> {
+            return localVarFp.postZooFamiliesByFamilyGenerationsByGenRenew(requestParameters.family, requestParameters.gen, requestParameters.scienceRenewLeaseIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Appends a timestamped status update to a generation, attributes the actor from the validated principal, persists to SQL, and immediately pushes a live status_update event via /v1/zap and /v1/ws.
+         * @summary Appends a timestamped status update to a generation, attributes the actor from the validated principal, persists to SQL, and immediately pushes a live status_update event via /v1/zap and /v1/ws.
+         * @param {ScienceApiPostZooFamiliesByFamilyGenerationsByGenUpdatesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooFamiliesByFamilyGenerationsByGenUpdates(requestParameters: ScienceApiPostZooFamiliesByFamilyGenerationsByGenUpdatesRequest, options?: RawAxiosRequestConfig): AxiosPromise<SciencePostUpdateOut> {
+            return localVarFp.postZooFamiliesByFamilyGenerationsByGenUpdates(requestParameters.family, requestParameters.gen, requestParameters.sciencePostUpdateIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Upserts one or more one-gate (G1..G12) results for a model format, recomputes GatesPassed and strict dual-format Certified status, persists the receipt, appends an update, and publishes a gate_updated SSE event.
+         * @summary Upserts one or more one-gate (G1..G12) results for a model format, recomputes GatesPassed and strict dual-format Certified status, persists the receipt, appends an update, and publishes a gate_updated SSE event.
+         * @param {ScienceApiPostZooModelsByIdGatesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooModelsByIdGates(requestParameters: ScienceApiPostZooModelsByIdGatesRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceModelDetailOut> {
+            return localVarFp.postZooModelsByIdGates(requestParameters.id, requestParameters.scienceZooGateUpdateIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Upserts curated editorial claims, sets the public summary, or toggles publish_gate_receipts (strictly requiring dual-format 12/12 certification before gate receipts may be published). Persists durably and broadcasts a live publication_updated event via /v1/zap and /v1/ws.
+         * @summary Upserts curated editorial claims, sets the public summary, or toggles publish_gate_receipts (strictly requiring dual-format 12/12 certification before gate receipts may be published).
+         * @param {ScienceApiPostZooModelsByIdPublishRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooModelsByIdPublish(requestParameters: ScienceApiPostZooModelsByIdPublishRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceModelDetailOut> {
+            return localVarFp.postZooModelsByIdPublish(requestParameters.id, requestParameters.scienceZooPublishUpdateIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Updates a model\'s release status, owner, ETA, blockers, active GPU job ID, or notes, appends an audit entry, and publishes a live model_updated event via /v1/zap and /v1/ws.
+         * @summary Updates a model\'s release status, owner, ETA, blockers, active GPU job ID, or notes, appends an audit entry, and publishes a live model_updated event via /v1/zap and /v1/ws.
+         * @param {ScienceApiPostZooModelsByIdStatusRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooModelsByIdStatus(requestParameters: ScienceApiPostZooModelsByIdStatusRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceModelDetailOut> {
+            return localVarFp.postZooModelsByIdStatus(requestParameters.id, requestParameters.scienceZooStatusUpdateIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Appends a chronological milestone or operator update to the shared Zoo feed and broadcasts an update_posted event to live SSE clients.
+         * @summary Appends a chronological milestone or operator update to the shared Zoo feed and broadcasts an update_posted event to live SSE clients.
+         * @param {ScienceApiPostZooUpdatesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooUpdates(requestParameters: ScienceApiPostZooUpdatesRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceZooUpdateEntry> {
+            return localVarFp.postZooUpdates(requestParameters.scienceZooUpdatePostIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Updates the signed-in caller\'s open-research allocation percentage (0..100%) applied to all subsequent verified PoAI work receipts.
+         * @summary Updates the signed-in caller\'s open-research allocation percentage (0..100%) applied to all subsequent verified PoAI work receipts.
+         * @param {ScienceApiPutLeaderboardAllocationRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putLeaderboardAllocation(requestParameters: ScienceApiPutLeaderboardAllocationRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceResearchAllocationView> {
+            return localVarFp.putLeaderboardAllocation(requestParameters.scienceResearchAllocationUpdate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Sets the CALLER\'s own public-listing preference on the leaderboard. Self only: the row written is keyed by the caller\'s validated ledger identity, so this can never edit another member\'s visibility whatever the request says. A caller opting in with no handle is given their username, so a listed row never renders as \"Anonymous\" to its own owner.
+         * @summary Sets the CALLER\'s own public-listing preference on the leaderboard.
+         * @param {ScienceApiPutLeaderboardOptinRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putLeaderboardOptin(requestParameters: ScienceApiPutLeaderboardOptinRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceUserOptinView> {
+            return localVarFp.putLeaderboardOptin(requestParameters.scienceUserOptinReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Sets the ORG\'s listing on the cross-org global board. Only an admin of the caller\'s own org — an org admin or a platform SuperAdmin — may change it, and the org written is the caller\'s validated tenant, never a value from the request. Listing consents to publishing the org\'s usage VOLUME; cross-org spend stays restricted to platform admins regardless.
+         * @summary Sets the ORG\'s listing on the cross-org global board.
+         * @param {ScienceApiPutLeaderboardOptinOrgRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putLeaderboardOptinOrg(requestParameters: ScienceApiPutLeaderboardOptinOrgRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceOrgOptinView> {
+            return localVarFp.putLeaderboardOptinOrg(requestParameters.scienceOrgOptinReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Persists authenticated updates to a generation\'s stage, docs, owner, formats, 12/12 gate progress, blockers, and next milestone, and immediately broadcasts a live SSE generation_updated event.
+         * @summary Persists authenticated updates to a generation\'s stage, docs, owner, formats, 12/12 gate progress, blockers, and next milestone, and immediately broadcasts a live SSE generation_updated event.
+         * @param {ScienceApiPutZooFamiliesByFamilyGenerationsByGenRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putZooFamiliesByFamilyGenerationsByGen(requestParameters: ScienceApiPutZooFamiliesByFamilyGenerationsByGenRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceGenerationDetailOut> {
+            return localVarFp.putZooFamiliesByFamilyGenerationsByGen(requestParameters.family, requestParameters.gen, requestParameters.scienceUpdateGenerationIn, options).then((request) => request(axios, basePath));
+        },
     };
 };
+
+/**
+ * Request parameters for deleteEvalDatasetsByName operation in ScienceApi.
+ * @export
+ * @interface ScienceApiDeleteEvalDatasetsByNameRequest
+ */
+export interface ScienceApiDeleteEvalDatasetsByNameRequest {
+    /**
+     * Name is the dataset the URL names.
+     * @type {string}
+     * @memberof ScienceApiDeleteEvalDatasetsByName
+     */
+    readonly name: string
+}
+
+/**
+ * Request parameters for deleteZooAgentsByAgentId operation in ScienceApi.
+ * @export
+ * @interface ScienceApiDeleteZooAgentsByAgentIdRequest
+ */
+export interface ScienceApiDeleteZooAgentsByAgentIdRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiDeleteZooAgentsByAgentId
+     */
+    readonly agentId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiDeleteZooAgentsByAgentId
+     */
+    readonly org?: string
+}
+
+/**
+ * Request parameters for deleteZooModelsByIdPublishByClaimId operation in ScienceApi.
+ * @export
+ * @interface ScienceApiDeleteZooModelsByIdPublishByClaimIdRequest
+ */
+export interface ScienceApiDeleteZooModelsByIdPublishByClaimIdRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiDeleteZooModelsByIdPublishByClaimId
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiDeleteZooModelsByIdPublishByClaimId
+     */
+    readonly claimId: string
+}
+
+/**
+ * Request parameters for getBenchmarkClaims operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetBenchmarkClaimsRequest
+ */
+export interface ScienceApiGetBenchmarkClaimsRequest {
+    /**
+     * Benchmark filters to one benchmark id. Empty returns every benchmark.
+     * @type {string}
+     * @memberof ScienceApiGetBenchmarkClaims
+     */
+    readonly benchmark?: string
+
+    /**
+     * Model filters to one model. Empty returns every model.
+     * @type {string}
+     * @memberof ScienceApiGetBenchmarkClaims
+     */
+    readonly model?: string
+
+    /**
+     * Provider filters to one lab or leaderboard — the way to read what a single source claims across every model it covers.
+     * @type {string}
+     * @memberof ScienceApiGetBenchmarkClaims
+     */
+    readonly provider?: string
+
+    /**
+     * Source filters to one citation, which is the finest grain there is: a source is what makes two claims about one model independent rather than a restatement of each other.
+     * @type {string}
+     * @memberof ScienceApiGetBenchmarkClaims
+     */
+    readonly source?: string
+
+    /**
+     * Protocol filters by HOW a claim was scored, so provider cards can be read apart from third parties running their own harness.
+     * @type {string}
+     * @memberof ScienceApiGetBenchmarkClaims
+     */
+    readonly protocol?: string
+
+    /**
+     * Org filters to the claims one org made; \&quot;admin\&quot; reads the platform\&#39;s own. It narrows what the caller may already read and never widens it.
+     * @type {string}
+     * @memberof ScienceApiGetBenchmarkClaims
+     */
+    readonly org?: string
+}
+
+/**
+ * Request parameters for getBenchmarkCompare operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetBenchmarkCompareRequest
+ */
+export interface ScienceApiGetBenchmarkCompareRequest {
+    /**
+     * A is the first model id. It is required.
+     * @type {string}
+     * @memberof ScienceApiGetBenchmarkCompare
+     */
+    readonly a: string
+
+    /**
+     * B is the second model id. It is required.
+     * @type {string}
+     * @memberof ScienceApiGetBenchmarkCompare
+     */
+    readonly b: string
+
+    /**
+     * Benchmark is the catalog id to compare on, defaulting to gpqa_diamond.
+     * @type {string}
+     * @memberof ScienceApiGetBenchmarkCompare
+     */
+    readonly benchmark?: string
+}
+
+/**
+ * Request parameters for getBenchmarkHistory operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetBenchmarkHistoryRequest
+ */
+export interface ScienceApiGetBenchmarkHistoryRequest {
+    /**
+     * Benchmark is the catalog id to read, defaulting to gpqa_diamond.
+     * @type {string}
+     * @memberof ScienceApiGetBenchmarkHistory
+     */
+    readonly benchmark?: string
+
+    /**
+     * Model filters to one model. Empty returns every model measured.
+     * @type {string}
+     * @memberof ScienceApiGetBenchmarkHistory
+     */
+    readonly model?: string
+}
+
+/**
+ * Request parameters for getBenchmarkLeaderboard operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetBenchmarkLeaderboardRequest
+ */
+export interface ScienceApiGetBenchmarkLeaderboardRequest {
+    /**
+     * Benchmark is the catalog id to read, defaulting to gpqa_diamond.
+     * @type {string}
+     * @memberof ScienceApiGetBenchmarkLeaderboard
+     */
+    readonly benchmark?: string
+}
+
+/**
+ * Request parameters for getEvalDatasets operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetEvalDatasetsRequest
+ */
+export interface ScienceApiGetEvalDatasetsRequest {
+    /**
+     * Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
+     * @type {number}
+     * @memberof ScienceApiGetEvalDatasets
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getEvalDatasetsByName operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetEvalDatasetsByNameRequest
+ */
+export interface ScienceApiGetEvalDatasetsByNameRequest {
+    /**
+     * Name is the dataset the URL names.
+     * @type {string}
+     * @memberof ScienceApiGetEvalDatasetsByName
+     */
+    readonly name: string
+}
+
+/**
+ * Request parameters for getEvalDatasetsByNameItems operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetEvalDatasetsByNameItemsRequest
+ */
+export interface ScienceApiGetEvalDatasetsByNameItemsRequest {
+    /**
+     * Dataset is the set to read, from the path — this collection only exists inside one.
+     * @type {string}
+     * @memberof ScienceApiGetEvalDatasetsByNameItems
+     */
+    readonly name: string
+
+    /**
+     * Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
+     * @type {number}
+     * @memberof ScienceApiGetEvalDatasetsByNameItems
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getEvalEvaluators operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetEvalEvaluatorsRequest
+ */
+export interface ScienceApiGetEvalEvaluatorsRequest {
+    /**
+     * Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
+     * @type {number}
+     * @memberof ScienceApiGetEvalEvaluators
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getEvalMetrics operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetEvalMetricsRequest
+ */
+export interface ScienceApiGetEvalMetricsRequest {
+    /**
+     * Range is 24h (the default), 7d or 30d. Anything else normalises to 24h rather than failing, so the board always has a valid window.
+     * @type {string}
+     * @memberof ScienceApiGetEvalMetrics
+     */
+    readonly range?: string
+
+    /**
+     * Interval overrides the bucket the series is grouped into: \&quot;hour\&quot; or \&quot;day\&quot;. Any other value leaves the range\&#39;s own default in place.
+     * @type {string}
+     * @memberof ScienceApiGetEvalMetrics
+     */
+    readonly interval?: string
+}
+
+/**
+ * Request parameters for getEvalRubrics operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetEvalRubricsRequest
+ */
+export interface ScienceApiGetEvalRubricsRequest {
+    /**
+     * Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
+     * @type {number}
+     * @memberof ScienceApiGetEvalRubrics
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getEvalRuns operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetEvalRunsRequest
+ */
+export interface ScienceApiGetEvalRunsRequest {
+    /**
+     * Dataset narrows to the runs against one dataset.
+     * @type {string}
+     * @memberof ScienceApiGetEvalRuns
+     */
+    readonly datasetName?: string
+
+    /**
+     * Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
+     * @type {number}
+     * @memberof ScienceApiGetEvalRuns
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getEvalRunsById operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetEvalRunsByIdRequest
+ */
+export interface ScienceApiGetEvalRunsByIdRequest {
+    /**
+     * ID is the run\&#39;s eval id, from the URL.
+     * @type {string}
+     * @memberof ScienceApiGetEvalRunsById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getEvalScores operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetEvalScoresRequest
+ */
+export interface ScienceApiGetEvalScoresRequest {
+    /**
+     * Name narrows to one score name.
+     * @type {string}
+     * @memberof ScienceApiGetEvalScores
+     */
+    readonly name?: string
+
+    /**
+     * RunName narrows to the scores of one run.
+     * @type {string}
+     * @memberof ScienceApiGetEvalScores
+     */
+    readonly runName?: string
+
+    /**
+     * TraceID narrows to the scores on one model call.
+     * @type {string}
+     * @memberof ScienceApiGetEvalScores
+     */
+    readonly traceId?: string
+
+    /**
+     * RunID narrows to scores linked to one shared execution run id.
+     * @type {string}
+     * @memberof ScienceApiGetEvalScores
+     */
+    readonly runId?: string
+
+    /**
+     * StudyID narrows to scores linked to one study id.
+     * @type {string}
+     * @memberof ScienceApiGetEvalScores
+     */
+    readonly studyId?: string
+
+    /**
+     * BenchmarkID narrows to scores linked to one benchmark id.
+     * @type {string}
+     * @memberof ScienceApiGetEvalScores
+     */
+    readonly benchmarkId?: string
+
+    /**
+     * CandidateID narrows to scores linked to one evolution candidate id.
+     * @type {string}
+     * @memberof ScienceApiGetEvalScores
+     */
+    readonly candidateId?: string
+
+    /**
+     * Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
+     * @type {number}
+     * @memberof ScienceApiGetEvalScores
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getEvalTraces operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetEvalTracesRequest
+ */
+export interface ScienceApiGetEvalTracesRequest {
+    /**
+     * SessionID narrows to one session, which for an evaluation is one run.
+     * @type {string}
+     * @memberof ScienceApiGetEvalTraces
+     */
+    readonly sessionId?: string
+
+    /**
+     * RunName narrows to the calls one run made.
+     * @type {string}
+     * @memberof ScienceApiGetEvalTraces
+     */
+    readonly runName?: string
+
+    /**
+     * Dataset narrows to the calls made against one dataset.
+     * @type {string}
+     * @memberof ScienceApiGetEvalTraces
+     */
+    readonly datasetName?: string
+
+    /**
+     * RunID narrows to traces linked to one shared execution run id.
+     * @type {string}
+     * @memberof ScienceApiGetEvalTraces
+     */
+    readonly runId?: string
+
+    /**
+     * StudyID narrows to traces linked to one study id.
+     * @type {string}
+     * @memberof ScienceApiGetEvalTraces
+     */
+    readonly studyId?: string
+
+    /**
+     * BenchmarkID narrows to traces linked to one benchmark id.
+     * @type {string}
+     * @memberof ScienceApiGetEvalTraces
+     */
+    readonly benchmarkId?: string
+
+    /**
+     * CandidateID narrows to traces linked to one evolution candidate id.
+     * @type {string}
+     * @memberof ScienceApiGetEvalTraces
+     */
+    readonly candidateId?: string
+
+    /**
+     * Limit caps the rows returned. It defaults to 100 and is capped at 500; a non-positive or unparseable value falls back to the default rather than failing, because a typo about paging is not a reason to refuse a read.
+     * @type {number}
+     * @memberof ScienceApiGetEvalTraces
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getExperimentById operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetExperimentByIdRequest
+ */
+export interface ScienceApiGetExperimentByIdRequest {
+    /**
+     * ID is the experiment the URL names.
+     * @type {string}
+     * @memberof ScienceApiGetExperimentById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getExperimentByIdAssign operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetExperimentByIdAssignRequest
+ */
+export interface ScienceApiGetExperimentByIdAssignRequest {
+    /**
+     * ID is the experiment the URL names.
+     * @type {string}
+     * @memberof ScienceApiGetExperimentByIdAssign
+     */
+    readonly id: string
+
+    /**
+     * Subject is the unit to bucket — a user, org, session or audience key, matching the experiment\&#39;s subjectKind.
+     * @type {string}
+     * @memberof ScienceApiGetExperimentByIdAssign
+     */
+    readonly subject: string
+
+    /**
+     * Props is a JSON object of person properties for targeting. A value that is not valid JSON is dropped rather than refused, so a malformed one changes the bucketing without saying so.
+     * @type {string}
+     * @memberof ScienceApiGetExperimentByIdAssign
+     */
+    readonly props?: string
+}
+
+/**
+ * Request parameters for getLeaderboard operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetLeaderboardRequest
+ */
+export interface ScienceApiGetLeaderboardRequest {
+    /**
+     * Scope picks the board: \&quot;personal\&quot; (default) ranks the caller among their own org\&#39;s users, \&quot;org\&quot; is that same org board named for an admin, \&quot;global\&quot; ranks organizations against each other.
+     * @type {string}
+     * @memberof ScienceApiGetLeaderboard
+     */
+    readonly scope?: string
+
+    /**
+     * Metric is the value ranked: tokens (default), requests, or cost.
+     * @type {string}
+     * @memberof ScienceApiGetLeaderboard
+     */
+    readonly metric?: string
+
+    /**
+     * Period is the window ranked: day, week, month (default) or all.
+     * @type {string}
+     * @memberof ScienceApiGetLeaderboard
+     */
+    readonly period?: string
+
+    /**
+     * Limit caps the rows returned, clamped to 100. Defaults to 10, which is also what a non-positive or unparseable value takes.
+     * @type {number}
+     * @memberof ScienceApiGetLeaderboard
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getLeaderboardActivity operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetLeaderboardActivityRequest
+ */
+export interface ScienceApiGetLeaderboardActivityRequest {
+    /**
+     * Subject is what the series is about: \&quot;user\&quot; (default), \&quot;org\&quot; or \&quot;project\&quot;.
+     * @type {string}
+     * @memberof ScienceApiGetLeaderboardActivity
+     */
+    readonly subject?: string
+
+    /**
+     * ID names the subject within what the caller is entitled to see. Omitted (or \&quot;me\&quot;) it is the caller themselves, or their own org. Another user requires org admin and must belong to the caller\&#39;s org; another org requires a SuperAdmin.
+     * @type {string}
+     * @memberof ScienceApiGetLeaderboardActivity
+     */
+    readonly id?: string
+
+    /**
+     * From is the first day of the range, \&quot;2006-01-02\&quot;. Defaults to 90 days back.
+     * @type {string}
+     * @memberof ScienceApiGetLeaderboardActivity
+     */
+    readonly from?: string
+
+    /**
+     * To is the last day of the range, \&quot;2006-01-02\&quot;. Defaults to today; the span is clamped to 366 days.
+     * @type {string}
+     * @memberof ScienceApiGetLeaderboardActivity
+     */
+    readonly to?: string
+}
+
+/**
+ * Request parameters for getLeaderboardBadgeByHandle operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetLeaderboardBadgeByHandleRequest
+ */
+export interface ScienceApiGetLeaderboardBadgeByHandleRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetLeaderboardBadgeByHandle
+     */
+    readonly handle: string
+}
+
+/**
+ * Request parameters for getLeaderboardBenchmarks operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetLeaderboardBenchmarksRequest
+ */
+export interface ScienceApiGetLeaderboardBenchmarksRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetLeaderboardBenchmarks
+     */
+    readonly gpuVendor?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetLeaderboardBenchmarks
+     */
+    readonly gpuArch?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetLeaderboardBenchmarks
+     */
+    readonly model?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetLeaderboardBenchmarks
+     */
+    readonly quant?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetLeaderboardBenchmarks
+     */
+    readonly includeUnverified?: string
+
+    /**
+     * 
+     * @type {number}
+     * @memberof ScienceApiGetLeaderboardBenchmarks
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getLeaderboardBenchmarksById operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetLeaderboardBenchmarksByIdRequest
+ */
+export interface ScienceApiGetLeaderboardBenchmarksByIdRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetLeaderboardBenchmarksById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getLeaderboardBeta operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetLeaderboardBetaRequest
+ */
+export interface ScienceApiGetLeaderboardBetaRequest {
+    /**
+     * Limit caps the rows, clamped to 1..100. Defaults to 25, which is also what a non-positive value takes.
+     * @type {number}
+     * @memberof ScienceApiGetLeaderboardBeta
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getLeaderboardBounty operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetLeaderboardBountyRequest
+ */
+export interface ScienceApiGetLeaderboardBountyRequest {
+    /**
+     * Limit caps the hunter and award rows returned, clamped to 1..100. Defaults to 25.
+     * @type {number}
+     * @memberof ScienceApiGetLeaderboardBounty
+     */
+    readonly limit?: number
+}
 
 /**
  * Request parameters for getScienceBenchmarksById operation in ScienceApi.
@@ -2618,6 +9822,1028 @@ export interface ScienceApiGetScienceStudiesByIdReconcileRequest {
 }
 
 /**
+ * Request parameters for getZoo operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooRequest
+ */
+export interface ScienceApiGetZooRequest {
+    /**
+     * Org optionally selects the target organization (defaults to the public org \&quot;hanzo\&quot; for public reads, or the caller\&#39;s acting org when authenticated).
+     * @type {string}
+     * @memberof ScienceApiGetZoo
+     */
+    readonly org?: string
+
+    /**
+     * IncludePrivate requests private lab runs, studies, datasets, and org/personal memory banks. Refused 403 unless the caller is a SuperAdmin (owner&#x3D;&#x3D;\&quot;admin\&quot;) or authenticated into the target organization.
+     * @type {boolean}
+     * @memberof ScienceApiGetZoo
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooCommons operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooCommonsRequest
+ */
+export interface ScienceApiGetZooCommonsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooCommons
+     */
+    readonly kind?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooCommons
+     */
+    readonly compatibleModel?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooCommons
+     */
+    readonly q?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooCommons
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooCommons
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooCommonsById operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooCommonsByIdRequest
+ */
+export interface ScienceApiGetZooCommonsByIdRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooCommonsById
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooCommonsById
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooCommonsById
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooDatasets operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooDatasetsRequest
+ */
+export interface ScienceApiGetZooDatasetsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooDatasets
+     */
+    readonly domain?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooDatasets
+     */
+    readonly q?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooDatasets
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooDatasets
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooFamilies operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooFamiliesRequest
+ */
+export interface ScienceApiGetZooFamiliesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooFamilies
+     */
+    readonly species?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooFamilies
+     */
+    readonly family?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooFamilies
+     */
+    readonly q?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooFamilies
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooFamilies
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooFamiliesByFamily operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooFamiliesByFamilyRequest
+ */
+export interface ScienceApiGetZooFamiliesByFamilyRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooFamiliesByFamily
+     */
+    readonly family: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooFamiliesByFamily
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooFamiliesByFamily
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooFamiliesByFamilyGenerationsByGen operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooFamiliesByFamilyGenerationsByGenRequest
+ */
+export interface ScienceApiGetZooFamiliesByFamilyGenerationsByGenRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooFamiliesByFamilyGenerationsByGen
+     */
+    readonly family: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooFamiliesByFamilyGenerationsByGen
+     */
+    readonly gen: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooFamiliesByFamilyGenerationsByGen
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooFamiliesByFamilyGenerationsByGen
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooFederated operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooFederatedRequest
+ */
+export interface ScienceApiGetZooFederatedRequest {
+    /**
+     * Org optionally selects the target organization (defaults to the public org \&quot;hanzo\&quot; for public reads, or the caller\&#39;s acting org when authenticated).
+     * @type {string}
+     * @memberof ScienceApiGetZooFederated
+     */
+    readonly org?: string
+
+    /**
+     * IncludePrivate requests private lab runs, studies, datasets, and org/personal memory banks. Refused 403 unless the caller is a SuperAdmin (owner&#x3D;&#x3D;\&quot;admin\&quot;) or authenticated into the target organization.
+     * @type {boolean}
+     * @memberof ScienceApiGetZooFederated
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooFleet operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooFleetRequest
+ */
+export interface ScienceApiGetZooFleetRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooFleet
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooFleet
+     */
+    readonly status?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooFleet
+     */
+    readonly targetModel?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooFleet
+     */
+    readonly machineId?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooFleet
+     */
+    readonly phase?: string
+}
+
+/**
+ * Request parameters for getZooGenerations operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooGenerationsRequest
+ */
+export interface ScienceApiGetZooGenerationsRequest {
+    /**
+     * Org optionally selects the target organization (defaults to the public org \&quot;hanzo\&quot; for public reads, or the caller\&#39;s acting org when authenticated).
+     * @type {string}
+     * @memberof ScienceApiGetZooGenerations
+     */
+    readonly org?: string
+
+    /**
+     * IncludePrivate requests private lab runs, studies, datasets, and org/personal memory banks. Refused 403 unless the caller is a SuperAdmin (owner&#x3D;&#x3D;\&quot;admin\&quot;) or authenticated into the target organization.
+     * @type {boolean}
+     * @memberof ScienceApiGetZooGenerations
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooGenerationsByGen operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooGenerationsByGenRequest
+ */
+export interface ScienceApiGetZooGenerationsByGenRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooGenerationsByGen
+     */
+    readonly gen: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooGenerationsByGen
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooGenerationsByGen
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooMemoryBanks operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooMemoryBanksRequest
+ */
+export interface ScienceApiGetZooMemoryBanksRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooMemoryBanks
+     */
+    readonly kind?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooMemoryBanks
+     */
+    readonly compatibleModel?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooMemoryBanks
+     */
+    readonly q?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooMemoryBanks
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooMemoryBanks
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooMemoryBanksById operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooMemoryBanksByIdRequest
+ */
+export interface ScienceApiGetZooMemoryBanksByIdRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooMemoryBanksById
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooMemoryBanksById
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooMemoryBanksById
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooModels operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooModelsRequest
+ */
+export interface ScienceApiGetZooModelsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooModels
+     */
+    readonly family?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooModels
+     */
+    readonly tier?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooModels
+     */
+    readonly status?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooModels
+     */
+    readonly q?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooModels
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooModels
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooModelsById operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooModelsByIdRequest
+ */
+export interface ScienceApiGetZooModelsByIdRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooModelsById
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooModelsById
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooModelsById
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooOverview operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooOverviewRequest
+ */
+export interface ScienceApiGetZooOverviewRequest {
+    /**
+     * Org optionally selects the target organization (defaults to the public org \&quot;hanzo\&quot; for public reads, or the caller\&#39;s acting org when authenticated).
+     * @type {string}
+     * @memberof ScienceApiGetZooOverview
+     */
+    readonly org?: string
+
+    /**
+     * IncludePrivate requests private lab runs, studies, datasets, and org/personal memory banks. Refused 403 unless the caller is a SuperAdmin (owner&#x3D;&#x3D;\&quot;admin\&quot;) or authenticated into the target organization.
+     * @type {boolean}
+     * @memberof ScienceApiGetZooOverview
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooReleaseIndex operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooReleaseIndexRequest
+ */
+export interface ScienceApiGetZooReleaseIndexRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooReleaseIndex
+     */
+    readonly species?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooReleaseIndex
+     */
+    readonly family?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooReleaseIndex
+     */
+    readonly status?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooReleaseIndex
+     */
+    readonly confirmed?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooReleaseIndex
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooReleaseIndex
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooRuns operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooRunsRequest
+ */
+export interface ScienceApiGetZooRunsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooRuns
+     */
+    readonly domain?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooRuns
+     */
+    readonly model?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooRuns
+     */
+    readonly study?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooRuns
+     */
+    readonly benchmark?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooRuns
+     */
+    readonly scientist?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooRuns
+     */
+    readonly outcome?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooRuns
+     */
+    readonly q?: string
+
+    /**
+     * 
+     * @type {number}
+     * @memberof ScienceApiGetZooRuns
+     */
+    readonly limit?: number
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooRuns
+     */
+    readonly cursor?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooRuns
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooRuns
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooSpecimensById operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooSpecimensByIdRequest
+ */
+export interface ScienceApiGetZooSpecimensByIdRequest {
+    /**
+     * ID is the canonical specimen or checkpoint identifier (URL-unescaped, case-insensitive fallback).
+     * @type {string}
+     * @memberof ScienceApiGetZooSpecimensById
+     */
+    readonly id: string
+
+    /**
+     * Org optionally selects the target organization.
+     * @type {string}
+     * @memberof ScienceApiGetZooSpecimensById
+     */
+    readonly org?: string
+
+    /**
+     * IncludePrivate requests private lab checkpoints and internal base-model edges (403 unless authorized).
+     * @type {boolean}
+     * @memberof ScienceApiGetZooSpecimensById
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooSpecimensByIdAncestors operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooSpecimensByIdAncestorsRequest
+ */
+export interface ScienceApiGetZooSpecimensByIdAncestorsRequest {
+    /**
+     * ID is the canonical specimen or checkpoint identifier (URL-unescaped, case-insensitive fallback).
+     * @type {string}
+     * @memberof ScienceApiGetZooSpecimensByIdAncestors
+     */
+    readonly id: string
+
+    /**
+     * Org optionally selects the target organization.
+     * @type {string}
+     * @memberof ScienceApiGetZooSpecimensByIdAncestors
+     */
+    readonly org?: string
+
+    /**
+     * IncludePrivate requests private lab checkpoints and internal base-model edges (403 unless authorized).
+     * @type {boolean}
+     * @memberof ScienceApiGetZooSpecimensByIdAncestors
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooSpecimensByIdDescendants operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooSpecimensByIdDescendantsRequest
+ */
+export interface ScienceApiGetZooSpecimensByIdDescendantsRequest {
+    /**
+     * ID is the root specimen identifier whose downstream branches are traversed.
+     * @type {string}
+     * @memberof ScienceApiGetZooSpecimensByIdDescendants
+     */
+    readonly id: string
+
+    /**
+     * Relation optionally filters descendants by derivation relation: finetune, adapter, merge, or quantized.
+     * @type {string}
+     * @memberof ScienceApiGetZooSpecimensByIdDescendants
+     */
+    readonly relation?: string
+
+    /**
+     * Org optionally selects the target organization.
+     * @type {string}
+     * @memberof ScienceApiGetZooSpecimensByIdDescendants
+     */
+    readonly org?: string
+
+    /**
+     * IncludePrivate requests private lab checkpoints and internal branches (403 unless authorized).
+     * @type {boolean}
+     * @memberof ScienceApiGetZooSpecimensByIdDescendants
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooUpdates operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooUpdatesRequest
+ */
+export interface ScienceApiGetZooUpdatesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooUpdates
+     */
+    readonly species?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooUpdates
+     */
+    readonly family?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooUpdates
+     */
+    readonly generation?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooUpdates
+     */
+    readonly kind?: string
+
+    /**
+     * 
+     * @type {number}
+     * @memberof ScienceApiGetZooUpdates
+     */
+    readonly limit?: number
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooUpdates
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooUpdates
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for postBenchmarkClaims operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostBenchmarkClaimsRequest
+ */
+export interface ScienceApiPostBenchmarkClaimsRequest {
+    /**
+     * 
+     * @type {SciencePutClaimsIn}
+     * @memberof ScienceApiPostBenchmarkClaims
+     */
+    readonly sciencePutClaimsIn: SciencePutClaimsIn
+}
+
+/**
+ * Request parameters for postBenchmarkPresets operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostBenchmarkPresetsRequest
+ */
+export interface ScienceApiPostBenchmarkPresetsRequest {
+    /**
+     * 
+     * @type {SciencePreset}
+     * @memberof ScienceApiPostBenchmarkPresets
+     */
+    readonly sciencePreset: SciencePreset
+}
+
+/**
+ * Request parameters for postBenchmarkRuns operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostBenchmarkRunsRequest
+ */
+export interface ScienceApiPostBenchmarkRunsRequest {
+    /**
+     * 
+     * @type {ScienceSuite}
+     * @memberof ScienceApiPostBenchmarkRuns
+     */
+    readonly scienceSuite: ScienceSuite
+}
+
+/**
+ * Request parameters for postEvalDatasets operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostEvalDatasetsRequest
+ */
+export interface ScienceApiPostEvalDatasetsRequest {
+    /**
+     * 
+     * @type {ScienceDatasetReq}
+     * @memberof ScienceApiPostEvalDatasets
+     */
+    readonly scienceDatasetReq: ScienceDatasetReq
+}
+
+/**
+ * Request parameters for postEvalDatasetsByNameItems operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostEvalDatasetsByNameItemsRequest
+ */
+export interface ScienceApiPostEvalDatasetsByNameItemsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiPostEvalDatasetsByNameItems
+     */
+    readonly name: string
+
+    /**
+     * 
+     * @type {ScienceItemReq}
+     * @memberof ScienceApiPostEvalDatasetsByNameItems
+     */
+    readonly scienceItemReq: ScienceItemReq
+}
+
+/**
+ * Request parameters for postEvalEvaluators operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostEvalEvaluatorsRequest
+ */
+export interface ScienceApiPostEvalEvaluatorsRequest {
+    /**
+     * 
+     * @type {ScienceEvaluatorReq}
+     * @memberof ScienceApiPostEvalEvaluators
+     */
+    readonly scienceEvaluatorReq: ScienceEvaluatorReq
+}
+
+/**
+ * Request parameters for postEvalRubrics operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostEvalRubricsRequest
+ */
+export interface ScienceApiPostEvalRubricsRequest {
+    /**
+     * 
+     * @type {ScienceScoreConfigReq}
+     * @memberof ScienceApiPostEvalRubrics
+     */
+    readonly scienceScoreConfigReq: ScienceScoreConfigReq
+}
+
+/**
+ * Request parameters for postEvalRuns operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostEvalRunsRequest
+ */
+export interface ScienceApiPostEvalRunsRequest {
+    /**
+     * 
+     * @type {ScienceRunRequest}
+     * @memberof ScienceApiPostEvalRuns
+     */
+    readonly scienceRunRequest: ScienceRunRequest
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiPostEvalRuns
+     */
+    readonly authorization?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiPostEvalRuns
+     */
+    readonly idempotencyKey?: string
+}
+
+/**
+ * Request parameters for postEvalScores operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostEvalScoresRequest
+ */
+export interface ScienceApiPostEvalScoresRequest {
+    /**
+     * 
+     * @type {ScienceScoreReq}
+     * @memberof ScienceApiPostEvalScores
+     */
+    readonly scienceScoreReq: ScienceScoreReq
+}
+
+/**
+ * Request parameters for postExperiment operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostExperimentRequest
+ */
+export interface ScienceApiPostExperimentRequest {
+    /**
+     * 
+     * @type {ScienceCreateBody}
+     * @memberof ScienceApiPostExperiment
+     */
+    readonly scienceCreateBody: ScienceCreateBody
+}
+
+/**
+ * Request parameters for postExperimentByIdAnalyze operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostExperimentByIdAnalyzeRequest
+ */
+export interface ScienceApiPostExperimentByIdAnalyzeRequest {
+    /**
+     * ID is the experiment the URL names.
+     * @type {string}
+     * @memberof ScienceApiPostExperimentByIdAnalyze
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {ScienceAnalyzeQuery}
+     * @memberof ScienceApiPostExperimentByIdAnalyze
+     */
+    readonly scienceAnalyzeQuery: ScienceAnalyzeQuery
+}
+
+/**
+ * Request parameters for postExperimentByIdDecide operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostExperimentByIdDecideRequest
+ */
+export interface ScienceApiPostExperimentByIdDecideRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiPostExperimentByIdDecide
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {ScienceDecideBody}
+     * @memberof ScienceApiPostExperimentByIdDecide
+     */
+    readonly scienceDecideBody: ScienceDecideBody
+}
+
+/**
+ * Request parameters for postLeaderboardBenchmarks operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostLeaderboardBenchmarksRequest
+ */
+export interface ScienceApiPostLeaderboardBenchmarksRequest {
+    /**
+     * 
+     * @type {ScienceBenchmarkSubmitIn}
+     * @memberof ScienceApiPostLeaderboardBenchmarks
+     */
+    readonly scienceBenchmarkSubmitIn: ScienceBenchmarkSubmitIn
+}
+
+/**
+ * Request parameters for postLeaderboardBenchmarksChallenge operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostLeaderboardBenchmarksChallengeRequest
+ */
+export interface ScienceApiPostLeaderboardBenchmarksChallengeRequest {
+    /**
+     * 
+     * @type {ScienceBenchmarkChallengeIn}
+     * @memberof ScienceApiPostLeaderboardBenchmarksChallenge
+     */
+    readonly scienceBenchmarkChallengeIn: ScienceBenchmarkChallengeIn
+}
+
+/**
  * Request parameters for postScienceHypotheses operation in ScienceApi.
  * @export
  * @interface ScienceApiPostScienceHypothesesRequest
@@ -2702,6 +10928,27 @@ export interface ScienceApiPostScienceRunsRequest {
 }
 
 /**
+ * Request parameters for postScienceRunsByRunIdCancel operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostScienceRunsByRunIdCancelRequest
+ */
+export interface ScienceApiPostScienceRunsByRunIdCancelRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiPostScienceRunsByRunIdCancel
+     */
+    readonly runId: string
+
+    /**
+     * 
+     * @type {ScienceCancelRunIn}
+     * @memberof ScienceApiPostScienceRunsByRunIdCancel
+     */
+    readonly scienceCancelRunIn: ScienceCancelRunIn
+}
+
+/**
  * Request parameters for postScienceStudies operation in ScienceApi.
  * @export
  * @interface ScienceApiPostScienceStudiesRequest
@@ -2716,12 +10963,785 @@ export interface ScienceApiPostScienceStudiesRequest {
 }
 
 /**
+ * Request parameters for postZooAgentsHeartbeat operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostZooAgentsHeartbeatRequest
+ */
+export interface ScienceApiPostZooAgentsHeartbeatRequest {
+    /**
+     * 
+     * @type {ScienceAgentHeartbeatIn}
+     * @memberof ScienceApiPostZooAgentsHeartbeat
+     */
+    readonly scienceAgentHeartbeatIn: ScienceAgentHeartbeatIn
+}
+
+/**
+ * Request parameters for postZooFamiliesByFamilyGenerationsByGenAudits operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostZooFamiliesByFamilyGenerationsByGenAuditsRequest
+ */
+export interface ScienceApiPostZooFamiliesByFamilyGenerationsByGenAuditsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiPostZooFamiliesByFamilyGenerationsByGenAudits
+     */
+    readonly family: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiPostZooFamiliesByFamilyGenerationsByGenAudits
+     */
+    readonly gen: string
+
+    /**
+     * 
+     * @type {ScienceUpsertWeightAuditIn}
+     * @memberof ScienceApiPostZooFamiliesByFamilyGenerationsByGenAudits
+     */
+    readonly scienceUpsertWeightAuditIn: ScienceUpsertWeightAuditIn
+}
+
+/**
+ * Request parameters for postZooFamiliesByFamilyGenerationsByGenClaim operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostZooFamiliesByFamilyGenerationsByGenClaimRequest
+ */
+export interface ScienceApiPostZooFamiliesByFamilyGenerationsByGenClaimRequest {
+    /**
+     * Family is the canonical AI species slug (e.g. zen, kai, jin).
+     * @type {string}
+     * @memberof ScienceApiPostZooFamiliesByFamilyGenerationsByGenClaim
+     */
+    readonly family: string
+
+    /**
+     * Gen is the canonical generation slug (e.g. zen6, zen7, zen8).
+     * @type {string}
+     * @memberof ScienceApiPostZooFamiliesByFamilyGenerationsByGenClaim
+     */
+    readonly gen: string
+
+    /**
+     * 
+     * @type {ScienceClaimLeaseIn}
+     * @memberof ScienceApiPostZooFamiliesByFamilyGenerationsByGenClaim
+     */
+    readonly scienceClaimLeaseIn: ScienceClaimLeaseIn
+}
+
+/**
+ * Request parameters for postZooFamiliesByFamilyGenerationsByGenConfirm operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostZooFamiliesByFamilyGenerationsByGenConfirmRequest
+ */
+export interface ScienceApiPostZooFamiliesByFamilyGenerationsByGenConfirmRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiPostZooFamiliesByFamilyGenerationsByGenConfirm
+     */
+    readonly family: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiPostZooFamiliesByFamilyGenerationsByGenConfirm
+     */
+    readonly gen: string
+
+    /**
+     * 
+     * @type {ScienceConfirmWeightAuditIn}
+     * @memberof ScienceApiPostZooFamiliesByFamilyGenerationsByGenConfirm
+     */
+    readonly scienceConfirmWeightAuditIn: ScienceConfirmWeightAuditIn
+}
+
+/**
+ * Request parameters for postZooFamiliesByFamilyGenerationsByGenRelease operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostZooFamiliesByFamilyGenerationsByGenReleaseRequest
+ */
+export interface ScienceApiPostZooFamiliesByFamilyGenerationsByGenReleaseRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiPostZooFamiliesByFamilyGenerationsByGenRelease
+     */
+    readonly family: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiPostZooFamiliesByFamilyGenerationsByGenRelease
+     */
+    readonly gen: string
+
+    /**
+     * 
+     * @type {ScienceReleaseLeaseIn}
+     * @memberof ScienceApiPostZooFamiliesByFamilyGenerationsByGenRelease
+     */
+    readonly scienceReleaseLeaseIn: ScienceReleaseLeaseIn
+}
+
+/**
+ * Request parameters for postZooFamiliesByFamilyGenerationsByGenRenew operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostZooFamiliesByFamilyGenerationsByGenRenewRequest
+ */
+export interface ScienceApiPostZooFamiliesByFamilyGenerationsByGenRenewRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiPostZooFamiliesByFamilyGenerationsByGenRenew
+     */
+    readonly family: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiPostZooFamiliesByFamilyGenerationsByGenRenew
+     */
+    readonly gen: string
+
+    /**
+     * 
+     * @type {ScienceRenewLeaseIn}
+     * @memberof ScienceApiPostZooFamiliesByFamilyGenerationsByGenRenew
+     */
+    readonly scienceRenewLeaseIn: ScienceRenewLeaseIn
+}
+
+/**
+ * Request parameters for postZooFamiliesByFamilyGenerationsByGenUpdates operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostZooFamiliesByFamilyGenerationsByGenUpdatesRequest
+ */
+export interface ScienceApiPostZooFamiliesByFamilyGenerationsByGenUpdatesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiPostZooFamiliesByFamilyGenerationsByGenUpdates
+     */
+    readonly family: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiPostZooFamiliesByFamilyGenerationsByGenUpdates
+     */
+    readonly gen: string
+
+    /**
+     * 
+     * @type {SciencePostUpdateIn}
+     * @memberof ScienceApiPostZooFamiliesByFamilyGenerationsByGenUpdates
+     */
+    readonly sciencePostUpdateIn: SciencePostUpdateIn
+}
+
+/**
+ * Request parameters for postZooModelsByIdGates operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostZooModelsByIdGatesRequest
+ */
+export interface ScienceApiPostZooModelsByIdGatesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiPostZooModelsByIdGates
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {ScienceZooGateUpdateIn}
+     * @memberof ScienceApiPostZooModelsByIdGates
+     */
+    readonly scienceZooGateUpdateIn: ScienceZooGateUpdateIn
+}
+
+/**
+ * Request parameters for postZooModelsByIdPublish operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostZooModelsByIdPublishRequest
+ */
+export interface ScienceApiPostZooModelsByIdPublishRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiPostZooModelsByIdPublish
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {ScienceZooPublishUpdateIn}
+     * @memberof ScienceApiPostZooModelsByIdPublish
+     */
+    readonly scienceZooPublishUpdateIn: ScienceZooPublishUpdateIn
+}
+
+/**
+ * Request parameters for postZooModelsByIdStatus operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostZooModelsByIdStatusRequest
+ */
+export interface ScienceApiPostZooModelsByIdStatusRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiPostZooModelsByIdStatus
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {ScienceZooStatusUpdateIn}
+     * @memberof ScienceApiPostZooModelsByIdStatus
+     */
+    readonly scienceZooStatusUpdateIn: ScienceZooStatusUpdateIn
+}
+
+/**
+ * Request parameters for postZooUpdates operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostZooUpdatesRequest
+ */
+export interface ScienceApiPostZooUpdatesRequest {
+    /**
+     * 
+     * @type {ScienceZooUpdatePostIn}
+     * @memberof ScienceApiPostZooUpdates
+     */
+    readonly scienceZooUpdatePostIn: ScienceZooUpdatePostIn
+}
+
+/**
+ * Request parameters for putLeaderboardAllocation operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPutLeaderboardAllocationRequest
+ */
+export interface ScienceApiPutLeaderboardAllocationRequest {
+    /**
+     * 
+     * @type {ScienceResearchAllocationUpdate}
+     * @memberof ScienceApiPutLeaderboardAllocation
+     */
+    readonly scienceResearchAllocationUpdate: ScienceResearchAllocationUpdate
+}
+
+/**
+ * Request parameters for putLeaderboardOptin operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPutLeaderboardOptinRequest
+ */
+export interface ScienceApiPutLeaderboardOptinRequest {
+    /**
+     * 
+     * @type {ScienceUserOptinReq}
+     * @memberof ScienceApiPutLeaderboardOptin
+     */
+    readonly scienceUserOptinReq: ScienceUserOptinReq
+}
+
+/**
+ * Request parameters for putLeaderboardOptinOrg operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPutLeaderboardOptinOrgRequest
+ */
+export interface ScienceApiPutLeaderboardOptinOrgRequest {
+    /**
+     * 
+     * @type {ScienceOrgOptinReq}
+     * @memberof ScienceApiPutLeaderboardOptinOrg
+     */
+    readonly scienceOrgOptinReq: ScienceOrgOptinReq
+}
+
+/**
+ * Request parameters for putZooFamiliesByFamilyGenerationsByGen operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPutZooFamiliesByFamilyGenerationsByGenRequest
+ */
+export interface ScienceApiPutZooFamiliesByFamilyGenerationsByGenRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiPutZooFamiliesByFamilyGenerationsByGen
+     */
+    readonly family: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiPutZooFamiliesByFamilyGenerationsByGen
+     */
+    readonly gen: string
+
+    /**
+     * 
+     * @type {ScienceUpdateGenerationIn}
+     * @memberof ScienceApiPutZooFamiliesByFamilyGenerationsByGen
+     */
+    readonly scienceUpdateGenerationIn: ScienceUpdateGenerationIn
+}
+
+/**
  * ScienceApi - object-oriented interface
  * @export
  * @class ScienceApi
  * @extends {BaseAPI}
  */
 export class ScienceApi extends BaseAPI {
+    /**
+     * Removes the named dataset of the caller\'s org AND all of its examples, in one transaction.  This is not a detach: the examples are gone with the set, so a dataset cannot be resurrected by re-creating the name. A name this org does not have is 404 — never a silent success — and a name belonging to another tenant is the same 404, because the delete is predicated on the validated org. Requires a validated principal; 401 without one. Runs and scores already recorded against the dataset are telemetry events and are NOT deleted with it.
+     * @summary Removes the named dataset of the caller\'s org AND all of its examples, in one transaction.
+     * @param {ScienceApiDeleteEvalDatasetsByNameRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public deleteEvalDatasetsByName(requestParameters: ScienceApiDeleteEvalDatasetsByNameRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).deleteEvalDatasetsByName(requestParameters.name, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Cleanly deregisters an autonomous agent session and broadcasts an internal-only agent_heartbeat completion frame.
+     * @summary Cleanly deregisters an autonomous agent session and broadcasts an internal-only agent_heartbeat completion frame.
+     * @param {ScienceApiDeleteZooAgentsByAgentIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public deleteZooAgentsByAgentId(requestParameters: ScienceApiDeleteZooAgentsByAgentIdRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).deleteZooAgentsByAgentId(requestParameters.agentId, requestParameters.org, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Immediately removes a published claim by ID from a model\'s editorial publication state, persists the retraction, and broadcasts publication_updated via /v1/zap and /v1/ws.
+     * @summary Immediately removes a published claim by ID from a model\'s editorial publication state, persists the retraction, and broadcasts publication_updated via /v1/zap and /v1/ws.
+     * @param {ScienceApiDeleteZooModelsByIdPublishByClaimIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public deleteZooModelsByIdPublishByClaimId(requestParameters: ScienceApiDeleteZooModelsByIdPublishByClaimIdRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).deleteZooModelsByIdPublishByClaimId(requestParameters.id, requestParameters.claimId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Is the canonical benchmarks this arena reads — the id, title, axis, item count, upstream source and direction of each, with native marking the ones the standardized harness runs today. The first 14 are the public set every major provider reports; the next 4 are the tests coding agents are judged on — DeepSWE, Terminal-Bench 4.0, SWE-Atlas QnA and SWE-Bench Pro v2 — published as claims; the rest are the Decision Suite, scored by Kai\'s own harness and published as claims citing the research run each number came from.  direction is \"higher\" or \"lower\": which way a score improves, and so which way the leaderboard orders its rows. Every score is a percentage; a latency is a fact about serving and lives in the research plane\'s runs, not here.  These ids are the vocabulary the rest of the surface takes: a run and a claim name them, and the leaderboard and compare read them from ?benchmark=. The catalog is deployment-wide and identical for every caller — there is no tenant in it.
+     * @summary Is the canonical benchmarks this arena reads — the id, title, axis, item count, upstream source and direction of each, with native marking the ones the standardized harness runs today.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getBenchmarkCatalog(options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getBenchmarkCatalog(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists the effective claims the caller may read, each labelled with the org that made it and the user who recorded it.  Anyone reads the public claims. A signed-in caller also reads its own org\'s private ones. No caller reads another org\'s private claims — a SuperAdmin acting in that org included, since acting in an org is not membership of it. Rows under org \"admin\" are the platform\'s own curated readings: the compiled seed and any correction a SuperAdmin wrote.  Effective values only. The history of a key lives in the append-only file and is not what this op is for; a list that returned every superseded row would make the common question the hard one.
+     * @summary Lists the effective claims the caller may read, each labelled with the org that made it and the user who recorded it.
+     * @param {ScienceApiGetBenchmarkClaimsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getBenchmarkClaims(requestParameters: ScienceApiGetBenchmarkClaimsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getBenchmarkClaims(requestParameters.benchmark, requestParameters.model, requestParameters.provider, requestParameters.source, requestParameters.protocol, requestParameters.org, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Is the ONLY valid arm-vs-arm test: it pairs the two models on the items BOTH completed, and answers rescue and damage counts with an exact-McNemar p.  Pairing is what prevents the subset artifact — comparing one model\'s easy subset against another\'s full run — so n_common, not either arm\'s own coverage, is the number to read this by.  Both a and b are required. The benchmark defaults to gpqa_diamond.
+     * @summary Is the ONLY valid arm-vs-arm test: it pairs the two models on the items BOTH completed, and answers rescue and damage counts with an exact-McNemar p.
+     * @param {ScienceApiGetBenchmarkCompareRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getBenchmarkCompare(requestParameters: ScienceApiGetBenchmarkCompareRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getBenchmarkCompare(requestParameters.a, requestParameters.b, requestParameters.benchmark, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns each model\'s measured score per run over time, oldest first, with the change between runs.  This is the counterweight to a leaderboard: the board shows the latest run because that is what \"how good is it\" means, and a single latest number cannot distinguish a model that has always been strong from one that just improved, or from one that regressed after a provider changed something. Both matter for routing, and only one of them is visible on a board.  Runs with no id — attempts recorded before runs existed — group under the empty run, which is honestly what they are: one undated measurement.
+     * @summary Returns each model\'s measured score per run over time, oldest first, with the change between runs.
+     * @param {ScienceApiGetBenchmarkHistoryRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getBenchmarkHistory(requestParameters: ScienceApiGetBenchmarkHistoryRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getBenchmarkHistory(requestParameters.benchmark, requestParameters.model, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Answers one row per model for the benchmark named — what our own harness measured, beside what the vendor claims, and the gap between them.  The gap is the point of the arena; provider-reported claims have run materially hot against one standardized harness.  The two planes are NEVER blended, and that is the rule to read the rows by: a model we have measured but no vendor has claimed for shows published null, a model with only a claim shows measured null, and gap exists only where both do.  Published, Claims, Spread and Mean read the platform\'s own public claims (org \"admin\") and nothing else, whoever asks. Other orgs\' claims are at /v1/benchmark/claims, labelled, and reach this board only when a SuperAdmin publishes them: writing under org admin, or promoting an org\'s public claims with POST /v1/benchmark/claims/promote, which keeps the org they came from in the row\'s from.  Rows are best first. A benchmark whose score improves downward — a false-alarm rate, a share of answers that moved — is ordered lowest first, and the answer says which with direction.  n is coverage and is not decoration: two measured numbers taken over different item counts are not comparable, so read the row\'s n before reading its accuracy.
+     * @summary Answers one row per model for the benchmark named — what our own harness measured, beside what the vendor claims, and the gap between them.
+     * @param {ScienceApiGetBenchmarkLeaderboardRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getBenchmarkLeaderboard(requestParameters: ScienceApiGetBenchmarkLeaderboardRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getBenchmarkLeaderboard(requestParameters.benchmark, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Are the router blends available to compose from — a named set of model arms, the rank they escalate through and the panel width that bounds fan-out — each named for the model layer as enso-<name>.  The first row is the reference blend: a worked example written in models we name, published as an example of the FORM. It is deliberately not the composition of a Hanzo-served tier — the tier name exists to abstract that — so fork it and swap arms by what the leaderboard measures on your own tasks rather than reading it as a disclosure.  The rows after it are the caller\'s org\'s stored blends, by name, the latest version of each. Anyone reads the reference; only a member of the org reads the org\'s own, and a SuperAdmin acting in an org it does not belong to reads what a stranger reads.
+     * @summary Are the router blends available to compose from — a named set of model arms, the rank they escalate through and the panel width that bounds fan-out — each named for the model layer as enso-<name>.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getBenchmarkPresets(options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getBenchmarkPresets(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Is the datasets your org has, each with its name, description, metadata and timestamps.  It is the only way to enumerate what an org holds. Requires a validated principal; 401 without one. Every row is filtered on the validated org, so there is no parameter that reaches another tenant\'s datasets. The item count is NOT populated here — read one dataset to get it.
+     * @summary Is the datasets your org has, each with its name, description, metadata and timestamps.
+     * @param {ScienceApiGetEvalDatasetsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getEvalDatasets(requestParameters: ScienceApiGetEvalDatasetsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getEvalDatasets(requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one dataset of the caller\'s org by name, together with its live item count — the one read that answers how big the set actually is.  A name this org does not have is 404, which is also what another tenant\'s dataset looks like from here. Requires a validated principal; 401 without one.
+     * @summary Returns one dataset of the caller\'s org by name, together with its live item count — the one read that answers how big the set actually is.
+     * @param {ScienceApiGetEvalDatasetsByNameRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getEvalDatasetsByName(requestParameters: ScienceApiGetEvalDatasetsByNameRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getEvalDatasetsByName(requestParameters.name, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Is the examples in one of your datasets — the set is named in the path, because this collection only exists inside one.  Archived examples are included, so the caller sees the whole set rather than only what a run would use. Requires a validated principal; 401 without one, and the read is filtered on the validated org, so naming another tenant\'s dataset returns nothing rather than its contents.
+     * @summary Is the examples in one of your datasets — the set is named in the path, because this collection only exists inside one.
+     * @param {ScienceApiGetEvalDatasetsByNameItemsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getEvalDatasetsByNameItems(requestParameters: ScienceApiGetEvalDatasetsByNameItemsRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getEvalDatasetsByNameItems(requestParameters.name, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Is the judges your org has defined, each with its judge model, criteria and the score name it writes under.  Requires a validated principal; 401 without one, and the listing is filtered on the validated org.
+     * @summary Is the judges your org has defined, each with its judge model, criteria and the score name it writes under.
+     * @param {ScienceApiGetEvalEvaluatorsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getEvalEvaluators(requestParameters: ScienceApiGetEvalEvaluatorsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getEvalEvaluators(requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Is your org\'s AI overview board over a window: totals (generations, prompt and completion tokens, cost in cents, errors, success rate, distinct models and users), a gap-filled time series, a per-model breakdown with the long tail folded into \"other\", and latency percentiles read from the GenAI spans.  The window the answer was actually computed over is echoed back, so a client never has to infer it. A platform admin sees the board across ALL orgs; everyone else sees their own.  The board is HONEST-EMPTY where it cannot be computed: with no datastore wired, or under a named project scope the usage ledger does not yet carry, it answers a valid board with zero totals and a flat series rather than a fabricated number or a 500. Requires a validated principal; 401 without one.
+     * @summary Is your org\'s AI overview board over a window: totals (generations, prompt and completion tokens, cost in cents, errors, success rate, distinct models and users), a gap-filled time series, a per-model breakdown with the long tail folded into \"other\", and latency percentiles read from the GenAI spans.
+     * @param {ScienceApiGetEvalMetricsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getEvalMetrics(requestParameters: ScienceApiGetEvalMetricsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getEvalMetrics(requestParameters.range, requestParameters.interval, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Is the score shapes your org has declared — each name\'s data type, its numeric bounds and its allowed categories.  Requires a validated principal; 401 without one, and the listing is filtered on the validated org.
+     * @summary Is the score shapes your org has declared — each name\'s data type, its numeric bounds and its allowed categories.
+     * @param {ScienceApiGetEvalRubricsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getEvalRubrics(requestParameters: ScienceApiGetEvalRubricsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getEvalRubrics(requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Is your past runs and how they scored — the dataset and model, the judge model, how many examples were attempted and how many scored, the average score, and when it happened.  Requires a validated principal; 401 without one, and rows are filtered on the validated org. These records come from the metastore rather than the datastore, so they are readable on a deployment with no telemetry wired — but a run\'s traces and scores are not.
+     * @summary Is your past runs and how they scored — the dataset and model, the judge model, how many examples were attempted and how many scored, the average score, and when it happened.
+     * @param {ScienceApiGetEvalRunsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getEvalRuns(requestParameters: ScienceApiGetEvalRunsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getEvalRuns(requestParameters.datasetName, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Answers a benchmark run of the caller\'s org: its status, and once graded each arm\'s counts, share and Wilson interval, the pair\'s exact McNemar p, and the ledger ids and receipts. It never carries an item, a prompt, a gold answer or a completion; the items are sealed. Any run that is not the caller org\'s is 404, which is what another tenant\'s run looks like from here.
+     * @summary Answers a benchmark run of the caller\'s org: its status, and once graded each arm\'s counts, share and Wilson interval, the pair\'s exact McNemar p, and the ledger ids and receipts.
+     * @param {ScienceApiGetEvalRunsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getEvalRunsById(requestParameters: ScienceApiGetEvalRunsByIdRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getEvalRunsById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Is the score events your org has recorded, narrowed by any of name, runName and traceId.  The org is bound as an authoritative predicate on the query, never taken from a header, so a filter can narrow the caller\'s own scores but can never widen past them. Requires a validated principal; 401 without one. Scores live in the datastore, so a deployment with none wired answers 503 rather than an empty page that would read as \"no scores\".
+     * @summary Is the score events your org has recorded, narrowed by any of name, runName and traceId.
+     * @param {ScienceApiGetEvalScoresRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getEvalScores(requestParameters: ScienceApiGetEvalScoresRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getEvalScores(requestParameters.name, requestParameters.runName, requestParameters.traceId, requestParameters.runId, requestParameters.studyId, requestParameters.benchmarkId, requestParameters.candidateId, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Is the traces behind your evaluations — one per model call an evaluation made, carrying its input, output, model and timing — narrowed by any of sessionId, runName and datasetName.  Scoped by org AND by project: the project is the caller\'s server-minted scope, not a parameter, so it cannot be widened by asking. Requires a validated principal; 401 without one. Traces live in the datastore, so a deployment with none wired answers 503 rather than an empty page.
+     * @summary Is the traces behind your evaluations — one per model call an evaluation made, carrying its input, output, model and timing — narrowed by any of sessionId, runName and datasetName.
+     * @param {ScienceApiGetEvalTracesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getEvalTraces(requestParameters: ScienceApiGetEvalTracesRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getEvalTraces(requestParameters.sessionId, requestParameters.runName, requestParameters.datasetName, requestParameters.runId, requestParameters.studyId, requestParameters.benchmarkId, requestParameters.candidateId, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Is every experiment in the caller\'s org, with its variants, status and decision, ordered by project then id.  Scoped to the org resolved from the validated principal — a distinct org is a distinct physical store, so no query here can reach another tenant\'s rows — and further narrowed to the caller\'s project scope when the credential carries one. A principal with NO project scope sees the org\'s experiments across all of its projects, which is the answer a reader most often expects to be filtered and is not.  Requires a validated principal; refuses without one rather than answering an empty list.
+     * @summary Is every experiment in the caller\'s org, with its variants, status and decision, ordered by project then id.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getExperiment(options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getExperiment(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Is one experiment\'s definition and lifecycle: variants, weights, control arm, status and winner.  It reads the registry row only — the definition and the decision, never live measurements. Assignment lives in the flags plane and outcomes in analytics; this is the value that names both.  Scoped to the caller\'s org and project from the validated principal, so another tenant\'s experiment of the same id is simply not found. An id that is not a legal slug is answered the same way, without a store read — the shape check and the existence check are one answer, so neither leaks the other.
+     * @summary Is one experiment\'s definition and lifecycle: variants, weights, control arm, status and winner.
+     * @param {ScienceApiGetExperimentByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getExperimentById(requestParameters: ScienceApiGetExperimentByIdRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getExperimentById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Is the variant one subject is bucketed into, and the payload that variant carries.  The bucketing is a deterministic hash of the subject under the experiment\'s current policy version. Whenever the subject is enrolled (on=true, non-empty variant), assign persists an immutable ExperimentExposure fact stamped with the active policy version so future analysis attributes the subject to the exact arm it saw even if rollout weights or targeting rules later change.  An empty variant with on false is not an error — it means the flag returned nothing for this subject, so the subject is not enrolled. A flags engine that is unavailable refuses rather than defaulting to an arm. Requires a validated principal, and the experiment must exist in the caller\'s org and project.
+     * @summary Is the variant one subject is bucketed into, and the payload that variant carries.
+     * @param {ScienceApiGetExperimentByIdAssignRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getExperimentByIdAssign(requestParameters: ScienceApiGetExperimentByIdAssignRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getExperimentByIdAssign(requestParameters.id, requestParameters.subject, requestParameters.props, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Is whether the experiments subsystem is mounted and serving in this process.  It answers unconditionally. It proves exactly one thing — that this binary registered the experiments routes and is dispatching them — and deliberately no more: it reads no principal, opens no per-org registry, and touches neither the flags engine nor the analytics plane, so a 200 here says nothing about whether a given tenant\'s store will open or whether an analysis can run. It is the only route on this surface that needs no org.  The static path is registered ahead of the /:id read, so it always wins the first-match scan. \"health\" is a legal experiment id, which means an experiment created under that id can never be fetched by id — pick another.
+     * @summary Is whether the experiments subsystem is mounted and serving in this process.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getExperimentHealth(options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getExperimentHealth(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Ranks AI usage over a window, either the users of the caller\'s own org or organizations against each other, and always reports the caller\'s own standing even when it falls outside the returned page. Identities are private by default: a caller sees themselves, plus the peers or orgs that opted into public listing, and only an admin sees their own org\'s members named. Cross-org spend is restricted to platform admins. When the warehouse is not connected the board answers empty with available=false rather than a fabricated rank.
+     * @summary Ranks AI usage over a window, either the users of the caller\'s own org or organizations against each other, and always reports the caller\'s own standing even when it falls outside the returned page.
+     * @param {ScienceApiGetLeaderboardRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getLeaderboard(requestParameters: ScienceApiGetLeaderboardRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getLeaderboard(requestParameters.scope, requestParameters.metric, requestParameters.period, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the per-day usage series for ONE authorized subject — the points a contribution heatmap and a timeline are drawn from, gap-filled so every day in the range is present. Authorization is resolved server-side from the validated principal, so a caller can never widen the subject past what they are entitled to: a non-admin reads only themselves and their own org. subject=project answers empty with a note, because the usage ledger records no project column yet. When the warehouse is not connected the series answers empty with available=false rather than fabricated days.
+     * @summary Returns the per-day usage series for ONE authorized subject — the points a contribution heatmap and a timeline are drawn from, gap-filled so every day in the range is present.
+     * @param {ScienceApiGetLeaderboardActivityRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getLeaderboardActivity(requestParameters: ScienceApiGetLeaderboardActivityRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getLeaderboardActivity(requestParameters.subject, requestParameters.id, requestParameters.from, requestParameters.to, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the signed-in caller\'s active open-research allocation split (defaulting to the DAO policy of 20% open research / 80% contributor payout).
+     * @summary Returns the signed-in caller\'s active open-research allocation split (defaulting to the DAO policy of 20% open research / 80% contributor payout).
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getLeaderboardAllocation(options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getLeaderboardAllocation(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Public once the org opts into the public leaderboard (PUT /v1/leaderboard/optin or PUT /v1/leaderboard/optin/org). Name the handle or org slug with the .svg extension. theme=dark|light, style=flat|card, fields= and label= (at most 24 characters) choose the look. Cached hourly in-process and at the edge (stale-while-revalidate 24h) and answers 304 to a matching ETag; every word on it is escaped. An unlisted org and an unknown handle are the same 404. No credential is needed.
+     * @summary The README badge of a listed org\'s leaderboard rank, as an SVG
+     * @param {ScienceApiGetLeaderboardBadgeByHandleRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getLeaderboardBadgeByHandle(requestParameters: ScienceApiGetLeaderboardBadgeByHandleRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getLeaderboardBadgeByHandle(requestParameters.handle, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the ranked Fastest Tokens/sec hardware leaderboard ordered by decode_tok_per_sec descending. Filters to verified signed-binary / TEE-attested runs by default so unverified builds cannot climb the official rankings.
+     * @summary Returns the ranked Fastest Tokens/sec hardware leaderboard ordered by decode_tok_per_sec descending.
+     * @param {ScienceApiGetLeaderboardBenchmarksRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getLeaderboardBenchmarks(requestParameters: ScienceApiGetLeaderboardBenchmarksRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getLeaderboardBenchmarks(requestParameters.gpuVendor, requestParameters.gpuArch, requestParameters.model, requestParameters.quant, requestParameters.includeUnverified, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one public shareable benchmark result card by id, including its global rank, hardware specs, trust tier, and public PoAI research-split summary.
+     * @summary Returns one public shareable benchmark result card by id, including its global rank, hardware specs, trust tier, and public PoAI research-split summary.
+     * @param {ScienceApiGetLeaderboardBenchmarksByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getLeaderboardBenchmarksById(requestParameters: ScienceApiGetLeaderboardBenchmarksByIdRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getLeaderboardBenchmarksById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Aggregates verified (signed_binary / tee_attested) benchmark telemetry by (gpu_arch, gpu_name, runtime_backend, model, quant, engine_version), returning sample counts, median/max decode tok/s, median prefill tok/s, and median TTFT.
+     * @summary Aggregates verified (signed_binary / tee_attested) benchmark telemetry by (gpu_arch, gpu_name, runtime_backend, model, quant, engine_version), returning sample counts, median/max decode tok/s, median prefill tok/s, and median TTFT.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getLeaderboardBenchmarksSummary(options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getLeaderboardBenchmarksSummary(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Ranks everyone on the hanzo.ai/beta waitlist by one score: 1 per star on GitHub verified for the record and 1 per founder link followed, plus 1 per org that signed up with its referral code, plus 20 per such org that has made metered spend, plus 1 per 100,000 tokens the person used, all time. Ties go to the earlier application. Share clicks count for nothing.  Everyone who ever applied is on it. A form filed before the person had an account is a row of its own (no name, score 0, the day it was filed) until their account\'s record claims it, and the record then begins when the form did.  A row is named only for a person who opted into the public board (PUT /v1/leaderboard/optin); the caller always sees their own row named. Tokens are a range on every row and exact on a named row and the caller\'s. `tokens` and `referrals` say whether the warehouse and the referral service answered; a term that did not is left out of every score alike.  A named handler, not a closure, so zipdoc can lift this prose into the registry.
+     * @summary Ranks everyone on the hanzo.ai/beta waitlist by one score: 1 per star on GitHub verified for the record and 1 per founder link followed, plus 1 per org that signed up with its referral code, plus 20 per such org that has made metered spend, plus 1 per 100,000 tokens the person used, all time.
+     * @param {ScienceApiGetLeaderboardBetaRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getLeaderboardBeta(requestParameters: ScienceApiGetLeaderboardBetaRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getLeaderboardBeta(requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the ranked bug hunters and bounty contributors, and the recent bug and bounty awards. It is public: no credential is needed, and a signed-in reader also gets their own standing. Only an org that listed itself is named, under the handle it chose, and only an org on the standing\'s line (confirmed, and not one the platform holds for itself) is ranked; every score is the standing\'s own. Nothing is typed in: every row is an award in the ledger.
+     * @summary Returns the ranked bug hunters and bounty contributors, and the recent bug and bounty awards.
+     * @param {ScienceApiGetLeaderboardBountyRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getLeaderboardBounty(requestParameters: ScienceApiGetLeaderboardBountyRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getLeaderboardBounty(requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Holds one text/event-stream open and pushes a `message` frame for each line as it happens, after replaying the last 20. `data` is `{id, kind, at, handle, detail}`, where kind is joined, referred, tried, milestone, hour, bounty, level or expert. `handle` is masked in the middle, whole for an org that listed itself and empty for one that withdrew. At most 30 lines a minute. A `: ping` comment is written every 25 seconds. There is no resume: a reader that reconnects is replayed the last 20. No credential is needed to read it.
+     * @summary Stream the board\'s live lines to anyone as Server-Sent Events
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getLeaderboardFeed(options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getLeaderboardFeed(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns every ranked org as a star, for a page to draw the community as a galaxy: each star holds its band in the reward program\'s level table, a coarse size (a factor of two), the star of the org that referred it, if any, and, only for the ranks the reader has earned a view of, its exact points and the name the standing shows for it. The window is the standing\'s: a signed-in reader sees their own star, five ranks below it and as many above as their points have earned; a reader who is not signed in sees the last ranks, where a newcomer starts. Every other star has `points` of -1 and no name, and is still drawn. The stars are columns of equal length, best first, and `center` is the tokens used and the orgs active in the last 24 hours. A star\'s id is opaque: it is the same wherever this answer mentions that star, names no org, and is replaced on the next read, about a minute later. A signed-in reader gets `self`, the id of their own star. Names are the standing\'s: masked in the middle, whole where the org listed itself, empty where it withdrew. No org id, handle or email is sent. No credential is needed to read it.
+     * @summary Returns every ranked org as a star, for a page to draw the community as a galaxy: each star holds its band in the reward program\'s level table, a coarse size (a factor of two), the star of the org that referred it, if any, and, only for the ranks the reader has earned a view of, its exact points and the name the standing shows for it.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getLeaderboardGalaxy(options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getLeaderboardGalaxy(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the caller\'s own public-listing preference and their org\'s, each with whether the caller may change it. Public listing is opt-in and private by default, so a fresh caller reads listed=false for both.
+     * @summary Returns the caller\'s own public-listing preference and their org\'s, each with whether the caller may change it.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getLeaderboardOptin(options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getLeaderboardOptin(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the signed-in caller\'s settled PoAI benchmark/mining receipts and cumulative contributor vs open-research totals.
+     * @summary Returns the signed-in caller\'s settled PoAI benchmark/mining receipts and cumulative contributor vs open-research totals.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getLeaderboardPayouts(options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getLeaderboardPayouts(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns how fast the platform is being used and is spreading, as counts by day for thirty days and by hour for the last day: tokens used, orgs active, orgs signed up, orgs that came through a referral link, orgs using a model for the first time (with the models most tried), and how many different models were in use (variety). Every series is read from where cloud records it; one that cannot be read is left out and named in `missing`, and the ones nothing records today (orgs trying a product, shares) are always named there. Counts only: no org, no name. No credential is needed to read it.
+     * @summary Returns how fast the platform is being used and is spreading, as counts by day for thirty days and by hour for the last day: tokens used, orgs active, orgs signed up, orgs that came through a referral link, orgs using a model for the first time (with the models most tried), and how many different models were in use (variety).
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getLeaderboardPulse(options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getLeaderboardPulse(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the public board of who has used and built the most on Hanzo, shown as a window around the reader. Every org IAM holds is ranked, by points: tokens used, referrals, verified stars, follows and bounty awards. A signed-in reader sees their own rank, the ranks just below it and as many above it as their points have earned; the rest are counted in `locked` and never sent. A reader who is not signed in sees the last ranks, where a newcomer starts. Names are masked in the middle; the reader\'s own is whole, an org that listed itself is whole, and one that withdrew has none. No credential is needed to read it.
+     * @summary Returns the public board of who has used and built the most on Hanzo, shown as a window around the reader.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getLeaderboardStanding(options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getLeaderboardStanding(options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * Returns the /v1/science service manifest and capability discovery payload.
      * @summary Returns the /v1/science service manifest and capability discovery payload.
@@ -2816,6 +11836,17 @@ export class ScienceApi extends BaseAPI {
     }
 
     /**
+     * Lists the org\'s computers, each once, under the device id its worker claims under.
+     * @summary Lists the org\'s computers, each once, under the device id its worker claims under.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getScienceMachines(options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getScienceMachines(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns append-only science operation pointers filtered by program, runId, studyId, benchmarkId, candidateId, kind, or status.
      * @summary Returns append-only science operation pointers filtered by program, runId, studyId, benchmarkId, candidateId, kind, or status.
      * @param {ScienceApiGetScienceOperationsRequest} requestParameters Request parameters.
@@ -2898,8 +11929,8 @@ export class ScienceApi extends BaseAPI {
     }
 
     /**
-     * Lists benchmark runs from /v1/research/runs enriched with authoritative server-side look counts and hypothesis registration metadata.
-     * @summary Lists benchmark runs from /v1/research/runs enriched with authoritative server-side look counts and hypothesis registration metadata.
+     * Lists the runs on the fleet queue, with their machine, who asked and why they wait, beside the /v1/research/runs ledger enriched with server-side look counts and hypothesis registration metadata.
+     * @summary Lists the runs on the fleet queue, with their machine, who asked and why they wait, beside the /v1/research/runs ledger enriched with server-side look counts and hypothesis registration metadata.
      * @param {ScienceApiGetScienceRunsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2969,6 +12000,471 @@ export class ScienceApi extends BaseAPI {
     }
 
     /**
+     * Returns the full Frontier LLM Model Zoo overview summary (KPIs, all 8 generations zen1..zen8, specialist family counts, recent updates, and hardware classes). Browsers sending Accept: text/html receive the dashboard.
+     * @summary Returns the full Frontier LLM Model Zoo overview summary (KPIs, all 8 generations zen1..zen8, specialist family counts, recent updates, and hardware classes).
+     * @param {ScienceApiGetZooRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZoo(requestParameters: ScienceApiGetZooRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZoo(requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns live on-chain Zoo/Hanzo L1 and Quasar consensus state (15s TTL cached, graceful degradation on timeout), PoAI anchor receipts, and ZIP links.
+     * @summary Returns live on-chain Zoo/Hanzo L1 and Quasar consensus state (15s TTL cached, graceful degradation on timeout), PoAI anchor receipts, and ZIP links.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooChain(options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooChain(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the unified zoo.network Open Network Social Commons feed across all shareable AI artifact kinds (weight, mem, agent, dataset, policy, system, study). Accepts ?kind=hmem as a backwards-compatible alias for mem.
+     * @summary Returns the unified zoo.network Open Network Social Commons feed across all shareable AI artifact kinds (weight, mem, agent, dataset, policy, system, study).
+     * @param {ScienceApiGetZooCommonsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooCommons(requestParameters: ScienceApiGetZooCommonsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooCommons(requestParameters.kind, requestParameters.compatibleModel, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one Open Network Social Commons artifact by ID.
+     * @summary Returns one Open Network Social Commons artifact by ID.
+     * @param {ScienceApiGetZooCommonsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooCommonsById(requestParameters: ScienceApiGetZooCommonsByIdRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooCommonsById(requestParameters.id, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Self-contained interactive dark research dashboard covering all 10 AI species (Zen 1–8, Kai, Enso, Sekai, Jin, Satori, Zoo, Search, Guard, Agents), 12/12 dual-format hanzo-gate readiness, live SSE status feed, and authenticated management controls.
+     * @summary Serve the Hanzo × Zoo Global AI Zoo Dashboard
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooDashboard(options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooDashboard(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Indexes training & evaluation datasets referenced across visible research studies, benchmarks, runs, and artifacts.
+     * @summary Indexes training & evaluation datasets referenced across visible research studies, benchmarks, runs, and artifacts.
+     * @param {ScienceApiGetZooDatasetsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooDatasets(requestParameters: ScienceApiGetZooDatasetsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooDatasets(requestParameters.domain, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns all canonical AI species (Zen, Kai, Enso, Sekai, Jin, Satori, Zoo, Search, Guard, Agents) with generation counts, release readiness, format coverage, and 12/12 hanzo-gate dual-format status.
+     * @summary Returns all canonical AI species (Zen, Kai, Enso, Sekai, Jin, Satori, Zoo, Search, Guard, Agents) with generation counts, release readiness, format coverage, and 12/12 hanzo-gate dual-format status.
+     * @param {ScienceApiGetZooFamiliesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooFamilies(requestParameters: ScienceApiGetZooFamiliesRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooFamilies(requestParameters.species, requestParameters.family, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns full detail for one canonical AI species, including every generation card, documentation, formats, 12/12 gate progress, live joined science runs, and recent status updates.
+     * @summary Returns full detail for one canonical AI species, including every generation card, documentation, formats, 12/12 gate progress, live joined science runs, and recent status updates.
+     * @param {ScienceApiGetZooFamiliesByFamilyRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooFamiliesByFamily(requestParameters: ScienceApiGetZooFamiliesByFamilyRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooFamiliesByFamily(requestParameters.family, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns a deep view of one generation inside an AI species, including full documentation, formats, gate receipts, benchmarks, blockers, live runs, and status update timeline.
+     * @summary Returns a deep view of one generation inside an AI species, including full documentation, formats, gate receipts, benchmarks, blockers, live runs, and status update timeline.
+     * @param {ScienceApiGetZooFamiliesByFamilyGenerationsByGenRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooFamiliesByFamilyGenerationsByGen(requestParameters: ScienceApiGetZooFamiliesByFamilyGenerationsByGenRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooFamiliesByFamilyGenerationsByGen(requestParameters.family, requestParameters.gen, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns open network federated training & DSO status (ZIP-0410 / ZIP-0423), honestly distinguishing spec_and_reference from live_rounds.
+     * @summary Returns open network federated training & DSO status (ZIP-0410 / ZIP-0423), honestly distinguishing spec_and_reference from live_rounds.
+     * @param {ScienceApiGetZooFederatedRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooFederated(requestParameters: ScienceApiGetZooFederatedRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooFederated(requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the authenticated Autonomous Science Fleet summary, live agent attribution table, correlated active leases, and structured alerts.
+     * @summary Returns the authenticated Autonomous Science Fleet summary, live agent attribution table, correlated active leases, and structured alerts.
+     * @param {ScienceApiGetZooFleetRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooFleet(requestParameters: ScienceApiGetZooFleetRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooFleet(requestParameters.org, requestParameters.status, requestParameters.targetModel, requestParameters.machineId, requestParameters.phase, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns all 8 core generations (zen1..zen8) and all 6 permanent specialist families with aggregate gate, format, and release progress.
+     * @summary Returns all 8 core generations (zen1..zen8) and all 6 permanent specialist families with aggregate gate, format, and release progress.
+     * @param {ScienceApiGetZooGenerationsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooGenerations(requestParameters: ScienceApiGetZooGenerationsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooGenerations(requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns full generation or specialist family detail including every model, paired format 12/12 gate breakdown (G1..G12), blockers, ETA, and updates (strictly redacting Zen 8 internals on public reads).
+     * @summary Returns full generation or specialist family detail including every model, paired format 12/12 gate breakdown (G1..G12), blockers, ETA, and updates (strictly redacting Zen 8 internals on public reads).
+     * @param {ScienceApiGetZooGenerationsByGenRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooGenerationsByGen(requestParameters: ScienceApiGetZooGenerationsByGenRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooGenerationsByGen(requestParameters.gen, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reports liveness of /v1/zoo and live readiness of its composed upstream sources (research, models, and chain).
+     * @summary Reports liveness of /v1/zoo and live readiness of its composed upstream sources (research, models, and chain).
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooHealth(options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooHealth(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns cross-model Shared Memory Banks mountable across compatible Zoo models and monetizable on zoo.network.
+     * @summary Returns cross-model Shared Memory Banks mountable across compatible Zoo models and monetizable on zoo.network.
+     * @param {ScienceApiGetZooMemoryBanksRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooMemoryBanks(requestParameters: ScienceApiGetZooMemoryBanksRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooMemoryBanks(requestParameters.kind, requestParameters.compatibleModel, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one Shared Memory Bank by ID, enforcing scope visibility.
+     * @summary Returns one Shared Memory Bank by ID, enforcing scope visibility.
+     * @param {ScienceApiGetZooMemoryBanksByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooMemoryBanksById(requestParameters: ScienceApiGetZooMemoryBanksByIdRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooMemoryBanksById(requestParameters.id, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns every model in the Model Zoo with real benchmark scores, strictly measured 0..100 radar axes (null when unmeasured), telemetry, and compatible shared memory banks.
+     * @summary Returns every model in the Model Zoo with real benchmark scores, strictly measured 0..100 radar axes (null when unmeasured), telemetry, and compatible shared memory banks.
+     * @param {ScienceApiGetZooModelsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooModels(requestParameters: ScienceApiGetZooModelsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooModels(requestParameters.family, requestParameters.tier, requestParameters.status, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one Zoo model by ID, including radar axes, benchmarks, telemetry, recent runs, shared memory banks, 12-gate format status, provenance, and chronological updates (strictly redacting Zen 8 internals on public reads).
+     * @summary Returns one Zoo model by ID, including radar axes, benchmarks, telemetry, recent runs, shared memory banks, 12-gate format status, provenance, and chronological updates (strictly redacting Zen 8 internals on public reads).
+     * @param {ScienceApiGetZooModelsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooModelsById(requestParameters: ScienceApiGetZooModelsByIdRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooModelsById(requestParameters.id, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the aggregated Zoo summary across models, studies, runs, datasets, verified discoveries, Satori milestones, federated DSO status, shared memory banks / social commons, and live chain state.
+     * @summary Returns the aggregated Zoo summary across models, studies, runs, datasets, verified discoveries, Satori milestones, federated DSO status, shared memory banks / social commons, and live chain state.
+     * @param {ScienceApiGetZooOverviewRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooOverview(requestParameters: ScienceApiGetZooOverviewRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooOverview(requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the complete flat and lineage-indexed Release Audit Matrix across every visible AI species and generation (Zen 1–8 + specialist species), combining catalog weights, per-weight audit checks, active leases, and confirmation sign-offs while strictly enforcing privacy isolation.
+     * @summary Returns the complete flat and lineage-indexed Release Audit Matrix across every visible AI species and generation (Zen 1–8 + specialist species), combining catalog weights, per-weight audit checks, active leases, and confirmation sign-offs while strictly enforcing privacy isolation.
+     * @param {ScienceApiGetZooReleaseIndexRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooReleaseIndex(requestParameters: ScienceApiGetZooReleaseIndexRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooReleaseIndex(requestParameters.species, requestParameters.family, requestParameters.status, requestParameters.confirmed, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Provides a filterable, cursor-paginated explorer across all visible training, evolution, inference, systems, memory, federated, and benchmark runs.
+     * @summary Provides a filterable, cursor-paginated explorer across all visible training, evolution, inference, systems, memory, federated, and benchmark runs.
+     * @param {ScienceApiGetZooRunsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooRuns(requestParameters: ScienceApiGetZooRunsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooRuns(requestParameters.domain, requestParameters.model, requestParameters.study, requestParameters.benchmark, requestParameters.scientist, requestParameters.outcome, requestParameters.q, requestParameters.limit, requestParameters.cursor, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one model specimen or checkpoint by ID with parameter counts (null when unknown), observed weights metadata, dataset tags, explicit parent lineage, lineage policy, DAO governance, benchmarks, and recent runs.
+     * @summary Returns one model specimen or checkpoint by ID with parameter counts (null when unknown), observed weights metadata, dataset tags, explicit parent lineage, lineage policy, DAO governance, benchmarks, and recent runs.
+     * @param {ScienceApiGetZooSpecimensByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooSpecimensById(requestParameters: ScienceApiGetZooSpecimensByIdRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooSpecimensById(requestParameters.id, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Performs a cycle-safe upstream BFS walk over a specimen\'s base models, merged parents, and pretraining corpora with transitive license and decontamination summaries.
+     * @summary Performs a cycle-safe upstream BFS walk over a specimen\'s base models, merged parents, and pretraining corpora with transitive license and decontamination summaries.
+     * @param {ScienceApiGetZooSpecimensByIdAncestorsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooSpecimensByIdAncestors(requestParameters: ScienceApiGetZooSpecimensByIdAncestorsRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooSpecimensByIdAncestors(requestParameters.id, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Performs a cycle-safe downstream walk over derived specimens (finetune, adapter, merge, quantized), supporting optional ?relation= filtering (returns 422 on invalid relation).
+     * @summary Performs a cycle-safe downstream walk over derived specimens (finetune, adapter, merge, quantized), supporting optional ?relation= filtering (returns 422 on invalid relation).
+     * @param {ScienceApiGetZooSpecimensByIdDescendantsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooSpecimensByIdDescendants(requestParameters: ScienceApiGetZooSpecimensByIdDescendantsRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooSpecimensByIdDescendants(requestParameters.id, requestParameters.relation, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the filterable live status update activity stream across all AI species and generations, strictly filtered by visibility and sanitized on public reads.
+     * @summary Returns the filterable live status update activity stream across all AI species and generations, strictly filtered by visibility and sanitized on public reads.
+     * @param {ScienceApiGetZooUpdatesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooUpdates(requestParameters: ScienceApiGetZooUpdatesRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooUpdates(requestParameters.species, requestParameters.family, requestParameters.generation, requestParameters.kind, requestParameters.limit, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Records claims for the caller\'s org: one to correct a number, many to import a leaderboard. Any signed-in caller may write; a caller with no verified principal is refused 401.  The org and the author are the verified caller\'s. Nothing in the body names either, and a body that tries is not read. Claims are private to that org unless visibility is \"public\". Writing as org \"admin\" curates the leaderboard, so it takes a SuperAdmin; anyone else acting there is refused 403, and the refusal is audited.  Every row must carry a Source, because a claim without its citation is a number nobody can check, and a benchmark id from /catalog, because an unknown id would sit in the store invisible to every read. A row names its benchmark, model, provider and protocol in at most 128 characters each, cites a source of at most 2048 bytes, and scores a percentage from 0 to 100; a row outside that is rejected by number.  A request carries at most 500 rows in at most 1 MiB (413 past either), and an org writes at most 2000 rows per UTC day (429 past that, and nothing from the request is written).  The trail takes the call\'s intent, naming every row, BEFORE the first row lands; a trail that cannot take it answers 503 and nothing is written. A second record then names which rows were stored and which failed.  Writes are append-only, so this never destroys the value it replaces. A vendor restating a score leaves both rows on disk, which is how the restating itself becomes visible.
+     * @summary Records claims for the caller\'s org: one to correct a number, many to import a leaderboard.
+     * @param {ScienceApiPostBenchmarkClaimsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postBenchmarkClaims(requestParameters: ScienceApiPostBenchmarkClaimsRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postBenchmarkClaims(requestParameters.sciencePutClaimsIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Stores a router blend for the caller\'s org — its name, its arms, the rank they escalate through and the panel fan-out width — and answers with the stored blend and the enso-<name> it would be resolved under.  Storing is not serving: the model layer resolves no stored preset, and the answer\'s note says so.  Any signed-in caller may compose; a caller with no verified principal is refused 401. Owner, At and By are the server\'s, whatever the body says, so a blend is never stored as another org\'s. Posting a name the org already holds replaces that blend; an org holds at most 100 names and stores at most 500 versions per UTC day (429 past that).  Defaults fill the shape rather than refusing it: an omitted rank becomes the arms in declared order and a panel below 1 becomes 1. A blend with no name or no arms is a 400. A name is the part after enso-: 1 to 64 lowercase letters, digits and inner hyphens, never one of Hanzo\'s own tiers (auto, flash, pro, ultra, free, embed) and never beginning with enso-, or it is a 422. So is a blend of more than 32 arms, an arm named twice or past 128 characters, a rank naming an arm the blend does not declare, a panel wider than the rank, or a note past 1024 characters.
+     * @summary Stores a router blend for the caller\'s org — its name, its arms, the rank they escalate through and the panel fan-out width — and answers with the stored blend and the enso-<name> it would be resolved under.
+     * @param {ScienceApiPostBenchmarkPresetsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postBenchmarkPresets(requestParameters: ScienceApiPostBenchmarkPresetsRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postBenchmarkPresets(requestParameters.sciencePreset, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Answers what the arena already holds for a model on each benchmark asked about, and spends nothing.  For a benchmark the store holds attempts for, the answer is the model\'s latest run — its id, when it was recorded, its accuracy and how many items it covered — served from the attempts already recorded. A measurement held is never run again from here.  For a benchmark it holds none for, nothing is queued, because this arena has no executor: the answer says so and names the harness that measures the benchmark, or, where none here does, the import a published run\'s items take. There is no flag to force a run, because nothing here would act on it.  Any signed-in caller may ask; a caller with no verified principal is refused 401. The answer names the caller\'s verified org and user — nothing in the body names either — and stores nothing.  Validation is up front and total — a request with no model is a 400, one with no benchmarks is a 400, and any benchmark id outside the catalog is a 422 naming exactly which ids were unknown.
+     * @summary Answers what the arena already holds for a model on each benchmark asked about, and spends nothing.
+     * @param {ScienceApiPostBenchmarkRunsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postBenchmarkRuns(requestParameters: ScienceApiPostBenchmarkRunsRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postBenchmarkRuns(requestParameters.scienceSuite, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Writes a dataset — the named set of graded examples a run scores a model against — under the caller\'s org and answers 201 with it.  The NAME is the key, not an id: posting a name the org already has updates that dataset\'s description and metadata and keeps its original creation time, so this is create-or-edit and never a duplicate. Its items are untouched.  Requires a validated principal; 401 without one. The org comes from the validated owner claim, never from a client X-Org-Id, so a dataset can only ever be written under the caller\'s own tenant. A description over 64 KiB is 400.
+     * @summary Writes a dataset — the named set of graded examples a run scores a model against — under the caller\'s org and answers 201 with it.
+     * @param {ScienceApiPostEvalDatasetsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postEvalDatasets(requestParameters: ScienceApiPostEvalDatasetsRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postEvalDatasets(requestParameters.scienceDatasetReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Writes one graded example — its input, its expected output, free-form metadata and a status — into the dataset named in the path, and answers 201 with it.  That dataset MUST already exist for this org: an unknown one is 404, never a silent create. Requires a validated principal; 401 without one.
+     * @summary Writes one graded example — its input, its expected output, free-form metadata and a status — into the dataset named in the path, and answers 201 with it.
+     * @param {ScienceApiPostEvalDatasetsByNameItemsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postEvalDatasetsByNameItems(requestParameters: ScienceApiPostEvalDatasetsByNameItemsRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postEvalDatasetsByNameItems(requestParameters.name, requestParameters.scienceItemReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Saves a reusable judge for the caller\'s org — the judge model and the written criteria it grades against — and answers 201 with it.  Like a dataset, the NAME is the key: re-posting a name edits that judge rather than adding a second one. Requires a validated principal; 401 without one.
+     * @summary Saves a reusable judge for the caller\'s org — the judge model and the written criteria it grades against — and answers 201 with it.
+     * @param {ScienceApiPostEvalEvaluatorsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postEvalEvaluators(requestParameters: ScienceApiPostEvalEvaluatorsRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postEvalEvaluators(requestParameters.scienceEvaluatorReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Defines the shape of one score name for the caller\'s org and answers 201 with it.  This is the integrity contract, not documentation: once a rubric exists for a name, every score recorded under that name is checked against it and the rubric\'s data type is AUTHORITATIVE — a caller cannot claim a different one. Out-of-range values, unlisted labels and non-finite numbers are refused at write time.  A CATEGORICAL rubric with no categories is 400, as is a non-finite bound or a minValue above maxValue. Requires a validated principal; 401 without one.
+     * @summary Defines the shape of one score name for the caller\'s org and answers 201 with it.
+     * @param {ScienceApiPostEvalRubricsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postEvalRubrics(requestParameters: ScienceApiPostEvalRubricsRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postEvalRubrics(requestParameters.scienceScoreConfigReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Runs a real evaluation and answers the summary when it is finished — this is synchronous work, not a job id.  For each ACTIVE example in the dataset it calls the model under test, records a trace, calls the LLM-as-judge, and records the judge\'s score with its reasoning. The answer carries the per-item results (item id, trace id, score, output or error) alongside items, scored and avgScore.  The dataset must belong to the caller\'s org (404 otherwise) and must have at least one ACTIVE example (422 otherwise).  A body that names a `benchmark` instead of a dataset starts a benchmark run: the cloud draws the items from a registry the caller cannot read, has a worker answer them, grades the answers with the registry\'s pinned grader and files the verdicts in the research ledger, which derives every number. It answers 202 with the eval id and the run is read back with GET /v1/eval/runs/{id}. A caller sends no item, no score, no grader and no time, and has no field to.  It runs as YOU: the caller\'s own Authorization bearer drives the model gateway, so a request without one is 401 rather than a run made anonymously or under a service identity. Only a non-reversible hash of that credential is recorded on the traces.  Bounded and honest about it: an org may have at most 4 runs in flight and the fifth is 429 rather than queued, and the whole run is capped at 10 minutes — examples past the deadline come back with an error instead of a score, and scored counts only real successes. A run where NOTHING scored answers 502, not a 200 that looks like an evaluation. A run must be able to persist what it produces, so a deployment with no datastore wired is 503 up front. Requires a validated principal; 401 without one.
+     * @summary Runs a real evaluation and answers the summary when it is finished — this is synchronous work, not a job id.
+     * @param {ScienceApiPostEvalRunsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postEvalRuns(requestParameters: ScienceApiPostEvalRunsRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postEvalRuns(requestParameters.scienceRunRequest, requestParameters.authorization, requestParameters.idempotencyKey, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Files one score event for the caller\'s org and answers 201 with it.  This is how human review and out-of-band graders land beside the automatic ones: name the score, give it a value (or a stringValue for a categorical label), and attach it to a trace, a run, a dataset example, or any combination.  Scores are validated fail-closed. A value must be FINITE — NaN and Inf are 400 — and if the org has declared a rubric for this name, that rubric decides the type and the value must satisfy it: inside the numeric bounds, or one of the allowed categories. A caller cannot override the declared type by sending a different dataType.  A score is TELEMETRY, not metadata, so it needs the datastore: a deployment with none wired answers 503 rather than accepting a score it cannot persist. Requires a validated principal; 401 without one, and the org is stamped from the validated claim rather than read off the body.
+     * @summary Files one score event for the caller\'s org and answers 201 with it.
+     * @param {ScienceApiPostEvalScoresRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postEvalScores(requestParameters: ScienceApiPostEvalScoresRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postEvalScores(requestParameters.scienceScoreReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Registers a controlled experiment AND puts its assignment flag live, in that order, so the arms start bucketing subjects the moment this returns 201 — the flag is created active at 100% rollout, with each variant weighted as declared. There is no separate start call; creating IS starting.  A variant carries an opaque payload this primitive never interprets: a feature config, an ad-creative id, a subject line, a model id.  Requires a validated principal, and refuses without one. The org and project are taken from that principal and the creator is stamped from the credential — none of the three is a body field, so an experiment cannot be filed against another tenant. An id already used in this project is a conflict, never a silent overwrite: re-creating would stomp the assignment flag of a run in progress.  It fails closed on the flag write. An experiment whose assignment flag does not exist would assign nobody, so if that write fails nothing is registered.
+     * @summary Registers a controlled experiment AND puts its assignment flag live, in that order, so the arms start bucketing subjects the moment this returns 201 — the flag is created active at 100% rollout, with each variant weighted as declared.
+     * @param {ScienceApiPostExperimentRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postExperiment(requestParameters: ScienceApiPostExperimentRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postExperiment(requestParameters.scienceCreateBody, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Is per-variant conversion, lift and statistical significance against the control arm.  It reads per-subject outcomes from the analytics plane over a window, folds them into per-variant samples, and returns each arm\'s exposed count, conversions, rate, lift versus control, two-proportion z, two-tailed p-value and whether it clears alpha. Arms with no data still appear with zero exposed, so the read is complete over the experiment\'s declared arms; the control arm sorts first. The pooled-variance estimator is used and the p-value is exact; a degenerate comparison (an empty arm, no variance) answers z 0 and p 1 — not significant, never an error.  Only EXPOSED subjects are counted, and each is attributed strictly from its recorded immutable ExperimentExposure fact (first exposure per subject wins, preserving historical PolicyVersion cohorts across rollout weight changes, targeting updates, and winner promotion). Legacy pre-exposure rows without a recorded exposure fact fall back to live flag evaluation and are explicitly counted in legacyFallbackCount. A subject that cannot be placed is dropped rather than allowed to poison the fold.  The winner in the response is ADVISORY — the significant, control-beating arm with the highest rate, or empty when inconclusive. It promotes nothing; the decision is a separate, explicit act.  Every plane read is scoped to the caller\'s org. Per-variant samples are also written to the research evidence plane as immutable ab rows, best-effort: the analysis is still returned if that write fails, because the samples are recomputable, and the failure is logged rather than swallowed.
+     * @summary Is per-variant conversion, lift and statistical significance against the control arm.
+     * @param {ScienceApiPostExperimentByIdAnalyzeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postExperimentByIdAnalyze(requestParameters: ScienceApiPostExperimentByIdAnalyzeRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postExperimentByIdAnalyze(requestParameters.id, requestParameters.scienceAnalyzeQuery, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Promotes one variant to the whole rollout and records who decided.  It rewrites the assignment flag so the named winner serves 100% of the rollout and every other arm 0%, preserving the flag\'s targeting groups and payloads, then stamps the experiment decided with the winner, the deciding credential and the time. This is a production behaviour change that takes effect immediately for every subject the flag evaluates.  It requires an ORG ADMIN of the caller\'s own org — a stricter gate than the rest of this surface, matching the flags write plane, because promoting is a flag write. The admin check runs AFTER the experiment is found, so a caller from another tenant is answered not-found rather than forbidden and learns nothing about what exists.  An experiment whose assignment flag has gone missing is a conflict rather than a silent no-op — there is nothing to promote.  Deciding is terminal. An experiment that is already decided answers 409 and keeps its recorded winner. Nothing here reverts the flag to its original weights either, so an experiment cannot be un-decided through this route — restoring a split means writing the flag definition back through the flags plane.
+     * @summary Promotes one variant to the whole rollout and records who decided.
+     * @param {ScienceApiPostExperimentByIdDecideRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postExperimentByIdDecide(requestParameters: ScienceApiPostExperimentByIdDecideRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postExperimentByIdDecide(requestParameters.id, requestParameters.scienceDecideBody, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Verifies an IAM-linked, challenge-bound useful-work benchmark submission, enforces Ed25519 device signature + official release SHA-256 + server wall-clock plausibility, ranks the GPU on the Fastest Tokens/sec leaderboard, and atomically settles the PoAI work receipt with the caller\'s open-research split.
+     * @summary Verifies an IAM-linked, challenge-bound useful-work benchmark submission, enforces Ed25519 device signature + official release SHA-256 + server wall-clock plausibility, ranks the GPU on the Fastest Tokens/sec leaderboard, and atomically settles the PoAI work receipt with the caller\'s open-research split.
+     * @param {ScienceApiPostLeaderboardBenchmarksRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postLeaderboardBenchmarks(requestParameters: ScienceApiPostLeaderboardBenchmarksRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postLeaderboardBenchmarks(requestParameters.scienceBenchmarkSubmitIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Dispatches a single-use 60s-TTL real useful open-network work challenge (inference, open-research eval, or training step) for an authenticated contributor to execute on their linked Hanzo executable.
+     * @summary Dispatches a single-use 60s-TTL real useful open-network work challenge (inference, open-research eval, or training step) for an authenticated contributor to execute on their linked Hanzo executable.
+     * @param {ScienceApiPostLeaderboardBenchmarksChallengeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postLeaderboardBenchmarksChallenge(requestParameters: ScienceApiPostLeaderboardBenchmarksChallengeRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postLeaderboardBenchmarksChallenge(requestParameters.scienceBenchmarkChallengeIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Pre-registers a falsifiable hypothesis with an immutable server-stamped registered_at and IAM proposer, refusing any mutation to an existing hypothesis id with 409 Conflict.
      * @summary Pre-registers a falsifiable hypothesis with an immutable server-stamped registered_at and IAM proposer, refusing any mutation to an existing hypothesis id with 409 Conflict.
      * @param {ScienceApiPostScienceHypothesesRequest} requestParameters Request parameters.
@@ -3029,8 +12525,8 @@ export class ScienceApi extends BaseAPI {
     }
 
     /**
-     * Enforces distinct study_id and benchmark_id, pre-registers the expected run in /v1/research/runs, and optionally queues execution on the compute fleet (/v1/compute/fleet/jobs).
-     * @summary Enforces distinct study_id and benchmark_id, pre-registers the expected run in /v1/research/runs, and optionally queues execution on the compute fleet (/v1/compute/fleet/jobs).
+     * Runs a command on a machine through the compute fleet (/v1/compute/fleet/jobs). A bench, eval or train names a study and a distinct benchmark and is pre-registered in /v1/research/runs before it is queued; a build, test or serve needs neither.
+     * @summary Runs a command on a machine through the compute fleet (/v1/compute/fleet/jobs).
      * @param {ScienceApiPostScienceRunsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -3038,6 +12534,18 @@ export class ScienceApi extends BaseAPI {
      */
     public postScienceRuns(requestParameters: ScienceApiPostScienceRunsRequest, options?: RawAxiosRequestConfig) {
         return ScienceApiFp(this.configuration).postScienceRuns(requestParameters.scienceCreateRunIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Cancels a queued or running run. The fleet queue decides who may: the one who asked, the machine\'s owner, or an org admin.
+     * @summary Cancels a queued or running run.
+     * @param {ScienceApiPostScienceRunsByRunIdCancelRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postScienceRunsByRunIdCancel(requestParameters: ScienceApiPostScienceRunsByRunIdCancelRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postScienceRunsByRunIdCancel(requestParameters.runId, requestParameters.scienceCancelRunIn, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -3050,6 +12558,186 @@ export class ScienceApi extends BaseAPI {
      */
     public postScienceStudies(requestParameters: ScienceApiPostScienceStudiesRequest, options?: RawAxiosRequestConfig) {
         return ScienceApiFp(this.configuration).postScienceStudies(requestParameters.scienceStudyIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Upserts an autonomous agent heartbeat into OrgStore and broadcasts an internal-only agent_heartbeat SSE event.
+     * @summary Upserts an autonomous agent heartbeat into OrgStore and broadcasts an internal-only agent_heartbeat SSE event.
+     * @param {ScienceApiPostZooAgentsHeartbeatRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postZooAgentsHeartbeat(requestParameters: ScienceApiPostZooAgentsHeartbeatRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postZooAgentsHeartbeat(requestParameters.scienceAgentHeartbeatIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Upserts a per-weight audit record strictly bound to weight_sha256, rejects 2-bit ternary pretenders (422), automatically flags stale/copied receipts when measured_sha256 != weight_sha256, and broadcasts an event-driven SSE audit_updated event.
+     * @summary Upserts a per-weight audit record strictly bound to weight_sha256, rejects 2-bit ternary pretenders (422), automatically flags stale/copied receipts when measured_sha256 != weight_sha256, and broadcasts an event-driven SSE audit_updated event.
+     * @param {ScienceApiPostZooFamiliesByFamilyGenerationsByGenAuditsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postZooFamiliesByFamilyGenerationsByGenAudits(requestParameters: ScienceApiPostZooFamiliesByFamilyGenerationsByGenAuditsRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postZooFamiliesByFamilyGenerationsByGenAudits(requestParameters.family, requestParameters.gen, requestParameters.scienceUpsertWeightAuditIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Atomically claims or idempotently renews a generation lease (exclusive when track==\"\", or parallel branch track when track!=\"\") with TTL and a monotonically increasing fencing token.
+     * @summary Atomically claims or idempotently renews a generation lease (exclusive when track==\"\", or parallel branch track when track!=\"\") with TTL and a monotonically increasing fencing token.
+     * @param {ScienceApiPostZooFamiliesByFamilyGenerationsByGenClaimRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postZooFamiliesByFamilyGenerationsByGenClaim(requestParameters: ScienceApiPostZooFamiliesByFamilyGenerationsByGenClaimRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postZooFamiliesByFamilyGenerationsByGenClaim(requestParameters.family, requestParameters.gen, requestParameters.scienceClaimLeaseIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Records or revokes explicit release sign-off for a specific audited weight artifact, verifying weight_sha256 matches the current audited digest (409 Conflict on digest mismatch or stale checks).
+     * @summary Records or revokes explicit release sign-off for a specific audited weight artifact, verifying weight_sha256 matches the current audited digest (409 Conflict on digest mismatch or stale checks).
+     * @param {ScienceApiPostZooFamiliesByFamilyGenerationsByGenConfirmRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postZooFamiliesByFamilyGenerationsByGenConfirm(requestParameters: ScienceApiPostZooFamiliesByFamilyGenerationsByGenConfirmRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postZooFamiliesByFamilyGenerationsByGenConfirm(requestParameters.family, requestParameters.gen, requestParameters.scienceConfirmWeightAuditIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Atomically releases an active generation lease when holder and fencing_token match (or SuperAdmin sets force: true).
+     * @summary Atomically releases an active generation lease when holder and fencing_token match (or SuperAdmin sets force: true).
+     * @param {ScienceApiPostZooFamiliesByFamilyGenerationsByGenReleaseRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postZooFamiliesByFamilyGenerationsByGenRelease(requestParameters: ScienceApiPostZooFamiliesByFamilyGenerationsByGenReleaseRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postZooFamiliesByFamilyGenerationsByGenRelease(requestParameters.family, requestParameters.gen, requestParameters.scienceReleaseLeaseIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Atomically extends an active lease if and only if the caller matches both holder and current fencing_token and the lease is live.
+     * @summary Atomically extends an active lease if and only if the caller matches both holder and current fencing_token and the lease is live.
+     * @param {ScienceApiPostZooFamiliesByFamilyGenerationsByGenRenewRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postZooFamiliesByFamilyGenerationsByGenRenew(requestParameters: ScienceApiPostZooFamiliesByFamilyGenerationsByGenRenewRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postZooFamiliesByFamilyGenerationsByGenRenew(requestParameters.family, requestParameters.gen, requestParameters.scienceRenewLeaseIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Appends a timestamped status update to a generation, attributes the actor from the validated principal, persists to SQL, and immediately pushes a live status_update event via /v1/zap and /v1/ws.
+     * @summary Appends a timestamped status update to a generation, attributes the actor from the validated principal, persists to SQL, and immediately pushes a live status_update event via /v1/zap and /v1/ws.
+     * @param {ScienceApiPostZooFamiliesByFamilyGenerationsByGenUpdatesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postZooFamiliesByFamilyGenerationsByGenUpdates(requestParameters: ScienceApiPostZooFamiliesByFamilyGenerationsByGenUpdatesRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postZooFamiliesByFamilyGenerationsByGenUpdates(requestParameters.family, requestParameters.gen, requestParameters.sciencePostUpdateIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Upserts one or more one-gate (G1..G12) results for a model format, recomputes GatesPassed and strict dual-format Certified status, persists the receipt, appends an update, and publishes a gate_updated SSE event.
+     * @summary Upserts one or more one-gate (G1..G12) results for a model format, recomputes GatesPassed and strict dual-format Certified status, persists the receipt, appends an update, and publishes a gate_updated SSE event.
+     * @param {ScienceApiPostZooModelsByIdGatesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postZooModelsByIdGates(requestParameters: ScienceApiPostZooModelsByIdGatesRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postZooModelsByIdGates(requestParameters.id, requestParameters.scienceZooGateUpdateIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Upserts curated editorial claims, sets the public summary, or toggles publish_gate_receipts (strictly requiring dual-format 12/12 certification before gate receipts may be published). Persists durably and broadcasts a live publication_updated event via /v1/zap and /v1/ws.
+     * @summary Upserts curated editorial claims, sets the public summary, or toggles publish_gate_receipts (strictly requiring dual-format 12/12 certification before gate receipts may be published).
+     * @param {ScienceApiPostZooModelsByIdPublishRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postZooModelsByIdPublish(requestParameters: ScienceApiPostZooModelsByIdPublishRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postZooModelsByIdPublish(requestParameters.id, requestParameters.scienceZooPublishUpdateIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Updates a model\'s release status, owner, ETA, blockers, active GPU job ID, or notes, appends an audit entry, and publishes a live model_updated event via /v1/zap and /v1/ws.
+     * @summary Updates a model\'s release status, owner, ETA, blockers, active GPU job ID, or notes, appends an audit entry, and publishes a live model_updated event via /v1/zap and /v1/ws.
+     * @param {ScienceApiPostZooModelsByIdStatusRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postZooModelsByIdStatus(requestParameters: ScienceApiPostZooModelsByIdStatusRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postZooModelsByIdStatus(requestParameters.id, requestParameters.scienceZooStatusUpdateIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Appends a chronological milestone or operator update to the shared Zoo feed and broadcasts an update_posted event to live SSE clients.
+     * @summary Appends a chronological milestone or operator update to the shared Zoo feed and broadcasts an update_posted event to live SSE clients.
+     * @param {ScienceApiPostZooUpdatesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postZooUpdates(requestParameters: ScienceApiPostZooUpdatesRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postZooUpdates(requestParameters.scienceZooUpdatePostIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Updates the signed-in caller\'s open-research allocation percentage (0..100%) applied to all subsequent verified PoAI work receipts.
+     * @summary Updates the signed-in caller\'s open-research allocation percentage (0..100%) applied to all subsequent verified PoAI work receipts.
+     * @param {ScienceApiPutLeaderboardAllocationRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public putLeaderboardAllocation(requestParameters: ScienceApiPutLeaderboardAllocationRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).putLeaderboardAllocation(requestParameters.scienceResearchAllocationUpdate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Sets the CALLER\'s own public-listing preference on the leaderboard. Self only: the row written is keyed by the caller\'s validated ledger identity, so this can never edit another member\'s visibility whatever the request says. A caller opting in with no handle is given their username, so a listed row never renders as \"Anonymous\" to its own owner.
+     * @summary Sets the CALLER\'s own public-listing preference on the leaderboard.
+     * @param {ScienceApiPutLeaderboardOptinRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public putLeaderboardOptin(requestParameters: ScienceApiPutLeaderboardOptinRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).putLeaderboardOptin(requestParameters.scienceUserOptinReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Sets the ORG\'s listing on the cross-org global board. Only an admin of the caller\'s own org — an org admin or a platform SuperAdmin — may change it, and the org written is the caller\'s validated tenant, never a value from the request. Listing consents to publishing the org\'s usage VOLUME; cross-org spend stays restricted to platform admins regardless.
+     * @summary Sets the ORG\'s listing on the cross-org global board.
+     * @param {ScienceApiPutLeaderboardOptinOrgRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public putLeaderboardOptinOrg(requestParameters: ScienceApiPutLeaderboardOptinOrgRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).putLeaderboardOptinOrg(requestParameters.scienceOrgOptinReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Persists authenticated updates to a generation\'s stage, docs, owner, formats, 12/12 gate progress, blockers, and next milestone, and immediately broadcasts a live SSE generation_updated event.
+     * @summary Persists authenticated updates to a generation\'s stage, docs, owner, formats, 12/12 gate progress, blockers, and next milestone, and immediately broadcasts a live SSE generation_updated event.
+     * @param {ScienceApiPutZooFamiliesByFamilyGenerationsByGenRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public putZooFamiliesByFamilyGenerationsByGen(requestParameters: ScienceApiPutZooFamiliesByFamilyGenerationsByGenRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).putZooFamiliesByFamilyGenerationsByGen(requestParameters.family, requestParameters.gen, requestParameters.scienceUpdateGenerationIn, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

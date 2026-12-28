@@ -78,7 +78,7 @@ export interface GuideVentureRecord {
      */
     'members'?: Array<string>;
     /**
-     * Owner is the subject of the venture lead accountable for executing the playbook; it holds a seat and manages seats.
+     * Owner is the venture lead (person or lead agent handle) accountable for executing the playbook.
      * @type {string}
      * @memberof GuideVentureRecord
      */
@@ -96,7 +96,7 @@ export interface GuideVentureRecord {
      */
     'playbookVersion'?: string;
     /**
-     * Progress is the venture\'s live checklist completion read from its own store.
+     * Progress is the venture\'s live checklist completion read from its isolated organization store.
      * @type {GuideProgressView}
      * @memberof GuideVentureRecord
      */
@@ -126,7 +126,7 @@ export interface GuideVentureRecord {
      */
     'spendMicroUSD'?: number;
     /**
-     * Sponsor is the subject of the studio partner sponsoring the venture; it holds a seat and manages seats.
+     * Sponsor is the studio partner or executive sponsoring the venture.
      * @type {string}
      * @memberof GuideVentureRecord
      */
@@ -173,5 +173,11 @@ export interface GuideVentureRecord {
      * @memberof GuideVentureRecord
      */
     'updatedAt'?: number;
+    /**
+     * VentureOrg is the isolated organization namespace holding this venture\'s private progress, documents, runs, and secrets.
+     * @type {string}
+     * @memberof GuideVentureRecord
+     */
+    'ventureOrg'?: string;
 }
 

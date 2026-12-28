@@ -13,6 +13,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { ContentPaperStateGraph } from './content-paper-state-graph';
 
 /**
  * 
@@ -32,6 +35,12 @@ export interface ContentStateGraph {
      * @memberof ContentStateGraph
      */
     'live'?: string;
+    /**
+     * Paper is the four-stage editorial lifecycle for native LaTeX cms.Paper manuscripts (Draft → In Review → Approved → Published), returned alongside the marketing graph so consoles render both boards from one contract.
+     * @type {ContentPaperStateGraph}
+     * @memberof ContentStateGraph
+     */
+    'paper'?: ContentPaperStateGraph;
     /**
      * States is every lifecycle state in canonical order: draft, in_review, approved, queued, published, archived. The console lays its board columns out in exactly this order, so the order is part of the answer.
      * @type {Array<string>}

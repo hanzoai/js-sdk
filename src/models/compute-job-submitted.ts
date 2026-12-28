@@ -21,13 +21,19 @@
  */
 export interface ComputeJobSubmitted {
     /**
-     * GPU is the targeted node id when pinned to \"gpu:<node>\", or omitted for the shared lane.
+     * FencingToken is the authoritative Quasar fencing epoch bound to this job when an active device lease authorizes it.
+     * @type {number}
+     * @memberof ComputeJobSubmitted
+     */
+    'fencing_token'?: number;
+    /**
+     * GPU is the targeted device id when pinned to \"gpu:<id>\", or omitted for the shared lane.
      * @type {string}
      * @memberof ComputeJobSubmitted
      */
     'gpu'?: string;
     /**
-     * ID is the job\'s activity id on the gpu-jobs namespace, used to poll or cancel it.
+     * ID is the job\'s activity id on the gpu namespace, used to poll or cancel it.
      * @type {string}
      * @memberof ComputeJobSubmitted
      */

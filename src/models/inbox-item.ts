@@ -13,6 +13,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { Extracted } from './extracted';
 
 /**
  * 
@@ -25,19 +28,31 @@ export interface InboxItem {
      * @type {string}
      * @memberof InboxItem
      */
-    'account_id'?: string;
+    'category'?: string;
     /**
      * 
      * @type {string}
      * @memberof InboxItem
      */
-    'assigned_to'?: string;
+    'confidence'?: string;
     /**
      * 
      * @type {string}
      * @memberof InboxItem
      */
-    'created_at'?: string;
+    'createdAt'?: string;
+    /**
+     * 
+     * @type {Extracted}
+     * @memberof InboxItem
+     */
+    'extracted'?: Extracted;
+    /**
+     * 
+     * @type {string}
+     * @memberof InboxItem
+     */
+    'filename'?: string;
     /**
      * 
      * @type {string}
@@ -46,81 +61,15 @@ export interface InboxItem {
     'id'?: string;
     /**
      * 
-     * @type {any}
+     * @type {string}
      * @memberof InboxItem
      */
-    'metadata'?: any;
+    'status'?: string;
     /**
      * 
      * @type {string}
      * @memberof InboxItem
      */
-    'org'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof InboxItem
-     */
-    'preview'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof InboxItem
-     */
-    'priority'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof InboxItem
-     */
-    'sender'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof InboxItem
-     */
-    'snoozed_until'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof InboxItem
-     */
-    'source'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof InboxItem
-     */
-    'source_ref'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof InboxItem
-     */
-    'state'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof InboxItem
-     */
-    'thread_id'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof InboxItem
-     */
-    'title'?: string;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof InboxItem
-     */
-    'unread'?: boolean;
-    /**
-     * 
-     * @type {string}
-     * @memberof InboxItem
-     */
-    'updated_at'?: string;
+    'vendor'?: string;
 }
 
