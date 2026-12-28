@@ -58,6 +58,18 @@ async function qualify() {
   check(families.summary.public_weights === families.data.reduce((n, f) => n + f.readiness.public_weights, 0) &&
     families.summary.certified_dual_12 === families.data.reduce((n, f) => n + f.readiness.certified_models, 0),
     'inconsistent family totals');
+  const releases = await app.releaseIndex();
+  check(releases.visibility === 'public' && releases.total === releases.data.length &&
+    releases.summary.total_artifacts === releases.total && !releases.summary.active_leases &&
+    !releases.summary.branch_tracks && !releases.summary.audited_artifacts, 'invalid public release summary');
+  const grouped = releases.by_lineage.flatMap((group) => group.entries);
+  check(grouped.length === releases.total, 'inconsistent release grouping');
+  for (const row of [...releases.data, ...grouped]) {
+    const a = row.audit;
+    check(row.visibility === 'public' && row.generation !== 'zen8' && !row.lease && !row.leases?.length &&
+      a.visibility === 'public' && !a.reported && !a.confirmed && !a.evidence_digest && !a.confirmed_by &&
+      !a.updated_by && a.hf_revision, 'invalid public release record');
+  }
   const generations = await app.generations();
   check(generations.visibility === 'public', 'unexpected generation scope');
   const core = new Map(generations.core.map((g) => [g.id, g]));
@@ -107,6 +119,8 @@ async function qualify() {
     () => app.fleet({ includePrivate: true, history: true }),
     () => app.experiments({ includePrivate: true }),
     () => app.runs({ includePrivate: true }),
+    () => app.releaseIndex({ includePrivate: true }),
+    () => app.generation('zen', 'zen7', { includePrivate: true, track: 'branch' }),
   ]) {
     await assert.rejects(load, (err) => err.status === 401 || err.status === 403);
   }

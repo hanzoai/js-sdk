@@ -69,6 +69,8 @@ async function six(): Promise<void> {
   void lease.lease.fencing_token;
   const rel = await client.zoo.releaseIndex({ species: 'zen', confirmed: true });
   void rel.summary.confirmed_artifacts;
+  const branch = await client.zoo.generation('zen', 'zen7', { includePrivate: true, track: 'research' });
+  void branch.audits?.map((report) => [report.reported?.gates_passed, report.gates_passed, report.evidence_digest]);
   const home = await client.zoo.home();
   const dashboard = await client.zoo.portfolio();
   const view = await client.zoo.generations();
@@ -87,7 +89,7 @@ async function six(): Promise<void> {
   const frontier = await client.zoo.benchmarks({ view: 'pareto', axis: 'memory' });
   void frontier.data.map((item) => item.frontier);
   void client.zoo.dashboardUrl();
-  for await (const ev of client.zoo.stream({ species: 'zen' })) {
+  for await (const ev of client.zoo.stream({ species: 'zen', mode: 'changes' })) {
     void ev.event;
     break;
   }
@@ -104,6 +106,18 @@ export type NoCertificationInput = Assert<
 >;
 export type NoGenerationCounts = Assert<
   'bf16_gates_passed' extends keyof zoo.UpdateGenerationBody ? false : true
+>;
+export type ReviewRequiresDigest = Assert<
+  zoo.ConfirmAuditBody extends { evidence_digest: string } ? true : false
+>;
+export type AuditRequiresRevision = Assert<
+  zoo.RecordAuditBody extends { hf_revision: string } ? true : false
+>;
+export type NoAuditProofInput = Assert<
+  Extract<'confirmed' | 'sha_verified' | 'certified', keyof zoo.RecordAuditBody> extends never ? true : false
+>;
+export type NoPublicAudit = Assert<
+  'public' extends zoo.RecordAuditBody['visibility'] ? false : true
 >;
 export type NoPublicRevision = Assert<
   'public' extends zoo.RevisionIn['visibility'] ? false : true

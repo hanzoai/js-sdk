@@ -123,6 +123,7 @@ export interface MemoryBanksOpts extends ScopeOpts {
 }
 
 export interface StreamOpts extends ScopeOpts {
+  mode?: 'changes' | 'snapshot';
   species?: Species;
   family?: string;
   signal?: AbortSignal;

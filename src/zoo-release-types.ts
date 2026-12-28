@@ -19,7 +19,7 @@ export type ZooStreamEventName = (typeof ZOO_STREAM_EVENTS)[number] | (string & 
 
 export type LeaseMode = 'exclusive' | 'branch' | (string & {});
 
-export type AuditCheckStatus = 'pass' | 'fail' | 'pending' | 'stale' | (string & {});
+export type AuditCheckStatus = 'pass' | 'reported' | 'fail' | 'pending' | 'stale' | (string & {});
 
 export type WeightAuditStatus =
   | 'confirmed'
@@ -108,7 +108,17 @@ export interface WeightAuditChecks {
   checksum_provenance: AuditCheck;
 }
 
+/** Reporter claims are separate from fields derived by Science. */
+export interface AuditDeclaration {
+  hf_sha256_match: boolean;
+  gate_program?: string;
+  gates_passed: number;
+  gates_total: number;
+}
+
 export interface WeightAudit {
+  reported?: AuditDeclaration;
+  evidence_digest?: string;
   family: string;
   species: string;
   generation: string;
@@ -144,7 +154,7 @@ export interface RecordAuditBody {
   artifact_key?: string;
   format: string;
   hf_repo: string;
-  hf_revision?: string;
+  hf_revision: string;
   weight_sha256: string;
   hf_sha256_match?: boolean;
   decode_tok_s?: number | null;
@@ -154,11 +164,13 @@ export interface RecordAuditBody {
   gates_passed?: number;
   gates_total?: number;
   track?: string;
-  visibility?: 'public' | 'private';
+  visibility?: 'private';
   checks: Partial<WeightAuditChecks>;
 }
 
 export interface ConfirmAuditBody {
+  /** From the current ready or confirmed report. Required for revocation too. */
+  evidence_digest: string;
   org?: string;
   artifact_key: string;
   weight_sha256: string;

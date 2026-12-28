@@ -284,11 +284,11 @@ export class Zoo {
   }
 
   /** GET /v1/zoo/families/:family/generations/:gen */
-  async generation(family: string, gen: string, opts?: ScopeOpts): Promise<GenerationDetailOut> {
+  async generation(family: string, gen: string, opts?: ScopeOpts & { track?: string }): Promise<GenerationDetailOut> {
     const reply = await this.transport.call(
       'GET',
       `/v1/zoo/families/${segment(family)}/generations/${segment(gen)}`,
-      { query: scopeQuery(opts) },
+      { query: { ...scopeQuery(opts), track: opts?.track } },
     );
     return value(reply, asTyped<GenerationDetailOut>);
   }
@@ -644,15 +644,15 @@ export class Zoo {
 
   /**
    * Event-driven SSE stream reading `GET /v1/zoo/stream` (zero polling).
-   * Yields `snapshot`, `generation_updated`, `status_update`, `lease_claimed`,
-   * `lease_renewed`, `lease_released`, `audit_updated`, and `audit_confirmed`
-   * frames as they arrive.
+   * After the initial snapshot, events invalidate an authorized view.
+   * Fetch the current report before acting on any lease or audit change.
    */
   async *stream(opts?: StreamOpts): AsyncGenerator<ZooStreamEvent, void, unknown> {
     const res = await this.transport.stream(
       '/v1/zoo/stream',
       {
         ...scopeQuery(opts),
+        mode: opts?.mode,
         species: opts?.species,
         family: opts?.family,
       },
