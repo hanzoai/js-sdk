@@ -419,6 +419,11 @@ export interface ModelRadar {
 }
 
 export interface BenchmarkScore {
+  track?: string;
+  cohort?: string;
+  checkpoint_sha256?: string;
+  receipt_sha256?: string;
+  baseline_run?: string;
   score: number;
   unit: string;
   metric: string;
@@ -430,6 +435,9 @@ export interface BenchmarkScore {
 }
 
 export interface ModelTelemetry {
+  run_id?: string;
+  measured_at?: string;
+  track?: string;
   tok_per_sec?: number | null;
   ttft_ms?: number | null;
   rss_gb?: number | null;

@@ -89,6 +89,9 @@ async function six(): Promise<void> {
     [attribution?.received_at, attribution?.agent_host, attribution?.agent_model_revision, attribution?.worker]);
   const overview = await client.zoo.overview();
   void overview.realtime?.subjects.public;
+  void Object.values(model?.benchmarks ?? {}).map((score) =>
+    [score.track, score.cohort, score.checkpoint_sha256, score.receipt_sha256, score.baseline_run]);
+  void [model?.telemetry?.run_id, model?.telemetry?.track, model?.telemetry?.measured_at];
   const runs = await client.zoo.runs({ exactModel: true, model: model?.id });
   void runs.data.map((run) => run.attribution?.autonomous);
   const frontier = await client.zoo.benchmarks({ view: 'pareto', axis: 'memory' });
