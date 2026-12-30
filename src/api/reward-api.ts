@@ -48,7 +48,7 @@ import type { RewardScanOut } from '../models';
 export const RewardApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * Public once the person turns their profile on. Name the handle with the .svg extension. theme=dark|light and style=flat|card choose the look. The image is never cached by a shared cache and answers 304 to a matching ETag, and every word on it is escaped.
+         * Public once the person turns their profile on. Name the handle with the .svg extension. theme=dark|light and style=flat|card choose the look. Cached hourly in-process and at the edge (stale-while-revalidate 24h) and answers 304 to a matching ETag, and every word on it is escaped.
          * @summary The README badge of a person\'s level, as an SVG
          * @param {string} handle 
          * @param {*} [options] Override http request option.
@@ -646,7 +646,7 @@ export const RewardApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = RewardApiAxiosParamCreator(configuration)
     return {
         /**
-         * Public once the person turns their profile on. Name the handle with the .svg extension. theme=dark|light and style=flat|card choose the look. The image is never cached by a shared cache and answers 304 to a matching ETag, and every word on it is escaped.
+         * Public once the person turns their profile on. Name the handle with the .svg extension. theme=dark|light and style=flat|card choose the look. Cached hourly in-process and at the edge (stale-while-revalidate 24h) and answers 304 to a matching ETag, and every word on it is escaped.
          * @summary The README badge of a person\'s level, as an SVG
          * @param {string} handle 
          * @param {*} [options] Override http request option.
@@ -866,7 +866,7 @@ export const RewardApiFactory = function (configuration?: Configuration, basePat
     const localVarFp = RewardApiFp(configuration)
     return {
         /**
-         * Public once the person turns their profile on. Name the handle with the .svg extension. theme=dark|light and style=flat|card choose the look. The image is never cached by a shared cache and answers 304 to a matching ETag, and every word on it is escaped.
+         * Public once the person turns their profile on. Name the handle with the .svg extension. theme=dark|light and style=flat|card choose the look. Cached hourly in-process and at the edge (stale-while-revalidate 24h) and answers 304 to a matching ETag, and every word on it is escaped.
          * @summary The README badge of a person\'s level, as an SVG
          * @param {RewardApiGetRewardBadgeByHandleRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1119,7 +1119,7 @@ export interface RewardApiPostRewardMePostsScanRequest {
  */
 export class RewardApi extends BaseAPI {
     /**
-     * Public once the person turns their profile on. Name the handle with the .svg extension. theme=dark|light and style=flat|card choose the look. The image is never cached by a shared cache and answers 304 to a matching ETag, and every word on it is escaped.
+     * Public once the person turns their profile on. Name the handle with the .svg extension. theme=dark|light and style=flat|card choose the look. Cached hourly in-process and at the edge (stale-while-revalidate 24h) and answers 304 to a matching ETag, and every word on it is escaped.
      * @summary The README badge of a person\'s level, as an SVG
      * @param {RewardApiGetRewardBadgeByHandleRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.

@@ -51,7 +51,7 @@ export interface GitActivityCommit {
      */
     'sha'?: string;
     /**
-     * URL is the commit on the forge.
+     * URL is the commit on Hanzo Factory.
      * @type {string}
      * @memberof GitActivityCommit
      */

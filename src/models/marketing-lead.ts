@@ -21,6 +21,18 @@
  */
 export interface MarketingLead {
     /**
+     * EmailDomain is the lowercased domain extracted from the lead\'s email address.
+     * @type {string}
+     * @memberof MarketingLead
+     */
+    'emailDomain'?: string;
+    /**
+     * EmailType classifies the lead\'s email domain as \"business\" or \"personal\".
+     * @type {string}
+     * @memberof MarketingLead
+     */
+    'emailType'?: string;
+    /**
      * Lead is the reference of what was filed: \"lead_\" and 24 hex characters for a lead, \"cand_\" and 24 for a job application. It is random, not a record\'s id, so it says nothing about how many the team has.
      * @type {string}
      * @memberof MarketingLead

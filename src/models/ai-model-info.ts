@@ -178,6 +178,12 @@ export interface AiModelInfo {
     'video'?: AiVideoSpec;
     /**
      * 
+     * @type {number}
+     * @memberof AiModelInfo
+     */
+    'virtual_context_window'?: number;
+    /**
+     * 
      * @type {AiVoiceSpec}
      * @memberof AiModelInfo
      */

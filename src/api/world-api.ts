@@ -33,6 +33,8 @@ import type { WorldPipelineReq } from '../models';
 import type { WorldPipelineView } from '../models';
 // @ts-ignore
 import type { WorldWorldIndex } from '../models';
+// @ts-ignore
+import type { WorldWorldStreamOut } from '../models';
 /**
  * WorldApi - axios parameter creator
  * @export
@@ -57,10 +59,6 @@ export const WorldApiAxiosParamCreator = function (configuration?: Configuration
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -92,10 +90,6 @@ export const WorldApiAxiosParamCreator = function (configuration?: Configuration
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
             if (plan !== undefined) {
                 localVarQueryParameter['plan'] = plan;
@@ -181,8 +175,8 @@ export const WorldApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Holds the connection open as text/event-stream and pushes a `news` event — the same {items:[…]} body GET /v1/world/news answers — each time the caller\'s (org, project) feed refreshes, with a `: ping` heartbeat comment every 25s. Delivery is best-effort: a slow consumer is dropped on buffer overrun and reconnects, re-fetching GET /v1/world/news, which stays the source of truth. Requires a validated principal; 401 without one.
-         * @summary Live news refreshes for the caller\'s org and project, as Server-Sent Events.
+         * Returns the canonical ZAP realtime subscription descriptor (/v1/zap + /v1/ws) for live news refreshes scoped to the caller\'s validated (org, project). Requires a validated principal; 401 without one, 400 on mismatched ?project.
+         * @summary Returns the canonical ZAP realtime subscription descriptor (/v1/zap + /v1/ws) for live news refreshes scoped to the caller\'s validated (org, project).
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -314,12 +308,12 @@ export const WorldApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Holds the connection open as text/event-stream and pushes a `news` event — the same {items:[…]} body GET /v1/world/news answers — each time the caller\'s (org, project) feed refreshes, with a `: ping` heartbeat comment every 25s. Delivery is best-effort: a slow consumer is dropped on buffer overrun and reconnects, re-fetching GET /v1/world/news, which stays the source of truth. Requires a validated principal; 401 without one.
-         * @summary Live news refreshes for the caller\'s org and project, as Server-Sent Events.
+         * Returns the canonical ZAP realtime subscription descriptor (/v1/zap + /v1/ws) for live news refreshes scoped to the caller\'s validated (org, project). Requires a validated principal; 401 without one, 400 on mismatched ?project.
+         * @summary Returns the canonical ZAP realtime subscription descriptor (/v1/zap + /v1/ws) for live news refreshes scoped to the caller\'s validated (org, project).
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getWorldStream(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async getWorldStream(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WorldWorldStreamOut>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getWorldStream(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['WorldApi.getWorldStream']?.[localVarOperationServerIndex]?.url;
@@ -386,12 +380,12 @@ export const WorldApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.getWorldPipeline(options).then((request) => request(axios, basePath));
         },
         /**
-         * Holds the connection open as text/event-stream and pushes a `news` event — the same {items:[…]} body GET /v1/world/news answers — each time the caller\'s (org, project) feed refreshes, with a `: ping` heartbeat comment every 25s. Delivery is best-effort: a slow consumer is dropped on buffer overrun and reconnects, re-fetching GET /v1/world/news, which stays the source of truth. Requires a validated principal; 401 without one.
-         * @summary Live news refreshes for the caller\'s org and project, as Server-Sent Events.
+         * Returns the canonical ZAP realtime subscription descriptor (/v1/zap + /v1/ws) for live news refreshes scoped to the caller\'s validated (org, project). Requires a validated principal; 401 without one, 400 on mismatched ?project.
+         * @summary Returns the canonical ZAP realtime subscription descriptor (/v1/zap + /v1/ws) for live news refreshes scoped to the caller\'s validated (org, project).
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getWorldStream(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+        getWorldStream(options?: RawAxiosRequestConfig): AxiosPromise<WorldWorldStreamOut> {
             return localVarFp.getWorldStream(options).then((request) => request(axios, basePath));
         },
         /**
@@ -488,8 +482,8 @@ export class WorldApi extends BaseAPI {
     }
 
     /**
-     * Holds the connection open as text/event-stream and pushes a `news` event — the same {items:[…]} body GET /v1/world/news answers — each time the caller\'s (org, project) feed refreshes, with a `: ping` heartbeat comment every 25s. Delivery is best-effort: a slow consumer is dropped on buffer overrun and reconnects, re-fetching GET /v1/world/news, which stays the source of truth. Requires a validated principal; 401 without one.
-     * @summary Live news refreshes for the caller\'s org and project, as Server-Sent Events.
+     * Returns the canonical ZAP realtime subscription descriptor (/v1/zap + /v1/ws) for live news refreshes scoped to the caller\'s validated (org, project). Requires a validated principal; 401 without one, 400 on mismatched ?project.
+     * @summary Returns the canonical ZAP realtime subscription descriptor (/v1/zap + /v1/ws) for live news refreshes scoped to the caller\'s validated (org, project).
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof WorldApi

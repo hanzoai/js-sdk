@@ -21,9 +21,6 @@ import type { O11yDiscordConfig } from './o11y-discord-config';
 import type { O11yEmailConfig } from './o11y-email-config';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { O11yIncidentioConfig } from './o11y-incidentio-config';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { O11yJiraConfig } from './o11y-jira-config';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -67,6 +64,9 @@ import type { O11yWebhookConfig } from './o11y-webhook-config';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { O11yWechatConfig } from './o11y-wechat-config';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { O11yZAPConfig } from './o11y-zapconfig';
 
 /**
  * 
@@ -86,12 +86,6 @@ export interface O11yReceiver {
      * @memberof O11yReceiver
      */
     'email_configs'?: Array<O11yEmailConfig>;
-    /**
-     * 
-     * @type {Array<O11yIncidentioConfig>}
-     * @memberof O11yReceiver
-     */
-    'incidentio_configs'?: Array<O11yIncidentioConfig>;
     /**
      * 
      * @type {Array<O11yJiraConfig>}
@@ -188,5 +182,11 @@ export interface O11yReceiver {
      * @memberof O11yReceiver
      */
     'wechat_configs'?: Array<O11yWechatConfig>;
+    /**
+     * 
+     * @type {Array<O11yZAPConfig>}
+     * @memberof O11yReceiver
+     */
+    'zap_configs'?: Array<O11yZAPConfig>;
 }
 

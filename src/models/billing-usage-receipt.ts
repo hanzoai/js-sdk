@@ -36,6 +36,12 @@ export interface BillingUsageReceipt {
      */
     'amount'?: BillingMoney;
     /**
+     * Finality is the receipt\'s settlement finality status.
+     * @type {string}
+     * @memberof BillingUsageReceipt
+     */
+    'finality'?: string;
+    /**
      * ID is the act\'s name, echoed.
      * @type {string}
      * @memberof BillingUsageReceipt
@@ -47,5 +53,11 @@ export interface BillingUsageReceipt {
      * @memberof BillingUsageReceipt
      */
     'org'?: string;
+    /**
+     * ReceiptID is the deterministic canonical ReceiptEnvelopeV1 identifier bound to this settlement entry.
+     * @type {string}
+     * @memberof BillingUsageReceipt
+     */
+    'receipt_id'?: string;
 }
 

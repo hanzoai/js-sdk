@@ -21,13 +21,19 @@
  */
 export interface ProviderGithubForkReq {
     /**
-     * Org is the GitHub account to fork INTO; empty forks to the installation\'s own account, which is the common case.
+     * Name is an optional target repository name for the new fork.
+     * @type {string}
+     * @memberof ProviderGithubForkReq
+     */
+    'name'?: string;
+    /**
+     * Org is the GitHub account to fork INTO; empty forks to the authenticated account (the connected user\'s personal account or the installation\'s own).
      * @type {string}
      * @memberof ProviderGithubForkReq
      */
     'org'?: string;
     /**
-     * Repo is a repository the org\'s installation was GRANTED, by name.
+     * Repo is either a bare repository name granted to the org\'s installation (\"widgets\") or an owner-qualified repository (\"owner/repo\") forked with the caller\'s connected GitHub account (falling back to an installation grant).
      * @type {string}
      * @memberof ProviderGithubForkReq
      */

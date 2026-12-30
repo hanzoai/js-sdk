@@ -33,6 +33,18 @@ export interface ProviderConnectIn {
      */
     'fields'?: { [key: string]: string; };
     /**
+     * Label optionally names the personal slot when Personal is true.
+     * @type {string}
+     * @memberof ProviderConnectIn
+     */
+    'label'?: string;
+    /**
+     * Personal connects this credential strictly under the calling user\'s own personal KMS slot (/orgs/{org}/users/{user}/connectors/{provider}/{label}) rather than the shared org namespace, enabling multiple team members to each connect their own LinkedIn/social accounts and multiplex natively.
+     * @type {boolean}
+     * @memberof ProviderConnectIn
+     */
+    'personal'?: boolean;
+    /**
      * Provider is the connector\'s registry id, from the :provider path segment.
      * @type {string}
      * @memberof ProviderConnectIn

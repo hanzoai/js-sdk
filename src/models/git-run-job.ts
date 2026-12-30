@@ -72,7 +72,7 @@ export interface GitRunJob {
      */
     'steps'?: Array<GitRunStep>;
     /**
-     * URL is the job\'s page on the forge.
+     * URL is the job\'s page on Hanzo Factory.
      * @type {string}
      * @memberof GitRunJob
      */

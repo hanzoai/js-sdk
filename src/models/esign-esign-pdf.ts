@@ -39,7 +39,7 @@ export interface EsignEsignPDF {
      */
     'pdfBase64'?: string;
     /**
-     * Sealed is whether this is the SEALED artifact — the field values rendered onto the page and a real x509 PKCS#7 signature applied — rather than the original upload.
+     * Sealed is whether this is the SEALED artifact — the field values rendered onto the page, a final page certifying how the document was signed, and a real x509 PKCS#7 signature over all of it — rather than the original upload.
      * @type {boolean}
      * @memberof EsignEsignPDF
      */

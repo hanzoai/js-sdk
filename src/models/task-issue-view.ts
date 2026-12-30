@@ -21,11 +21,47 @@
  */
 export interface TaskIssueView {
     /**
-     * Assignee is who holds the work — an IAM username, or the login of the FIRST assignee when a forge issue has several. Absent when nobody holds it, which is exactly the state a claim needs.
+     * ApprovalID is the consumed approval identifier for a gated stage checkpoint.
+     * @type {string}
+     * @memberof TaskIssueView
+     */
+    'approval_id'?: string;
+    /**
+     * ApprovalReceiptID is the server-signed approval consumption receipt identifier.
+     * @type {string}
+     * @memberof TaskIssueView
+     */
+    'approval_receipt_id'?: string;
+    /**
+     * Assignee is who holds the work — an IAM username, or the login of the FIRST assignee when Hanzo Factory issue has several. Absent when nobody holds it, which is exactly the state a claim needs.
      * @type {string}
      * @memberof TaskIssueView
      */
     'assignee'?: string;
+    /**
+     * CheckpointDigest is the deterministic checkpoint digest recorded for this stage.
+     * @type {string}
+     * @memberof TaskIssueView
+     */
+    'checkpoint_digest'?: string;
+    /**
+     * CommsReceiptID is the communications delivery receipt identifier, when sent.
+     * @type {string}
+     * @memberof TaskIssueView
+     */
+    'comms_receipt_id'?: string;
+    /**
+     * CompletedAt is the RFC 3339 UTC timestamp when a durable checkpoint completed.
+     * @type {string}
+     * @memberof TaskIssueView
+     */
+    'completed_at'?: string;
+    /**
+     * ContractReceiptID is the e-signature envelope receipt identifier, when created.
+     * @type {string}
+     * @memberof TaskIssueView
+     */
+    'contract_receipt_id'?: string;
     /**
      * CreatedAt is when the item was opened, in unix seconds. 0 when the source gave no parseable timestamp.
      * @type {number}
@@ -39,7 +75,7 @@ export interface TaskIssueView {
      */
     'description'?: string;
     /**
-     * DueAt is when the work is due, in unix seconds; absent means no due date. A forge row takes it from its MILESTONE\'s due date, since a forge issue has no deadline of its own. Never before StartAt, and never past 2200-01-01.
+     * DueAt is when the work is due, in unix seconds; absent means no due date. A Factory row takes it from its MILESTONE\'s due date, since Hanzo Factory issue has no deadline of its own. Never before StartAt, and never past 2200-01-01.
      * @type {number}
      * @memberof TaskIssueView
      */
@@ -51,13 +87,25 @@ export interface TaskIssueView {
      */
     'extRef'?: string;
     /**
-     * ID is the work item\'s opaque handle, and it is NOT how you address it — ProjectKey plus Number is. Its shape says which source answered: a forge issue\'s is the forge\'s own numeric id in decimal, an index row\'s a minted \"issue_\" id.
+     * FlowRunID is the authoritative flow run identifier bound to a durable checkpoint issue.
+     * @type {string}
+     * @memberof TaskIssueView
+     */
+    'flow_run_id'?: string;
+    /**
+     * ID is the work item\'s opaque handle, and it is NOT how you address it — ProjectKey plus Number is. Its shape says which source answered: a Factory issue\'s is Hanzo Factory\'s own numeric id in decimal, an index row\'s a minted \"issue_\" id.
      * @type {string}
      * @memberof TaskIssueView
      */
     'id'?: string;
     /**
-     * Identifier is the human handle, \"<key>#<number>\" — the board and the number on it, joined. ONE spelling whichever source answered, because a list where forge rows read cli#1 and index rows read OPS-3 is two products in one list.
+     * IdempotencyKey is the stage-level idempotency key bound to this checkpoint.
+     * @type {string}
+     * @memberof TaskIssueView
+     */
+    'idempotency_key'?: string;
+    /**
+     * Identifier is the human handle, \"<key>#<number>\" — the board and the number on it, joined. ONE spelling whichever source answered, because a list where Factory rows read cli#1 and index rows read OPS-3 is two products in one list.
      * @type {string}
      * @memberof TaskIssueView
      */
@@ -75,19 +123,43 @@ export interface TaskIssueView {
      */
     'labels'?: Array<string>;
     /**
-     * Number is the item\'s number ON ITS BOARD, from 1 and monotonic there — the forge\'s own issue number for a forge row, allocated inside the create transaction for an index row so it cannot race. Unique per board, never across the org.
+     * Num mirrors Number on durable checkpoint responses for callers that read `num`.
+     * @type {number}
+     * @memberof TaskIssueView
+     */
+    'num'?: number;
+    /**
+     * Number is the item\'s number ON ITS BOARD, from 1 and monotonic there — Hanzo Factory\'s own issue number for a Factory row, allocated inside the create transaction for an index row so it cannot race. Unique per board, never across the org.
      * @type {number}
      * @memberof TaskIssueView
      */
     'number'?: number;
     /**
-     * Priority is urgent, high, medium, low or none. Also a label on a forge row. Never empty: \"none\" when nothing names one, so callers compare a value rather than test for absence.
+     * OpportunityID is the opportunity identifier bound to a durable checkpoint issue.
+     * @type {string}
+     * @memberof TaskIssueView
+     */
+    'opportunity_id'?: string;
+    /**
+     * OrgID is the validated tenant org owning a durable checkpoint issue.
+     * @type {string}
+     * @memberof TaskIssueView
+     */
+    'org_id'?: string;
+    /**
+     * PayloadHash is the canonical stage payload digest recorded for this checkpoint.
+     * @type {string}
+     * @memberof TaskIssueView
+     */
+    'payload_hash'?: string;
+    /**
+     * Priority is urgent, high, medium, low or none. Also a label on Hanzo Factory row. Never empty: \"none\" when nothing names one, so callers compare a value rather than test for absence.
      * @type {string}
      * @memberof TaskIssueView
      */
     'priority'?: string;
     /**
-     * ProjectKey is the board this item is on: the repository name for a forge issue, the index board\'s key otherwise. With Number it is the item\'s address in every other route.
+     * ProjectKey is the board this item is on: the repository name for Hanzo Factory issue, the index board\'s key otherwise. With Number it is the item\'s address in every other route.
      * @type {string}
      * @memberof TaskIssueView
      */
@@ -105,13 +177,19 @@ export interface TaskIssueView {
      */
     'source'?: string;
     /**
-     * StartAt is when the work starts, in unix seconds; absent means unscheduled. A forge row takes it from when the issue was opened, but only once the issue has a due date — an interval needs both ends.
+     * Stage is the workflow stage name recorded on a durable checkpoint issue.
+     * @type {string}
+     * @memberof TaskIssueView
+     */
+    'stage'?: string;
+    /**
+     * StartAt is when the work starts, in unix seconds; absent means unscheduled. Hanzo Factory row takes it from when the issue was opened, but only once the issue has a due date — an interval needs both ends.
      * @type {number}
      * @memberof TaskIssueView
      */
     'startAt'?: number;
     /**
-     * Status is the board column: backlog, todo, in_progress, done or canceled, and nothing else. On a forge row it is read off a LABEL, so relabelling in the forge web UI moves the card here and vice versa — and a CLOSED forge issue reads done whatever its labels say. Never empty: \"backlog\" when nothing names a column.
+     * Status is the board column: backlog, todo, in_progress, done or canceled, and nothing else. On Hanzo Factory row it is read off a LABEL, so relabelling in the Factory web UI moves the card here and vice versa — and a CLOSED Factory issue reads done whatever its labels say. Never empty: \"backlog\" when nothing names a column.
      * @type {string}
      * @memberof TaskIssueView
      */
@@ -129,10 +207,16 @@ export interface TaskIssueView {
      */
     'updatedAt'?: number;
     /**
-     * URL is where a person reads the item: its page on the forge or on GitHub. Absent for an index row, which has no page of its own.
+     * URL is where a person reads the item: its page on Hanzo Factory or on GitHub. Absent for an index row, which has no page of its own.
      * @type {string}
      * @memberof TaskIssueView
      */
     'url'?: string;
+    /**
+     * WorkflowID is the workflow identifier bound to a durable checkpoint issue.
+     * @type {string}
+     * @memberof TaskIssueView
+     */
+    'workflow_id'?: string;
 }
 

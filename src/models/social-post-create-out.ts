@@ -54,6 +54,12 @@ export interface SocialPostCreateOut {
      */
     'error'?: string;
     /**
+     * Existing names the posts an earlier create with the same idempotencyKey already made; they were not sent again.
+     * @type {Array<string>}
+     * @memberof SocialPostCreateOut
+     */
+    'existing'?: Array<string>;
+    /**
      * ExternalGroup carries the employee or brand group name when targeted by group.
      * @type {string}
      * @memberof SocialPostCreateOut

@@ -46,6 +46,12 @@ export interface Voucher {
      * @type {string}
      * @memberof Voucher
      */
+    'ref'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof Voucher
+     */
     'sourceId'?: string;
     /**
      * 

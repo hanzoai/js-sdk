@@ -21,11 +21,23 @@
  */
 export interface EsignEsignLink {
     /**
-     * Email is the address this link is meant for.
+     * Delivered is whether the invitation email was handed to the org\'s mail provider for this signer. It says the provider took it, not that it was read. False when the mail failed or was not attempted, and error says why; the link is still valid and yours to pass on.
+     * @type {boolean}
+     * @memberof EsignEsignLink
+     */
+    'delivered'?: boolean;
+    /**
+     * Email is the address this link is meant for, and the one it was mailed to.
      * @type {string}
      * @memberof EsignEsignLink
      */
     'email'?: string;
+    /**
+     * Error is why the invitation was not delivered — no mail provider configured for the org, the provider\'s refusal, no signing page for the deployment, or the signer having already signed. Null when it was delivered. A failure here never undoes the send.
+     * @type {string}
+     * @memberof EsignEsignLink
+     */
+    'error'?: string;
     /**
      * RecipientID is the recipient the link identifies.
      * @type {string}
@@ -39,11 +51,17 @@ export interface EsignEsignLink {
      */
     'role'?: string;
     /**
-     * SigningPath is the tail of the address to send them, relative to wherever the signing page is served.
+     * SigningPath is the signer\'s API path: the address the signing page itself calls, relative to the API host.
      * @type {string}
      * @memberof EsignEsignLink
      */
     'signingPath'?: string;
+    /**
+     * SigningURL is the address of the signing page for this signer — the link that is mailed. It is the deployment\'s signing page (CLOUD_SIGN_URL, else the brand console\'s /sign) with the org and the token as the o and t parameters. Null when the deployment has no signing page.
+     * @type {string}
+     * @memberof EsignEsignLink
+     */
+    'signingUrl'?: string;
     /**
      * Token is the crypto-random signing capability. It is the entire credential, so treat it as a secret and give each one only to the recipient it names.
      * @type {string}

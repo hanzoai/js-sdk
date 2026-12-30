@@ -21,7 +21,7 @@
  */
 export interface TaskComment {
     /**
-     * Author is who wrote it: their name, else their forge login.
+     * Author is who wrote it: their name, else their Factory login.
      * @type {string}
      * @memberof TaskComment
      */
@@ -39,7 +39,7 @@ export interface TaskComment {
      */
     'createdAt'?: string;
     /**
-     * ID is the forge\'s id for the comment.
+     * ID is Hanzo Factory\'s id for the comment.
      * @type {number}
      * @memberof TaskComment
      */

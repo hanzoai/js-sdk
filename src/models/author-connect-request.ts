@@ -33,7 +33,7 @@ export interface AuthorConnectRequest {
      */
     'login'?: string;
     /**
-     * Provider is the forge to enrol with: github (the default) or gitlab.
+     * Provider is Hanzo Factory to enrol with: github (the default) or gitlab.
      * @type {string}
      * @memberof AuthorConnectRequest
      */

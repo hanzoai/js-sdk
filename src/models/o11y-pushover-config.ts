@@ -34,16 +34,10 @@ export interface O11yPushoverConfig {
     'NotifierConfig'?: O11yNotifierConfig;
     /**
      * 
-     * @type {string}
+     * @type {any}
      * @memberof O11yPushoverConfig
      */
-    'device'?: string;
-    /**
-     * 
-     * @type {number}
-     * @memberof O11yPushoverConfig
-     */
-    'expire'?: number;
+    'expire'?: any;
     /**
      * 
      * @type {boolean}
@@ -64,22 +58,16 @@ export interface O11yPushoverConfig {
     'message'?: string;
     /**
      * 
-     * @type {boolean}
-     * @memberof O11yPushoverConfig
-     */
-    'monospace'?: boolean;
-    /**
-     * 
      * @type {string}
      * @memberof O11yPushoverConfig
      */
     'priority'?: string;
     /**
      * 
-     * @type {number}
+     * @type {any}
      * @memberof O11yPushoverConfig
      */
-    'retry'?: number;
+    'retry'?: any;
     /**
      * 
      * @type {string}
@@ -104,12 +92,6 @@ export interface O11yPushoverConfig {
      * @memberof O11yPushoverConfig
      */
     'token_file'?: string;
-    /**
-     * 
-     * @type {number}
-     * @memberof O11yPushoverConfig
-     */
-    'ttl'?: number;
     /**
      * 
      * @type {string}

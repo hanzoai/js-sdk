@@ -38,6 +38,8 @@ import type { PlatformBuildBoard } from '../models';
 // @ts-ignore
 import type { PlatformCDApp } from '../models';
 // @ts-ignore
+import type { PlatformCapabilitiesDocument } from '../models';
+// @ts-ignore
 import type { PlatformCdResp } from '../models';
 // @ts-ignore
 import type { PlatformCreateAppReq } from '../models';
@@ -91,6 +93,10 @@ import type { PlatformRunnerBuildLog } from '../models';
 import type { PlatformRunnerBuildReq } from '../models';
 // @ts-ignore
 import type { PlatformRunnerBuildResp } from '../models';
+// @ts-ignore
+import type { PlatformServeReq } from '../models';
+// @ts-ignore
+import type { PlatformServeResp } from '../models';
 // @ts-ignore
 import type { PlatformSetEnvReq } from '../models';
 // @ts-ignore
@@ -478,6 +484,36 @@ export const PlatformApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
+         * Reports the capabilities available in this Hanzo Cloud deployment and its active placement mode.  Availability and streaming support are derived dynamically from the authoritative operation registry and mounted apps, honoring HANZO_PLACEMENT, HANZO_AIRGAPPED, and HANZO_LOCAL_ONLY. Internal ports, backend URLs, hostnames, credentials, and infrastructure topology are never exposed. Unauthenticated so clients and desktop/CLI onboarding can discover available capabilities before sign-in.
+         * @summary Reports the capabilities available in this Hanzo Cloud deployment and its active placement mode.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlatformCapabilities: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/platform/capabilities`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Answers every Application the delivery plane holds.  Scoped to the namespaces the caller\'s own validated org owns: the ROLE admits the caller and the tenant boundary is applied inside, so an admin of one org never observes another\'s.
          * @summary Answers every Application the delivery plane holds.
          * @param {*} [options] Override http request option.
@@ -660,10 +696,6 @@ export const PlatformApiAxiosParamCreator = function (configuration?: Configurat
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -1123,7 +1155,7 @@ export const PlatformApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Builds a git repository into an image and writes the declaration that names it — a values file in `hanzoai/universe` under `charts/app/values/<namespace>/<name>.yaml`, which the `fleet` ApplicationSet renders as one Application. That file IS the deployment: nothing else has to be applied.  `repo` is a GitHub repository — `owner/name` or `https://github.com/owner/name` — or another https clone URL. A GitHub repository must be one the caller may see: their own connected GitHub, or the installations their org holds for an org admin (the same set `GET /v1/provider/github/repos` lists); anything else is 404. It is built at the name GitHub gives it now, from `ref`, which defaults to its default branch. Any other URL is an org admin\'s to build.  `partOf` names the project the app belongs to, and defaults to the app\'s own name.  Every member of the org may deploy; WHERE it lands is the difference. An org admin commits to universe main and CD applies it — in one call, naming the tag its own build will push, which CD pulls once the build lands. Anyone else opens a review: the declaration is pushed to `deploy/<namespace>/<name>/<tag>`, `declaration.review` is the link that opens the pull request, and nothing deploys until it is merged. `mode` may say `branch` to make an admin\'s deploy a review too; a non-admin naming `commit` is refused, never downgraded.  A member\'s deploy is bounded by who asked: one build at a time and never the org\'s last build slot, which is kept for its admins; ten deploys an hour; five open review branches. Past a bound it answers 429. A review branch is deleted once main declares its tag, or after seven days unmerged; `notice` says so, and that the public `env` values the branch carries are cleartext in universe, where deleting the branch does not unpublish them.  A release of an image an earlier call built (`tag` given) is proven pullable before main is pointed at it — a declaration naming an image the registry cannot serve is an ImagePullBackOff with no rollback path.  Omit `tag` to build; give it to declare an image an earlier call already built, which is how a green build is released without rebuilding it. That release is an org admin\'s: a member\'s deploy always builds, and carries public `env` only — a sealed value would write the running app\'s secrets before the review is merged, so a member naming one is refused.  An org is its name: the values DIRECTORY, the destination NAMESPACE and the AppProject FENCE are all `<org>`, and the image is `<registry>/<org>/<app>`. None of them is a request field — the directory decides what CD admits the sync under and the repository decides what the cluster pulls, so a caller who could name either could reach outside its own org.  `org` is an ACT-AS, not a placement field: it defaults to the caller\'s own, and naming another requires SuperAdmin. So does naming a RESERVED org — the platform\'s own namespace family (the brands and their environments, the control and delivery planes, `admin`) — even when it is the caller\'s own, because an IAM org named `kube-system` does not own Kubernetes. Both refuse rather than downgrade, so an escape attempt is never indistinguishable from a normal request.  The app answers at `<name>.<sites host>`, and its name is claimed in the one namespace app and site names share, first come first served across every org: a name held by another org, app or site is 409. Any other host under the sites host is refused, and a custom domain is claimed and verified first.
+         * Builds a git repository into an image and writes the declaration that names it — a values file in `hanzoai/universe` under `charts/app/values/<namespace>/<name>.yaml`, which the `fleet` ApplicationSet renders as one Application. That file IS the deployment: nothing else has to be applied.  `repo` is a GitHub repository — `owner/name` or `https://github.com/owner/name` — or another https clone URL. A GitHub repository must be one the caller may see: their own connected GitHub, or the installations their org holds for an org admin (the same set `GET /v1/provider/github/repos` lists); anything else is 404. It is built at the name GitHub gives it now, from `ref`, which defaults to its default branch. This deployment\'s own git address naming an owner other than the caller\'s org (`https://<api host>/v1/git/<owner>/<name>.git`, as the builder sends a GitHub repository) is read as that GitHub repository. A private GitHub repository built for an org outside the estate is handed a token that reads that one repository, for an hour at most, minted as the caller: their own GitHub must push to it, or they administer the org whose installation reaches it. A caller GitHub mints no token for is refused before anything is built. Any other URL is an org admin\'s to build.  `partOf` names the project the app belongs to, and defaults to the app\'s own name.  Every member of the org may deploy; WHERE it lands is the difference. An org admin commits to universe main and CD applies it — in one call, naming the tag its own build will push, which CD pulls once the build lands. Anyone else opens a review: the declaration is pushed to `deploy/<namespace>/<name>/<tag>`, `declaration.review` is the link that opens the pull request, and nothing deploys until it is merged. `mode` may say `branch` to make an admin\'s deploy a review too; a non-admin naming `commit` is refused, never downgraded.  A member\'s deploy is bounded by who asked: ten deploys an hour and five open review branches. Past a bound it answers 429. A review branch is deleted once main declares its tag, or after seven days unmerged; `notice` says so, and that the public `env` values the branch carries are cleartext in universe, where deleting the branch does not unpublish them.  A release of an image an earlier call built (`tag` given) is proven pullable before main is pointed at it — a declaration naming an image the registry cannot serve is an ImagePullBackOff with no rollback path.  Omit `tag` to build; give it to declare an image an earlier call already built, which is how a green build is released without rebuilding it. That release is an org admin\'s: a member\'s deploy always builds, and carries public `env` only — a sealed value would write the running app\'s secrets before the review is merged, so a member naming one is refused.  An org is its name: the values DIRECTORY, the destination NAMESPACE and the AppProject FENCE are all `<org>`, and the image is `<registry>/<org>/<app>`. None of them is a request field — the directory decides what CD admits the sync under and the repository decides what the cluster pulls, so a caller who could name either could reach outside its own org.  `org` is an ACT-AS, not a placement field: it defaults to the caller\'s own, and naming another requires SuperAdmin. So does naming a RESERVED org — the platform\'s own namespace family (the brands and their environments, the control and delivery planes, `admin`) — even when it is the caller\'s own, because an IAM org named `kube-system` does not own Kubernetes. Both refuse rather than downgrade, so an escape attempt is never indistinguishable from a normal request.  The app answers at `<name>.<sites host>`, and its name is claimed in the one namespace app and site names share, first come first served across every org. When another org, app or site holds it, the app takes the first free one of `<name>-<org>`, `<name>-<org>-2` … `-5` instead, and `notice` says so; the same call made again lands on the same app. A `host` named in the request that is taken is 409. Any other host under the sites host is refused, and a custom domain is claimed and verified first.
          * @summary Deploy an app through cd.hanzo.ai
          * @param {DeclareReq} [declareReq] 
          * @param {*} [options] Override http request option.
@@ -1655,6 +1687,46 @@ export const PlatformApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
+         * Serves a static site or runtime application in the caller\'s tenant.  In `static` mode (or when a published org site / static `out/` directory is resolved with no dynamic entrypoint), it composes over `apps/sites` via the tenant-pinned site resolver for zero-compute edge serving.  In `sandbox` mode, it launches the workload inside the caller\'s warm tenant sandbox (`bun run` / `Bun.serve()` for TS/JS, `go run .`, `cargo run`, or `uv run`) using strictly positional argv with zero shell interpolation.  Requires a validated IAM principal; every site lookup and sandbox lease is strictly scoped to the caller\'s validated organization.
+         * @summary Serve a static site or runtime application
+         * @param {PlatformServeReq} platformServeReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postServe: async (platformServeReq: PlatformServeReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'platformServeReq' is not null or undefined
+            assertParamExists('postServe', 'platformServeReq', platformServeReq)
+            const localVarPath = `/v1/serve`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(platformServeReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Moves an app to a project.  It sets the declaration\'s `partOf` — in its cluster overlay when the overlay sets the key, else in its values file — and nothing else. Naming a project nothing names yet creates it. `org` is the values directory the app lives in; `mode` as for create.
          * @summary Moves an app to a project.
          * @param {string} app App is the declaration\&#39;s name, from the path.
@@ -1925,6 +1997,18 @@ export const PlatformApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Reports the capabilities available in this Hanzo Cloud deployment and its active placement mode.  Availability and streaming support are derived dynamically from the authoritative operation registry and mounted apps, honoring HANZO_PLACEMENT, HANZO_AIRGAPPED, and HANZO_LOCAL_ONLY. Internal ports, backend URLs, hostnames, credentials, and infrastructure topology are never exposed. Unauthenticated so clients and desktop/CLI onboarding can discover available capabilities before sign-in.
+         * @summary Reports the capabilities available in this Hanzo Cloud deployment and its active placement mode.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPlatformCapabilities(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PlatformCapabilitiesDocument>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPlatformCapabilities(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PlatformApi.getPlatformCapabilities']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Answers every Application the delivery plane holds.  Scoped to the namespaces the caller\'s own validated org owns: the ROLE admits the caller and the tenant boundary is applied inside, so an admin of one org never observes another\'s.
          * @summary Answers every Application the delivery plane holds.
          * @param {*} [options] Override http request option.
@@ -2140,7 +2224,7 @@ export const PlatformApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Builds a git repository into an image and writes the declaration that names it — a values file in `hanzoai/universe` under `charts/app/values/<namespace>/<name>.yaml`, which the `fleet` ApplicationSet renders as one Application. That file IS the deployment: nothing else has to be applied.  `repo` is a GitHub repository — `owner/name` or `https://github.com/owner/name` — or another https clone URL. A GitHub repository must be one the caller may see: their own connected GitHub, or the installations their org holds for an org admin (the same set `GET /v1/provider/github/repos` lists); anything else is 404. It is built at the name GitHub gives it now, from `ref`, which defaults to its default branch. Any other URL is an org admin\'s to build.  `partOf` names the project the app belongs to, and defaults to the app\'s own name.  Every member of the org may deploy; WHERE it lands is the difference. An org admin commits to universe main and CD applies it — in one call, naming the tag its own build will push, which CD pulls once the build lands. Anyone else opens a review: the declaration is pushed to `deploy/<namespace>/<name>/<tag>`, `declaration.review` is the link that opens the pull request, and nothing deploys until it is merged. `mode` may say `branch` to make an admin\'s deploy a review too; a non-admin naming `commit` is refused, never downgraded.  A member\'s deploy is bounded by who asked: one build at a time and never the org\'s last build slot, which is kept for its admins; ten deploys an hour; five open review branches. Past a bound it answers 429. A review branch is deleted once main declares its tag, or after seven days unmerged; `notice` says so, and that the public `env` values the branch carries are cleartext in universe, where deleting the branch does not unpublish them.  A release of an image an earlier call built (`tag` given) is proven pullable before main is pointed at it — a declaration naming an image the registry cannot serve is an ImagePullBackOff with no rollback path.  Omit `tag` to build; give it to declare an image an earlier call already built, which is how a green build is released without rebuilding it. That release is an org admin\'s: a member\'s deploy always builds, and carries public `env` only — a sealed value would write the running app\'s secrets before the review is merged, so a member naming one is refused.  An org is its name: the values DIRECTORY, the destination NAMESPACE and the AppProject FENCE are all `<org>`, and the image is `<registry>/<org>/<app>`. None of them is a request field — the directory decides what CD admits the sync under and the repository decides what the cluster pulls, so a caller who could name either could reach outside its own org.  `org` is an ACT-AS, not a placement field: it defaults to the caller\'s own, and naming another requires SuperAdmin. So does naming a RESERVED org — the platform\'s own namespace family (the brands and their environments, the control and delivery planes, `admin`) — even when it is the caller\'s own, because an IAM org named `kube-system` does not own Kubernetes. Both refuse rather than downgrade, so an escape attempt is never indistinguishable from a normal request.  The app answers at `<name>.<sites host>`, and its name is claimed in the one namespace app and site names share, first come first served across every org: a name held by another org, app or site is 409. Any other host under the sites host is refused, and a custom domain is claimed and verified first.
+         * Builds a git repository into an image and writes the declaration that names it — a values file in `hanzoai/universe` under `charts/app/values/<namespace>/<name>.yaml`, which the `fleet` ApplicationSet renders as one Application. That file IS the deployment: nothing else has to be applied.  `repo` is a GitHub repository — `owner/name` or `https://github.com/owner/name` — or another https clone URL. A GitHub repository must be one the caller may see: their own connected GitHub, or the installations their org holds for an org admin (the same set `GET /v1/provider/github/repos` lists); anything else is 404. It is built at the name GitHub gives it now, from `ref`, which defaults to its default branch. This deployment\'s own git address naming an owner other than the caller\'s org (`https://<api host>/v1/git/<owner>/<name>.git`, as the builder sends a GitHub repository) is read as that GitHub repository. A private GitHub repository built for an org outside the estate is handed a token that reads that one repository, for an hour at most, minted as the caller: their own GitHub must push to it, or they administer the org whose installation reaches it. A caller GitHub mints no token for is refused before anything is built. Any other URL is an org admin\'s to build.  `partOf` names the project the app belongs to, and defaults to the app\'s own name.  Every member of the org may deploy; WHERE it lands is the difference. An org admin commits to universe main and CD applies it — in one call, naming the tag its own build will push, which CD pulls once the build lands. Anyone else opens a review: the declaration is pushed to `deploy/<namespace>/<name>/<tag>`, `declaration.review` is the link that opens the pull request, and nothing deploys until it is merged. `mode` may say `branch` to make an admin\'s deploy a review too; a non-admin naming `commit` is refused, never downgraded.  A member\'s deploy is bounded by who asked: ten deploys an hour and five open review branches. Past a bound it answers 429. A review branch is deleted once main declares its tag, or after seven days unmerged; `notice` says so, and that the public `env` values the branch carries are cleartext in universe, where deleting the branch does not unpublish them.  A release of an image an earlier call built (`tag` given) is proven pullable before main is pointed at it — a declaration naming an image the registry cannot serve is an ImagePullBackOff with no rollback path.  Omit `tag` to build; give it to declare an image an earlier call already built, which is how a green build is released without rebuilding it. That release is an org admin\'s: a member\'s deploy always builds, and carries public `env` only — a sealed value would write the running app\'s secrets before the review is merged, so a member naming one is refused.  An org is its name: the values DIRECTORY, the destination NAMESPACE and the AppProject FENCE are all `<org>`, and the image is `<registry>/<org>/<app>`. None of them is a request field — the directory decides what CD admits the sync under and the repository decides what the cluster pulls, so a caller who could name either could reach outside its own org.  `org` is an ACT-AS, not a placement field: it defaults to the caller\'s own, and naming another requires SuperAdmin. So does naming a RESERVED org — the platform\'s own namespace family (the brands and their environments, the control and delivery planes, `admin`) — even when it is the caller\'s own, because an IAM org named `kube-system` does not own Kubernetes. Both refuse rather than downgrade, so an escape attempt is never indistinguishable from a normal request.  The app answers at `<name>.<sites host>`, and its name is claimed in the one namespace app and site names share, first come first served across every org. When another org, app or site holds it, the app takes the first free one of `<name>-<org>`, `<name>-<org>-2` … `-5` instead, and `notice` says so; the same call made again lands on the same app. A `host` named in the request that is taken is 409. Any other host under the sites host is refused, and a custom domain is claimed and verified first.
          * @summary Deploy an app through cd.hanzo.ai
          * @param {DeclareReq} [declareReq] 
          * @param {*} [options] Override http request option.
@@ -2311,6 +2395,19 @@ export const PlatformApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Serves a static site or runtime application in the caller\'s tenant.  In `static` mode (or when a published org site / static `out/` directory is resolved with no dynamic entrypoint), it composes over `apps/sites` via the tenant-pinned site resolver for zero-compute edge serving.  In `sandbox` mode, it launches the workload inside the caller\'s warm tenant sandbox (`bun run` / `Bun.serve()` for TS/JS, `go run .`, `cargo run`, or `uv run`) using strictly positional argv with zero shell interpolation.  Requires a validated IAM principal; every site lookup and sandbox lease is strictly scoped to the caller\'s validated organization.
+         * @summary Serve a static site or runtime application
+         * @param {PlatformServeReq} platformServeReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postServe(platformServeReq: PlatformServeReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PlatformServeResp>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postServe(platformServeReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PlatformApi.postServe']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Moves an app to a project.  It sets the declaration\'s `partOf` — in its cluster overlay when the overlay sets the key, else in its values file — and nothing else. Naming a project nothing names yet creates it. `org` is the values directory the app lives in; `mode` as for create.
          * @summary Moves an app to a project.
          * @param {string} app App is the declaration\&#39;s name, from the path.
@@ -2451,6 +2548,15 @@ export const PlatformApiFactory = function (configuration?: Configuration, baseP
          */
         getPlatformBuilds(options?: RawAxiosRequestConfig): AxiosPromise<PlatformBuildBoard> {
             return localVarFp.getPlatformBuilds(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reports the capabilities available in this Hanzo Cloud deployment and its active placement mode.  Availability and streaming support are derived dynamically from the authoritative operation registry and mounted apps, honoring HANZO_PLACEMENT, HANZO_AIRGAPPED, and HANZO_LOCAL_ONLY. Internal ports, backend URLs, hostnames, credentials, and infrastructure topology are never exposed. Unauthenticated so clients and desktop/CLI onboarding can discover available capabilities before sign-in.
+         * @summary Reports the capabilities available in this Hanzo Cloud deployment and its active placement mode.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlatformCapabilities(options?: RawAxiosRequestConfig): AxiosPromise<PlatformCapabilitiesDocument> {
+            return localVarFp.getPlatformCapabilities(options).then((request) => request(axios, basePath));
         },
         /**
          * Answers every Application the delivery plane holds.  Scoped to the namespaces the caller\'s own validated org owns: the ROLE admits the caller and the tenant boundary is applied inside, so an admin of one org never observes another\'s.
@@ -2608,7 +2714,7 @@ export const PlatformApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.postBuild(requestParameters.platformRunnerBuildReq, options).then((request) => request(axios, basePath));
         },
         /**
-         * Builds a git repository into an image and writes the declaration that names it — a values file in `hanzoai/universe` under `charts/app/values/<namespace>/<name>.yaml`, which the `fleet` ApplicationSet renders as one Application. That file IS the deployment: nothing else has to be applied.  `repo` is a GitHub repository — `owner/name` or `https://github.com/owner/name` — or another https clone URL. A GitHub repository must be one the caller may see: their own connected GitHub, or the installations their org holds for an org admin (the same set `GET /v1/provider/github/repos` lists); anything else is 404. It is built at the name GitHub gives it now, from `ref`, which defaults to its default branch. Any other URL is an org admin\'s to build.  `partOf` names the project the app belongs to, and defaults to the app\'s own name.  Every member of the org may deploy; WHERE it lands is the difference. An org admin commits to universe main and CD applies it — in one call, naming the tag its own build will push, which CD pulls once the build lands. Anyone else opens a review: the declaration is pushed to `deploy/<namespace>/<name>/<tag>`, `declaration.review` is the link that opens the pull request, and nothing deploys until it is merged. `mode` may say `branch` to make an admin\'s deploy a review too; a non-admin naming `commit` is refused, never downgraded.  A member\'s deploy is bounded by who asked: one build at a time and never the org\'s last build slot, which is kept for its admins; ten deploys an hour; five open review branches. Past a bound it answers 429. A review branch is deleted once main declares its tag, or after seven days unmerged; `notice` says so, and that the public `env` values the branch carries are cleartext in universe, where deleting the branch does not unpublish them.  A release of an image an earlier call built (`tag` given) is proven pullable before main is pointed at it — a declaration naming an image the registry cannot serve is an ImagePullBackOff with no rollback path.  Omit `tag` to build; give it to declare an image an earlier call already built, which is how a green build is released without rebuilding it. That release is an org admin\'s: a member\'s deploy always builds, and carries public `env` only — a sealed value would write the running app\'s secrets before the review is merged, so a member naming one is refused.  An org is its name: the values DIRECTORY, the destination NAMESPACE and the AppProject FENCE are all `<org>`, and the image is `<registry>/<org>/<app>`. None of them is a request field — the directory decides what CD admits the sync under and the repository decides what the cluster pulls, so a caller who could name either could reach outside its own org.  `org` is an ACT-AS, not a placement field: it defaults to the caller\'s own, and naming another requires SuperAdmin. So does naming a RESERVED org — the platform\'s own namespace family (the brands and their environments, the control and delivery planes, `admin`) — even when it is the caller\'s own, because an IAM org named `kube-system` does not own Kubernetes. Both refuse rather than downgrade, so an escape attempt is never indistinguishable from a normal request.  The app answers at `<name>.<sites host>`, and its name is claimed in the one namespace app and site names share, first come first served across every org: a name held by another org, app or site is 409. Any other host under the sites host is refused, and a custom domain is claimed and verified first.
+         * Builds a git repository into an image and writes the declaration that names it — a values file in `hanzoai/universe` under `charts/app/values/<namespace>/<name>.yaml`, which the `fleet` ApplicationSet renders as one Application. That file IS the deployment: nothing else has to be applied.  `repo` is a GitHub repository — `owner/name` or `https://github.com/owner/name` — or another https clone URL. A GitHub repository must be one the caller may see: their own connected GitHub, or the installations their org holds for an org admin (the same set `GET /v1/provider/github/repos` lists); anything else is 404. It is built at the name GitHub gives it now, from `ref`, which defaults to its default branch. This deployment\'s own git address naming an owner other than the caller\'s org (`https://<api host>/v1/git/<owner>/<name>.git`, as the builder sends a GitHub repository) is read as that GitHub repository. A private GitHub repository built for an org outside the estate is handed a token that reads that one repository, for an hour at most, minted as the caller: their own GitHub must push to it, or they administer the org whose installation reaches it. A caller GitHub mints no token for is refused before anything is built. Any other URL is an org admin\'s to build.  `partOf` names the project the app belongs to, and defaults to the app\'s own name.  Every member of the org may deploy; WHERE it lands is the difference. An org admin commits to universe main and CD applies it — in one call, naming the tag its own build will push, which CD pulls once the build lands. Anyone else opens a review: the declaration is pushed to `deploy/<namespace>/<name>/<tag>`, `declaration.review` is the link that opens the pull request, and nothing deploys until it is merged. `mode` may say `branch` to make an admin\'s deploy a review too; a non-admin naming `commit` is refused, never downgraded.  A member\'s deploy is bounded by who asked: ten deploys an hour and five open review branches. Past a bound it answers 429. A review branch is deleted once main declares its tag, or after seven days unmerged; `notice` says so, and that the public `env` values the branch carries are cleartext in universe, where deleting the branch does not unpublish them.  A release of an image an earlier call built (`tag` given) is proven pullable before main is pointed at it — a declaration naming an image the registry cannot serve is an ImagePullBackOff with no rollback path.  Omit `tag` to build; give it to declare an image an earlier call already built, which is how a green build is released without rebuilding it. That release is an org admin\'s: a member\'s deploy always builds, and carries public `env` only — a sealed value would write the running app\'s secrets before the review is merged, so a member naming one is refused.  An org is its name: the values DIRECTORY, the destination NAMESPACE and the AppProject FENCE are all `<org>`, and the image is `<registry>/<org>/<app>`. None of them is a request field — the directory decides what CD admits the sync under and the repository decides what the cluster pulls, so a caller who could name either could reach outside its own org.  `org` is an ACT-AS, not a placement field: it defaults to the caller\'s own, and naming another requires SuperAdmin. So does naming a RESERVED org — the platform\'s own namespace family (the brands and their environments, the control and delivery planes, `admin`) — even when it is the caller\'s own, because an IAM org named `kube-system` does not own Kubernetes. Both refuse rather than downgrade, so an escape attempt is never indistinguishable from a normal request.  The app answers at `<name>.<sites host>`, and its name is claimed in the one namespace app and site names share, first come first served across every org. When another org, app or site holds it, the app takes the first free one of `<name>-<org>`, `<name>-<org>-2` … `-5` instead, and `notice` says so; the same call made again lands on the same app. A `host` named in the request that is taken is 409. Any other host under the sites host is refused, and a custom domain is claimed and verified first.
          * @summary Deploy an app through cd.hanzo.ai
          * @param {PlatformApiPostPlatformAppsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -2726,6 +2832,16 @@ export const PlatformApiFactory = function (configuration?: Configuration, baseP
          */
         postPlatformRun(requestParameters: PlatformApiPostPlatformRunRequest, options?: RawAxiosRequestConfig): AxiosPromise<PlatformRunView> {
             return localVarFp.postPlatformRun(requestParameters.platformRunReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Serves a static site or runtime application in the caller\'s tenant.  In `static` mode (or when a published org site / static `out/` directory is resolved with no dynamic entrypoint), it composes over `apps/sites` via the tenant-pinned site resolver for zero-compute edge serving.  In `sandbox` mode, it launches the workload inside the caller\'s warm tenant sandbox (`bun run` / `Bun.serve()` for TS/JS, `go run .`, `cargo run`, or `uv run`) using strictly positional argv with zero shell interpolation.  Requires a validated IAM principal; every site lookup and sandbox lease is strictly scoped to the caller\'s validated organization.
+         * @summary Serve a static site or runtime application
+         * @param {PlatformApiPostServeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postServe(requestParameters: PlatformApiPostServeRequest, options?: RawAxiosRequestConfig): AxiosPromise<PlatformServeResp> {
+            return localVarFp.postServe(requestParameters.platformServeReq, options).then((request) => request(axios, basePath));
         },
         /**
          * Moves an app to a project.  It sets the declaration\'s `partOf` — in its cluster overlay when the overlay sets the key, else in its values file — and nothing else. Naming a project nothing names yet creates it. `org` is the values directory the app lives in; `mode` as for create.
@@ -3440,6 +3556,20 @@ export interface PlatformApiPostPlatformRunRequest {
 }
 
 /**
+ * Request parameters for postServe operation in PlatformApi.
+ * @export
+ * @interface PlatformApiPostServeRequest
+ */
+export interface PlatformApiPostServeRequest {
+    /**
+     * 
+     * @type {PlatformServeReq}
+     * @memberof PlatformApiPostServe
+     */
+    readonly platformServeReq: PlatformServeReq
+}
+
+/**
  * Request parameters for putPlatformAppsByAppProject operation in PlatformApi.
  * @export
  * @interface PlatformApiPutPlatformAppsByAppProjectRequest
@@ -3621,6 +3751,17 @@ export class PlatformApi extends BaseAPI {
      */
     public getPlatformBuilds(options?: RawAxiosRequestConfig) {
         return PlatformApiFp(this.configuration).getPlatformBuilds(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reports the capabilities available in this Hanzo Cloud deployment and its active placement mode.  Availability and streaming support are derived dynamically from the authoritative operation registry and mounted apps, honoring HANZO_PLACEMENT, HANZO_AIRGAPPED, and HANZO_LOCAL_ONLY. Internal ports, backend URLs, hostnames, credentials, and infrastructure topology are never exposed. Unauthenticated so clients and desktop/CLI onboarding can discover available capabilities before sign-in.
+     * @summary Reports the capabilities available in this Hanzo Cloud deployment and its active placement mode.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PlatformApi
+     */
+    public getPlatformCapabilities(options?: RawAxiosRequestConfig) {
+        return PlatformApiFp(this.configuration).getPlatformCapabilities(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -3811,7 +3952,7 @@ export class PlatformApi extends BaseAPI {
     }
 
     /**
-     * Builds a git repository into an image and writes the declaration that names it — a values file in `hanzoai/universe` under `charts/app/values/<namespace>/<name>.yaml`, which the `fleet` ApplicationSet renders as one Application. That file IS the deployment: nothing else has to be applied.  `repo` is a GitHub repository — `owner/name` or `https://github.com/owner/name` — or another https clone URL. A GitHub repository must be one the caller may see: their own connected GitHub, or the installations their org holds for an org admin (the same set `GET /v1/provider/github/repos` lists); anything else is 404. It is built at the name GitHub gives it now, from `ref`, which defaults to its default branch. Any other URL is an org admin\'s to build.  `partOf` names the project the app belongs to, and defaults to the app\'s own name.  Every member of the org may deploy; WHERE it lands is the difference. An org admin commits to universe main and CD applies it — in one call, naming the tag its own build will push, which CD pulls once the build lands. Anyone else opens a review: the declaration is pushed to `deploy/<namespace>/<name>/<tag>`, `declaration.review` is the link that opens the pull request, and nothing deploys until it is merged. `mode` may say `branch` to make an admin\'s deploy a review too; a non-admin naming `commit` is refused, never downgraded.  A member\'s deploy is bounded by who asked: one build at a time and never the org\'s last build slot, which is kept for its admins; ten deploys an hour; five open review branches. Past a bound it answers 429. A review branch is deleted once main declares its tag, or after seven days unmerged; `notice` says so, and that the public `env` values the branch carries are cleartext in universe, where deleting the branch does not unpublish them.  A release of an image an earlier call built (`tag` given) is proven pullable before main is pointed at it — a declaration naming an image the registry cannot serve is an ImagePullBackOff with no rollback path.  Omit `tag` to build; give it to declare an image an earlier call already built, which is how a green build is released without rebuilding it. That release is an org admin\'s: a member\'s deploy always builds, and carries public `env` only — a sealed value would write the running app\'s secrets before the review is merged, so a member naming one is refused.  An org is its name: the values DIRECTORY, the destination NAMESPACE and the AppProject FENCE are all `<org>`, and the image is `<registry>/<org>/<app>`. None of them is a request field — the directory decides what CD admits the sync under and the repository decides what the cluster pulls, so a caller who could name either could reach outside its own org.  `org` is an ACT-AS, not a placement field: it defaults to the caller\'s own, and naming another requires SuperAdmin. So does naming a RESERVED org — the platform\'s own namespace family (the brands and their environments, the control and delivery planes, `admin`) — even when it is the caller\'s own, because an IAM org named `kube-system` does not own Kubernetes. Both refuse rather than downgrade, so an escape attempt is never indistinguishable from a normal request.  The app answers at `<name>.<sites host>`, and its name is claimed in the one namespace app and site names share, first come first served across every org: a name held by another org, app or site is 409. Any other host under the sites host is refused, and a custom domain is claimed and verified first.
+     * Builds a git repository into an image and writes the declaration that names it — a values file in `hanzoai/universe` under `charts/app/values/<namespace>/<name>.yaml`, which the `fleet` ApplicationSet renders as one Application. That file IS the deployment: nothing else has to be applied.  `repo` is a GitHub repository — `owner/name` or `https://github.com/owner/name` — or another https clone URL. A GitHub repository must be one the caller may see: their own connected GitHub, or the installations their org holds for an org admin (the same set `GET /v1/provider/github/repos` lists); anything else is 404. It is built at the name GitHub gives it now, from `ref`, which defaults to its default branch. This deployment\'s own git address naming an owner other than the caller\'s org (`https://<api host>/v1/git/<owner>/<name>.git`, as the builder sends a GitHub repository) is read as that GitHub repository. A private GitHub repository built for an org outside the estate is handed a token that reads that one repository, for an hour at most, minted as the caller: their own GitHub must push to it, or they administer the org whose installation reaches it. A caller GitHub mints no token for is refused before anything is built. Any other URL is an org admin\'s to build.  `partOf` names the project the app belongs to, and defaults to the app\'s own name.  Every member of the org may deploy; WHERE it lands is the difference. An org admin commits to universe main and CD applies it — in one call, naming the tag its own build will push, which CD pulls once the build lands. Anyone else opens a review: the declaration is pushed to `deploy/<namespace>/<name>/<tag>`, `declaration.review` is the link that opens the pull request, and nothing deploys until it is merged. `mode` may say `branch` to make an admin\'s deploy a review too; a non-admin naming `commit` is refused, never downgraded.  A member\'s deploy is bounded by who asked: ten deploys an hour and five open review branches. Past a bound it answers 429. A review branch is deleted once main declares its tag, or after seven days unmerged; `notice` says so, and that the public `env` values the branch carries are cleartext in universe, where deleting the branch does not unpublish them.  A release of an image an earlier call built (`tag` given) is proven pullable before main is pointed at it — a declaration naming an image the registry cannot serve is an ImagePullBackOff with no rollback path.  Omit `tag` to build; give it to declare an image an earlier call already built, which is how a green build is released without rebuilding it. That release is an org admin\'s: a member\'s deploy always builds, and carries public `env` only — a sealed value would write the running app\'s secrets before the review is merged, so a member naming one is refused.  An org is its name: the values DIRECTORY, the destination NAMESPACE and the AppProject FENCE are all `<org>`, and the image is `<registry>/<org>/<app>`. None of them is a request field — the directory decides what CD admits the sync under and the repository decides what the cluster pulls, so a caller who could name either could reach outside its own org.  `org` is an ACT-AS, not a placement field: it defaults to the caller\'s own, and naming another requires SuperAdmin. So does naming a RESERVED org — the platform\'s own namespace family (the brands and their environments, the control and delivery planes, `admin`) — even when it is the caller\'s own, because an IAM org named `kube-system` does not own Kubernetes. Both refuse rather than downgrade, so an escape attempt is never indistinguishable from a normal request.  The app answers at `<name>.<sites host>`, and its name is claimed in the one namespace app and site names share, first come first served across every org. When another org, app or site holds it, the app takes the first free one of `<name>-<org>`, `<name>-<org>-2` … `-5` instead, and `notice` says so; the same call made again lands on the same app. A `host` named in the request that is taken is 409. Any other host under the sites host is refused, and a custom domain is claimed and verified first.
      * @summary Deploy an app through cd.hanzo.ai
      * @param {PlatformApiPostPlatformAppsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -3952,6 +4093,18 @@ export class PlatformApi extends BaseAPI {
      */
     public postPlatformRun(requestParameters: PlatformApiPostPlatformRunRequest, options?: RawAxiosRequestConfig) {
         return PlatformApiFp(this.configuration).postPlatformRun(requestParameters.platformRunReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Serves a static site or runtime application in the caller\'s tenant.  In `static` mode (or when a published org site / static `out/` directory is resolved with no dynamic entrypoint), it composes over `apps/sites` via the tenant-pinned site resolver for zero-compute edge serving.  In `sandbox` mode, it launches the workload inside the caller\'s warm tenant sandbox (`bun run` / `Bun.serve()` for TS/JS, `go run .`, `cargo run`, or `uv run`) using strictly positional argv with zero shell interpolation.  Requires a validated IAM principal; every site lookup and sandbox lease is strictly scoped to the caller\'s validated organization.
+     * @summary Serve a static site or runtime application
+     * @param {PlatformApiPostServeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PlatformApi
+     */
+    public postServe(requestParameters: PlatformApiPostServeRequest, options?: RawAxiosRequestConfig) {
+        return PlatformApiFp(this.configuration).postServe(requestParameters.platformServeReq, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

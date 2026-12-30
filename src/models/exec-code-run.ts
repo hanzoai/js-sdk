@@ -42,7 +42,7 @@ export interface ExecCodeRun {
      */
     'files'?: Array<ExecCodeFile>;
     /**
-     * Lang selects the toolchain, and with it the filename the code is written to and the line that runs it: py, js, ts, bash, r, php, go, rs, c, cpp, java, d, f90. Anything else is refused rather than guessed at — a run in the wrong language fails somewhere deep in a compiler, which reads as an outage.
+     * Lang selects the toolchain, and with it the filename the code is written to and the line that runs it: py, js, jsx, ts, tsx, bash, r, php, go, rs, c, cpp, java, d, f90. JavaScript and TypeScript (js, jsx, ts, tsx) execute on Bun. Anything else is refused rather than guessed at — a run in the wrong language fails somewhere deep in a compiler, which reads as an outage.
      * @type {string}
      * @memberof ExecCodeRun
      */

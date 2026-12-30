@@ -28,6 +28,18 @@ export interface ForgeJobRepository {
      * @type {string}
      * @memberof ForgeJobRepository
      */
+    'clone_url'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ForgeJobRepository
+     */
+    'html_url'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ForgeJobRepository
+     */
     'name'?: string;
     /**
      * 

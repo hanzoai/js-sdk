@@ -22,6 +22,8 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
+import type { AutoAckInboxCardIn } from '../models';
+// @ts-ignore
 import type { AutoAutomation } from '../models';
 // @ts-ignore
 import type { AutoAutomationIn } from '../models';
@@ -34,11 +36,41 @@ import type { AutoAutomationRun } from '../models';
 // @ts-ignore
 import type { AutoAutomationRunPage } from '../models';
 // @ts-ignore
+import type { AutoAutopilotCompileOut } from '../models';
+// @ts-ignore
+import type { AutoAutopilotRule } from '../models';
+// @ts-ignore
+import type { AutoAutopilotRuleIn } from '../models';
+// @ts-ignore
+import type { AutoAutopilotRuleList } from '../models';
+// @ts-ignore
+import type { AutoAutopilotRulePatchIn } from '../models';
+// @ts-ignore
 import type { AutoCatalog } from '../models';
+// @ts-ignore
+import type { AutoConsumeInboxApprovalIn } from '../models';
+// @ts-ignore
+import type { AutoConsumeUnifiedApprovalIn } from '../models';
 // @ts-ignore
 import type { AutoCreateFlowReq } from '../models';
 // @ts-ignore
+import type { AutoCreateInboxCardIn } from '../models';
+// @ts-ignore
+import type { AutoCreateInboxRequestIn } from '../models';
+// @ts-ignore
+import type { AutoCreateInboxRequestOut } from '../models';
+// @ts-ignore
+import type { AutoCreateUnifiedApprovalIn } from '../models';
+// @ts-ignore
 import type { AutoCreateVersionIn } from '../models';
+// @ts-ignore
+import type { AutoDecideInboxCardIn } from '../models';
+// @ts-ignore
+import type { AutoDecideUnifiedApprovalIn } from '../models';
+// @ts-ignore
+import type { AutoDecisionOutcome } from '../models';
+// @ts-ignore
+import type { AutoEmitInboxItemIn } from '../models';
 // @ts-ignore
 import type { AutoFlow } from '../models';
 // @ts-ignore
@@ -48,15 +80,27 @@ import type { AutoFlowRun } from '../models';
 // @ts-ignore
 import type { AutoFlowVersion } from '../models';
 // @ts-ignore
+import type { AutoHomeSummary } from '../models';
+// @ts-ignore
+import type { AutoInboxApprovalConsumeReceipt } from '../models';
+// @ts-ignore
+import type { AutoInboxCard } from '../models';
+// @ts-ignore
+import type { AutoInboxList } from '../models';
+// @ts-ignore
 import type { AutoJob } from '../models';
 // @ts-ignore
 import type { AutoJobPage } from '../models';
 // @ts-ignore
 import type { AutoPatchFlowIn } from '../models';
 // @ts-ignore
+import type { AutoPatchInboxItemIn } from '../models';
+// @ts-ignore
 import type { AutoPopulatedFlow } from '../models';
 // @ts-ignore
 import type { AutoReviewIn } from '../models';
+// @ts-ignore
+import type { AutoReviseUnifiedApprovalIn } from '../models';
 // @ts-ignore
 import type { AutoRunIn } from '../models';
 // @ts-ignore
@@ -66,7 +110,25 @@ import type { AutoRunResp } from '../models';
 // @ts-ignore
 import type { AutoRunStarted } from '../models';
 // @ts-ignore
+import type { AutoSnoozeInboxItemIn } from '../models';
+// @ts-ignore
 import type { AutoStarterPage } from '../models';
+// @ts-ignore
+import type { AutoTaskContinuationView } from '../models';
+// @ts-ignore
+import type { AutoUnifiedApproval } from '../models';
+// @ts-ignore
+import type { AutoUnifiedApprovalConsumeReceipt } from '../models';
+// @ts-ignore
+import type { AutoUnifiedApprovalList } from '../models';
+// @ts-ignore
+import type { AutoUnifiedInboxCounts } from '../models';
+// @ts-ignore
+import type { AutoUnifiedInboxItem } from '../models';
+// @ts-ignore
+import type { AutoUnifiedInboxItemList } from '../models';
+// @ts-ignore
+import type { AutoUnifiedInboxOverview } from '../models';
 // @ts-ignore
 import type { AutoVersionPage } from '../models';
 // @ts-ignore
@@ -130,6 +192,82 @@ export const AutoApiAxiosParamCreator = function (configuration?: Configuration)
             // verify required parameter 'id' is not null or undefined
             assertParamExists('deleteAutoFlowsById', 'id', id)
             const localVarPath = `/v1/auto/flows/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Deletes one IFTTT rule, disarming its event subscription and any durable /v1/tasks schedule.
+         * @summary Deletes one IFTTT rule, disarming its event subscription and any durable /v1/tasks schedule.
+         * @param {string} id ID is the rule (flow) ID from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteAutoRulesById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteAutoRulesById', 'id', id)
+            const localVarPath = `/v1/auto/rules/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Deletes one IFTTT rule, disarming its event subscription and any durable /v1/tasks schedule.
+         * @summary Deletes one IFTTT rule, disarming its event subscription and any durable /v1/tasks schedule.
+         * @param {string} id ID is the rule (flow) ID from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteAutopilotRulesById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteAutopilotRulesById', 'id', id)
+            const localVarPath = `/v1/autopilot/rules/{id}`
                 .replace(`{${"id"}}`, encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -399,6 +537,44 @@ export const AutoApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
+         * Compiles an existing flow into its canonical /v1/flows (hanzo.flow/v1) DAG graph and resolved provider step list.
+         * @summary Compiles an existing flow into its canonical /v1/flows (hanzo.flow/v1) DAG graph and resolved provider step list.
+         * @param {string} id ID is the flow to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutoFlowsByIdCompile: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getAutoFlowsByIdCompile', 'id', id)
+            const localVarPath = `/v1/auto/flows/{id}/compile`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Returns one flow\'s versions, newest first. The optional `limit` query bounds the page.
          * @summary Returns one flow\'s versions, newest first.
          * @param {string} id ID is the flow whose versions to list, from the path.
@@ -429,6 +605,210 @@ export const AutoApiAxiosParamCreator = function (configuration?: Configuration)
             if (limit !== undefined) {
                 localVarQueryParameter['limit'] = limit;
             }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the continuously synthesized Home Pulse summary: real Needs You / Working / Completed counters, prioritized Inbox attention cards, and Activity / Briefing / Schedule summaries scoped to the authenticated principal\'s authorized organizations and workspace.
+         * @summary Returns the continuously synthesized Home Pulse summary: real Needs You / Working / Completed counters, prioritized Inbox attention cards, and Activity / Briefing / Schedule summaries scoped to the authenticated principal\'s authorized organizations and workspace.
+         * @param {string} [org] Org optionally narrows the summary to one organization in the caller\&#39;s authorized org set.
+         * @param {string} [workspace] Workspace optionally narrows Inbox cards and task continuations to one workspace/project.
+         * @param {number} [limit] Limit caps the number of prioritized Inbox cards returned (default 50, max 200).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutoHome: async (org?: string, workspace?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/auto/home`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (workspace !== undefined) {
+                localVarQueryParameter['workspace'] = workspace;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists prioritized Inbox attention cards (decision, todo, read) scoped to the authenticated principal\'s authorized organizations.
+         * @summary Lists prioritized Inbox attention cards (decision, todo, read) scoped to the authenticated principal\'s authorized organizations.
+         * @param {string} [org] Org optionally narrows cards to one organization in the caller\&#39;s authorized org set.
+         * @param {string} [type] Type filters by card kind: decision, todo, or read.
+         * @param {string} [status] Status filters by attention state: needs_you, held, or answered.
+         * @param {string} [workspace] Workspace filters by workspace or project scope.
+         * @param {string} [agent] Agent filters by originating agent name.
+         * @param {string} [sessionId] SessionID filters by originating agent session id.
+         * @param {string} [taskId] TaskID filters by task id.
+         * @param {string} [workflowRunId] WorkflowRunID filters by durable workflow run id.
+         * @param {number} [limit] Limit caps the number of cards returned (default 100, max 500).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutoInbox: async (org?: string, type?: string, status?: string, workspace?: string, agent?: string, sessionId?: string, taskId?: string, workflowRunId?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/auto/inbox`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (type !== undefined) {
+                localVarQueryParameter['type'] = type;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (workspace !== undefined) {
+                localVarQueryParameter['workspace'] = workspace;
+            }
+
+            if (agent !== undefined) {
+                localVarQueryParameter['agent'] = agent;
+            }
+
+            if (sessionId !== undefined) {
+                localVarQueryParameter['sessionId'] = sessionId;
+            }
+
+            if (taskId !== undefined) {
+                localVarQueryParameter['taskId'] = taskId;
+            }
+
+            if (workflowRunId !== undefined) {
+                localVarQueryParameter['workflowRunId'] = workflowRunId;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reads one Inbox card by ID within the caller\'s acting organization.
+         * @summary Reads one Inbox card by ID within the caller\'s acting organization.
+         * @param {string} id ID is the card identifier from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutoInboxById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getAutoInboxById', 'id', id)
+            const localVarPath = `/v1/auto/inbox/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reads the durable pause/resume continuation state for a task within the caller\'s acting organization.
+         * @summary Reads the durable pause/resume continuation state for a task within the caller\'s acting organization.
+         * @param {string} taskId TaskID is the task identifier from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutoInboxTasksByTaskid: async (taskId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'taskId' is not null or undefined
+            assertParamExists('getAutoInboxTasksByTaskid', 'taskId', taskId)
+            const localVarPath = `/v1/auto/inbox/tasks/{taskId}`
+                .replace(`{${"taskId"}}`, encodeURIComponent(String(taskId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -536,6 +916,83 @@ export const AutoApiAxiosParamCreator = function (configuration?: Configuration)
          */
         getAutoProvider: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/auto/provider`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the caller\'s IFTTT autopilot rules, newest first.
+         * @summary Returns the caller\'s IFTTT autopilot rules, newest first.
+         * @param {number} [limit] Limit bounds the page (default 200, maximum 1000).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutoRules: async (limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/auto/rules`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one IFTTT autopilot rule and its compiled /v1/flows graph.
+         * @summary Returns one IFTTT autopilot rule and its compiled /v1/flows graph.
+         * @param {string} id ID is the rule (flow) ID from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutoRulesById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getAutoRulesById', 'id', id)
+            const localVarPath = `/v1/auto/rules/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -679,6 +1136,345 @@ export const AutoApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
+         * Returns the caller\'s IFTTT autopilot rules, newest first.
+         * @summary Returns the caller\'s IFTTT autopilot rules, newest first.
+         * @param {number} [limit] Limit bounds the page (default 200, maximum 1000).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutopilotRules: async (limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/autopilot/rules`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one IFTTT autopilot rule and its compiled /v1/flows graph.
+         * @summary Returns one IFTTT autopilot rule and its compiled /v1/flows graph.
+         * @param {string} id ID is the rule (flow) ID from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutopilotRulesById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getAutopilotRulesById', 'id', id)
+            const localVarPath = `/v1/autopilot/rules/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists org approval requests backed by automations_approvals.
+         * @summary Lists org approval requests backed by automations_approvals.
+         * @param {string} [status] 
+         * @param {string} [kind] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getInboxApprovals: async (status?: string, kind?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/inbox/approvals`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (kind !== undefined) {
+                localVarQueryParameter['kind'] = kind;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Retrieves one authoritative approval request by ID.
+         * @summary Retrieves one authoritative approval request by ID.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getInboxApprovalsById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getInboxApprovalsById', 'id', id)
+            const localVarPath = `/v1/inbox/approvals/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns live unread, pending authoritative approval, and urgent counts.
+         * @summary Returns live unread, pending authoritative approval, and urgent counts.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getInboxCounts: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/inbox/counts`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns filtered, paginated Unified Inbox items for the caller\'s org.
+         * @summary Returns filtered, paginated Unified Inbox items for the caller\'s org.
+         * @param {string} [source] 
+         * @param {string} [state] 
+         * @param {string} [priority] 
+         * @param {string} [unread] 
+         * @param {string} [q] 
+         * @param {number} [limit] 
+         * @param {number} [offset] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getInboxItems: async (source?: string, state?: string, priority?: string, unread?: string, q?: string, limit?: number, offset?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/inbox/items`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (source !== undefined) {
+                localVarQueryParameter['source'] = source;
+            }
+
+            if (state !== undefined) {
+                localVarQueryParameter['state'] = state;
+            }
+
+            if (priority !== undefined) {
+                localVarQueryParameter['priority'] = priority;
+            }
+
+            if (unread !== undefined) {
+                localVarQueryParameter['unread'] = unread;
+            }
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns a single Unified Inbox item by ID.
+         * @summary Returns a single Unified Inbox item by ID.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getInboxItemsById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getInboxItemsById', 'id', id)
+            const localVarPath = `/v1/inbox/items/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns a single-call Hanzo Inbox overview with counts, items, and approvals.
+         * @summary Returns a single-call Hanzo Inbox overview with counts, items, and approvals.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getInboxOverview: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/inbox/overview`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Changes an automation, for the person it runs as: any field it was created with, and `enabled`, which arms or disarms its schedule. A field the request omits is left alone; `project` or `model` sent as null (or \"\") clears it. Any change but `enabled` makes the caller the person it runs as from then on. A draft is finished by saving its `instructions`: it becomes an automation in place, on unless `enabled` says otherwise.
          * @summary Changes an automation, for the person it runs as: any field it was created with, and `enabled`, which arms or disarms its schedule.
          * @param {string} id ID is the automation, from the path.
@@ -760,6 +1556,138 @@ export const AutoApiAxiosParamCreator = function (configuration?: Configuration)
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(autoPatchFlowIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Updates mutable fields on an existing IFTTT autopilot rule, compiles a new FlowVersion, and atomically re-arms or disarms its event subscription or durable /v1/tasks schedule (zero polling loops).
+         * @summary Updates mutable fields on an existing IFTTT autopilot rule, compiles a new FlowVersion, and atomically re-arms or disarms its event subscription or durable /v1/tasks schedule (zero polling loops).
+         * @param {string} id ID is the rule (flow) ID from the path.
+         * @param {AutoAutopilotRulePatchIn} autoAutopilotRulePatchIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchAutoRulesById: async (id: string, autoAutopilotRulePatchIn: AutoAutopilotRulePatchIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('patchAutoRulesById', 'id', id)
+            // verify required parameter 'autoAutopilotRulePatchIn' is not null or undefined
+            assertParamExists('patchAutoRulesById', 'autoAutopilotRulePatchIn', autoAutopilotRulePatchIn)
+            const localVarPath = `/v1/auto/rules/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoAutopilotRulePatchIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Updates mutable fields on an existing IFTTT autopilot rule, compiles a new FlowVersion, and atomically re-arms or disarms its event subscription or durable /v1/tasks schedule (zero polling loops).
+         * @summary Updates mutable fields on an existing IFTTT autopilot rule, compiles a new FlowVersion, and atomically re-arms or disarms its event subscription or durable /v1/tasks schedule (zero polling loops).
+         * @param {string} id ID is the rule (flow) ID from the path.
+         * @param {AutoAutopilotRulePatchIn} autoAutopilotRulePatchIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchAutopilotRulesById: async (id: string, autoAutopilotRulePatchIn: AutoAutopilotRulePatchIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('patchAutopilotRulesById', 'id', id)
+            // verify required parameter 'autoAutopilotRulePatchIn' is not null or undefined
+            assertParamExists('patchAutopilotRulesById', 'autoAutopilotRulePatchIn', autoAutopilotRulePatchIn)
+            const localVarPath = `/v1/autopilot/rules/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoAutopilotRulePatchIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Updates mutable fields on a Unified Inbox item.
+         * @summary Updates mutable fields on a Unified Inbox item.
+         * @param {string} id 
+         * @param {AutoPatchInboxItemIn} autoPatchInboxItemIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchInboxItemsById: async (id: string, autoPatchInboxItemIn: AutoPatchInboxItemIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('patchInboxItemsById', 'id', id)
+            // verify required parameter 'autoPatchInboxItemIn' is not null or undefined
+            assertParamExists('patchInboxItemsById', 'autoPatchInboxItemIn', autoPatchInboxItemIn)
+            const localVarPath = `/v1/inbox/items/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoPatchInboxItemIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -893,6 +1821,46 @@ export const AutoApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
+         * Validates and compiles an IFTTT rule into a canonical /v1/flows (hanzo.flow/v1) DAG and durable /v1/tasks trigger tree without mutating state.
+         * @summary Validates and compiles an IFTTT rule into a canonical /v1/flows (hanzo.flow/v1) DAG and durable /v1/tasks trigger tree without mutating state.
+         * @param {AutoAutopilotRuleIn} autoAutopilotRuleIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoCompile: async (autoAutopilotRuleIn: AutoAutopilotRuleIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'autoAutopilotRuleIn' is not null or undefined
+            assertParamExists('postAutoCompile', 'autoAutopilotRuleIn', autoAutopilotRuleIn)
+            const localVarPath = `/v1/auto/compile`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoAutopilotRuleIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Reads a schedule said in words — \"every 5 minutes\", \"weekdays at 8:30\", \"every monday at 9am\", \"tomorrow at 7pm\", \"in 20 minutes\", or a five-field cron expression — in your time zone, and answers the schedule an automation takes, said back in plain words, with when it would first run. Nothing is created: send the schedule to POST /v1/auto/automations. A phrase that no rule reads is read by a model; a phrase that names no schedule answers 422.
          * @summary Reads a schedule said in words — \"every 5 minutes\", \"weekdays at 8:30\", \"every monday at 9am\", \"tomorrow at 7pm\", \"in 20 minutes\", or a five-field cron expression — in your time zone, and answers the schedule an automation takes, said back in plain words, with when it would first run.
          * @param {AutoWhenIn} autoWhenIn 
@@ -1011,7 +1979,7 @@ export const AutoApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * Arms a flow\'s trigger and marks it ENABLED. A POLLING trigger gets a cron schedule on the durable engine; a WEBHOOK trigger gets a subscription in the routing index, so an inbound event starts it; a MANUAL trigger arms nothing and still runs on demand.
+         * Arms a flow\'s trigger and marks it ENABLED. A scheduled trigger gets a durable cron schedule on /v1/tasks; a WEBHOOK trigger gets a subscription in the routing index, so an inbound event starts it; a MANUAL trigger arms nothing and still runs on demand.
          * @summary Arms a flow\'s trigger and marks it ENABLED.
          * @param {string} id ID is the flow to act on, from the path.
          * @param {*} [options] Override http request option.
@@ -1211,7 +2179,223 @@ export const AutoApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * Executes one provider action in-process and answers the outcome. The caller\'s resolved credential travels in `auth`, delivered to the action verbatim — the runtime resolves no credential itself. An action that ran and failed (or an action name the provider does not have) answers ok:false with the failure message, not an HTTP error; an unknown provider is 404 and a missing action 422.
+         * Creates a decision, todo, or read card in Inbox. When type is decision, it validates exact non-wildcard non-prod scope, writes an authoritative approval record in automations_approvals, and durably pauses the task with its continuation payload.
+         * @summary Creates a decision, todo, or read card in Inbox.
+         * @param {AutoCreateInboxCardIn} autoCreateInboxCardIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoInbox: async (autoCreateInboxCardIn: AutoCreateInboxCardIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'autoCreateInboxCardIn' is not null or undefined
+            assertParamExists('postAutoInbox', 'autoCreateInboxCardIn', autoCreateInboxCardIn)
+            const localVarPath = `/v1/auto/inbox`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoCreateInboxCardIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Authorizes a decision card, atomically transitions the underlying automations_approvals record, resumes the paused task exactly once, dispatches one scoped sandbox Factory build, and posts a read card carrying the Factory build receipt back into Inbox. Duplicate and concurrent Approve requests are idempotent and return the same resolution without re-triggering a second build.
+         * @summary Authorizes a decision card, atomically transitions the underlying automations_approvals record, resumes the paused task exactly once, dispatches one scoped sandbox Factory build, and posts a read card carrying the Factory build receipt back into Inbox.
+         * @param {string} id ID is the decision card identifier from the URL path.
+         * @param {AutoDecideInboxCardIn} autoDecideInboxCardIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoInboxByIdApprove: async (id: string, autoDecideInboxCardIn: AutoDecideInboxCardIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postAutoInboxByIdApprove', 'id', id)
+            // verify required parameter 'autoDecideInboxCardIn' is not null or undefined
+            assertParamExists('postAutoInboxByIdApprove', 'autoDecideInboxCardIn', autoDecideInboxCardIn)
+            const localVarPath = `/v1/auto/inbox/{id}/approve`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoDecideInboxCardIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Atomically verifies and consumes an approved HIP-1452 approval record in automations_approvals (approved -> consumed) for a single downstream side-effect execution. It enforces acting-org ownership (403 on cross-org), exact action scope match (403), constant-time paramsDigest and policyVersion binding (409), non-self-approval integrity (409), non-expiry (410 Gone), and single-use consumption (409 Conflict on replay or concurrent race losers).
+         * @summary Atomically verifies and consumes an approved HIP-1452 approval record in automations_approvals (approved -> consumed) for a single downstream side-effect execution.
+         * @param {string} id ID is the decision card ID (card_...) or authoritative approval ID (appr_...) from the URL path.
+         * @param {AutoConsumeInboxApprovalIn} autoConsumeInboxApprovalIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoInboxByIdConsume: async (id: string, autoConsumeInboxApprovalIn: AutoConsumeInboxApprovalIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postAutoInboxByIdConsume', 'id', id)
+            // verify required parameter 'autoConsumeInboxApprovalIn' is not null or undefined
+            assertParamExists('postAutoInboxByIdConsume', 'autoConsumeInboxApprovalIn', autoConsumeInboxApprovalIn)
+            const localVarPath = `/v1/auto/inbox/{id}/consume`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoConsumeInboxApprovalIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Denies a decision card, transitions the authoritative approval record to denied, and leaves the paused task held with zero Factory builds dispatched. Duplicate Deny requests are idempotent.
+         * @summary Denies a decision card, transitions the authoritative approval record to denied, and leaves the paused task held with zero Factory builds dispatched.
+         * @param {string} id ID is the decision card identifier from the URL path.
+         * @param {AutoDecideInboxCardIn} autoDecideInboxCardIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoInboxByIdDeny: async (id: string, autoDecideInboxCardIn: AutoDecideInboxCardIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postAutoInboxByIdDeny', 'id', id)
+            // verify required parameter 'autoDecideInboxCardIn' is not null or undefined
+            assertParamExists('postAutoInboxByIdDeny', 'autoDecideInboxCardIn', autoDecideInboxCardIn)
+            const localVarPath = `/v1/auto/inbox/{id}/deny`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoDecideInboxCardIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Marks a read card as read (distinct from approval) or completes a todo card. Calling this on a decision card is refused with 409 Conflict.
+         * @summary Marks a read card as read (distinct from approval) or completes a todo card.
+         * @param {string} id ID is the card identifier from the URL path.
+         * @param {AutoAckInboxCardIn} autoAckInboxCardIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoInboxByIdRead: async (id: string, autoAckInboxCardIn: AutoAckInboxCardIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postAutoInboxByIdRead', 'id', id)
+            // verify required parameter 'autoAckInboxCardIn' is not null or undefined
+            assertParamExists('postAutoInboxByIdRead', 'autoAckInboxCardIn', autoAckInboxCardIn)
+            const localVarPath = `/v1/auto/inbox/{id}/read`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoAckInboxCardIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Executes one provider action in-process and answers the outcome. The caller\'s resolved credential travels in `auth`, delivered to the action verbatim — the runtime resolves no credential itself. An action that ran and failed (or an action name the provider does not have) answers ok:false with the failure message, not an HTTP error; an unknown provider is 404, a known connector with no program here 422, and a missing action 422.
          * @summary Executes one provider action in-process and answers the outcome.
          * @param {string} id ID is the provider to run, from the path.
          * @param {AutoRunIn} autoRunIn 
@@ -1255,8 +2439,86 @@ export const AutoApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * Delivers the durable `resume` signal to a run parked on a `wait_for_approval` waitpoint and answers `{resumed:true}` once the engine has taken it.  The body is an ARBITRARY JSON value — object, array, string, number — delivered VERBATIM into the workflow as that waitpoint\'s output, so it is what the steps after the approval read as their input. An empty body resumes with no payload. That open shape is why this route is not a typed op: an operation\'s input can carry the payload or the run address, never both.  Org-scoped and fails closed: a validated principal is required (401 without one), the run is read under the caller\'s OWN org so another tenant\'s run id is a 404, a body that is not JSON is a 400, and a payload over the size limit is a 413 — it becomes durable engine state, so it is bounded here rather than after it lands. The resume is audited as `automations.run.resume`.
-         * @summary Release a run waiting at an approval step, with the approval payload
+         * Compiles an IFTTT rule, persists it on the shared durable flows store, and optionally arms its event subscription or durable /v1/tasks schedule immediately (zero polling loops).
+         * @summary Compiles an IFTTT rule, persists it on the shared durable flows store, and optionally arms its event subscription or durable /v1/tasks schedule immediately (zero polling loops).
+         * @param {AutoAutopilotRuleIn} autoAutopilotRuleIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoRules: async (autoAutopilotRuleIn: AutoAutopilotRuleIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'autoAutopilotRuleIn' is not null or undefined
+            assertParamExists('postAutoRules', 'autoAutopilotRuleIn', autoAutopilotRuleIn)
+            const localVarPath = `/v1/auto/rules`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoAutopilotRuleIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Starts one durable /v1/tasks execution of an IFTTT autopilot rule immediately on demand and returns the created FlowRun.
+         * @summary Starts one durable /v1/tasks execution of an IFTTT autopilot rule immediately on demand and returns the created FlowRun.
+         * @param {string} id ID is the rule (flow) ID from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoRulesByIdRun: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postAutoRulesByIdRun', 'id', id)
+            const localVarPath = `/v1/auto/rules/{id}/run`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Decides the approval request a run is parked on at a `wait_for_approval` waitpoint. Only a PERSON on their own sign-in who is an admin of the run\'s org may decide it (or the one person the step names, who must still be an admin), and never the run\'s own identity: the person it was made as (also when made with an API key of theirs), whoever pressed Run, or the person of its flow. An application, an API key, an id_token, a delegated run token, a support session and a SuperAdmin switched into the org are refused, as is the requester (403); a caller who may not see the run, a key or an ordinary member among them, is told it does not exist (404). A run an application requested opens no approval: it fails.  Without `approval` and `digest` an authorized caller is answered 428 with the request: its operation, target, its canonical parameters (the step\'s input and the steps that run after it, from the run\'s own snapshot, rendered with its trigger payload and earlier outputs), their sha256 digest, expiry and policy version, and nothing is decided. Decide it by presenting what was shown: `?approval=<id>&digest=<paramsDigest>`, with `&decision=deny` to refuse. A digest that is not the request\'s is 409, a request past its expiry is 410, and one already decided or made under another policy version is 409: the first decision wins and nothing later changes it. Answers `{resumed, decision, approval}` once the engine has taken the decision.  The body is an ARBITRARY JSON value — object, array, string, number — and is the approver\'s note, delivered into the workflow as `payload` of the waitpoint\'s output beside `approved`, `by` and `approval`. It decides nothing. That open shape is why this route is not a typed op: an operation\'s input can carry the payload or the run address, never both.  Org-scoped and fails closed: a validated principal is required (401 without one), the run is read under the caller\'s OWN org so another org\'s run id is a 404, a body that is not JSON is a 400, and a payload over the size limit is a 413 — it becomes durable engine state, so it is bounded here rather than after it lands. Every decision, and every refusal, is audited as `automations.run.approval.*`.
+         * @summary Decide a run waiting at an approval step: approve it or deny it
          * @param {string} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1286,6 +2548,500 @@ export const AutoApiAxiosParamCreator = function (configuration?: Configuration)
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Validates and compiles an IFTTT rule into a canonical /v1/flows (hanzo.flow/v1) DAG and durable /v1/tasks trigger tree without mutating state.
+         * @summary Validates and compiles an IFTTT rule into a canonical /v1/flows (hanzo.flow/v1) DAG and durable /v1/tasks trigger tree without mutating state.
+         * @param {AutoAutopilotRuleIn} autoAutopilotRuleIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutopilotCompile: async (autoAutopilotRuleIn: AutoAutopilotRuleIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'autoAutopilotRuleIn' is not null or undefined
+            assertParamExists('postAutopilotCompile', 'autoAutopilotRuleIn', autoAutopilotRuleIn)
+            const localVarPath = `/v1/autopilot/compile`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoAutopilotRuleIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Compiles an IFTTT rule, persists it on the shared durable flows store, and optionally arms its event subscription or durable /v1/tasks schedule immediately (zero polling loops).
+         * @summary Compiles an IFTTT rule, persists it on the shared durable flows store, and optionally arms its event subscription or durable /v1/tasks schedule immediately (zero polling loops).
+         * @param {AutoAutopilotRuleIn} autoAutopilotRuleIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutopilotRules: async (autoAutopilotRuleIn: AutoAutopilotRuleIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'autoAutopilotRuleIn' is not null or undefined
+            assertParamExists('postAutopilotRules', 'autoAutopilotRuleIn', autoAutopilotRuleIn)
+            const localVarPath = `/v1/autopilot/rules`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoAutopilotRuleIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Starts one durable /v1/tasks execution of an IFTTT autopilot rule immediately on demand and returns the created FlowRun.
+         * @summary Starts one durable /v1/tasks execution of an IFTTT autopilot rule immediately on demand and returns the created FlowRun.
+         * @param {string} id ID is the rule (flow) ID from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutopilotRulesByIdRun: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postAutopilotRulesByIdRun', 'id', id)
+            const localVarPath = `/v1/autopilot/rules/{id}/run`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Creates a pending HIP-1452 approval and projects it into Unified Inbox.
+         * @summary Creates a pending HIP-1452 approval and projects it into Unified Inbox.
+         * @param {AutoCreateUnifiedApprovalIn} autoCreateUnifiedApprovalIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postInboxApprovals: async (autoCreateUnifiedApprovalIn: AutoCreateUnifiedApprovalIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'autoCreateUnifiedApprovalIn' is not null or undefined
+            assertParamExists('postInboxApprovals', 'autoCreateUnifiedApprovalIn', autoCreateUnifiedApprovalIn)
+            const localVarPath = `/v1/inbox/approvals`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoCreateUnifiedApprovalIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Cancels a pending approval request (requester or signed org admin).
+         * @summary Cancels a pending approval request (requester or signed org admin).
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postInboxApprovalsByIdCancel: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postInboxApprovalsByIdCancel', 'id', id)
+            const localVarPath = `/v1/inbox/approvals/{id}/cancel`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Delegates directly to consumeInboxApproval so both /v1/inbox/approvals/:id/consume and /v1/auto/inbox/:id/consume share one atomic single-use approved -> consumed transaction in automations_approvals.
+         * @summary Delegates directly to consumeInboxApproval so both /v1/inbox/approvals/:id/consume and /v1/auto/inbox/:id/consume share one atomic single-use approved -> consumed transaction in automations_approvals.
+         * @param {string} id 
+         * @param {AutoConsumeUnifiedApprovalIn} autoConsumeUnifiedApprovalIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postInboxApprovalsByIdConsume: async (id: string, autoConsumeUnifiedApprovalIn: AutoConsumeUnifiedApprovalIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postInboxApprovalsByIdConsume', 'id', id)
+            // verify required parameter 'autoConsumeUnifiedApprovalIn' is not null or undefined
+            assertParamExists('postInboxApprovalsByIdConsume', 'autoConsumeUnifiedApprovalIn', autoConsumeUnifiedApprovalIn)
+            const localVarPath = `/v1/inbox/approvals/{id}/consume`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoConsumeUnifiedApprovalIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Atomically approves or rejects a pending approval via apps/auto\'s existing approveInboxCard / denyInboxCard state machine.
+         * @summary Atomically approves or rejects a pending approval via apps/auto\'s existing approveInboxCard / denyInboxCard state machine.
+         * @param {string} id 
+         * @param {AutoDecideUnifiedApprovalIn} autoDecideUnifiedApprovalIn 
+         * @param {string} [idempotencyKey] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postInboxApprovalsByIdDecide: async (id: string, autoDecideUnifiedApprovalIn: AutoDecideUnifiedApprovalIn, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postInboxApprovalsByIdDecide', 'id', id)
+            // verify required parameter 'autoDecideUnifiedApprovalIn' is not null or undefined
+            assertParamExists('postInboxApprovalsByIdDecide', 'autoDecideUnifiedApprovalIn', autoDecideUnifiedApprovalIn)
+            const localVarPath = `/v1/inbox/approvals/{id}/decide`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            if (idempotencyKey != null) {
+                localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
+            }
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoDecideUnifiedApprovalIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Implements Edit & Approve safely by superseding the prior pending approval and opening a new policy-reviewed pending revision.
+         * @summary Implements Edit & Approve safely by superseding the prior pending approval and opening a new policy-reviewed pending revision.
+         * @param {string} id 
+         * @param {AutoReviseUnifiedApprovalIn} autoReviseUnifiedApprovalIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postInboxApprovalsByIdRevise: async (id: string, autoReviseUnifiedApprovalIn: AutoReviseUnifiedApprovalIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postInboxApprovalsByIdRevise', 'id', id)
+            // verify required parameter 'autoReviseUnifiedApprovalIn' is not null or undefined
+            assertParamExists('postInboxApprovalsByIdRevise', 'autoReviseUnifiedApprovalIn', autoReviseUnifiedApprovalIn)
+            const localVarPath = `/v1/inbox/approvals/{id}/revise`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoReviseUnifiedApprovalIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Ingests a new item into the caller\'s org Unified Inbox.
+         * @summary Ingests a new item into the caller\'s org Unified Inbox.
+         * @param {AutoEmitInboxItemIn} autoEmitInboxItemIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postInboxItems: async (autoEmitInboxItemIn: AutoEmitInboxItemIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'autoEmitInboxItemIn' is not null or undefined
+            assertParamExists('postInboxItems', 'autoEmitInboxItemIn', autoEmitInboxItemIn)
+            const localVarPath = `/v1/inbox/items`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoEmitInboxItemIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Marks a Unified Inbox item resolved and read.
+         * @summary Marks a Unified Inbox item resolved and read.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postInboxItemsByIdResolve: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postInboxItemsByIdResolve', 'id', id)
+            const localVarPath = `/v1/inbox/items/{id}/resolve`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Sets an inbox item\'s state to snoozed until the requested deadline.
+         * @summary Sets an inbox item\'s state to snoozed until the requested deadline.
+         * @param {string} id 
+         * @param {AutoSnoozeInboxItemIn} autoSnoozeInboxItemIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postInboxItemsByIdSnooze: async (id: string, autoSnoozeInboxItemIn: AutoSnoozeInboxItemIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postInboxItemsByIdSnooze', 'id', id)
+            // verify required parameter 'autoSnoozeInboxItemIn' is not null or undefined
+            assertParamExists('postInboxItemsByIdSnooze', 'autoSnoozeInboxItemIn', autoSnoozeInboxItemIn)
+            const localVarPath = `/v1/inbox/items/{id}/snooze`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoSnoozeInboxItemIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Creates a cross-device hardware dispatch approval (`kind: \"device_dispatch\"`) and projects a linked Unified Inbox item.
+         * @summary Creates a cross-device hardware dispatch approval (`kind: \"device_dispatch\"`) and projects a linked Unified Inbox item.
+         * @param {AutoCreateInboxRequestIn} autoCreateInboxRequestIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postInboxRequests: async (autoCreateInboxRequestIn: AutoCreateInboxRequestIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'autoCreateInboxRequestIn' is not null or undefined
+            assertParamExists('postInboxRequests', 'autoCreateInboxRequestIn', autoCreateInboxRequestIn)
+            const localVarPath = `/v1/inbox/requests`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(autoCreateInboxRequestIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1326,6 +3082,32 @@ export const AutoApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deleteAutoFlowsById(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AutoApi.deleteAutoFlowsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Deletes one IFTTT rule, disarming its event subscription and any durable /v1/tasks schedule.
+         * @summary Deletes one IFTTT rule, disarming its event subscription and any durable /v1/tasks schedule.
+         * @param {string} id ID is the rule (flow) ID from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteAutoRulesById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteAutoRulesById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.deleteAutoRulesById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Deletes one IFTTT rule, disarming its event subscription and any durable /v1/tasks schedule.
+         * @summary Deletes one IFTTT rule, disarming its event subscription and any durable /v1/tasks schedule.
+         * @param {string} id ID is the rule (flow) ID from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteAutopilotRulesById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteAutopilotRulesById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.deleteAutopilotRulesById']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1409,6 +3191,19 @@ export const AutoApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Compiles an existing flow into its canonical /v1/flows (hanzo.flow/v1) DAG graph and resolved provider step list.
+         * @summary Compiles an existing flow into its canonical /v1/flows (hanzo.flow/v1) DAG graph and resolved provider step list.
+         * @param {string} id ID is the flow to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAutoFlowsByIdCompile(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoAutopilotCompileOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAutoFlowsByIdCompile(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.getAutoFlowsByIdCompile']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns one flow\'s versions, newest first. The optional `limit` query bounds the page.
          * @summary Returns one flow\'s versions, newest first.
          * @param {string} id ID is the flow whose versions to list, from the path.
@@ -1420,6 +3215,68 @@ export const AutoApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getAutoFlowsByIdVersions(id, limit, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AutoApi.getAutoFlowsByIdVersions']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the continuously synthesized Home Pulse summary: real Needs You / Working / Completed counters, prioritized Inbox attention cards, and Activity / Briefing / Schedule summaries scoped to the authenticated principal\'s authorized organizations and workspace.
+         * @summary Returns the continuously synthesized Home Pulse summary: real Needs You / Working / Completed counters, prioritized Inbox attention cards, and Activity / Briefing / Schedule summaries scoped to the authenticated principal\'s authorized organizations and workspace.
+         * @param {string} [org] Org optionally narrows the summary to one organization in the caller\&#39;s authorized org set.
+         * @param {string} [workspace] Workspace optionally narrows Inbox cards and task continuations to one workspace/project.
+         * @param {number} [limit] Limit caps the number of prioritized Inbox cards returned (default 50, max 200).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAutoHome(org?: string, workspace?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoHomeSummary>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAutoHome(org, workspace, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.getAutoHome']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists prioritized Inbox attention cards (decision, todo, read) scoped to the authenticated principal\'s authorized organizations.
+         * @summary Lists prioritized Inbox attention cards (decision, todo, read) scoped to the authenticated principal\'s authorized organizations.
+         * @param {string} [org] Org optionally narrows cards to one organization in the caller\&#39;s authorized org set.
+         * @param {string} [type] Type filters by card kind: decision, todo, or read.
+         * @param {string} [status] Status filters by attention state: needs_you, held, or answered.
+         * @param {string} [workspace] Workspace filters by workspace or project scope.
+         * @param {string} [agent] Agent filters by originating agent name.
+         * @param {string} [sessionId] SessionID filters by originating agent session id.
+         * @param {string} [taskId] TaskID filters by task id.
+         * @param {string} [workflowRunId] WorkflowRunID filters by durable workflow run id.
+         * @param {number} [limit] Limit caps the number of cards returned (default 100, max 500).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAutoInbox(org?: string, type?: string, status?: string, workspace?: string, agent?: string, sessionId?: string, taskId?: string, workflowRunId?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoInboxList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAutoInbox(org, type, status, workspace, agent, sessionId, taskId, workflowRunId, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.getAutoInbox']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reads one Inbox card by ID within the caller\'s acting organization.
+         * @summary Reads one Inbox card by ID within the caller\'s acting organization.
+         * @param {string} id ID is the card identifier from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAutoInboxById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoInboxCard>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAutoInboxById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.getAutoInboxById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reads the durable pause/resume continuation state for a task within the caller\'s acting organization.
+         * @summary Reads the durable pause/resume continuation state for a task within the caller\'s acting organization.
+         * @param {string} taskId TaskID is the task identifier from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAutoInboxTasksByTaskid(taskId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoTaskContinuationView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAutoInboxTasksByTaskid(taskId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.getAutoInboxTasksByTaskid']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1463,6 +3320,32 @@ export const AutoApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns the caller\'s IFTTT autopilot rules, newest first.
+         * @summary Returns the caller\'s IFTTT autopilot rules, newest first.
+         * @param {number} [limit] Limit bounds the page (default 200, maximum 1000).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAutoRules(limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoAutopilotRuleList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAutoRules(limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.getAutoRules']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one IFTTT autopilot rule and its compiled /v1/flows graph.
+         * @summary Returns one IFTTT autopilot rule and its compiled /v1/flows graph.
+         * @param {string} id ID is the rule (flow) ID from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAutoRulesById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoAutopilotRule>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAutoRulesById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.getAutoRulesById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns your run history, newest first: the runs of the flows you hold. The optional `flowId` query narrows it to one of them and `limit` bounds the page.
          * @summary Returns your run history, newest first: the runs of the flows you hold.
          * @param {string} [flowId] FlowID narrows the history to one flow. Omit it for the whole org\&#39;s runs.
@@ -1502,6 +3385,116 @@ export const AutoApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns the caller\'s IFTTT autopilot rules, newest first.
+         * @summary Returns the caller\'s IFTTT autopilot rules, newest first.
+         * @param {number} [limit] Limit bounds the page (default 200, maximum 1000).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAutopilotRules(limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoAutopilotRuleList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAutopilotRules(limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.getAutopilotRules']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one IFTTT autopilot rule and its compiled /v1/flows graph.
+         * @summary Returns one IFTTT autopilot rule and its compiled /v1/flows graph.
+         * @param {string} id ID is the rule (flow) ID from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAutopilotRulesById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoAutopilotRule>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAutopilotRulesById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.getAutopilotRulesById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists org approval requests backed by automations_approvals.
+         * @summary Lists org approval requests backed by automations_approvals.
+         * @param {string} [status] 
+         * @param {string} [kind] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getInboxApprovals(status?: string, kind?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoUnifiedApprovalList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getInboxApprovals(status, kind, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.getInboxApprovals']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Retrieves one authoritative approval request by ID.
+         * @summary Retrieves one authoritative approval request by ID.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getInboxApprovalsById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoUnifiedApproval>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getInboxApprovalsById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.getInboxApprovalsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns live unread, pending authoritative approval, and urgent counts.
+         * @summary Returns live unread, pending authoritative approval, and urgent counts.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getInboxCounts(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoUnifiedInboxCounts>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getInboxCounts(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.getInboxCounts']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns filtered, paginated Unified Inbox items for the caller\'s org.
+         * @summary Returns filtered, paginated Unified Inbox items for the caller\'s org.
+         * @param {string} [source] 
+         * @param {string} [state] 
+         * @param {string} [priority] 
+         * @param {string} [unread] 
+         * @param {string} [q] 
+         * @param {number} [limit] 
+         * @param {number} [offset] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getInboxItems(source?: string, state?: string, priority?: string, unread?: string, q?: string, limit?: number, offset?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoUnifiedInboxItemList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getInboxItems(source, state, priority, unread, q, limit, offset, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.getInboxItems']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns a single Unified Inbox item by ID.
+         * @summary Returns a single Unified Inbox item by ID.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getInboxItemsById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoUnifiedInboxItem>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getInboxItemsById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.getInboxItemsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns a single-call Hanzo Inbox overview with counts, items, and approvals.
+         * @summary Returns a single-call Hanzo Inbox overview with counts, items, and approvals.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getInboxOverview(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoUnifiedInboxOverview>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getInboxOverview(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.getInboxOverview']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Changes an automation, for the person it runs as: any field it was created with, and `enabled`, which arms or disarms its schedule. A field the request omits is left alone; `project` or `model` sent as null (or \"\") clears it. Any change but `enabled` makes the caller the person it runs as from then on. A draft is finished by saving its `instructions`: it becomes an automation in place, on unless `enabled` says otherwise.
          * @summary Changes an automation, for the person it runs as: any field it was created with, and `enabled`, which arms or disarms its schedule.
          * @param {string} id ID is the automation, from the path.
@@ -1527,6 +3520,48 @@ export const AutoApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.patchAutoFlowsById(id, autoPatchFlowIn, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AutoApi.patchAutoFlowsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Updates mutable fields on an existing IFTTT autopilot rule, compiles a new FlowVersion, and atomically re-arms or disarms its event subscription or durable /v1/tasks schedule (zero polling loops).
+         * @summary Updates mutable fields on an existing IFTTT autopilot rule, compiles a new FlowVersion, and atomically re-arms or disarms its event subscription or durable /v1/tasks schedule (zero polling loops).
+         * @param {string} id ID is the rule (flow) ID from the path.
+         * @param {AutoAutopilotRulePatchIn} autoAutopilotRulePatchIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async patchAutoRulesById(id: string, autoAutopilotRulePatchIn: AutoAutopilotRulePatchIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoAutopilotRule>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.patchAutoRulesById(id, autoAutopilotRulePatchIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.patchAutoRulesById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Updates mutable fields on an existing IFTTT autopilot rule, compiles a new FlowVersion, and atomically re-arms or disarms its event subscription or durable /v1/tasks schedule (zero polling loops).
+         * @summary Updates mutable fields on an existing IFTTT autopilot rule, compiles a new FlowVersion, and atomically re-arms or disarms its event subscription or durable /v1/tasks schedule (zero polling loops).
+         * @param {string} id ID is the rule (flow) ID from the path.
+         * @param {AutoAutopilotRulePatchIn} autoAutopilotRulePatchIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async patchAutopilotRulesById(id: string, autoAutopilotRulePatchIn: AutoAutopilotRulePatchIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoAutopilotRule>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.patchAutopilotRulesById(id, autoAutopilotRulePatchIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.patchAutopilotRulesById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Updates mutable fields on a Unified Inbox item.
+         * @summary Updates mutable fields on a Unified Inbox item.
+         * @param {string} id 
+         * @param {AutoPatchInboxItemIn} autoPatchInboxItemIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async patchInboxItemsById(id: string, autoPatchInboxItemIn: AutoPatchInboxItemIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoUnifiedInboxItem>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.patchInboxItemsById(id, autoPatchInboxItemIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.patchInboxItemsById']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1571,6 +3606,19 @@ export const AutoApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Validates and compiles an IFTTT rule into a canonical /v1/flows (hanzo.flow/v1) DAG and durable /v1/tasks trigger tree without mutating state.
+         * @summary Validates and compiles an IFTTT rule into a canonical /v1/flows (hanzo.flow/v1) DAG and durable /v1/tasks trigger tree without mutating state.
+         * @param {AutoAutopilotRuleIn} autoAutopilotRuleIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postAutoCompile(autoAutopilotRuleIn: AutoAutopilotRuleIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoAutopilotCompileOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postAutoCompile(autoAutopilotRuleIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postAutoCompile']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Reads a schedule said in words — \"every 5 minutes\", \"weekdays at 8:30\", \"every monday at 9am\", \"tomorrow at 7pm\", \"in 20 minutes\", or a five-field cron expression — in your time zone, and answers the schedule an automation takes, said back in plain words, with when it would first run. Nothing is created: send the schedule to POST /v1/auto/automations. A phrase that no rule reads is read by a model; a phrase that names no schedule answers 422.
          * @summary Reads a schedule said in words — \"every 5 minutes\", \"weekdays at 8:30\", \"every monday at 9am\", \"tomorrow at 7pm\", \"in 20 minutes\", or a five-field cron expression — in your time zone, and answers the schedule an automation takes, said back in plain words, with when it would first run.
          * @param {AutoWhenIn} autoWhenIn 
@@ -1610,7 +3658,7 @@ export const AutoApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Arms a flow\'s trigger and marks it ENABLED. A POLLING trigger gets a cron schedule on the durable engine; a WEBHOOK trigger gets a subscription in the routing index, so an inbound event starts it; a MANUAL trigger arms nothing and still runs on demand.
+         * Arms a flow\'s trigger and marks it ENABLED. A scheduled trigger gets a durable cron schedule on /v1/tasks; a WEBHOOK trigger gets a subscription in the routing index, so an inbound event starts it; a MANUAL trigger arms nothing and still runs on demand.
          * @summary Arms a flow\'s trigger and marks it ENABLED.
          * @param {string} id ID is the flow to act on, from the path.
          * @param {*} [options] Override http request option.
@@ -1677,7 +3725,76 @@ export const AutoApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Executes one provider action in-process and answers the outcome. The caller\'s resolved credential travels in `auth`, delivered to the action verbatim — the runtime resolves no credential itself. An action that ran and failed (or an action name the provider does not have) answers ok:false with the failure message, not an HTTP error; an unknown provider is 404 and a missing action 422.
+         * Creates a decision, todo, or read card in Inbox. When type is decision, it validates exact non-wildcard non-prod scope, writes an authoritative approval record in automations_approvals, and durably pauses the task with its continuation payload.
+         * @summary Creates a decision, todo, or read card in Inbox.
+         * @param {AutoCreateInboxCardIn} autoCreateInboxCardIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postAutoInbox(autoCreateInboxCardIn: AutoCreateInboxCardIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoInboxCard>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postAutoInbox(autoCreateInboxCardIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postAutoInbox']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Authorizes a decision card, atomically transitions the underlying automations_approvals record, resumes the paused task exactly once, dispatches one scoped sandbox Factory build, and posts a read card carrying the Factory build receipt back into Inbox. Duplicate and concurrent Approve requests are idempotent and return the same resolution without re-triggering a second build.
+         * @summary Authorizes a decision card, atomically transitions the underlying automations_approvals record, resumes the paused task exactly once, dispatches one scoped sandbox Factory build, and posts a read card carrying the Factory build receipt back into Inbox.
+         * @param {string} id ID is the decision card identifier from the URL path.
+         * @param {AutoDecideInboxCardIn} autoDecideInboxCardIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postAutoInboxByIdApprove(id: string, autoDecideInboxCardIn: AutoDecideInboxCardIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoDecisionOutcome>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postAutoInboxByIdApprove(id, autoDecideInboxCardIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postAutoInboxByIdApprove']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Atomically verifies and consumes an approved HIP-1452 approval record in automations_approvals (approved -> consumed) for a single downstream side-effect execution. It enforces acting-org ownership (403 on cross-org), exact action scope match (403), constant-time paramsDigest and policyVersion binding (409), non-self-approval integrity (409), non-expiry (410 Gone), and single-use consumption (409 Conflict on replay or concurrent race losers).
+         * @summary Atomically verifies and consumes an approved HIP-1452 approval record in automations_approvals (approved -> consumed) for a single downstream side-effect execution.
+         * @param {string} id ID is the decision card ID (card_...) or authoritative approval ID (appr_...) from the URL path.
+         * @param {AutoConsumeInboxApprovalIn} autoConsumeInboxApprovalIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postAutoInboxByIdConsume(id: string, autoConsumeInboxApprovalIn: AutoConsumeInboxApprovalIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoInboxApprovalConsumeReceipt>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postAutoInboxByIdConsume(id, autoConsumeInboxApprovalIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postAutoInboxByIdConsume']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Denies a decision card, transitions the authoritative approval record to denied, and leaves the paused task held with zero Factory builds dispatched. Duplicate Deny requests are idempotent.
+         * @summary Denies a decision card, transitions the authoritative approval record to denied, and leaves the paused task held with zero Factory builds dispatched.
+         * @param {string} id ID is the decision card identifier from the URL path.
+         * @param {AutoDecideInboxCardIn} autoDecideInboxCardIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postAutoInboxByIdDeny(id: string, autoDecideInboxCardIn: AutoDecideInboxCardIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoDecisionOutcome>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postAutoInboxByIdDeny(id, autoDecideInboxCardIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postAutoInboxByIdDeny']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Marks a read card as read (distinct from approval) or completes a todo card. Calling this on a decision card is refused with 409 Conflict.
+         * @summary Marks a read card as read (distinct from approval) or completes a todo card.
+         * @param {string} id ID is the card identifier from the URL path.
+         * @param {AutoAckInboxCardIn} autoAckInboxCardIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postAutoInboxByIdRead(id: string, autoAckInboxCardIn: AutoAckInboxCardIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoInboxCard>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postAutoInboxByIdRead(id, autoAckInboxCardIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postAutoInboxByIdRead']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Executes one provider action in-process and answers the outcome. The caller\'s resolved credential travels in `auth`, delivered to the action verbatim — the runtime resolves no credential itself. An action that ran and failed (or an action name the provider does not have) answers ok:false with the failure message, not an HTTP error; an unknown provider is 404, a known connector with no program here 422, and a missing action 422.
          * @summary Executes one provider action in-process and answers the outcome.
          * @param {string} id ID is the provider to run, from the path.
          * @param {AutoRunIn} autoRunIn 
@@ -1691,8 +3808,34 @@ export const AutoApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Delivers the durable `resume` signal to a run parked on a `wait_for_approval` waitpoint and answers `{resumed:true}` once the engine has taken it.  The body is an ARBITRARY JSON value — object, array, string, number — delivered VERBATIM into the workflow as that waitpoint\'s output, so it is what the steps after the approval read as their input. An empty body resumes with no payload. That open shape is why this route is not a typed op: an operation\'s input can carry the payload or the run address, never both.  Org-scoped and fails closed: a validated principal is required (401 without one), the run is read under the caller\'s OWN org so another tenant\'s run id is a 404, a body that is not JSON is a 400, and a payload over the size limit is a 413 — it becomes durable engine state, so it is bounded here rather than after it lands. The resume is audited as `automations.run.resume`.
-         * @summary Release a run waiting at an approval step, with the approval payload
+         * Compiles an IFTTT rule, persists it on the shared durable flows store, and optionally arms its event subscription or durable /v1/tasks schedule immediately (zero polling loops).
+         * @summary Compiles an IFTTT rule, persists it on the shared durable flows store, and optionally arms its event subscription or durable /v1/tasks schedule immediately (zero polling loops).
+         * @param {AutoAutopilotRuleIn} autoAutopilotRuleIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postAutoRules(autoAutopilotRuleIn: AutoAutopilotRuleIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoAutopilotRule>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postAutoRules(autoAutopilotRuleIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postAutoRules']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Starts one durable /v1/tasks execution of an IFTTT autopilot rule immediately on demand and returns the created FlowRun.
+         * @summary Starts one durable /v1/tasks execution of an IFTTT autopilot rule immediately on demand and returns the created FlowRun.
+         * @param {string} id ID is the rule (flow) ID from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postAutoRulesByIdRun(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoFlowRun>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postAutoRulesByIdRun(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postAutoRulesByIdRun']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Decides the approval request a run is parked on at a `wait_for_approval` waitpoint. Only a PERSON on their own sign-in who is an admin of the run\'s org may decide it (or the one person the step names, who must still be an admin), and never the run\'s own identity: the person it was made as (also when made with an API key of theirs), whoever pressed Run, or the person of its flow. An application, an API key, an id_token, a delegated run token, a support session and a SuperAdmin switched into the org are refused, as is the requester (403); a caller who may not see the run, a key or an ordinary member among them, is told it does not exist (404). A run an application requested opens no approval: it fails.  Without `approval` and `digest` an authorized caller is answered 428 with the request: its operation, target, its canonical parameters (the step\'s input and the steps that run after it, from the run\'s own snapshot, rendered with its trigger payload and earlier outputs), their sha256 digest, expiry and policy version, and nothing is decided. Decide it by presenting what was shown: `?approval=<id>&digest=<paramsDigest>`, with `&decision=deny` to refuse. A digest that is not the request\'s is 409, a request past its expiry is 410, and one already decided or made under another policy version is 409: the first decision wins and nothing later changes it. Answers `{resumed, decision, approval}` once the engine has taken the decision.  The body is an ARBITRARY JSON value — object, array, string, number — and is the approver\'s note, delivered into the workflow as `payload` of the waitpoint\'s output beside `approved`, `by` and `approval`. It decides nothing. That open shape is why this route is not a typed op: an operation\'s input can carry the payload or the run address, never both.  Org-scoped and fails closed: a validated principal is required (401 without one), the run is read under the caller\'s OWN org so another org\'s run id is a 404, a body that is not JSON is a 400, and a payload over the size limit is a 413 — it becomes durable engine state, so it is bounded here rather than after it lands. Every decision, and every refusal, is audited as `automations.run.approval.*`.
+         * @summary Decide a run waiting at an approval step: approve it or deny it
          * @param {string} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1701,6 +3844,167 @@ export const AutoApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postAutoRunsByIdResume(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AutoApi.postAutoRunsByIdResume']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Validates and compiles an IFTTT rule into a canonical /v1/flows (hanzo.flow/v1) DAG and durable /v1/tasks trigger tree without mutating state.
+         * @summary Validates and compiles an IFTTT rule into a canonical /v1/flows (hanzo.flow/v1) DAG and durable /v1/tasks trigger tree without mutating state.
+         * @param {AutoAutopilotRuleIn} autoAutopilotRuleIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postAutopilotCompile(autoAutopilotRuleIn: AutoAutopilotRuleIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoAutopilotCompileOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postAutopilotCompile(autoAutopilotRuleIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postAutopilotCompile']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Compiles an IFTTT rule, persists it on the shared durable flows store, and optionally arms its event subscription or durable /v1/tasks schedule immediately (zero polling loops).
+         * @summary Compiles an IFTTT rule, persists it on the shared durable flows store, and optionally arms its event subscription or durable /v1/tasks schedule immediately (zero polling loops).
+         * @param {AutoAutopilotRuleIn} autoAutopilotRuleIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postAutopilotRules(autoAutopilotRuleIn: AutoAutopilotRuleIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoAutopilotRule>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postAutopilotRules(autoAutopilotRuleIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postAutopilotRules']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Starts one durable /v1/tasks execution of an IFTTT autopilot rule immediately on demand and returns the created FlowRun.
+         * @summary Starts one durable /v1/tasks execution of an IFTTT autopilot rule immediately on demand and returns the created FlowRun.
+         * @param {string} id ID is the rule (flow) ID from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postAutopilotRulesByIdRun(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoFlowRun>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postAutopilotRulesByIdRun(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postAutopilotRulesByIdRun']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Creates a pending HIP-1452 approval and projects it into Unified Inbox.
+         * @summary Creates a pending HIP-1452 approval and projects it into Unified Inbox.
+         * @param {AutoCreateUnifiedApprovalIn} autoCreateUnifiedApprovalIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postInboxApprovals(autoCreateUnifiedApprovalIn: AutoCreateUnifiedApprovalIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoUnifiedApproval>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postInboxApprovals(autoCreateUnifiedApprovalIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postInboxApprovals']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Cancels a pending approval request (requester or signed org admin).
+         * @summary Cancels a pending approval request (requester or signed org admin).
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postInboxApprovalsByIdCancel(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoUnifiedApproval>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postInboxApprovalsByIdCancel(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postInboxApprovalsByIdCancel']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Delegates directly to consumeInboxApproval so both /v1/inbox/approvals/:id/consume and /v1/auto/inbox/:id/consume share one atomic single-use approved -> consumed transaction in automations_approvals.
+         * @summary Delegates directly to consumeInboxApproval so both /v1/inbox/approvals/:id/consume and /v1/auto/inbox/:id/consume share one atomic single-use approved -> consumed transaction in automations_approvals.
+         * @param {string} id 
+         * @param {AutoConsumeUnifiedApprovalIn} autoConsumeUnifiedApprovalIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postInboxApprovalsByIdConsume(id: string, autoConsumeUnifiedApprovalIn: AutoConsumeUnifiedApprovalIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoUnifiedApprovalConsumeReceipt>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postInboxApprovalsByIdConsume(id, autoConsumeUnifiedApprovalIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postInboxApprovalsByIdConsume']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Atomically approves or rejects a pending approval via apps/auto\'s existing approveInboxCard / denyInboxCard state machine.
+         * @summary Atomically approves or rejects a pending approval via apps/auto\'s existing approveInboxCard / denyInboxCard state machine.
+         * @param {string} id 
+         * @param {AutoDecideUnifiedApprovalIn} autoDecideUnifiedApprovalIn 
+         * @param {string} [idempotencyKey] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postInboxApprovalsByIdDecide(id: string, autoDecideUnifiedApprovalIn: AutoDecideUnifiedApprovalIn, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoUnifiedApproval>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postInboxApprovalsByIdDecide(id, autoDecideUnifiedApprovalIn, idempotencyKey, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postInboxApprovalsByIdDecide']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Implements Edit & Approve safely by superseding the prior pending approval and opening a new policy-reviewed pending revision.
+         * @summary Implements Edit & Approve safely by superseding the prior pending approval and opening a new policy-reviewed pending revision.
+         * @param {string} id 
+         * @param {AutoReviseUnifiedApprovalIn} autoReviseUnifiedApprovalIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postInboxApprovalsByIdRevise(id: string, autoReviseUnifiedApprovalIn: AutoReviseUnifiedApprovalIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoUnifiedApproval>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postInboxApprovalsByIdRevise(id, autoReviseUnifiedApprovalIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postInboxApprovalsByIdRevise']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Ingests a new item into the caller\'s org Unified Inbox.
+         * @summary Ingests a new item into the caller\'s org Unified Inbox.
+         * @param {AutoEmitInboxItemIn} autoEmitInboxItemIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postInboxItems(autoEmitInboxItemIn: AutoEmitInboxItemIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoUnifiedInboxItem>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postInboxItems(autoEmitInboxItemIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postInboxItems']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Marks a Unified Inbox item resolved and read.
+         * @summary Marks a Unified Inbox item resolved and read.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postInboxItemsByIdResolve(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoUnifiedInboxItem>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postInboxItemsByIdResolve(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postInboxItemsByIdResolve']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Sets an inbox item\'s state to snoozed until the requested deadline.
+         * @summary Sets an inbox item\'s state to snoozed until the requested deadline.
+         * @param {string} id 
+         * @param {AutoSnoozeInboxItemIn} autoSnoozeInboxItemIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postInboxItemsByIdSnooze(id: string, autoSnoozeInboxItemIn: AutoSnoozeInboxItemIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoUnifiedInboxItem>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postInboxItemsByIdSnooze(id, autoSnoozeInboxItemIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postInboxItemsByIdSnooze']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Creates a cross-device hardware dispatch approval (`kind: \"device_dispatch\"`) and projects a linked Unified Inbox item.
+         * @summary Creates a cross-device hardware dispatch approval (`kind: \"device_dispatch\"`) and projects a linked Unified Inbox item.
+         * @param {AutoCreateInboxRequestIn} autoCreateInboxRequestIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postInboxRequests(autoCreateInboxRequestIn: AutoCreateInboxRequestIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AutoCreateInboxRequestOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postInboxRequests(autoCreateInboxRequestIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutoApi.postInboxRequests']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -1732,6 +4036,26 @@ export const AutoApiFactory = function (configuration?: Configuration, basePath?
          */
         deleteAutoFlowsById(requestParameters: AutoApiDeleteAutoFlowsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.deleteAutoFlowsById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Deletes one IFTTT rule, disarming its event subscription and any durable /v1/tasks schedule.
+         * @summary Deletes one IFTTT rule, disarming its event subscription and any durable /v1/tasks schedule.
+         * @param {AutoApiDeleteAutoRulesByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteAutoRulesById(requestParameters: AutoApiDeleteAutoRulesByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.deleteAutoRulesById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Deletes one IFTTT rule, disarming its event subscription and any durable /v1/tasks schedule.
+         * @summary Deletes one IFTTT rule, disarming its event subscription and any durable /v1/tasks schedule.
+         * @param {AutoApiDeleteAutopilotRulesByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteAutopilotRulesById(requestParameters: AutoApiDeleteAutopilotRulesByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.deleteAutopilotRulesById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns your automations — another member\'s are never listed. `q` keeps those whose name or instructions contain it, ignoring case; `source` keeps those made in one product; `sort` is `updated` (the default, newest first), `name`, or `next` (soonest first, unscheduled last).
@@ -1793,6 +4117,16 @@ export const AutoApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.getAutoFlowsById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
+         * Compiles an existing flow into its canonical /v1/flows (hanzo.flow/v1) DAG graph and resolved provider step list.
+         * @summary Compiles an existing flow into its canonical /v1/flows (hanzo.flow/v1) DAG graph and resolved provider step list.
+         * @param {AutoApiGetAutoFlowsByIdCompileRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutoFlowsByIdCompile(requestParameters: AutoApiGetAutoFlowsByIdCompileRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoAutopilotCompileOut> {
+            return localVarFp.getAutoFlowsByIdCompile(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns one flow\'s versions, newest first. The optional `limit` query bounds the page.
          * @summary Returns one flow\'s versions, newest first.
          * @param {AutoApiGetAutoFlowsByIdVersionsRequest} requestParameters Request parameters.
@@ -1801,6 +4135,46 @@ export const AutoApiFactory = function (configuration?: Configuration, basePath?
          */
         getAutoFlowsByIdVersions(requestParameters: AutoApiGetAutoFlowsByIdVersionsRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoVersionPage> {
             return localVarFp.getAutoFlowsByIdVersions(requestParameters.id, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the continuously synthesized Home Pulse summary: real Needs You / Working / Completed counters, prioritized Inbox attention cards, and Activity / Briefing / Schedule summaries scoped to the authenticated principal\'s authorized organizations and workspace.
+         * @summary Returns the continuously synthesized Home Pulse summary: real Needs You / Working / Completed counters, prioritized Inbox attention cards, and Activity / Briefing / Schedule summaries scoped to the authenticated principal\'s authorized organizations and workspace.
+         * @param {AutoApiGetAutoHomeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutoHome(requestParameters: AutoApiGetAutoHomeRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<AutoHomeSummary> {
+            return localVarFp.getAutoHome(requestParameters.org, requestParameters.workspace, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists prioritized Inbox attention cards (decision, todo, read) scoped to the authenticated principal\'s authorized organizations.
+         * @summary Lists prioritized Inbox attention cards (decision, todo, read) scoped to the authenticated principal\'s authorized organizations.
+         * @param {AutoApiGetAutoInboxRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutoInbox(requestParameters: AutoApiGetAutoInboxRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<AutoInboxList> {
+            return localVarFp.getAutoInbox(requestParameters.org, requestParameters.type, requestParameters.status, requestParameters.workspace, requestParameters.agent, requestParameters.sessionId, requestParameters.taskId, requestParameters.workflowRunId, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reads one Inbox card by ID within the caller\'s acting organization.
+         * @summary Reads one Inbox card by ID within the caller\'s acting organization.
+         * @param {AutoApiGetAutoInboxByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutoInboxById(requestParameters: AutoApiGetAutoInboxByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoInboxCard> {
+            return localVarFp.getAutoInboxById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reads the durable pause/resume continuation state for a task within the caller\'s acting organization.
+         * @summary Reads the durable pause/resume continuation state for a task within the caller\'s acting organization.
+         * @param {AutoApiGetAutoInboxTasksByTaskidRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutoInboxTasksByTaskid(requestParameters: AutoApiGetAutoInboxTasksByTaskidRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoTaskContinuationView> {
+            return localVarFp.getAutoInboxTasksByTaskid(requestParameters.taskId, options).then((request) => request(axios, basePath));
         },
         /**
          * Lists everything of yours that runs without you watching, across every product: each run of your automations and workflows, and every Studio render, long video or other background run a product recorded for you. Each is in one of five states — scheduled, running, succeeded, failed, cancelled — with what it made (Library item ids) and what it cost when that is known. Another member\'s jobs are never listed.
@@ -1832,6 +4206,26 @@ export const AutoApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.getAutoProvider(options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns the caller\'s IFTTT autopilot rules, newest first.
+         * @summary Returns the caller\'s IFTTT autopilot rules, newest first.
+         * @param {AutoApiGetAutoRulesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutoRules(requestParameters: AutoApiGetAutoRulesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<AutoAutopilotRuleList> {
+            return localVarFp.getAutoRules(requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one IFTTT autopilot rule and its compiled /v1/flows graph.
+         * @summary Returns one IFTTT autopilot rule and its compiled /v1/flows graph.
+         * @param {AutoApiGetAutoRulesByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutoRulesById(requestParameters: AutoApiGetAutoRulesByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoAutopilotRule> {
+            return localVarFp.getAutoRulesById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns your run history, newest first: the runs of the flows you hold. The optional `flowId` query narrows it to one of them and `limit` bounds the page.
          * @summary Returns your run history, newest first: the runs of the flows you hold.
          * @param {AutoApiGetAutoRunsRequest} requestParameters Request parameters.
@@ -1861,6 +4255,84 @@ export const AutoApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.getAutoTemplates(options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns the caller\'s IFTTT autopilot rules, newest first.
+         * @summary Returns the caller\'s IFTTT autopilot rules, newest first.
+         * @param {AutoApiGetAutopilotRulesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutopilotRules(requestParameters: AutoApiGetAutopilotRulesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<AutoAutopilotRuleList> {
+            return localVarFp.getAutopilotRules(requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one IFTTT autopilot rule and its compiled /v1/flows graph.
+         * @summary Returns one IFTTT autopilot rule and its compiled /v1/flows graph.
+         * @param {AutoApiGetAutopilotRulesByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAutopilotRulesById(requestParameters: AutoApiGetAutopilotRulesByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoAutopilotRule> {
+            return localVarFp.getAutopilotRulesById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists org approval requests backed by automations_approvals.
+         * @summary Lists org approval requests backed by automations_approvals.
+         * @param {AutoApiGetInboxApprovalsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getInboxApprovals(requestParameters: AutoApiGetInboxApprovalsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<AutoUnifiedApprovalList> {
+            return localVarFp.getInboxApprovals(requestParameters.status, requestParameters.kind, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Retrieves one authoritative approval request by ID.
+         * @summary Retrieves one authoritative approval request by ID.
+         * @param {AutoApiGetInboxApprovalsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getInboxApprovalsById(requestParameters: AutoApiGetInboxApprovalsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoUnifiedApproval> {
+            return localVarFp.getInboxApprovalsById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns live unread, pending authoritative approval, and urgent counts.
+         * @summary Returns live unread, pending authoritative approval, and urgent counts.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getInboxCounts(options?: RawAxiosRequestConfig): AxiosPromise<AutoUnifiedInboxCounts> {
+            return localVarFp.getInboxCounts(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns filtered, paginated Unified Inbox items for the caller\'s org.
+         * @summary Returns filtered, paginated Unified Inbox items for the caller\'s org.
+         * @param {AutoApiGetInboxItemsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getInboxItems(requestParameters: AutoApiGetInboxItemsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<AutoUnifiedInboxItemList> {
+            return localVarFp.getInboxItems(requestParameters.source, requestParameters.state, requestParameters.priority, requestParameters.unread, requestParameters.q, requestParameters.limit, requestParameters.offset, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns a single Unified Inbox item by ID.
+         * @summary Returns a single Unified Inbox item by ID.
+         * @param {AutoApiGetInboxItemsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getInboxItemsById(requestParameters: AutoApiGetInboxItemsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoUnifiedInboxItem> {
+            return localVarFp.getInboxItemsById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns a single-call Hanzo Inbox overview with counts, items, and approvals.
+         * @summary Returns a single-call Hanzo Inbox overview with counts, items, and approvals.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getInboxOverview(options?: RawAxiosRequestConfig): AxiosPromise<AutoUnifiedInboxOverview> {
+            return localVarFp.getInboxOverview(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Changes an automation, for the person it runs as: any field it was created with, and `enabled`, which arms or disarms its schedule. A field the request omits is left alone; `project` or `model` sent as null (or \"\") clears it. Any change but `enabled` makes the caller the person it runs as from then on. A draft is finished by saving its `instructions`: it becomes an automation in place, on unless `enabled` says otherwise.
          * @summary Changes an automation, for the person it runs as: any field it was created with, and `enabled`, which arms or disarms its schedule.
          * @param {AutoApiPatchAutoAutomationsByIdRequest} requestParameters Request parameters.
@@ -1879,6 +4351,36 @@ export const AutoApiFactory = function (configuration?: Configuration, basePath?
          */
         patchAutoFlowsById(requestParameters: AutoApiPatchAutoFlowsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoFlow> {
             return localVarFp.patchAutoFlowsById(requestParameters.id, requestParameters.autoPatchFlowIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Updates mutable fields on an existing IFTTT autopilot rule, compiles a new FlowVersion, and atomically re-arms or disarms its event subscription or durable /v1/tasks schedule (zero polling loops).
+         * @summary Updates mutable fields on an existing IFTTT autopilot rule, compiles a new FlowVersion, and atomically re-arms or disarms its event subscription or durable /v1/tasks schedule (zero polling loops).
+         * @param {AutoApiPatchAutoRulesByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchAutoRulesById(requestParameters: AutoApiPatchAutoRulesByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoAutopilotRule> {
+            return localVarFp.patchAutoRulesById(requestParameters.id, requestParameters.autoAutopilotRulePatchIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Updates mutable fields on an existing IFTTT autopilot rule, compiles a new FlowVersion, and atomically re-arms or disarms its event subscription or durable /v1/tasks schedule (zero polling loops).
+         * @summary Updates mutable fields on an existing IFTTT autopilot rule, compiles a new FlowVersion, and atomically re-arms or disarms its event subscription or durable /v1/tasks schedule (zero polling loops).
+         * @param {AutoApiPatchAutopilotRulesByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchAutopilotRulesById(requestParameters: AutoApiPatchAutopilotRulesByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoAutopilotRule> {
+            return localVarFp.patchAutopilotRulesById(requestParameters.id, requestParameters.autoAutopilotRulePatchIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Updates mutable fields on a Unified Inbox item.
+         * @summary Updates mutable fields on a Unified Inbox item.
+         * @param {AutoApiPatchInboxItemsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchInboxItemsById(requestParameters: AutoApiPatchInboxItemsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoUnifiedInboxItem> {
+            return localVarFp.patchInboxItemsById(requestParameters.id, requestParameters.autoPatchInboxItemIn, options).then((request) => request(axios, basePath));
         },
         /**
          * Creates an automation and arms its schedule. It runs as the caller: their Dev run, in this org, each time it fires. `name` and `instructions` are required; no `schedule` runs it only on demand, no `permissions` is ask: it proposes what it would do and changes nothing, and `enabled: false` creates it off, its schedule unarmed.
@@ -1911,6 +4413,16 @@ export const AutoApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.postAutoAutomationsByIdRunsByRunReview(requestParameters.id, requestParameters.run, requestParameters.autoReviewIn, options).then((request) => request(axios, basePath));
         },
         /**
+         * Validates and compiles an IFTTT rule into a canonical /v1/flows (hanzo.flow/v1) DAG and durable /v1/tasks trigger tree without mutating state.
+         * @summary Validates and compiles an IFTTT rule into a canonical /v1/flows (hanzo.flow/v1) DAG and durable /v1/tasks trigger tree without mutating state.
+         * @param {AutoApiPostAutoCompileRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoCompile(requestParameters: AutoApiPostAutoCompileRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoAutopilotCompileOut> {
+            return localVarFp.postAutoCompile(requestParameters.autoAutopilotRuleIn, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Reads a schedule said in words — \"every 5 minutes\", \"weekdays at 8:30\", \"every monday at 9am\", \"tomorrow at 7pm\", \"in 20 minutes\", or a five-field cron expression — in your time zone, and answers the schedule an automation takes, said back in plain words, with when it would first run. Nothing is created: send the schedule to POST /v1/auto/automations. A phrase that no rule reads is read by a model; a phrase that names no schedule answers 422.
          * @summary Reads a schedule said in words — \"every 5 minutes\", \"weekdays at 8:30\", \"every monday at 9am\", \"tomorrow at 7pm\", \"in 20 minutes\", or a five-field cron expression — in your time zone, and answers the schedule an automation takes, said back in plain words, with when it would first run.
          * @param {AutoApiPostAutoCronRequest} requestParameters Request parameters.
@@ -1941,7 +4453,7 @@ export const AutoApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.postAutoFlowsByIdDisable(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Arms a flow\'s trigger and marks it ENABLED. A POLLING trigger gets a cron schedule on the durable engine; a WEBHOOK trigger gets a subscription in the routing index, so an inbound event starts it; a MANUAL trigger arms nothing and still runs on demand.
+         * Arms a flow\'s trigger and marks it ENABLED. A scheduled trigger gets a durable cron schedule on /v1/tasks; a WEBHOOK trigger gets a subscription in the routing index, so an inbound event starts it; a MANUAL trigger arms nothing and still runs on demand.
          * @summary Arms a flow\'s trigger and marks it ENABLED.
          * @param {AutoApiPostAutoFlowsByIdEnableRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1991,7 +4503,57 @@ export const AutoApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.postAutoHooksBySourceByEvent(requestParameters.source, requestParameters.event, options).then((request) => request(axios, basePath));
         },
         /**
-         * Executes one provider action in-process and answers the outcome. The caller\'s resolved credential travels in `auth`, delivered to the action verbatim — the runtime resolves no credential itself. An action that ran and failed (or an action name the provider does not have) answers ok:false with the failure message, not an HTTP error; an unknown provider is 404 and a missing action 422.
+         * Creates a decision, todo, or read card in Inbox. When type is decision, it validates exact non-wildcard non-prod scope, writes an authoritative approval record in automations_approvals, and durably pauses the task with its continuation payload.
+         * @summary Creates a decision, todo, or read card in Inbox.
+         * @param {AutoApiPostAutoInboxRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoInbox(requestParameters: AutoApiPostAutoInboxRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoInboxCard> {
+            return localVarFp.postAutoInbox(requestParameters.autoCreateInboxCardIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Authorizes a decision card, atomically transitions the underlying automations_approvals record, resumes the paused task exactly once, dispatches one scoped sandbox Factory build, and posts a read card carrying the Factory build receipt back into Inbox. Duplicate and concurrent Approve requests are idempotent and return the same resolution without re-triggering a second build.
+         * @summary Authorizes a decision card, atomically transitions the underlying automations_approvals record, resumes the paused task exactly once, dispatches one scoped sandbox Factory build, and posts a read card carrying the Factory build receipt back into Inbox.
+         * @param {AutoApiPostAutoInboxByIdApproveRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoInboxByIdApprove(requestParameters: AutoApiPostAutoInboxByIdApproveRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoDecisionOutcome> {
+            return localVarFp.postAutoInboxByIdApprove(requestParameters.id, requestParameters.autoDecideInboxCardIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Atomically verifies and consumes an approved HIP-1452 approval record in automations_approvals (approved -> consumed) for a single downstream side-effect execution. It enforces acting-org ownership (403 on cross-org), exact action scope match (403), constant-time paramsDigest and policyVersion binding (409), non-self-approval integrity (409), non-expiry (410 Gone), and single-use consumption (409 Conflict on replay or concurrent race losers).
+         * @summary Atomically verifies and consumes an approved HIP-1452 approval record in automations_approvals (approved -> consumed) for a single downstream side-effect execution.
+         * @param {AutoApiPostAutoInboxByIdConsumeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoInboxByIdConsume(requestParameters: AutoApiPostAutoInboxByIdConsumeRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoInboxApprovalConsumeReceipt> {
+            return localVarFp.postAutoInboxByIdConsume(requestParameters.id, requestParameters.autoConsumeInboxApprovalIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Denies a decision card, transitions the authoritative approval record to denied, and leaves the paused task held with zero Factory builds dispatched. Duplicate Deny requests are idempotent.
+         * @summary Denies a decision card, transitions the authoritative approval record to denied, and leaves the paused task held with zero Factory builds dispatched.
+         * @param {AutoApiPostAutoInboxByIdDenyRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoInboxByIdDeny(requestParameters: AutoApiPostAutoInboxByIdDenyRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoDecisionOutcome> {
+            return localVarFp.postAutoInboxByIdDeny(requestParameters.id, requestParameters.autoDecideInboxCardIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Marks a read card as read (distinct from approval) or completes a todo card. Calling this on a decision card is refused with 409 Conflict.
+         * @summary Marks a read card as read (distinct from approval) or completes a todo card.
+         * @param {AutoApiPostAutoInboxByIdReadRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoInboxByIdRead(requestParameters: AutoApiPostAutoInboxByIdReadRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoInboxCard> {
+            return localVarFp.postAutoInboxByIdRead(requestParameters.id, requestParameters.autoAckInboxCardIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Executes one provider action in-process and answers the outcome. The caller\'s resolved credential travels in `auth`, delivered to the action verbatim — the runtime resolves no credential itself. An action that ran and failed (or an action name the provider does not have) answers ok:false with the failure message, not an HTTP error; an unknown provider is 404, a known connector with no program here 422, and a missing action 422.
          * @summary Executes one provider action in-process and answers the outcome.
          * @param {AutoApiPostAutoProviderByIdRunRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -2001,14 +4563,154 @@ export const AutoApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.postAutoProviderByIdRun(requestParameters.id, requestParameters.autoRunIn, options).then((request) => request(axios, basePath));
         },
         /**
-         * Delivers the durable `resume` signal to a run parked on a `wait_for_approval` waitpoint and answers `{resumed:true}` once the engine has taken it.  The body is an ARBITRARY JSON value — object, array, string, number — delivered VERBATIM into the workflow as that waitpoint\'s output, so it is what the steps after the approval read as their input. An empty body resumes with no payload. That open shape is why this route is not a typed op: an operation\'s input can carry the payload or the run address, never both.  Org-scoped and fails closed: a validated principal is required (401 without one), the run is read under the caller\'s OWN org so another tenant\'s run id is a 404, a body that is not JSON is a 400, and a payload over the size limit is a 413 — it becomes durable engine state, so it is bounded here rather than after it lands. The resume is audited as `automations.run.resume`.
-         * @summary Release a run waiting at an approval step, with the approval payload
+         * Compiles an IFTTT rule, persists it on the shared durable flows store, and optionally arms its event subscription or durable /v1/tasks schedule immediately (zero polling loops).
+         * @summary Compiles an IFTTT rule, persists it on the shared durable flows store, and optionally arms its event subscription or durable /v1/tasks schedule immediately (zero polling loops).
+         * @param {AutoApiPostAutoRulesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoRules(requestParameters: AutoApiPostAutoRulesRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoAutopilotRule> {
+            return localVarFp.postAutoRules(requestParameters.autoAutopilotRuleIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Starts one durable /v1/tasks execution of an IFTTT autopilot rule immediately on demand and returns the created FlowRun.
+         * @summary Starts one durable /v1/tasks execution of an IFTTT autopilot rule immediately on demand and returns the created FlowRun.
+         * @param {AutoApiPostAutoRulesByIdRunRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutoRulesByIdRun(requestParameters: AutoApiPostAutoRulesByIdRunRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoFlowRun> {
+            return localVarFp.postAutoRulesByIdRun(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Decides the approval request a run is parked on at a `wait_for_approval` waitpoint. Only a PERSON on their own sign-in who is an admin of the run\'s org may decide it (or the one person the step names, who must still be an admin), and never the run\'s own identity: the person it was made as (also when made with an API key of theirs), whoever pressed Run, or the person of its flow. An application, an API key, an id_token, a delegated run token, a support session and a SuperAdmin switched into the org are refused, as is the requester (403); a caller who may not see the run, a key or an ordinary member among them, is told it does not exist (404). A run an application requested opens no approval: it fails.  Without `approval` and `digest` an authorized caller is answered 428 with the request: its operation, target, its canonical parameters (the step\'s input and the steps that run after it, from the run\'s own snapshot, rendered with its trigger payload and earlier outputs), their sha256 digest, expiry and policy version, and nothing is decided. Decide it by presenting what was shown: `?approval=<id>&digest=<paramsDigest>`, with `&decision=deny` to refuse. A digest that is not the request\'s is 409, a request past its expiry is 410, and one already decided or made under another policy version is 409: the first decision wins and nothing later changes it. Answers `{resumed, decision, approval}` once the engine has taken the decision.  The body is an ARBITRARY JSON value — object, array, string, number — and is the approver\'s note, delivered into the workflow as `payload` of the waitpoint\'s output beside `approved`, `by` and `approval`. It decides nothing. That open shape is why this route is not a typed op: an operation\'s input can carry the payload or the run address, never both.  Org-scoped and fails closed: a validated principal is required (401 without one), the run is read under the caller\'s OWN org so another org\'s run id is a 404, a body that is not JSON is a 400, and a payload over the size limit is a 413 — it becomes durable engine state, so it is bounded here rather than after it lands. Every decision, and every refusal, is audited as `automations.run.approval.*`.
+         * @summary Decide a run waiting at an approval step: approve it or deny it
          * @param {AutoApiPostAutoRunsByIdResumeRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         postAutoRunsByIdResume(requestParameters: AutoApiPostAutoRunsByIdResumeRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.postAutoRunsByIdResume(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Validates and compiles an IFTTT rule into a canonical /v1/flows (hanzo.flow/v1) DAG and durable /v1/tasks trigger tree without mutating state.
+         * @summary Validates and compiles an IFTTT rule into a canonical /v1/flows (hanzo.flow/v1) DAG and durable /v1/tasks trigger tree without mutating state.
+         * @param {AutoApiPostAutopilotCompileRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutopilotCompile(requestParameters: AutoApiPostAutopilotCompileRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoAutopilotCompileOut> {
+            return localVarFp.postAutopilotCompile(requestParameters.autoAutopilotRuleIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Compiles an IFTTT rule, persists it on the shared durable flows store, and optionally arms its event subscription or durable /v1/tasks schedule immediately (zero polling loops).
+         * @summary Compiles an IFTTT rule, persists it on the shared durable flows store, and optionally arms its event subscription or durable /v1/tasks schedule immediately (zero polling loops).
+         * @param {AutoApiPostAutopilotRulesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutopilotRules(requestParameters: AutoApiPostAutopilotRulesRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoAutopilotRule> {
+            return localVarFp.postAutopilotRules(requestParameters.autoAutopilotRuleIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Starts one durable /v1/tasks execution of an IFTTT autopilot rule immediately on demand and returns the created FlowRun.
+         * @summary Starts one durable /v1/tasks execution of an IFTTT autopilot rule immediately on demand and returns the created FlowRun.
+         * @param {AutoApiPostAutopilotRulesByIdRunRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAutopilotRulesByIdRun(requestParameters: AutoApiPostAutopilotRulesByIdRunRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoFlowRun> {
+            return localVarFp.postAutopilotRulesByIdRun(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Creates a pending HIP-1452 approval and projects it into Unified Inbox.
+         * @summary Creates a pending HIP-1452 approval and projects it into Unified Inbox.
+         * @param {AutoApiPostInboxApprovalsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postInboxApprovals(requestParameters: AutoApiPostInboxApprovalsRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoUnifiedApproval> {
+            return localVarFp.postInboxApprovals(requestParameters.autoCreateUnifiedApprovalIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Cancels a pending approval request (requester or signed org admin).
+         * @summary Cancels a pending approval request (requester or signed org admin).
+         * @param {AutoApiPostInboxApprovalsByIdCancelRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postInboxApprovalsByIdCancel(requestParameters: AutoApiPostInboxApprovalsByIdCancelRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoUnifiedApproval> {
+            return localVarFp.postInboxApprovalsByIdCancel(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Delegates directly to consumeInboxApproval so both /v1/inbox/approvals/:id/consume and /v1/auto/inbox/:id/consume share one atomic single-use approved -> consumed transaction in automations_approvals.
+         * @summary Delegates directly to consumeInboxApproval so both /v1/inbox/approvals/:id/consume and /v1/auto/inbox/:id/consume share one atomic single-use approved -> consumed transaction in automations_approvals.
+         * @param {AutoApiPostInboxApprovalsByIdConsumeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postInboxApprovalsByIdConsume(requestParameters: AutoApiPostInboxApprovalsByIdConsumeRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoUnifiedApprovalConsumeReceipt> {
+            return localVarFp.postInboxApprovalsByIdConsume(requestParameters.id, requestParameters.autoConsumeUnifiedApprovalIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Atomically approves or rejects a pending approval via apps/auto\'s existing approveInboxCard / denyInboxCard state machine.
+         * @summary Atomically approves or rejects a pending approval via apps/auto\'s existing approveInboxCard / denyInboxCard state machine.
+         * @param {AutoApiPostInboxApprovalsByIdDecideRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postInboxApprovalsByIdDecide(requestParameters: AutoApiPostInboxApprovalsByIdDecideRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoUnifiedApproval> {
+            return localVarFp.postInboxApprovalsByIdDecide(requestParameters.id, requestParameters.autoDecideUnifiedApprovalIn, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Implements Edit & Approve safely by superseding the prior pending approval and opening a new policy-reviewed pending revision.
+         * @summary Implements Edit & Approve safely by superseding the prior pending approval and opening a new policy-reviewed pending revision.
+         * @param {AutoApiPostInboxApprovalsByIdReviseRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postInboxApprovalsByIdRevise(requestParameters: AutoApiPostInboxApprovalsByIdReviseRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoUnifiedApproval> {
+            return localVarFp.postInboxApprovalsByIdRevise(requestParameters.id, requestParameters.autoReviseUnifiedApprovalIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Ingests a new item into the caller\'s org Unified Inbox.
+         * @summary Ingests a new item into the caller\'s org Unified Inbox.
+         * @param {AutoApiPostInboxItemsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postInboxItems(requestParameters: AutoApiPostInboxItemsRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoUnifiedInboxItem> {
+            return localVarFp.postInboxItems(requestParameters.autoEmitInboxItemIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Marks a Unified Inbox item resolved and read.
+         * @summary Marks a Unified Inbox item resolved and read.
+         * @param {AutoApiPostInboxItemsByIdResolveRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postInboxItemsByIdResolve(requestParameters: AutoApiPostInboxItemsByIdResolveRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoUnifiedInboxItem> {
+            return localVarFp.postInboxItemsByIdResolve(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Sets an inbox item\'s state to snoozed until the requested deadline.
+         * @summary Sets an inbox item\'s state to snoozed until the requested deadline.
+         * @param {AutoApiPostInboxItemsByIdSnoozeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postInboxItemsByIdSnooze(requestParameters: AutoApiPostInboxItemsByIdSnoozeRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoUnifiedInboxItem> {
+            return localVarFp.postInboxItemsByIdSnooze(requestParameters.id, requestParameters.autoSnoozeInboxItemIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Creates a cross-device hardware dispatch approval (`kind: \"device_dispatch\"`) and projects a linked Unified Inbox item.
+         * @summary Creates a cross-device hardware dispatch approval (`kind: \"device_dispatch\"`) and projects a linked Unified Inbox item.
+         * @param {AutoApiPostInboxRequestsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postInboxRequests(requestParameters: AutoApiPostInboxRequestsRequest, options?: RawAxiosRequestConfig): AxiosPromise<AutoCreateInboxRequestOut> {
+            return localVarFp.postInboxRequests(requestParameters.autoCreateInboxRequestIn, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -2037,6 +4739,34 @@ export interface AutoApiDeleteAutoFlowsByIdRequest {
      * ID is the flow to act on, from the path.
      * @type {string}
      * @memberof AutoApiDeleteAutoFlowsById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for deleteAutoRulesById operation in AutoApi.
+ * @export
+ * @interface AutoApiDeleteAutoRulesByIdRequest
+ */
+export interface AutoApiDeleteAutoRulesByIdRequest {
+    /**
+     * ID is the rule (flow) ID from the path.
+     * @type {string}
+     * @memberof AutoApiDeleteAutoRulesById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for deleteAutopilotRulesById operation in AutoApi.
+ * @export
+ * @interface AutoApiDeleteAutopilotRulesByIdRequest
+ */
+export interface AutoApiDeleteAutopilotRulesByIdRequest {
+    /**
+     * ID is the rule (flow) ID from the path.
+     * @type {string}
+     * @memberof AutoApiDeleteAutopilotRulesById
      */
     readonly id: string
 }
@@ -2133,6 +4863,20 @@ export interface AutoApiGetAutoFlowsByIdRequest {
 }
 
 /**
+ * Request parameters for getAutoFlowsByIdCompile operation in AutoApi.
+ * @export
+ * @interface AutoApiGetAutoFlowsByIdCompileRequest
+ */
+export interface AutoApiGetAutoFlowsByIdCompileRequest {
+    /**
+     * ID is the flow to act on, from the path.
+     * @type {string}
+     * @memberof AutoApiGetAutoFlowsByIdCompile
+     */
+    readonly id: string
+}
+
+/**
  * Request parameters for getAutoFlowsByIdVersions operation in AutoApi.
  * @export
  * @interface AutoApiGetAutoFlowsByIdVersionsRequest
@@ -2151,6 +4895,132 @@ export interface AutoApiGetAutoFlowsByIdVersionsRequest {
      * @memberof AutoApiGetAutoFlowsByIdVersions
      */
     readonly limit?: number
+}
+
+/**
+ * Request parameters for getAutoHome operation in AutoApi.
+ * @export
+ * @interface AutoApiGetAutoHomeRequest
+ */
+export interface AutoApiGetAutoHomeRequest {
+    /**
+     * Org optionally narrows the summary to one organization in the caller\&#39;s authorized org set.
+     * @type {string}
+     * @memberof AutoApiGetAutoHome
+     */
+    readonly org?: string
+
+    /**
+     * Workspace optionally narrows Inbox cards and task continuations to one workspace/project.
+     * @type {string}
+     * @memberof AutoApiGetAutoHome
+     */
+    readonly workspace?: string
+
+    /**
+     * Limit caps the number of prioritized Inbox cards returned (default 50, max 200).
+     * @type {number}
+     * @memberof AutoApiGetAutoHome
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getAutoInbox operation in AutoApi.
+ * @export
+ * @interface AutoApiGetAutoInboxRequest
+ */
+export interface AutoApiGetAutoInboxRequest {
+    /**
+     * Org optionally narrows cards to one organization in the caller\&#39;s authorized org set.
+     * @type {string}
+     * @memberof AutoApiGetAutoInbox
+     */
+    readonly org?: string
+
+    /**
+     * Type filters by card kind: decision, todo, or read.
+     * @type {string}
+     * @memberof AutoApiGetAutoInbox
+     */
+    readonly type?: string
+
+    /**
+     * Status filters by attention state: needs_you, held, or answered.
+     * @type {string}
+     * @memberof AutoApiGetAutoInbox
+     */
+    readonly status?: string
+
+    /**
+     * Workspace filters by workspace or project scope.
+     * @type {string}
+     * @memberof AutoApiGetAutoInbox
+     */
+    readonly workspace?: string
+
+    /**
+     * Agent filters by originating agent name.
+     * @type {string}
+     * @memberof AutoApiGetAutoInbox
+     */
+    readonly agent?: string
+
+    /**
+     * SessionID filters by originating agent session id.
+     * @type {string}
+     * @memberof AutoApiGetAutoInbox
+     */
+    readonly sessionId?: string
+
+    /**
+     * TaskID filters by task id.
+     * @type {string}
+     * @memberof AutoApiGetAutoInbox
+     */
+    readonly taskId?: string
+
+    /**
+     * WorkflowRunID filters by durable workflow run id.
+     * @type {string}
+     * @memberof AutoApiGetAutoInbox
+     */
+    readonly workflowRunId?: string
+
+    /**
+     * Limit caps the number of cards returned (default 100, max 500).
+     * @type {number}
+     * @memberof AutoApiGetAutoInbox
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getAutoInboxById operation in AutoApi.
+ * @export
+ * @interface AutoApiGetAutoInboxByIdRequest
+ */
+export interface AutoApiGetAutoInboxByIdRequest {
+    /**
+     * ID is the card identifier from the URL path.
+     * @type {string}
+     * @memberof AutoApiGetAutoInboxById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getAutoInboxTasksByTaskid operation in AutoApi.
+ * @export
+ * @interface AutoApiGetAutoInboxTasksByTaskidRequest
+ */
+export interface AutoApiGetAutoInboxTasksByTaskidRequest {
+    /**
+     * TaskID is the task identifier from the URL path.
+     * @type {string}
+     * @memberof AutoApiGetAutoInboxTasksByTaskid
+     */
+    readonly taskId: string
 }
 
 /**
@@ -2196,6 +5066,34 @@ export interface AutoApiGetAutoJobsByIdRequest {
 }
 
 /**
+ * Request parameters for getAutoRules operation in AutoApi.
+ * @export
+ * @interface AutoApiGetAutoRulesRequest
+ */
+export interface AutoApiGetAutoRulesRequest {
+    /**
+     * Limit bounds the page (default 200, maximum 1000).
+     * @type {number}
+     * @memberof AutoApiGetAutoRules
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getAutoRulesById operation in AutoApi.
+ * @export
+ * @interface AutoApiGetAutoRulesByIdRequest
+ */
+export interface AutoApiGetAutoRulesByIdRequest {
+    /**
+     * ID is the rule (flow) ID from the path.
+     * @type {string}
+     * @memberof AutoApiGetAutoRulesById
+     */
+    readonly id: string
+}
+
+/**
  * Request parameters for getAutoRuns operation in AutoApi.
  * @export
  * @interface AutoApiGetAutoRunsRequest
@@ -2226,6 +5124,146 @@ export interface AutoApiGetAutoRunsByIdRequest {
      * ID is the run to read, from the path.
      * @type {string}
      * @memberof AutoApiGetAutoRunsById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getAutopilotRules operation in AutoApi.
+ * @export
+ * @interface AutoApiGetAutopilotRulesRequest
+ */
+export interface AutoApiGetAutopilotRulesRequest {
+    /**
+     * Limit bounds the page (default 200, maximum 1000).
+     * @type {number}
+     * @memberof AutoApiGetAutopilotRules
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getAutopilotRulesById operation in AutoApi.
+ * @export
+ * @interface AutoApiGetAutopilotRulesByIdRequest
+ */
+export interface AutoApiGetAutopilotRulesByIdRequest {
+    /**
+     * ID is the rule (flow) ID from the path.
+     * @type {string}
+     * @memberof AutoApiGetAutopilotRulesById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getInboxApprovals operation in AutoApi.
+ * @export
+ * @interface AutoApiGetInboxApprovalsRequest
+ */
+export interface AutoApiGetInboxApprovalsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AutoApiGetInboxApprovals
+     */
+    readonly status?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AutoApiGetInboxApprovals
+     */
+    readonly kind?: string
+
+    /**
+     * 
+     * @type {number}
+     * @memberof AutoApiGetInboxApprovals
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getInboxApprovalsById operation in AutoApi.
+ * @export
+ * @interface AutoApiGetInboxApprovalsByIdRequest
+ */
+export interface AutoApiGetInboxApprovalsByIdRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AutoApiGetInboxApprovalsById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getInboxItems operation in AutoApi.
+ * @export
+ * @interface AutoApiGetInboxItemsRequest
+ */
+export interface AutoApiGetInboxItemsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AutoApiGetInboxItems
+     */
+    readonly source?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AutoApiGetInboxItems
+     */
+    readonly state?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AutoApiGetInboxItems
+     */
+    readonly priority?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AutoApiGetInboxItems
+     */
+    readonly unread?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AutoApiGetInboxItems
+     */
+    readonly q?: string
+
+    /**
+     * 
+     * @type {number}
+     * @memberof AutoApiGetInboxItems
+     */
+    readonly limit?: number
+
+    /**
+     * 
+     * @type {number}
+     * @memberof AutoApiGetInboxItems
+     */
+    readonly offset?: number
+}
+
+/**
+ * Request parameters for getInboxItemsById operation in AutoApi.
+ * @export
+ * @interface AutoApiGetInboxItemsByIdRequest
+ */
+export interface AutoApiGetInboxItemsByIdRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AutoApiGetInboxItemsById
      */
     readonly id: string
 }
@@ -2270,6 +5308,69 @@ export interface AutoApiPatchAutoFlowsByIdRequest {
      * @memberof AutoApiPatchAutoFlowsById
      */
     readonly autoPatchFlowIn: AutoPatchFlowIn
+}
+
+/**
+ * Request parameters for patchAutoRulesById operation in AutoApi.
+ * @export
+ * @interface AutoApiPatchAutoRulesByIdRequest
+ */
+export interface AutoApiPatchAutoRulesByIdRequest {
+    /**
+     * ID is the rule (flow) ID from the path.
+     * @type {string}
+     * @memberof AutoApiPatchAutoRulesById
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {AutoAutopilotRulePatchIn}
+     * @memberof AutoApiPatchAutoRulesById
+     */
+    readonly autoAutopilotRulePatchIn: AutoAutopilotRulePatchIn
+}
+
+/**
+ * Request parameters for patchAutopilotRulesById operation in AutoApi.
+ * @export
+ * @interface AutoApiPatchAutopilotRulesByIdRequest
+ */
+export interface AutoApiPatchAutopilotRulesByIdRequest {
+    /**
+     * ID is the rule (flow) ID from the path.
+     * @type {string}
+     * @memberof AutoApiPatchAutopilotRulesById
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {AutoAutopilotRulePatchIn}
+     * @memberof AutoApiPatchAutopilotRulesById
+     */
+    readonly autoAutopilotRulePatchIn: AutoAutopilotRulePatchIn
+}
+
+/**
+ * Request parameters for patchInboxItemsById operation in AutoApi.
+ * @export
+ * @interface AutoApiPatchInboxItemsByIdRequest
+ */
+export interface AutoApiPatchInboxItemsByIdRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AutoApiPatchInboxItemsById
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {AutoPatchInboxItemIn}
+     * @memberof AutoApiPatchInboxItemsById
+     */
+    readonly autoPatchInboxItemIn: AutoPatchInboxItemIn
 }
 
 /**
@@ -2326,6 +5427,20 @@ export interface AutoApiPostAutoAutomationsByIdRunsByRunReviewRequest {
      * @memberof AutoApiPostAutoAutomationsByIdRunsByRunReview
      */
     readonly autoReviewIn: AutoReviewIn
+}
+
+/**
+ * Request parameters for postAutoCompile operation in AutoApi.
+ * @export
+ * @interface AutoApiPostAutoCompileRequest
+ */
+export interface AutoApiPostAutoCompileRequest {
+    /**
+     * 
+     * @type {AutoAutopilotRuleIn}
+     * @memberof AutoApiPostAutoCompile
+     */
+    readonly autoAutopilotRuleIn: AutoAutopilotRuleIn
 }
 
 /**
@@ -2455,6 +5570,104 @@ export interface AutoApiPostAutoHooksBySourceByEventRequest {
 }
 
 /**
+ * Request parameters for postAutoInbox operation in AutoApi.
+ * @export
+ * @interface AutoApiPostAutoInboxRequest
+ */
+export interface AutoApiPostAutoInboxRequest {
+    /**
+     * 
+     * @type {AutoCreateInboxCardIn}
+     * @memberof AutoApiPostAutoInbox
+     */
+    readonly autoCreateInboxCardIn: AutoCreateInboxCardIn
+}
+
+/**
+ * Request parameters for postAutoInboxByIdApprove operation in AutoApi.
+ * @export
+ * @interface AutoApiPostAutoInboxByIdApproveRequest
+ */
+export interface AutoApiPostAutoInboxByIdApproveRequest {
+    /**
+     * ID is the decision card identifier from the URL path.
+     * @type {string}
+     * @memberof AutoApiPostAutoInboxByIdApprove
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {AutoDecideInboxCardIn}
+     * @memberof AutoApiPostAutoInboxByIdApprove
+     */
+    readonly autoDecideInboxCardIn: AutoDecideInboxCardIn
+}
+
+/**
+ * Request parameters for postAutoInboxByIdConsume operation in AutoApi.
+ * @export
+ * @interface AutoApiPostAutoInboxByIdConsumeRequest
+ */
+export interface AutoApiPostAutoInboxByIdConsumeRequest {
+    /**
+     * ID is the decision card ID (card_...) or authoritative approval ID (appr_...) from the URL path.
+     * @type {string}
+     * @memberof AutoApiPostAutoInboxByIdConsume
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {AutoConsumeInboxApprovalIn}
+     * @memberof AutoApiPostAutoInboxByIdConsume
+     */
+    readonly autoConsumeInboxApprovalIn: AutoConsumeInboxApprovalIn
+}
+
+/**
+ * Request parameters for postAutoInboxByIdDeny operation in AutoApi.
+ * @export
+ * @interface AutoApiPostAutoInboxByIdDenyRequest
+ */
+export interface AutoApiPostAutoInboxByIdDenyRequest {
+    /**
+     * ID is the decision card identifier from the URL path.
+     * @type {string}
+     * @memberof AutoApiPostAutoInboxByIdDeny
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {AutoDecideInboxCardIn}
+     * @memberof AutoApiPostAutoInboxByIdDeny
+     */
+    readonly autoDecideInboxCardIn: AutoDecideInboxCardIn
+}
+
+/**
+ * Request parameters for postAutoInboxByIdRead operation in AutoApi.
+ * @export
+ * @interface AutoApiPostAutoInboxByIdReadRequest
+ */
+export interface AutoApiPostAutoInboxByIdReadRequest {
+    /**
+     * ID is the card identifier from the URL path.
+     * @type {string}
+     * @memberof AutoApiPostAutoInboxByIdRead
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {AutoAckInboxCardIn}
+     * @memberof AutoApiPostAutoInboxByIdRead
+     */
+    readonly autoAckInboxCardIn: AutoAckInboxCardIn
+}
+
+/**
  * Request parameters for postAutoProviderByIdRun operation in AutoApi.
  * @export
  * @interface AutoApiPostAutoProviderByIdRunRequest
@@ -2476,6 +5689,34 @@ export interface AutoApiPostAutoProviderByIdRunRequest {
 }
 
 /**
+ * Request parameters for postAutoRules operation in AutoApi.
+ * @export
+ * @interface AutoApiPostAutoRulesRequest
+ */
+export interface AutoApiPostAutoRulesRequest {
+    /**
+     * 
+     * @type {AutoAutopilotRuleIn}
+     * @memberof AutoApiPostAutoRules
+     */
+    readonly autoAutopilotRuleIn: AutoAutopilotRuleIn
+}
+
+/**
+ * Request parameters for postAutoRulesByIdRun operation in AutoApi.
+ * @export
+ * @interface AutoApiPostAutoRulesByIdRunRequest
+ */
+export interface AutoApiPostAutoRulesByIdRunRequest {
+    /**
+     * ID is the rule (flow) ID from the path.
+     * @type {string}
+     * @memberof AutoApiPostAutoRulesByIdRun
+     */
+    readonly id: string
+}
+
+/**
  * Request parameters for postAutoRunsByIdResume operation in AutoApi.
  * @export
  * @interface AutoApiPostAutoRunsByIdResumeRequest
@@ -2487,6 +5728,209 @@ export interface AutoApiPostAutoRunsByIdResumeRequest {
      * @memberof AutoApiPostAutoRunsByIdResume
      */
     readonly id: string
+}
+
+/**
+ * Request parameters for postAutopilotCompile operation in AutoApi.
+ * @export
+ * @interface AutoApiPostAutopilotCompileRequest
+ */
+export interface AutoApiPostAutopilotCompileRequest {
+    /**
+     * 
+     * @type {AutoAutopilotRuleIn}
+     * @memberof AutoApiPostAutopilotCompile
+     */
+    readonly autoAutopilotRuleIn: AutoAutopilotRuleIn
+}
+
+/**
+ * Request parameters for postAutopilotRules operation in AutoApi.
+ * @export
+ * @interface AutoApiPostAutopilotRulesRequest
+ */
+export interface AutoApiPostAutopilotRulesRequest {
+    /**
+     * 
+     * @type {AutoAutopilotRuleIn}
+     * @memberof AutoApiPostAutopilotRules
+     */
+    readonly autoAutopilotRuleIn: AutoAutopilotRuleIn
+}
+
+/**
+ * Request parameters for postAutopilotRulesByIdRun operation in AutoApi.
+ * @export
+ * @interface AutoApiPostAutopilotRulesByIdRunRequest
+ */
+export interface AutoApiPostAutopilotRulesByIdRunRequest {
+    /**
+     * ID is the rule (flow) ID from the path.
+     * @type {string}
+     * @memberof AutoApiPostAutopilotRulesByIdRun
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for postInboxApprovals operation in AutoApi.
+ * @export
+ * @interface AutoApiPostInboxApprovalsRequest
+ */
+export interface AutoApiPostInboxApprovalsRequest {
+    /**
+     * 
+     * @type {AutoCreateUnifiedApprovalIn}
+     * @memberof AutoApiPostInboxApprovals
+     */
+    readonly autoCreateUnifiedApprovalIn: AutoCreateUnifiedApprovalIn
+}
+
+/**
+ * Request parameters for postInboxApprovalsByIdCancel operation in AutoApi.
+ * @export
+ * @interface AutoApiPostInboxApprovalsByIdCancelRequest
+ */
+export interface AutoApiPostInboxApprovalsByIdCancelRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AutoApiPostInboxApprovalsByIdCancel
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for postInboxApprovalsByIdConsume operation in AutoApi.
+ * @export
+ * @interface AutoApiPostInboxApprovalsByIdConsumeRequest
+ */
+export interface AutoApiPostInboxApprovalsByIdConsumeRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AutoApiPostInboxApprovalsByIdConsume
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {AutoConsumeUnifiedApprovalIn}
+     * @memberof AutoApiPostInboxApprovalsByIdConsume
+     */
+    readonly autoConsumeUnifiedApprovalIn: AutoConsumeUnifiedApprovalIn
+}
+
+/**
+ * Request parameters for postInboxApprovalsByIdDecide operation in AutoApi.
+ * @export
+ * @interface AutoApiPostInboxApprovalsByIdDecideRequest
+ */
+export interface AutoApiPostInboxApprovalsByIdDecideRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AutoApiPostInboxApprovalsByIdDecide
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {AutoDecideUnifiedApprovalIn}
+     * @memberof AutoApiPostInboxApprovalsByIdDecide
+     */
+    readonly autoDecideUnifiedApprovalIn: AutoDecideUnifiedApprovalIn
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AutoApiPostInboxApprovalsByIdDecide
+     */
+    readonly idempotencyKey?: string
+}
+
+/**
+ * Request parameters for postInboxApprovalsByIdRevise operation in AutoApi.
+ * @export
+ * @interface AutoApiPostInboxApprovalsByIdReviseRequest
+ */
+export interface AutoApiPostInboxApprovalsByIdReviseRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AutoApiPostInboxApprovalsByIdRevise
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {AutoReviseUnifiedApprovalIn}
+     * @memberof AutoApiPostInboxApprovalsByIdRevise
+     */
+    readonly autoReviseUnifiedApprovalIn: AutoReviseUnifiedApprovalIn
+}
+
+/**
+ * Request parameters for postInboxItems operation in AutoApi.
+ * @export
+ * @interface AutoApiPostInboxItemsRequest
+ */
+export interface AutoApiPostInboxItemsRequest {
+    /**
+     * 
+     * @type {AutoEmitInboxItemIn}
+     * @memberof AutoApiPostInboxItems
+     */
+    readonly autoEmitInboxItemIn: AutoEmitInboxItemIn
+}
+
+/**
+ * Request parameters for postInboxItemsByIdResolve operation in AutoApi.
+ * @export
+ * @interface AutoApiPostInboxItemsByIdResolveRequest
+ */
+export interface AutoApiPostInboxItemsByIdResolveRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AutoApiPostInboxItemsByIdResolve
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for postInboxItemsByIdSnooze operation in AutoApi.
+ * @export
+ * @interface AutoApiPostInboxItemsByIdSnoozeRequest
+ */
+export interface AutoApiPostInboxItemsByIdSnoozeRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AutoApiPostInboxItemsByIdSnooze
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {AutoSnoozeInboxItemIn}
+     * @memberof AutoApiPostInboxItemsByIdSnooze
+     */
+    readonly autoSnoozeInboxItemIn: AutoSnoozeInboxItemIn
+}
+
+/**
+ * Request parameters for postInboxRequests operation in AutoApi.
+ * @export
+ * @interface AutoApiPostInboxRequestsRequest
+ */
+export interface AutoApiPostInboxRequestsRequest {
+    /**
+     * 
+     * @type {AutoCreateInboxRequestIn}
+     * @memberof AutoApiPostInboxRequests
+     */
+    readonly autoCreateInboxRequestIn: AutoCreateInboxRequestIn
 }
 
 /**
@@ -2518,6 +5962,30 @@ export class AutoApi extends BaseAPI {
      */
     public deleteAutoFlowsById(requestParameters: AutoApiDeleteAutoFlowsByIdRequest, options?: RawAxiosRequestConfig) {
         return AutoApiFp(this.configuration).deleteAutoFlowsById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Deletes one IFTTT rule, disarming its event subscription and any durable /v1/tasks schedule.
+     * @summary Deletes one IFTTT rule, disarming its event subscription and any durable /v1/tasks schedule.
+     * @param {AutoApiDeleteAutoRulesByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public deleteAutoRulesById(requestParameters: AutoApiDeleteAutoRulesByIdRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).deleteAutoRulesById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Deletes one IFTTT rule, disarming its event subscription and any durable /v1/tasks schedule.
+     * @summary Deletes one IFTTT rule, disarming its event subscription and any durable /v1/tasks schedule.
+     * @param {AutoApiDeleteAutopilotRulesByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public deleteAutopilotRulesById(requestParameters: AutoApiDeleteAutopilotRulesByIdRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).deleteAutopilotRulesById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2592,6 +6060,18 @@ export class AutoApi extends BaseAPI {
     }
 
     /**
+     * Compiles an existing flow into its canonical /v1/flows (hanzo.flow/v1) DAG graph and resolved provider step list.
+     * @summary Compiles an existing flow into its canonical /v1/flows (hanzo.flow/v1) DAG graph and resolved provider step list.
+     * @param {AutoApiGetAutoFlowsByIdCompileRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public getAutoFlowsByIdCompile(requestParameters: AutoApiGetAutoFlowsByIdCompileRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).getAutoFlowsByIdCompile(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns one flow\'s versions, newest first. The optional `limit` query bounds the page.
      * @summary Returns one flow\'s versions, newest first.
      * @param {AutoApiGetAutoFlowsByIdVersionsRequest} requestParameters Request parameters.
@@ -2601,6 +6081,54 @@ export class AutoApi extends BaseAPI {
      */
     public getAutoFlowsByIdVersions(requestParameters: AutoApiGetAutoFlowsByIdVersionsRequest, options?: RawAxiosRequestConfig) {
         return AutoApiFp(this.configuration).getAutoFlowsByIdVersions(requestParameters.id, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the continuously synthesized Home Pulse summary: real Needs You / Working / Completed counters, prioritized Inbox attention cards, and Activity / Briefing / Schedule summaries scoped to the authenticated principal\'s authorized organizations and workspace.
+     * @summary Returns the continuously synthesized Home Pulse summary: real Needs You / Working / Completed counters, prioritized Inbox attention cards, and Activity / Briefing / Schedule summaries scoped to the authenticated principal\'s authorized organizations and workspace.
+     * @param {AutoApiGetAutoHomeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public getAutoHome(requestParameters: AutoApiGetAutoHomeRequest = {}, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).getAutoHome(requestParameters.org, requestParameters.workspace, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists prioritized Inbox attention cards (decision, todo, read) scoped to the authenticated principal\'s authorized organizations.
+     * @summary Lists prioritized Inbox attention cards (decision, todo, read) scoped to the authenticated principal\'s authorized organizations.
+     * @param {AutoApiGetAutoInboxRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public getAutoInbox(requestParameters: AutoApiGetAutoInboxRequest = {}, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).getAutoInbox(requestParameters.org, requestParameters.type, requestParameters.status, requestParameters.workspace, requestParameters.agent, requestParameters.sessionId, requestParameters.taskId, requestParameters.workflowRunId, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reads one Inbox card by ID within the caller\'s acting organization.
+     * @summary Reads one Inbox card by ID within the caller\'s acting organization.
+     * @param {AutoApiGetAutoInboxByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public getAutoInboxById(requestParameters: AutoApiGetAutoInboxByIdRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).getAutoInboxById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reads the durable pause/resume continuation state for a task within the caller\'s acting organization.
+     * @summary Reads the durable pause/resume continuation state for a task within the caller\'s acting organization.
+     * @param {AutoApiGetAutoInboxTasksByTaskidRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public getAutoInboxTasksByTaskid(requestParameters: AutoApiGetAutoInboxTasksByTaskidRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).getAutoInboxTasksByTaskid(requestParameters.taskId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2639,6 +6167,30 @@ export class AutoApi extends BaseAPI {
     }
 
     /**
+     * Returns the caller\'s IFTTT autopilot rules, newest first.
+     * @summary Returns the caller\'s IFTTT autopilot rules, newest first.
+     * @param {AutoApiGetAutoRulesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public getAutoRules(requestParameters: AutoApiGetAutoRulesRequest = {}, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).getAutoRules(requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one IFTTT autopilot rule and its compiled /v1/flows graph.
+     * @summary Returns one IFTTT autopilot rule and its compiled /v1/flows graph.
+     * @param {AutoApiGetAutoRulesByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public getAutoRulesById(requestParameters: AutoApiGetAutoRulesByIdRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).getAutoRulesById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns your run history, newest first: the runs of the flows you hold. The optional `flowId` query narrows it to one of them and `limit` bounds the page.
      * @summary Returns your run history, newest first: the runs of the flows you hold.
      * @param {AutoApiGetAutoRunsRequest} requestParameters Request parameters.
@@ -2674,6 +6226,100 @@ export class AutoApi extends BaseAPI {
     }
 
     /**
+     * Returns the caller\'s IFTTT autopilot rules, newest first.
+     * @summary Returns the caller\'s IFTTT autopilot rules, newest first.
+     * @param {AutoApiGetAutopilotRulesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public getAutopilotRules(requestParameters: AutoApiGetAutopilotRulesRequest = {}, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).getAutopilotRules(requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one IFTTT autopilot rule and its compiled /v1/flows graph.
+     * @summary Returns one IFTTT autopilot rule and its compiled /v1/flows graph.
+     * @param {AutoApiGetAutopilotRulesByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public getAutopilotRulesById(requestParameters: AutoApiGetAutopilotRulesByIdRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).getAutopilotRulesById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists org approval requests backed by automations_approvals.
+     * @summary Lists org approval requests backed by automations_approvals.
+     * @param {AutoApiGetInboxApprovalsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public getInboxApprovals(requestParameters: AutoApiGetInboxApprovalsRequest = {}, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).getInboxApprovals(requestParameters.status, requestParameters.kind, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Retrieves one authoritative approval request by ID.
+     * @summary Retrieves one authoritative approval request by ID.
+     * @param {AutoApiGetInboxApprovalsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public getInboxApprovalsById(requestParameters: AutoApiGetInboxApprovalsByIdRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).getInboxApprovalsById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns live unread, pending authoritative approval, and urgent counts.
+     * @summary Returns live unread, pending authoritative approval, and urgent counts.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public getInboxCounts(options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).getInboxCounts(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns filtered, paginated Unified Inbox items for the caller\'s org.
+     * @summary Returns filtered, paginated Unified Inbox items for the caller\'s org.
+     * @param {AutoApiGetInboxItemsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public getInboxItems(requestParameters: AutoApiGetInboxItemsRequest = {}, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).getInboxItems(requestParameters.source, requestParameters.state, requestParameters.priority, requestParameters.unread, requestParameters.q, requestParameters.limit, requestParameters.offset, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns a single Unified Inbox item by ID.
+     * @summary Returns a single Unified Inbox item by ID.
+     * @param {AutoApiGetInboxItemsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public getInboxItemsById(requestParameters: AutoApiGetInboxItemsByIdRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).getInboxItemsById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns a single-call Hanzo Inbox overview with counts, items, and approvals.
+     * @summary Returns a single-call Hanzo Inbox overview with counts, items, and approvals.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public getInboxOverview(options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).getInboxOverview(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Changes an automation, for the person it runs as: any field it was created with, and `enabled`, which arms or disarms its schedule. A field the request omits is left alone; `project` or `model` sent as null (or \"\") clears it. Any change but `enabled` makes the caller the person it runs as from then on. A draft is finished by saving its `instructions`: it becomes an automation in place, on unless `enabled` says otherwise.
      * @summary Changes an automation, for the person it runs as: any field it was created with, and `enabled`, which arms or disarms its schedule.
      * @param {AutoApiPatchAutoAutomationsByIdRequest} requestParameters Request parameters.
@@ -2695,6 +6341,42 @@ export class AutoApi extends BaseAPI {
      */
     public patchAutoFlowsById(requestParameters: AutoApiPatchAutoFlowsByIdRequest, options?: RawAxiosRequestConfig) {
         return AutoApiFp(this.configuration).patchAutoFlowsById(requestParameters.id, requestParameters.autoPatchFlowIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Updates mutable fields on an existing IFTTT autopilot rule, compiles a new FlowVersion, and atomically re-arms or disarms its event subscription or durable /v1/tasks schedule (zero polling loops).
+     * @summary Updates mutable fields on an existing IFTTT autopilot rule, compiles a new FlowVersion, and atomically re-arms or disarms its event subscription or durable /v1/tasks schedule (zero polling loops).
+     * @param {AutoApiPatchAutoRulesByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public patchAutoRulesById(requestParameters: AutoApiPatchAutoRulesByIdRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).patchAutoRulesById(requestParameters.id, requestParameters.autoAutopilotRulePatchIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Updates mutable fields on an existing IFTTT autopilot rule, compiles a new FlowVersion, and atomically re-arms or disarms its event subscription or durable /v1/tasks schedule (zero polling loops).
+     * @summary Updates mutable fields on an existing IFTTT autopilot rule, compiles a new FlowVersion, and atomically re-arms or disarms its event subscription or durable /v1/tasks schedule (zero polling loops).
+     * @param {AutoApiPatchAutopilotRulesByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public patchAutopilotRulesById(requestParameters: AutoApiPatchAutopilotRulesByIdRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).patchAutopilotRulesById(requestParameters.id, requestParameters.autoAutopilotRulePatchIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Updates mutable fields on a Unified Inbox item.
+     * @summary Updates mutable fields on a Unified Inbox item.
+     * @param {AutoApiPatchInboxItemsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public patchInboxItemsById(requestParameters: AutoApiPatchInboxItemsByIdRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).patchInboxItemsById(requestParameters.id, requestParameters.autoPatchInboxItemIn, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2734,6 +6416,18 @@ export class AutoApi extends BaseAPI {
     }
 
     /**
+     * Validates and compiles an IFTTT rule into a canonical /v1/flows (hanzo.flow/v1) DAG and durable /v1/tasks trigger tree without mutating state.
+     * @summary Validates and compiles an IFTTT rule into a canonical /v1/flows (hanzo.flow/v1) DAG and durable /v1/tasks trigger tree without mutating state.
+     * @param {AutoApiPostAutoCompileRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postAutoCompile(requestParameters: AutoApiPostAutoCompileRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postAutoCompile(requestParameters.autoAutopilotRuleIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Reads a schedule said in words — \"every 5 minutes\", \"weekdays at 8:30\", \"every monday at 9am\", \"tomorrow at 7pm\", \"in 20 minutes\", or a five-field cron expression — in your time zone, and answers the schedule an automation takes, said back in plain words, with when it would first run. Nothing is created: send the schedule to POST /v1/auto/automations. A phrase that no rule reads is read by a model; a phrase that names no schedule answers 422.
      * @summary Reads a schedule said in words — \"every 5 minutes\", \"weekdays at 8:30\", \"every monday at 9am\", \"tomorrow at 7pm\", \"in 20 minutes\", or a five-field cron expression — in your time zone, and answers the schedule an automation takes, said back in plain words, with when it would first run.
      * @param {AutoApiPostAutoCronRequest} requestParameters Request parameters.
@@ -2770,7 +6464,7 @@ export class AutoApi extends BaseAPI {
     }
 
     /**
-     * Arms a flow\'s trigger and marks it ENABLED. A POLLING trigger gets a cron schedule on the durable engine; a WEBHOOK trigger gets a subscription in the routing index, so an inbound event starts it; a MANUAL trigger arms nothing and still runs on demand.
+     * Arms a flow\'s trigger and marks it ENABLED. A scheduled trigger gets a durable cron schedule on /v1/tasks; a WEBHOOK trigger gets a subscription in the routing index, so an inbound event starts it; a MANUAL trigger arms nothing and still runs on demand.
      * @summary Arms a flow\'s trigger and marks it ENABLED.
      * @param {AutoApiPostAutoFlowsByIdEnableRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2830,7 +6524,67 @@ export class AutoApi extends BaseAPI {
     }
 
     /**
-     * Executes one provider action in-process and answers the outcome. The caller\'s resolved credential travels in `auth`, delivered to the action verbatim — the runtime resolves no credential itself. An action that ran and failed (or an action name the provider does not have) answers ok:false with the failure message, not an HTTP error; an unknown provider is 404 and a missing action 422.
+     * Creates a decision, todo, or read card in Inbox. When type is decision, it validates exact non-wildcard non-prod scope, writes an authoritative approval record in automations_approvals, and durably pauses the task with its continuation payload.
+     * @summary Creates a decision, todo, or read card in Inbox.
+     * @param {AutoApiPostAutoInboxRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postAutoInbox(requestParameters: AutoApiPostAutoInboxRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postAutoInbox(requestParameters.autoCreateInboxCardIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Authorizes a decision card, atomically transitions the underlying automations_approvals record, resumes the paused task exactly once, dispatches one scoped sandbox Factory build, and posts a read card carrying the Factory build receipt back into Inbox. Duplicate and concurrent Approve requests are idempotent and return the same resolution without re-triggering a second build.
+     * @summary Authorizes a decision card, atomically transitions the underlying automations_approvals record, resumes the paused task exactly once, dispatches one scoped sandbox Factory build, and posts a read card carrying the Factory build receipt back into Inbox.
+     * @param {AutoApiPostAutoInboxByIdApproveRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postAutoInboxByIdApprove(requestParameters: AutoApiPostAutoInboxByIdApproveRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postAutoInboxByIdApprove(requestParameters.id, requestParameters.autoDecideInboxCardIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Atomically verifies and consumes an approved HIP-1452 approval record in automations_approvals (approved -> consumed) for a single downstream side-effect execution. It enforces acting-org ownership (403 on cross-org), exact action scope match (403), constant-time paramsDigest and policyVersion binding (409), non-self-approval integrity (409), non-expiry (410 Gone), and single-use consumption (409 Conflict on replay or concurrent race losers).
+     * @summary Atomically verifies and consumes an approved HIP-1452 approval record in automations_approvals (approved -> consumed) for a single downstream side-effect execution.
+     * @param {AutoApiPostAutoInboxByIdConsumeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postAutoInboxByIdConsume(requestParameters: AutoApiPostAutoInboxByIdConsumeRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postAutoInboxByIdConsume(requestParameters.id, requestParameters.autoConsumeInboxApprovalIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Denies a decision card, transitions the authoritative approval record to denied, and leaves the paused task held with zero Factory builds dispatched. Duplicate Deny requests are idempotent.
+     * @summary Denies a decision card, transitions the authoritative approval record to denied, and leaves the paused task held with zero Factory builds dispatched.
+     * @param {AutoApiPostAutoInboxByIdDenyRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postAutoInboxByIdDeny(requestParameters: AutoApiPostAutoInboxByIdDenyRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postAutoInboxByIdDeny(requestParameters.id, requestParameters.autoDecideInboxCardIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Marks a read card as read (distinct from approval) or completes a todo card. Calling this on a decision card is refused with 409 Conflict.
+     * @summary Marks a read card as read (distinct from approval) or completes a todo card.
+     * @param {AutoApiPostAutoInboxByIdReadRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postAutoInboxByIdRead(requestParameters: AutoApiPostAutoInboxByIdReadRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postAutoInboxByIdRead(requestParameters.id, requestParameters.autoAckInboxCardIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Executes one provider action in-process and answers the outcome. The caller\'s resolved credential travels in `auth`, delivered to the action verbatim — the runtime resolves no credential itself. An action that ran and failed (or an action name the provider does not have) answers ok:false with the failure message, not an HTTP error; an unknown provider is 404, a known connector with no program here 422, and a missing action 422.
      * @summary Executes one provider action in-process and answers the outcome.
      * @param {AutoApiPostAutoProviderByIdRunRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2842,8 +6596,32 @@ export class AutoApi extends BaseAPI {
     }
 
     /**
-     * Delivers the durable `resume` signal to a run parked on a `wait_for_approval` waitpoint and answers `{resumed:true}` once the engine has taken it.  The body is an ARBITRARY JSON value — object, array, string, number — delivered VERBATIM into the workflow as that waitpoint\'s output, so it is what the steps after the approval read as their input. An empty body resumes with no payload. That open shape is why this route is not a typed op: an operation\'s input can carry the payload or the run address, never both.  Org-scoped and fails closed: a validated principal is required (401 without one), the run is read under the caller\'s OWN org so another tenant\'s run id is a 404, a body that is not JSON is a 400, and a payload over the size limit is a 413 — it becomes durable engine state, so it is bounded here rather than after it lands. The resume is audited as `automations.run.resume`.
-     * @summary Release a run waiting at an approval step, with the approval payload
+     * Compiles an IFTTT rule, persists it on the shared durable flows store, and optionally arms its event subscription or durable /v1/tasks schedule immediately (zero polling loops).
+     * @summary Compiles an IFTTT rule, persists it on the shared durable flows store, and optionally arms its event subscription or durable /v1/tasks schedule immediately (zero polling loops).
+     * @param {AutoApiPostAutoRulesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postAutoRules(requestParameters: AutoApiPostAutoRulesRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postAutoRules(requestParameters.autoAutopilotRuleIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Starts one durable /v1/tasks execution of an IFTTT autopilot rule immediately on demand and returns the created FlowRun.
+     * @summary Starts one durable /v1/tasks execution of an IFTTT autopilot rule immediately on demand and returns the created FlowRun.
+     * @param {AutoApiPostAutoRulesByIdRunRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postAutoRulesByIdRun(requestParameters: AutoApiPostAutoRulesByIdRunRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postAutoRulesByIdRun(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Decides the approval request a run is parked on at a `wait_for_approval` waitpoint. Only a PERSON on their own sign-in who is an admin of the run\'s org may decide it (or the one person the step names, who must still be an admin), and never the run\'s own identity: the person it was made as (also when made with an API key of theirs), whoever pressed Run, or the person of its flow. An application, an API key, an id_token, a delegated run token, a support session and a SuperAdmin switched into the org are refused, as is the requester (403); a caller who may not see the run, a key or an ordinary member among them, is told it does not exist (404). A run an application requested opens no approval: it fails.  Without `approval` and `digest` an authorized caller is answered 428 with the request: its operation, target, its canonical parameters (the step\'s input and the steps that run after it, from the run\'s own snapshot, rendered with its trigger payload and earlier outputs), their sha256 digest, expiry and policy version, and nothing is decided. Decide it by presenting what was shown: `?approval=<id>&digest=<paramsDigest>`, with `&decision=deny` to refuse. A digest that is not the request\'s is 409, a request past its expiry is 410, and one already decided or made under another policy version is 409: the first decision wins and nothing later changes it. Answers `{resumed, decision, approval}` once the engine has taken the decision.  The body is an ARBITRARY JSON value — object, array, string, number — and is the approver\'s note, delivered into the workflow as `payload` of the waitpoint\'s output beside `approved`, `by` and `approval`. It decides nothing. That open shape is why this route is not a typed op: an operation\'s input can carry the payload or the run address, never both.  Org-scoped and fails closed: a validated principal is required (401 without one), the run is read under the caller\'s OWN org so another org\'s run id is a 404, a body that is not JSON is a 400, and a payload over the size limit is a 413 — it becomes durable engine state, so it is bounded here rather than after it lands. Every decision, and every refusal, is audited as `automations.run.approval.*`.
+     * @summary Decide a run waiting at an approval step: approve it or deny it
      * @param {AutoApiPostAutoRunsByIdResumeRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2851,6 +6629,150 @@ export class AutoApi extends BaseAPI {
      */
     public postAutoRunsByIdResume(requestParameters: AutoApiPostAutoRunsByIdResumeRequest, options?: RawAxiosRequestConfig) {
         return AutoApiFp(this.configuration).postAutoRunsByIdResume(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Validates and compiles an IFTTT rule into a canonical /v1/flows (hanzo.flow/v1) DAG and durable /v1/tasks trigger tree without mutating state.
+     * @summary Validates and compiles an IFTTT rule into a canonical /v1/flows (hanzo.flow/v1) DAG and durable /v1/tasks trigger tree without mutating state.
+     * @param {AutoApiPostAutopilotCompileRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postAutopilotCompile(requestParameters: AutoApiPostAutopilotCompileRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postAutopilotCompile(requestParameters.autoAutopilotRuleIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Compiles an IFTTT rule, persists it on the shared durable flows store, and optionally arms its event subscription or durable /v1/tasks schedule immediately (zero polling loops).
+     * @summary Compiles an IFTTT rule, persists it on the shared durable flows store, and optionally arms its event subscription or durable /v1/tasks schedule immediately (zero polling loops).
+     * @param {AutoApiPostAutopilotRulesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postAutopilotRules(requestParameters: AutoApiPostAutopilotRulesRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postAutopilotRules(requestParameters.autoAutopilotRuleIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Starts one durable /v1/tasks execution of an IFTTT autopilot rule immediately on demand and returns the created FlowRun.
+     * @summary Starts one durable /v1/tasks execution of an IFTTT autopilot rule immediately on demand and returns the created FlowRun.
+     * @param {AutoApiPostAutopilotRulesByIdRunRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postAutopilotRulesByIdRun(requestParameters: AutoApiPostAutopilotRulesByIdRunRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postAutopilotRulesByIdRun(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creates a pending HIP-1452 approval and projects it into Unified Inbox.
+     * @summary Creates a pending HIP-1452 approval and projects it into Unified Inbox.
+     * @param {AutoApiPostInboxApprovalsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postInboxApprovals(requestParameters: AutoApiPostInboxApprovalsRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postInboxApprovals(requestParameters.autoCreateUnifiedApprovalIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Cancels a pending approval request (requester or signed org admin).
+     * @summary Cancels a pending approval request (requester or signed org admin).
+     * @param {AutoApiPostInboxApprovalsByIdCancelRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postInboxApprovalsByIdCancel(requestParameters: AutoApiPostInboxApprovalsByIdCancelRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postInboxApprovalsByIdCancel(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Delegates directly to consumeInboxApproval so both /v1/inbox/approvals/:id/consume and /v1/auto/inbox/:id/consume share one atomic single-use approved -> consumed transaction in automations_approvals.
+     * @summary Delegates directly to consumeInboxApproval so both /v1/inbox/approvals/:id/consume and /v1/auto/inbox/:id/consume share one atomic single-use approved -> consumed transaction in automations_approvals.
+     * @param {AutoApiPostInboxApprovalsByIdConsumeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postInboxApprovalsByIdConsume(requestParameters: AutoApiPostInboxApprovalsByIdConsumeRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postInboxApprovalsByIdConsume(requestParameters.id, requestParameters.autoConsumeUnifiedApprovalIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Atomically approves or rejects a pending approval via apps/auto\'s existing approveInboxCard / denyInboxCard state machine.
+     * @summary Atomically approves or rejects a pending approval via apps/auto\'s existing approveInboxCard / denyInboxCard state machine.
+     * @param {AutoApiPostInboxApprovalsByIdDecideRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postInboxApprovalsByIdDecide(requestParameters: AutoApiPostInboxApprovalsByIdDecideRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postInboxApprovalsByIdDecide(requestParameters.id, requestParameters.autoDecideUnifiedApprovalIn, requestParameters.idempotencyKey, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Implements Edit & Approve safely by superseding the prior pending approval and opening a new policy-reviewed pending revision.
+     * @summary Implements Edit & Approve safely by superseding the prior pending approval and opening a new policy-reviewed pending revision.
+     * @param {AutoApiPostInboxApprovalsByIdReviseRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postInboxApprovalsByIdRevise(requestParameters: AutoApiPostInboxApprovalsByIdReviseRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postInboxApprovalsByIdRevise(requestParameters.id, requestParameters.autoReviseUnifiedApprovalIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Ingests a new item into the caller\'s org Unified Inbox.
+     * @summary Ingests a new item into the caller\'s org Unified Inbox.
+     * @param {AutoApiPostInboxItemsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postInboxItems(requestParameters: AutoApiPostInboxItemsRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postInboxItems(requestParameters.autoEmitInboxItemIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Marks a Unified Inbox item resolved and read.
+     * @summary Marks a Unified Inbox item resolved and read.
+     * @param {AutoApiPostInboxItemsByIdResolveRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postInboxItemsByIdResolve(requestParameters: AutoApiPostInboxItemsByIdResolveRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postInboxItemsByIdResolve(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Sets an inbox item\'s state to snoozed until the requested deadline.
+     * @summary Sets an inbox item\'s state to snoozed until the requested deadline.
+     * @param {AutoApiPostInboxItemsByIdSnoozeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postInboxItemsByIdSnooze(requestParameters: AutoApiPostInboxItemsByIdSnoozeRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postInboxItemsByIdSnooze(requestParameters.id, requestParameters.autoSnoozeInboxItemIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creates a cross-device hardware dispatch approval (`kind: \"device_dispatch\"`) and projects a linked Unified Inbox item.
+     * @summary Creates a cross-device hardware dispatch approval (`kind: \"device_dispatch\"`) and projects a linked Unified Inbox item.
+     * @param {AutoApiPostInboxRequestsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoApi
+     */
+    public postInboxRequests(requestParameters: AutoApiPostInboxRequestsRequest, options?: RawAxiosRequestConfig) {
+        return AutoApiFp(this.configuration).postInboxRequests(requestParameters.autoCreateInboxRequestIn, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

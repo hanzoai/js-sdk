@@ -39,6 +39,12 @@ export interface FormOptions {
      */
     'mode'?: string;
     /**
+     * 
+     * @type {Array<string>}
+     * @memberof FormOptions
+     */
+    'origins'?: Array<string>;
+    /**
      * Progress is whether the renderer shows a progress bar.
      * @type {boolean}
      * @memberof FormOptions

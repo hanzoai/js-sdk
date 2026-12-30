@@ -57,11 +57,17 @@ export interface SyncSyncView {
      */
     'kind'?: string;
     /**
-     * Native is the repo link\'s copy on the forge: where it lives and how it stands. Absent for an account link, and absent when the forge could not be read — an unread forge is not reported as a healthy one.
+     * Native is the repo link\'s copy on Hanzo Factory: where it lives and how it stands. Absent for an account link, and absent when Hanzo Factory could not be read — an unread forge is not reported as a healthy one.
      * @type {SyncNativeView}
      * @memberof SyncSyncView
      */
     'native'?: SyncNativeView;
+    /**
+     * Refused is why the engine would not reach one of the link\'s endpoints the last time it tried, as \"source: \" or \"target: \" and one of a fixed set of reasons — a locator naming another host, a namespace that is not the org\'s — so the link moves nothing until it is fixed. Absent once a reconcile reaches both.
+     * @type {string}
+     * @memberof SyncSyncView
+     */
+    'refused'?: string;
     /**
      * Scope is \"repo\" for a link to one repository, or \"account\" for a link to a whole GitHub account, which declares a repo link for every repository the account holds — the ones created later included.
      * @type {string}
@@ -81,7 +87,7 @@ export interface SyncSyncView {
      */
     'target'?: SyncEndpointView;
     /**
-     * Trigger is what starts a reconcile: \"webhook\" (the provider tells us), \"poll\" (we ask on a schedule), or \"manual\" (only an explicit call).
+     * Trigger is what starts a reconcile: \"webhook\" (the provider tells us) or \"manual\" (only an explicit /run or on-demand refresh=true call).
      * @type {string}
      * @memberof SyncSyncView
      */

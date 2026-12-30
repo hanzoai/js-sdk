@@ -22,6 +22,26 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
+import type { NotifyBuyInput } from '../models';
+// @ts-ignore
+import type { NotifyCall } from '../models';
+// @ts-ignore
+import type { NotifyCallInput } from '../models';
+// @ts-ignore
+import type { NotifyCallList } from '../models';
+// @ts-ignore
+import type { NotifyChoice } from '../models';
+// @ts-ignore
+import type { NotifyDispatch } from '../models';
+// @ts-ignore
+import type { NotifyListMessagesResult } from '../models';
+// @ts-ignore
+import type { NotifyMessageInput } from '../models';
+// @ts-ignore
+import type { NotifyMessageList } from '../models';
+// @ts-ignore
+import type { NotifyMessageRecord } from '../models';
+// @ts-ignore
 import type { NotifyNotifyCredential } from '../models';
 // @ts-ignore
 import type { NotifyNotifyHealth } from '../models';
@@ -29,6 +49,26 @@ import type { NotifyNotifyHealth } from '../models';
 import type { NotifyNotifySend } from '../models';
 // @ts-ignore
 import type { NotifyNotifyStored } from '../models';
+// @ts-ignore
+import type { NotifyNumber } from '../models';
+// @ts-ignore
+import type { NotifyNumberList } from '../models';
+// @ts-ignore
+import type { NotifySESStatusResult } from '../models';
+// @ts-ignore
+import type { NotifySMS } from '../models';
+// @ts-ignore
+import type { NotifySendGridStatusResult } from '../models';
+// @ts-ignore
+import type { NotifySendMessageInput } from '../models';
+// @ts-ignore
+import type { NotifyStats } from '../models';
+// @ts-ignore
+import type { NotifySummary } from '../models';
+// @ts-ignore
+import type { NotifyVerificationInput } from '../models';
+// @ts-ignore
+import type { NotifyVerificationResult } from '../models';
 // @ts-ignore
 import type { ProblemDetails } from '../models';
 /**
@@ -80,13 +120,162 @@ export const NotifyApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
-         * Reports that the notify send surface is mounted.  It is a pure liveness probe: it answers 200 whenever this subsystem is mounted and checks nothing downstream, so an \"ok\" here says the routes are reachable, not that any provider credential is configured. The body is notifyd\'s verbatim, so probes and clients that keyed on the standalone service keep working unchanged.
-         * @summary Reports that the notify send surface is mounted.
+         * Ends a call this org placed. The holding is read for THIS org before the carrier is asked, for the reason releaseNumber gives one surface up: an id belonging to another tenant would otherwise be hung up by whoever guessed it.
+         * @summary Ends a call this org placed.
+         * @param {string} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getNotifyHealth: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/v1/notify/health`;
+        deleteTelCallsById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteTelCallsById', 'id', id)
+            const localVarPath = `/v1/tel/calls/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Checks the holding is THIS org\'s before it reaches the carrier. Without that read, an id belonging to another tenant would be released by whoever guessed it.
+         * @summary Checks the holding is THIS org\'s before it reaches the carrier.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteTelNumbersById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteTelNumbersById', 'id', id)
+            const localVarPath = `/v1/tel/numbers/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reads a page of the org\'s ledger, newest first: every message sent through POST /v1/email, and every message SES or SendGrid told of by its events, sent from anywhere on the org\'s account. It narrows by status, provider, a range of send time (since, until) and one recipient, and pages by cursor: pass the answer\'s next to read the page after.  GET /v1/email
+         * @summary Reads a page of the org\'s ledger, newest first: every message sent through POST /v1/email, and every message SES or SendGrid told of by its events, sent from anywhere on the org\'s account.
+         * @param {number} [limit] Limit is the most messages on the page (default 50, max 200).
+         * @param {string} [status] Status is one status to list: queued, sent, failed, delivered, opened, clicked, bounced or complained.
+         * @param {string} [provider] Provider is ses or sendgrid.
+         * @param {string} [since] Since is the earliest send time listed, RFC 3339.
+         * @param {string} [until] Until is the send time listing stops before, RFC 3339.
+         * @param {string} [recipient] Recipient lists the messages to one address.
+         * @param {string} [cursor] Cursor is the next of the page before; empty is the newest page.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEmail: async (limit?: number, status?: string, provider?: string, since?: string, until?: string, recipient?: string, cursor?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/email`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (provider !== undefined) {
+                localVarQueryParameter['provider'] = provider;
+            }
+
+            if (since !== undefined) {
+                localVarQueryParameter['since'] = since;
+            }
+
+            if (until !== undefined) {
+                localVarQueryParameter['until'] = until;
+            }
+
+            if (recipient !== undefined) {
+                localVarQueryParameter['recipient'] = recipient;
+            }
+
+            if (cursor !== undefined) {
+                localVarQueryParameter['cursor'] = cursor;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reads one message of the org\'s ledger, sent through this API or told of by its provider, with what became of it.  GET /v1/email/:id
+         * @summary Reads one message of the org\'s ledger, sent through this API or told of by its provider, with what became of it.
+         * @param {string} id ID is our id for the message (msg_…).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEmailById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getEmailById', 'id', id)
+            const localVarPath = `/v1/email/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -114,13 +303,533 @@ export const NotifyApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
-         * Delivers one transactional message by email or SMS through the caller org\'s own provider credential.  The channel comes from the body — sms or email — and the provider credential is read from KMS at orgs/<org>/notify/<service>/<key>, never from the environment. The org is the validated principal\'s, never a client-supplied value, so a caller can only ever send as their own tenant; an unauthenticated caller gets 401. Naming no provider picks the one whose credentials are actually configured (Twilio, then Plivo for SMS; Twilio Email, then SMTP for email) and fails closed when none is. Delivery is synchronous and per recipient: one recipient answers the bare {message_id,status} outcome, several answer the {items:[…]} envelope. A terminal provider failure is a 200 whose status is failed with the reason in error, never a transport error. sync=true is REQUIRED — an async dispatch answers 503, because the queue plane that would run it is owned elsewhere. The message body wins verbatim when present; otherwise template_id (or the event name) selects a built-in template rendered against template_vars.
-         * @summary Delivers one transactional message by email or SMS through the caller org\'s own provider credential.
-         * @param {NotifyNotifySend} notifyNotifySend 
+         * Reports the org\'s SendGrid configuration: whether it holds the credentials a send needs, the account\'s credits as SendGrid answers them, what the org\'s ledger counted sent by SendGrid in the last 24 hours, and the DNS records of the sending domain.  GET /v1/email/relay/status
+         * @summary Reports the org\'s SendGrid configuration: whether it holds the credentials a send needs, the account\'s credits as SendGrid answers them, what the org\'s ledger counted sent by SendGrid in the last 24 hours, and the DNS records of the sending domain.
+         * @param {string} [domain] Domain is an optional sending domain to generate SendGrid whitelabel DKIM, Return-Path, and DMARC records for.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        postNotifySend: async (notifyNotifySend: NotifyNotifySend, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getEmailRelayStatus: async (domain?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/email/relay/status`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (domain !== undefined) {
+                localVarQueryParameter['domain'] = domain;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reports the org\'s Amazon SES configuration: whether it holds the credentials a send needs, the account\'s limits as SES answers them (sandbox, sending enabled, 24-hour quota, rate, sent in the last 24 hours), what the org\'s ledger counted sent by SES in the last 24 hours, and the DNS records of the sending domain.  GET /v1/email/ses/status
+         * @summary Reports the org\'s Amazon SES configuration: whether it holds the credentials a send needs, the account\'s limits as SES answers them (sandbox, sending enabled, 24-hour quota, rate, sent in the last 24 hours), what the org\'s ledger counted sent by SES in the last 24 hours, and the DNS records of the sending domain.
+         * @param {string} [domain] Domain optionally specifies the sending domain to generate Easy DKIM and MAIL FROM records for.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEmailSesStatus: async (domain?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/email/ses/status`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (domain !== undefined) {
+                localVarQueryParameter['domain'] = domain;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Counts the org\'s mail over a range: sent, delivered, opened, clicked, bounced, complained and unsubscribed, each a count of messages, in all, by provider, by campaign and by day or hour (UTC). Mail sent around this API, from the org\'s own tools on its SES or SendGrid account, is counted from the providers\' events like mail sent through it.  GET /v1/email/stats
+         * @summary Counts the org\'s mail over a range: sent, delivered, opened, clicked, bounced, complained and unsubscribed, each a count of messages, in all, by provider, by campaign and by day or hour (UTC).
+         * @param {string} [since] Since is where the range starts, RFC 3339, rounded down to its day or hour. Empty is 30 days before Until by day, 48 hours by hour.
+         * @param {string} [until] Until is where the range ends, RFC 3339, rounded up to its day or hour. Empty is now.
+         * @param {string} [interval] Interval is day (default, at most 400 days) or hour (at most 31 days), in UTC.
+         * @param {string} [provider] Provider counts one rail only: ses or sendgrid.
+         * @param {string} [campaign] Campaign counts one campaign only.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEmailStats: async (since?: string, until?: string, interval?: string, provider?: string, campaign?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/email/stats`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (since !== undefined) {
+                localVarQueryParameter['since'] = since;
+            }
+
+            if (until !== undefined) {
+                localVarQueryParameter['until'] = until;
+            }
+
+            if (interval !== undefined) {
+                localVarQueryParameter['interval'] = interval;
+            }
+
+            if (provider !== undefined) {
+                localVarQueryParameter['provider'] = provider;
+            }
+
+            if (campaign !== undefined) {
+                localVarQueryParameter['campaign'] = campaign;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reports that the notify send surface is mounted.  It is a pure liveness probe: it answers 200 whenever this subsystem is mounted and checks nothing downstream, so an \"ok\" here says the routes are reachable, not that any provider credential is configured. The body is notifyd\'s verbatim, so probes and clients that keyed on the standalone service keep working unchanged.
+         * @summary Reports that the notify send surface is mounted.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getNotifyHealth: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/notify/health`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists the calls this org has placed or received, newest first. Like the message list beside it, these are our own records rather than the carrier\'s.  `clientRef` lists only the calls placed under that reference, inside this org: one that was never placed answers an empty list, which is how a caller whose answer was lost learns the call was not made.
+         * @summary Lists the calls this org has placed or received, newest first.
+         * @param {string} [clientRef] ClientRef lists only the records made under this clientRef. Absent lists all.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTelCalls: async (clientRef?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/tel/calls`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (clientRef !== undefined) {
+                localVarQueryParameter['ClientRef'] = clientRef;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists the messages this org has sent or received, newest first. Records from our own store, not the carrier\'s — so it is what this platform did on the org\'s behalf, which is the set an audit or a bill has to agree with.  `clientRef` lists only the messages sent under that reference, inside this org.
+         * @summary Lists the messages this org has sent or received, newest first.
+         * @param {string} [clientRef] ClientRef lists only the records made under this clientRef. Absent lists all.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTelMessages: async (clientRef?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/tel/messages`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (clientRef !== undefined) {
+                localVarQueryParameter['ClientRef'] = clientRef;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists the phone numbers this org HOLDS — the ones it has bought and not released. Distinct from the availability search one path down (`/numbers/available`), which asks the carrier what could be bought: this answers only from our own store, so it is what an org owns rather than what it could own.
+         * @summary Lists the phone numbers this org HOLDS — the ones it has bought and not released.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTelNumbers: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/tel/numbers`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Asks the carrier what is available to buy. Nothing is recorded — a search is not a holding, and treating it as one is how inventory leaks.
+         * @summary Asks the carrier what is available to buy.
+         * @param {string} [country] 
+         * @param {string} [area] 
+         * @param {string} [type] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTelNumbersAvailable: async (country?: string, area?: string, type?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/tel/numbers/available`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (country !== undefined) {
+                localVarQueryParameter['Country'] = country;
+            }
+
+            if (area !== undefined) {
+                localVarQueryParameter['Area'] = area;
+            }
+
+            if (type !== undefined) {
+                localVarQueryParameter['Type'] = type;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['Limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Counts what this org holds on the telephony plane: its numbers, its calls and its messages. The one read a dashboard makes before it asks for any list, so it answers three totals and no rows.
+         * @summary Counts what this org holds on the telephony plane: its numbers, its calls and its messages.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTelSummary: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/tel/summary`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Sends commercial email from the org through SES or SendGrid: one message per recipient, each carrying its own signed unsubscribe link in the footer and in List-Unsubscribe and List-Unsubscribe-Post (RFC 8058), and every http(s) link tagged with utm_source=email, utm_medium=<provider>, utm_campaign=<campaign>, utm_content=link<n> and from=<message id>, each only where the link does not carry it already. Every recipient is first asked of the one suppression check (marketing_clearance): an address the org\'s list holds, whose company unsubscribed, or that the platform blocks is not sent to, and is answered in refused with status 422 and the reason; when every recipient is refused the request is 422. A list that cannot answer sends nothing (503).  The rail is the provider the request pins (ses or sendgrid), else the org\'s default (PUT /v1/email/provider), else SES, else SendGrid, whichever the org holds credentials for; anything else is 400. Every message is kept in the org\'s ledger (GET /v1/email), counted (GET /v1/email/stats), stated on the event stream as email_sent, and put on the CRM record of the person the org holds for the address. The same idempotency key and recipient send once. Transactional mail (a code, a receipt) is not this route\'s: it goes by /v1/notify, which no opt-out stops.  POST /v1/email
+         * @summary Sends commercial email from the org through SES or SendGrid: one message per recipient, each carrying its own signed unsubscribe link in the footer and in List-Unsubscribe and List-Unsubscribe-Post (RFC 8058), and every http(s) link tagged with utm_source=email, utm_medium=<provider>, utm_campaign=<campaign>, utm_content=link<n> and from=<message id>, each only where the link does not carry it already.
+         * @param {NotifySendMessageInput} notifySendMessageInput 
+         * @param {string} [idempotencyKey] IdempotencyKey names the send, so a retried request sends each recipient\&#39;s message once: the same key and recipient name the same message.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postEmail: async (notifySendMessageInput: NotifySendMessageInput, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'notifySendMessageInput' is not null or undefined
+            assertParamExists('postEmail', 'notifySendMessageInput', notifySendMessageInput)
+            const localVarPath = `/v1/email`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            if (idempotencyKey != null) {
+                localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
+            }
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(notifySendMessageInput, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Evaluates an email address using explicitly selected, composable checks.  A signed-in caller only: the SMTP check connects to the address\'s mail server from ours, so an anonymous caller could probe mailboxes and get our addresses blocked. Each caller may run 120 checks an hour and 20 of them SMTP probes, and the deployment 6,000 and 400; past either is 429.  POST /v1/email/verify
+         * @summary Evaluates an email address using explicitly selected, composable checks.
+         * @param {NotifyVerificationInput} notifyVerificationInput 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postEmailVerify: async (notifyVerificationInput: NotifyVerificationInput, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'notifyVerificationInput' is not null or undefined
+            assertParamExists('postEmailVerify', 'notifyVerificationInput', notifyVerificationInput)
+            const localVarPath = `/v1/email/verify`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(notifyVerificationInput, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Receives SendGrid\'s Signed Event Webhook: the delivery is an array of events, signed (ECDSA P-256, SHA-256) over its timestamp header followed by the body, under the public key the organization holds (the webhook-public-key credential). A delivery signed more than ten minutes from now is refused, so a captured one cannot be replayed.  POST /v1/email/webhooks/sendgrid?org=<org>
+         * @summary Receives SendGrid\'s Signed Event Webhook: the delivery is an array of events, signed (ECDSA P-256, SHA-256) over its timestamp header followed by the body, under the public key the organization holds (the webhook-public-key credential).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postEmailWebhooksSendgrid: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/email/webhooks/sendgrid`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Receives Amazon SES events as an SNS HTTPS subscription delivers them. The organization is named in the address (?org=) and holds the SNS topic its events arrive on (the sns-topic-arn credential): a message is accepted when it is signed by SNS, is from that topic, and its certificate comes from that topic\'s region. A subscription confirmation is completed the same way and records nothing.  POST /v1/email/webhooks/ses?org=<org>
+         * @summary Receives Amazon SES events as an SNS HTTPS subscription delivers them.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postEmailWebhooksSes: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/email/webhooks/ses`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Delivers one transactional message by email or SMS through the caller org\'s own provider credential.  The channel comes from the body — sms or email — and the provider credential is read from KMS at orgs/<org>/notify/<service>/<key>, never from the environment. The org is the validated principal\'s, never a client-supplied value, so a caller can only ever send as their own tenant; an unauthenticated caller gets 401. Naming no provider picks the one whose credentials are actually configured (Twilio, then Plivo for SMS; Twilio Email, then SMTP for email) and fails closed when none is. Delivery is synchronous and per recipient: one recipient answers the bare {message_id,status} outcome, several answer the {items:[…]} envelope. A provider failure is a 200 whose status is failed, when the message provably did not leave, or unknown, when the provider was reached and did not answer and may have delivered, with the reason in error; never a transport error. sync=true is REQUIRED — an async dispatch answers 503, because the queue plane that would run it is owned elsewhere. The message body wins verbatim when present; otherwise template_id (or the event name) selects a built-in template rendered against template_vars.  An Idempotency-Key header makes a retry safe. The same key with the same message, in this org, answers what the first send answered and sends nothing; the same key with another message is 409, and so is a send under a key another send is still using. A key under which every recipient failed is given back, so it can send again, when no provider was asked or the provider refused the request (a 4xx). A key whose provider did not answer (a timeout, a dropped connection, a 5xx) stays claimed, as does one whose first send stopped before it finished: both answer 409 with code idempotency_key_stuck, unless another recipient was sent, and then the answer is the batch\'s, with the status unknown on the recipient that may have received it. Find out whether the message arrived before sending it again under a new key. A key is at most 128 characters.
+         * @summary Delivers one transactional message by email or SMS through the caller org\'s own provider credential.
+         * @param {NotifyNotifySend} notifyNotifySend 
+         * @param {string} [idempotencyKey] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postNotifySend: async (notifyNotifySend: NotifyNotifySend, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'notifyNotifySend' is not null or undefined
             assertParamExists('postNotifySend', 'notifyNotifySend', notifyNotifySend)
             const localVarPath = `/v1/notify/send`;
@@ -143,6 +852,9 @@ export const NotifyApiAxiosParamCreator = function (configuration?: Configuratio
     
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
+            if (idempotencyKey != null) {
+                localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
+            }
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -154,13 +866,14 @@ export const NotifyApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
-         * Delivers one transactional email through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to email, OVERRIDING whatever the body names — so a body that says sms still goes out as mail. The provider is the org\'s own email credential from KMS (Twilio Email, then SMTP), resolved for the validated principal\'s org; an unauthenticated caller gets 401. Subject is carried on the email channel only.
+         * Delivers one transactional email through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to email, OVERRIDING whatever the body names — so a body that says sms still goes out as mail. The provider is the org\'s own email credential from KMS (Twilio Email, then SMTP), resolved for the validated principal\'s org; an unauthenticated caller gets 401. Subject is carried on the email channel only.  An Idempotency-Key header makes a retry safe, as on the generic send: a repeat with the same key and message answers the first send and sends nothing.
          * @summary Delivers one transactional email through the caller org\'s own provider credential.
          * @param {NotifyNotifySend} notifyNotifySend 
+         * @param {string} [idempotencyKey] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        postNotifySendEmail: async (notifyNotifySend: NotifyNotifySend, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        postNotifySendEmail: async (notifyNotifySend: NotifyNotifySend, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'notifyNotifySend' is not null or undefined
             assertParamExists('postNotifySendEmail', 'notifyNotifySend', notifyNotifySend)
             const localVarPath = `/v1/notify/send/email`;
@@ -183,6 +896,9 @@ export const NotifyApiAxiosParamCreator = function (configuration?: Configuratio
     
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
+            if (idempotencyKey != null) {
+                localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
+            }
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -194,13 +910,14 @@ export const NotifyApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
-         * Delivers one transactional SMS through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to sms, OVERRIDING whatever the body names — so a body that says email still goes out as a text message. The provider is the org\'s own SMS credential from KMS (Twilio, then Plivo), resolved for the validated principal\'s org; an unauthenticated caller gets 401.
+         * Delivers one transactional SMS through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to sms, OVERRIDING whatever the body names — so a body that says email still goes out as a text message. The provider is the org\'s own SMS credential from KMS (Twilio, then Plivo), resolved for the validated principal\'s org; an unauthenticated caller gets 401.  An Idempotency-Key header makes a retry safe, as on the generic send: a repeat with the same key and message answers the first send and sends nothing.
          * @summary Delivers one transactional SMS through the caller org\'s own provider credential.
          * @param {NotifyNotifySend} notifyNotifySend 
+         * @param {string} [idempotencyKey] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        postNotifySendSms: async (notifyNotifySend: NotifyNotifySend, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        postNotifySendSms: async (notifyNotifySend: NotifyNotifySend, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'notifyNotifySend' is not null or undefined
             assertParamExists('postNotifySendSms', 'notifyNotifySend', notifyNotifySend)
             const localVarPath = `/v1/notify/send/sms`;
@@ -223,10 +940,181 @@ export const NotifyApiAxiosParamCreator = function (configuration?: Configuratio
     
             localVarHeaderParameter['Content-Type'] = 'application/json';
 
+            if (idempotencyKey != null) {
+                localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
+            }
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(notifyNotifySend, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Dials. An `agent` names a Hanzo assistant to answer it; the call is refused up front when no assistant plane is configured, because a call that connects to silence has already cost the person who answered it.  Send an Idempotency-Key to make a retry the same call: dialled once, and a repeat answers the first call. The same key with another request is 409. A key whose first call stopped before it finished answers 409 with code idempotency_key_stuck: find out whether the call was placed before sending it again under a new key. A key is at most 128 characters of UTF-8. Send a `clientRef` to find the call again by your own reference.
+         * @summary Dials.
+         * @param {NotifyCallInput} notifyCallInput 
+         * @param {string} [idempotencyKey] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postTelCalls: async (notifyCallInput: NotifyCallInput, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'notifyCallInput' is not null or undefined
+            assertParamExists('postTelCalls', 'notifyCallInput', notifyCallInput)
+            const localVarPath = `/v1/tel/calls`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            if (idempotencyKey != null) {
+                localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
+            }
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(notifyCallInput, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Sends a message from one of this org\'s own numbers.  `from` must be a number the org HOLDS, checked against the store rather than taken on trust — a caller that could send from any number could impersonate one, and the carrier would deliver it. `to` is required, and the body needs text or media, because a message with neither is delivered as nothing and billed as something.  Send an Idempotency-Key to make a retry the same message: sent once, and a repeat answers the first. The same key with another message is 409. A key whose first send stopped before it finished answers 409 with code idempotency_key_stuck: find out whether the message arrived before sending it again under a new key. A key is at most 128 characters of UTF-8. Send a `clientRef` to find the message again by your own reference.
+         * @summary Sends a message from one of this org\'s own numbers.
+         * @param {NotifyMessageInput} notifyMessageInput 
+         * @param {string} [idempotencyKey] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postTelMessages: async (notifyMessageInput: NotifyMessageInput, idempotencyKey?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'notifyMessageInput' is not null or undefined
+            assertParamExists('postTelMessages', 'notifyMessageInput', notifyMessageInput)
+            const localVarPath = `/v1/tel/messages`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            if (idempotencyKey != null) {
+                localVarHeaderParameter['Idempotency-Key'] = String(idempotencyKey);
+            }
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(notifyMessageInput, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Provisions with the carrier FIRST and records second. The other order records a holding that may not exist, and a number the platform believes it owns but cannot use is worse than one it failed to buy.
+         * @summary Provisions with the carrier FIRST and records second.
+         * @param {NotifyBuyInput} notifyBuyInput 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postTelNumbers: async (notifyBuyInput: NotifyBuyInput, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'notifyBuyInput' is not null or undefined
+            assertParamExists('postTelNumbers', 'notifyBuyInput', notifyBuyInput)
+            const localVarPath = `/v1/tel/numbers`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(notifyBuyInput, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Sets the provider the org\'s mail leaves by when a send pins none: ses or sendgrid. With none set it is SES, else SendGrid, whichever the org holds credentials for; a send that pins one goes by it. Org admin only, and on the audit trail (email.provider.set) before it takes effect.  PUT /v1/email/provider
+         * @summary Sets the provider the org\'s mail leaves by when a send pins none: ses or sendgrid.
+         * @param {NotifyChoice} notifyChoice 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putEmailProvider: async (notifyChoice: NotifyChoice, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'notifyChoice' is not null or undefined
+            assertParamExists('putEmailProvider', 'notifyChoice', notifyChoice)
+            const localVarPath = `/v1/email/provider`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(notifyChoice, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -306,6 +1194,107 @@ export const NotifyApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Ends a call this org placed. The holding is read for THIS org before the carrier is asked, for the reason releaseNumber gives one surface up: an id belonging to another tenant would otherwise be hung up by whoever guessed it.
+         * @summary Ends a call this org placed.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteTelCallsById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteTelCallsById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotifyApi.deleteTelCallsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Checks the holding is THIS org\'s before it reaches the carrier. Without that read, an id belonging to another tenant would be released by whoever guessed it.
+         * @summary Checks the holding is THIS org\'s before it reaches the carrier.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteTelNumbersById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteTelNumbersById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotifyApi.deleteTelNumbersById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reads a page of the org\'s ledger, newest first: every message sent through POST /v1/email, and every message SES or SendGrid told of by its events, sent from anywhere on the org\'s account. It narrows by status, provider, a range of send time (since, until) and one recipient, and pages by cursor: pass the answer\'s next to read the page after.  GET /v1/email
+         * @summary Reads a page of the org\'s ledger, newest first: every message sent through POST /v1/email, and every message SES or SendGrid told of by its events, sent from anywhere on the org\'s account.
+         * @param {number} [limit] Limit is the most messages on the page (default 50, max 200).
+         * @param {string} [status] Status is one status to list: queued, sent, failed, delivered, opened, clicked, bounced or complained.
+         * @param {string} [provider] Provider is ses or sendgrid.
+         * @param {string} [since] Since is the earliest send time listed, RFC 3339.
+         * @param {string} [until] Until is the send time listing stops before, RFC 3339.
+         * @param {string} [recipient] Recipient lists the messages to one address.
+         * @param {string} [cursor] Cursor is the next of the page before; empty is the newest page.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getEmail(limit?: number, status?: string, provider?: string, since?: string, until?: string, recipient?: string, cursor?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotifyListMessagesResult>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEmail(limit, status, provider, since, until, recipient, cursor, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotifyApi.getEmail']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reads one message of the org\'s ledger, sent through this API or told of by its provider, with what became of it.  GET /v1/email/:id
+         * @summary Reads one message of the org\'s ledger, sent through this API or told of by its provider, with what became of it.
+         * @param {string} id ID is our id for the message (msg_…).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getEmailById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotifyMessageRecord>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEmailById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotifyApi.getEmailById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reports the org\'s SendGrid configuration: whether it holds the credentials a send needs, the account\'s credits as SendGrid answers them, what the org\'s ledger counted sent by SendGrid in the last 24 hours, and the DNS records of the sending domain.  GET /v1/email/relay/status
+         * @summary Reports the org\'s SendGrid configuration: whether it holds the credentials a send needs, the account\'s credits as SendGrid answers them, what the org\'s ledger counted sent by SendGrid in the last 24 hours, and the DNS records of the sending domain.
+         * @param {string} [domain] Domain is an optional sending domain to generate SendGrid whitelabel DKIM, Return-Path, and DMARC records for.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getEmailRelayStatus(domain?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotifySendGridStatusResult>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEmailRelayStatus(domain, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotifyApi.getEmailRelayStatus']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reports the org\'s Amazon SES configuration: whether it holds the credentials a send needs, the account\'s limits as SES answers them (sandbox, sending enabled, 24-hour quota, rate, sent in the last 24 hours), what the org\'s ledger counted sent by SES in the last 24 hours, and the DNS records of the sending domain.  GET /v1/email/ses/status
+         * @summary Reports the org\'s Amazon SES configuration: whether it holds the credentials a send needs, the account\'s limits as SES answers them (sandbox, sending enabled, 24-hour quota, rate, sent in the last 24 hours), what the org\'s ledger counted sent by SES in the last 24 hours, and the DNS records of the sending domain.
+         * @param {string} [domain] Domain optionally specifies the sending domain to generate Easy DKIM and MAIL FROM records for.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getEmailSesStatus(domain?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotifySESStatusResult>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEmailSesStatus(domain, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotifyApi.getEmailSesStatus']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Counts the org\'s mail over a range: sent, delivered, opened, clicked, bounced, complained and unsubscribed, each a count of messages, in all, by provider, by campaign and by day or hour (UTC). Mail sent around this API, from the org\'s own tools on its SES or SendGrid account, is counted from the providers\' events like mail sent through it.  GET /v1/email/stats
+         * @summary Counts the org\'s mail over a range: sent, delivered, opened, clicked, bounced, complained and unsubscribed, each a count of messages, in all, by provider, by campaign and by day or hour (UTC).
+         * @param {string} [since] Since is where the range starts, RFC 3339, rounded down to its day or hour. Empty is 30 days before Until by day, 48 hours by hour.
+         * @param {string} [until] Until is where the range ends, RFC 3339, rounded up to its day or hour. Empty is now.
+         * @param {string} [interval] Interval is day (default, at most 400 days) or hour (at most 31 days), in UTC.
+         * @param {string} [provider] Provider counts one rail only: ses or sendgrid.
+         * @param {string} [campaign] Campaign counts one campaign only.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getEmailStats(since?: string, until?: string, interval?: string, provider?: string, campaign?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotifyStats>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEmailStats(since, until, interval, provider, campaign, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotifyApi.getEmailStats']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Reports that the notify send surface is mounted.  It is a pure liveness probe: it answers 200 whenever this subsystem is mounted and checks nothing downstream, so an \"ok\" here says the routes are reachable, not that any provider credential is configured. The body is notifyd\'s verbatim, so probes and clients that keyed on the standalone service keep working unchanged.
          * @summary Reports that the notify send surface is mounted.
          * @param {*} [options] Override http request option.
@@ -318,42 +1307,216 @@ export const NotifyApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Delivers one transactional message by email or SMS through the caller org\'s own provider credential.  The channel comes from the body — sms or email — and the provider credential is read from KMS at orgs/<org>/notify/<service>/<key>, never from the environment. The org is the validated principal\'s, never a client-supplied value, so a caller can only ever send as their own tenant; an unauthenticated caller gets 401. Naming no provider picks the one whose credentials are actually configured (Twilio, then Plivo for SMS; Twilio Email, then SMTP for email) and fails closed when none is. Delivery is synchronous and per recipient: one recipient answers the bare {message_id,status} outcome, several answer the {items:[…]} envelope. A terminal provider failure is a 200 whose status is failed with the reason in error, never a transport error. sync=true is REQUIRED — an async dispatch answers 503, because the queue plane that would run it is owned elsewhere. The message body wins verbatim when present; otherwise template_id (or the event name) selects a built-in template rendered against template_vars.
-         * @summary Delivers one transactional message by email or SMS through the caller org\'s own provider credential.
-         * @param {NotifyNotifySend} notifyNotifySend 
+         * Lists the calls this org has placed or received, newest first. Like the message list beside it, these are our own records rather than the carrier\'s.  `clientRef` lists only the calls placed under that reference, inside this org: one that was never placed answers an empty list, which is how a caller whose answer was lost learns the call was not made.
+         * @summary Lists the calls this org has placed or received, newest first.
+         * @param {string} [clientRef] ClientRef lists only the records made under this clientRef. Absent lists all.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async postNotifySend(notifyNotifySend: NotifyNotifySend, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.postNotifySend(notifyNotifySend, options);
+        async getTelCalls(clientRef?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotifyCallList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTelCalls(clientRef, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotifyApi.getTelCalls']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists the messages this org has sent or received, newest first. Records from our own store, not the carrier\'s — so it is what this platform did on the org\'s behalf, which is the set an audit or a bill has to agree with.  `clientRef` lists only the messages sent under that reference, inside this org.
+         * @summary Lists the messages this org has sent or received, newest first.
+         * @param {string} [clientRef] ClientRef lists only the records made under this clientRef. Absent lists all.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getTelMessages(clientRef?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotifyMessageList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTelMessages(clientRef, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotifyApi.getTelMessages']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists the phone numbers this org HOLDS — the ones it has bought and not released. Distinct from the availability search one path down (`/numbers/available`), which asks the carrier what could be bought: this answers only from our own store, so it is what an org owns rather than what it could own.
+         * @summary Lists the phone numbers this org HOLDS — the ones it has bought and not released.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getTelNumbers(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotifyNumberList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTelNumbers(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotifyApi.getTelNumbers']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Asks the carrier what is available to buy. Nothing is recorded — a search is not a holding, and treating it as one is how inventory leaks.
+         * @summary Asks the carrier what is available to buy.
+         * @param {string} [country] 
+         * @param {string} [area] 
+         * @param {string} [type] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getTelNumbersAvailable(country?: string, area?: string, type?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotifyNumberList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTelNumbersAvailable(country, area, type, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotifyApi.getTelNumbersAvailable']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Counts what this org holds on the telephony plane: its numbers, its calls and its messages. The one read a dashboard makes before it asks for any list, so it answers three totals and no rows.
+         * @summary Counts what this org holds on the telephony plane: its numbers, its calls and its messages.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getTelSummary(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotifySummary>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTelSummary(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotifyApi.getTelSummary']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Sends commercial email from the org through SES or SendGrid: one message per recipient, each carrying its own signed unsubscribe link in the footer and in List-Unsubscribe and List-Unsubscribe-Post (RFC 8058), and every http(s) link tagged with utm_source=email, utm_medium=<provider>, utm_campaign=<campaign>, utm_content=link<n> and from=<message id>, each only where the link does not carry it already. Every recipient is first asked of the one suppression check (marketing_clearance): an address the org\'s list holds, whose company unsubscribed, or that the platform blocks is not sent to, and is answered in refused with status 422 and the reason; when every recipient is refused the request is 422. A list that cannot answer sends nothing (503).  The rail is the provider the request pins (ses or sendgrid), else the org\'s default (PUT /v1/email/provider), else SES, else SendGrid, whichever the org holds credentials for; anything else is 400. Every message is kept in the org\'s ledger (GET /v1/email), counted (GET /v1/email/stats), stated on the event stream as email_sent, and put on the CRM record of the person the org holds for the address. The same idempotency key and recipient send once. Transactional mail (a code, a receipt) is not this route\'s: it goes by /v1/notify, which no opt-out stops.  POST /v1/email
+         * @summary Sends commercial email from the org through SES or SendGrid: one message per recipient, each carrying its own signed unsubscribe link in the footer and in List-Unsubscribe and List-Unsubscribe-Post (RFC 8058), and every http(s) link tagged with utm_source=email, utm_medium=<provider>, utm_campaign=<campaign>, utm_content=link<n> and from=<message id>, each only where the link does not carry it already.
+         * @param {NotifySendMessageInput} notifySendMessageInput 
+         * @param {string} [idempotencyKey] IdempotencyKey names the send, so a retried request sends each recipient\&#39;s message once: the same key and recipient name the same message.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postEmail(notifySendMessageInput: NotifySendMessageInput, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotifyDispatch>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postEmail(notifySendMessageInput, idempotencyKey, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotifyApi.postEmail']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Evaluates an email address using explicitly selected, composable checks.  A signed-in caller only: the SMTP check connects to the address\'s mail server from ours, so an anonymous caller could probe mailboxes and get our addresses blocked. Each caller may run 120 checks an hour and 20 of them SMTP probes, and the deployment 6,000 and 400; past either is 429.  POST /v1/email/verify
+         * @summary Evaluates an email address using explicitly selected, composable checks.
+         * @param {NotifyVerificationInput} notifyVerificationInput 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postEmailVerify(notifyVerificationInput: NotifyVerificationInput, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotifyVerificationResult>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postEmailVerify(notifyVerificationInput, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotifyApi.postEmailVerify']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Receives SendGrid\'s Signed Event Webhook: the delivery is an array of events, signed (ECDSA P-256, SHA-256) over its timestamp header followed by the body, under the public key the organization holds (the webhook-public-key credential). A delivery signed more than ten minutes from now is refused, so a captured one cannot be replayed.  POST /v1/email/webhooks/sendgrid?org=<org>
+         * @summary Receives SendGrid\'s Signed Event Webhook: the delivery is an array of events, signed (ECDSA P-256, SHA-256) over its timestamp header followed by the body, under the public key the organization holds (the webhook-public-key credential).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postEmailWebhooksSendgrid(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postEmailWebhooksSendgrid(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotifyApi.postEmailWebhooksSendgrid']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Receives Amazon SES events as an SNS HTTPS subscription delivers them. The organization is named in the address (?org=) and holds the SNS topic its events arrive on (the sns-topic-arn credential): a message is accepted when it is signed by SNS, is from that topic, and its certificate comes from that topic\'s region. A subscription confirmation is completed the same way and records nothing.  POST /v1/email/webhooks/ses?org=<org>
+         * @summary Receives Amazon SES events as an SNS HTTPS subscription delivers them.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postEmailWebhooksSes(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postEmailWebhooksSes(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotifyApi.postEmailWebhooksSes']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Delivers one transactional message by email or SMS through the caller org\'s own provider credential.  The channel comes from the body — sms or email — and the provider credential is read from KMS at orgs/<org>/notify/<service>/<key>, never from the environment. The org is the validated principal\'s, never a client-supplied value, so a caller can only ever send as their own tenant; an unauthenticated caller gets 401. Naming no provider picks the one whose credentials are actually configured (Twilio, then Plivo for SMS; Twilio Email, then SMTP for email) and fails closed when none is. Delivery is synchronous and per recipient: one recipient answers the bare {message_id,status} outcome, several answer the {items:[…]} envelope. A provider failure is a 200 whose status is failed, when the message provably did not leave, or unknown, when the provider was reached and did not answer and may have delivered, with the reason in error; never a transport error. sync=true is REQUIRED — an async dispatch answers 503, because the queue plane that would run it is owned elsewhere. The message body wins verbatim when present; otherwise template_id (or the event name) selects a built-in template rendered against template_vars.  An Idempotency-Key header makes a retry safe. The same key with the same message, in this org, answers what the first send answered and sends nothing; the same key with another message is 409, and so is a send under a key another send is still using. A key under which every recipient failed is given back, so it can send again, when no provider was asked or the provider refused the request (a 4xx). A key whose provider did not answer (a timeout, a dropped connection, a 5xx) stays claimed, as does one whose first send stopped before it finished: both answer 409 with code idempotency_key_stuck, unless another recipient was sent, and then the answer is the batch\'s, with the status unknown on the recipient that may have received it. Find out whether the message arrived before sending it again under a new key. A key is at most 128 characters.
+         * @summary Delivers one transactional message by email or SMS through the caller org\'s own provider credential.
+         * @param {NotifyNotifySend} notifyNotifySend 
+         * @param {string} [idempotencyKey] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postNotifySend(notifyNotifySend: NotifyNotifySend, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postNotifySend(notifyNotifySend, idempotencyKey, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['NotifyApi.postNotifySend']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Delivers one transactional email through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to email, OVERRIDING whatever the body names — so a body that says sms still goes out as mail. The provider is the org\'s own email credential from KMS (Twilio Email, then SMTP), resolved for the validated principal\'s org; an unauthenticated caller gets 401. Subject is carried on the email channel only.
+         * Delivers one transactional email through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to email, OVERRIDING whatever the body names — so a body that says sms still goes out as mail. The provider is the org\'s own email credential from KMS (Twilio Email, then SMTP), resolved for the validated principal\'s org; an unauthenticated caller gets 401. Subject is carried on the email channel only.  An Idempotency-Key header makes a retry safe, as on the generic send: a repeat with the same key and message answers the first send and sends nothing.
          * @summary Delivers one transactional email through the caller org\'s own provider credential.
          * @param {NotifyNotifySend} notifyNotifySend 
+         * @param {string} [idempotencyKey] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async postNotifySendEmail(notifyNotifySend: NotifyNotifySend, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.postNotifySendEmail(notifyNotifySend, options);
+        async postNotifySendEmail(notifyNotifySend: NotifyNotifySend, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postNotifySendEmail(notifyNotifySend, idempotencyKey, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['NotifyApi.postNotifySendEmail']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Delivers one transactional SMS through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to sms, OVERRIDING whatever the body names — so a body that says email still goes out as a text message. The provider is the org\'s own SMS credential from KMS (Twilio, then Plivo), resolved for the validated principal\'s org; an unauthenticated caller gets 401.
+         * Delivers one transactional SMS through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to sms, OVERRIDING whatever the body names — so a body that says email still goes out as a text message. The provider is the org\'s own SMS credential from KMS (Twilio, then Plivo), resolved for the validated principal\'s org; an unauthenticated caller gets 401.  An Idempotency-Key header makes a retry safe, as on the generic send: a repeat with the same key and message answers the first send and sends nothing.
          * @summary Delivers one transactional SMS through the caller org\'s own provider credential.
          * @param {NotifyNotifySend} notifyNotifySend 
+         * @param {string} [idempotencyKey] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async postNotifySendSms(notifyNotifySend: NotifyNotifySend, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.postNotifySendSms(notifyNotifySend, options);
+        async postNotifySendSms(notifyNotifySend: NotifyNotifySend, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postNotifySendSms(notifyNotifySend, idempotencyKey, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['NotifyApi.postNotifySendSms']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Dials. An `agent` names a Hanzo assistant to answer it; the call is refused up front when no assistant plane is configured, because a call that connects to silence has already cost the person who answered it.  Send an Idempotency-Key to make a retry the same call: dialled once, and a repeat answers the first call. The same key with another request is 409. A key whose first call stopped before it finished answers 409 with code idempotency_key_stuck: find out whether the call was placed before sending it again under a new key. A key is at most 128 characters of UTF-8. Send a `clientRef` to find the call again by your own reference.
+         * @summary Dials.
+         * @param {NotifyCallInput} notifyCallInput 
+         * @param {string} [idempotencyKey] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postTelCalls(notifyCallInput: NotifyCallInput, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotifyCall>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postTelCalls(notifyCallInput, idempotencyKey, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotifyApi.postTelCalls']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Sends a message from one of this org\'s own numbers.  `from` must be a number the org HOLDS, checked against the store rather than taken on trust — a caller that could send from any number could impersonate one, and the carrier would deliver it. `to` is required, and the body needs text or media, because a message with neither is delivered as nothing and billed as something.  Send an Idempotency-Key to make a retry the same message: sent once, and a repeat answers the first. The same key with another message is 409. A key whose first send stopped before it finished answers 409 with code idempotency_key_stuck: find out whether the message arrived before sending it again under a new key. A key is at most 128 characters of UTF-8. Send a `clientRef` to find the message again by your own reference.
+         * @summary Sends a message from one of this org\'s own numbers.
+         * @param {NotifyMessageInput} notifyMessageInput 
+         * @param {string} [idempotencyKey] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postTelMessages(notifyMessageInput: NotifyMessageInput, idempotencyKey?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotifySMS>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postTelMessages(notifyMessageInput, idempotencyKey, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotifyApi.postTelMessages']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Provisions with the carrier FIRST and records second. The other order records a holding that may not exist, and a number the platform believes it owns but cannot use is worse than one it failed to buy.
+         * @summary Provisions with the carrier FIRST and records second.
+         * @param {NotifyBuyInput} notifyBuyInput 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postTelNumbers(notifyBuyInput: NotifyBuyInput, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotifyNumber>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postTelNumbers(notifyBuyInput, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotifyApi.postTelNumbers']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Sets the provider the org\'s mail leaves by when a send pins none: ses or sendgrid. With none set it is SES, else SendGrid, whichever the org holds credentials for; a send that pins one goes by it. Org admin only, and on the audit trail (email.provider.set) before it takes effect.  PUT /v1/email/provider
+         * @summary Sets the provider the org\'s mail leaves by when a send pins none: ses or sendgrid.
+         * @param {NotifyChoice} notifyChoice 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async putEmailProvider(notifyChoice: NotifyChoice, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotifyChoice>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.putEmailProvider(notifyChoice, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotifyApi.putEmailProvider']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -392,6 +1555,76 @@ export const NotifyApiFactory = function (configuration?: Configuration, basePat
             return localVarFp.deleteNotifyCredentialsByProviderByKey(requestParameters.provider, requestParameters.key, options).then((request) => request(axios, basePath));
         },
         /**
+         * Ends a call this org placed. The holding is read for THIS org before the carrier is asked, for the reason releaseNumber gives one surface up: an id belonging to another tenant would otherwise be hung up by whoever guessed it.
+         * @summary Ends a call this org placed.
+         * @param {NotifyApiDeleteTelCallsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteTelCallsById(requestParameters: NotifyApiDeleteTelCallsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.deleteTelCallsById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Checks the holding is THIS org\'s before it reaches the carrier. Without that read, an id belonging to another tenant would be released by whoever guessed it.
+         * @summary Checks the holding is THIS org\'s before it reaches the carrier.
+         * @param {NotifyApiDeleteTelNumbersByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteTelNumbersById(requestParameters: NotifyApiDeleteTelNumbersByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.deleteTelNumbersById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reads a page of the org\'s ledger, newest first: every message sent through POST /v1/email, and every message SES or SendGrid told of by its events, sent from anywhere on the org\'s account. It narrows by status, provider, a range of send time (since, until) and one recipient, and pages by cursor: pass the answer\'s next to read the page after.  GET /v1/email
+         * @summary Reads a page of the org\'s ledger, newest first: every message sent through POST /v1/email, and every message SES or SendGrid told of by its events, sent from anywhere on the org\'s account.
+         * @param {NotifyApiGetEmailRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEmail(requestParameters: NotifyApiGetEmailRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<NotifyListMessagesResult> {
+            return localVarFp.getEmail(requestParameters.limit, requestParameters.status, requestParameters.provider, requestParameters.since, requestParameters.until, requestParameters.recipient, requestParameters.cursor, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reads one message of the org\'s ledger, sent through this API or told of by its provider, with what became of it.  GET /v1/email/:id
+         * @summary Reads one message of the org\'s ledger, sent through this API or told of by its provider, with what became of it.
+         * @param {NotifyApiGetEmailByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEmailById(requestParameters: NotifyApiGetEmailByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<NotifyMessageRecord> {
+            return localVarFp.getEmailById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reports the org\'s SendGrid configuration: whether it holds the credentials a send needs, the account\'s credits as SendGrid answers them, what the org\'s ledger counted sent by SendGrid in the last 24 hours, and the DNS records of the sending domain.  GET /v1/email/relay/status
+         * @summary Reports the org\'s SendGrid configuration: whether it holds the credentials a send needs, the account\'s credits as SendGrid answers them, what the org\'s ledger counted sent by SendGrid in the last 24 hours, and the DNS records of the sending domain.
+         * @param {NotifyApiGetEmailRelayStatusRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEmailRelayStatus(requestParameters: NotifyApiGetEmailRelayStatusRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<NotifySendGridStatusResult> {
+            return localVarFp.getEmailRelayStatus(requestParameters.domain, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reports the org\'s Amazon SES configuration: whether it holds the credentials a send needs, the account\'s limits as SES answers them (sandbox, sending enabled, 24-hour quota, rate, sent in the last 24 hours), what the org\'s ledger counted sent by SES in the last 24 hours, and the DNS records of the sending domain.  GET /v1/email/ses/status
+         * @summary Reports the org\'s Amazon SES configuration: whether it holds the credentials a send needs, the account\'s limits as SES answers them (sandbox, sending enabled, 24-hour quota, rate, sent in the last 24 hours), what the org\'s ledger counted sent by SES in the last 24 hours, and the DNS records of the sending domain.
+         * @param {NotifyApiGetEmailSesStatusRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEmailSesStatus(requestParameters: NotifyApiGetEmailSesStatusRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<NotifySESStatusResult> {
+            return localVarFp.getEmailSesStatus(requestParameters.domain, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Counts the org\'s mail over a range: sent, delivered, opened, clicked, bounced, complained and unsubscribed, each a count of messages, in all, by provider, by campaign and by day or hour (UTC). Mail sent around this API, from the org\'s own tools on its SES or SendGrid account, is counted from the providers\' events like mail sent through it.  GET /v1/email/stats
+         * @summary Counts the org\'s mail over a range: sent, delivered, opened, clicked, bounced, complained and unsubscribed, each a count of messages, in all, by provider, by campaign and by day or hour (UTC).
+         * @param {NotifyApiGetEmailStatsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEmailStats(requestParameters: NotifyApiGetEmailStatsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<NotifyStats> {
+            return localVarFp.getEmailStats(requestParameters.since, requestParameters.until, requestParameters.interval, requestParameters.provider, requestParameters.campaign, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Reports that the notify send surface is mounted.  It is a pure liveness probe: it answers 200 whenever this subsystem is mounted and checks nothing downstream, so an \"ok\" here says the routes are reachable, not that any provider credential is configured. The body is notifyd\'s verbatim, so probes and clients that keyed on the standalone service keep working unchanged.
          * @summary Reports that the notify send surface is mounted.
          * @param {*} [options] Override http request option.
@@ -401,34 +1634,160 @@ export const NotifyApiFactory = function (configuration?: Configuration, basePat
             return localVarFp.getNotifyHealth(options).then((request) => request(axios, basePath));
         },
         /**
-         * Delivers one transactional message by email or SMS through the caller org\'s own provider credential.  The channel comes from the body — sms or email — and the provider credential is read from KMS at orgs/<org>/notify/<service>/<key>, never from the environment. The org is the validated principal\'s, never a client-supplied value, so a caller can only ever send as their own tenant; an unauthenticated caller gets 401. Naming no provider picks the one whose credentials are actually configured (Twilio, then Plivo for SMS; Twilio Email, then SMTP for email) and fails closed when none is. Delivery is synchronous and per recipient: one recipient answers the bare {message_id,status} outcome, several answer the {items:[…]} envelope. A terminal provider failure is a 200 whose status is failed with the reason in error, never a transport error. sync=true is REQUIRED — an async dispatch answers 503, because the queue plane that would run it is owned elsewhere. The message body wins verbatim when present; otherwise template_id (or the event name) selects a built-in template rendered against template_vars.
+         * Lists the calls this org has placed or received, newest first. Like the message list beside it, these are our own records rather than the carrier\'s.  `clientRef` lists only the calls placed under that reference, inside this org: one that was never placed answers an empty list, which is how a caller whose answer was lost learns the call was not made.
+         * @summary Lists the calls this org has placed or received, newest first.
+         * @param {NotifyApiGetTelCallsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTelCalls(requestParameters: NotifyApiGetTelCallsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<NotifyCallList> {
+            return localVarFp.getTelCalls(requestParameters.clientRef, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists the messages this org has sent or received, newest first. Records from our own store, not the carrier\'s — so it is what this platform did on the org\'s behalf, which is the set an audit or a bill has to agree with.  `clientRef` lists only the messages sent under that reference, inside this org.
+         * @summary Lists the messages this org has sent or received, newest first.
+         * @param {NotifyApiGetTelMessagesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTelMessages(requestParameters: NotifyApiGetTelMessagesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<NotifyMessageList> {
+            return localVarFp.getTelMessages(requestParameters.clientRef, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists the phone numbers this org HOLDS — the ones it has bought and not released. Distinct from the availability search one path down (`/numbers/available`), which asks the carrier what could be bought: this answers only from our own store, so it is what an org owns rather than what it could own.
+         * @summary Lists the phone numbers this org HOLDS — the ones it has bought and not released.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTelNumbers(options?: RawAxiosRequestConfig): AxiosPromise<NotifyNumberList> {
+            return localVarFp.getTelNumbers(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Asks the carrier what is available to buy. Nothing is recorded — a search is not a holding, and treating it as one is how inventory leaks.
+         * @summary Asks the carrier what is available to buy.
+         * @param {NotifyApiGetTelNumbersAvailableRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTelNumbersAvailable(requestParameters: NotifyApiGetTelNumbersAvailableRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<NotifyNumberList> {
+            return localVarFp.getTelNumbersAvailable(requestParameters.country, requestParameters.area, requestParameters.type, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Counts what this org holds on the telephony plane: its numbers, its calls and its messages. The one read a dashboard makes before it asks for any list, so it answers three totals and no rows.
+         * @summary Counts what this org holds on the telephony plane: its numbers, its calls and its messages.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTelSummary(options?: RawAxiosRequestConfig): AxiosPromise<NotifySummary> {
+            return localVarFp.getTelSummary(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Sends commercial email from the org through SES or SendGrid: one message per recipient, each carrying its own signed unsubscribe link in the footer and in List-Unsubscribe and List-Unsubscribe-Post (RFC 8058), and every http(s) link tagged with utm_source=email, utm_medium=<provider>, utm_campaign=<campaign>, utm_content=link<n> and from=<message id>, each only where the link does not carry it already. Every recipient is first asked of the one suppression check (marketing_clearance): an address the org\'s list holds, whose company unsubscribed, or that the platform blocks is not sent to, and is answered in refused with status 422 and the reason; when every recipient is refused the request is 422. A list that cannot answer sends nothing (503).  The rail is the provider the request pins (ses or sendgrid), else the org\'s default (PUT /v1/email/provider), else SES, else SendGrid, whichever the org holds credentials for; anything else is 400. Every message is kept in the org\'s ledger (GET /v1/email), counted (GET /v1/email/stats), stated on the event stream as email_sent, and put on the CRM record of the person the org holds for the address. The same idempotency key and recipient send once. Transactional mail (a code, a receipt) is not this route\'s: it goes by /v1/notify, which no opt-out stops.  POST /v1/email
+         * @summary Sends commercial email from the org through SES or SendGrid: one message per recipient, each carrying its own signed unsubscribe link in the footer and in List-Unsubscribe and List-Unsubscribe-Post (RFC 8058), and every http(s) link tagged with utm_source=email, utm_medium=<provider>, utm_campaign=<campaign>, utm_content=link<n> and from=<message id>, each only where the link does not carry it already.
+         * @param {NotifyApiPostEmailRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postEmail(requestParameters: NotifyApiPostEmailRequest, options?: RawAxiosRequestConfig): AxiosPromise<NotifyDispatch> {
+            return localVarFp.postEmail(requestParameters.notifySendMessageInput, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Evaluates an email address using explicitly selected, composable checks.  A signed-in caller only: the SMTP check connects to the address\'s mail server from ours, so an anonymous caller could probe mailboxes and get our addresses blocked. Each caller may run 120 checks an hour and 20 of them SMTP probes, and the deployment 6,000 and 400; past either is 429.  POST /v1/email/verify
+         * @summary Evaluates an email address using explicitly selected, composable checks.
+         * @param {NotifyApiPostEmailVerifyRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postEmailVerify(requestParameters: NotifyApiPostEmailVerifyRequest, options?: RawAxiosRequestConfig): AxiosPromise<NotifyVerificationResult> {
+            return localVarFp.postEmailVerify(requestParameters.notifyVerificationInput, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Receives SendGrid\'s Signed Event Webhook: the delivery is an array of events, signed (ECDSA P-256, SHA-256) over its timestamp header followed by the body, under the public key the organization holds (the webhook-public-key credential). A delivery signed more than ten minutes from now is refused, so a captured one cannot be replayed.  POST /v1/email/webhooks/sendgrid?org=<org>
+         * @summary Receives SendGrid\'s Signed Event Webhook: the delivery is an array of events, signed (ECDSA P-256, SHA-256) over its timestamp header followed by the body, under the public key the organization holds (the webhook-public-key credential).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postEmailWebhooksSendgrid(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postEmailWebhooksSendgrid(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Receives Amazon SES events as an SNS HTTPS subscription delivers them. The organization is named in the address (?org=) and holds the SNS topic its events arrive on (the sns-topic-arn credential): a message is accepted when it is signed by SNS, is from that topic, and its certificate comes from that topic\'s region. A subscription confirmation is completed the same way and records nothing.  POST /v1/email/webhooks/ses?org=<org>
+         * @summary Receives Amazon SES events as an SNS HTTPS subscription delivers them.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postEmailWebhooksSes(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postEmailWebhooksSes(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Delivers one transactional message by email or SMS through the caller org\'s own provider credential.  The channel comes from the body — sms or email — and the provider credential is read from KMS at orgs/<org>/notify/<service>/<key>, never from the environment. The org is the validated principal\'s, never a client-supplied value, so a caller can only ever send as their own tenant; an unauthenticated caller gets 401. Naming no provider picks the one whose credentials are actually configured (Twilio, then Plivo for SMS; Twilio Email, then SMTP for email) and fails closed when none is. Delivery is synchronous and per recipient: one recipient answers the bare {message_id,status} outcome, several answer the {items:[…]} envelope. A provider failure is a 200 whose status is failed, when the message provably did not leave, or unknown, when the provider was reached and did not answer and may have delivered, with the reason in error; never a transport error. sync=true is REQUIRED — an async dispatch answers 503, because the queue plane that would run it is owned elsewhere. The message body wins verbatim when present; otherwise template_id (or the event name) selects a built-in template rendered against template_vars.  An Idempotency-Key header makes a retry safe. The same key with the same message, in this org, answers what the first send answered and sends nothing; the same key with another message is 409, and so is a send under a key another send is still using. A key under which every recipient failed is given back, so it can send again, when no provider was asked or the provider refused the request (a 4xx). A key whose provider did not answer (a timeout, a dropped connection, a 5xx) stays claimed, as does one whose first send stopped before it finished: both answer 409 with code idempotency_key_stuck, unless another recipient was sent, and then the answer is the batch\'s, with the status unknown on the recipient that may have received it. Find out whether the message arrived before sending it again under a new key. A key is at most 128 characters.
          * @summary Delivers one transactional message by email or SMS through the caller org\'s own provider credential.
          * @param {NotifyApiPostNotifySendRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         postNotifySend(requestParameters: NotifyApiPostNotifySendRequest, options?: RawAxiosRequestConfig): AxiosPromise<any> {
-            return localVarFp.postNotifySend(requestParameters.notifyNotifySend, options).then((request) => request(axios, basePath));
+            return localVarFp.postNotifySend(requestParameters.notifyNotifySend, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
         },
         /**
-         * Delivers one transactional email through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to email, OVERRIDING whatever the body names — so a body that says sms still goes out as mail. The provider is the org\'s own email credential from KMS (Twilio Email, then SMTP), resolved for the validated principal\'s org; an unauthenticated caller gets 401. Subject is carried on the email channel only.
+         * Delivers one transactional email through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to email, OVERRIDING whatever the body names — so a body that says sms still goes out as mail. The provider is the org\'s own email credential from KMS (Twilio Email, then SMTP), resolved for the validated principal\'s org; an unauthenticated caller gets 401. Subject is carried on the email channel only.  An Idempotency-Key header makes a retry safe, as on the generic send: a repeat with the same key and message answers the first send and sends nothing.
          * @summary Delivers one transactional email through the caller org\'s own provider credential.
          * @param {NotifyApiPostNotifySendEmailRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         postNotifySendEmail(requestParameters: NotifyApiPostNotifySendEmailRequest, options?: RawAxiosRequestConfig): AxiosPromise<any> {
-            return localVarFp.postNotifySendEmail(requestParameters.notifyNotifySend, options).then((request) => request(axios, basePath));
+            return localVarFp.postNotifySendEmail(requestParameters.notifyNotifySend, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
         },
         /**
-         * Delivers one transactional SMS through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to sms, OVERRIDING whatever the body names — so a body that says email still goes out as a text message. The provider is the org\'s own SMS credential from KMS (Twilio, then Plivo), resolved for the validated principal\'s org; an unauthenticated caller gets 401.
+         * Delivers one transactional SMS through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to sms, OVERRIDING whatever the body names — so a body that says email still goes out as a text message. The provider is the org\'s own SMS credential from KMS (Twilio, then Plivo), resolved for the validated principal\'s org; an unauthenticated caller gets 401.  An Idempotency-Key header makes a retry safe, as on the generic send: a repeat with the same key and message answers the first send and sends nothing.
          * @summary Delivers one transactional SMS through the caller org\'s own provider credential.
          * @param {NotifyApiPostNotifySendSmsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         postNotifySendSms(requestParameters: NotifyApiPostNotifySendSmsRequest, options?: RawAxiosRequestConfig): AxiosPromise<any> {
-            return localVarFp.postNotifySendSms(requestParameters.notifyNotifySend, options).then((request) => request(axios, basePath));
+            return localVarFp.postNotifySendSms(requestParameters.notifyNotifySend, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Dials. An `agent` names a Hanzo assistant to answer it; the call is refused up front when no assistant plane is configured, because a call that connects to silence has already cost the person who answered it.  Send an Idempotency-Key to make a retry the same call: dialled once, and a repeat answers the first call. The same key with another request is 409. A key whose first call stopped before it finished answers 409 with code idempotency_key_stuck: find out whether the call was placed before sending it again under a new key. A key is at most 128 characters of UTF-8. Send a `clientRef` to find the call again by your own reference.
+         * @summary Dials.
+         * @param {NotifyApiPostTelCallsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postTelCalls(requestParameters: NotifyApiPostTelCallsRequest, options?: RawAxiosRequestConfig): AxiosPromise<NotifyCall> {
+            return localVarFp.postTelCalls(requestParameters.notifyCallInput, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Sends a message from one of this org\'s own numbers.  `from` must be a number the org HOLDS, checked against the store rather than taken on trust — a caller that could send from any number could impersonate one, and the carrier would deliver it. `to` is required, and the body needs text or media, because a message with neither is delivered as nothing and billed as something.  Send an Idempotency-Key to make a retry the same message: sent once, and a repeat answers the first. The same key with another message is 409. A key whose first send stopped before it finished answers 409 with code idempotency_key_stuck: find out whether the message arrived before sending it again under a new key. A key is at most 128 characters of UTF-8. Send a `clientRef` to find the message again by your own reference.
+         * @summary Sends a message from one of this org\'s own numbers.
+         * @param {NotifyApiPostTelMessagesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postTelMessages(requestParameters: NotifyApiPostTelMessagesRequest, options?: RawAxiosRequestConfig): AxiosPromise<NotifySMS> {
+            return localVarFp.postTelMessages(requestParameters.notifyMessageInput, requestParameters.idempotencyKey, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Provisions with the carrier FIRST and records second. The other order records a holding that may not exist, and a number the platform believes it owns but cannot use is worse than one it failed to buy.
+         * @summary Provisions with the carrier FIRST and records second.
+         * @param {NotifyApiPostTelNumbersRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postTelNumbers(requestParameters: NotifyApiPostTelNumbersRequest, options?: RawAxiosRequestConfig): AxiosPromise<NotifyNumber> {
+            return localVarFp.postTelNumbers(requestParameters.notifyBuyInput, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Sets the provider the org\'s mail leaves by when a send pins none: ses or sendgrid. With none set it is SES, else SendGrid, whichever the org holds credentials for; a send that pins one goes by it. Org admin only, and on the audit trail (email.provider.set) before it takes effect.  PUT /v1/email/provider
+         * @summary Sets the provider the org\'s mail leaves by when a send pins none: ses or sendgrid.
+         * @param {NotifyApiPutEmailProviderRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putEmailProvider(requestParameters: NotifyApiPutEmailProviderRequest, options?: RawAxiosRequestConfig): AxiosPromise<NotifyChoice> {
+            return localVarFp.putEmailProvider(requestParameters.notifyChoice, options).then((request) => request(axios, basePath));
         },
         /**
          * Sets one of your org\'s notify provider credentials.  The value is sealed in KMS under your org and read by notify alone, at the moment it sends; no route answers it back, this one included. Setting a key that is already set replaces it, which is how a credential is rotated, and the next send uses the new value. The key must be one the provider reads — Twilio\'s account-sid, auth-token and from-number, say — and anything else is a 400 naming the keys it does read. An unknown provider is a 404.  Org admin only: a credential set here is what every message the org sends goes out with.
@@ -465,6 +1824,272 @@ export interface NotifyApiDeleteNotifyCredentialsByProviderByKeyRequest {
 }
 
 /**
+ * Request parameters for deleteTelCallsById operation in NotifyApi.
+ * @export
+ * @interface NotifyApiDeleteTelCallsByIdRequest
+ */
+export interface NotifyApiDeleteTelCallsByIdRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof NotifyApiDeleteTelCallsById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for deleteTelNumbersById operation in NotifyApi.
+ * @export
+ * @interface NotifyApiDeleteTelNumbersByIdRequest
+ */
+export interface NotifyApiDeleteTelNumbersByIdRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof NotifyApiDeleteTelNumbersById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getEmail operation in NotifyApi.
+ * @export
+ * @interface NotifyApiGetEmailRequest
+ */
+export interface NotifyApiGetEmailRequest {
+    /**
+     * Limit is the most messages on the page (default 50, max 200).
+     * @type {number}
+     * @memberof NotifyApiGetEmail
+     */
+    readonly limit?: number
+
+    /**
+     * Status is one status to list: queued, sent, failed, delivered, opened, clicked, bounced or complained.
+     * @type {string}
+     * @memberof NotifyApiGetEmail
+     */
+    readonly status?: string
+
+    /**
+     * Provider is ses or sendgrid.
+     * @type {string}
+     * @memberof NotifyApiGetEmail
+     */
+    readonly provider?: string
+
+    /**
+     * Since is the earliest send time listed, RFC 3339.
+     * @type {string}
+     * @memberof NotifyApiGetEmail
+     */
+    readonly since?: string
+
+    /**
+     * Until is the send time listing stops before, RFC 3339.
+     * @type {string}
+     * @memberof NotifyApiGetEmail
+     */
+    readonly until?: string
+
+    /**
+     * Recipient lists the messages to one address.
+     * @type {string}
+     * @memberof NotifyApiGetEmail
+     */
+    readonly recipient?: string
+
+    /**
+     * Cursor is the next of the page before; empty is the newest page.
+     * @type {string}
+     * @memberof NotifyApiGetEmail
+     */
+    readonly cursor?: string
+}
+
+/**
+ * Request parameters for getEmailById operation in NotifyApi.
+ * @export
+ * @interface NotifyApiGetEmailByIdRequest
+ */
+export interface NotifyApiGetEmailByIdRequest {
+    /**
+     * ID is our id for the message (msg_…).
+     * @type {string}
+     * @memberof NotifyApiGetEmailById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getEmailRelayStatus operation in NotifyApi.
+ * @export
+ * @interface NotifyApiGetEmailRelayStatusRequest
+ */
+export interface NotifyApiGetEmailRelayStatusRequest {
+    /**
+     * Domain is an optional sending domain to generate SendGrid whitelabel DKIM, Return-Path, and DMARC records for.
+     * @type {string}
+     * @memberof NotifyApiGetEmailRelayStatus
+     */
+    readonly domain?: string
+}
+
+/**
+ * Request parameters for getEmailSesStatus operation in NotifyApi.
+ * @export
+ * @interface NotifyApiGetEmailSesStatusRequest
+ */
+export interface NotifyApiGetEmailSesStatusRequest {
+    /**
+     * Domain optionally specifies the sending domain to generate Easy DKIM and MAIL FROM records for.
+     * @type {string}
+     * @memberof NotifyApiGetEmailSesStatus
+     */
+    readonly domain?: string
+}
+
+/**
+ * Request parameters for getEmailStats operation in NotifyApi.
+ * @export
+ * @interface NotifyApiGetEmailStatsRequest
+ */
+export interface NotifyApiGetEmailStatsRequest {
+    /**
+     * Since is where the range starts, RFC 3339, rounded down to its day or hour. Empty is 30 days before Until by day, 48 hours by hour.
+     * @type {string}
+     * @memberof NotifyApiGetEmailStats
+     */
+    readonly since?: string
+
+    /**
+     * Until is where the range ends, RFC 3339, rounded up to its day or hour. Empty is now.
+     * @type {string}
+     * @memberof NotifyApiGetEmailStats
+     */
+    readonly until?: string
+
+    /**
+     * Interval is day (default, at most 400 days) or hour (at most 31 days), in UTC.
+     * @type {string}
+     * @memberof NotifyApiGetEmailStats
+     */
+    readonly interval?: string
+
+    /**
+     * Provider counts one rail only: ses or sendgrid.
+     * @type {string}
+     * @memberof NotifyApiGetEmailStats
+     */
+    readonly provider?: string
+
+    /**
+     * Campaign counts one campaign only.
+     * @type {string}
+     * @memberof NotifyApiGetEmailStats
+     */
+    readonly campaign?: string
+}
+
+/**
+ * Request parameters for getTelCalls operation in NotifyApi.
+ * @export
+ * @interface NotifyApiGetTelCallsRequest
+ */
+export interface NotifyApiGetTelCallsRequest {
+    /**
+     * ClientRef lists only the records made under this clientRef. Absent lists all.
+     * @type {string}
+     * @memberof NotifyApiGetTelCalls
+     */
+    readonly clientRef?: string
+}
+
+/**
+ * Request parameters for getTelMessages operation in NotifyApi.
+ * @export
+ * @interface NotifyApiGetTelMessagesRequest
+ */
+export interface NotifyApiGetTelMessagesRequest {
+    /**
+     * ClientRef lists only the records made under this clientRef. Absent lists all.
+     * @type {string}
+     * @memberof NotifyApiGetTelMessages
+     */
+    readonly clientRef?: string
+}
+
+/**
+ * Request parameters for getTelNumbersAvailable operation in NotifyApi.
+ * @export
+ * @interface NotifyApiGetTelNumbersAvailableRequest
+ */
+export interface NotifyApiGetTelNumbersAvailableRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof NotifyApiGetTelNumbersAvailable
+     */
+    readonly country?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof NotifyApiGetTelNumbersAvailable
+     */
+    readonly area?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof NotifyApiGetTelNumbersAvailable
+     */
+    readonly type?: string
+
+    /**
+     * 
+     * @type {number}
+     * @memberof NotifyApiGetTelNumbersAvailable
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for postEmail operation in NotifyApi.
+ * @export
+ * @interface NotifyApiPostEmailRequest
+ */
+export interface NotifyApiPostEmailRequest {
+    /**
+     * 
+     * @type {NotifySendMessageInput}
+     * @memberof NotifyApiPostEmail
+     */
+    readonly notifySendMessageInput: NotifySendMessageInput
+
+    /**
+     * IdempotencyKey names the send, so a retried request sends each recipient\&#39;s message once: the same key and recipient name the same message.
+     * @type {string}
+     * @memberof NotifyApiPostEmail
+     */
+    readonly idempotencyKey?: string
+}
+
+/**
+ * Request parameters for postEmailVerify operation in NotifyApi.
+ * @export
+ * @interface NotifyApiPostEmailVerifyRequest
+ */
+export interface NotifyApiPostEmailVerifyRequest {
+    /**
+     * 
+     * @type {NotifyVerificationInput}
+     * @memberof NotifyApiPostEmailVerify
+     */
+    readonly notifyVerificationInput: NotifyVerificationInput
+}
+
+/**
  * Request parameters for postNotifySend operation in NotifyApi.
  * @export
  * @interface NotifyApiPostNotifySendRequest
@@ -476,6 +2101,13 @@ export interface NotifyApiPostNotifySendRequest {
      * @memberof NotifyApiPostNotifySend
      */
     readonly notifyNotifySend: NotifyNotifySend
+
+    /**
+     * 
+     * @type {string}
+     * @memberof NotifyApiPostNotifySend
+     */
+    readonly idempotencyKey?: string
 }
 
 /**
@@ -490,6 +2122,13 @@ export interface NotifyApiPostNotifySendEmailRequest {
      * @memberof NotifyApiPostNotifySendEmail
      */
     readonly notifyNotifySend: NotifyNotifySend
+
+    /**
+     * 
+     * @type {string}
+     * @memberof NotifyApiPostNotifySendEmail
+     */
+    readonly idempotencyKey?: string
 }
 
 /**
@@ -504,6 +2143,83 @@ export interface NotifyApiPostNotifySendSmsRequest {
      * @memberof NotifyApiPostNotifySendSms
      */
     readonly notifyNotifySend: NotifyNotifySend
+
+    /**
+     * 
+     * @type {string}
+     * @memberof NotifyApiPostNotifySendSms
+     */
+    readonly idempotencyKey?: string
+}
+
+/**
+ * Request parameters for postTelCalls operation in NotifyApi.
+ * @export
+ * @interface NotifyApiPostTelCallsRequest
+ */
+export interface NotifyApiPostTelCallsRequest {
+    /**
+     * 
+     * @type {NotifyCallInput}
+     * @memberof NotifyApiPostTelCalls
+     */
+    readonly notifyCallInput: NotifyCallInput
+
+    /**
+     * 
+     * @type {string}
+     * @memberof NotifyApiPostTelCalls
+     */
+    readonly idempotencyKey?: string
+}
+
+/**
+ * Request parameters for postTelMessages operation in NotifyApi.
+ * @export
+ * @interface NotifyApiPostTelMessagesRequest
+ */
+export interface NotifyApiPostTelMessagesRequest {
+    /**
+     * 
+     * @type {NotifyMessageInput}
+     * @memberof NotifyApiPostTelMessages
+     */
+    readonly notifyMessageInput: NotifyMessageInput
+
+    /**
+     * 
+     * @type {string}
+     * @memberof NotifyApiPostTelMessages
+     */
+    readonly idempotencyKey?: string
+}
+
+/**
+ * Request parameters for postTelNumbers operation in NotifyApi.
+ * @export
+ * @interface NotifyApiPostTelNumbersRequest
+ */
+export interface NotifyApiPostTelNumbersRequest {
+    /**
+     * 
+     * @type {NotifyBuyInput}
+     * @memberof NotifyApiPostTelNumbers
+     */
+    readonly notifyBuyInput: NotifyBuyInput
+}
+
+/**
+ * Request parameters for putEmailProvider operation in NotifyApi.
+ * @export
+ * @interface NotifyApiPutEmailProviderRequest
+ */
+export interface NotifyApiPutEmailProviderRequest {
+    /**
+     * 
+     * @type {NotifyChoice}
+     * @memberof NotifyApiPutEmailProvider
+     */
+    readonly notifyChoice: NotifyChoice
 }
 
 /**
@@ -554,6 +2270,90 @@ export class NotifyApi extends BaseAPI {
     }
 
     /**
+     * Ends a call this org placed. The holding is read for THIS org before the carrier is asked, for the reason releaseNumber gives one surface up: an id belonging to another tenant would otherwise be hung up by whoever guessed it.
+     * @summary Ends a call this org placed.
+     * @param {NotifyApiDeleteTelCallsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NotifyApi
+     */
+    public deleteTelCallsById(requestParameters: NotifyApiDeleteTelCallsByIdRequest, options?: RawAxiosRequestConfig) {
+        return NotifyApiFp(this.configuration).deleteTelCallsById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Checks the holding is THIS org\'s before it reaches the carrier. Without that read, an id belonging to another tenant would be released by whoever guessed it.
+     * @summary Checks the holding is THIS org\'s before it reaches the carrier.
+     * @param {NotifyApiDeleteTelNumbersByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NotifyApi
+     */
+    public deleteTelNumbersById(requestParameters: NotifyApiDeleteTelNumbersByIdRequest, options?: RawAxiosRequestConfig) {
+        return NotifyApiFp(this.configuration).deleteTelNumbersById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reads a page of the org\'s ledger, newest first: every message sent through POST /v1/email, and every message SES or SendGrid told of by its events, sent from anywhere on the org\'s account. It narrows by status, provider, a range of send time (since, until) and one recipient, and pages by cursor: pass the answer\'s next to read the page after.  GET /v1/email
+     * @summary Reads a page of the org\'s ledger, newest first: every message sent through POST /v1/email, and every message SES or SendGrid told of by its events, sent from anywhere on the org\'s account.
+     * @param {NotifyApiGetEmailRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NotifyApi
+     */
+    public getEmail(requestParameters: NotifyApiGetEmailRequest = {}, options?: RawAxiosRequestConfig) {
+        return NotifyApiFp(this.configuration).getEmail(requestParameters.limit, requestParameters.status, requestParameters.provider, requestParameters.since, requestParameters.until, requestParameters.recipient, requestParameters.cursor, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reads one message of the org\'s ledger, sent through this API or told of by its provider, with what became of it.  GET /v1/email/:id
+     * @summary Reads one message of the org\'s ledger, sent through this API or told of by its provider, with what became of it.
+     * @param {NotifyApiGetEmailByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NotifyApi
+     */
+    public getEmailById(requestParameters: NotifyApiGetEmailByIdRequest, options?: RawAxiosRequestConfig) {
+        return NotifyApiFp(this.configuration).getEmailById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reports the org\'s SendGrid configuration: whether it holds the credentials a send needs, the account\'s credits as SendGrid answers them, what the org\'s ledger counted sent by SendGrid in the last 24 hours, and the DNS records of the sending domain.  GET /v1/email/relay/status
+     * @summary Reports the org\'s SendGrid configuration: whether it holds the credentials a send needs, the account\'s credits as SendGrid answers them, what the org\'s ledger counted sent by SendGrid in the last 24 hours, and the DNS records of the sending domain.
+     * @param {NotifyApiGetEmailRelayStatusRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NotifyApi
+     */
+    public getEmailRelayStatus(requestParameters: NotifyApiGetEmailRelayStatusRequest = {}, options?: RawAxiosRequestConfig) {
+        return NotifyApiFp(this.configuration).getEmailRelayStatus(requestParameters.domain, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reports the org\'s Amazon SES configuration: whether it holds the credentials a send needs, the account\'s limits as SES answers them (sandbox, sending enabled, 24-hour quota, rate, sent in the last 24 hours), what the org\'s ledger counted sent by SES in the last 24 hours, and the DNS records of the sending domain.  GET /v1/email/ses/status
+     * @summary Reports the org\'s Amazon SES configuration: whether it holds the credentials a send needs, the account\'s limits as SES answers them (sandbox, sending enabled, 24-hour quota, rate, sent in the last 24 hours), what the org\'s ledger counted sent by SES in the last 24 hours, and the DNS records of the sending domain.
+     * @param {NotifyApiGetEmailSesStatusRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NotifyApi
+     */
+    public getEmailSesStatus(requestParameters: NotifyApiGetEmailSesStatusRequest = {}, options?: RawAxiosRequestConfig) {
+        return NotifyApiFp(this.configuration).getEmailSesStatus(requestParameters.domain, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Counts the org\'s mail over a range: sent, delivered, opened, clicked, bounced, complained and unsubscribed, each a count of messages, in all, by provider, by campaign and by day or hour (UTC). Mail sent around this API, from the org\'s own tools on its SES or SendGrid account, is counted from the providers\' events like mail sent through it.  GET /v1/email/stats
+     * @summary Counts the org\'s mail over a range: sent, delivered, opened, clicked, bounced, complained and unsubscribed, each a count of messages, in all, by provider, by campaign and by day or hour (UTC).
+     * @param {NotifyApiGetEmailStatsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NotifyApi
+     */
+    public getEmailStats(requestParameters: NotifyApiGetEmailStatsRequest = {}, options?: RawAxiosRequestConfig) {
+        return NotifyApiFp(this.configuration).getEmailStats(requestParameters.since, requestParameters.until, requestParameters.interval, requestParameters.provider, requestParameters.campaign, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Reports that the notify send surface is mounted.  It is a pure liveness probe: it answers 200 whenever this subsystem is mounted and checks nothing downstream, so an \"ok\" here says the routes are reachable, not that any provider credential is configured. The body is notifyd\'s verbatim, so probes and clients that keyed on the standalone service keep working unchanged.
      * @summary Reports that the notify send surface is mounted.
      * @param {*} [options] Override http request option.
@@ -565,7 +2365,111 @@ export class NotifyApi extends BaseAPI {
     }
 
     /**
-     * Delivers one transactional message by email or SMS through the caller org\'s own provider credential.  The channel comes from the body — sms or email — and the provider credential is read from KMS at orgs/<org>/notify/<service>/<key>, never from the environment. The org is the validated principal\'s, never a client-supplied value, so a caller can only ever send as their own tenant; an unauthenticated caller gets 401. Naming no provider picks the one whose credentials are actually configured (Twilio, then Plivo for SMS; Twilio Email, then SMTP for email) and fails closed when none is. Delivery is synchronous and per recipient: one recipient answers the bare {message_id,status} outcome, several answer the {items:[…]} envelope. A terminal provider failure is a 200 whose status is failed with the reason in error, never a transport error. sync=true is REQUIRED — an async dispatch answers 503, because the queue plane that would run it is owned elsewhere. The message body wins verbatim when present; otherwise template_id (or the event name) selects a built-in template rendered against template_vars.
+     * Lists the calls this org has placed or received, newest first. Like the message list beside it, these are our own records rather than the carrier\'s.  `clientRef` lists only the calls placed under that reference, inside this org: one that was never placed answers an empty list, which is how a caller whose answer was lost learns the call was not made.
+     * @summary Lists the calls this org has placed or received, newest first.
+     * @param {NotifyApiGetTelCallsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NotifyApi
+     */
+    public getTelCalls(requestParameters: NotifyApiGetTelCallsRequest = {}, options?: RawAxiosRequestConfig) {
+        return NotifyApiFp(this.configuration).getTelCalls(requestParameters.clientRef, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists the messages this org has sent or received, newest first. Records from our own store, not the carrier\'s — so it is what this platform did on the org\'s behalf, which is the set an audit or a bill has to agree with.  `clientRef` lists only the messages sent under that reference, inside this org.
+     * @summary Lists the messages this org has sent or received, newest first.
+     * @param {NotifyApiGetTelMessagesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NotifyApi
+     */
+    public getTelMessages(requestParameters: NotifyApiGetTelMessagesRequest = {}, options?: RawAxiosRequestConfig) {
+        return NotifyApiFp(this.configuration).getTelMessages(requestParameters.clientRef, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists the phone numbers this org HOLDS — the ones it has bought and not released. Distinct from the availability search one path down (`/numbers/available`), which asks the carrier what could be bought: this answers only from our own store, so it is what an org owns rather than what it could own.
+     * @summary Lists the phone numbers this org HOLDS — the ones it has bought and not released.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NotifyApi
+     */
+    public getTelNumbers(options?: RawAxiosRequestConfig) {
+        return NotifyApiFp(this.configuration).getTelNumbers(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Asks the carrier what is available to buy. Nothing is recorded — a search is not a holding, and treating it as one is how inventory leaks.
+     * @summary Asks the carrier what is available to buy.
+     * @param {NotifyApiGetTelNumbersAvailableRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NotifyApi
+     */
+    public getTelNumbersAvailable(requestParameters: NotifyApiGetTelNumbersAvailableRequest = {}, options?: RawAxiosRequestConfig) {
+        return NotifyApiFp(this.configuration).getTelNumbersAvailable(requestParameters.country, requestParameters.area, requestParameters.type, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Counts what this org holds on the telephony plane: its numbers, its calls and its messages. The one read a dashboard makes before it asks for any list, so it answers three totals and no rows.
+     * @summary Counts what this org holds on the telephony plane: its numbers, its calls and its messages.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NotifyApi
+     */
+    public getTelSummary(options?: RawAxiosRequestConfig) {
+        return NotifyApiFp(this.configuration).getTelSummary(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Sends commercial email from the org through SES or SendGrid: one message per recipient, each carrying its own signed unsubscribe link in the footer and in List-Unsubscribe and List-Unsubscribe-Post (RFC 8058), and every http(s) link tagged with utm_source=email, utm_medium=<provider>, utm_campaign=<campaign>, utm_content=link<n> and from=<message id>, each only where the link does not carry it already. Every recipient is first asked of the one suppression check (marketing_clearance): an address the org\'s list holds, whose company unsubscribed, or that the platform blocks is not sent to, and is answered in refused with status 422 and the reason; when every recipient is refused the request is 422. A list that cannot answer sends nothing (503).  The rail is the provider the request pins (ses or sendgrid), else the org\'s default (PUT /v1/email/provider), else SES, else SendGrid, whichever the org holds credentials for; anything else is 400. Every message is kept in the org\'s ledger (GET /v1/email), counted (GET /v1/email/stats), stated on the event stream as email_sent, and put on the CRM record of the person the org holds for the address. The same idempotency key and recipient send once. Transactional mail (a code, a receipt) is not this route\'s: it goes by /v1/notify, which no opt-out stops.  POST /v1/email
+     * @summary Sends commercial email from the org through SES or SendGrid: one message per recipient, each carrying its own signed unsubscribe link in the footer and in List-Unsubscribe and List-Unsubscribe-Post (RFC 8058), and every http(s) link tagged with utm_source=email, utm_medium=<provider>, utm_campaign=<campaign>, utm_content=link<n> and from=<message id>, each only where the link does not carry it already.
+     * @param {NotifyApiPostEmailRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NotifyApi
+     */
+    public postEmail(requestParameters: NotifyApiPostEmailRequest, options?: RawAxiosRequestConfig) {
+        return NotifyApiFp(this.configuration).postEmail(requestParameters.notifySendMessageInput, requestParameters.idempotencyKey, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Evaluates an email address using explicitly selected, composable checks.  A signed-in caller only: the SMTP check connects to the address\'s mail server from ours, so an anonymous caller could probe mailboxes and get our addresses blocked. Each caller may run 120 checks an hour and 20 of them SMTP probes, and the deployment 6,000 and 400; past either is 429.  POST /v1/email/verify
+     * @summary Evaluates an email address using explicitly selected, composable checks.
+     * @param {NotifyApiPostEmailVerifyRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NotifyApi
+     */
+    public postEmailVerify(requestParameters: NotifyApiPostEmailVerifyRequest, options?: RawAxiosRequestConfig) {
+        return NotifyApiFp(this.configuration).postEmailVerify(requestParameters.notifyVerificationInput, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Receives SendGrid\'s Signed Event Webhook: the delivery is an array of events, signed (ECDSA P-256, SHA-256) over its timestamp header followed by the body, under the public key the organization holds (the webhook-public-key credential). A delivery signed more than ten minutes from now is refused, so a captured one cannot be replayed.  POST /v1/email/webhooks/sendgrid?org=<org>
+     * @summary Receives SendGrid\'s Signed Event Webhook: the delivery is an array of events, signed (ECDSA P-256, SHA-256) over its timestamp header followed by the body, under the public key the organization holds (the webhook-public-key credential).
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NotifyApi
+     */
+    public postEmailWebhooksSendgrid(options?: RawAxiosRequestConfig) {
+        return NotifyApiFp(this.configuration).postEmailWebhooksSendgrid(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Receives Amazon SES events as an SNS HTTPS subscription delivers them. The organization is named in the address (?org=) and holds the SNS topic its events arrive on (the sns-topic-arn credential): a message is accepted when it is signed by SNS, is from that topic, and its certificate comes from that topic\'s region. A subscription confirmation is completed the same way and records nothing.  POST /v1/email/webhooks/ses?org=<org>
+     * @summary Receives Amazon SES events as an SNS HTTPS subscription delivers them.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NotifyApi
+     */
+    public postEmailWebhooksSes(options?: RawAxiosRequestConfig) {
+        return NotifyApiFp(this.configuration).postEmailWebhooksSes(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Delivers one transactional message by email or SMS through the caller org\'s own provider credential.  The channel comes from the body — sms or email — and the provider credential is read from KMS at orgs/<org>/notify/<service>/<key>, never from the environment. The org is the validated principal\'s, never a client-supplied value, so a caller can only ever send as their own tenant; an unauthenticated caller gets 401. Naming no provider picks the one whose credentials are actually configured (Twilio, then Plivo for SMS; Twilio Email, then SMTP for email) and fails closed when none is. Delivery is synchronous and per recipient: one recipient answers the bare {message_id,status} outcome, several answer the {items:[…]} envelope. A provider failure is a 200 whose status is failed, when the message provably did not leave, or unknown, when the provider was reached and did not answer and may have delivered, with the reason in error; never a transport error. sync=true is REQUIRED — an async dispatch answers 503, because the queue plane that would run it is owned elsewhere. The message body wins verbatim when present; otherwise template_id (or the event name) selects a built-in template rendered against template_vars.  An Idempotency-Key header makes a retry safe. The same key with the same message, in this org, answers what the first send answered and sends nothing; the same key with another message is 409, and so is a send under a key another send is still using. A key under which every recipient failed is given back, so it can send again, when no provider was asked or the provider refused the request (a 4xx). A key whose provider did not answer (a timeout, a dropped connection, a 5xx) stays claimed, as does one whose first send stopped before it finished: both answer 409 with code idempotency_key_stuck, unless another recipient was sent, and then the answer is the batch\'s, with the status unknown on the recipient that may have received it. Find out whether the message arrived before sending it again under a new key. A key is at most 128 characters.
      * @summary Delivers one transactional message by email or SMS through the caller org\'s own provider credential.
      * @param {NotifyApiPostNotifySendRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -573,11 +2477,11 @@ export class NotifyApi extends BaseAPI {
      * @memberof NotifyApi
      */
     public postNotifySend(requestParameters: NotifyApiPostNotifySendRequest, options?: RawAxiosRequestConfig) {
-        return NotifyApiFp(this.configuration).postNotifySend(requestParameters.notifyNotifySend, options).then((request) => request(this.axios, this.basePath));
+        return NotifyApiFp(this.configuration).postNotifySend(requestParameters.notifyNotifySend, requestParameters.idempotencyKey, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * Delivers one transactional email through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to email, OVERRIDING whatever the body names — so a body that says sms still goes out as mail. The provider is the org\'s own email credential from KMS (Twilio Email, then SMTP), resolved for the validated principal\'s org; an unauthenticated caller gets 401. Subject is carried on the email channel only.
+     * Delivers one transactional email through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to email, OVERRIDING whatever the body names — so a body that says sms still goes out as mail. The provider is the org\'s own email credential from KMS (Twilio Email, then SMTP), resolved for the validated principal\'s org; an unauthenticated caller gets 401. Subject is carried on the email channel only.  An Idempotency-Key header makes a retry safe, as on the generic send: a repeat with the same key and message answers the first send and sends nothing.
      * @summary Delivers one transactional email through the caller org\'s own provider credential.
      * @param {NotifyApiPostNotifySendEmailRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -585,11 +2489,11 @@ export class NotifyApi extends BaseAPI {
      * @memberof NotifyApi
      */
     public postNotifySendEmail(requestParameters: NotifyApiPostNotifySendEmailRequest, options?: RawAxiosRequestConfig) {
-        return NotifyApiFp(this.configuration).postNotifySendEmail(requestParameters.notifyNotifySend, options).then((request) => request(this.axios, this.basePath));
+        return NotifyApiFp(this.configuration).postNotifySendEmail(requestParameters.notifyNotifySend, requestParameters.idempotencyKey, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * Delivers one transactional SMS through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to sms, OVERRIDING whatever the body names — so a body that says email still goes out as a text message. The provider is the org\'s own SMS credential from KMS (Twilio, then Plivo), resolved for the validated principal\'s org; an unauthenticated caller gets 401.
+     * Delivers one transactional SMS through the caller org\'s own provider credential.  It is the channel-pinned form of the generic send: identical in every respect except that the channel is fixed to sms, OVERRIDING whatever the body names — so a body that says email still goes out as a text message. The provider is the org\'s own SMS credential from KMS (Twilio, then Plivo), resolved for the validated principal\'s org; an unauthenticated caller gets 401.  An Idempotency-Key header makes a retry safe, as on the generic send: a repeat with the same key and message answers the first send and sends nothing.
      * @summary Delivers one transactional SMS through the caller org\'s own provider credential.
      * @param {NotifyApiPostNotifySendSmsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -597,7 +2501,55 @@ export class NotifyApi extends BaseAPI {
      * @memberof NotifyApi
      */
     public postNotifySendSms(requestParameters: NotifyApiPostNotifySendSmsRequest, options?: RawAxiosRequestConfig) {
-        return NotifyApiFp(this.configuration).postNotifySendSms(requestParameters.notifyNotifySend, options).then((request) => request(this.axios, this.basePath));
+        return NotifyApiFp(this.configuration).postNotifySendSms(requestParameters.notifyNotifySend, requestParameters.idempotencyKey, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Dials. An `agent` names a Hanzo assistant to answer it; the call is refused up front when no assistant plane is configured, because a call that connects to silence has already cost the person who answered it.  Send an Idempotency-Key to make a retry the same call: dialled once, and a repeat answers the first call. The same key with another request is 409. A key whose first call stopped before it finished answers 409 with code idempotency_key_stuck: find out whether the call was placed before sending it again under a new key. A key is at most 128 characters of UTF-8. Send a `clientRef` to find the call again by your own reference.
+     * @summary Dials.
+     * @param {NotifyApiPostTelCallsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NotifyApi
+     */
+    public postTelCalls(requestParameters: NotifyApiPostTelCallsRequest, options?: RawAxiosRequestConfig) {
+        return NotifyApiFp(this.configuration).postTelCalls(requestParameters.notifyCallInput, requestParameters.idempotencyKey, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Sends a message from one of this org\'s own numbers.  `from` must be a number the org HOLDS, checked against the store rather than taken on trust — a caller that could send from any number could impersonate one, and the carrier would deliver it. `to` is required, and the body needs text or media, because a message with neither is delivered as nothing and billed as something.  Send an Idempotency-Key to make a retry the same message: sent once, and a repeat answers the first. The same key with another message is 409. A key whose first send stopped before it finished answers 409 with code idempotency_key_stuck: find out whether the message arrived before sending it again under a new key. A key is at most 128 characters of UTF-8. Send a `clientRef` to find the message again by your own reference.
+     * @summary Sends a message from one of this org\'s own numbers.
+     * @param {NotifyApiPostTelMessagesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NotifyApi
+     */
+    public postTelMessages(requestParameters: NotifyApiPostTelMessagesRequest, options?: RawAxiosRequestConfig) {
+        return NotifyApiFp(this.configuration).postTelMessages(requestParameters.notifyMessageInput, requestParameters.idempotencyKey, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Provisions with the carrier FIRST and records second. The other order records a holding that may not exist, and a number the platform believes it owns but cannot use is worse than one it failed to buy.
+     * @summary Provisions with the carrier FIRST and records second.
+     * @param {NotifyApiPostTelNumbersRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NotifyApi
+     */
+    public postTelNumbers(requestParameters: NotifyApiPostTelNumbersRequest, options?: RawAxiosRequestConfig) {
+        return NotifyApiFp(this.configuration).postTelNumbers(requestParameters.notifyBuyInput, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Sets the provider the org\'s mail leaves by when a send pins none: ses or sendgrid. With none set it is SES, else SendGrid, whichever the org holds credentials for; a send that pins one goes by it. Org admin only, and on the audit trail (email.provider.set) before it takes effect.  PUT /v1/email/provider
+     * @summary Sets the provider the org\'s mail leaves by when a send pins none: ses or sendgrid.
+     * @param {NotifyApiPutEmailProviderRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof NotifyApi
+     */
+    public putEmailProvider(requestParameters: NotifyApiPutEmailProviderRequest, options?: RawAxiosRequestConfig) {
+        return NotifyApiFp(this.configuration).putEmailProvider(requestParameters.notifyChoice, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

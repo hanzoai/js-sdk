@@ -63,7 +63,7 @@ export interface CaptableCaptableRound {
      */
     'raisedAmount'?: number;
     /**
-     * RoundType is PRICED, SAFE or CONVERTIBLE_NOTE.
+     * RoundType is PRICED, SAFE, CONVERTIBLE or CONVERTIBLE_NOTE.
      * @type {string}
      * @memberof CaptableCaptableRound
      */

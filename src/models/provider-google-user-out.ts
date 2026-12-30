@@ -21,6 +21,12 @@
  */
 export interface ProviderGoogleUserOut {
     /**
+     * Calendar is whether the grant includes Google Calendar access.
+     * @type {boolean}
+     * @memberof ProviderGoogleUserOut
+     */
+    'calendar'?: boolean;
+    /**
      * Configured is whether this deployment holds the OAuth client. False means nobody can connect here yet, and connect answers 503.
      * @type {boolean}
      * @memberof ProviderGoogleUserOut
@@ -39,6 +45,12 @@ export interface ProviderGoogleUserOut {
      */
     'connectedAt'?: string;
     /**
+     * Drive is whether the grant includes Google Drive access.
+     * @type {boolean}
+     * @memberof ProviderGoogleUserOut
+     */
+    'drive'?: boolean;
+    /**
      * Email is the Google account they connected: the From of every message sent as them. Absent when not connected.
      * @type {string}
      * @memberof ProviderGoogleUserOut
@@ -51,7 +63,25 @@ export interface ProviderGoogleUserOut {
      */
     'expiresAt'?: string;
     /**
-     * Send is whether the grant lets Hanzo send mail as them. A connection is only kept when it does, so this is Connected unless the person later narrowed the grant at Google.
+     * GmailRead is whether the grant includes reading Gmail messages.
+     * @type {boolean}
+     * @memberof ProviderGoogleUserOut
+     */
+    'gmailRead'?: boolean;
+    /**
+     * GmailSend is whether the grant includes sending Gmail messages.
+     * @type {boolean}
+     * @memberof ProviderGoogleUserOut
+     */
+    'gmailSend'?: boolean;
+    /**
+     * Scopes are the Google OAuth scopes currently granted on this connection.
+     * @type {Array<string>}
+     * @memberof ProviderGoogleUserOut
+     */
+    'scopes'?: Array<string>;
+    /**
+     * Send is whether the grant lets Hanzo send mail as them (legacy alias for gmailSend).
      * @type {boolean}
      * @memberof ProviderGoogleUserOut
      */

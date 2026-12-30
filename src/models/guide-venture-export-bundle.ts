@@ -44,11 +44,5 @@ export interface GuideVentureExportBundle {
      * @memberof GuideVentureExportBundle
      */
     'steps'?: Array<GuideStepView>;
-    /**
-     * VentureOrg is the isolated venture organization identifier.
-     * @type {string}
-     * @memberof GuideVentureExportBundle
-     */
-    'ventureOrg'?: string;
 }
 

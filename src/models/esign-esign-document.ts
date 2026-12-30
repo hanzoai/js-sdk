@@ -57,7 +57,7 @@ export interface EsignEsignDocument {
      */
     'id'?: string;
     /**
-     * Message is the covering message stored with the document; null when none was given. Nothing in this surface sends it.
+     * Message is the covering message stored with the document and mailed in each signer\'s invitation; null when none was given.
      * @type {string}
      * @memberof EsignEsignDocument
      */
@@ -81,7 +81,7 @@ export interface EsignEsignDocument {
      */
     'source'?: string;
     /**
-     * Status is DRAFT while recipients and fields may still be added, PENDING once it has gone out, then COMPLETED when every signer has finished or REJECTED if any one of them declined.
+     * Status is DRAFT while recipients and fields may still be added, PENDING once it has gone out, then COMPLETED when every signer has finished, REJECTED if any one of them declined, or VOIDED if the sender cancelled it before completion.
      * @type {string}
      * @memberof EsignEsignDocument
      */

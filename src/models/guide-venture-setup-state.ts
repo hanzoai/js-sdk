@@ -27,7 +27,7 @@ export interface GuideVentureSetupState {
      */
     'budgetAllocated'?: boolean;
     /**
-     * Members lists the teammate subjects explicitly assigned access to this venture.
+     * Members lists the subjects seated on this venture. A subject is a person as the identity boundary attests them: an IAM `sub` for a person\'s token, `<owner>/<name>` for an API key, matched exactly.
      * @type {Array<string>}
      * @memberof GuideVentureSetupState
      */
@@ -45,7 +45,13 @@ export interface GuideVentureSetupState {
      */
     'playbookEnrolled'?: boolean;
     /**
-     * RevokedMembers lists teammate subjects whose seat access to this venture has been revoked.
+     * RevokedBy names, for each revocation a sponsor or owner made, the subject who made it. A revocation it does not name was made by the studio\'s admin, or before revokers were recorded, and only the admin clears it.
+     * @type {{ [key: string]: string; }}
+     * @memberof GuideVentureSetupState
+     */
+    'revokedBy'?: { [key: string]: string; };
+    /**
+     * RevokedMembers lists the subjects whose seat on this venture was revoked; a revoked subject holds no seat whatever role the record gives it.
      * @type {Array<string>}
      * @memberof GuideVentureSetupState
      */

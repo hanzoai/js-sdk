@@ -13,6 +13,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { StudioLibraryProvenance } from './studio-library-provenance';
 
 /**
  * 
@@ -104,6 +107,12 @@ export interface StudioItem {
      * @memberof StudioItem
      */
     'preview'?: string;
+    /**
+     * Provenance is what made it and that it is synthetic, for a file a run made.
+     * @type {StudioLibraryProvenance}
+     * @memberof StudioItem
+     */
+    'provenance'?: StudioLibraryProvenance;
     /**
      * 
      * @type {string}

@@ -36,6 +36,8 @@ import type { SandboxExecRequest } from '../models';
 // @ts-ignore
 import type { SandboxExecResult } from '../models';
 // @ts-ignore
+import type { SandboxHealthOut } from '../models';
+// @ts-ignore
 import type { SandboxLeaseIn } from '../models';
 // @ts-ignore
 import type { SandboxLeased } from '../models';
@@ -59,6 +61,10 @@ import type { SandboxSandbox } from '../models';
 import type { SandboxSandboxIn } from '../models';
 // @ts-ignore
 import type { SandboxSandboxList } from '../models';
+// @ts-ignore
+import type { SandboxSession } from '../models';
+// @ts-ignore
+import type { SandboxSessionIn } from '../models';
 // @ts-ignore
 import type { SandboxStopIn } from '../models';
 // @ts-ignore
@@ -109,6 +115,49 @@ export const SandboxApiAxiosParamCreator = function (configuration?: Configurati
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(sandboxComputerIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Gives the cell back (or releases a linked-desktop dispatch lease). The disk is kept; a lease ends, a person\'s work does not. A cell or lease already gone is already ended.
+         * @summary End a cloud cell
+         * @param {string} id ID is the session, from POST /v1/dev/sessions.
+         * @param {string} [lease] Lease is the dispatch lease to release when ending a linked-desktop session.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteDevSessionsById: async (id: string, lease?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteDevSessionsById', 'id', id)
+            const localVarPath = `/v1/dev/sessions/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (lease !== undefined) {
+                localVarQueryParameter['lease'] = lease;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -192,6 +241,78 @@ export const SandboxApiAxiosParamCreator = function (configuration?: Configurati
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(sandboxEndIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Answers that the service is mounted.
+         * @summary Dev service liveness
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDevHealth: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/dev/health`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Upgrades GET /v1/dev/zap/:id to a binary WebSocket carrying ZAP RPC envelopes. Origin is unrestricted because browsers authenticate with an IAM bearer in the first ZAP envelope (same model as crossOrigin in zap.go).
+         * @summary Upgrades GET /v1/dev/zap/:id to a binary WebSocket carrying ZAP RPC envelopes.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDevZapById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getDevZapById', 'id', id)
+            const localVarPath = `/v1/dev/zap/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -576,6 +697,160 @@ export const SandboxApiAxiosParamCreator = function (configuration?: Configurati
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(sandboxLeaseIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Leases the caller\'s cell (or resolves a linked desktop when execution.via is \"desktop\"), or resumes it, and starts Dev in it.  The cell the project already holds is found by asking the sandbox who has it; leasing over it would be refused, because a project\'s disk attaches to one cell. A lease the sandbox refuses — quota, no node — is the answer, untouched. A desktop dispatch refusal is likewise returned untouched with no fallback.
+         * @summary Lease the caller\'s cloud cell and start Dev in it
+         * @param {SandboxSessionIn} sandboxSessionIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDevSessions: async (sandboxSessionIn: SandboxSessionIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'sandboxSessionIn' is not null or undefined
+            assertParamExists('postDevSessions', 'sandboxSessionIn', sandboxSessionIn)
+            const localVarPath = `/v1/dev/sessions`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(sandboxSessionIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Stops the commands running in a session\'s cell and keeps the cell and the session.
+         * @summary Stop the commands a session is running
+         * @param {string} id ID is the session, from POST /v1/dev/sessions.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDevSessionsByIdInterrupt: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postDevSessionsByIdInterrupt', 'id', id)
+            const localVarPath = `/v1/dev/sessions/{id}/interrupt`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Brings a suspended session back.
+         * @summary Bring a suspended session back
+         * @param {string} id ID is the session, from POST /v1/dev/sessions.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDevSessionsByIdResume: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postDevSessionsByIdResume', 'id', id)
+            const localVarPath = `/v1/dev/sessions/{id}/resume`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Puts a session away: its cell is given back, its disk and its work stay, and it takes no turn until resumed.
+         * @summary Put a session away and give its cell back
+         * @param {string} id ID is the session, from POST /v1/dev/sessions.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDevSessionsByIdSuspend: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postDevSessionsByIdSuspend', 'id', id)
+            const localVarPath = `/v1/dev/sessions/{id}/suspend`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1122,6 +1397,20 @@ export const SandboxApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Gives the cell back (or releases a linked-desktop dispatch lease). The disk is kept; a lease ends, a person\'s work does not. A cell or lease already gone is already ended.
+         * @summary End a cloud cell
+         * @param {string} id ID is the session, from POST /v1/dev/sessions.
+         * @param {string} [lease] Lease is the dispatch lease to release when ending a linked-desktop session.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteDevSessionsById(id: string, lease?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteDevSessionsById(id, lease, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SandboxApi.deleteDevSessionsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Ends a sandbox and releases the compute behind it. Answers 204.  ENDING IS NOT STOPPING. This releases the resource: the pod goes and anything only inside it goes with it. To end what a sandbox is RUNNING while keeping the sandbox — the checkout, the logs, the half-written file — the verb is POST /v1/sandbox/stop.  `?purge=1` additionally removes the record, so the sandbox stops being listed at all rather than being listed as ended.
          * @summary Ends a sandbox and releases the compute behind it.
          * @param {string} id ID is the sandbox to end, from the path.
@@ -1146,6 +1435,31 @@ export const SandboxApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.endSandbox(sandboxEndIn, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['SandboxApi.endSandbox']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Answers that the service is mounted.
+         * @summary Dev service liveness
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getDevHealth(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SandboxHealthOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getDevHealth(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SandboxApi.getDevHealth']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Upgrades GET /v1/dev/zap/:id to a binary WebSocket carrying ZAP RPC envelopes. Origin is unrestricted because browsers authenticate with an IAM bearer in the first ZAP envelope (same model as crossOrigin in zap.go).
+         * @summary Upgrades GET /v1/dev/zap/:id to a binary WebSocket carrying ZAP RPC envelopes.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getDevZapById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getDevZapById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SandboxApi.getDevZapById']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1276,6 +1590,58 @@ export const SandboxApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.leaseSandbox(sandboxLeaseIn, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['SandboxApi.leaseSandbox']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Leases the caller\'s cell (or resolves a linked desktop when execution.via is \"desktop\"), or resumes it, and starts Dev in it.  The cell the project already holds is found by asking the sandbox who has it; leasing over it would be refused, because a project\'s disk attaches to one cell. A lease the sandbox refuses — quota, no node — is the answer, untouched. A desktop dispatch refusal is likewise returned untouched with no fallback.
+         * @summary Lease the caller\'s cloud cell and start Dev in it
+         * @param {SandboxSessionIn} sandboxSessionIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postDevSessions(sandboxSessionIn: SandboxSessionIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SandboxSession>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postDevSessions(sandboxSessionIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SandboxApi.postDevSessions']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Stops the commands running in a session\'s cell and keeps the cell and the session.
+         * @summary Stop the commands a session is running
+         * @param {string} id ID is the session, from POST /v1/dev/sessions.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postDevSessionsByIdInterrupt(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SandboxStopped>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postDevSessionsByIdInterrupt(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SandboxApi.postDevSessionsByIdInterrupt']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Brings a suspended session back.
+         * @summary Bring a suspended session back
+         * @param {string} id ID is the session, from POST /v1/dev/sessions.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postDevSessionsByIdResume(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SandboxSession>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postDevSessionsByIdResume(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SandboxApi.postDevSessionsByIdResume']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Puts a session away: its cell is given back, its disk and its work stay, and it takes no turn until resumed.
+         * @summary Put a session away and give its cell back
+         * @param {string} id ID is the session, from POST /v1/dev/sessions.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postDevSessionsByIdSuspend(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postDevSessionsByIdSuspend(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SandboxApi.postDevSessionsByIdSuspend']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1470,6 +1836,16 @@ export const SandboxApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.computerInSandbox(requestParameters.sandboxComputerIn, options).then((request) => request(axios, basePath));
         },
         /**
+         * Gives the cell back (or releases a linked-desktop dispatch lease). The disk is kept; a lease ends, a person\'s work does not. A cell or lease already gone is already ended.
+         * @summary End a cloud cell
+         * @param {SandboxApiDeleteDevSessionsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteDevSessionsById(requestParameters: SandboxApiDeleteDevSessionsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.deleteDevSessionsById(requestParameters.id, requestParameters.lease, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Ends a sandbox and releases the compute behind it. Answers 204.  ENDING IS NOT STOPPING. This releases the resource: the pod goes and anything only inside it goes with it. To end what a sandbox is RUNNING while keeping the sandbox — the checkout, the logs, the half-written file — the verb is POST /v1/sandbox/stop.  `?purge=1` additionally removes the record, so the sandbox stops being listed at all rather than being listed as ended.
          * @summary Ends a sandbox and releases the compute behind it.
          * @param {SandboxApiDeleteSandboxByIdRequest} requestParameters Request parameters.
@@ -1488,6 +1864,25 @@ export const SandboxApiFactory = function (configuration?: Configuration, basePa
          */
         endSandbox(requestParameters: SandboxApiEndSandboxRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.endSandbox(requestParameters.sandboxEndIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Answers that the service is mounted.
+         * @summary Dev service liveness
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDevHealth(options?: RawAxiosRequestConfig): AxiosPromise<SandboxHealthOut> {
+            return localVarFp.getDevHealth(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Upgrades GET /v1/dev/zap/:id to a binary WebSocket carrying ZAP RPC envelopes. Origin is unrestricted because browsers authenticate with an IAM bearer in the first ZAP envelope (same model as crossOrigin in zap.go).
+         * @summary Upgrades GET /v1/dev/zap/:id to a binary WebSocket carrying ZAP RPC envelopes.
+         * @param {SandboxApiGetDevZapByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDevZapById(requestParameters: SandboxApiGetDevZapByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.getDevZapById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
          * Lists the sandboxes the caller holds, newest first.  A member holds the sandboxes they leased; an admin of the org, or a SuperAdmin, holds every one in it. `?project=` and `?status=` narrow it. Only the caller\'s org\'s: the store is keyed on the validated org, so another tenant\'s sandbox is not something this operation can return.
@@ -1587,6 +1982,46 @@ export const SandboxApiFactory = function (configuration?: Configuration, basePa
          */
         leaseSandbox(requestParameters: SandboxApiLeaseSandboxRequest, options?: RawAxiosRequestConfig): AxiosPromise<SandboxLeased> {
             return localVarFp.leaseSandbox(requestParameters.sandboxLeaseIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Leases the caller\'s cell (or resolves a linked desktop when execution.via is \"desktop\"), or resumes it, and starts Dev in it.  The cell the project already holds is found by asking the sandbox who has it; leasing over it would be refused, because a project\'s disk attaches to one cell. A lease the sandbox refuses — quota, no node — is the answer, untouched. A desktop dispatch refusal is likewise returned untouched with no fallback.
+         * @summary Lease the caller\'s cloud cell and start Dev in it
+         * @param {SandboxApiPostDevSessionsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDevSessions(requestParameters: SandboxApiPostDevSessionsRequest, options?: RawAxiosRequestConfig): AxiosPromise<SandboxSession> {
+            return localVarFp.postDevSessions(requestParameters.sandboxSessionIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Stops the commands running in a session\'s cell and keeps the cell and the session.
+         * @summary Stop the commands a session is running
+         * @param {SandboxApiPostDevSessionsByIdInterruptRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDevSessionsByIdInterrupt(requestParameters: SandboxApiPostDevSessionsByIdInterruptRequest, options?: RawAxiosRequestConfig): AxiosPromise<SandboxStopped> {
+            return localVarFp.postDevSessionsByIdInterrupt(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Brings a suspended session back.
+         * @summary Bring a suspended session back
+         * @param {SandboxApiPostDevSessionsByIdResumeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDevSessionsByIdResume(requestParameters: SandboxApiPostDevSessionsByIdResumeRequest, options?: RawAxiosRequestConfig): AxiosPromise<SandboxSession> {
+            return localVarFp.postDevSessionsByIdResume(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Puts a session away: its cell is given back, its disk and its work stay, and it takes no turn until resumed.
+         * @summary Put a session away and give its cell back
+         * @param {SandboxApiPostDevSessionsByIdSuspendRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postDevSessionsByIdSuspend(requestParameters: SandboxApiPostDevSessionsByIdSuspendRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postDevSessionsByIdSuspend(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
          * Leases a sandbox — a real computer — for the caller\'s org.  The class decides what it is for and therefore its image, working directory and isolation. A dev or desktop sandbox is SINGLE-ATTACH per project, so asking twice for one project resumes the one that exists rather than paying for a second; an exec sandbox carries no project and is bounded per org instead, refused 429 past the ceiling because the caller\'s correct response is to wait.  Answers 201 with the sandbox as leased, which names the runtime it GOT — not the one that was asked for.
@@ -1736,6 +2171,27 @@ export interface SandboxApiComputerInSandboxRequest {
 }
 
 /**
+ * Request parameters for deleteDevSessionsById operation in SandboxApi.
+ * @export
+ * @interface SandboxApiDeleteDevSessionsByIdRequest
+ */
+export interface SandboxApiDeleteDevSessionsByIdRequest {
+    /**
+     * ID is the session, from POST /v1/dev/sessions.
+     * @type {string}
+     * @memberof SandboxApiDeleteDevSessionsById
+     */
+    readonly id: string
+
+    /**
+     * Lease is the dispatch lease to release when ending a linked-desktop session.
+     * @type {string}
+     * @memberof SandboxApiDeleteDevSessionsById
+     */
+    readonly lease?: string
+}
+
+/**
  * Request parameters for deleteSandboxById operation in SandboxApi.
  * @export
  * @interface SandboxApiDeleteSandboxByIdRequest
@@ -1768,6 +2224,20 @@ export interface SandboxApiEndSandboxRequest {
      * @memberof SandboxApiEndSandbox
      */
     readonly sandboxEndIn: SandboxEndIn
+}
+
+/**
+ * Request parameters for getDevZapById operation in SandboxApi.
+ * @export
+ * @interface SandboxApiGetDevZapByIdRequest
+ */
+export interface SandboxApiGetDevZapByIdRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof SandboxApiGetDevZapById
+     */
+    readonly id: string
 }
 
 /**
@@ -1901,6 +2371,62 @@ export interface SandboxApiLeaseSandboxRequest {
      * @memberof SandboxApiLeaseSandbox
      */
     readonly sandboxLeaseIn: SandboxLeaseIn
+}
+
+/**
+ * Request parameters for postDevSessions operation in SandboxApi.
+ * @export
+ * @interface SandboxApiPostDevSessionsRequest
+ */
+export interface SandboxApiPostDevSessionsRequest {
+    /**
+     * 
+     * @type {SandboxSessionIn}
+     * @memberof SandboxApiPostDevSessions
+     */
+    readonly sandboxSessionIn: SandboxSessionIn
+}
+
+/**
+ * Request parameters for postDevSessionsByIdInterrupt operation in SandboxApi.
+ * @export
+ * @interface SandboxApiPostDevSessionsByIdInterruptRequest
+ */
+export interface SandboxApiPostDevSessionsByIdInterruptRequest {
+    /**
+     * ID is the session, from POST /v1/dev/sessions.
+     * @type {string}
+     * @memberof SandboxApiPostDevSessionsByIdInterrupt
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for postDevSessionsByIdResume operation in SandboxApi.
+ * @export
+ * @interface SandboxApiPostDevSessionsByIdResumeRequest
+ */
+export interface SandboxApiPostDevSessionsByIdResumeRequest {
+    /**
+     * ID is the session, from POST /v1/dev/sessions.
+     * @type {string}
+     * @memberof SandboxApiPostDevSessionsByIdResume
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for postDevSessionsByIdSuspend operation in SandboxApi.
+ * @export
+ * @interface SandboxApiPostDevSessionsByIdSuspendRequest
+ */
+export interface SandboxApiPostDevSessionsByIdSuspendRequest {
+    /**
+     * ID is the session, from POST /v1/dev/sessions.
+     * @type {string}
+     * @memberof SandboxApiPostDevSessionsByIdSuspend
+     */
+    readonly id: string
 }
 
 /**
@@ -2119,6 +2645,18 @@ export class SandboxApi extends BaseAPI {
     }
 
     /**
+     * Gives the cell back (or releases a linked-desktop dispatch lease). The disk is kept; a lease ends, a person\'s work does not. A cell or lease already gone is already ended.
+     * @summary End a cloud cell
+     * @param {SandboxApiDeleteDevSessionsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SandboxApi
+     */
+    public deleteDevSessionsById(requestParameters: SandboxApiDeleteDevSessionsByIdRequest, options?: RawAxiosRequestConfig) {
+        return SandboxApiFp(this.configuration).deleteDevSessionsById(requestParameters.id, requestParameters.lease, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Ends a sandbox and releases the compute behind it. Answers 204.  ENDING IS NOT STOPPING. This releases the resource: the pod goes and anything only inside it goes with it. To end what a sandbox is RUNNING while keeping the sandbox — the checkout, the logs, the half-written file — the verb is POST /v1/sandbox/stop.  `?purge=1` additionally removes the record, so the sandbox stops being listed at all rather than being listed as ended.
      * @summary Ends a sandbox and releases the compute behind it.
      * @param {SandboxApiDeleteSandboxByIdRequest} requestParameters Request parameters.
@@ -2140,6 +2678,29 @@ export class SandboxApi extends BaseAPI {
      */
     public endSandbox(requestParameters: SandboxApiEndSandboxRequest, options?: RawAxiosRequestConfig) {
         return SandboxApiFp(this.configuration).endSandbox(requestParameters.sandboxEndIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Answers that the service is mounted.
+     * @summary Dev service liveness
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SandboxApi
+     */
+    public getDevHealth(options?: RawAxiosRequestConfig) {
+        return SandboxApiFp(this.configuration).getDevHealth(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Upgrades GET /v1/dev/zap/:id to a binary WebSocket carrying ZAP RPC envelopes. Origin is unrestricted because browsers authenticate with an IAM bearer in the first ZAP envelope (same model as crossOrigin in zap.go).
+     * @summary Upgrades GET /v1/dev/zap/:id to a binary WebSocket carrying ZAP RPC envelopes.
+     * @param {SandboxApiGetDevZapByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SandboxApi
+     */
+    public getDevZapById(requestParameters: SandboxApiGetDevZapByIdRequest, options?: RawAxiosRequestConfig) {
+        return SandboxApiFp(this.configuration).getDevZapById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2259,6 +2820,54 @@ export class SandboxApi extends BaseAPI {
      */
     public leaseSandbox(requestParameters: SandboxApiLeaseSandboxRequest, options?: RawAxiosRequestConfig) {
         return SandboxApiFp(this.configuration).leaseSandbox(requestParameters.sandboxLeaseIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Leases the caller\'s cell (or resolves a linked desktop when execution.via is \"desktop\"), or resumes it, and starts Dev in it.  The cell the project already holds is found by asking the sandbox who has it; leasing over it would be refused, because a project\'s disk attaches to one cell. A lease the sandbox refuses — quota, no node — is the answer, untouched. A desktop dispatch refusal is likewise returned untouched with no fallback.
+     * @summary Lease the caller\'s cloud cell and start Dev in it
+     * @param {SandboxApiPostDevSessionsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SandboxApi
+     */
+    public postDevSessions(requestParameters: SandboxApiPostDevSessionsRequest, options?: RawAxiosRequestConfig) {
+        return SandboxApiFp(this.configuration).postDevSessions(requestParameters.sandboxSessionIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Stops the commands running in a session\'s cell and keeps the cell and the session.
+     * @summary Stop the commands a session is running
+     * @param {SandboxApiPostDevSessionsByIdInterruptRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SandboxApi
+     */
+    public postDevSessionsByIdInterrupt(requestParameters: SandboxApiPostDevSessionsByIdInterruptRequest, options?: RawAxiosRequestConfig) {
+        return SandboxApiFp(this.configuration).postDevSessionsByIdInterrupt(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Brings a suspended session back.
+     * @summary Bring a suspended session back
+     * @param {SandboxApiPostDevSessionsByIdResumeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SandboxApi
+     */
+    public postDevSessionsByIdResume(requestParameters: SandboxApiPostDevSessionsByIdResumeRequest, options?: RawAxiosRequestConfig) {
+        return SandboxApiFp(this.configuration).postDevSessionsByIdResume(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Puts a session away: its cell is given back, its disk and its work stay, and it takes no turn until resumed.
+     * @summary Put a session away and give its cell back
+     * @param {SandboxApiPostDevSessionsByIdSuspendRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SandboxApi
+     */
+    public postDevSessionsByIdSuspend(requestParameters: SandboxApiPostDevSessionsByIdSuspendRequest, options?: RawAxiosRequestConfig) {
+        return SandboxApiFp(this.configuration).postDevSessionsByIdSuspend(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

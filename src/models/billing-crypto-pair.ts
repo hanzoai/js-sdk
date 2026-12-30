@@ -21,11 +21,65 @@
  */
 export interface BillingCryptoPair {
     /**
+     * AddressTagRequired reports whether deposits on this chain share one address and require a destination tag.
+     * @type {boolean}
+     * @memberof BillingCryptoPair
+     */
+    'addressTagRequired'?: boolean;
+    /**
      * Chain is the network, as a deposit names it (\"base\").
      * @type {string}
      * @memberof BillingCryptoPair
      */
     'chain'?: string;
+    /**
+     * Confirmations is how many blocks deep a transfer must be before crediting.
+     * @type {number}
+     * @memberof BillingCryptoPair
+     */
+    'confirmations'?: number;
+    /**
+     * Contract is the on-chain token contract, SPL mint, jetton master, or issuer.
+     * @type {string}
+     * @memberof BillingCryptoPair
+     */
+    'contract'?: string;
+    /**
+     * Decimals is the token\'s base-unit precision (e.g. 6 for USDC).
+     * @type {number}
+     * @memberof BillingCryptoPair
+     */
+    'decimals'?: number;
+    /**
+     * FeeCents is deducted from each deposit before crediting.
+     * @type {number}
+     * @memberof BillingCryptoPair
+     */
+    'feeCents'?: number;
+    /**
+     * MinAmount is the smallest deposit in raw token base units.
+     * @type {string}
+     * @memberof BillingCryptoPair
+     */
+    'minAmount'?: string;
+    /**
+     * MinimumCents is the smallest deposit, in USD cents, that credits anything.
+     * @type {number}
+     * @memberof BillingCryptoPair
+     */
+    'minimumCents'?: number;
+    /**
+     * SpreadBps is the conversion spread in basis points (0 for stablecoins, 100 = 1.0% for non-stablecoins).
+     * @type {number}
+     * @memberof BillingCryptoPair
+     */
+    'spreadBps'?: number;
+    /**
+     * Stablecoin reports whether this asset is a 1:1 USD-pegged stablecoin.
+     * @type {boolean}
+     * @memberof BillingCryptoPair
+     */
+    'stablecoin'?: boolean;
     /**
      * Token is the asset on that chain, as a deposit names it (\"usdc\").
      * @type {string}

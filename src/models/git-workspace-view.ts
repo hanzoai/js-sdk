@@ -21,7 +21,7 @@
  */
 export interface GitWorkspaceView {
     /**
-     * Login is the caller\'s forge account in a made workspace.
+     * Login is the caller\'s Factory account in a made workspace.
      * @type {string}
      * @memberof GitWorkspaceView
      */
@@ -33,7 +33,7 @@ export interface GitWorkspaceView {
      */
     'made'?: boolean;
     /**
-     * Owner is the forge namespace.
+     * Owner is Hanzo Factory namespace.
      * @type {string}
      * @memberof GitWorkspaceView
      */

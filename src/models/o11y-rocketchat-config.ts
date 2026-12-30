@@ -19,12 +19,6 @@ import type { O11yHTTPClientConfig } from './o11y-httpclient-config';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { O11yNotifierConfig } from './o11y-notifier-config';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { O11yRocketchatAttachmentAction } from './o11y-rocketchat-attachment-action';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { O11yRocketchatAttachmentField } from './o11y-rocketchat-attachment-field';
 
 /**
  * 
@@ -38,12 +32,6 @@ export interface O11yRocketchatConfig {
      * @memberof O11yRocketchatConfig
      */
     'NotifierConfig'?: O11yNotifierConfig;
-    /**
-     * 
-     * @type {Array<O11yRocketchatAttachmentAction>}
-     * @memberof O11yRocketchatConfig
-     */
-    'actions'?: Array<O11yRocketchatAttachmentAction>;
     /**
      * 
      * @type {any}
@@ -64,18 +52,6 @@ export interface O11yRocketchatConfig {
     'color'?: string;
     /**
      * 
-     * @type {string}
-     * @memberof O11yRocketchatConfig
-     */
-    'emoji'?: string;
-    /**
-     * 
-     * @type {Array<O11yRocketchatAttachmentField>}
-     * @memberof O11yRocketchatConfig
-     */
-    'fields'?: Array<O11yRocketchatAttachmentField>;
-    /**
-     * 
      * @type {O11yHTTPClientConfig}
      * @memberof O11yRocketchatConfig
      */
@@ -85,37 +61,7 @@ export interface O11yRocketchatConfig {
      * @type {string}
      * @memberof O11yRocketchatConfig
      */
-    'icon_url'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof O11yRocketchatConfig
-     */
-    'image_url'?: string;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof O11yRocketchatConfig
-     */
-    'link_names'?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof O11yRocketchatConfig
-     */
-    'short_fields'?: boolean;
-    /**
-     * 
-     * @type {string}
-     * @memberof O11yRocketchatConfig
-     */
     'text'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof O11yRocketchatConfig
-     */
-    'thumb_url'?: string;
     /**
      * 
      * @type {string}
@@ -136,21 +82,9 @@ export interface O11yRocketchatConfig {
     'token'?: any;
     /**
      * 
-     * @type {string}
-     * @memberof O11yRocketchatConfig
-     */
-    'token_file'?: string;
-    /**
-     * 
      * @type {any}
      * @memberof O11yRocketchatConfig
      */
     'token_id'?: any;
-    /**
-     * 
-     * @type {string}
-     * @memberof O11yRocketchatConfig
-     */
-    'token_id_file'?: string;
 }
 

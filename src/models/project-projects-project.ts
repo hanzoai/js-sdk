@@ -66,6 +66,12 @@ export interface ProjectProjectsProject {
      */
     'dropLocal'?: boolean;
     /**
+     * EdgePurged reports whether the CDN edge accepted the invalidation on a POST /v1/project/:slug/purge call (true when URL or cache-tag purge succeeded; false when the edge is unconfigured or every purge failed). Absent on non-purge project responses.
+     * @type {boolean}
+     * @memberof ProjectProjectsProject
+     */
+    'edgePurged'?: boolean;
+    /**
      * ForkedFrom is the parent this project was forked from (\"<org>/<slug>\" of a published project, or a catalog template slug) — the attribution edge a gallery credits.
      * @type {string}
      * @memberof ProjectProjectsProject

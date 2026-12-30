@@ -27,7 +27,7 @@ export interface TeamProviderInfo {
      */
     'displayName'?: string;
     /**
-     * Name is the provider id, and it is the value that goes back in the URL to start a login: GET /v1/team/account/auth/{provider}. This deployment surfaces exactly one, \"openid\" — the hanzo.id provider.
+     * Name is the provider id, and it is the value that goes back in the URL to start a login: GET /v1/team/account/auth/{provider}. This deployment surfaces exactly one, \"openid\" — the hanzo.ai provider.
      * @type {string}
      * @memberof TeamProviderInfo
      */

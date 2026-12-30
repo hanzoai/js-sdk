@@ -27,6 +27,12 @@ export interface DataroomDataroomAddDocument {
      */
     'documentId'?: any;
     /**
+     * 
+     * @type {any}
+     * @memberof DataroomDataroomAddDocument
+     */
+    'folderPath'?: any;
+    /**
      * ID is the room to add to. It is the path segment: the URL is the addressing authority, and the org it is resolved in comes from the caller\'s principal, so an id from another tenant is simply not found.
      * @type {string}
      * @memberof DataroomDataroomAddDocument

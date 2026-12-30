@@ -78,7 +78,7 @@ export interface GuidePortfolioView {
      */
     'totalSpendMicroUSD'?: number;
     /**
-     * TotalVentures is the total number of ventures registered in the studio portfolio.
+     * TotalVentures is how many ventures in the studio portfolio the caller holds a seat on.
      * @type {number}
      * @memberof GuidePortfolioView
      */

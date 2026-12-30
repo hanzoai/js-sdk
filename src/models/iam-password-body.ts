@@ -21,6 +21,12 @@
  */
 export interface IamPasswordBody {
     /**
+     * Challenge is a short-lived KindPasswordChange challenge issued when an account flagged needUpdatePassword=true signs in and must set a fresh password before receiving a full session or token.
+     * @type {string}
+     * @memberof IamPasswordBody
+     */
+    'challenge'?: string;
+    /**
      * Code is the one-time code delivered to the account\'s own address.
      * @type {string}
      * @memberof IamPasswordBody

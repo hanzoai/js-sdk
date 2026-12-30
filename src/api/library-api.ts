@@ -281,7 +281,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * Keeps one thing you made in your Library: its bytes go to your own prefix of the Library\'s store, and it is listed to you alone until you share it. Send `data` up to 10 MiB inline, or send `bytes` up to 2 GiB to reserve a signed `upload` PUT and finish it with `PATCH /v1/library/:id` `{\"commit\": true}`. A save with the `key` of one already kept answers that item.
+         * Keeps one thing you made in your Library: its bytes go to your own prefix of the Library\'s store, and it is listed to you alone until you share it. Send `data` up to 10 MiB inline, or send `bytes` up to 2 GiB to reserve a signed `upload` PUT and finish it with `PATCH /v1/library/:id` `{\"commit\": true}`. A save with the `key` of one already kept answers that item. Source `studio` is Studio\'s own, written over the plane, and is refused here with 403.
          * @summary Keeps one thing you made in your Library: its bytes go to your own prefix of the Library\'s store, and it is listed to you alone until you share it.
          * @param {LibraryKeepIn} libraryKeepIn 
          * @param {*} [options] Override http request option.
@@ -406,7 +406,7 @@ export const LibraryApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Keeps one thing you made in your Library: its bytes go to your own prefix of the Library\'s store, and it is listed to you alone until you share it. Send `data` up to 10 MiB inline, or send `bytes` up to 2 GiB to reserve a signed `upload` PUT and finish it with `PATCH /v1/library/:id` `{\"commit\": true}`. A save with the `key` of one already kept answers that item.
+         * Keeps one thing you made in your Library: its bytes go to your own prefix of the Library\'s store, and it is listed to you alone until you share it. Send `data` up to 10 MiB inline, or send `bytes` up to 2 GiB to reserve a signed `upload` PUT and finish it with `PATCH /v1/library/:id` `{\"commit\": true}`. A save with the `key` of one already kept answers that item. Source `studio` is Studio\'s own, written over the plane, and is refused here with 403.
          * @summary Keeps one thing you made in your Library: its bytes go to your own prefix of the Library\'s store, and it is listed to you alone until you share it.
          * @param {LibraryKeepIn} libraryKeepIn 
          * @param {*} [options] Override http request option.
@@ -479,7 +479,7 @@ export const LibraryApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.patchLibraryById(requestParameters.id, requestParameters.libraryItemPatch, options).then((request) => request(axios, basePath));
         },
         /**
-         * Keeps one thing you made in your Library: its bytes go to your own prefix of the Library\'s store, and it is listed to you alone until you share it. Send `data` up to 10 MiB inline, or send `bytes` up to 2 GiB to reserve a signed `upload` PUT and finish it with `PATCH /v1/library/:id` `{\"commit\": true}`. A save with the `key` of one already kept answers that item.
+         * Keeps one thing you made in your Library: its bytes go to your own prefix of the Library\'s store, and it is listed to you alone until you share it. Send `data` up to 10 MiB inline, or send `bytes` up to 2 GiB to reserve a signed `upload` PUT and finish it with `PATCH /v1/library/:id` `{\"commit\": true}`. A save with the `key` of one already kept answers that item. Source `studio` is Studio\'s own, written over the plane, and is refused here with 403.
          * @summary Keeps one thing you made in your Library: its bytes go to your own prefix of the Library\'s store, and it is listed to you alone until you share it.
          * @param {LibraryApiPostLibraryRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -713,7 +713,7 @@ export class LibraryApi extends BaseAPI {
     }
 
     /**
-     * Keeps one thing you made in your Library: its bytes go to your own prefix of the Library\'s store, and it is listed to you alone until you share it. Send `data` up to 10 MiB inline, or send `bytes` up to 2 GiB to reserve a signed `upload` PUT and finish it with `PATCH /v1/library/:id` `{\"commit\": true}`. A save with the `key` of one already kept answers that item.
+     * Keeps one thing you made in your Library: its bytes go to your own prefix of the Library\'s store, and it is listed to you alone until you share it. Send `data` up to 10 MiB inline, or send `bytes` up to 2 GiB to reserve a signed `upload` PUT and finish it with `PATCH /v1/library/:id` `{\"commit\": true}`. A save with the `key` of one already kept answers that item. Source `studio` is Studio\'s own, written over the plane, and is refused here with 403.
      * @summary Keeps one thing you made in your Library: its bytes go to your own prefix of the Library\'s store, and it is listed to you alone until you share it.
      * @param {LibraryApiPostLibraryRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.

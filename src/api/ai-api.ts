@@ -330,6 +330,46 @@ export const AiApiAxiosParamCreator = function (configuration?: Configuration) {
             };
         },
         /**
+         * Alias for POST /v1/frame/generations: generates a layered Hyperframe graphic composite (strictly text-free diffusion background plus pixel-perfect @hanzo/font typography and HTML/UI layers). Prefer POST /v1/frame/generations to create composites and POST /v1/frame/edits for ~15ms zero-diffusion layer edits. For layered HyperFrames motion/video compositions (MP4/WebM), use POST /v1/studio/runs with render.composition, video.edit, or video.generate. prompt is required: a request without one is a 400 and no model is asked.
+         * @summary Alias for POST /v1/frame/generations: generates a layered Hyperframe graphic composite (strictly text-free diffusion background plus pixel-perfect @hanzo/font typography and HTML/UI layers).
+         * @param {AiFrameIn} aiFrameIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        aiFrame: async (aiFrameIn: AiFrameIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'aiFrameIn' is not null or undefined
+            assertParamExists('aiFrame', 'aiFrameIn', aiFrameIn)
+            const localVarPath = `/v1/frame`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(aiFrameIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Edits an existing Hyperframe composite or its layer stack (POST /v1/frame/edits): pass background_b64 and layers (or headline, layout, theme, terminal, instruction, or layer_patches) to redesign text, reposition panels, swap themes (light, glass, dark), or add custom card/HTML layers in ~15ms with zero diffusion cost; or set edit_background=true (with qwen-image-edit or iro) to redo the visual background while keeping all typography and UI layers intact. background_b64 or layers is required, plus something to change: a request without them is a 400 and no model is asked.
          * @summary Edits an existing Hyperframe composite or its layer stack (POST /v1/frame/edits): pass background_b64 and layers (or headline, layout, theme, terminal, instruction, or layer_patches) to redesign text, reposition panels, swap themes (light, glass, dark), or add custom card/HTML layers in ~15ms with zero diffusion cost; or set edit_background=true (with qwen-image-edit or iro) to redo the visual background while keeping all typography and UI layers intact.
          * @param {AiFrameIn} aiFrameIn 
@@ -508,10 +548,6 @@ export const AiApiAxiosParamCreator = function (configuration?: Configuration) {
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
             if (q !== undefined) {
                 localVarQueryParameter['q'] = q;
             }
@@ -567,6 +603,40 @@ export const AiApiAxiosParamCreator = function (configuration?: Configuration) {
             }
 
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Resets the caller\'s active AI usage counters (session, day, rolling window, and period spend) once every 7 days for free. Protected by CSRF verification and recorded on the audit trail when configured. Returns 429 when the caller\'s weekly free reset has already been used within the last 7 days.
+         * @summary Resets the caller\'s active AI usage counters (session, day, rolling window, and period spend) once every 7 days for free.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        aiResetLimits: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/ai/limits/reset`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -2105,6 +2175,48 @@ export const AiApiAxiosParamCreator = function (configuration?: Configuration) {
             assertParamExists('deleteAudioTranscriptById', 'id', id)
             const localVarPath = `/v1/audio/transcript/{id}`
                 .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Revokes a cross-account capability grant from a thread; restricted to the thread\'s owner organization.
+         * @summary Revokes a cross-account capability grant from a thread; restricted to the thread\'s owner organization.
+         * @param {string} id 
+         * @param {string} principal 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteThreadsByIdGrantsByPrincipal: async (id: string, principal: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteThreadsByIdGrantsByPrincipal', 'id', id)
+            // verify required parameter 'principal' is not null or undefined
+            assertParamExists('deleteThreadsByIdGrantsByPrincipal', 'principal', principal)
+            const localVarPath = `/v1/threads/{id}/grants/{principal}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)))
+                .replace(`{${"principal"}}`, encodeURIComponent(String(principal)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -3898,13 +4010,47 @@ export const AiApiAxiosParamCreator = function (configuration?: Configuration) {
             };
         },
         /**
-         * 
-         * @summary Prometheus
+         * Answers the org\'s placement policy: its mode, its own endpoints and its grants. Every member may read it.
+         * @summary Answers the org\'s placement policy: its mode, its own endpoints and its grants.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getAiPrometheus: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/v1/ai/prometheus`;
+        getAiPlacement: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/ai/placement`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Answers the org\'s placement receipts, newest first: each decision\'s mode, policy digest, workload, data class, model, targets and verdict, and what the call cost once it settled. ?request= narrows to one receipt id or request id; ?limit= takes at most 1000. An org admin\'s.
+         * @summary Answers the org\'s placement receipts, newest first: each decision\'s mode, policy digest, workload, data class, model, targets and verdict, and what the call cost once it settled.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAiPlacementReceipts: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/ai/placement/receipts`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -4125,74 +4271,6 @@ export const AiApiAxiosParamCreator = function (configuration?: Configuration) {
             const localVarPath = `/v1/ai/records/{owner}/{name}`
                 .replace(`{${"owner"}}`, encodeURIComponent(String(owner)))
                 .replace(`{${"name"}}`, encodeURIComponent(String(name)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @summary Query (record)
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getAiRecordsQuery: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/v1/ai/records/query`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @summary Query Second (record)
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getAiRecordsQuerySecond: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/v1/ai/records/query-second`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -5458,10 +5536,6 @@ export const AiApiAxiosParamCreator = function (configuration?: Configuration) {
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -6060,10 +6134,6 @@ export const AiApiAxiosParamCreator = function (configuration?: Configuration) {
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -6132,10 +6202,6 @@ export const AiApiAxiosParamCreator = function (configuration?: Configuration) {
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -6197,6 +6263,124 @@ export const AiApiAxiosParamCreator = function (configuration?: Configuration) {
             assertParamExists('getModelsVendorsByVendorEvents', 'vendor', vendor)
             const localVarPath = `/v1/models/vendors/{vendor}/events`
                 .replace(`{${"vendor"}}`, encodeURIComponent(String(vendor)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Implements GET /v1/responses/:id/stream?after_seq=N, replaying buffered SSE frames after after_seq and tailing live frames until [DONE].
+         * @summary Implements GET /v1/responses/:id/stream?after_seq=N, replaying buffered SSE frames after after_seq and tailing live frames until [DONE].
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getResponsesByIdStream: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getResponsesByIdStream', 'id', id)
+            const localVarPath = `/v1/responses/{id}/stream`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns thread metadata, named branches, token totals, active leases, and capability grants.
+         * @summary Returns thread metadata, named branches, token totals, active leases, and capability grants.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getThreadsById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getThreadsById', 'id', id)
+            const localVarPath = `/v1/threads/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Retrieves a lossless byte-range slice of any cold or hot chunk in a thread.
+         * @summary Retrieves a lossless byte-range slice of any cold or hot chunk in a thread.
+         * @param {string} id 
+         * @param {string} chunkId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getThreadsByIdChunksByChunkid: async (id: string, chunkId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getThreadsByIdChunksByChunkid', 'id', id)
+            // verify required parameter 'chunkId' is not null or undefined
+            assertParamExists('getThreadsByIdChunksByChunkid', 'chunkId', chunkId)
+            const localVarPath = `/v1/threads/{id}/chunks/{chunkId}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)))
+                .replace(`{${"chunkId"}}`, encodeURIComponent(String(chunkId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -9190,86 +9374,6 @@ export const AiApiAxiosParamCreator = function (configuration?: Configuration) {
             };
         },
         /**
-         * 
-         * @summary Commit (record)
-         * @param {object} body 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        postAiRecordsCommit: async (body: object, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'body' is not null or undefined
-            assertParamExists('postAiRecordsCommit', 'body', body)
-            const localVarPath = `/v1/ai/records/commit`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(body, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @summary Commit Second (record)
-         * @param {object} body 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        postAiRecordsCommitSecond: async (body: object, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'body' is not null or undefined
-            assertParamExists('postAiRecordsCommitSecond', 'body', body)
-            const localVarPath = `/v1/ai/records/commit-second`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(body, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
          * Create one connection.
          * @summary Create a connection
          * @param {object} body 
@@ -11262,6 +11366,268 @@ export const AiApiAxiosParamCreator = function (configuration?: Configuration) {
             };
         },
         /**
+         * Creates a new durable 10M+ thread DAG owned by the caller\'s organization.
+         * @summary Creates a new durable 10M+ thread DAG owned by the caller\'s organization.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postThreads: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/threads`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Appends an immutable content-addressed chunk to a thread branch with optional optimistic lease_epoch fencing.
+         * @summary Appends an immutable content-addressed chunk to a thread branch with optional optimistic lease_epoch fencing.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postThreadsByIdAppend: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postThreadsByIdAppend', 'id', id)
+            const localVarPath = `/v1/threads/{id}/append`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Creates an O(1) branch fork from any chunk or response ID on an existing branch.
+         * @summary Creates an O(1) branch fork from any chunk or response ID on an existing branch.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postThreadsByIdFork: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postThreadsByIdFork', 'id', id)
+            const localVarPath = `/v1/threads/{id}/fork`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Grants scoped cross-account access (\"org:<org>\" or \"user:<org>/<user>\") to a thread; restricted to the thread\'s owner organization.
+         * @summary Grants scoped cross-account access (\"org:<org>\" or \"user:<org>/<user>\") to a thread; restricted to the thread\'s owner organization.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postThreadsByIdGrants: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postThreadsByIdGrants', 'id', id)
+            const localVarPath = `/v1/threads/{id}/grants`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Atomically transfers a branch lease to another agent, machine, or organization while incrementing its fencing epoch.
+         * @summary Atomically transfers a branch lease to another agent, machine, or organization while incrementing its fencing epoch.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postThreadsByIdHandoff: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postThreadsByIdHandoff', 'id', id)
+            const localVarPath = `/v1/threads/{id}/handoff`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Merges divergent chunks or a summary from a source branch into a target branch.
+         * @summary Merges divergent chunks or a summary from a source branch into a target branch.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postThreadsByIdMerge: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postThreadsByIdMerge', 'id', id)
+            const localVarPath = `/v1/threads/{id}/merge`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Performs BM25 search across a thread branch\'s full 10M+ chunk history for lossless recall.
+         * @summary Performs BM25 search across a thread branch\'s full 10M+ chunk history for lossless recall.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postThreadsByIdSearch: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postThreadsByIdSearch', 'id', id)
+            const localVarPath = `/v1/threads/{id}/search`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Implements POST /v1/videos/generations — the ASYNC create.  Body: {\"model\": \"...\", \"prompt\": \"...\", \"size\"?: \"1280x720\", \"seconds\"?: int}  It authenticates the caller, resolves the model to its upstream provider via the shared routing table (zen3-video* / wan2-2-t2v-a14b → the spark-video backend), reserves the per-video budget (the balance gate), creates ONE upstream job, registers it in the in-pod store, and returns the OpenAI-shaped video object with status \"queued\" IMMEDIATELY. The client then polls GET /v1/videos/{id} and downloads GET /v1/videos/{id}/content. Nothing is billed here — the debit lands on completion.
          * @summary Implements POST /v1/videos/generations — the ASYNC create.
          * @param {*} [options] Override http request option.
@@ -11769,6 +12135,40 @@ export const AiApiAxiosParamCreator = function (configuration?: Configuration) {
          */
         putAiOrgSettingsList: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/ai/org/settings/list`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Replaces the org\'s placement policy. An org admin\'s alone: it decides where every call made in the org may send its data. Removing a grant revokes it: the next send of a call already in flight is refused.
+         * @summary Replaces the org\'s placement policy.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putAiPlacement: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/ai/placement`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -12794,6 +13194,19 @@ export const AiApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Alias for POST /v1/frame/generations: generates a layered Hyperframe graphic composite (strictly text-free diffusion background plus pixel-perfect @hanzo/font typography and HTML/UI layers). Prefer POST /v1/frame/generations to create composites and POST /v1/frame/edits for ~15ms zero-diffusion layer edits. For layered HyperFrames motion/video compositions (MP4/WebM), use POST /v1/studio/runs with render.composition, video.edit, or video.generate. prompt is required: a request without one is a 400 and no model is asked.
+         * @summary Alias for POST /v1/frame/generations: generates a layered Hyperframe graphic composite (strictly text-free diffusion background plus pixel-perfect @hanzo/font typography and HTML/UI layers).
+         * @param {AiFrameIn} aiFrameIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async aiFrame(aiFrameIn: AiFrameIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AiFrameOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.aiFrame(aiFrameIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AiApi.aiFrame']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Edits an existing Hyperframe composite or its layer stack (POST /v1/frame/edits): pass background_b64 and layers (or headline, layout, theme, terminal, instruction, or layer_patches) to redesign text, reposition panels, swap themes (light, glass, dark), or add custom card/HTML layers in ~15ms with zero diffusion cost; or set edit_background=true (with qwen-image-edit or iro) to redo the visual background while keeping all typography and UI layers intact. background_b64 or layers is required, plus something to change: a request without them is a 400 and no model is asked.
          * @summary Edits an existing Hyperframe composite or its layer stack (POST /v1/frame/edits): pass background_b64 and layers (or headline, layout, theme, terminal, instruction, or layer_patches) to redesign text, reposition panels, swap themes (light, glass, dark), or add custom card/HTML layers in ~15ms with zero diffusion cost; or set edit_background=true (with qwen-image-edit or iro) to redo the visual background while keeping all typography and UI layers intact.
          * @param {AiFrameIn} aiFrameIn 
@@ -12873,6 +13286,18 @@ export const AiApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.aiRateLimit(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AiApi.aiRateLimit']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Resets the caller\'s active AI usage counters (session, day, rolling window, and period spend) once every 7 days for free. Protected by CSRF verification and recorded on the audit trail when configured. Returns 429 when the caller\'s weekly free reset has already been used within the last 7 days.
+         * @summary Resets the caller\'s active AI usage counters (session, day, rolling window, and period spend) once every 7 days for free.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async aiResetLimits(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AiLimits>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.aiResetLimits(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AiApi.aiResetLimits']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -13395,6 +13820,20 @@ export const AiApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deleteAudioTranscriptById(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AiApi.deleteAudioTranscriptById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Revokes a cross-account capability grant from a thread; restricted to the thread\'s owner organization.
+         * @summary Revokes a cross-account capability grant from a thread; restricted to the thread\'s owner organization.
+         * @param {string} id 
+         * @param {string} principal 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteThreadsByIdGrantsByPrincipal(id: string, principal: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteThreadsByIdGrantsByPrincipal(id, principal, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AiApi.deleteThreadsByIdGrantsByPrincipal']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -14011,15 +14450,27 @@ export const AiApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
-         * @summary Prometheus
+         * Answers the org\'s placement policy: its mode, its own endpoints and its grants. Every member may read it.
+         * @summary Answers the org\'s placement policy: its mode, its own endpoints and its grants.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getAiPrometheus(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Envelope>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getAiPrometheus(options);
+        async getAiPlacement(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAiPlacement(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['AiApi.getAiPrometheus']?.[localVarOperationServerIndex]?.url;
+            const localVarOperationServerBasePath = operationServerMap['AiApi.getAiPlacement']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Answers the org\'s placement receipts, newest first: each decision\'s mode, policy digest, workload, data class, model, targets and verdict, and what the call cost once it settled. ?request= narrows to one receipt id or request id; ?limit= takes at most 1000. An org admin\'s.
+         * @summary Answers the org\'s placement receipts, newest first: each decision\'s mode, policy digest, workload, data class, model, targets and verdict, and what the call cost once it settled.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAiPlacementReceipts(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAiPlacementReceipts(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AiApi.getAiPlacementReceipts']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -14096,30 +14547,6 @@ export const AiApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getAiRecordsByOwnerByName(owner, name, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AiApi.getAiRecordsByOwnerByName']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @summary Query (record)
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getAiRecordsQuery(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Envelope>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getAiRecordsQuery(options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['AiApi.getAiRecordsQuery']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @summary Query Second (record)
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getAiRecordsQuerySecond(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Envelope>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getAiRecordsQuerySecond(options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['AiApi.getAiRecordsQuerySecond']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -14817,6 +15244,46 @@ export const AiApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getModelsVendorsByVendorEvents(vendor, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AiApi.getModelsVendorsByVendorEvents']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Implements GET /v1/responses/:id/stream?after_seq=N, replaying buffered SSE frames after after_seq and tailing live frames until [DONE].
+         * @summary Implements GET /v1/responses/:id/stream?after_seq=N, replaying buffered SSE frames after after_seq and tailing live frames until [DONE].
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getResponsesByIdStream(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getResponsesByIdStream(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AiApi.getResponsesByIdStream']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns thread metadata, named branches, token totals, active leases, and capability grants.
+         * @summary Returns thread metadata, named branches, token totals, active leases, and capability grants.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getThreadsById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getThreadsById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AiApi.getThreadsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Retrieves a lossless byte-range slice of any cold or hot chunk in a thread.
+         * @summary Retrieves a lossless byte-range slice of any cold or hot chunk in a thread.
+         * @param {string} id 
+         * @param {string} chunkId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getThreadsByIdChunksByChunkid(id: string, chunkId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getThreadsByIdChunksByChunkid(id, chunkId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AiApi.getThreadsByIdChunksByChunkid']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -15790,32 +16257,6 @@ export const AiApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
-         * @summary Commit (record)
-         * @param {object} body 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async postAiRecordsCommit(body: object, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Envelope>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.postAiRecordsCommit(body, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['AiApi.postAiRecordsCommit']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @summary Commit Second (record)
-         * @param {object} body 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async postAiRecordsCommitSecond(body: object, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Envelope>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.postAiRecordsCommitSecond(body, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['AiApi.postAiRecordsCommitSecond']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
          * Create one connection.
          * @summary Create a connection
          * @param {object} body 
@@ -16470,6 +16911,96 @@ export const AiApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Creates a new durable 10M+ thread DAG owned by the caller\'s organization.
+         * @summary Creates a new durable 10M+ thread DAG owned by the caller\'s organization.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postThreads(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postThreads(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AiApi.postThreads']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Appends an immutable content-addressed chunk to a thread branch with optional optimistic lease_epoch fencing.
+         * @summary Appends an immutable content-addressed chunk to a thread branch with optional optimistic lease_epoch fencing.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postThreadsByIdAppend(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postThreadsByIdAppend(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AiApi.postThreadsByIdAppend']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Creates an O(1) branch fork from any chunk or response ID on an existing branch.
+         * @summary Creates an O(1) branch fork from any chunk or response ID on an existing branch.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postThreadsByIdFork(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postThreadsByIdFork(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AiApi.postThreadsByIdFork']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Grants scoped cross-account access (\"org:<org>\" or \"user:<org>/<user>\") to a thread; restricted to the thread\'s owner organization.
+         * @summary Grants scoped cross-account access (\"org:<org>\" or \"user:<org>/<user>\") to a thread; restricted to the thread\'s owner organization.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postThreadsByIdGrants(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postThreadsByIdGrants(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AiApi.postThreadsByIdGrants']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Atomically transfers a branch lease to another agent, machine, or organization while incrementing its fencing epoch.
+         * @summary Atomically transfers a branch lease to another agent, machine, or organization while incrementing its fencing epoch.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postThreadsByIdHandoff(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postThreadsByIdHandoff(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AiApi.postThreadsByIdHandoff']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Merges divergent chunks or a summary from a source branch into a target branch.
+         * @summary Merges divergent chunks or a summary from a source branch into a target branch.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postThreadsByIdMerge(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postThreadsByIdMerge(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AiApi.postThreadsByIdMerge']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Performs BM25 search across a thread branch\'s full 10M+ chunk history for lossless recall.
+         * @summary Performs BM25 search across a thread branch\'s full 10M+ chunk history for lossless recall.
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postThreadsByIdSearch(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postThreadsByIdSearch(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AiApi.postThreadsByIdSearch']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Implements POST /v1/videos/generations — the ASYNC create.  Body: {\"model\": \"...\", \"prompt\": \"...\", \"size\"?: \"1280x720\", \"seconds\"?: int}  It authenticates the caller, resolves the model to its upstream provider via the shared routing table (zen3-video* / wan2-2-t2v-a14b → the spark-video backend), reserves the per-video budget (the balance gate), creates ONE upstream job, registers it in the in-pod store, and returns the OpenAI-shaped video object with status \"queued\" IMMEDIATELY. The client then polls GET /v1/videos/{id} and downloads GET /v1/videos/{id}/content. Nothing is billed here — the debit lands on completion.
          * @summary Implements POST /v1/videos/generations — the ASYNC create.
          * @param {*} [options] Override http request option.
@@ -16638,6 +17169,18 @@ export const AiApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.putAiOrgSettingsList(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AiApi.putAiOrgSettingsList']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Replaces the org\'s placement policy. An org admin\'s alone: it decides where every call made in the org may send its data. Removing a grant revokes it: the next send of a call already in flight is refused.
+         * @summary Replaces the org\'s placement policy.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async putAiPlacement(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.putAiPlacement(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AiApi.putAiPlacement']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -16980,6 +17523,16 @@ export const AiApiFactory = function (configuration?: Configuration, basePath?: 
             return localVarFp.aiDecide(requestParameters.aiDecideIn, options).then((request) => request(axios, basePath));
         },
         /**
+         * Alias for POST /v1/frame/generations: generates a layered Hyperframe graphic composite (strictly text-free diffusion background plus pixel-perfect @hanzo/font typography and HTML/UI layers). Prefer POST /v1/frame/generations to create composites and POST /v1/frame/edits for ~15ms zero-diffusion layer edits. For layered HyperFrames motion/video compositions (MP4/WebM), use POST /v1/studio/runs with render.composition, video.edit, or video.generate. prompt is required: a request without one is a 400 and no model is asked.
+         * @summary Alias for POST /v1/frame/generations: generates a layered Hyperframe graphic composite (strictly text-free diffusion background plus pixel-perfect @hanzo/font typography and HTML/UI layers).
+         * @param {AiApiAiFrameRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        aiFrame(requestParameters: AiApiAiFrameRequest, options?: RawAxiosRequestConfig): AxiosPromise<AiFrameOut> {
+            return localVarFp.aiFrame(requestParameters.aiFrameIn, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Edits an existing Hyperframe composite or its layer stack (POST /v1/frame/edits): pass background_b64 and layers (or headline, layout, theme, terminal, instruction, or layer_patches) to redesign text, reposition panels, swap themes (light, glass, dark), or add custom card/HTML layers in ~15ms with zero diffusion cost; or set edit_background=true (with qwen-image-edit or iro) to redo the visual background while keeping all typography and UI layers intact. background_b64 or layers is required, plus something to change: a request without them is a 400 and no model is asked.
          * @summary Edits an existing Hyperframe composite or its layer stack (POST /v1/frame/edits): pass background_b64 and layers (or headline, layout, theme, terminal, instruction, or layer_patches) to redesign text, reposition panels, swap themes (light, glass, dark), or add custom card/HTML layers in ~15ms with zero diffusion cost; or set edit_background=true (with qwen-image-edit or iro) to redo the visual background while keeping all typography and UI layers intact.
          * @param {AiApiAiFrameEditRequest} requestParameters Request parameters.
@@ -17036,6 +17589,15 @@ export const AiApiFactory = function (configuration?: Configuration, basePath?: 
          */
         aiRateLimit(options?: RawAxiosRequestConfig): AxiosPromise<AiRate> {
             return localVarFp.aiRateLimit(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Resets the caller\'s active AI usage counters (session, day, rolling window, and period spend) once every 7 days for free. Protected by CSRF verification and recorded on the audit trail when configured. Returns 429 when the caller\'s weekly free reset has already been used within the last 7 days.
+         * @summary Resets the caller\'s active AI usage counters (session, day, rolling window, and period spend) once every 7 days for free.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        aiResetLimits(options?: RawAxiosRequestConfig): AxiosPromise<AiLimits> {
+            return localVarFp.aiResetLimits(options).then((request) => request(axios, basePath));
         },
         /**
          * Sets the model requests one person may make in a minute acting in the organization the caller acts in, on every surface: 1 up to the platform\'s default, never more, or 0 to hold its people to the default. An owner or admin of the organization, or a SuperAdmin, may; a member may not, and a shared sign-up org, which has no admin to speak for its people, is refused. A change a page made with the caller\'s cookie, not the caller (cloud.CSRF), is refused (403). Live at once for every model request. On the audit trail before the write (ai.limits.rate.attempt) and with its outcome (ai.limits.rate), the setting before and after; a trail that does not take the attempt refuses the change (503), and nothing moves.
@@ -17416,6 +17978,16 @@ export const AiApiFactory = function (configuration?: Configuration, basePath?: 
          */
         deleteAudioTranscriptById(requestParameters: AiApiDeleteAudioTranscriptByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.deleteAudioTranscriptById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Revokes a cross-account capability grant from a thread; restricted to the thread\'s owner organization.
+         * @summary Revokes a cross-account capability grant from a thread; restricted to the thread\'s owner organization.
+         * @param {AiApiDeleteThreadsByIdGrantsByPrincipalRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteThreadsByIdGrantsByPrincipal(requestParameters: AiApiDeleteThreadsByIdGrantsByPrincipalRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.deleteThreadsByIdGrantsByPrincipal(requestParameters.id, requestParameters.principal, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -17873,13 +18445,22 @@ export const AiApiFactory = function (configuration?: Configuration, basePath?: 
             return localVarFp.getAiOrgSettingsList(options).then((request) => request(axios, basePath));
         },
         /**
-         * 
-         * @summary Prometheus
+         * Answers the org\'s placement policy: its mode, its own endpoints and its grants. Every member may read it.
+         * @summary Answers the org\'s placement policy: its mode, its own endpoints and its grants.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getAiPrometheus(options?: RawAxiosRequestConfig): AxiosPromise<Envelope> {
-            return localVarFp.getAiPrometheus(options).then((request) => request(axios, basePath));
+        getAiPlacement(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.getAiPlacement(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Answers the org\'s placement receipts, newest first: each decision\'s mode, policy digest, workload, data class, model, targets and verdict, and what the call cost once it settled. ?request= narrows to one receipt id or request id; ?limit= takes at most 1000. An org admin\'s.
+         * @summary Answers the org\'s placement receipts, newest first: each decision\'s mode, policy digest, workload, data class, model, targets and verdict, and what the call cost once it settled.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAiPlacementReceipts(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.getAiPlacementReceipts(options).then((request) => request(axios, basePath));
         },
         /**
          * List the caller\'s providers.
@@ -17936,24 +18517,6 @@ export const AiApiFactory = function (configuration?: Configuration, basePath?: 
          */
         getAiRecordsByOwnerByName(requestParameters: AiApiGetAiRecordsByOwnerByNameRequest, options?: RawAxiosRequestConfig): AxiosPromise<PostAiRecords200Response> {
             return localVarFp.getAiRecordsByOwnerByName(requestParameters.owner, requestParameters.name, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @summary Query (record)
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getAiRecordsQuery(options?: RawAxiosRequestConfig): AxiosPromise<Envelope> {
-            return localVarFp.getAiRecordsQuery(options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @summary Query Second (record)
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getAiRecordsQuerySecond(options?: RawAxiosRequestConfig): AxiosPromise<Envelope> {
-            return localVarFp.getAiRecordsQuerySecond(options).then((request) => request(axios, basePath));
         },
         /**
          * List the caller\'s remote-connections.
@@ -18472,6 +19035,36 @@ export const AiApiFactory = function (configuration?: Configuration, basePath?: 
          */
         getModelsVendorsByVendorEvents(requestParameters: AiApiGetModelsVendorsByVendorEventsRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.getModelsVendorsByVendorEvents(requestParameters.vendor, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Implements GET /v1/responses/:id/stream?after_seq=N, replaying buffered SSE frames after after_seq and tailing live frames until [DONE].
+         * @summary Implements GET /v1/responses/:id/stream?after_seq=N, replaying buffered SSE frames after after_seq and tailing live frames until [DONE].
+         * @param {AiApiGetResponsesByIdStreamRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getResponsesByIdStream(requestParameters: AiApiGetResponsesByIdStreamRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.getResponsesByIdStream(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns thread metadata, named branches, token totals, active leases, and capability grants.
+         * @summary Returns thread metadata, named branches, token totals, active leases, and capability grants.
+         * @param {AiApiGetThreadsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getThreadsById(requestParameters: AiApiGetThreadsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.getThreadsById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Retrieves a lossless byte-range slice of any cold or hot chunk in a thread.
+         * @summary Retrieves a lossless byte-range slice of any cold or hot chunk in a thread.
+         * @param {AiApiGetThreadsByIdChunksByChunkidRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getThreadsByIdChunksByChunkid(requestParameters: AiApiGetThreadsByIdChunksByChunkidRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.getThreadsByIdChunksByChunkid(requestParameters.id, requestParameters.chunkId, options).then((request) => request(axios, basePath));
         },
         /**
          * Implements GET /v1/videos/{id} — poll a job\'s status.  It authenticates the caller, verifies they OWN the job (the caller\'s billing subject must equal the job\'s), performs ONE upstream status poll, and — the first time the job is observed completed — settles the reservation with the actual cost and records the billable usage event (exactly once). Returns the OpenAI-shaped video object.
@@ -19172,26 +19765,6 @@ export const AiApiFactory = function (configuration?: Configuration, basePath?: 
             return localVarFp.postAiRecordsBatch(requestParameters.body, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
-         * @summary Commit (record)
-         * @param {AiApiPostAiRecordsCommitRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        postAiRecordsCommit(requestParameters: AiApiPostAiRecordsCommitRequest, options?: RawAxiosRequestConfig): AxiosPromise<Envelope> {
-            return localVarFp.postAiRecordsCommit(requestParameters.body, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @summary Commit Second (record)
-         * @param {AiApiPostAiRecordsCommitSecondRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        postAiRecordsCommitSecond(requestParameters: AiApiPostAiRecordsCommitSecondRequest, options?: RawAxiosRequestConfig): AxiosPromise<Envelope> {
-            return localVarFp.postAiRecordsCommitSecond(requestParameters.body, options).then((request) => request(axios, basePath));
-        },
-        /**
          * Create one connection.
          * @summary Create a connection
          * @param {AiApiPostAiRemoteConnectionsRequest} requestParameters Request parameters.
@@ -19675,6 +20248,75 @@ export const AiApiFactory = function (configuration?: Configuration, basePath?: 
             return localVarFp.postResponses(requestParameters.xFast, requestParameters.xMaxCost, requestParameters.xMaxLatencyMs, options).then((request) => request(axios, basePath));
         },
         /**
+         * Creates a new durable 10M+ thread DAG owned by the caller\'s organization.
+         * @summary Creates a new durable 10M+ thread DAG owned by the caller\'s organization.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postThreads(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postThreads(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Appends an immutable content-addressed chunk to a thread branch with optional optimistic lease_epoch fencing.
+         * @summary Appends an immutable content-addressed chunk to a thread branch with optional optimistic lease_epoch fencing.
+         * @param {AiApiPostThreadsByIdAppendRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postThreadsByIdAppend(requestParameters: AiApiPostThreadsByIdAppendRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postThreadsByIdAppend(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Creates an O(1) branch fork from any chunk or response ID on an existing branch.
+         * @summary Creates an O(1) branch fork from any chunk or response ID on an existing branch.
+         * @param {AiApiPostThreadsByIdForkRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postThreadsByIdFork(requestParameters: AiApiPostThreadsByIdForkRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postThreadsByIdFork(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Grants scoped cross-account access (\"org:<org>\" or \"user:<org>/<user>\") to a thread; restricted to the thread\'s owner organization.
+         * @summary Grants scoped cross-account access (\"org:<org>\" or \"user:<org>/<user>\") to a thread; restricted to the thread\'s owner organization.
+         * @param {AiApiPostThreadsByIdGrantsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postThreadsByIdGrants(requestParameters: AiApiPostThreadsByIdGrantsRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postThreadsByIdGrants(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Atomically transfers a branch lease to another agent, machine, or organization while incrementing its fencing epoch.
+         * @summary Atomically transfers a branch lease to another agent, machine, or organization while incrementing its fencing epoch.
+         * @param {AiApiPostThreadsByIdHandoffRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postThreadsByIdHandoff(requestParameters: AiApiPostThreadsByIdHandoffRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postThreadsByIdHandoff(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Merges divergent chunks or a summary from a source branch into a target branch.
+         * @summary Merges divergent chunks or a summary from a source branch into a target branch.
+         * @param {AiApiPostThreadsByIdMergeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postThreadsByIdMerge(requestParameters: AiApiPostThreadsByIdMergeRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postThreadsByIdMerge(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Performs BM25 search across a thread branch\'s full 10M+ chunk history for lossless recall.
+         * @summary Performs BM25 search across a thread branch\'s full 10M+ chunk history for lossless recall.
+         * @param {AiApiPostThreadsByIdSearchRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postThreadsByIdSearch(requestParameters: AiApiPostThreadsByIdSearchRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postThreadsByIdSearch(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Implements POST /v1/videos/generations — the ASYNC create.  Body: {\"model\": \"...\", \"prompt\": \"...\", \"size\"?: \"1280x720\", \"seconds\"?: int}  It authenticates the caller, resolves the model to its upstream provider via the shared routing table (zen3-video* / wan2-2-t2v-a14b → the spark-video backend), reserves the per-video budget (the balance gate), creates ONE upstream job, registers it in the in-pod store, and returns the OpenAI-shaped video object with status \"queued\" IMMEDIATELY. The client then polls GET /v1/videos/{id} and downloads GET /v1/videos/{id}/content. Nothing is billed here — the debit lands on completion.
          * @summary Implements POST /v1/videos/generations — the ASYNC create.
          * @param {*} [options] Override http request option.
@@ -19790,6 +20432,15 @@ export const AiApiFactory = function (configuration?: Configuration, basePath?: 
          */
         putAiOrgSettingsList(options?: RawAxiosRequestConfig): AxiosPromise<AiResponse> {
             return localVarFp.putAiOrgSettingsList(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Replaces the org\'s placement policy. An org admin\'s alone: it decides where every call made in the org may send its data. Removing a grant revokes it: the next send of a call already in flight is refused.
+         * @summary Replaces the org\'s placement policy.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putAiPlacement(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.putAiPlacement(options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -20035,6 +20686,20 @@ export interface AiApiAiDecideRequest {
      * @memberof AiApiAiDecide
      */
     readonly aiDecideIn: AiDecideIn
+}
+
+/**
+ * Request parameters for aiFrame operation in AiApi.
+ * @export
+ * @interface AiApiAiFrameRequest
+ */
+export interface AiApiAiFrameRequest {
+    /**
+     * 
+     * @type {AiFrameIn}
+     * @memberof AiApiAiFrame
+     */
+    readonly aiFrameIn: AiFrameIn
 }
 
 /**
@@ -20717,6 +21382,27 @@ export interface AiApiDeleteAudioTranscriptByIdRequest {
 }
 
 /**
+ * Request parameters for deleteThreadsByIdGrantsByPrincipal operation in AiApi.
+ * @export
+ * @interface AiApiDeleteThreadsByIdGrantsByPrincipalRequest
+ */
+export interface AiApiDeleteThreadsByIdGrantsByPrincipalRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AiApiDeleteThreadsByIdGrantsByPrincipal
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AiApiDeleteThreadsByIdGrantsByPrincipal
+     */
+    readonly principal: string
+}
+
+/**
  * Request parameters for getAiArticlesByOwnerByName operation in AiApi.
  * @export
  * @interface AiApiGetAiArticlesByOwnerByNameRequest
@@ -21302,6 +21988,55 @@ export interface AiApiGetModelsVendorsByVendorEventsRequest {
      * @memberof AiApiGetModelsVendorsByVendorEvents
      */
     readonly vendor: string
+}
+
+/**
+ * Request parameters for getResponsesByIdStream operation in AiApi.
+ * @export
+ * @interface AiApiGetResponsesByIdStreamRequest
+ */
+export interface AiApiGetResponsesByIdStreamRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AiApiGetResponsesByIdStream
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getThreadsById operation in AiApi.
+ * @export
+ * @interface AiApiGetThreadsByIdRequest
+ */
+export interface AiApiGetThreadsByIdRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AiApiGetThreadsById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getThreadsByIdChunksByChunkid operation in AiApi.
+ * @export
+ * @interface AiApiGetThreadsByIdChunksByChunkidRequest
+ */
+export interface AiApiGetThreadsByIdChunksByChunkidRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AiApiGetThreadsByIdChunksByChunkid
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AiApiGetThreadsByIdChunksByChunkid
+     */
+    readonly chunkId: string
 }
 
 /**
@@ -22397,34 +23132,6 @@ export interface AiApiPostAiRecordsBatchRequest {
 }
 
 /**
- * Request parameters for postAiRecordsCommit operation in AiApi.
- * @export
- * @interface AiApiPostAiRecordsCommitRequest
- */
-export interface AiApiPostAiRecordsCommitRequest {
-    /**
-     * 
-     * @type {object}
-     * @memberof AiApiPostAiRecordsCommit
-     */
-    readonly body: object
-}
-
-/**
- * Request parameters for postAiRecordsCommitSecond operation in AiApi.
- * @export
- * @interface AiApiPostAiRecordsCommitSecondRequest
- */
-export interface AiApiPostAiRecordsCommitSecondRequest {
-    /**
-     * 
-     * @type {object}
-     * @memberof AiApiPostAiRecordsCommitSecond
-     */
-    readonly body: object
-}
-
-/**
  * Request parameters for postAiRemoteConnections operation in AiApi.
  * @export
  * @interface AiApiPostAiRemoteConnectionsRequest
@@ -23031,6 +23738,90 @@ export interface AiApiPostResponsesRequest {
      * @memberof AiApiPostResponses
      */
     readonly xMaxLatencyMs?: number
+}
+
+/**
+ * Request parameters for postThreadsByIdAppend operation in AiApi.
+ * @export
+ * @interface AiApiPostThreadsByIdAppendRequest
+ */
+export interface AiApiPostThreadsByIdAppendRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AiApiPostThreadsByIdAppend
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for postThreadsByIdFork operation in AiApi.
+ * @export
+ * @interface AiApiPostThreadsByIdForkRequest
+ */
+export interface AiApiPostThreadsByIdForkRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AiApiPostThreadsByIdFork
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for postThreadsByIdGrants operation in AiApi.
+ * @export
+ * @interface AiApiPostThreadsByIdGrantsRequest
+ */
+export interface AiApiPostThreadsByIdGrantsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AiApiPostThreadsByIdGrants
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for postThreadsByIdHandoff operation in AiApi.
+ * @export
+ * @interface AiApiPostThreadsByIdHandoffRequest
+ */
+export interface AiApiPostThreadsByIdHandoffRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AiApiPostThreadsByIdHandoff
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for postThreadsByIdMerge operation in AiApi.
+ * @export
+ * @interface AiApiPostThreadsByIdMergeRequest
+ */
+export interface AiApiPostThreadsByIdMergeRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AiApiPostThreadsByIdMerge
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for postThreadsByIdSearch operation in AiApi.
+ * @export
+ * @interface AiApiPostThreadsByIdSearchRequest
+ */
+export interface AiApiPostThreadsByIdSearchRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AiApiPostThreadsByIdSearch
+     */
+    readonly id: string
 }
 
 /**
@@ -23751,6 +24542,18 @@ export class AiApi extends BaseAPI {
     }
 
     /**
+     * Alias for POST /v1/frame/generations: generates a layered Hyperframe graphic composite (strictly text-free diffusion background plus pixel-perfect @hanzo/font typography and HTML/UI layers). Prefer POST /v1/frame/generations to create composites and POST /v1/frame/edits for ~15ms zero-diffusion layer edits. For layered HyperFrames motion/video compositions (MP4/WebM), use POST /v1/studio/runs with render.composition, video.edit, or video.generate. prompt is required: a request without one is a 400 and no model is asked.
+     * @summary Alias for POST /v1/frame/generations: generates a layered Hyperframe graphic composite (strictly text-free diffusion background plus pixel-perfect @hanzo/font typography and HTML/UI layers).
+     * @param {AiApiAiFrameRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AiApi
+     */
+    public aiFrame(requestParameters: AiApiAiFrameRequest, options?: RawAxiosRequestConfig) {
+        return AiApiFp(this.configuration).aiFrame(requestParameters.aiFrameIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Edits an existing Hyperframe composite or its layer stack (POST /v1/frame/edits): pass background_b64 and layers (or headline, layout, theme, terminal, instruction, or layer_patches) to redesign text, reposition panels, swap themes (light, glass, dark), or add custom card/HTML layers in ~15ms with zero diffusion cost; or set edit_background=true (with qwen-image-edit or iro) to redo the visual background while keeping all typography and UI layers intact. background_b64 or layers is required, plus something to change: a request without them is a 400 and no model is asked.
      * @summary Edits an existing Hyperframe composite or its layer stack (POST /v1/frame/edits): pass background_b64 and layers (or headline, layout, theme, terminal, instruction, or layer_patches) to redesign text, reposition panels, swap themes (light, glass, dark), or add custom card/HTML layers in ~15ms with zero diffusion cost; or set edit_background=true (with qwen-image-edit or iro) to redo the visual background while keeping all typography and UI layers intact.
      * @param {AiApiAiFrameEditRequest} requestParameters Request parameters.
@@ -23818,6 +24621,17 @@ export class AiApi extends BaseAPI {
      */
     public aiRateLimit(options?: RawAxiosRequestConfig) {
         return AiApiFp(this.configuration).aiRateLimit(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Resets the caller\'s active AI usage counters (session, day, rolling window, and period spend) once every 7 days for free. Protected by CSRF verification and recorded on the audit trail when configured. Returns 429 when the caller\'s weekly free reset has already been used within the last 7 days.
+     * @summary Resets the caller\'s active AI usage counters (session, day, rolling window, and period spend) once every 7 days for free.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AiApi
+     */
+    public aiResetLimits(options?: RawAxiosRequestConfig) {
+        return AiApiFp(this.configuration).aiResetLimits(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -24276,6 +25090,18 @@ export class AiApi extends BaseAPI {
      */
     public deleteAudioTranscriptById(requestParameters: AiApiDeleteAudioTranscriptByIdRequest, options?: RawAxiosRequestConfig) {
         return AiApiFp(this.configuration).deleteAudioTranscriptById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Revokes a cross-account capability grant from a thread; restricted to the thread\'s owner organization.
+     * @summary Revokes a cross-account capability grant from a thread; restricted to the thread\'s owner organization.
+     * @param {AiApiDeleteThreadsByIdGrantsByPrincipalRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AiApi
+     */
+    public deleteThreadsByIdGrantsByPrincipal(requestParameters: AiApiDeleteThreadsByIdGrantsByPrincipalRequest, options?: RawAxiosRequestConfig) {
+        return AiApiFp(this.configuration).deleteThreadsByIdGrantsByPrincipal(requestParameters.id, requestParameters.principal, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -24832,14 +25658,25 @@ export class AiApi extends BaseAPI {
     }
 
     /**
-     * 
-     * @summary Prometheus
+     * Answers the org\'s placement policy: its mode, its own endpoints and its grants. Every member may read it.
+     * @summary Answers the org\'s placement policy: its mode, its own endpoints and its grants.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof AiApi
      */
-    public getAiPrometheus(options?: RawAxiosRequestConfig) {
-        return AiApiFp(this.configuration).getAiPrometheus(options).then((request) => request(this.axios, this.basePath));
+    public getAiPlacement(options?: RawAxiosRequestConfig) {
+        return AiApiFp(this.configuration).getAiPlacement(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Answers the org\'s placement receipts, newest first: each decision\'s mode, policy digest, workload, data class, model, targets and verdict, and what the call cost once it settled. ?request= narrows to one receipt id or request id; ?limit= takes at most 1000. An org admin\'s.
+     * @summary Answers the org\'s placement receipts, newest first: each decision\'s mode, policy digest, workload, data class, model, targets and verdict, and what the call cost once it settled.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AiApi
+     */
+    public getAiPlacementReceipts(options?: RawAxiosRequestConfig) {
+        return AiApiFp(this.configuration).getAiPlacementReceipts(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -24908,28 +25745,6 @@ export class AiApi extends BaseAPI {
      */
     public getAiRecordsByOwnerByName(requestParameters: AiApiGetAiRecordsByOwnerByNameRequest, options?: RawAxiosRequestConfig) {
         return AiApiFp(this.configuration).getAiRecordsByOwnerByName(requestParameters.owner, requestParameters.name, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @summary Query (record)
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof AiApi
-     */
-    public getAiRecordsQuery(options?: RawAxiosRequestConfig) {
-        return AiApiFp(this.configuration).getAiRecordsQuery(options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @summary Query Second (record)
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof AiApi
-     */
-    public getAiRecordsQuerySecond(options?: RawAxiosRequestConfig) {
-        return AiApiFp(this.configuration).getAiRecordsQuerySecond(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -25560,6 +26375,42 @@ export class AiApi extends BaseAPI {
      */
     public getModelsVendorsByVendorEvents(requestParameters: AiApiGetModelsVendorsByVendorEventsRequest, options?: RawAxiosRequestConfig) {
         return AiApiFp(this.configuration).getModelsVendorsByVendorEvents(requestParameters.vendor, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Implements GET /v1/responses/:id/stream?after_seq=N, replaying buffered SSE frames after after_seq and tailing live frames until [DONE].
+     * @summary Implements GET /v1/responses/:id/stream?after_seq=N, replaying buffered SSE frames after after_seq and tailing live frames until [DONE].
+     * @param {AiApiGetResponsesByIdStreamRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AiApi
+     */
+    public getResponsesByIdStream(requestParameters: AiApiGetResponsesByIdStreamRequest, options?: RawAxiosRequestConfig) {
+        return AiApiFp(this.configuration).getResponsesByIdStream(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns thread metadata, named branches, token totals, active leases, and capability grants.
+     * @summary Returns thread metadata, named branches, token totals, active leases, and capability grants.
+     * @param {AiApiGetThreadsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AiApi
+     */
+    public getThreadsById(requestParameters: AiApiGetThreadsByIdRequest, options?: RawAxiosRequestConfig) {
+        return AiApiFp(this.configuration).getThreadsById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Retrieves a lossless byte-range slice of any cold or hot chunk in a thread.
+     * @summary Retrieves a lossless byte-range slice of any cold or hot chunk in a thread.
+     * @param {AiApiGetThreadsByIdChunksByChunkidRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AiApi
+     */
+    public getThreadsByIdChunksByChunkid(requestParameters: AiApiGetThreadsByIdChunksByChunkidRequest, options?: RawAxiosRequestConfig) {
+        return AiApiFp(this.configuration).getThreadsByIdChunksByChunkid(requestParameters.id, requestParameters.chunkId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -26405,30 +27256,6 @@ export class AiApi extends BaseAPI {
     }
 
     /**
-     * 
-     * @summary Commit (record)
-     * @param {AiApiPostAiRecordsCommitRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof AiApi
-     */
-    public postAiRecordsCommit(requestParameters: AiApiPostAiRecordsCommitRequest, options?: RawAxiosRequestConfig) {
-        return AiApiFp(this.configuration).postAiRecordsCommit(requestParameters.body, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @summary Commit Second (record)
-     * @param {AiApiPostAiRecordsCommitSecondRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof AiApi
-     */
-    public postAiRecordsCommitSecond(requestParameters: AiApiPostAiRecordsCommitSecondRequest, options?: RawAxiosRequestConfig) {
-        return AiApiFp(this.configuration).postAiRecordsCommitSecond(requestParameters.body, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
      * Create one connection.
      * @summary Create a connection
      * @param {AiApiPostAiRemoteConnectionsRequest} requestParameters Request parameters.
@@ -27012,6 +27839,89 @@ export class AiApi extends BaseAPI {
     }
 
     /**
+     * Creates a new durable 10M+ thread DAG owned by the caller\'s organization.
+     * @summary Creates a new durable 10M+ thread DAG owned by the caller\'s organization.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AiApi
+     */
+    public postThreads(options?: RawAxiosRequestConfig) {
+        return AiApiFp(this.configuration).postThreads(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Appends an immutable content-addressed chunk to a thread branch with optional optimistic lease_epoch fencing.
+     * @summary Appends an immutable content-addressed chunk to a thread branch with optional optimistic lease_epoch fencing.
+     * @param {AiApiPostThreadsByIdAppendRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AiApi
+     */
+    public postThreadsByIdAppend(requestParameters: AiApiPostThreadsByIdAppendRequest, options?: RawAxiosRequestConfig) {
+        return AiApiFp(this.configuration).postThreadsByIdAppend(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creates an O(1) branch fork from any chunk or response ID on an existing branch.
+     * @summary Creates an O(1) branch fork from any chunk or response ID on an existing branch.
+     * @param {AiApiPostThreadsByIdForkRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AiApi
+     */
+    public postThreadsByIdFork(requestParameters: AiApiPostThreadsByIdForkRequest, options?: RawAxiosRequestConfig) {
+        return AiApiFp(this.configuration).postThreadsByIdFork(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Grants scoped cross-account access (\"org:<org>\" or \"user:<org>/<user>\") to a thread; restricted to the thread\'s owner organization.
+     * @summary Grants scoped cross-account access (\"org:<org>\" or \"user:<org>/<user>\") to a thread; restricted to the thread\'s owner organization.
+     * @param {AiApiPostThreadsByIdGrantsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AiApi
+     */
+    public postThreadsByIdGrants(requestParameters: AiApiPostThreadsByIdGrantsRequest, options?: RawAxiosRequestConfig) {
+        return AiApiFp(this.configuration).postThreadsByIdGrants(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Atomically transfers a branch lease to another agent, machine, or organization while incrementing its fencing epoch.
+     * @summary Atomically transfers a branch lease to another agent, machine, or organization while incrementing its fencing epoch.
+     * @param {AiApiPostThreadsByIdHandoffRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AiApi
+     */
+    public postThreadsByIdHandoff(requestParameters: AiApiPostThreadsByIdHandoffRequest, options?: RawAxiosRequestConfig) {
+        return AiApiFp(this.configuration).postThreadsByIdHandoff(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Merges divergent chunks or a summary from a source branch into a target branch.
+     * @summary Merges divergent chunks or a summary from a source branch into a target branch.
+     * @param {AiApiPostThreadsByIdMergeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AiApi
+     */
+    public postThreadsByIdMerge(requestParameters: AiApiPostThreadsByIdMergeRequest, options?: RawAxiosRequestConfig) {
+        return AiApiFp(this.configuration).postThreadsByIdMerge(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Performs BM25 search across a thread branch\'s full 10M+ chunk history for lossless recall.
+     * @summary Performs BM25 search across a thread branch\'s full 10M+ chunk history for lossless recall.
+     * @param {AiApiPostThreadsByIdSearchRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AiApi
+     */
+    public postThreadsByIdSearch(requestParameters: AiApiPostThreadsByIdSearchRequest, options?: RawAxiosRequestConfig) {
+        return AiApiFp(this.configuration).postThreadsByIdSearch(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Implements POST /v1/videos/generations — the ASYNC create.  Body: {\"model\": \"...\", \"prompt\": \"...\", \"size\"?: \"1280x720\", \"seconds\"?: int}  It authenticates the caller, resolves the model to its upstream provider via the shared routing table (zen3-video* / wan2-2-t2v-a14b → the spark-video backend), reserves the per-video budget (the balance gate), creates ONE upstream job, registers it in the in-pod store, and returns the OpenAI-shaped video object with status \"queued\" IMMEDIATELY. The client then polls GET /v1/videos/{id} and downloads GET /v1/videos/{id}/content. Nothing is billed here — the debit lands on completion.
      * @summary Implements POST /v1/videos/generations — the ASYNC create.
      * @param {*} [options] Override http request option.
@@ -27150,6 +28060,17 @@ export class AiApi extends BaseAPI {
      */
     public putAiOrgSettingsList(options?: RawAxiosRequestConfig) {
         return AiApiFp(this.configuration).putAiOrgSettingsList(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Replaces the org\'s placement policy. An org admin\'s alone: it decides where every call made in the org may send its data. Removing a grant revokes it: the next send of a call already in flight is refused.
+     * @summary Replaces the org\'s placement policy.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AiApi
+     */
+    public putAiPlacement(options?: RawAxiosRequestConfig) {
+        return AiApiFp(this.configuration).putAiPlacement(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

@@ -15,6 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { CaptableCaptableConversion } from './captable-captable-conversion';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { CaptableCaptableRound } from './captable-captable-round';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -26,6 +29,12 @@ import type { CaptableCaptableRoundInvestment } from './captable-captable-round-
  * @interface CaptableCaptableRoundDetail
  */
 export interface CaptableCaptableRoundDetail {
+    /**
+     * Conversions is what the company\'s ACTIVE SAFEs and convertible notes would convert into at this round\'s price per share, in the order they were issued; empty unless the round is PRICED. Each converts at the best price its terms give: the round price, its discount price, or its valuation cap measured against the shares in the company before the round (issued, granted and the available pool) — and for a post-money SAFE cap, against that count plus every converting security. Nothing is issued by this answer.
+     * @type {Array<CaptableCaptableConversion>}
+     * @memberof CaptableCaptableRoundDetail
+     */
+    'conversions'?: Array<CaptableCaptableConversion>;
     /**
      * Investments is every investment into this round, oldest first.
      * @type {Array<CaptableCaptableRoundInvestment>}

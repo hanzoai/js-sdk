@@ -219,6 +219,12 @@ export interface IamUser {
      */
     'cloudfoundry'?: string;
     /**
+     * Confirmed says the account holds an email address a code proved: the one fact a leaderboard, a reward or a gate asks of whether a person is a person. It is DERIVED — from Email and EmailVerified — on every save (BeforeCreate, BeforeUpdate) and on every response (Mask), never stated by a writer, so no body can claim it and no row can drift from the fields it summarizes.
+     * @type {boolean}
+     * @memberof IamUser
+     */
+    'confirmed'?: boolean;
+    /**
      * 
      * @type {string}
      * @memberof IamUser
@@ -387,6 +393,12 @@ export interface IamUser {
      */
     'emailVerified'?: boolean;
     /**
+     * Epoch voids every token issued to this account at or before it (Unix seconds). store.Void sets it when the account loses authority — demoted from org admin, or removed from an org — so a token that still carries the old claims stops working at once rather than at its expiry. Voids is the one predicate; the server owns the value and no request states it.
+     * @type {number}
+     * @memberof IamUser
+     */
+    'epoch'?: number;
+    /**
      * 
      * @type {string}
      * @memberof IamUser
@@ -543,7 +555,7 @@ export interface IamUser {
      */
     'ipWhitelist'?: string;
     /**
-     * 
+     * IsAdmin is the org-admin flag: this account administers its own org (Owner). It is NEVER platform authority (that is SuperAdmin, below). It is always written out, false included, so a reader can tell \"not an admin\" from \"not said\"; who may move it is users.Admin, and every move is an audit row.
      * @type {boolean}
      * @memberof IamUser
      */

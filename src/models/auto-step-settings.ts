@@ -37,13 +37,13 @@ export interface AutoStepSettings {
      * @type {string}
      * @memberof AutoStepSettings
      */
-    'pieceName'?: string;
+    'pluginName'?: string;
     /**
      * 
      * @type {string}
      * @memberof AutoStepSettings
      */
-    'pieceVersion'?: string;
+    'pluginVersion'?: string;
     /**
      * 
      * @type {string}

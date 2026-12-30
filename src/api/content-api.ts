@@ -22,13 +22,39 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
+import type { ContentArxivPackageInput } from '../models';
+// @ts-ignore
+import type { ContentArxivPackageResult } from '../models';
+// @ts-ignore
+import type { ContentAuditInput } from '../models';
+// @ts-ignore
+import type { ContentAuditResult } from '../models';
+// @ts-ignore
 import type { ContentBoardPage } from '../models';
 // @ts-ignore
 import type { ContentChannelList } from '../models';
 // @ts-ignore
+import type { ContentFeedModelCard } from '../models';
+// @ts-ignore
+import type { ContentFeedPaper } from '../models';
+// @ts-ignore
+import type { ContentFeedPaperList } from '../models';
+// @ts-ignore
+import type { ContentFeedPost } from '../models';
+// @ts-ignore
+import type { ContentFeedPostList } from '../models';
+// @ts-ignore
 import type { ContentGenerateInput } from '../models';
 // @ts-ignore
 import type { ContentGenerateResult } from '../models';
+// @ts-ignore
+import type { ContentImportRequest } from '../models';
+// @ts-ignore
+import type { ContentImportResult } from '../models';
+// @ts-ignore
+import type { ContentLatexRenderInput } from '../models';
+// @ts-ignore
+import type { ContentLatexRenderResult } from '../models';
 // @ts-ignore
 import type { ContentPublishInput } from '../models';
 // @ts-ignore
@@ -136,6 +162,238 @@ export const ContentApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Assembles a unified live Model Card for model_id (spec.Open) combining all Published cms.Paper manuscripts, Published cms.Post articles, verified citation claims, BibTeX entries, and canonical repository links.
+         * @summary Assembles a unified live Model Card for model_id (spec.Open) combining all Published cms.Paper manuscripts, Published cms.Post articles, verified citation claims, BibTeX entries, and canonical repository links.
+         * @param {string} modelId ModelID is the /v1/zoo/models/{id} model slug from the path.
+         * @param {string} [org] Org optionally selects the tenant org; defaults to CONTENT_PUBLIC_ORG or brand.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getContentFeedModelCardsByModelId: async (modelId: string, org?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'modelId' is not null or undefined
+            assertParamExists('getContentFeedModelCardsByModelId', 'modelId', modelId)
+            const localVarPath = `/v1/content/feed/model-cards/{model_id}`
+                .replace(`{${"model_id"}}`, encodeURIComponent(String(modelId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Serves the public feed of Published cms.Paper manuscripts (spec.Open). Draft, In Review, and Approved manuscripts are strictly excluded.
+         * @summary Serves the public feed of Published cms.Paper manuscripts (spec.Open).
+         * @param {string} [org] Org optionally selects the tenant org; defaults to CONTENT_PUBLIC_ORG or brand.
+         * @param {string} [project] Project optionally filters papers to one brand/site sub-scope.
+         * @param {string} [track] Track optionally filters papers by HIP-0311 track (architecture, weight_only, adaptive_zen8, efficiency, safety, systems).
+         * @param {string} [zooModel] ZooModel optionally filters papers linked to a specific /v1/zoo/models/{id}.
+         * @param {string} [tag] Tag optionally filters papers containing a matching tag.
+         * @param {number} [limit] Limit caps the number of returned papers (default 100, max 1000).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getContentFeedPapers: async (org?: string, project?: string, track?: string, zooModel?: string, tag?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/content/feed/papers`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (project !== undefined) {
+                localVarQueryParameter['project'] = project;
+            }
+
+            if (track !== undefined) {
+                localVarQueryParameter['track'] = track;
+            }
+
+            if (zooModel !== undefined) {
+                localVarQueryParameter['zoo_model'] = zooModel;
+            }
+
+            if (tag !== undefined) {
+                localVarQueryParameter['tag'] = tag;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Serves one Published cms.Paper by slug (spec.Open). Unpublished or missing manuscripts answer 404.
+         * @summary Serves one Published cms.Paper by slug (spec.Open).
+         * @param {string} slug Slug is the published cms.Paper URL slug from the path.
+         * @param {string} [org] Org optionally selects the tenant org; defaults to CONTENT_PUBLIC_ORG or brand.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getContentFeedPapersBySlug: async (slug: string, org?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'slug' is not null or undefined
+            assertParamExists('getContentFeedPapersBySlug', 'slug', slug)
+            const localVarPath = `/v1/content/feed/papers/{slug}`
+                .replace(`{${"slug"}}`, encodeURIComponent(String(slug)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Serves the public feed of Published cms.Post and cms.Article documents (spec.Open). Drafts and internal fields are strictly excluded.
+         * @summary Serves the public feed of Published cms.Post and cms.Article documents (spec.Open).
+         * @param {string} [org] Org optionally selects the tenant org to read published posts from; defaults to CONTENT_PUBLIC_ORG or the deployment brand.
+         * @param {string} [project] Project optionally filters posts to one brand/site sub-scope.
+         * @param {string} [tag] Tag optionally filters posts containing a matching tag (case-insensitive).
+         * @param {string} [zooModel] ZooModel optionally filters posts linked to a specific /v1/zoo/models/{id}.
+         * @param {number} [limit] Limit caps the number of returned posts (default 100, max 1000).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getContentFeedPosts: async (org?: string, project?: string, tag?: string, zooModel?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/content/feed/posts`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (project !== undefined) {
+                localVarQueryParameter['project'] = project;
+            }
+
+            if (tag !== undefined) {
+                localVarQueryParameter['tag'] = tag;
+            }
+
+            if (zooModel !== undefined) {
+                localVarQueryParameter['zoo_model'] = zooModel;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Serves one Published cms.Post or cms.Article by slug (spec.Open). Unpublished or missing items answer 404.
+         * @summary Serves one Published cms.Post or cms.Article by slug (spec.Open).
+         * @param {string} slug Slug is the published post or article URL slug from the path.
+         * @param {string} [org] Org optionally selects the tenant org; defaults to CONTENT_PUBLIC_ORG or brand.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getContentFeedPostsBySlug: async (slug: string, org?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'slug' is not null or undefined
+            assertParamExists('getContentFeedPostsBySlug', 'slug', slug)
+            const localVarPath = `/v1/content/feed/posts/{slug}`
+                .replace(`{${"slug"}}`, encodeURIComponent(String(slug)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Returns the ONE marketing-content state machine: the ordered lifecycle states, which state a fresh document starts in, which one is publicly live, and the legal successors of every state. The console builds its board columns and its per-item action buttons from this single answer, so the UI and the write-time enforcement hook can never disagree about what is legal.
          * @summary Returns the ONE marketing-content state machine: the ordered lifecycle states, which state a fresh document starts in, which one is publicly live, and the legal successors of every state.
          * @param {*} [options] Override http request option.
@@ -163,6 +421,86 @@ export const ContentApiAxiosParamCreator = function (configuration?: Configurati
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Builds a clean, standalone arXiv source bundle (.tar.gz) separated from hanzocover review editions, running LaTeX safety checks, arXiv category validation, required metadata checks, and the pre-publish audit gate.
+         * @summary Builds a clean, standalone arXiv source bundle (.tar.gz) separated from hanzocover review editions, running LaTeX safety checks, arXiv category validation, required metadata checks, and the pre-publish audit gate.
+         * @param {ContentArxivPackageInput} contentArxivPackageInput 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postContentArxivPackage: async (contentArxivPackageInput: ContentArxivPackageInput, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'contentArxivPackageInput' is not null or undefined
+            assertParamExists('postContentArxivPackage', 'contentArxivPackageInput', contentArxivPackageInput)
+            const localVarPath = `/v1/content/arxiv/package`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(contentArxivPackageInput, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Runs the fail-closed privacy/ops leak guard, brand & taxonomy guard, and HIP-0311 scientific honesty guard on inline text or a stored CMS item.
+         * @summary Runs the fail-closed privacy/ops leak guard, brand & taxonomy guard, and HIP-0311 scientific honesty guard on inline text or a stored CMS item.
+         * @param {ContentAuditInput} contentAuditInput 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postContentAudit: async (contentAuditInput: ContentAuditInput, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'contentAuditInput' is not null or undefined
+            assertParamExists('postContentAudit', 'contentAuditInput', contentAuditInput)
+            const localVarPath = `/v1/content/audit`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(contentAuditInput, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -258,6 +596,86 @@ export const ContentApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Idempotently bulk-imports Markdown/MDX blog posts (cms.Post) and native LaTeX manuscripts (cms.Paper), auto-upserting cms.Author records and enforcing LaTeX safety validation. Items default to Draft unless publish=true is explicitly requested.
+         * @summary Idempotently bulk-imports Markdown/MDX blog posts (cms.Post) and native LaTeX manuscripts (cms.Paper), auto-upserting cms.Author records and enforcing LaTeX safety validation.
+         * @param {ContentImportRequest} contentImportRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postContentImport: async (contentImportRequest: ContentImportRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'contentImportRequest' is not null or undefined
+            assertParamExists('postContentImport', 'contentImportRequest', contentImportRequest)
+            const localVarPath = `/v1/content/import`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(contentImportRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Validates a LaTeX manuscript for safety (fail-closed 422 on shell-escape or filesystem-traversal primitives), extracts structured metadata and outline, produces a sanitized KaTeX/MathJax-ready HTML preview, and optionally compiles a sandboxed PDF with tectonic when installed.
+         * @summary Validates a LaTeX manuscript for safety (fail-closed 422 on shell-escape or filesystem-traversal primitives), extracts structured metadata and outline, produces a sanitized KaTeX/MathJax-ready HTML preview, and optionally compiles a sandboxed PDF with tectonic when installed.
+         * @param {ContentLatexRenderInput} contentLatexRenderInput 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postContentLatexRender: async (contentLatexRenderInput: ContentLatexRenderInput, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'contentLatexRenderInput' is not null or undefined
+            assertParamExists('postContentLatexRender', 'contentLatexRenderInput', contentLatexRenderInput)
+            const localVarPath = `/v1/content/latex/render`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(contentLatexRenderInput, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Publish distributes one CMS content item to the channels recorded on it and returns the honest per-channel outcome. The item names itself — its caption, media and channel list are read from the stored document, not from this request. It is idempotent per channel (a channel already posted for this item is skipped), and a publish that loses the per-item lease to a live publisher answers status \"in_progress\" having posted nothing.
          * @summary Publish distributes one CMS content item to the channels recorded on it and returns the honest per-channel outcome.
          * @param {ContentPublishInput} contentPublishInput 
@@ -336,6 +754,83 @@ export const ContentApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Assembles a unified live Model Card for model_id (spec.Open) combining all Published cms.Paper manuscripts, Published cms.Post articles, verified citation claims, BibTeX entries, and canonical repository links.
+         * @summary Assembles a unified live Model Card for model_id (spec.Open) combining all Published cms.Paper manuscripts, Published cms.Post articles, verified citation claims, BibTeX entries, and canonical repository links.
+         * @param {string} modelId ModelID is the /v1/zoo/models/{id} model slug from the path.
+         * @param {string} [org] Org optionally selects the tenant org; defaults to CONTENT_PUBLIC_ORG or brand.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getContentFeedModelCardsByModelId(modelId: string, org?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ContentFeedModelCard>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getContentFeedModelCardsByModelId(modelId, org, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ContentApi.getContentFeedModelCardsByModelId']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Serves the public feed of Published cms.Paper manuscripts (spec.Open). Draft, In Review, and Approved manuscripts are strictly excluded.
+         * @summary Serves the public feed of Published cms.Paper manuscripts (spec.Open).
+         * @param {string} [org] Org optionally selects the tenant org; defaults to CONTENT_PUBLIC_ORG or brand.
+         * @param {string} [project] Project optionally filters papers to one brand/site sub-scope.
+         * @param {string} [track] Track optionally filters papers by HIP-0311 track (architecture, weight_only, adaptive_zen8, efficiency, safety, systems).
+         * @param {string} [zooModel] ZooModel optionally filters papers linked to a specific /v1/zoo/models/{id}.
+         * @param {string} [tag] Tag optionally filters papers containing a matching tag.
+         * @param {number} [limit] Limit caps the number of returned papers (default 100, max 1000).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getContentFeedPapers(org?: string, project?: string, track?: string, zooModel?: string, tag?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ContentFeedPaperList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getContentFeedPapers(org, project, track, zooModel, tag, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ContentApi.getContentFeedPapers']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Serves one Published cms.Paper by slug (spec.Open). Unpublished or missing manuscripts answer 404.
+         * @summary Serves one Published cms.Paper by slug (spec.Open).
+         * @param {string} slug Slug is the published cms.Paper URL slug from the path.
+         * @param {string} [org] Org optionally selects the tenant org; defaults to CONTENT_PUBLIC_ORG or brand.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getContentFeedPapersBySlug(slug: string, org?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ContentFeedPaper>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getContentFeedPapersBySlug(slug, org, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ContentApi.getContentFeedPapersBySlug']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Serves the public feed of Published cms.Post and cms.Article documents (spec.Open). Drafts and internal fields are strictly excluded.
+         * @summary Serves the public feed of Published cms.Post and cms.Article documents (spec.Open).
+         * @param {string} [org] Org optionally selects the tenant org to read published posts from; defaults to CONTENT_PUBLIC_ORG or the deployment brand.
+         * @param {string} [project] Project optionally filters posts to one brand/site sub-scope.
+         * @param {string} [tag] Tag optionally filters posts containing a matching tag (case-insensitive).
+         * @param {string} [zooModel] ZooModel optionally filters posts linked to a specific /v1/zoo/models/{id}.
+         * @param {number} [limit] Limit caps the number of returned posts (default 100, max 1000).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getContentFeedPosts(org?: string, project?: string, tag?: string, zooModel?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ContentFeedPostList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getContentFeedPosts(org, project, tag, zooModel, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ContentApi.getContentFeedPosts']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Serves one Published cms.Post or cms.Article by slug (spec.Open). Unpublished or missing items answer 404.
+         * @summary Serves one Published cms.Post or cms.Article by slug (spec.Open).
+         * @param {string} slug Slug is the published post or article URL slug from the path.
+         * @param {string} [org] Org optionally selects the tenant org; defaults to CONTENT_PUBLIC_ORG or brand.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getContentFeedPostsBySlug(slug: string, org?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ContentFeedPost>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getContentFeedPostsBySlug(slug, org, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ContentApi.getContentFeedPostsBySlug']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns the ONE marketing-content state machine: the ordered lifecycle states, which state a fresh document starts in, which one is publicly live, and the legal successors of every state. The console builds its board columns and its per-item action buttons from this single answer, so the UI and the write-time enforcement hook can never disagree about what is legal.
          * @summary Returns the ONE marketing-content state machine: the ordered lifecycle states, which state a fresh document starts in, which one is publicly live, and the legal successors of every state.
          * @param {*} [options] Override http request option.
@@ -345,6 +840,32 @@ export const ContentApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getContentLifecycle(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ContentApi.getContentLifecycle']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Builds a clean, standalone arXiv source bundle (.tar.gz) separated from hanzocover review editions, running LaTeX safety checks, arXiv category validation, required metadata checks, and the pre-publish audit gate.
+         * @summary Builds a clean, standalone arXiv source bundle (.tar.gz) separated from hanzocover review editions, running LaTeX safety checks, arXiv category validation, required metadata checks, and the pre-publish audit gate.
+         * @param {ContentArxivPackageInput} contentArxivPackageInput 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postContentArxivPackage(contentArxivPackageInput: ContentArxivPackageInput, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ContentArxivPackageResult>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postContentArxivPackage(contentArxivPackageInput, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ContentApi.postContentArxivPackage']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Runs the fail-closed privacy/ops leak guard, brand & taxonomy guard, and HIP-0311 scientific honesty guard on inline text or a stored CMS item.
+         * @summary Runs the fail-closed privacy/ops leak guard, brand & taxonomy guard, and HIP-0311 scientific honesty guard on inline text or a stored CMS item.
+         * @param {ContentAuditInput} contentAuditInput 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postContentAudit(contentAuditInput: ContentAuditInput, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ContentAuditResult>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postContentAudit(contentAuditInput, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ContentApi.postContentAudit']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -373,6 +894,32 @@ export const ContentApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postContentGenerate(contentGenerateInput, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ContentApi.postContentGenerate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Idempotently bulk-imports Markdown/MDX blog posts (cms.Post) and native LaTeX manuscripts (cms.Paper), auto-upserting cms.Author records and enforcing LaTeX safety validation. Items default to Draft unless publish=true is explicitly requested.
+         * @summary Idempotently bulk-imports Markdown/MDX blog posts (cms.Post) and native LaTeX manuscripts (cms.Paper), auto-upserting cms.Author records and enforcing LaTeX safety validation.
+         * @param {ContentImportRequest} contentImportRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postContentImport(contentImportRequest: ContentImportRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ContentImportResult>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postContentImport(contentImportRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ContentApi.postContentImport']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Validates a LaTeX manuscript for safety (fail-closed 422 on shell-escape or filesystem-traversal primitives), extracts structured metadata and outline, produces a sanitized KaTeX/MathJax-ready HTML preview, and optionally compiles a sandboxed PDF with tectonic when installed.
+         * @summary Validates a LaTeX manuscript for safety (fail-closed 422 on shell-escape or filesystem-traversal primitives), extracts structured metadata and outline, produces a sanitized KaTeX/MathJax-ready HTML preview, and optionally compiles a sandboxed PDF with tectonic when installed.
+         * @param {ContentLatexRenderInput} contentLatexRenderInput 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postContentLatexRender(contentLatexRenderInput: ContentLatexRenderInput, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ContentLatexRenderResult>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postContentLatexRender(contentLatexRenderInput, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ContentApi.postContentLatexRender']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -418,6 +965,56 @@ export const ContentApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getContentChannels(options).then((request) => request(axios, basePath));
         },
         /**
+         * Assembles a unified live Model Card for model_id (spec.Open) combining all Published cms.Paper manuscripts, Published cms.Post articles, verified citation claims, BibTeX entries, and canonical repository links.
+         * @summary Assembles a unified live Model Card for model_id (spec.Open) combining all Published cms.Paper manuscripts, Published cms.Post articles, verified citation claims, BibTeX entries, and canonical repository links.
+         * @param {ContentApiGetContentFeedModelCardsByModelIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getContentFeedModelCardsByModelId(requestParameters: ContentApiGetContentFeedModelCardsByModelIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ContentFeedModelCard> {
+            return localVarFp.getContentFeedModelCardsByModelId(requestParameters.modelId, requestParameters.org, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Serves the public feed of Published cms.Paper manuscripts (spec.Open). Draft, In Review, and Approved manuscripts are strictly excluded.
+         * @summary Serves the public feed of Published cms.Paper manuscripts (spec.Open).
+         * @param {ContentApiGetContentFeedPapersRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getContentFeedPapers(requestParameters: ContentApiGetContentFeedPapersRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ContentFeedPaperList> {
+            return localVarFp.getContentFeedPapers(requestParameters.org, requestParameters.project, requestParameters.track, requestParameters.zooModel, requestParameters.tag, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Serves one Published cms.Paper by slug (spec.Open). Unpublished or missing manuscripts answer 404.
+         * @summary Serves one Published cms.Paper by slug (spec.Open).
+         * @param {ContentApiGetContentFeedPapersBySlugRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getContentFeedPapersBySlug(requestParameters: ContentApiGetContentFeedPapersBySlugRequest, options?: RawAxiosRequestConfig): AxiosPromise<ContentFeedPaper> {
+            return localVarFp.getContentFeedPapersBySlug(requestParameters.slug, requestParameters.org, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Serves the public feed of Published cms.Post and cms.Article documents (spec.Open). Drafts and internal fields are strictly excluded.
+         * @summary Serves the public feed of Published cms.Post and cms.Article documents (spec.Open).
+         * @param {ContentApiGetContentFeedPostsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getContentFeedPosts(requestParameters: ContentApiGetContentFeedPostsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ContentFeedPostList> {
+            return localVarFp.getContentFeedPosts(requestParameters.org, requestParameters.project, requestParameters.tag, requestParameters.zooModel, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Serves one Published cms.Post or cms.Article by slug (spec.Open). Unpublished or missing items answer 404.
+         * @summary Serves one Published cms.Post or cms.Article by slug (spec.Open).
+         * @param {ContentApiGetContentFeedPostsBySlugRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getContentFeedPostsBySlug(requestParameters: ContentApiGetContentFeedPostsBySlugRequest, options?: RawAxiosRequestConfig): AxiosPromise<ContentFeedPost> {
+            return localVarFp.getContentFeedPostsBySlug(requestParameters.slug, requestParameters.org, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns the ONE marketing-content state machine: the ordered lifecycle states, which state a fresh document starts in, which one is publicly live, and the legal successors of every state. The console builds its board columns and its per-item action buttons from this single answer, so the UI and the write-time enforcement hook can never disagree about what is legal.
          * @summary Returns the ONE marketing-content state machine: the ordered lifecycle states, which state a fresh document starts in, which one is publicly live, and the legal successors of every state.
          * @param {*} [options] Override http request option.
@@ -425,6 +1022,26 @@ export const ContentApiFactory = function (configuration?: Configuration, basePa
          */
         getContentLifecycle(options?: RawAxiosRequestConfig): AxiosPromise<ContentStateGraph> {
             return localVarFp.getContentLifecycle(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Builds a clean, standalone arXiv source bundle (.tar.gz) separated from hanzocover review editions, running LaTeX safety checks, arXiv category validation, required metadata checks, and the pre-publish audit gate.
+         * @summary Builds a clean, standalone arXiv source bundle (.tar.gz) separated from hanzocover review editions, running LaTeX safety checks, arXiv category validation, required metadata checks, and the pre-publish audit gate.
+         * @param {ContentApiPostContentArxivPackageRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postContentArxivPackage(requestParameters: ContentApiPostContentArxivPackageRequest, options?: RawAxiosRequestConfig): AxiosPromise<ContentArxivPackageResult> {
+            return localVarFp.postContentArxivPackage(requestParameters.contentArxivPackageInput, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Runs the fail-closed privacy/ops leak guard, brand & taxonomy guard, and HIP-0311 scientific honesty guard on inline text or a stored CMS item.
+         * @summary Runs the fail-closed privacy/ops leak guard, brand & taxonomy guard, and HIP-0311 scientific honesty guard on inline text or a stored CMS item.
+         * @param {ContentApiPostContentAuditRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postContentAudit(requestParameters: ContentApiPostContentAuditRequest, options?: RawAxiosRequestConfig): AxiosPromise<ContentAuditResult> {
+            return localVarFp.postContentAudit(requestParameters.contentAuditInput, options).then((request) => request(axios, basePath));
         },
         /**
          * Moves one content item to a new lifecycle state and, on the move to published, fans it out to the item\'s channels. The edge must be legal for the item\'s current state — an illegal move is refused with 409 — and the status write re-validates it at the storage boundary. Distribution is best effort: its honest state is reported on the result and a distribution failure never rolls the status change back.
@@ -445,6 +1062,26 @@ export const ContentApiFactory = function (configuration?: Configuration, basePa
          */
         postContentGenerate(requestParameters: ContentApiPostContentGenerateRequest, options?: RawAxiosRequestConfig): AxiosPromise<ContentGenerateResult> {
             return localVarFp.postContentGenerate(requestParameters.contentGenerateInput, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Idempotently bulk-imports Markdown/MDX blog posts (cms.Post) and native LaTeX manuscripts (cms.Paper), auto-upserting cms.Author records and enforcing LaTeX safety validation. Items default to Draft unless publish=true is explicitly requested.
+         * @summary Idempotently bulk-imports Markdown/MDX blog posts (cms.Post) and native LaTeX manuscripts (cms.Paper), auto-upserting cms.Author records and enforcing LaTeX safety validation.
+         * @param {ContentApiPostContentImportRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postContentImport(requestParameters: ContentApiPostContentImportRequest, options?: RawAxiosRequestConfig): AxiosPromise<ContentImportResult> {
+            return localVarFp.postContentImport(requestParameters.contentImportRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Validates a LaTeX manuscript for safety (fail-closed 422 on shell-escape or filesystem-traversal primitives), extracts structured metadata and outline, produces a sanitized KaTeX/MathJax-ready HTML preview, and optionally compiles a sandboxed PDF with tectonic when installed.
+         * @summary Validates a LaTeX manuscript for safety (fail-closed 422 on shell-escape or filesystem-traversal primitives), extracts structured metadata and outline, produces a sanitized KaTeX/MathJax-ready HTML preview, and optionally compiles a sandboxed PDF with tectonic when installed.
+         * @param {ContentApiPostContentLatexRenderRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postContentLatexRender(requestParameters: ContentApiPostContentLatexRenderRequest, options?: RawAxiosRequestConfig): AxiosPromise<ContentLatexRenderResult> {
+            return localVarFp.postContentLatexRender(requestParameters.contentLatexRenderInput, options).then((request) => request(axios, basePath));
         },
         /**
          * Publish distributes one CMS content item to the channels recorded on it and returns the honest per-channel outcome. The item names itself — its caption, media and channel list are read from the stored document, not from this request. It is idempotent per channel (a channel already posted for this item is skipped), and a publish that loses the per-item lease to a live publisher answers status \"in_progress\" having posted nothing.
@@ -495,6 +1132,188 @@ export interface ContentApiGetContentBoardRequest {
 }
 
 /**
+ * Request parameters for getContentFeedModelCardsByModelId operation in ContentApi.
+ * @export
+ * @interface ContentApiGetContentFeedModelCardsByModelIdRequest
+ */
+export interface ContentApiGetContentFeedModelCardsByModelIdRequest {
+    /**
+     * ModelID is the /v1/zoo/models/{id} model slug from the path.
+     * @type {string}
+     * @memberof ContentApiGetContentFeedModelCardsByModelId
+     */
+    readonly modelId: string
+
+    /**
+     * Org optionally selects the tenant org; defaults to CONTENT_PUBLIC_ORG or brand.
+     * @type {string}
+     * @memberof ContentApiGetContentFeedModelCardsByModelId
+     */
+    readonly org?: string
+}
+
+/**
+ * Request parameters for getContentFeedPapers operation in ContentApi.
+ * @export
+ * @interface ContentApiGetContentFeedPapersRequest
+ */
+export interface ContentApiGetContentFeedPapersRequest {
+    /**
+     * Org optionally selects the tenant org; defaults to CONTENT_PUBLIC_ORG or brand.
+     * @type {string}
+     * @memberof ContentApiGetContentFeedPapers
+     */
+    readonly org?: string
+
+    /**
+     * Project optionally filters papers to one brand/site sub-scope.
+     * @type {string}
+     * @memberof ContentApiGetContentFeedPapers
+     */
+    readonly project?: string
+
+    /**
+     * Track optionally filters papers by HIP-0311 track (architecture, weight_only, adaptive_zen8, efficiency, safety, systems).
+     * @type {string}
+     * @memberof ContentApiGetContentFeedPapers
+     */
+    readonly track?: string
+
+    /**
+     * ZooModel optionally filters papers linked to a specific /v1/zoo/models/{id}.
+     * @type {string}
+     * @memberof ContentApiGetContentFeedPapers
+     */
+    readonly zooModel?: string
+
+    /**
+     * Tag optionally filters papers containing a matching tag.
+     * @type {string}
+     * @memberof ContentApiGetContentFeedPapers
+     */
+    readonly tag?: string
+
+    /**
+     * Limit caps the number of returned papers (default 100, max 1000).
+     * @type {number}
+     * @memberof ContentApiGetContentFeedPapers
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getContentFeedPapersBySlug operation in ContentApi.
+ * @export
+ * @interface ContentApiGetContentFeedPapersBySlugRequest
+ */
+export interface ContentApiGetContentFeedPapersBySlugRequest {
+    /**
+     * Slug is the published cms.Paper URL slug from the path.
+     * @type {string}
+     * @memberof ContentApiGetContentFeedPapersBySlug
+     */
+    readonly slug: string
+
+    /**
+     * Org optionally selects the tenant org; defaults to CONTENT_PUBLIC_ORG or brand.
+     * @type {string}
+     * @memberof ContentApiGetContentFeedPapersBySlug
+     */
+    readonly org?: string
+}
+
+/**
+ * Request parameters for getContentFeedPosts operation in ContentApi.
+ * @export
+ * @interface ContentApiGetContentFeedPostsRequest
+ */
+export interface ContentApiGetContentFeedPostsRequest {
+    /**
+     * Org optionally selects the tenant org to read published posts from; defaults to CONTENT_PUBLIC_ORG or the deployment brand.
+     * @type {string}
+     * @memberof ContentApiGetContentFeedPosts
+     */
+    readonly org?: string
+
+    /**
+     * Project optionally filters posts to one brand/site sub-scope.
+     * @type {string}
+     * @memberof ContentApiGetContentFeedPosts
+     */
+    readonly project?: string
+
+    /**
+     * Tag optionally filters posts containing a matching tag (case-insensitive).
+     * @type {string}
+     * @memberof ContentApiGetContentFeedPosts
+     */
+    readonly tag?: string
+
+    /**
+     * ZooModel optionally filters posts linked to a specific /v1/zoo/models/{id}.
+     * @type {string}
+     * @memberof ContentApiGetContentFeedPosts
+     */
+    readonly zooModel?: string
+
+    /**
+     * Limit caps the number of returned posts (default 100, max 1000).
+     * @type {number}
+     * @memberof ContentApiGetContentFeedPosts
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getContentFeedPostsBySlug operation in ContentApi.
+ * @export
+ * @interface ContentApiGetContentFeedPostsBySlugRequest
+ */
+export interface ContentApiGetContentFeedPostsBySlugRequest {
+    /**
+     * Slug is the published post or article URL slug from the path.
+     * @type {string}
+     * @memberof ContentApiGetContentFeedPostsBySlug
+     */
+    readonly slug: string
+
+    /**
+     * Org optionally selects the tenant org; defaults to CONTENT_PUBLIC_ORG or brand.
+     * @type {string}
+     * @memberof ContentApiGetContentFeedPostsBySlug
+     */
+    readonly org?: string
+}
+
+/**
+ * Request parameters for postContentArxivPackage operation in ContentApi.
+ * @export
+ * @interface ContentApiPostContentArxivPackageRequest
+ */
+export interface ContentApiPostContentArxivPackageRequest {
+    /**
+     * 
+     * @type {ContentArxivPackageInput}
+     * @memberof ContentApiPostContentArxivPackage
+     */
+    readonly contentArxivPackageInput: ContentArxivPackageInput
+}
+
+/**
+ * Request parameters for postContentAudit operation in ContentApi.
+ * @export
+ * @interface ContentApiPostContentAuditRequest
+ */
+export interface ContentApiPostContentAuditRequest {
+    /**
+     * 
+     * @type {ContentAuditInput}
+     * @memberof ContentApiPostContentAudit
+     */
+    readonly contentAuditInput: ContentAuditInput
+}
+
+/**
  * Request parameters for postContentByDoctypeByNameTransition operation in ContentApi.
  * @export
  * @interface ContentApiPostContentByDoctypeByNameTransitionRequest
@@ -534,6 +1353,34 @@ export interface ContentApiPostContentGenerateRequest {
      * @memberof ContentApiPostContentGenerate
      */
     readonly contentGenerateInput: ContentGenerateInput
+}
+
+/**
+ * Request parameters for postContentImport operation in ContentApi.
+ * @export
+ * @interface ContentApiPostContentImportRequest
+ */
+export interface ContentApiPostContentImportRequest {
+    /**
+     * 
+     * @type {ContentImportRequest}
+     * @memberof ContentApiPostContentImport
+     */
+    readonly contentImportRequest: ContentImportRequest
+}
+
+/**
+ * Request parameters for postContentLatexRender operation in ContentApi.
+ * @export
+ * @interface ContentApiPostContentLatexRenderRequest
+ */
+export interface ContentApiPostContentLatexRenderRequest {
+    /**
+     * 
+     * @type {ContentLatexRenderInput}
+     * @memberof ContentApiPostContentLatexRender
+     */
+    readonly contentLatexRenderInput: ContentLatexRenderInput
 }
 
 /**
@@ -581,6 +1428,66 @@ export class ContentApi extends BaseAPI {
     }
 
     /**
+     * Assembles a unified live Model Card for model_id (spec.Open) combining all Published cms.Paper manuscripts, Published cms.Post articles, verified citation claims, BibTeX entries, and canonical repository links.
+     * @summary Assembles a unified live Model Card for model_id (spec.Open) combining all Published cms.Paper manuscripts, Published cms.Post articles, verified citation claims, BibTeX entries, and canonical repository links.
+     * @param {ContentApiGetContentFeedModelCardsByModelIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ContentApi
+     */
+    public getContentFeedModelCardsByModelId(requestParameters: ContentApiGetContentFeedModelCardsByModelIdRequest, options?: RawAxiosRequestConfig) {
+        return ContentApiFp(this.configuration).getContentFeedModelCardsByModelId(requestParameters.modelId, requestParameters.org, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Serves the public feed of Published cms.Paper manuscripts (spec.Open). Draft, In Review, and Approved manuscripts are strictly excluded.
+     * @summary Serves the public feed of Published cms.Paper manuscripts (spec.Open).
+     * @param {ContentApiGetContentFeedPapersRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ContentApi
+     */
+    public getContentFeedPapers(requestParameters: ContentApiGetContentFeedPapersRequest = {}, options?: RawAxiosRequestConfig) {
+        return ContentApiFp(this.configuration).getContentFeedPapers(requestParameters.org, requestParameters.project, requestParameters.track, requestParameters.zooModel, requestParameters.tag, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Serves one Published cms.Paper by slug (spec.Open). Unpublished or missing manuscripts answer 404.
+     * @summary Serves one Published cms.Paper by slug (spec.Open).
+     * @param {ContentApiGetContentFeedPapersBySlugRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ContentApi
+     */
+    public getContentFeedPapersBySlug(requestParameters: ContentApiGetContentFeedPapersBySlugRequest, options?: RawAxiosRequestConfig) {
+        return ContentApiFp(this.configuration).getContentFeedPapersBySlug(requestParameters.slug, requestParameters.org, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Serves the public feed of Published cms.Post and cms.Article documents (spec.Open). Drafts and internal fields are strictly excluded.
+     * @summary Serves the public feed of Published cms.Post and cms.Article documents (spec.Open).
+     * @param {ContentApiGetContentFeedPostsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ContentApi
+     */
+    public getContentFeedPosts(requestParameters: ContentApiGetContentFeedPostsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ContentApiFp(this.configuration).getContentFeedPosts(requestParameters.org, requestParameters.project, requestParameters.tag, requestParameters.zooModel, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Serves one Published cms.Post or cms.Article by slug (spec.Open). Unpublished or missing items answer 404.
+     * @summary Serves one Published cms.Post or cms.Article by slug (spec.Open).
+     * @param {ContentApiGetContentFeedPostsBySlugRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ContentApi
+     */
+    public getContentFeedPostsBySlug(requestParameters: ContentApiGetContentFeedPostsBySlugRequest, options?: RawAxiosRequestConfig) {
+        return ContentApiFp(this.configuration).getContentFeedPostsBySlug(requestParameters.slug, requestParameters.org, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns the ONE marketing-content state machine: the ordered lifecycle states, which state a fresh document starts in, which one is publicly live, and the legal successors of every state. The console builds its board columns and its per-item action buttons from this single answer, so the UI and the write-time enforcement hook can never disagree about what is legal.
      * @summary Returns the ONE marketing-content state machine: the ordered lifecycle states, which state a fresh document starts in, which one is publicly live, and the legal successors of every state.
      * @param {*} [options] Override http request option.
@@ -589,6 +1496,30 @@ export class ContentApi extends BaseAPI {
      */
     public getContentLifecycle(options?: RawAxiosRequestConfig) {
         return ContentApiFp(this.configuration).getContentLifecycle(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Builds a clean, standalone arXiv source bundle (.tar.gz) separated from hanzocover review editions, running LaTeX safety checks, arXiv category validation, required metadata checks, and the pre-publish audit gate.
+     * @summary Builds a clean, standalone arXiv source bundle (.tar.gz) separated from hanzocover review editions, running LaTeX safety checks, arXiv category validation, required metadata checks, and the pre-publish audit gate.
+     * @param {ContentApiPostContentArxivPackageRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ContentApi
+     */
+    public postContentArxivPackage(requestParameters: ContentApiPostContentArxivPackageRequest, options?: RawAxiosRequestConfig) {
+        return ContentApiFp(this.configuration).postContentArxivPackage(requestParameters.contentArxivPackageInput, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Runs the fail-closed privacy/ops leak guard, brand & taxonomy guard, and HIP-0311 scientific honesty guard on inline text or a stored CMS item.
+     * @summary Runs the fail-closed privacy/ops leak guard, brand & taxonomy guard, and HIP-0311 scientific honesty guard on inline text or a stored CMS item.
+     * @param {ContentApiPostContentAuditRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ContentApi
+     */
+    public postContentAudit(requestParameters: ContentApiPostContentAuditRequest, options?: RawAxiosRequestConfig) {
+        return ContentApiFp(this.configuration).postContentAudit(requestParameters.contentAuditInput, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -613,6 +1544,30 @@ export class ContentApi extends BaseAPI {
      */
     public postContentGenerate(requestParameters: ContentApiPostContentGenerateRequest, options?: RawAxiosRequestConfig) {
         return ContentApiFp(this.configuration).postContentGenerate(requestParameters.contentGenerateInput, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Idempotently bulk-imports Markdown/MDX blog posts (cms.Post) and native LaTeX manuscripts (cms.Paper), auto-upserting cms.Author records and enforcing LaTeX safety validation. Items default to Draft unless publish=true is explicitly requested.
+     * @summary Idempotently bulk-imports Markdown/MDX blog posts (cms.Post) and native LaTeX manuscripts (cms.Paper), auto-upserting cms.Author records and enforcing LaTeX safety validation.
+     * @param {ContentApiPostContentImportRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ContentApi
+     */
+    public postContentImport(requestParameters: ContentApiPostContentImportRequest, options?: RawAxiosRequestConfig) {
+        return ContentApiFp(this.configuration).postContentImport(requestParameters.contentImportRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Validates a LaTeX manuscript for safety (fail-closed 422 on shell-escape or filesystem-traversal primitives), extracts structured metadata and outline, produces a sanitized KaTeX/MathJax-ready HTML preview, and optionally compiles a sandboxed PDF with tectonic when installed.
+     * @summary Validates a LaTeX manuscript for safety (fail-closed 422 on shell-escape or filesystem-traversal primitives), extracts structured metadata and outline, produces a sanitized KaTeX/MathJax-ready HTML preview, and optionally compiles a sandboxed PDF with tectonic when installed.
+     * @param {ContentApiPostContentLatexRenderRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ContentApi
+     */
+    public postContentLatexRender(requestParameters: ContentApiPostContentLatexRenderRequest, options?: RawAxiosRequestConfig) {
+        return ContentApiFp(this.configuration).postContentLatexRender(requestParameters.contentLatexRenderInput, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

@@ -42,6 +42,8 @@ import type { CaptableCaptableInvestmentIn } from '../models';
 // @ts-ignore
 import type { CaptableCaptableInvestments } from '../models';
 // @ts-ignore
+import type { CaptableCaptableLedger } from '../models';
+// @ts-ignore
 import type { CaptableCaptableNotes } from '../models';
 // @ts-ignore
 import type { CaptableCaptableOptionIn } from '../models';
@@ -90,7 +92,7 @@ import type { ProblemDetails } from '../models';
 export const CaptableApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * Removes one of the caller org\'s convertible notes, taking its principal out of the cap table\'s unconverted-instrument totals. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Removes one of the caller org\'s convertible notes, taking its principal out of the cap table\'s unconverted-instrument totals. The ledger keeps the note\'s issuance and records a cancellation beside it. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Removes one of the caller org\'s convertible notes, taking its principal out of the cap table\'s unconverted-instrument totals.
          * @param {string} id ID is the convertible note to delete.
          * @param {*} [options] Override http request option.
@@ -128,7 +130,7 @@ export const CaptableApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Removes one of the caller org\'s option grants, taking its shares out of the cap table\'s granted-options and fully-diluted counts. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Removes one of the caller org\'s option grants, taking its shares out of the cap table\'s granted-options and fully-diluted counts. The ledger keeps the grant\'s issuance and records a cancellation beside it. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Removes one of the caller org\'s option grants, taking its shares out of the cap table\'s granted-options and fully-diluted counts.
          * @param {string} id ID is the option grant to delete.
          * @param {*} [options] Override http request option.
@@ -166,7 +168,7 @@ export const CaptableApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Removes one of the caller org\'s SAFEs, taking its capital out of the cap table\'s unconverted-instrument totals. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Removes one of the caller org\'s SAFEs, taking its capital out of the cap table\'s unconverted-instrument totals. The ledger keeps the SAFE\'s issuance and records a cancellation beside it. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Removes one of the caller org\'s SAFEs, taking its capital out of the cap table\'s unconverted-instrument totals.
          * @param {string} id ID is the SAFE to delete.
          * @param {*} [options] Override http request option.
@@ -204,7 +206,7 @@ export const CaptableApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Removes one of the caller org\'s share certificates, taking its shares out of the cap table\'s outstanding and fully-diluted counts. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Removes one of the caller org\'s share certificates, taking its shares out of the cap table\'s outstanding and fully-diluted counts. The ledger keeps the certificate\'s issuance and records a cancellation beside it. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Removes one of the caller org\'s share certificates, taking its shares out of the cap table\'s outstanding and fully-diluted counts.
          * @param {string} id ID is the share certificate to delete.
          * @param {*} [options] Override http request option.
@@ -242,7 +244,7 @@ export const CaptableApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Removes one of the caller org\'s stakeholders. It REFUSES to orphan issued equity: a holder that still holds share certificates or option grants cannot be deleted, and answers 400 saying so — release or transfer the holdings first. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Removes one of the caller org\'s stakeholders. It REFUSES to orphan issued equity: a holder that still holds share certificates, option grants, SAFEs, convertible notes or investments cannot be deleted, and answers 400 saying so — transfer or delete the holdings first. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Removes one of the caller org\'s stakeholders.
          * @param {string} id ID is the stakeholder to delete.
          * @param {*} [options] Override http request option.
@@ -382,13 +384,47 @@ export const CaptableApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Returns the caller org\'s investments, newest first. It spans every round, so it is the flat ledger of cheques written into the company, each naming its investor and the round it went into.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Returns the caller org\'s investments, newest first. It spans every round, so it is the flat list of cheques written into the company, each naming its investor and the round it went into.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Returns the caller org\'s investments, newest first.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         getCaptableInvestments: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/captable/investments`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the caller org\'s ledger: the chronological, append-only record of what happened to its securities, oldest first. Each entry is an ISSUANCE (a share certificate, option grant, SAFE, convertible note or investment was recorded), a TRANSFER (shares moved from one holder to another, from POST /v1/captable/shares/transfer) or a CANCELLATION (a certificate, grant, SAFE or note was deleted). A deleted row\'s issuance stays on the ledger beside its cancellation, so deleting never erases history.  Replaying the SHARES entries — an issuance adds its quantity to its holder, a transfer moves it, a cancellation removes it — gives each holder\'s certificates as the summary counts them. A SAFE, a note and an investment carry money in amount and a quantity of 0.  The ledger is derived from this company\'s own rows and recorded transfers on every call and is never cached. Nothing here is wired to a chain: it records what was entered in this cap table, not what an on-chain registry holds.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Returns the caller org\'s ledger: the chronological, append-only record of what happened to its securities, oldest first.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCaptableLedger: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/captable/ledger`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -518,8 +554,8 @@ export const CaptableApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Returns one of the caller org\'s fundraising rounds together with every investment written into it, oldest first. A round id that does not exist in the caller\'s org is not found — including one that exists in another tenant, since the org comes from the caller\'s principal and is part of the lookup.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
-         * @summary Returns one of the caller org\'s fundraising rounds together with every investment written into it, oldest first.
+         * Returns one of the caller org\'s fundraising rounds together with every investment written into it, oldest first, and — for a priced round — what the company\'s SAFEs and notes would convert into at its price. A round id that does not exist in the caller\'s org is not found — including one that exists in another tenant, since the org comes from the caller\'s principal and is part of the lookup.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Returns one of the caller org\'s fundraising rounds together with every investment written into it, oldest first, and — for a priced round — what the company\'s SAFEs and notes would convert into at its price.
          * @param {string} id ID is the round to read. It is the path segment: the URL is the addressing authority, and the org it is resolved in comes from the caller\&#39;s principal, so an id from another tenant is simply not found.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1148,7 +1184,7 @@ export const CaptableApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Moves shares from one stakeholder to another.  Omit `quantity` to transfer the whole certificate, which REASSIGNS it and mints no new share. Send a quantity below the amount held to SPLIT it — the source certificate keeps the remainder, and a split additionally requires `certificateId` for the new certificate, which must be unique in the company. A quantity outside 1..held is refused, so a transfer can never over-issue.  Both outcomes answer 200: a transfer records a movement between holders and mints no security of its own, which is why this is not a 201 the way an investment is.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Moves shares from one stakeholder to another.  Omit `quantity` to transfer the whole certificate, which REASSIGNS it and mints no new share. Send a quantity below the amount held to SPLIT it — the source certificate keeps the remainder, and a split additionally requires `certificateId` for the new certificate, which must be unique in the company. A quantity outside 1..held is refused, so a transfer can never over-issue, and so is a transfer to the holder the certificate is already with.  Every transfer writes a durable record — from holder, to holder, class, quantity, price, date and the certificate it landed on — which GET /v1/captable/ledger reads, in the same transaction as the move. `date` defaults to today and `pricePerShare` to the certificate\'s own price.  Both outcomes answer 200: a transfer records a movement between holders and mints no security of its own, which is why this is not a 201 the way an investment is.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Moves shares from one stakeholder to another.
          * @param {CaptableCaptableShareTransfer} captableCaptableShareTransfer 
          * @param {*} [options] Override http request option.
@@ -1188,7 +1224,7 @@ export const CaptableApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Records the people and institutions that can hold equity — the rows every share, option, SAFE, note and investment is issued to.  The body is ONE stakeholder object or an ARRAY of them, and the array is the point: a whole roster loads in a single call. Email is the identity within the company, so a stakeholder whose email is already on the table is SKIPPED rather than duplicated or rejected — the 201 reports how many rows were actually inserted, which is what makes re-running an import safe. Validation is all-or-nothing across the batch: one bad entry refuses the whole array.  Writes the caller\'s OWN cap table: the org resolved from the validated principal selects the tenant\'s store and scopes every row, so there is no field by which a caller can write into another company\'s table; a request with no validated org is refused 401, and one from a member who is neither a SuperAdmin nor an admin of the org is refused 403. The whole write runs in one transaction, so a refusal leaves nothing behind. Validation is the cap-table bundle\'s and so is its refusal: a bad body comes back as {success:false, message, errors:[…]} with the failing fields listed, and numeric fields accept a number OR a numeric string. Bodies are capped at 1 MiB.
+         * Records the people and institutions that can hold equity — the rows every share, option, SAFE, note and investment is issued to.  The body is ONE stakeholder object or an ARRAY of them, and the array is the point: a whole roster loads in a single call. Email is the identity within the company, so a stakeholder whose email is already on the table is SKIPPED rather than duplicated or rejected — the 201 reports how many rows were actually inserted, which is what makes re-running an import safe. Validation is all-or-nothing across the batch: one bad entry refuses the whole array.  Writes the caller\'s OWN cap table: the org resolved from the validated principal selects the tenant\'s store and scopes every row, so there is no field by which a caller can write into another company\'s table; a request with no validated org is refused 401, and one from a member who is neither a SuperAdmin nor an admin of the org is refused 403. The whole write runs in one transaction, so a refusal leaves nothing behind. A bad body comes back as {success:false, message, errors:[…]} with the failing fields listed. Bodies are capped at 1 MiB.
          * @summary Add stakeholders to the cap table
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1272,7 +1308,7 @@ export const CaptableApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CaptableApiAxiosParamCreator(configuration)
     return {
         /**
-         * Removes one of the caller org\'s convertible notes, taking its principal out of the cap table\'s unconverted-instrument totals. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Removes one of the caller org\'s convertible notes, taking its principal out of the cap table\'s unconverted-instrument totals. The ledger keeps the note\'s issuance and records a cancellation beside it. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Removes one of the caller org\'s convertible notes, taking its principal out of the cap table\'s unconverted-instrument totals.
          * @param {string} id ID is the convertible note to delete.
          * @param {*} [options] Override http request option.
@@ -1285,7 +1321,7 @@ export const CaptableApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Removes one of the caller org\'s option grants, taking its shares out of the cap table\'s granted-options and fully-diluted counts. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Removes one of the caller org\'s option grants, taking its shares out of the cap table\'s granted-options and fully-diluted counts. The ledger keeps the grant\'s issuance and records a cancellation beside it. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Removes one of the caller org\'s option grants, taking its shares out of the cap table\'s granted-options and fully-diluted counts.
          * @param {string} id ID is the option grant to delete.
          * @param {*} [options] Override http request option.
@@ -1298,7 +1334,7 @@ export const CaptableApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Removes one of the caller org\'s SAFEs, taking its capital out of the cap table\'s unconverted-instrument totals. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Removes one of the caller org\'s SAFEs, taking its capital out of the cap table\'s unconverted-instrument totals. The ledger keeps the SAFE\'s issuance and records a cancellation beside it. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Removes one of the caller org\'s SAFEs, taking its capital out of the cap table\'s unconverted-instrument totals.
          * @param {string} id ID is the SAFE to delete.
          * @param {*} [options] Override http request option.
@@ -1311,7 +1347,7 @@ export const CaptableApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Removes one of the caller org\'s share certificates, taking its shares out of the cap table\'s outstanding and fully-diluted counts. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Removes one of the caller org\'s share certificates, taking its shares out of the cap table\'s outstanding and fully-diluted counts. The ledger keeps the certificate\'s issuance and records a cancellation beside it. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Removes one of the caller org\'s share certificates, taking its shares out of the cap table\'s outstanding and fully-diluted counts.
          * @param {string} id ID is the share certificate to delete.
          * @param {*} [options] Override http request option.
@@ -1324,7 +1360,7 @@ export const CaptableApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Removes one of the caller org\'s stakeholders. It REFUSES to orphan issued equity: a holder that still holds share certificates or option grants cannot be deleted, and answers 400 saying so — release or transfer the holdings first. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Removes one of the caller org\'s stakeholders. It REFUSES to orphan issued equity: a holder that still holds share certificates, option grants, SAFEs, convertible notes or investments cannot be deleted, and answers 400 saying so — transfer or delete the holdings first. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Removes one of the caller org\'s stakeholders.
          * @param {string} id ID is the stakeholder to delete.
          * @param {*} [options] Override http request option.
@@ -1373,7 +1409,7 @@ export const CaptableApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns the caller org\'s investments, newest first. It spans every round, so it is the flat ledger of cheques written into the company, each naming its investor and the round it went into.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Returns the caller org\'s investments, newest first. It spans every round, so it is the flat list of cheques written into the company, each naming its investor and the round it went into.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Returns the caller org\'s investments, newest first.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1382,6 +1418,18 @@ export const CaptableApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getCaptableInvestments(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CaptableApi.getCaptableInvestments']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the caller org\'s ledger: the chronological, append-only record of what happened to its securities, oldest first. Each entry is an ISSUANCE (a share certificate, option grant, SAFE, convertible note or investment was recorded), a TRANSFER (shares moved from one holder to another, from POST /v1/captable/shares/transfer) or a CANCELLATION (a certificate, grant, SAFE or note was deleted). A deleted row\'s issuance stays on the ledger beside its cancellation, so deleting never erases history.  Replaying the SHARES entries — an issuance adds its quantity to its holder, a transfer moves it, a cancellation removes it — gives each holder\'s certificates as the summary counts them. A SAFE, a note and an investment carry money in amount and a quantity of 0.  The ledger is derived from this company\'s own rows and recorded transfers on every call and is never cached. Nothing here is wired to a chain: it records what was entered in this cap table, not what an on-chain registry holds.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Returns the caller org\'s ledger: the chronological, append-only record of what happened to its securities, oldest first.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCaptableLedger(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CaptableCaptableLedger>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCaptableLedger(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CaptableApi.getCaptableLedger']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1421,8 +1469,8 @@ export const CaptableApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns one of the caller org\'s fundraising rounds together with every investment written into it, oldest first. A round id that does not exist in the caller\'s org is not found — including one that exists in another tenant, since the org comes from the caller\'s principal and is part of the lookup.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
-         * @summary Returns one of the caller org\'s fundraising rounds together with every investment written into it, oldest first.
+         * Returns one of the caller org\'s fundraising rounds together with every investment written into it, oldest first, and — for a priced round — what the company\'s SAFEs and notes would convert into at its price. A round id that does not exist in the caller\'s org is not found — including one that exists in another tenant, since the org comes from the caller\'s principal and is part of the lookup.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Returns one of the caller org\'s fundraising rounds together with every investment written into it, oldest first, and — for a priced round — what the company\'s SAFEs and notes would convert into at its price.
          * @param {string} id ID is the round to read. It is the path segment: the URL is the addressing authority, and the org it is resolved in comes from the caller\&#39;s principal, so an id from another tenant is simply not found.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1629,7 +1677,7 @@ export const CaptableApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Moves shares from one stakeholder to another.  Omit `quantity` to transfer the whole certificate, which REASSIGNS it and mints no new share. Send a quantity below the amount held to SPLIT it — the source certificate keeps the remainder, and a split additionally requires `certificateId` for the new certificate, which must be unique in the company. A quantity outside 1..held is refused, so a transfer can never over-issue.  Both outcomes answer 200: a transfer records a movement between holders and mints no security of its own, which is why this is not a 201 the way an investment is.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Moves shares from one stakeholder to another.  Omit `quantity` to transfer the whole certificate, which REASSIGNS it and mints no new share. Send a quantity below the amount held to SPLIT it — the source certificate keeps the remainder, and a split additionally requires `certificateId` for the new certificate, which must be unique in the company. A quantity outside 1..held is refused, so a transfer can never over-issue, and so is a transfer to the holder the certificate is already with.  Every transfer writes a durable record — from holder, to holder, class, quantity, price, date and the certificate it landed on — which GET /v1/captable/ledger reads, in the same transaction as the move. `date` defaults to today and `pricePerShare` to the certificate\'s own price.  Both outcomes answer 200: a transfer records a movement between holders and mints no security of its own, which is why this is not a 201 the way an investment is.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Moves shares from one stakeholder to another.
          * @param {CaptableCaptableShareTransfer} captableCaptableShareTransfer 
          * @param {*} [options] Override http request option.
@@ -1642,7 +1690,7 @@ export const CaptableApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Records the people and institutions that can hold equity — the rows every share, option, SAFE, note and investment is issued to.  The body is ONE stakeholder object or an ARRAY of them, and the array is the point: a whole roster loads in a single call. Email is the identity within the company, so a stakeholder whose email is already on the table is SKIPPED rather than duplicated or rejected — the 201 reports how many rows were actually inserted, which is what makes re-running an import safe. Validation is all-or-nothing across the batch: one bad entry refuses the whole array.  Writes the caller\'s OWN cap table: the org resolved from the validated principal selects the tenant\'s store and scopes every row, so there is no field by which a caller can write into another company\'s table; a request with no validated org is refused 401, and one from a member who is neither a SuperAdmin nor an admin of the org is refused 403. The whole write runs in one transaction, so a refusal leaves nothing behind. Validation is the cap-table bundle\'s and so is its refusal: a bad body comes back as {success:false, message, errors:[…]} with the failing fields listed, and numeric fields accept a number OR a numeric string. Bodies are capped at 1 MiB.
+         * Records the people and institutions that can hold equity — the rows every share, option, SAFE, note and investment is issued to.  The body is ONE stakeholder object or an ARRAY of them, and the array is the point: a whole roster loads in a single call. Email is the identity within the company, so a stakeholder whose email is already on the table is SKIPPED rather than duplicated or rejected — the 201 reports how many rows were actually inserted, which is what makes re-running an import safe. Validation is all-or-nothing across the batch: one bad entry refuses the whole array.  Writes the caller\'s OWN cap table: the org resolved from the validated principal selects the tenant\'s store and scopes every row, so there is no field by which a caller can write into another company\'s table; a request with no validated org is refused 401, and one from a member who is neither a SuperAdmin nor an admin of the org is refused 403. The whole write runs in one transaction, so a refusal leaves nothing behind. A bad body comes back as {success:false, message, errors:[…]} with the failing fields listed. Bodies are capped at 1 MiB.
          * @summary Add stakeholders to the cap table
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1677,7 +1725,7 @@ export const CaptableApiFactory = function (configuration?: Configuration, baseP
     const localVarFp = CaptableApiFp(configuration)
     return {
         /**
-         * Removes one of the caller org\'s convertible notes, taking its principal out of the cap table\'s unconverted-instrument totals. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Removes one of the caller org\'s convertible notes, taking its principal out of the cap table\'s unconverted-instrument totals. The ledger keeps the note\'s issuance and records a cancellation beside it. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Removes one of the caller org\'s convertible notes, taking its principal out of the cap table\'s unconverted-instrument totals.
          * @param {CaptableApiDeleteCaptableConvertiblesByIdRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1687,7 +1735,7 @@ export const CaptableApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.deleteCaptableConvertiblesById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Removes one of the caller org\'s option grants, taking its shares out of the cap table\'s granted-options and fully-diluted counts. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Removes one of the caller org\'s option grants, taking its shares out of the cap table\'s granted-options and fully-diluted counts. The ledger keeps the grant\'s issuance and records a cancellation beside it. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Removes one of the caller org\'s option grants, taking its shares out of the cap table\'s granted-options and fully-diluted counts.
          * @param {CaptableApiDeleteCaptableOptionsByIdRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1697,7 +1745,7 @@ export const CaptableApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.deleteCaptableOptionsById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Removes one of the caller org\'s SAFEs, taking its capital out of the cap table\'s unconverted-instrument totals. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Removes one of the caller org\'s SAFEs, taking its capital out of the cap table\'s unconverted-instrument totals. The ledger keeps the SAFE\'s issuance and records a cancellation beside it. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Removes one of the caller org\'s SAFEs, taking its capital out of the cap table\'s unconverted-instrument totals.
          * @param {CaptableApiDeleteCaptableSafesByIdRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1707,7 +1755,7 @@ export const CaptableApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.deleteCaptableSafesById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Removes one of the caller org\'s share certificates, taking its shares out of the cap table\'s outstanding and fully-diluted counts. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Removes one of the caller org\'s share certificates, taking its shares out of the cap table\'s outstanding and fully-diluted counts. The ledger keeps the certificate\'s issuance and records a cancellation beside it. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Removes one of the caller org\'s share certificates, taking its shares out of the cap table\'s outstanding and fully-diluted counts.
          * @param {CaptableApiDeleteCaptableSharesByIdRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1717,7 +1765,7 @@ export const CaptableApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.deleteCaptableSharesById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Removes one of the caller org\'s stakeholders. It REFUSES to orphan issued equity: a holder that still holds share certificates or option grants cannot be deleted, and answers 400 saying so — release or transfer the holdings first. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Removes one of the caller org\'s stakeholders. It REFUSES to orphan issued equity: a holder that still holds share certificates, option grants, SAFEs, convertible notes or investments cannot be deleted, and answers 400 saying so — transfer or delete the holdings first. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Removes one of the caller org\'s stakeholders.
          * @param {CaptableApiDeleteCaptableStakeholdersByIdRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1754,13 +1802,22 @@ export const CaptableApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.getCaptableConvertibles(options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns the caller org\'s investments, newest first. It spans every round, so it is the flat ledger of cheques written into the company, each naming its investor and the round it went into.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Returns the caller org\'s investments, newest first. It spans every round, so it is the flat list of cheques written into the company, each naming its investor and the round it went into.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Returns the caller org\'s investments, newest first.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         getCaptableInvestments(options?: RawAxiosRequestConfig): AxiosPromise<CaptableCaptableInvestments> {
             return localVarFp.getCaptableInvestments(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the caller org\'s ledger: the chronological, append-only record of what happened to its securities, oldest first. Each entry is an ISSUANCE (a share certificate, option grant, SAFE, convertible note or investment was recorded), a TRANSFER (shares moved from one holder to another, from POST /v1/captable/shares/transfer) or a CANCELLATION (a certificate, grant, SAFE or note was deleted). A deleted row\'s issuance stays on the ledger beside its cancellation, so deleting never erases history.  Replaying the SHARES entries — an issuance adds its quantity to its holder, a transfer moves it, a cancellation removes it — gives each holder\'s certificates as the summary counts them. A SAFE, a note and an investment carry money in amount and a quantity of 0.  The ledger is derived from this company\'s own rows and recorded transfers on every call and is never cached. Nothing here is wired to a chain: it records what was entered in this cap table, not what an on-chain registry holds.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Returns the caller org\'s ledger: the chronological, append-only record of what happened to its securities, oldest first.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCaptableLedger(options?: RawAxiosRequestConfig): AxiosPromise<CaptableCaptableLedger> {
+            return localVarFp.getCaptableLedger(options).then((request) => request(axios, basePath));
         },
         /**
          * Returns the caller org\'s option grants, newest first. Each row is joined to its grantee and its equity plan. Grants that are EXERCISED, EXPIRED or CANCELLED are listed here but do not dilute the cap table.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
@@ -1790,8 +1847,8 @@ export const CaptableApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.getCaptableRounds(options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns one of the caller org\'s fundraising rounds together with every investment written into it, oldest first. A round id that does not exist in the caller\'s org is not found — including one that exists in another tenant, since the org comes from the caller\'s principal and is part of the lookup.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
-         * @summary Returns one of the caller org\'s fundraising rounds together with every investment written into it, oldest first.
+         * Returns one of the caller org\'s fundraising rounds together with every investment written into it, oldest first, and — for a priced round — what the company\'s SAFEs and notes would convert into at its price. A round id that does not exist in the caller\'s org is not found — including one that exists in another tenant, since the org comes from the caller\'s principal and is part of the lookup.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * @summary Returns one of the caller org\'s fundraising rounds together with every investment written into it, oldest first, and — for a priced round — what the company\'s SAFEs and notes would convert into at its price.
          * @param {CaptableApiGetCaptableRoundsByIdRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1946,7 +2003,7 @@ export const CaptableApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.postCaptableShares(requestParameters.captableCaptableShareIn, options).then((request) => request(axios, basePath));
         },
         /**
-         * Moves shares from one stakeholder to another.  Omit `quantity` to transfer the whole certificate, which REASSIGNS it and mints no new share. Send a quantity below the amount held to SPLIT it — the source certificate keeps the remainder, and a split additionally requires `certificateId` for the new certificate, which must be unique in the company. A quantity outside 1..held is refused, so a transfer can never over-issue.  Both outcomes answer 200: a transfer records a movement between holders and mints no security of its own, which is why this is not a 201 the way an investment is.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+         * Moves shares from one stakeholder to another.  Omit `quantity` to transfer the whole certificate, which REASSIGNS it and mints no new share. Send a quantity below the amount held to SPLIT it — the source certificate keeps the remainder, and a split additionally requires `certificateId` for the new certificate, which must be unique in the company. A quantity outside 1..held is refused, so a transfer can never over-issue, and so is a transfer to the holder the certificate is already with.  Every transfer writes a durable record — from holder, to holder, class, quantity, price, date and the certificate it landed on — which GET /v1/captable/ledger reads, in the same transaction as the move. `date` defaults to today and `pricePerShare` to the certificate\'s own price.  Both outcomes answer 200: a transfer records a movement between holders and mints no security of its own, which is why this is not a 201 the way an investment is.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
          * @summary Moves shares from one stakeholder to another.
          * @param {CaptableApiPostCaptableSharesTransferRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1956,7 +2013,7 @@ export const CaptableApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.postCaptableSharesTransfer(requestParameters.captableCaptableShareTransfer, options).then((request) => request(axios, basePath));
         },
         /**
-         * Records the people and institutions that can hold equity — the rows every share, option, SAFE, note and investment is issued to.  The body is ONE stakeholder object or an ARRAY of them, and the array is the point: a whole roster loads in a single call. Email is the identity within the company, so a stakeholder whose email is already on the table is SKIPPED rather than duplicated or rejected — the 201 reports how many rows were actually inserted, which is what makes re-running an import safe. Validation is all-or-nothing across the batch: one bad entry refuses the whole array.  Writes the caller\'s OWN cap table: the org resolved from the validated principal selects the tenant\'s store and scopes every row, so there is no field by which a caller can write into another company\'s table; a request with no validated org is refused 401, and one from a member who is neither a SuperAdmin nor an admin of the org is refused 403. The whole write runs in one transaction, so a refusal leaves nothing behind. Validation is the cap-table bundle\'s and so is its refusal: a bad body comes back as {success:false, message, errors:[…]} with the failing fields listed, and numeric fields accept a number OR a numeric string. Bodies are capped at 1 MiB.
+         * Records the people and institutions that can hold equity — the rows every share, option, SAFE, note and investment is issued to.  The body is ONE stakeholder object or an ARRAY of them, and the array is the point: a whole roster loads in a single call. Email is the identity within the company, so a stakeholder whose email is already on the table is SKIPPED rather than duplicated or rejected — the 201 reports how many rows were actually inserted, which is what makes re-running an import safe. Validation is all-or-nothing across the batch: one bad entry refuses the whole array.  Writes the caller\'s OWN cap table: the org resolved from the validated principal selects the tenant\'s store and scopes every row, so there is no field by which a caller can write into another company\'s table; a request with no validated org is refused 401, and one from a member who is neither a SuperAdmin nor an admin of the org is refused 403. The whole write runs in one transaction, so a refusal leaves nothing behind. A bad body comes back as {success:false, message, errors:[…]} with the failing fields listed. Bodies are capped at 1 MiB.
          * @summary Add stakeholders to the cap table
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2279,7 +2336,7 @@ export interface CaptableApiPutCaptableCompanyRequest {
  */
 export class CaptableApi extends BaseAPI {
     /**
-     * Removes one of the caller org\'s convertible notes, taking its principal out of the cap table\'s unconverted-instrument totals. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+     * Removes one of the caller org\'s convertible notes, taking its principal out of the cap table\'s unconverted-instrument totals. The ledger keeps the note\'s issuance and records a cancellation beside it. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
      * @summary Removes one of the caller org\'s convertible notes, taking its principal out of the cap table\'s unconverted-instrument totals.
      * @param {CaptableApiDeleteCaptableConvertiblesByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2291,7 +2348,7 @@ export class CaptableApi extends BaseAPI {
     }
 
     /**
-     * Removes one of the caller org\'s option grants, taking its shares out of the cap table\'s granted-options and fully-diluted counts. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+     * Removes one of the caller org\'s option grants, taking its shares out of the cap table\'s granted-options and fully-diluted counts. The ledger keeps the grant\'s issuance and records a cancellation beside it. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
      * @summary Removes one of the caller org\'s option grants, taking its shares out of the cap table\'s granted-options and fully-diluted counts.
      * @param {CaptableApiDeleteCaptableOptionsByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2303,7 +2360,7 @@ export class CaptableApi extends BaseAPI {
     }
 
     /**
-     * Removes one of the caller org\'s SAFEs, taking its capital out of the cap table\'s unconverted-instrument totals. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+     * Removes one of the caller org\'s SAFEs, taking its capital out of the cap table\'s unconverted-instrument totals. The ledger keeps the SAFE\'s issuance and records a cancellation beside it. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
      * @summary Removes one of the caller org\'s SAFEs, taking its capital out of the cap table\'s unconverted-instrument totals.
      * @param {CaptableApiDeleteCaptableSafesByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2315,7 +2372,7 @@ export class CaptableApi extends BaseAPI {
     }
 
     /**
-     * Removes one of the caller org\'s share certificates, taking its shares out of the cap table\'s outstanding and fully-diluted counts. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+     * Removes one of the caller org\'s share certificates, taking its shares out of the cap table\'s outstanding and fully-diluted counts. The ledger keeps the certificate\'s issuance and records a cancellation beside it. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
      * @summary Removes one of the caller org\'s share certificates, taking its shares out of the cap table\'s outstanding and fully-diluted counts.
      * @param {CaptableApiDeleteCaptableSharesByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2327,7 +2384,7 @@ export class CaptableApi extends BaseAPI {
     }
 
     /**
-     * Removes one of the caller org\'s stakeholders. It REFUSES to orphan issued equity: a holder that still holds share certificates or option grants cannot be deleted, and answers 400 saying so — release or transfer the holdings first. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+     * Removes one of the caller org\'s stakeholders. It REFUSES to orphan issued equity: a holder that still holds share certificates, option grants, SAFEs, convertible notes or investments cannot be deleted, and answers 400 saying so — transfer or delete the holdings first. An id this org does not hold is not found.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
      * @summary Removes one of the caller org\'s stakeholders.
      * @param {CaptableApiDeleteCaptableStakeholdersByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2372,7 +2429,7 @@ export class CaptableApi extends BaseAPI {
     }
 
     /**
-     * Returns the caller org\'s investments, newest first. It spans every round, so it is the flat ledger of cheques written into the company, each naming its investor and the round it went into.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+     * Returns the caller org\'s investments, newest first. It spans every round, so it is the flat list of cheques written into the company, each naming its investor and the round it went into.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
      * @summary Returns the caller org\'s investments, newest first.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2380,6 +2437,17 @@ export class CaptableApi extends BaseAPI {
      */
     public getCaptableInvestments(options?: RawAxiosRequestConfig) {
         return CaptableApiFp(this.configuration).getCaptableInvestments(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the caller org\'s ledger: the chronological, append-only record of what happened to its securities, oldest first. Each entry is an ISSUANCE (a share certificate, option grant, SAFE, convertible note or investment was recorded), a TRANSFER (shares moved from one holder to another, from POST /v1/captable/shares/transfer) or a CANCELLATION (a certificate, grant, SAFE or note was deleted). A deleted row\'s issuance stays on the ledger beside its cancellation, so deleting never erases history.  Replaying the SHARES entries — an issuance adds its quantity to its holder, a transfer moves it, a cancellation removes it — gives each holder\'s certificates as the summary counts them. A SAFE, a note and an investment carry money in amount and a quantity of 0.  The ledger is derived from this company\'s own rows and recorded transfers on every call and is never cached. Nothing here is wired to a chain: it records what was entered in this cap table, not what an on-chain registry holds.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+     * @summary Returns the caller org\'s ledger: the chronological, append-only record of what happened to its securities, oldest first.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CaptableApi
+     */
+    public getCaptableLedger(options?: RawAxiosRequestConfig) {
+        return CaptableApiFp(this.configuration).getCaptableLedger(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2416,8 +2484,8 @@ export class CaptableApi extends BaseAPI {
     }
 
     /**
-     * Returns one of the caller org\'s fundraising rounds together with every investment written into it, oldest first. A round id that does not exist in the caller\'s org is not found — including one that exists in another tenant, since the org comes from the caller\'s principal and is part of the lookup.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
-     * @summary Returns one of the caller org\'s fundraising rounds together with every investment written into it, oldest first.
+     * Returns one of the caller org\'s fundraising rounds together with every investment written into it, oldest first, and — for a priced round — what the company\'s SAFEs and notes would convert into at its price. A round id that does not exist in the caller\'s org is not found — including one that exists in another tenant, since the org comes from the caller\'s principal and is part of the lookup.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+     * @summary Returns one of the caller org\'s fundraising rounds together with every investment written into it, oldest first, and — for a priced round — what the company\'s SAFEs and notes would convert into at its price.
      * @param {CaptableApiGetCaptableRoundsByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2604,7 +2672,7 @@ export class CaptableApi extends BaseAPI {
     }
 
     /**
-     * Moves shares from one stakeholder to another.  Omit `quantity` to transfer the whole certificate, which REASSIGNS it and mints no new share. Send a quantity below the amount held to SPLIT it — the source certificate keeps the remainder, and a split additionally requires `certificateId` for the new certificate, which must be unique in the company. A quantity outside 1..held is refused, so a transfer can never over-issue.  Both outcomes answer 200: a transfer records a movement between holders and mints no security of its own, which is why this is not a 201 the way an investment is.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
+     * Moves shares from one stakeholder to another.  Omit `quantity` to transfer the whole certificate, which REASSIGNS it and mints no new share. Send a quantity below the amount held to SPLIT it — the source certificate keeps the remainder, and a split additionally requires `certificateId` for the new certificate, which must be unique in the company. A quantity outside 1..held is refused, so a transfer can never over-issue, and so is a transfer to the holder the certificate is already with.  Every transfer writes a durable record — from holder, to holder, class, quantity, price, date and the certificate it landed on — which GET /v1/captable/ledger reads, in the same transaction as the move. `date` defaults to today and `pricePerShare` to the certificate\'s own price.  Both outcomes answer 200: a transfer records a movement between holders and mints no security of its own, which is why this is not a 201 the way an investment is.  Only a SuperAdmin or an admin of the org may call it; a member who is neither is refused 403.
      * @summary Moves shares from one stakeholder to another.
      * @param {CaptableApiPostCaptableSharesTransferRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2616,7 +2684,7 @@ export class CaptableApi extends BaseAPI {
     }
 
     /**
-     * Records the people and institutions that can hold equity — the rows every share, option, SAFE, note and investment is issued to.  The body is ONE stakeholder object or an ARRAY of them, and the array is the point: a whole roster loads in a single call. Email is the identity within the company, so a stakeholder whose email is already on the table is SKIPPED rather than duplicated or rejected — the 201 reports how many rows were actually inserted, which is what makes re-running an import safe. Validation is all-or-nothing across the batch: one bad entry refuses the whole array.  Writes the caller\'s OWN cap table: the org resolved from the validated principal selects the tenant\'s store and scopes every row, so there is no field by which a caller can write into another company\'s table; a request with no validated org is refused 401, and one from a member who is neither a SuperAdmin nor an admin of the org is refused 403. The whole write runs in one transaction, so a refusal leaves nothing behind. Validation is the cap-table bundle\'s and so is its refusal: a bad body comes back as {success:false, message, errors:[…]} with the failing fields listed, and numeric fields accept a number OR a numeric string. Bodies are capped at 1 MiB.
+     * Records the people and institutions that can hold equity — the rows every share, option, SAFE, note and investment is issued to.  The body is ONE stakeholder object or an ARRAY of them, and the array is the point: a whole roster loads in a single call. Email is the identity within the company, so a stakeholder whose email is already on the table is SKIPPED rather than duplicated or rejected — the 201 reports how many rows were actually inserted, which is what makes re-running an import safe. Validation is all-or-nothing across the batch: one bad entry refuses the whole array.  Writes the caller\'s OWN cap table: the org resolved from the validated principal selects the tenant\'s store and scopes every row, so there is no field by which a caller can write into another company\'s table; a request with no validated org is refused 401, and one from a member who is neither a SuperAdmin nor an admin of the org is refused 403. The whole write runs in one transaction, so a refusal leaves nothing behind. A bad body comes back as {success:false, message, errors:[…]} with the failing fields listed. Bodies are capped at 1 MiB.
      * @summary Add stakeholders to the cap table
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

@@ -30,17 +30,53 @@ import type { ComputeLaneModel } from './compute-lane-model';
  */
 export interface ComputeByoWorker {
     /**
+     * ActiveDevSessions reports active local dev sessions on the worker.
+     * @type {number}
+     * @memberof ComputeByoWorker
+     */
+    'activeDevSessions'?: number;
+    /**
+     * ActiveResearchRuns reports active local research runs on the worker.
+     * @type {number}
+     * @memberof ComputeByoWorker
+     */
+    'activeResearchRuns'?: number;
+    /**
      * Arch/CPUs/Memory are the connecting host\'s static CPU spec, mirrored from the registration: Arch is runtime.GOARCH (amd64 | arm64), Memory is total RAM in BYTES — the same fields a code-linked run-target carries, so the /v1/compute/fleet board renders a linked node\'s arch + cores + RAM like any other unit.
      * @type {string}
      * @memberof ComputeByoWorker
      */
     'arch'?: string;
     /**
+     * AttestationReady reports whether this worker holds a verified hardware attestation quote ready for confidential workloads.
+     * @type {boolean}
+     * @memberof ComputeByoWorker
+     */
+    'attestation_ready'?: boolean;
+    /**
+     * Busy reports whether this linked machine is currently occupied (for example holding a local research GPU lock or running above its GPU utilization ceiling) and will defer idle-only work until free.
+     * @type {boolean}
+     * @memberof ComputeByoWorker
+     */
+    'busy'?: boolean;
+    /**
+     * BusyReason names why Busy is true (e.g. \"local_gpu_lock_held\" or \"gpu_utilization_high\"); omitted when the node is idle.
+     * @type {string}
+     * @memberof ComputeByoWorker
+     */
+    'busyReason'?: string;
+    /**
      * Capabilities is what this worker offers the org: \"studio.render\" when the node can render, \"engine.serve\" when it serves a model endpoint. A node advertises one only once it can honour it, so an absent list means a node that has dialed in but is not ready to serve any of them yet.
      * @type {Array<string>}
      * @memberof ComputeByoWorker
      */
     'capabilities'?: Array<string>;
+    /**
+     * CompositeAttestationRoot is the 64-hex (32-byte) composite hardware attestation root per LP-5626.
+     * @type {string}
+     * @memberof ComputeByoWorker
+     */
+    'composite_attestation_root'?: string;
     /**
      * CPUModel is the processor as the host names it (\"Apple M3 Max\"), for display.
      * @type {string}
@@ -78,6 +114,24 @@ export interface ComputeByoWorker {
      */
     'firstSeen'?: string;
     /**
+     * GPUBusy reports whether local GPU activity (training/eval/lock/utilization) is currently occupying the accelerator even when the worker accepts claims.
+     * @type {boolean}
+     * @memberof ComputeByoWorker
+     */
+    'gpuBusy'?: boolean;
+    /**
+     * GPUBusyReason names why GPUBusy is true.
+     * @type {string}
+     * @memberof ComputeByoWorker
+     */
+    'gpuBusyReason'?: string;
+    /**
+     * GPUUtil is the latest sampled GPU utilization percentage (0..100).
+     * @type {number}
+     * @memberof ComputeByoWorker
+     */
+    'gpuUtil'?: number;
+    /**
      * GPUs are the accelerators the host found on itself. Empty is a real answer: a CPU-only machine can dial in and take non-GPU work.
      * @type {Array<ComputeByoGPU>}
      * @memberof ComputeByoWorker
@@ -102,7 +156,7 @@ export interface ComputeByoWorker {
      */
     'id'?: string;
     /**
-     * JobQueue is the tasks NAMESPACE this worker claims render jobs out of — \"gpu-jobs\" unless `hanzo link` was pointed at another. Within it, a job aimed at this node alone rides the task-queue value \"gpu:<id>\".
+     * JobQueue is the tasks NAMESPACE this worker claims render jobs out of — \"gpu-jobs\" unless `hanzo link` was pointed at another. Within it, a job aimed at this node alone rides the task-queue value \"gpu:<device id>\", the id the device registry issued it.
      * @type {string}
      * @memberof ComputeByoWorker
      */
@@ -162,10 +216,22 @@ export interface ComputeByoWorker {
      */
     'status'?: string;
     /**
+     * TeeTier classifies the worker\'s hardware confidential-computing attestation tier: confidential-tee-io, confidential-cc, confidential-cpu, public, or unattested.
+     * @type {string}
+     * @memberof ComputeByoWorker
+     */
+    'tee_tier'?: string;
+    /**
      * Version is the `hanzo` CLI version running on the node. It is what to check when a worker is missing a field a newer registration reports.
      * @type {string}
      * @memberof ComputeByoWorker
      */
     'version'?: string;
+    /**
+     * WorkloadClasses lists supported workload classes advertised by this worker (e.g. confidential_inference, tee_training, tier0_edge).
+     * @type {Array<string>}
+     * @memberof ComputeByoWorker
+     */
+    'workload_classes'?: Array<string>;
 }
 

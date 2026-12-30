@@ -144,7 +144,7 @@ export interface GitActivityGroup {
      */
     'public'?: number;
     /**
-     * Repos is how many repositories the scope holds on the forge.
+     * Repos is how many repositories the scope holds on Hanzo Factory.
      * @type {number}
      * @memberof GitActivityGroup
      */

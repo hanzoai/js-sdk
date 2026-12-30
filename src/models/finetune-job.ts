@@ -85,6 +85,12 @@ export interface FinetuneJob {
      * @type {string}
      * @memberof FinetuneJob
      */
+    'executionId'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof FinetuneJob
+     */
     'finishedTime'?: string;
     /**
      * 

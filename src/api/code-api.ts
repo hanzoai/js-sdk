@@ -22,6 +22,8 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
+import type { CodeAnswer } from '../models';
+// @ts-ignore
 import type { CodeAskAnswer } from '../models';
 // @ts-ignore
 import type { CodeAskPostIn } from '../models';
@@ -36,6 +38,8 @@ import type { CodeIndexIn } from '../models';
 // @ts-ignore
 import type { CodeIndexResult } from '../models';
 // @ts-ignore
+import type { CodeQuery } from '../models';
+// @ts-ignore
 import type { CodeReindexResult } from '../models';
 // @ts-ignore
 import type { CodeRepoTree } from '../models';
@@ -43,12 +47,154 @@ import type { CodeRepoTree } from '../models';
 import type { CodeSearchResults } from '../models';
 // @ts-ignore
 import type { ProblemDetails } from '../models';
+// @ts-ignore
+import type { ReviewPublicReviews } from '../models';
+// @ts-ignore
+import type { ReviewReviewPatch } from '../models';
+// @ts-ignore
+import type { ReviewReviewRating } from '../models';
+// @ts-ignore
+import type { ReviewReviewReceipt } from '../models';
+// @ts-ignore
+import type { ReviewReviewRecord } from '../models';
+// @ts-ignore
+import type { ReviewReviewRecords } from '../models';
+// @ts-ignore
+import type { ReviewReviewSite } from '../models';
+// @ts-ignore
+import type { ReviewReviewSiteIn } from '../models';
+// @ts-ignore
+import type { ReviewReviewSites } from '../models';
+// @ts-ignore
+import type { ReviewReviewSubmission } from '../models';
+// @ts-ignore
+import type { ReviewReviewUpload } from '../models';
+// @ts-ignore
+import type { ReviewReviewUploadIn } from '../models';
 /**
  * CodeApi - axios parameter creator
  * @export
  */
 export const CodeApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * Makes a site the org\'s storefront sends reviews from and shows them on. Making one that exists answers it unchanged. Org admins only.
+         * @summary Makes a site the org\'s storefront sends reviews from and shows them on.
+         * @param {ReviewReviewSiteIn} reviewReviewSiteIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createReviewSite: async (reviewReviewSiteIn: ReviewReviewSiteIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'reviewReviewSiteIn' is not null or undefined
+            assertParamExists('createReviewSite', 'reviewReviewSiteIn', reviewReviewSiteIn)
+            const localVarPath = `/v1/review/sites`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(reviewReviewSiteIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Signs a form a buyer posts one photo through: a JPEG of at most 2 MB, for a product of an order they prove with its number and email. The key it answers goes in the review\'s photos; at most four go in one review. No credential is needed.
+         * @summary Signs a form a buyer posts one photo through: a JPEG of at most 2 MB, for a product of an order they prove with its number and email.
+         * @param {string} site Site is the site\&#39;s public id, from the path.
+         * @param {ReviewReviewUploadIn} reviewReviewUploadIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createReviewUpload: async (site: string, reviewReviewUploadIn: ReviewReviewUploadIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'site' is not null or undefined
+            assertParamExists('createReviewUpload', 'site', site)
+            // verify required parameter 'reviewReviewUploadIn' is not null or undefined
+            assertParamExists('createReviewUpload', 'reviewReviewUploadIn', reviewReviewUploadIn)
+            const localVarPath = `/v1/review/public/{site}/uploads`
+                .replace(`{${"site"}}`, encodeURIComponent(String(site)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(reviewReviewUploadIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Erases one review. Its photos stay in the org\'s bucket, where no link to them is signed again. Org admins only.
+         * @summary Erases one review.
+         * @param {string} id ID is the review\&#39;s id, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteReview: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteReview', 'id', id)
+            const localVarPath = `/v1/review/reviews/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * Answers a question about the caller org\'s code with a CITED answer: retrieval packs grounding context, then the synthesizer writes the answer over exactly those spans, which come back alongside it. It never answers without grounding — with no matched code the answer is empty and says so, and with no synthesizer available the citations still come back with \"degraded\": true so the caller can reason over the spans itself.
          * @summary Answers a question about the caller org\'s code with a CITED answer: retrieval packs grounding context, then the synthesizer writes the answer over exactly those spans, which come back alongside it.
@@ -231,6 +377,214 @@ export const CodeApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
+         * Is what a product\'s published reviews add up to: how many, their mean rating and how many gave each rating. A product nobody has reviewed, or one whose reviews are all still waiting, is a count of 0. No credential is needed.
+         * @summary Is what a product\'s published reviews add up to: how many, their mean rating and how many gave each rating.
+         * @param {string} site Site is the site\&#39;s public id, \&quot;&lt;org&gt;.&lt;name&gt;\&quot;, from the path.
+         * @param {string} product Product is the store\&#39;s numeric product id, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getReviewRating: async (site: string, product: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'site' is not null or undefined
+            assertParamExists('getReviewRating', 'site', site)
+            // verify required parameter 'product' is not null or undefined
+            assertParamExists('getReviewRating', 'product', product)
+            const localVarPath = `/v1/review/public/{site}/products/{product}`
+                .replace(`{${"site"}}`, encodeURIComponent(String(site)))
+                .replace(`{${"product"}}`, encodeURIComponent(String(product)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Is a page of one product\'s published reviews, newest first, ten at a time, each with links to its photos. A review that is waiting or was rejected is never in it. No credential is needed.
+         * @summary Is a page of one product\'s published reviews, newest first, ten at a time, each with links to its photos.
+         * @param {string} site Site is the site\&#39;s public id, from the path.
+         * @param {string} product Product is the store\&#39;s numeric product id, from the path.
+         * @param {number} [page] Page is 1-based; anything below 1 is the first page.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listProductReviews: async (site: string, product: string, page?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'site' is not null or undefined
+            assertParamExists('listProductReviews', 'site', site)
+            // verify required parameter 'product' is not null or undefined
+            assertParamExists('listProductReviews', 'product', product)
+            const localVarPath = `/v1/review/public/{site}/products/{product}/reviews`
+                .replace(`{${"site"}}`, encodeURIComponent(String(site)))
+                .replace(`{${"product"}}`, encodeURIComponent(String(product)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists the org\'s sites. Org admins only.
+         * @summary Lists the org\'s sites.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listReviewSites: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/review/sites`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Is a page of the org\'s reviews, newest first, fifty at a time: the moderation queue when asked for status pending. Org admins only.
+         * @summary Is a page of the org\'s reviews, newest first, fifty at a time: the moderation queue when asked for status pending.
+         * @param {string} [status] Status narrows to pending, published or rejected; empty is every review.
+         * @param {string} [product] Product narrows to one store product id; empty is every product.
+         * @param {number} [page] Page is 1-based; anything below 1 is the first page.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listReviews: async (status?: string, product?: string, page?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/review/reviews`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (product !== undefined) {
+                localVarQueryParameter['product'] = product;
+            }
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Publishes, rejects or returns to pending one review, or sets the shop\'s reply to it. A rejection needs a reason. Org admins only.
+         * @summary Publishes, rejects or returns to pending one review, or sets the shop\'s reply to it.
+         * @param {string} id ID is the review\&#39;s id, from the path.
+         * @param {ReviewReviewPatch} reviewReviewPatch 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        moderateReview: async (id: string, reviewReviewPatch: ReviewReviewPatch, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('moderateReview', 'id', id)
+            // verify required parameter 'reviewReviewPatch' is not null or undefined
+            assertParamExists('moderateReview', 'reviewReviewPatch', reviewReviewPatch)
+            const localVarPath = `/v1/review/reviews/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(reviewReviewPatch, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Answers a question about the caller org\'s code with a CITED answer, taking the question from the request BODY, for a question too long or too awkward to put in a URL. `query` and `repo` in the body take precedence over `?q=` and `?repo=`; either source works alone.
          * @summary Answers a question about the caller org\'s code with a CITED answer, taking the question from the request BODY, for a question too long or too awkward to put in a URL.
          * @param {CodeAskPostIn} codeAskPostIn 
@@ -384,6 +738,246 @@ export const CodeApiAxiosParamCreator = function (configuration?: Configuration)
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * Offers the candidates a language server has at a position, typed and resolved through the repository\'s dependencies rather than guessed from text.
+         * @summary Offers the candidates a language server has at a position, typed and resolved through the repository\'s dependencies rather than guessed from text.
+         * @param {CodeQuery} codeQuery 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postLspComplete: async (codeQuery: CodeQuery, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'codeQuery' is not null or undefined
+            assertParamExists('postLspComplete', 'codeQuery', codeQuery)
+            const localVarPath = `/v1/lsp/complete`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(codeQuery, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reports every problem the language server finds in one file — compile errors, type errors and lints, each with its span and its severity (1 error, 2 warning, 3 information, 4 hint). The position is ignored.
+         * @summary Reports every problem the language server finds in one file — compile errors, type errors and lints, each with its span and its severity (1 error, 2 warning, 3 information, 4 hint).
+         * @param {CodeQuery} codeQuery 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postLspDiagnostics: async (codeQuery: CodeQuery, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'codeQuery' is not null or undefined
+            assertParamExists('postLspDiagnostics', 'codeQuery', codeQuery)
+            const localVarPath = `/v1/lsp/diagnostics`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(codeQuery, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Renders the type and documentation of the symbol at a position, as the language server itself renders it.  Positions are the LSP\'s: line and character are 0-BASED and character counts UTF-16 code units, so an editor\'s 1-based line must have 1 subtracted before it is sent. The repository is named by slug and is always one in the caller\'s own org; rev pins a branch, tag or commit sha, and empty means the default branch.
+         * @summary Renders the type and documentation of the symbol at a position, as the language server itself renders it.
+         * @param {CodeQuery} codeQuery 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postLspHover: async (codeQuery: CodeQuery, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'codeQuery' is not null or undefined
+            assertParamExists('postLspHover', 'codeQuery', codeQuery)
+            const localVarPath = `/v1/lsp/hover`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(codeQuery, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Finds where a symbol lives: its definition, its references, its type or its implementations, chosen by relation (definition, reference, type, implementation — empty means definition).  It resolves THROUGH dependencies. An answer whose external flag is set left the repository, and its path is then the module coordinate it landed in — which is the question a static index cannot answer and this service exists for.
+         * @summary Finds where a symbol lives: its definition, its references, its type or its implementations, chosen by relation (definition, reference, type, implementation — empty means definition).
+         * @param {CodeQuery} codeQuery 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postLspLocate: async (codeQuery: CodeQuery, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'codeQuery' is not null or undefined
+            assertParamExists('postLspLocate', 'codeQuery', codeQuery)
+            const localVarPath = `/v1/lsp/locate`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(codeQuery, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Outlines one file: every declaration in it, with its kind and its span. The position is ignored — the answer is the whole file.
+         * @summary Outlines one file: every declaration in it, with its kind and its span.
+         * @param {CodeQuery} codeQuery 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postLspSymbols: async (codeQuery: CodeQuery, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'codeQuery' is not null or undefined
+            assertParamExists('postLspSymbols', 'codeQuery', codeQuery)
+            const localVarPath = `/v1/lsp/symbols`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(codeQuery, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Receives a buyer\'s review of one product of their order. The order\'s number and email must match a fulfilled order of that product in the shop\'s connected store; any mismatch is the same 403, so the answer says nothing about which part was wrong. One order holds one review of each product: a second is a 409. Every review waits as pending until the shop publishes it. No credential is needed.
+         * @summary Receives a buyer\'s review of one product of their order.
+         * @param {string} site Site is the site\&#39;s public id, from the path.
+         * @param {ReviewReviewSubmission} reviewReviewSubmission 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        submitReview: async (site: string, reviewReviewSubmission: ReviewReviewSubmission, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'site' is not null or undefined
+            assertParamExists('submitReview', 'site', site)
+            // verify required parameter 'reviewReviewSubmission' is not null or undefined
+            assertParamExists('submitReview', 'reviewReviewSubmission', reviewReviewSubmission)
+            const localVarPath = `/v1/review/public/{site}/reviews`
+                .replace(`{${"site"}}`, encodeURIComponent(String(site)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(reviewReviewSubmission, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -394,6 +988,46 @@ export const CodeApiAxiosParamCreator = function (configuration?: Configuration)
 export const CodeApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CodeApiAxiosParamCreator(configuration)
     return {
+        /**
+         * Makes a site the org\'s storefront sends reviews from and shows them on. Making one that exists answers it unchanged. Org admins only.
+         * @summary Makes a site the org\'s storefront sends reviews from and shows them on.
+         * @param {ReviewReviewSiteIn} reviewReviewSiteIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async createReviewSite(reviewReviewSiteIn: ReviewReviewSiteIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ReviewReviewSite>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.createReviewSite(reviewReviewSiteIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CodeApi.createReviewSite']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Signs a form a buyer posts one photo through: a JPEG of at most 2 MB, for a product of an order they prove with its number and email. The key it answers goes in the review\'s photos; at most four go in one review. No credential is needed.
+         * @summary Signs a form a buyer posts one photo through: a JPEG of at most 2 MB, for a product of an order they prove with its number and email.
+         * @param {string} site Site is the site\&#39;s public id, from the path.
+         * @param {ReviewReviewUploadIn} reviewReviewUploadIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async createReviewUpload(site: string, reviewReviewUploadIn: ReviewReviewUploadIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ReviewReviewUpload>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.createReviewUpload(site, reviewReviewUploadIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CodeApi.createReviewUpload']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Erases one review. Its photos stay in the org\'s bucket, where no link to them is signed again. Org admins only.
+         * @summary Erases one review.
+         * @param {string} id ID is the review\&#39;s id, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteReview(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteReview(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CodeApi.deleteReview']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
         /**
          * Answers a question about the caller org\'s code with a CITED answer: retrieval packs grounding context, then the synthesizer writes the answer over exactly those spans, which come back alongside it. It never answers without grounding — with no matched code the answer is empty and says so, and with no synthesizer available the citations still come back with \"degraded\": true so the caller can reason over the spans itself.
          * @summary Answers a question about the caller org\'s code with a CITED answer: retrieval packs grounding context, then the synthesizer writes the answer over exactly those spans, which come back alongside it.
@@ -452,6 +1086,76 @@ export const CodeApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Is what a product\'s published reviews add up to: how many, their mean rating and how many gave each rating. A product nobody has reviewed, or one whose reviews are all still waiting, is a count of 0. No credential is needed.
+         * @summary Is what a product\'s published reviews add up to: how many, their mean rating and how many gave each rating.
+         * @param {string} site Site is the site\&#39;s public id, \&quot;&lt;org&gt;.&lt;name&gt;\&quot;, from the path.
+         * @param {string} product Product is the store\&#39;s numeric product id, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getReviewRating(site: string, product: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ReviewReviewRating>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getReviewRating(site, product, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CodeApi.getReviewRating']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Is a page of one product\'s published reviews, newest first, ten at a time, each with links to its photos. A review that is waiting or was rejected is never in it. No credential is needed.
+         * @summary Is a page of one product\'s published reviews, newest first, ten at a time, each with links to its photos.
+         * @param {string} site Site is the site\&#39;s public id, from the path.
+         * @param {string} product Product is the store\&#39;s numeric product id, from the path.
+         * @param {number} [page] Page is 1-based; anything below 1 is the first page.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async listProductReviews(site: string, product: string, page?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ReviewPublicReviews>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listProductReviews(site, product, page, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CodeApi.listProductReviews']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists the org\'s sites. Org admins only.
+         * @summary Lists the org\'s sites.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async listReviewSites(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ReviewReviewSites>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listReviewSites(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CodeApi.listReviewSites']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Is a page of the org\'s reviews, newest first, fifty at a time: the moderation queue when asked for status pending. Org admins only.
+         * @summary Is a page of the org\'s reviews, newest first, fifty at a time: the moderation queue when asked for status pending.
+         * @param {string} [status] Status narrows to pending, published or rejected; empty is every review.
+         * @param {string} [product] Product narrows to one store product id; empty is every product.
+         * @param {number} [page] Page is 1-based; anything below 1 is the first page.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async listReviews(status?: string, product?: string, page?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ReviewReviewRecords>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listReviews(status, product, page, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CodeApi.listReviews']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Publishes, rejects or returns to pending one review, or sets the shop\'s reply to it. A rejection needs a reason. Org admins only.
+         * @summary Publishes, rejects or returns to pending one review, or sets the shop\'s reply to it.
+         * @param {string} id ID is the review\&#39;s id, from the path.
+         * @param {ReviewReviewPatch} reviewReviewPatch 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async moderateReview(id: string, reviewReviewPatch: ReviewReviewPatch, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ReviewReviewRecord>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.moderateReview(id, reviewReviewPatch, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CodeApi.moderateReview']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Answers a question about the caller org\'s code with a CITED answer, taking the question from the request BODY, for a question too long or too awkward to put in a URL. `query` and `repo` in the body take precedence over `?q=` and `?repo=`; either source works alone.
          * @summary Answers a question about the caller org\'s code with a CITED answer, taking the question from the request BODY, for a question too long or too awkward to put in a URL.
          * @param {CodeAskPostIn} codeAskPostIn 
@@ -502,6 +1206,85 @@ export const CodeApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['CodeApi.postCodeReindex']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * Offers the candidates a language server has at a position, typed and resolved through the repository\'s dependencies rather than guessed from text.
+         * @summary Offers the candidates a language server has at a position, typed and resolved through the repository\'s dependencies rather than guessed from text.
+         * @param {CodeQuery} codeQuery 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postLspComplete(codeQuery: CodeQuery, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CodeAnswer>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postLspComplete(codeQuery, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CodeApi.postLspComplete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reports every problem the language server finds in one file — compile errors, type errors and lints, each with its span and its severity (1 error, 2 warning, 3 information, 4 hint). The position is ignored.
+         * @summary Reports every problem the language server finds in one file — compile errors, type errors and lints, each with its span and its severity (1 error, 2 warning, 3 information, 4 hint).
+         * @param {CodeQuery} codeQuery 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postLspDiagnostics(codeQuery: CodeQuery, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CodeAnswer>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postLspDiagnostics(codeQuery, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CodeApi.postLspDiagnostics']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Renders the type and documentation of the symbol at a position, as the language server itself renders it.  Positions are the LSP\'s: line and character are 0-BASED and character counts UTF-16 code units, so an editor\'s 1-based line must have 1 subtracted before it is sent. The repository is named by slug and is always one in the caller\'s own org; rev pins a branch, tag or commit sha, and empty means the default branch.
+         * @summary Renders the type and documentation of the symbol at a position, as the language server itself renders it.
+         * @param {CodeQuery} codeQuery 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postLspHover(codeQuery: CodeQuery, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CodeAnswer>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postLspHover(codeQuery, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CodeApi.postLspHover']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Finds where a symbol lives: its definition, its references, its type or its implementations, chosen by relation (definition, reference, type, implementation — empty means definition).  It resolves THROUGH dependencies. An answer whose external flag is set left the repository, and its path is then the module coordinate it landed in — which is the question a static index cannot answer and this service exists for.
+         * @summary Finds where a symbol lives: its definition, its references, its type or its implementations, chosen by relation (definition, reference, type, implementation — empty means definition).
+         * @param {CodeQuery} codeQuery 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postLspLocate(codeQuery: CodeQuery, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CodeAnswer>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postLspLocate(codeQuery, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CodeApi.postLspLocate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Outlines one file: every declaration in it, with its kind and its span. The position is ignored — the answer is the whole file.
+         * @summary Outlines one file: every declaration in it, with its kind and its span.
+         * @param {CodeQuery} codeQuery 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postLspSymbols(codeQuery: CodeQuery, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CodeAnswer>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postLspSymbols(codeQuery, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CodeApi.postLspSymbols']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Receives a buyer\'s review of one product of their order. The order\'s number and email must match a fulfilled order of that product in the shop\'s connected store; any mismatch is the same 403, so the answer says nothing about which part was wrong. One order holds one review of each product: a second is a 409. Every review waits as pending until the shop publishes it. No credential is needed.
+         * @summary Receives a buyer\'s review of one product of their order.
+         * @param {string} site Site is the site\&#39;s public id, from the path.
+         * @param {ReviewReviewSubmission} reviewReviewSubmission 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async submitReview(site: string, reviewReviewSubmission: ReviewReviewSubmission, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ReviewReviewReceipt>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.submitReview(site, reviewReviewSubmission, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CodeApi.submitReview']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -512,6 +1295,36 @@ export const CodeApiFp = function(configuration?: Configuration) {
 export const CodeApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = CodeApiFp(configuration)
     return {
+        /**
+         * Makes a site the org\'s storefront sends reviews from and shows them on. Making one that exists answers it unchanged. Org admins only.
+         * @summary Makes a site the org\'s storefront sends reviews from and shows them on.
+         * @param {CodeApiCreateReviewSiteRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createReviewSite(requestParameters: CodeApiCreateReviewSiteRequest, options?: RawAxiosRequestConfig): AxiosPromise<ReviewReviewSite> {
+            return localVarFp.createReviewSite(requestParameters.reviewReviewSiteIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Signs a form a buyer posts one photo through: a JPEG of at most 2 MB, for a product of an order they prove with its number and email. The key it answers goes in the review\'s photos; at most four go in one review. No credential is needed.
+         * @summary Signs a form a buyer posts one photo through: a JPEG of at most 2 MB, for a product of an order they prove with its number and email.
+         * @param {CodeApiCreateReviewUploadRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createReviewUpload(requestParameters: CodeApiCreateReviewUploadRequest, options?: RawAxiosRequestConfig): AxiosPromise<ReviewReviewUpload> {
+            return localVarFp.createReviewUpload(requestParameters.site, requestParameters.reviewReviewUploadIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Erases one review. Its photos stay in the org\'s bucket, where no link to them is signed again. Org admins only.
+         * @summary Erases one review.
+         * @param {CodeApiDeleteReviewRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteReview(requestParameters: CodeApiDeleteReviewRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.deleteReview(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
         /**
          * Answers a question about the caller org\'s code with a CITED answer: retrieval packs grounding context, then the synthesizer writes the answer over exactly those spans, which come back alongside it. It never answers without grounding — with no matched code the answer is empty and says so, and with no synthesizer available the citations still come back with \"degraded\": true so the caller can reason over the spans itself.
          * @summary Answers a question about the caller org\'s code with a CITED answer: retrieval packs grounding context, then the synthesizer writes the answer over exactly those spans, which come back alongside it.
@@ -553,6 +1366,55 @@ export const CodeApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.getCodeTree(requestParameters.repo, options).then((request) => request(axios, basePath));
         },
         /**
+         * Is what a product\'s published reviews add up to: how many, their mean rating and how many gave each rating. A product nobody has reviewed, or one whose reviews are all still waiting, is a count of 0. No credential is needed.
+         * @summary Is what a product\'s published reviews add up to: how many, their mean rating and how many gave each rating.
+         * @param {CodeApiGetReviewRatingRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getReviewRating(requestParameters: CodeApiGetReviewRatingRequest, options?: RawAxiosRequestConfig): AxiosPromise<ReviewReviewRating> {
+            return localVarFp.getReviewRating(requestParameters.site, requestParameters.product, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Is a page of one product\'s published reviews, newest first, ten at a time, each with links to its photos. A review that is waiting or was rejected is never in it. No credential is needed.
+         * @summary Is a page of one product\'s published reviews, newest first, ten at a time, each with links to its photos.
+         * @param {CodeApiListProductReviewsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listProductReviews(requestParameters: CodeApiListProductReviewsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ReviewPublicReviews> {
+            return localVarFp.listProductReviews(requestParameters.site, requestParameters.product, requestParameters.page, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists the org\'s sites. Org admins only.
+         * @summary Lists the org\'s sites.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listReviewSites(options?: RawAxiosRequestConfig): AxiosPromise<ReviewReviewSites> {
+            return localVarFp.listReviewSites(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Is a page of the org\'s reviews, newest first, fifty at a time: the moderation queue when asked for status pending. Org admins only.
+         * @summary Is a page of the org\'s reviews, newest first, fifty at a time: the moderation queue when asked for status pending.
+         * @param {CodeApiListReviewsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listReviews(requestParameters: CodeApiListReviewsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ReviewReviewRecords> {
+            return localVarFp.listReviews(requestParameters.status, requestParameters.product, requestParameters.page, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Publishes, rejects or returns to pending one review, or sets the shop\'s reply to it. A rejection needs a reason. Org admins only.
+         * @summary Publishes, rejects or returns to pending one review, or sets the shop\'s reply to it.
+         * @param {CodeApiModerateReviewRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        moderateReview(requestParameters: CodeApiModerateReviewRequest, options?: RawAxiosRequestConfig): AxiosPromise<ReviewReviewRecord> {
+            return localVarFp.moderateReview(requestParameters.id, requestParameters.reviewReviewPatch, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Answers a question about the caller org\'s code with a CITED answer, taking the question from the request BODY, for a question too long or too awkward to put in a URL. `query` and `repo` in the body take precedence over `?q=` and `?repo=`; either source works alone.
          * @summary Answers a question about the caller org\'s code with a CITED answer, taking the question from the request BODY, for a question too long or too awkward to put in a URL.
          * @param {CodeApiPostCodeAskRequest} requestParameters Request parameters.
@@ -591,8 +1453,117 @@ export const CodeApiFactory = function (configuration?: Configuration, basePath?
         postCodeReindex(options?: RawAxiosRequestConfig): AxiosPromise<CodeReindexResult> {
             return localVarFp.postCodeReindex(options).then((request) => request(axios, basePath));
         },
+        /**
+         * Offers the candidates a language server has at a position, typed and resolved through the repository\'s dependencies rather than guessed from text.
+         * @summary Offers the candidates a language server has at a position, typed and resolved through the repository\'s dependencies rather than guessed from text.
+         * @param {CodeApiPostLspCompleteRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postLspComplete(requestParameters: CodeApiPostLspCompleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<CodeAnswer> {
+            return localVarFp.postLspComplete(requestParameters.codeQuery, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reports every problem the language server finds in one file — compile errors, type errors and lints, each with its span and its severity (1 error, 2 warning, 3 information, 4 hint). The position is ignored.
+         * @summary Reports every problem the language server finds in one file — compile errors, type errors and lints, each with its span and its severity (1 error, 2 warning, 3 information, 4 hint).
+         * @param {CodeApiPostLspDiagnosticsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postLspDiagnostics(requestParameters: CodeApiPostLspDiagnosticsRequest, options?: RawAxiosRequestConfig): AxiosPromise<CodeAnswer> {
+            return localVarFp.postLspDiagnostics(requestParameters.codeQuery, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Renders the type and documentation of the symbol at a position, as the language server itself renders it.  Positions are the LSP\'s: line and character are 0-BASED and character counts UTF-16 code units, so an editor\'s 1-based line must have 1 subtracted before it is sent. The repository is named by slug and is always one in the caller\'s own org; rev pins a branch, tag or commit sha, and empty means the default branch.
+         * @summary Renders the type and documentation of the symbol at a position, as the language server itself renders it.
+         * @param {CodeApiPostLspHoverRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postLspHover(requestParameters: CodeApiPostLspHoverRequest, options?: RawAxiosRequestConfig): AxiosPromise<CodeAnswer> {
+            return localVarFp.postLspHover(requestParameters.codeQuery, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Finds where a symbol lives: its definition, its references, its type or its implementations, chosen by relation (definition, reference, type, implementation — empty means definition).  It resolves THROUGH dependencies. An answer whose external flag is set left the repository, and its path is then the module coordinate it landed in — which is the question a static index cannot answer and this service exists for.
+         * @summary Finds where a symbol lives: its definition, its references, its type or its implementations, chosen by relation (definition, reference, type, implementation — empty means definition).
+         * @param {CodeApiPostLspLocateRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postLspLocate(requestParameters: CodeApiPostLspLocateRequest, options?: RawAxiosRequestConfig): AxiosPromise<CodeAnswer> {
+            return localVarFp.postLspLocate(requestParameters.codeQuery, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Outlines one file: every declaration in it, with its kind and its span. The position is ignored — the answer is the whole file.
+         * @summary Outlines one file: every declaration in it, with its kind and its span.
+         * @param {CodeApiPostLspSymbolsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postLspSymbols(requestParameters: CodeApiPostLspSymbolsRequest, options?: RawAxiosRequestConfig): AxiosPromise<CodeAnswer> {
+            return localVarFp.postLspSymbols(requestParameters.codeQuery, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Receives a buyer\'s review of one product of their order. The order\'s number and email must match a fulfilled order of that product in the shop\'s connected store; any mismatch is the same 403, so the answer says nothing about which part was wrong. One order holds one review of each product: a second is a 409. Every review waits as pending until the shop publishes it. No credential is needed.
+         * @summary Receives a buyer\'s review of one product of their order.
+         * @param {CodeApiSubmitReviewRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        submitReview(requestParameters: CodeApiSubmitReviewRequest, options?: RawAxiosRequestConfig): AxiosPromise<ReviewReviewReceipt> {
+            return localVarFp.submitReview(requestParameters.site, requestParameters.reviewReviewSubmission, options).then((request) => request(axios, basePath));
+        },
     };
 };
+
+/**
+ * Request parameters for createReviewSite operation in CodeApi.
+ * @export
+ * @interface CodeApiCreateReviewSiteRequest
+ */
+export interface CodeApiCreateReviewSiteRequest {
+    /**
+     * 
+     * @type {ReviewReviewSiteIn}
+     * @memberof CodeApiCreateReviewSite
+     */
+    readonly reviewReviewSiteIn: ReviewReviewSiteIn
+}
+
+/**
+ * Request parameters for createReviewUpload operation in CodeApi.
+ * @export
+ * @interface CodeApiCreateReviewUploadRequest
+ */
+export interface CodeApiCreateReviewUploadRequest {
+    /**
+     * Site is the site\&#39;s public id, from the path.
+     * @type {string}
+     * @memberof CodeApiCreateReviewUpload
+     */
+    readonly site: string
+
+    /**
+     * 
+     * @type {ReviewReviewUploadIn}
+     * @memberof CodeApiCreateReviewUpload
+     */
+    readonly reviewReviewUploadIn: ReviewReviewUploadIn
+}
+
+/**
+ * Request parameters for deleteReview operation in CodeApi.
+ * @export
+ * @interface CodeApiDeleteReviewRequest
+ */
+export interface CodeApiDeleteReviewRequest {
+    /**
+     * ID is the review\&#39;s id, from the path.
+     * @type {string}
+     * @memberof CodeApiDeleteReview
+     */
+    readonly id: string
+}
 
 /**
  * Request parameters for getCodeAsk operation in CodeApi.
@@ -686,6 +1657,104 @@ export interface CodeApiGetCodeTreeRequest {
 }
 
 /**
+ * Request parameters for getReviewRating operation in CodeApi.
+ * @export
+ * @interface CodeApiGetReviewRatingRequest
+ */
+export interface CodeApiGetReviewRatingRequest {
+    /**
+     * Site is the site\&#39;s public id, \&quot;&lt;org&gt;.&lt;name&gt;\&quot;, from the path.
+     * @type {string}
+     * @memberof CodeApiGetReviewRating
+     */
+    readonly site: string
+
+    /**
+     * Product is the store\&#39;s numeric product id, from the path.
+     * @type {string}
+     * @memberof CodeApiGetReviewRating
+     */
+    readonly product: string
+}
+
+/**
+ * Request parameters for listProductReviews operation in CodeApi.
+ * @export
+ * @interface CodeApiListProductReviewsRequest
+ */
+export interface CodeApiListProductReviewsRequest {
+    /**
+     * Site is the site\&#39;s public id, from the path.
+     * @type {string}
+     * @memberof CodeApiListProductReviews
+     */
+    readonly site: string
+
+    /**
+     * Product is the store\&#39;s numeric product id, from the path.
+     * @type {string}
+     * @memberof CodeApiListProductReviews
+     */
+    readonly product: string
+
+    /**
+     * Page is 1-based; anything below 1 is the first page.
+     * @type {number}
+     * @memberof CodeApiListProductReviews
+     */
+    readonly page?: number
+}
+
+/**
+ * Request parameters for listReviews operation in CodeApi.
+ * @export
+ * @interface CodeApiListReviewsRequest
+ */
+export interface CodeApiListReviewsRequest {
+    /**
+     * Status narrows to pending, published or rejected; empty is every review.
+     * @type {string}
+     * @memberof CodeApiListReviews
+     */
+    readonly status?: string
+
+    /**
+     * Product narrows to one store product id; empty is every product.
+     * @type {string}
+     * @memberof CodeApiListReviews
+     */
+    readonly product?: string
+
+    /**
+     * Page is 1-based; anything below 1 is the first page.
+     * @type {number}
+     * @memberof CodeApiListReviews
+     */
+    readonly page?: number
+}
+
+/**
+ * Request parameters for moderateReview operation in CodeApi.
+ * @export
+ * @interface CodeApiModerateReviewRequest
+ */
+export interface CodeApiModerateReviewRequest {
+    /**
+     * ID is the review\&#39;s id, from the path.
+     * @type {string}
+     * @memberof CodeApiModerateReview
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {ReviewReviewPatch}
+     * @memberof CodeApiModerateReview
+     */
+    readonly reviewReviewPatch: ReviewReviewPatch
+}
+
+/**
  * Request parameters for postCodeAsk operation in CodeApi.
  * @export
  * @interface CodeApiPostCodeAskRequest
@@ -728,12 +1797,139 @@ export interface CodeApiPostCodeIndexRequest {
 }
 
 /**
+ * Request parameters for postLspComplete operation in CodeApi.
+ * @export
+ * @interface CodeApiPostLspCompleteRequest
+ */
+export interface CodeApiPostLspCompleteRequest {
+    /**
+     * 
+     * @type {CodeQuery}
+     * @memberof CodeApiPostLspComplete
+     */
+    readonly codeQuery: CodeQuery
+}
+
+/**
+ * Request parameters for postLspDiagnostics operation in CodeApi.
+ * @export
+ * @interface CodeApiPostLspDiagnosticsRequest
+ */
+export interface CodeApiPostLspDiagnosticsRequest {
+    /**
+     * 
+     * @type {CodeQuery}
+     * @memberof CodeApiPostLspDiagnostics
+     */
+    readonly codeQuery: CodeQuery
+}
+
+/**
+ * Request parameters for postLspHover operation in CodeApi.
+ * @export
+ * @interface CodeApiPostLspHoverRequest
+ */
+export interface CodeApiPostLspHoverRequest {
+    /**
+     * 
+     * @type {CodeQuery}
+     * @memberof CodeApiPostLspHover
+     */
+    readonly codeQuery: CodeQuery
+}
+
+/**
+ * Request parameters for postLspLocate operation in CodeApi.
+ * @export
+ * @interface CodeApiPostLspLocateRequest
+ */
+export interface CodeApiPostLspLocateRequest {
+    /**
+     * 
+     * @type {CodeQuery}
+     * @memberof CodeApiPostLspLocate
+     */
+    readonly codeQuery: CodeQuery
+}
+
+/**
+ * Request parameters for postLspSymbols operation in CodeApi.
+ * @export
+ * @interface CodeApiPostLspSymbolsRequest
+ */
+export interface CodeApiPostLspSymbolsRequest {
+    /**
+     * 
+     * @type {CodeQuery}
+     * @memberof CodeApiPostLspSymbols
+     */
+    readonly codeQuery: CodeQuery
+}
+
+/**
+ * Request parameters for submitReview operation in CodeApi.
+ * @export
+ * @interface CodeApiSubmitReviewRequest
+ */
+export interface CodeApiSubmitReviewRequest {
+    /**
+     * Site is the site\&#39;s public id, from the path.
+     * @type {string}
+     * @memberof CodeApiSubmitReview
+     */
+    readonly site: string
+
+    /**
+     * 
+     * @type {ReviewReviewSubmission}
+     * @memberof CodeApiSubmitReview
+     */
+    readonly reviewReviewSubmission: ReviewReviewSubmission
+}
+
+/**
  * CodeApi - object-oriented interface
  * @export
  * @class CodeApi
  * @extends {BaseAPI}
  */
 export class CodeApi extends BaseAPI {
+    /**
+     * Makes a site the org\'s storefront sends reviews from and shows them on. Making one that exists answers it unchanged. Org admins only.
+     * @summary Makes a site the org\'s storefront sends reviews from and shows them on.
+     * @param {CodeApiCreateReviewSiteRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CodeApi
+     */
+    public createReviewSite(requestParameters: CodeApiCreateReviewSiteRequest, options?: RawAxiosRequestConfig) {
+        return CodeApiFp(this.configuration).createReviewSite(requestParameters.reviewReviewSiteIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Signs a form a buyer posts one photo through: a JPEG of at most 2 MB, for a product of an order they prove with its number and email. The key it answers goes in the review\'s photos; at most four go in one review. No credential is needed.
+     * @summary Signs a form a buyer posts one photo through: a JPEG of at most 2 MB, for a product of an order they prove with its number and email.
+     * @param {CodeApiCreateReviewUploadRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CodeApi
+     */
+    public createReviewUpload(requestParameters: CodeApiCreateReviewUploadRequest, options?: RawAxiosRequestConfig) {
+        return CodeApiFp(this.configuration).createReviewUpload(requestParameters.site, requestParameters.reviewReviewUploadIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Erases one review. Its photos stay in the org\'s bucket, where no link to them is signed again. Org admins only.
+     * @summary Erases one review.
+     * @param {CodeApiDeleteReviewRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CodeApi
+     */
+    public deleteReview(requestParameters: CodeApiDeleteReviewRequest, options?: RawAxiosRequestConfig) {
+        return CodeApiFp(this.configuration).deleteReview(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * Answers a question about the caller org\'s code with a CITED answer: retrieval packs grounding context, then the synthesizer writes the answer over exactly those spans, which come back alongside it. It never answers without grounding — with no matched code the answer is empty and says so, and with no synthesizer available the citations still come back with \"degraded\": true so the caller can reason over the spans itself.
      * @summary Answers a question about the caller org\'s code with a CITED answer: retrieval packs grounding context, then the synthesizer writes the answer over exactly those spans, which come back alongside it.
@@ -783,6 +1979,65 @@ export class CodeApi extends BaseAPI {
     }
 
     /**
+     * Is what a product\'s published reviews add up to: how many, their mean rating and how many gave each rating. A product nobody has reviewed, or one whose reviews are all still waiting, is a count of 0. No credential is needed.
+     * @summary Is what a product\'s published reviews add up to: how many, their mean rating and how many gave each rating.
+     * @param {CodeApiGetReviewRatingRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CodeApi
+     */
+    public getReviewRating(requestParameters: CodeApiGetReviewRatingRequest, options?: RawAxiosRequestConfig) {
+        return CodeApiFp(this.configuration).getReviewRating(requestParameters.site, requestParameters.product, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Is a page of one product\'s published reviews, newest first, ten at a time, each with links to its photos. A review that is waiting or was rejected is never in it. No credential is needed.
+     * @summary Is a page of one product\'s published reviews, newest first, ten at a time, each with links to its photos.
+     * @param {CodeApiListProductReviewsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CodeApi
+     */
+    public listProductReviews(requestParameters: CodeApiListProductReviewsRequest, options?: RawAxiosRequestConfig) {
+        return CodeApiFp(this.configuration).listProductReviews(requestParameters.site, requestParameters.product, requestParameters.page, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists the org\'s sites. Org admins only.
+     * @summary Lists the org\'s sites.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CodeApi
+     */
+    public listReviewSites(options?: RawAxiosRequestConfig) {
+        return CodeApiFp(this.configuration).listReviewSites(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Is a page of the org\'s reviews, newest first, fifty at a time: the moderation queue when asked for status pending. Org admins only.
+     * @summary Is a page of the org\'s reviews, newest first, fifty at a time: the moderation queue when asked for status pending.
+     * @param {CodeApiListReviewsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CodeApi
+     */
+    public listReviews(requestParameters: CodeApiListReviewsRequest = {}, options?: RawAxiosRequestConfig) {
+        return CodeApiFp(this.configuration).listReviews(requestParameters.status, requestParameters.product, requestParameters.page, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Publishes, rejects or returns to pending one review, or sets the shop\'s reply to it. A rejection needs a reason. Org admins only.
+     * @summary Publishes, rejects or returns to pending one review, or sets the shop\'s reply to it.
+     * @param {CodeApiModerateReviewRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CodeApi
+     */
+    public moderateReview(requestParameters: CodeApiModerateReviewRequest, options?: RawAxiosRequestConfig) {
+        return CodeApiFp(this.configuration).moderateReview(requestParameters.id, requestParameters.reviewReviewPatch, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Answers a question about the caller org\'s code with a CITED answer, taking the question from the request BODY, for a question too long or too awkward to put in a URL. `query` and `repo` in the body take precedence over `?q=` and `?repo=`; either source works alone.
      * @summary Answers a question about the caller org\'s code with a CITED answer, taking the question from the request BODY, for a question too long or too awkward to put in a URL.
      * @param {CodeApiPostCodeAskRequest} requestParameters Request parameters.
@@ -827,6 +2082,78 @@ export class CodeApi extends BaseAPI {
      */
     public postCodeReindex(options?: RawAxiosRequestConfig) {
         return CodeApiFp(this.configuration).postCodeReindex(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Offers the candidates a language server has at a position, typed and resolved through the repository\'s dependencies rather than guessed from text.
+     * @summary Offers the candidates a language server has at a position, typed and resolved through the repository\'s dependencies rather than guessed from text.
+     * @param {CodeApiPostLspCompleteRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CodeApi
+     */
+    public postLspComplete(requestParameters: CodeApiPostLspCompleteRequest, options?: RawAxiosRequestConfig) {
+        return CodeApiFp(this.configuration).postLspComplete(requestParameters.codeQuery, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reports every problem the language server finds in one file — compile errors, type errors and lints, each with its span and its severity (1 error, 2 warning, 3 information, 4 hint). The position is ignored.
+     * @summary Reports every problem the language server finds in one file — compile errors, type errors and lints, each with its span and its severity (1 error, 2 warning, 3 information, 4 hint).
+     * @param {CodeApiPostLspDiagnosticsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CodeApi
+     */
+    public postLspDiagnostics(requestParameters: CodeApiPostLspDiagnosticsRequest, options?: RawAxiosRequestConfig) {
+        return CodeApiFp(this.configuration).postLspDiagnostics(requestParameters.codeQuery, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Renders the type and documentation of the symbol at a position, as the language server itself renders it.  Positions are the LSP\'s: line and character are 0-BASED and character counts UTF-16 code units, so an editor\'s 1-based line must have 1 subtracted before it is sent. The repository is named by slug and is always one in the caller\'s own org; rev pins a branch, tag or commit sha, and empty means the default branch.
+     * @summary Renders the type and documentation of the symbol at a position, as the language server itself renders it.
+     * @param {CodeApiPostLspHoverRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CodeApi
+     */
+    public postLspHover(requestParameters: CodeApiPostLspHoverRequest, options?: RawAxiosRequestConfig) {
+        return CodeApiFp(this.configuration).postLspHover(requestParameters.codeQuery, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Finds where a symbol lives: its definition, its references, its type or its implementations, chosen by relation (definition, reference, type, implementation — empty means definition).  It resolves THROUGH dependencies. An answer whose external flag is set left the repository, and its path is then the module coordinate it landed in — which is the question a static index cannot answer and this service exists for.
+     * @summary Finds where a symbol lives: its definition, its references, its type or its implementations, chosen by relation (definition, reference, type, implementation — empty means definition).
+     * @param {CodeApiPostLspLocateRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CodeApi
+     */
+    public postLspLocate(requestParameters: CodeApiPostLspLocateRequest, options?: RawAxiosRequestConfig) {
+        return CodeApiFp(this.configuration).postLspLocate(requestParameters.codeQuery, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Outlines one file: every declaration in it, with its kind and its span. The position is ignored — the answer is the whole file.
+     * @summary Outlines one file: every declaration in it, with its kind and its span.
+     * @param {CodeApiPostLspSymbolsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CodeApi
+     */
+    public postLspSymbols(requestParameters: CodeApiPostLspSymbolsRequest, options?: RawAxiosRequestConfig) {
+        return CodeApiFp(this.configuration).postLspSymbols(requestParameters.codeQuery, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Receives a buyer\'s review of one product of their order. The order\'s number and email must match a fulfilled order of that product in the shop\'s connected store; any mismatch is the same 403, so the answer says nothing about which part was wrong. One order holds one review of each product: a second is a 409. Every review waits as pending until the shop publishes it. No credential is needed.
+     * @summary Receives a buyer\'s review of one product of their order.
+     * @param {CodeApiSubmitReviewRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CodeApi
+     */
+    public submitReview(requestParameters: CodeApiSubmitReviewRequest, options?: RawAxiosRequestConfig) {
+        return CodeApiFp(this.configuration).submitReview(requestParameters.site, requestParameters.reviewReviewSubmission, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

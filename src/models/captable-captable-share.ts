@@ -93,10 +93,16 @@ export interface CaptableCaptableShare {
      */
     'stakeholderName'?: string;
     /**
-     * Status is ACTIVE or DRAFT.
+     * Status is ACTIVE, DRAFT, SIGNED or PENDING.
      * @type {string}
      * @memberof CaptableCaptableShare
      */
     'status'?: string;
+    /**
+     * Vested is how many of the certificate\'s shares have vested today (UTC): from the vesting start date, or the issue date when none was given, monthly over vestingYears with nothing before the cliff. A certificate with no vesting term is fully vested.
+     * @type {number}
+     * @memberof CaptableCaptableShare
+     */
+    'vested'?: number;
 }
 

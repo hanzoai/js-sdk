@@ -44,5 +44,23 @@ export interface KnowledgeSearchIn {
      * @memberof KnowledgeSearchIn
      */
     'query'?: string;
+    /**
+     * RunID optionally correlates the O11y memory provenance span with a Hanzo Science run.
+     * @type {string}
+     * @memberof KnowledgeSearchIn
+     */
+    'run_id'?: string;
+    /**
+     * SessionID optionally records recalled hits into session_memory_injections and binds them into recall_receipt.
+     * @type {string}
+     * @memberof KnowledgeSearchIn
+     */
+    'session_id'?: string;
+    /**
+     * TraceID optionally correlates the O11y memory provenance span with an active trace.
+     * @type {string}
+     * @memberof KnowledgeSearchIn
+     */
+    'trace_id'?: string;
 }
 

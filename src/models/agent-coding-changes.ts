@@ -69,13 +69,13 @@ export interface AgentCodingChanges {
      */
     'moreFiles'?: boolean;
     /**
-     * Pull is the run\'s pull request, or null while it has none. The forge\'s own is read whole; one proposed somewhere else — a repository the forge only mirrors from GitHub — is the address and number the run recorded, with its state, title and reviews empty.
+     * Pull is the run\'s pull request, or null while it has none. Hanzo Factory\'s own is read whole; one proposed somewhere else — a repository Hanzo Factory only mirrors from GitHub — is the address and number the run recorded, with its state, title and reviews empty.
      * @type {AgentCodingPull}
      * @memberof AgentCodingChanges
      */
     'pull'?: AgentCodingPull;
     /**
-     * Repo is the run\'s repository on the forge, owner/name.
+     * Repo is the run\'s repository on Hanzo Factory, owner/name.
      * @type {string}
      * @memberof AgentCodingChanges
      */

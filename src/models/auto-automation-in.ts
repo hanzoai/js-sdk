@@ -27,6 +27,12 @@ import type { AutoSchedule } from './auto-schedule';
  */
 export interface AutoAutomationIn {
     /**
+     * Dir is the folder on that machine the run works in: an absolute path inside one of the folders its owner granted. Absent lets the machine choose. It needs Target; the coding run checks the grant again and refuses 403 `folder_not_granted` for a folder outside every grant.
+     * @type {string}
+     * @memberof AutoAutomationIn
+     */
+    'dir'?: string;
+    /**
      * Enabled arms its schedule. Absent is true.
      * @type {boolean}
      * @memberof AutoAutomationIn
@@ -80,6 +86,18 @@ export interface AutoAutomationIn {
      * @memberof AutoAutomationIn
      */
     'project'?: string;
+    /**
+     * ReadOnly restricts the coding run to read-only operations on the workspace.
+     * @type {boolean}
+     * @memberof AutoAutomationIn
+     */
+    'readOnly'?: boolean;
+    /**
+     * Sandbox selects the execution sandbox policy: read-only, workspace-write or danger-full-access.
+     * @type {string}
+     * @memberof AutoAutomationIn
+     */
+    'sandbox'?: string;
     /**
      * Schedule is when it runs. Absent runs it only on demand.
      * @type {AutoSchedule}

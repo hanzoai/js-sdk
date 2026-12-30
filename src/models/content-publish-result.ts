@@ -16,6 +16,9 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { ContentChannelResult } from './content-channel-result';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { ContentZooBridgeResult } from './content-zoo-bridge-result';
 
 /**
  * 
@@ -42,10 +45,16 @@ export interface ContentPublishResult {
      */
     'results'?: Array<ContentChannelResult>;
     /**
-     * Status is the ONE headline, drawn from: \"distributed\" (something is on record and went out now), \"scheduled\" (same, handed to the channel\'s own scheduler for later), \"failed\" (nothing is on record — this fan-out missed entirely and no earlier one landed), \"in_progress\" (another publisher holds the item, so this call posted NOTHING and the caller retries), and \"not_configured\" (no distribution edge is wired; a transition records it instead of failing). A partial fan-out is \"distributed\"/\"scheduled\", never \"failed\" — the per-channel truth is in Results.
+     * Status is the ONE headline, drawn from: \"distributed\" (something is on record and a provider answered it published), \"submitted\" (on record, accepted for delivery, outcome to come from the provider), \"scheduled\" (on record in social\'s scheduler for later), \"failed\" (nothing is on record — this fan-out missed entirely and no earlier one landed), \"in_progress\" (another publisher holds the item, so this call posted NOTHING and the caller retries), and \"not_configured\" (no distribution edge is wired; a transition records it instead of failing). A partial fan-out is \"distributed\"/\"scheduled\", never \"failed\" — the per-channel truth is in Results.
      * @type {string}
      * @memberof ContentPublishResult
      */
     'status'?: string;
+    /**
+     * Zoo is the /v1/zoo curated citation claims dispatch outcome when publishing an explicitly Published cms.Paper or cms.Post with non-empty zoo_models. Absent for Draft/In Review/Approved items and marketing DocTypes.
+     * @type {ContentZooBridgeResult}
+     * @memberof ContentPublishResult
+     */
+    'zoo'?: ContentZooBridgeResult;
 }
 

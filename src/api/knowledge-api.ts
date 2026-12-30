@@ -22,9 +22,29 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
+import type { KnowledgeAuditChainOut } from '../models';
+// @ts-ignore
+import type { KnowledgeAuditVerifyOut } from '../models';
+// @ts-ignore
+import type { KnowledgeBacklinksOut } from '../models';
+// @ts-ignore
 import type { KnowledgeCatalogOut } from '../models';
 // @ts-ignore
+import type { KnowledgeCommitDiff } from '../models';
+// @ts-ignore
+import type { KnowledgeCommitLogOut } from '../models';
+// @ts-ignore
+import type { KnowledgeCommitWithAuditOut } from '../models';
+// @ts-ignore
+import type { KnowledgeCompiledDetailOut } from '../models';
+// @ts-ignore
+import type { KnowledgeCompiledRecord } from '../models';
+// @ts-ignore
 import type { KnowledgeConnectionOut } from '../models';
+// @ts-ignore
+import type { KnowledgeCreateCommitIn } from '../models';
+// @ts-ignore
+import type { KnowledgeCreateCompiledIn } from '../models';
 // @ts-ignore
 import type { KnowledgeFile } from '../models';
 // @ts-ignore
@@ -42,11 +62,31 @@ import type { KnowledgeForgotten } from '../models';
 // @ts-ignore
 import type { KnowledgeGraphOut } from '../models';
 // @ts-ignore
+import type { KnowledgeImportMIFOut } from '../models';
+// @ts-ignore
 import type { KnowledgeKbAuthorizeOut } from '../models';
 // @ts-ignore
 import type { KnowledgeKbConnectorsOut } from '../models';
 // @ts-ignore
 import type { KnowledgeKbSyncOut } from '../models';
+// @ts-ignore
+import type { KnowledgeListCompiledOut } from '../models';
+// @ts-ignore
+import type { KnowledgeListInjectionsOut } from '../models';
+// @ts-ignore
+import type { KnowledgeListReceiptsOut } from '../models';
+// @ts-ignore
+import type { KnowledgeMIFBundle } from '../models';
+// @ts-ignore
+import type { KnowledgeMemoryCommit } from '../models';
+// @ts-ignore
+import type { KnowledgeMemorySearchIn } from '../models';
+// @ts-ignore
+import type { KnowledgeMemorySearchOut } from '../models';
+// @ts-ignore
+import type { KnowledgeRecallReceipt } from '../models';
+// @ts-ignore
+import type { KnowledgeRecordInjectionIn } from '../models';
 // @ts-ignore
 import type { KnowledgeReindexOut } from '../models';
 // @ts-ignore
@@ -54,13 +94,25 @@ import type { KnowledgeRetrieveIn } from '../models';
 // @ts-ignore
 import type { KnowledgeRetrieveOut } from '../models';
 // @ts-ignore
+import type { KnowledgeRevertCommitIn } from '../models';
+// @ts-ignore
 import type { KnowledgeSearchIn } from '../models';
 // @ts-ignore
 import type { KnowledgeSearchOut } from '../models';
 // @ts-ignore
 import type { KnowledgeSectionOut } from '../models';
 // @ts-ignore
+import type { KnowledgeSessionInjection } from '../models';
+// @ts-ignore
 import type { KnowledgeTocOut } from '../models';
+// @ts-ignore
+import type { KnowledgeTransitionCompiledIn } from '../models';
+// @ts-ignore
+import type { KnowledgeUpdateCompiledIn } from '../models';
+// @ts-ignore
+import type { KnowledgeVerifyRecallReceiptIn } from '../models';
+// @ts-ignore
+import type { KnowledgeVerifyRecallReceiptOut } from '../models';
 // @ts-ignore
 import type { ProblemDetails } from '../models';
 /**
@@ -544,6 +596,472 @@ export const KnowledgeApiAxiosParamCreator = function (configuration?: Configura
             };
         },
         /**
+         * Returns the full per-memory hash-chained ML-DSA-65 audit trail alongside its cryptographic verification status.
+         * @summary Returns the full per-memory hash-chained ML-DSA-65 audit trail alongside its cryptographic verification status.
+         * @param {string} id ID is the memory_id from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getKnowledgeMemoryAuditById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getKnowledgeMemoryAuditById', 'id', id)
+            const localVarPath = `/v1/knowledge/memory/audit/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the exact verified immutable snapshot of a memory at commit_hash, failing closed if the stored hash does not match its content.
+         * @summary Returns the exact verified immutable snapshot of a memory at commit_hash, failing closed if the stored hash does not match its content.
+         * @param {string} id ID is the memory_id from the URL path.
+         * @param {string} hash Hash is the immutable commit_hash to check out from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getKnowledgeMemoryCommitsByIdCheckoutByHash: async (id: string, hash: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getKnowledgeMemoryCommitsByIdCheckoutByHash', 'id', id)
+            // verify required parameter 'hash' is not null or undefined
+            assertParamExists('getKnowledgeMemoryCommitsByIdCheckoutByHash', 'hash', hash)
+            const localVarPath = `/v1/knowledge/memory/commits/{id}/checkout/{hash}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)))
+                .replace(`{${"hash"}}`, encodeURIComponent(String(hash)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Computes a deterministic line-level and metadata diff between two immutable commits of a memory.
+         * @summary Computes a deterministic line-level and metadata diff between two immutable commits of a memory.
+         * @param {string} id ID is the memory_id from the URL path.
+         * @param {string} [from] From is the base commit_hash (defaults to parent of To when omitted).
+         * @param {string} [to] To is the target commit_hash (defaults to HEAD when omitted).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getKnowledgeMemoryCommitsByIdDiff: async (id: string, from?: string, to?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getKnowledgeMemoryCommitsByIdDiff', 'id', id)
+            const localVarPath = `/v1/knowledge/memory/commits/{id}/diff`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (from !== undefined) {
+                localVarQueryParameter['from'] = from;
+            }
+
+            if (to !== undefined) {
+                localVarQueryParameter['to'] = to;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the immutable content-addressed version history (newest first) for one memory.
+         * @summary Returns the immutable content-addressed version history (newest first) for one memory.
+         * @param {string} id ID is the memory_id from the URL path.
+         * @param {number} [limit] Limit bounds the number of commits returned, newest first (default 50, max 200).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getKnowledgeMemoryCommitsByIdLog: async (id: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getKnowledgeMemoryCommitsByIdLog', 'id', id)
+            const localVarPath = `/v1/knowledge/memory/commits/{id}/log`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists compiled knowledge records for the caller\'s org.
+         * @summary Lists compiled knowledge records for the caller\'s org.
+         * @param {string} [status] Status optionally filters compiled records to draft, verified, or published.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getKnowledgeMemoryCompiled: async (status?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/knowledge/memory/compiled`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one compiled knowledge record alongside its query-time derived backlinks.
+         * @summary Returns one compiled knowledge record alongside its query-time derived backlinks.
+         * @param {string} id ID is the compiled record identifier from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getKnowledgeMemoryCompiledById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getKnowledgeMemoryCompiledById', 'id', id)
+            const localVarPath = `/v1/knowledge/memory/compiled/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Computes incoming links_to, cites, and supersedes edges dynamically at query time for any compiled record or memory ID.
+         * @summary Computes incoming links_to, cites, and supersedes edges dynamically at query time for any compiled record or memory ID.
+         * @param {string} id ID is the compiled record identifier from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getKnowledgeMemoryCompiledByIdBacklinks: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getKnowledgeMemoryCompiledByIdBacklinks', 'id', id)
+            const localVarPath = `/v1/knowledge/memory/compiled/{id}/backlinks`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Queries session_memory_injections by session_id, memory_id, commit_hash, or receipt_id for poisoned-memory blast-radius forensics.
+         * @summary Queries session_memory_injections by session_id, memory_id, commit_hash, or receipt_id for poisoned-memory blast-radius forensics.
+         * @param {string} [sessionId] SessionID filters injections to one agent session.
+         * @param {string} [memoryId] MemoryID filters injections to one memory (blast-radius forensics).
+         * @param {string} [commitHash] CommitHash filters injections to one exact commit_hash (poisoned-commit forensics).
+         * @param {string} [receiptId] ReceiptID filters injections to one Signed Recall Receipt.
+         * @param {number} [limit] Limit bounds the number of rows returned (default 100, max 500).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getKnowledgeMemoryInjections: async (sessionId?: string, memoryId?: string, commitHash?: string, receiptId?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/knowledge/memory/injections`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (sessionId !== undefined) {
+                localVarQueryParameter['session_id'] = sessionId;
+            }
+
+            if (memoryId !== undefined) {
+                localVarQueryParameter['memory_id'] = memoryId;
+            }
+
+            if (commitHash !== undefined) {
+                localVarQueryParameter['commit_hash'] = commitHash;
+            }
+
+            if (receiptId !== undefined) {
+                localVarQueryParameter['receipt_id'] = receiptId;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Exports the caller org\'s latest memory commits, compiled records, derived semantic edges, and optional recall receipts as a MIF 1.0 JSON-LD bundle for interop with NCZ MNEMOS and zoo.network memory banks.
+         * @summary Exports the caller org\'s latest memory commits, compiled records, derived semantic edges, and optional recall receipts as a MIF 1.0 JSON-LD bundle for interop with NCZ MNEMOS and zoo.network memory banks.
+         * @param {boolean} [includeReceipts] IncludeReceipts includes recent ML-DSA-65 signed recall receipts in the MIF 1.0 archive when true.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getKnowledgeMemoryMifExport: async (includeReceipts?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/knowledge/memory/mif/export`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (includeReceipts !== undefined) {
+                localVarQueryParameter['include_receipts'] = includeReceipts;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists stored Signed Recall Receipts for the caller\'s org.
+         * @summary Lists stored Signed Recall Receipts for the caller\'s org.
+         * @param {string} [sessionId] SessionID filters recall receipts to one agent session.
+         * @param {number} [limit] Limit bounds the number of receipts returned (default 50, max 200).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getKnowledgeMemoryReceipts: async (sessionId?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/knowledge/memory/receipts`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (sessionId !== undefined) {
+                localVarQueryParameter['session_id'] = sessionId;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Fetches one stored Signed Recall Receipt by ID.
+         * @summary Fetches one stored Signed Recall Receipt by ID.
+         * @param {string} id ID is the receipt_id from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getKnowledgeMemoryReceiptsById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getKnowledgeMemoryReceiptsById', 'id', id)
+            const localVarPath = `/v1/knowledge/memory/receipts/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Pulls the provider\'s documents for the caller\'s org and files them as knowledge sources, which the store\'s own hook then indexes — so a synced document is retrievable exactly like a hand-written page. The org is the validated tenant and the credential is read from KMS, so an org can only ever sync its own connection. A provider failure is reported honestly (502) and recorded on the connector rather than silently swallowed.
          * @summary Pulls the provider\'s documents for the caller\'s org and files them as knowledge sources, which the store\'s own hook then indexes — so a synced document is retrievable exactly like a hand-written page.
          * @param {string} provider Provider is the connector to act on: github, slack, google or notion.
@@ -736,6 +1254,416 @@ export const KnowledgeApiAxiosParamCreator = function (configuration?: Configura
             };
         },
         /**
+         * Cryptographically validates a memory\'s entire SHA-256 hash chain and FIPS 204 ML-DSA-65 signatures from GenesisHash to HEAD.
+         * @summary Cryptographically validates a memory\'s entire SHA-256 hash chain and FIPS 204 ML-DSA-65 signatures from GenesisHash to HEAD.
+         * @param {string} id ID is the memory_id from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKnowledgeMemoryAuditByIdVerify: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postKnowledgeMemoryAuditByIdVerify', 'id', id)
+            const localVarPath = `/v1/knowledge/memory/audit/{id}/verify`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Appends an immutable content-addressed commit to a memory\'s DAG and atomically chains a FIPS 204 ML-DSA-65 signed audit entry. When audit_required is true (the default), any signing or audit write failure rolls back the entire transaction so no unaudited mutation can ever land.
+         * @summary Appends an immutable content-addressed commit to a memory\'s DAG and atomically chains a FIPS 204 ML-DSA-65 signed audit entry.
+         * @param {KnowledgeCreateCommitIn} knowledgeCreateCommitIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKnowledgeMemoryCommits: async (knowledgeCreateCommitIn: KnowledgeCreateCommitIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'knowledgeCreateCommitIn' is not null or undefined
+            assertParamExists('postKnowledgeMemoryCommits', 'knowledgeCreateCommitIn', knowledgeCreateCommitIn)
+            const localVarPath = `/v1/knowledge/memory/commits`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(knowledgeCreateCommitIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Restores a historical commit snapshot by appending a new immutable revert commit on top of HEAD (never rewriting history) and signing the revert into the per-memory ML-DSA-65 audit chain.
+         * @summary Restores a historical commit snapshot by appending a new immutable revert commit on top of HEAD (never rewriting history) and signing the revert into the per-memory ML-DSA-65 audit chain.
+         * @param {string} id ID is the memory_id from the URL path.
+         * @param {KnowledgeRevertCommitIn} knowledgeRevertCommitIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKnowledgeMemoryCommitsByIdRevert: async (id: string, knowledgeRevertCommitIn: KnowledgeRevertCommitIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postKnowledgeMemoryCommitsByIdRevert', 'id', id)
+            // verify required parameter 'knowledgeRevertCommitIn' is not null or undefined
+            assertParamExists('postKnowledgeMemoryCommitsByIdRevert', 'knowledgeRevertCommitIn', knowledgeRevertCommitIn)
+            const localVarPath = `/v1/knowledge/memory/commits/{id}/revert`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(knowledgeRevertCommitIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Validates a compiled draft through the hard verbatim-span quote firewall (ValidateCompiledDrafts) and stores it in draft state with an optimistic content_hash lock and ML-DSA-65 audit entry.
+         * @summary Validates a compiled draft through the hard verbatim-span quote firewall (ValidateCompiledDrafts) and stores it in draft state with an optimistic content_hash lock and ML-DSA-65 audit entry.
+         * @param {KnowledgeCreateCompiledIn} knowledgeCreateCompiledIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKnowledgeMemoryCompiled: async (knowledgeCreateCompiledIn: KnowledgeCreateCompiledIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'knowledgeCreateCompiledIn' is not null or undefined
+            assertParamExists('postKnowledgeMemoryCompiled', 'knowledgeCreateCompiledIn', knowledgeCreateCompiledIn)
+            const localVarPath = `/v1/knowledge/memory/compiled`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(knowledgeCreateCompiledIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Promotes a verified compiled record to published (rejects draft records with 409 Conflict).
+         * @summary Promotes a verified compiled record to published (rejects draft records with 409 Conflict).
+         * @param {string} id ID is the compiled record identifier from the URL path.
+         * @param {KnowledgeTransitionCompiledIn} knowledgeTransitionCompiledIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKnowledgeMemoryCompiledByIdPublish: async (id: string, knowledgeTransitionCompiledIn: KnowledgeTransitionCompiledIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postKnowledgeMemoryCompiledByIdPublish', 'id', id)
+            // verify required parameter 'knowledgeTransitionCompiledIn' is not null or undefined
+            assertParamExists('postKnowledgeMemoryCompiledByIdPublish', 'knowledgeTransitionCompiledIn', knowledgeTransitionCompiledIn)
+            const localVarPath = `/v1/knowledge/memory/compiled/{id}/publish`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(knowledgeTransitionCompiledIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Promotes a compiled record from draft to verified after verifying its optimistic content_hash lock and re-running the verbatim quote firewall against current source commits.
+         * @summary Promotes a compiled record from draft to verified after verifying its optimistic content_hash lock and re-running the verbatim quote firewall against current source commits.
+         * @param {string} id ID is the compiled record identifier from the URL path.
+         * @param {KnowledgeTransitionCompiledIn} knowledgeTransitionCompiledIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKnowledgeMemoryCompiledByIdVerify: async (id: string, knowledgeTransitionCompiledIn: KnowledgeTransitionCompiledIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postKnowledgeMemoryCompiledByIdVerify', 'id', id)
+            // verify required parameter 'knowledgeTransitionCompiledIn' is not null or undefined
+            assertParamExists('postKnowledgeMemoryCompiledByIdVerify', 'knowledgeTransitionCompiledIn', knowledgeTransitionCompiledIn)
+            const localVarPath = `/v1/knowledge/memory/compiled/{id}/verify`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(knowledgeTransitionCompiledIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Logs one memory commit injected into an agent session so poisoned or stale memories can always be traced back to affected sessions.
+         * @summary Logs one memory commit injected into an agent session so poisoned or stale memories can always be traced back to affected sessions.
+         * @param {KnowledgeRecordInjectionIn} knowledgeRecordInjectionIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKnowledgeMemoryInjections: async (knowledgeRecordInjectionIn: KnowledgeRecordInjectionIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'knowledgeRecordInjectionIn' is not null or undefined
+            assertParamExists('postKnowledgeMemoryInjections', 'knowledgeRecordInjectionIn', knowledgeRecordInjectionIn)
+            const localVarPath = `/v1/knowledge/memory/injections`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(knowledgeRecordInjectionIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Validates and imports a MIF 1.0 JSON-LD bundle (verifying commit hashes, verbatim quote grounding, and recall receipt signatures) into the caller org\'s signed memory DAG.
+         * @summary Validates and imports a MIF 1.0 JSON-LD bundle (verifying commit hashes, verbatim quote grounding, and recall receipt signatures) into the caller org\'s signed memory DAG.
+         * @param {KnowledgeMIFBundle} knowledgeMIFBundle 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKnowledgeMemoryMifImport: async (knowledgeMIFBundle: KnowledgeMIFBundle, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'knowledgeMIFBundle' is not null or undefined
+            assertParamExists('postKnowledgeMemoryMifImport', 'knowledgeMIFBundle', knowledgeMIFBundle)
+            const localVarPath = `/v1/knowledge/memory/mif/import`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(knowledgeMIFBundle, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Cryptographically verifies a Pure-PQ ML-DSA-65 Signed Recall Receipt (canonical digest over query_hash, ordered hits, timestamp, tenant, and session_id plus ML-DSA-65 signature).
+         * @summary Cryptographically verifies a Pure-PQ ML-DSA-65 Signed Recall Receipt (canonical digest over query_hash, ordered hits, timestamp, tenant, and session_id plus ML-DSA-65 signature).
+         * @param {KnowledgeVerifyRecallReceiptIn} knowledgeVerifyRecallReceiptIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKnowledgeMemoryReceiptsVerify: async (knowledgeVerifyRecallReceiptIn: KnowledgeVerifyRecallReceiptIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'knowledgeVerifyRecallReceiptIn' is not null or undefined
+            assertParamExists('postKnowledgeMemoryReceiptsVerify', 'knowledgeVerifyRecallReceiptIn', knowledgeVerifyRecallReceiptIn)
+            const localVarPath = `/v1/knowledge/memory/receipts/verify`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(knowledgeVerifyRecallReceiptIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Searches the caller org\'s immutable memory commits and returns a FIPS 204 ML-DSA-65 Signed Recall Receipt. When session_id is supplied, every recalled commit is recorded in session_memory_injections, and a verified provenance span event is emitted to Hanzo O11y.
+         * @summary Searches the caller org\'s immutable memory commits and returns a FIPS 204 ML-DSA-65 Signed Recall Receipt.
+         * @param {KnowledgeMemorySearchIn} knowledgeMemorySearchIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKnowledgeMemorySearch: async (knowledgeMemorySearchIn: KnowledgeMemorySearchIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'knowledgeMemorySearchIn' is not null or undefined
+            assertParamExists('postKnowledgeMemorySearch', 'knowledgeMemorySearchIn', knowledgeMemorySearchIn)
+            const localVarPath = `/v1/knowledge/memory/search`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(knowledgeMemorySearchIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Rebuilds the caller org\'s retrieval from its documents: every passage is removed, and every page, memory and source is cut into passages and embedded again with the configured model; the lexical index is reconciled to the same documents. It is what an operator runs after the embedding model changes — passages of another model are never compared with the query, so until then they are unread — and what puts an org\'s retrieval right after an outage of the ai plane. It requires ORG ADMIN and runs inline: an org\'s knowledge is a few thousand documents, and the answer is the count.  The request has no body. Response: {\"vectors\": 412, \"lexical\": 412, \"removed\": 3, \"failed\": 0}
          * @summary Rebuilds the caller org\'s retrieval from its documents: every passage is removed, and every page, memory and source is cut into passages and embedded again with the configured model; the lexical index is reconciled to the same documents.
          * @param {*} [options] Override http request option.
@@ -803,6 +1731,50 @@ export const KnowledgeApiAxiosParamCreator = function (configuration?: Configura
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(knowledgeSearchIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Applies a manual edit guarded by an optimistic content_hash lock (409 on stale hash), re-runs the verbatim-span quote gate, and demotes verified or published records back to draft.
+         * @summary Applies a manual edit guarded by an optimistic content_hash lock (409 on stale hash), re-runs the verbatim-span quote gate, and demotes verified or published records back to draft.
+         * @param {string} id ID is the compiled record identifier from the URL path.
+         * @param {KnowledgeUpdateCompiledIn} knowledgeUpdateCompiledIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putKnowledgeMemoryCompiledById: async (id: string, knowledgeUpdateCompiledIn: KnowledgeUpdateCompiledIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('putKnowledgeMemoryCompiledById', 'id', id)
+            // verify required parameter 'knowledgeUpdateCompiledIn' is not null or undefined
+            assertParamExists('putKnowledgeMemoryCompiledById', 'knowledgeUpdateCompiledIn', knowledgeUpdateCompiledIn)
+            const localVarPath = `/v1/knowledge/memory/compiled/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(knowledgeUpdateCompiledIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -979,6 +1951,158 @@ export const KnowledgeApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns the full per-memory hash-chained ML-DSA-65 audit trail alongside its cryptographic verification status.
+         * @summary Returns the full per-memory hash-chained ML-DSA-65 audit trail alongside its cryptographic verification status.
+         * @param {string} id ID is the memory_id from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getKnowledgeMemoryAuditById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeAuditChainOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getKnowledgeMemoryAuditById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.getKnowledgeMemoryAuditById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the exact verified immutable snapshot of a memory at commit_hash, failing closed if the stored hash does not match its content.
+         * @summary Returns the exact verified immutable snapshot of a memory at commit_hash, failing closed if the stored hash does not match its content.
+         * @param {string} id ID is the memory_id from the URL path.
+         * @param {string} hash Hash is the immutable commit_hash to check out from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getKnowledgeMemoryCommitsByIdCheckoutByHash(id: string, hash: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeMemoryCommit>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getKnowledgeMemoryCommitsByIdCheckoutByHash(id, hash, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.getKnowledgeMemoryCommitsByIdCheckoutByHash']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Computes a deterministic line-level and metadata diff between two immutable commits of a memory.
+         * @summary Computes a deterministic line-level and metadata diff between two immutable commits of a memory.
+         * @param {string} id ID is the memory_id from the URL path.
+         * @param {string} [from] From is the base commit_hash (defaults to parent of To when omitted).
+         * @param {string} [to] To is the target commit_hash (defaults to HEAD when omitted).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getKnowledgeMemoryCommitsByIdDiff(id: string, from?: string, to?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeCommitDiff>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getKnowledgeMemoryCommitsByIdDiff(id, from, to, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.getKnowledgeMemoryCommitsByIdDiff']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the immutable content-addressed version history (newest first) for one memory.
+         * @summary Returns the immutable content-addressed version history (newest first) for one memory.
+         * @param {string} id ID is the memory_id from the URL path.
+         * @param {number} [limit] Limit bounds the number of commits returned, newest first (default 50, max 200).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getKnowledgeMemoryCommitsByIdLog(id: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeCommitLogOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getKnowledgeMemoryCommitsByIdLog(id, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.getKnowledgeMemoryCommitsByIdLog']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists compiled knowledge records for the caller\'s org.
+         * @summary Lists compiled knowledge records for the caller\'s org.
+         * @param {string} [status] Status optionally filters compiled records to draft, verified, or published.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getKnowledgeMemoryCompiled(status?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeListCompiledOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getKnowledgeMemoryCompiled(status, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.getKnowledgeMemoryCompiled']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one compiled knowledge record alongside its query-time derived backlinks.
+         * @summary Returns one compiled knowledge record alongside its query-time derived backlinks.
+         * @param {string} id ID is the compiled record identifier from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getKnowledgeMemoryCompiledById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeCompiledDetailOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getKnowledgeMemoryCompiledById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.getKnowledgeMemoryCompiledById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Computes incoming links_to, cites, and supersedes edges dynamically at query time for any compiled record or memory ID.
+         * @summary Computes incoming links_to, cites, and supersedes edges dynamically at query time for any compiled record or memory ID.
+         * @param {string} id ID is the compiled record identifier from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getKnowledgeMemoryCompiledByIdBacklinks(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeBacklinksOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getKnowledgeMemoryCompiledByIdBacklinks(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.getKnowledgeMemoryCompiledByIdBacklinks']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Queries session_memory_injections by session_id, memory_id, commit_hash, or receipt_id for poisoned-memory blast-radius forensics.
+         * @summary Queries session_memory_injections by session_id, memory_id, commit_hash, or receipt_id for poisoned-memory blast-radius forensics.
+         * @param {string} [sessionId] SessionID filters injections to one agent session.
+         * @param {string} [memoryId] MemoryID filters injections to one memory (blast-radius forensics).
+         * @param {string} [commitHash] CommitHash filters injections to one exact commit_hash (poisoned-commit forensics).
+         * @param {string} [receiptId] ReceiptID filters injections to one Signed Recall Receipt.
+         * @param {number} [limit] Limit bounds the number of rows returned (default 100, max 500).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getKnowledgeMemoryInjections(sessionId?: string, memoryId?: string, commitHash?: string, receiptId?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeListInjectionsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getKnowledgeMemoryInjections(sessionId, memoryId, commitHash, receiptId, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.getKnowledgeMemoryInjections']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Exports the caller org\'s latest memory commits, compiled records, derived semantic edges, and optional recall receipts as a MIF 1.0 JSON-LD bundle for interop with NCZ MNEMOS and zoo.network memory banks.
+         * @summary Exports the caller org\'s latest memory commits, compiled records, derived semantic edges, and optional recall receipts as a MIF 1.0 JSON-LD bundle for interop with NCZ MNEMOS and zoo.network memory banks.
+         * @param {boolean} [includeReceipts] IncludeReceipts includes recent ML-DSA-65 signed recall receipts in the MIF 1.0 archive when true.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getKnowledgeMemoryMifExport(includeReceipts?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeMIFBundle>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getKnowledgeMemoryMifExport(includeReceipts, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.getKnowledgeMemoryMifExport']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists stored Signed Recall Receipts for the caller\'s org.
+         * @summary Lists stored Signed Recall Receipts for the caller\'s org.
+         * @param {string} [sessionId] SessionID filters recall receipts to one agent session.
+         * @param {number} [limit] Limit bounds the number of receipts returned (default 50, max 200).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getKnowledgeMemoryReceipts(sessionId?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeListReceiptsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getKnowledgeMemoryReceipts(sessionId, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.getKnowledgeMemoryReceipts']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Fetches one stored Signed Recall Receipt by ID.
+         * @summary Fetches one stored Signed Recall Receipt by ID.
+         * @param {string} id ID is the receipt_id from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getKnowledgeMemoryReceiptsById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeRecallReceipt>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getKnowledgeMemoryReceiptsById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.getKnowledgeMemoryReceiptsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Pulls the provider\'s documents for the caller\'s org and files them as knowledge sources, which the store\'s own hook then indexes — so a synced document is retrievable exactly like a hand-written page. The org is the validated tenant and the credential is read from KMS, so an org can only ever sync its own connection. A provider failure is reported honestly (502) and recorded on the connector rather than silently swallowed.
          * @summary Pulls the provider\'s documents for the caller\'s org and files them as knowledge sources, which the store\'s own hook then indexes — so a synced document is retrievable exactly like a hand-written page.
          * @param {string} provider Provider is the connector to act on: github, slack, google or notion.
@@ -1043,6 +2167,139 @@ export const KnowledgeApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Cryptographically validates a memory\'s entire SHA-256 hash chain and FIPS 204 ML-DSA-65 signatures from GenesisHash to HEAD.
+         * @summary Cryptographically validates a memory\'s entire SHA-256 hash chain and FIPS 204 ML-DSA-65 signatures from GenesisHash to HEAD.
+         * @param {string} id ID is the memory_id from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postKnowledgeMemoryAuditByIdVerify(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeAuditVerifyOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postKnowledgeMemoryAuditByIdVerify(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.postKnowledgeMemoryAuditByIdVerify']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Appends an immutable content-addressed commit to a memory\'s DAG and atomically chains a FIPS 204 ML-DSA-65 signed audit entry. When audit_required is true (the default), any signing or audit write failure rolls back the entire transaction so no unaudited mutation can ever land.
+         * @summary Appends an immutable content-addressed commit to a memory\'s DAG and atomically chains a FIPS 204 ML-DSA-65 signed audit entry.
+         * @param {KnowledgeCreateCommitIn} knowledgeCreateCommitIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postKnowledgeMemoryCommits(knowledgeCreateCommitIn: KnowledgeCreateCommitIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeCommitWithAuditOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postKnowledgeMemoryCommits(knowledgeCreateCommitIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.postKnowledgeMemoryCommits']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Restores a historical commit snapshot by appending a new immutable revert commit on top of HEAD (never rewriting history) and signing the revert into the per-memory ML-DSA-65 audit chain.
+         * @summary Restores a historical commit snapshot by appending a new immutable revert commit on top of HEAD (never rewriting history) and signing the revert into the per-memory ML-DSA-65 audit chain.
+         * @param {string} id ID is the memory_id from the URL path.
+         * @param {KnowledgeRevertCommitIn} knowledgeRevertCommitIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postKnowledgeMemoryCommitsByIdRevert(id: string, knowledgeRevertCommitIn: KnowledgeRevertCommitIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeCommitWithAuditOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postKnowledgeMemoryCommitsByIdRevert(id, knowledgeRevertCommitIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.postKnowledgeMemoryCommitsByIdRevert']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Validates a compiled draft through the hard verbatim-span quote firewall (ValidateCompiledDrafts) and stores it in draft state with an optimistic content_hash lock and ML-DSA-65 audit entry.
+         * @summary Validates a compiled draft through the hard verbatim-span quote firewall (ValidateCompiledDrafts) and stores it in draft state with an optimistic content_hash lock and ML-DSA-65 audit entry.
+         * @param {KnowledgeCreateCompiledIn} knowledgeCreateCompiledIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postKnowledgeMemoryCompiled(knowledgeCreateCompiledIn: KnowledgeCreateCompiledIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeCompiledRecord>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postKnowledgeMemoryCompiled(knowledgeCreateCompiledIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.postKnowledgeMemoryCompiled']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Promotes a verified compiled record to published (rejects draft records with 409 Conflict).
+         * @summary Promotes a verified compiled record to published (rejects draft records with 409 Conflict).
+         * @param {string} id ID is the compiled record identifier from the URL path.
+         * @param {KnowledgeTransitionCompiledIn} knowledgeTransitionCompiledIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postKnowledgeMemoryCompiledByIdPublish(id: string, knowledgeTransitionCompiledIn: KnowledgeTransitionCompiledIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeCompiledRecord>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postKnowledgeMemoryCompiledByIdPublish(id, knowledgeTransitionCompiledIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.postKnowledgeMemoryCompiledByIdPublish']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Promotes a compiled record from draft to verified after verifying its optimistic content_hash lock and re-running the verbatim quote firewall against current source commits.
+         * @summary Promotes a compiled record from draft to verified after verifying its optimistic content_hash lock and re-running the verbatim quote firewall against current source commits.
+         * @param {string} id ID is the compiled record identifier from the URL path.
+         * @param {KnowledgeTransitionCompiledIn} knowledgeTransitionCompiledIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postKnowledgeMemoryCompiledByIdVerify(id: string, knowledgeTransitionCompiledIn: KnowledgeTransitionCompiledIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeCompiledRecord>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postKnowledgeMemoryCompiledByIdVerify(id, knowledgeTransitionCompiledIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.postKnowledgeMemoryCompiledByIdVerify']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Logs one memory commit injected into an agent session so poisoned or stale memories can always be traced back to affected sessions.
+         * @summary Logs one memory commit injected into an agent session so poisoned or stale memories can always be traced back to affected sessions.
+         * @param {KnowledgeRecordInjectionIn} knowledgeRecordInjectionIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postKnowledgeMemoryInjections(knowledgeRecordInjectionIn: KnowledgeRecordInjectionIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeSessionInjection>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postKnowledgeMemoryInjections(knowledgeRecordInjectionIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.postKnowledgeMemoryInjections']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Validates and imports a MIF 1.0 JSON-LD bundle (verifying commit hashes, verbatim quote grounding, and recall receipt signatures) into the caller org\'s signed memory DAG.
+         * @summary Validates and imports a MIF 1.0 JSON-LD bundle (verifying commit hashes, verbatim quote grounding, and recall receipt signatures) into the caller org\'s signed memory DAG.
+         * @param {KnowledgeMIFBundle} knowledgeMIFBundle 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postKnowledgeMemoryMifImport(knowledgeMIFBundle: KnowledgeMIFBundle, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeImportMIFOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postKnowledgeMemoryMifImport(knowledgeMIFBundle, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.postKnowledgeMemoryMifImport']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Cryptographically verifies a Pure-PQ ML-DSA-65 Signed Recall Receipt (canonical digest over query_hash, ordered hits, timestamp, tenant, and session_id plus ML-DSA-65 signature).
+         * @summary Cryptographically verifies a Pure-PQ ML-DSA-65 Signed Recall Receipt (canonical digest over query_hash, ordered hits, timestamp, tenant, and session_id plus ML-DSA-65 signature).
+         * @param {KnowledgeVerifyRecallReceiptIn} knowledgeVerifyRecallReceiptIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postKnowledgeMemoryReceiptsVerify(knowledgeVerifyRecallReceiptIn: KnowledgeVerifyRecallReceiptIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeVerifyRecallReceiptOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postKnowledgeMemoryReceiptsVerify(knowledgeVerifyRecallReceiptIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.postKnowledgeMemoryReceiptsVerify']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Searches the caller org\'s immutable memory commits and returns a FIPS 204 ML-DSA-65 Signed Recall Receipt. When session_id is supplied, every recalled commit is recorded in session_memory_injections, and a verified provenance span event is emitted to Hanzo O11y.
+         * @summary Searches the caller org\'s immutable memory commits and returns a FIPS 204 ML-DSA-65 Signed Recall Receipt.
+         * @param {KnowledgeMemorySearchIn} knowledgeMemorySearchIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postKnowledgeMemorySearch(knowledgeMemorySearchIn: KnowledgeMemorySearchIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeMemorySearchOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postKnowledgeMemorySearch(knowledgeMemorySearchIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.postKnowledgeMemorySearch']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Rebuilds the caller org\'s retrieval from its documents: every passage is removed, and every page, memory and source is cut into passages and embedded again with the configured model; the lexical index is reconciled to the same documents. It is what an operator runs after the embedding model changes — passages of another model are never compared with the query, so until then they are unread — and what puts an org\'s retrieval right after an outage of the ai plane. It requires ORG ADMIN and runs inline: an org\'s knowledge is a few thousand documents, and the answer is the count.  The request has no body. Response: {\"vectors\": 412, \"lexical\": 412, \"removed\": 3, \"failed\": 0}
          * @summary Rebuilds the caller org\'s retrieval from its documents: every passage is removed, and every page, memory and source is cut into passages and embedded again with the configured model; the lexical index is reconciled to the same documents.
          * @param {*} [options] Override http request option.
@@ -1065,6 +2322,20 @@ export const KnowledgeApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postKnowledgeSearch(knowledgeSearchIn, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.postKnowledgeSearch']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Applies a manual edit guarded by an optimistic content_hash lock (409 on stale hash), re-runs the verbatim-span quote gate, and demotes verified or published records back to draft.
+         * @summary Applies a manual edit guarded by an optimistic content_hash lock (409 on stale hash), re-runs the verbatim-span quote gate, and demotes verified or published records back to draft.
+         * @param {string} id ID is the compiled record identifier from the URL path.
+         * @param {KnowledgeUpdateCompiledIn} knowledgeUpdateCompiledIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async putKnowledgeMemoryCompiledById(id: string, knowledgeUpdateCompiledIn: KnowledgeUpdateCompiledIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeCompiledRecord>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.putKnowledgeMemoryCompiledById(id, knowledgeUpdateCompiledIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.putKnowledgeMemoryCompiledById']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -1196,6 +2467,116 @@ export const KnowledgeApiFactory = function (configuration?: Configuration, base
             return localVarFp.getKnowledgeGraph(requestParameters.project, options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns the full per-memory hash-chained ML-DSA-65 audit trail alongside its cryptographic verification status.
+         * @summary Returns the full per-memory hash-chained ML-DSA-65 audit trail alongside its cryptographic verification status.
+         * @param {KnowledgeApiGetKnowledgeMemoryAuditByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getKnowledgeMemoryAuditById(requestParameters: KnowledgeApiGetKnowledgeMemoryAuditByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeAuditChainOut> {
+            return localVarFp.getKnowledgeMemoryAuditById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the exact verified immutable snapshot of a memory at commit_hash, failing closed if the stored hash does not match its content.
+         * @summary Returns the exact verified immutable snapshot of a memory at commit_hash, failing closed if the stored hash does not match its content.
+         * @param {KnowledgeApiGetKnowledgeMemoryCommitsByIdCheckoutByHashRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getKnowledgeMemoryCommitsByIdCheckoutByHash(requestParameters: KnowledgeApiGetKnowledgeMemoryCommitsByIdCheckoutByHashRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeMemoryCommit> {
+            return localVarFp.getKnowledgeMemoryCommitsByIdCheckoutByHash(requestParameters.id, requestParameters.hash, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Computes a deterministic line-level and metadata diff between two immutable commits of a memory.
+         * @summary Computes a deterministic line-level and metadata diff between two immutable commits of a memory.
+         * @param {KnowledgeApiGetKnowledgeMemoryCommitsByIdDiffRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getKnowledgeMemoryCommitsByIdDiff(requestParameters: KnowledgeApiGetKnowledgeMemoryCommitsByIdDiffRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeCommitDiff> {
+            return localVarFp.getKnowledgeMemoryCommitsByIdDiff(requestParameters.id, requestParameters.from, requestParameters.to, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the immutable content-addressed version history (newest first) for one memory.
+         * @summary Returns the immutable content-addressed version history (newest first) for one memory.
+         * @param {KnowledgeApiGetKnowledgeMemoryCommitsByIdLogRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getKnowledgeMemoryCommitsByIdLog(requestParameters: KnowledgeApiGetKnowledgeMemoryCommitsByIdLogRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeCommitLogOut> {
+            return localVarFp.getKnowledgeMemoryCommitsByIdLog(requestParameters.id, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists compiled knowledge records for the caller\'s org.
+         * @summary Lists compiled knowledge records for the caller\'s org.
+         * @param {KnowledgeApiGetKnowledgeMemoryCompiledRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getKnowledgeMemoryCompiled(requestParameters: KnowledgeApiGetKnowledgeMemoryCompiledRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeListCompiledOut> {
+            return localVarFp.getKnowledgeMemoryCompiled(requestParameters.status, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one compiled knowledge record alongside its query-time derived backlinks.
+         * @summary Returns one compiled knowledge record alongside its query-time derived backlinks.
+         * @param {KnowledgeApiGetKnowledgeMemoryCompiledByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getKnowledgeMemoryCompiledById(requestParameters: KnowledgeApiGetKnowledgeMemoryCompiledByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeCompiledDetailOut> {
+            return localVarFp.getKnowledgeMemoryCompiledById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Computes incoming links_to, cites, and supersedes edges dynamically at query time for any compiled record or memory ID.
+         * @summary Computes incoming links_to, cites, and supersedes edges dynamically at query time for any compiled record or memory ID.
+         * @param {KnowledgeApiGetKnowledgeMemoryCompiledByIdBacklinksRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getKnowledgeMemoryCompiledByIdBacklinks(requestParameters: KnowledgeApiGetKnowledgeMemoryCompiledByIdBacklinksRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeBacklinksOut> {
+            return localVarFp.getKnowledgeMemoryCompiledByIdBacklinks(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Queries session_memory_injections by session_id, memory_id, commit_hash, or receipt_id for poisoned-memory blast-radius forensics.
+         * @summary Queries session_memory_injections by session_id, memory_id, commit_hash, or receipt_id for poisoned-memory blast-radius forensics.
+         * @param {KnowledgeApiGetKnowledgeMemoryInjectionsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getKnowledgeMemoryInjections(requestParameters: KnowledgeApiGetKnowledgeMemoryInjectionsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeListInjectionsOut> {
+            return localVarFp.getKnowledgeMemoryInjections(requestParameters.sessionId, requestParameters.memoryId, requestParameters.commitHash, requestParameters.receiptId, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Exports the caller org\'s latest memory commits, compiled records, derived semantic edges, and optional recall receipts as a MIF 1.0 JSON-LD bundle for interop with NCZ MNEMOS and zoo.network memory banks.
+         * @summary Exports the caller org\'s latest memory commits, compiled records, derived semantic edges, and optional recall receipts as a MIF 1.0 JSON-LD bundle for interop with NCZ MNEMOS and zoo.network memory banks.
+         * @param {KnowledgeApiGetKnowledgeMemoryMifExportRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getKnowledgeMemoryMifExport(requestParameters: KnowledgeApiGetKnowledgeMemoryMifExportRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeMIFBundle> {
+            return localVarFp.getKnowledgeMemoryMifExport(requestParameters.includeReceipts, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists stored Signed Recall Receipts for the caller\'s org.
+         * @summary Lists stored Signed Recall Receipts for the caller\'s org.
+         * @param {KnowledgeApiGetKnowledgeMemoryReceiptsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getKnowledgeMemoryReceipts(requestParameters: KnowledgeApiGetKnowledgeMemoryReceiptsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeListReceiptsOut> {
+            return localVarFp.getKnowledgeMemoryReceipts(requestParameters.sessionId, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Fetches one stored Signed Recall Receipt by ID.
+         * @summary Fetches one stored Signed Recall Receipt by ID.
+         * @param {KnowledgeApiGetKnowledgeMemoryReceiptsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getKnowledgeMemoryReceiptsById(requestParameters: KnowledgeApiGetKnowledgeMemoryReceiptsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeRecallReceipt> {
+            return localVarFp.getKnowledgeMemoryReceiptsById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Pulls the provider\'s documents for the caller\'s org and files them as knowledge sources, which the store\'s own hook then indexes — so a synced document is retrievable exactly like a hand-written page. The org is the validated tenant and the credential is read from KMS, so an org can only ever sync its own connection. A provider failure is reported honestly (502) and recorded on the connector rather than silently swallowed.
          * @summary Pulls the provider\'s documents for the caller\'s org and files them as knowledge sources, which the store\'s own hook then indexes — so a synced document is retrievable exactly like a hand-written page.
          * @param {KnowledgeApiPostKnowledgeConnectorsByProviderSyncRequest} requestParameters Request parameters.
@@ -1245,6 +2626,106 @@ export const KnowledgeApiFactory = function (configuration?: Configuration, base
             return localVarFp.postKnowledgeImport(options).then((request) => request(axios, basePath));
         },
         /**
+         * Cryptographically validates a memory\'s entire SHA-256 hash chain and FIPS 204 ML-DSA-65 signatures from GenesisHash to HEAD.
+         * @summary Cryptographically validates a memory\'s entire SHA-256 hash chain and FIPS 204 ML-DSA-65 signatures from GenesisHash to HEAD.
+         * @param {KnowledgeApiPostKnowledgeMemoryAuditByIdVerifyRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKnowledgeMemoryAuditByIdVerify(requestParameters: KnowledgeApiPostKnowledgeMemoryAuditByIdVerifyRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeAuditVerifyOut> {
+            return localVarFp.postKnowledgeMemoryAuditByIdVerify(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Appends an immutable content-addressed commit to a memory\'s DAG and atomically chains a FIPS 204 ML-DSA-65 signed audit entry. When audit_required is true (the default), any signing or audit write failure rolls back the entire transaction so no unaudited mutation can ever land.
+         * @summary Appends an immutable content-addressed commit to a memory\'s DAG and atomically chains a FIPS 204 ML-DSA-65 signed audit entry.
+         * @param {KnowledgeApiPostKnowledgeMemoryCommitsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKnowledgeMemoryCommits(requestParameters: KnowledgeApiPostKnowledgeMemoryCommitsRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeCommitWithAuditOut> {
+            return localVarFp.postKnowledgeMemoryCommits(requestParameters.knowledgeCreateCommitIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Restores a historical commit snapshot by appending a new immutable revert commit on top of HEAD (never rewriting history) and signing the revert into the per-memory ML-DSA-65 audit chain.
+         * @summary Restores a historical commit snapshot by appending a new immutable revert commit on top of HEAD (never rewriting history) and signing the revert into the per-memory ML-DSA-65 audit chain.
+         * @param {KnowledgeApiPostKnowledgeMemoryCommitsByIdRevertRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKnowledgeMemoryCommitsByIdRevert(requestParameters: KnowledgeApiPostKnowledgeMemoryCommitsByIdRevertRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeCommitWithAuditOut> {
+            return localVarFp.postKnowledgeMemoryCommitsByIdRevert(requestParameters.id, requestParameters.knowledgeRevertCommitIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Validates a compiled draft through the hard verbatim-span quote firewall (ValidateCompiledDrafts) and stores it in draft state with an optimistic content_hash lock and ML-DSA-65 audit entry.
+         * @summary Validates a compiled draft through the hard verbatim-span quote firewall (ValidateCompiledDrafts) and stores it in draft state with an optimistic content_hash lock and ML-DSA-65 audit entry.
+         * @param {KnowledgeApiPostKnowledgeMemoryCompiledRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKnowledgeMemoryCompiled(requestParameters: KnowledgeApiPostKnowledgeMemoryCompiledRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeCompiledRecord> {
+            return localVarFp.postKnowledgeMemoryCompiled(requestParameters.knowledgeCreateCompiledIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Promotes a verified compiled record to published (rejects draft records with 409 Conflict).
+         * @summary Promotes a verified compiled record to published (rejects draft records with 409 Conflict).
+         * @param {KnowledgeApiPostKnowledgeMemoryCompiledByIdPublishRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKnowledgeMemoryCompiledByIdPublish(requestParameters: KnowledgeApiPostKnowledgeMemoryCompiledByIdPublishRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeCompiledRecord> {
+            return localVarFp.postKnowledgeMemoryCompiledByIdPublish(requestParameters.id, requestParameters.knowledgeTransitionCompiledIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Promotes a compiled record from draft to verified after verifying its optimistic content_hash lock and re-running the verbatim quote firewall against current source commits.
+         * @summary Promotes a compiled record from draft to verified after verifying its optimistic content_hash lock and re-running the verbatim quote firewall against current source commits.
+         * @param {KnowledgeApiPostKnowledgeMemoryCompiledByIdVerifyRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKnowledgeMemoryCompiledByIdVerify(requestParameters: KnowledgeApiPostKnowledgeMemoryCompiledByIdVerifyRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeCompiledRecord> {
+            return localVarFp.postKnowledgeMemoryCompiledByIdVerify(requestParameters.id, requestParameters.knowledgeTransitionCompiledIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Logs one memory commit injected into an agent session so poisoned or stale memories can always be traced back to affected sessions.
+         * @summary Logs one memory commit injected into an agent session so poisoned or stale memories can always be traced back to affected sessions.
+         * @param {KnowledgeApiPostKnowledgeMemoryInjectionsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKnowledgeMemoryInjections(requestParameters: KnowledgeApiPostKnowledgeMemoryInjectionsRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeSessionInjection> {
+            return localVarFp.postKnowledgeMemoryInjections(requestParameters.knowledgeRecordInjectionIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Validates and imports a MIF 1.0 JSON-LD bundle (verifying commit hashes, verbatim quote grounding, and recall receipt signatures) into the caller org\'s signed memory DAG.
+         * @summary Validates and imports a MIF 1.0 JSON-LD bundle (verifying commit hashes, verbatim quote grounding, and recall receipt signatures) into the caller org\'s signed memory DAG.
+         * @param {KnowledgeApiPostKnowledgeMemoryMifImportRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKnowledgeMemoryMifImport(requestParameters: KnowledgeApiPostKnowledgeMemoryMifImportRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeImportMIFOut> {
+            return localVarFp.postKnowledgeMemoryMifImport(requestParameters.knowledgeMIFBundle, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Cryptographically verifies a Pure-PQ ML-DSA-65 Signed Recall Receipt (canonical digest over query_hash, ordered hits, timestamp, tenant, and session_id plus ML-DSA-65 signature).
+         * @summary Cryptographically verifies a Pure-PQ ML-DSA-65 Signed Recall Receipt (canonical digest over query_hash, ordered hits, timestamp, tenant, and session_id plus ML-DSA-65 signature).
+         * @param {KnowledgeApiPostKnowledgeMemoryReceiptsVerifyRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKnowledgeMemoryReceiptsVerify(requestParameters: KnowledgeApiPostKnowledgeMemoryReceiptsVerifyRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeVerifyRecallReceiptOut> {
+            return localVarFp.postKnowledgeMemoryReceiptsVerify(requestParameters.knowledgeVerifyRecallReceiptIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Searches the caller org\'s immutable memory commits and returns a FIPS 204 ML-DSA-65 Signed Recall Receipt. When session_id is supplied, every recalled commit is recorded in session_memory_injections, and a verified provenance span event is emitted to Hanzo O11y.
+         * @summary Searches the caller org\'s immutable memory commits and returns a FIPS 204 ML-DSA-65 Signed Recall Receipt.
+         * @param {KnowledgeApiPostKnowledgeMemorySearchRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postKnowledgeMemorySearch(requestParameters: KnowledgeApiPostKnowledgeMemorySearchRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeMemorySearchOut> {
+            return localVarFp.postKnowledgeMemorySearch(requestParameters.knowledgeMemorySearchIn, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Rebuilds the caller org\'s retrieval from its documents: every passage is removed, and every page, memory and source is cut into passages and embedded again with the configured model; the lexical index is reconciled to the same documents. It is what an operator runs after the embedding model changes — passages of another model are never compared with the query, so until then they are unread — and what puts an org\'s retrieval right after an outage of the ai plane. It requires ORG ADMIN and runs inline: an org\'s knowledge is a few thousand documents, and the answer is the count.  The request has no body. Response: {\"vectors\": 412, \"lexical\": 412, \"removed\": 3, \"failed\": 0}
          * @summary Rebuilds the caller org\'s retrieval from its documents: every passage is removed, and every page, memory and source is cut into passages and embedded again with the configured model; the lexical index is reconciled to the same documents.
          * @param {*} [options] Override http request option.
@@ -1262,6 +2743,16 @@ export const KnowledgeApiFactory = function (configuration?: Configuration, base
          */
         postKnowledgeSearch(requestParameters: KnowledgeApiPostKnowledgeSearchRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeSearchOut> {
             return localVarFp.postKnowledgeSearch(requestParameters.knowledgeSearchIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Applies a manual edit guarded by an optimistic content_hash lock (409 on stale hash), re-runs the verbatim-span quote gate, and demotes verified or published records back to draft.
+         * @summary Applies a manual edit guarded by an optimistic content_hash lock (409 on stale hash), re-runs the verbatim-span quote gate, and demotes verified or published records back to draft.
+         * @param {KnowledgeApiPutKnowledgeMemoryCompiledByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putKnowledgeMemoryCompiledById(requestParameters: KnowledgeApiPutKnowledgeMemoryCompiledByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeCompiledRecord> {
+            return localVarFp.putKnowledgeMemoryCompiledById(requestParameters.id, requestParameters.knowledgeUpdateCompiledIn, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -1442,6 +2933,223 @@ export interface KnowledgeApiGetKnowledgeGraphRequest {
 }
 
 /**
+ * Request parameters for getKnowledgeMemoryAuditById operation in KnowledgeApi.
+ * @export
+ * @interface KnowledgeApiGetKnowledgeMemoryAuditByIdRequest
+ */
+export interface KnowledgeApiGetKnowledgeMemoryAuditByIdRequest {
+    /**
+     * ID is the memory_id from the URL path.
+     * @type {string}
+     * @memberof KnowledgeApiGetKnowledgeMemoryAuditById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getKnowledgeMemoryCommitsByIdCheckoutByHash operation in KnowledgeApi.
+ * @export
+ * @interface KnowledgeApiGetKnowledgeMemoryCommitsByIdCheckoutByHashRequest
+ */
+export interface KnowledgeApiGetKnowledgeMemoryCommitsByIdCheckoutByHashRequest {
+    /**
+     * ID is the memory_id from the URL path.
+     * @type {string}
+     * @memberof KnowledgeApiGetKnowledgeMemoryCommitsByIdCheckoutByHash
+     */
+    readonly id: string
+
+    /**
+     * Hash is the immutable commit_hash to check out from the URL path.
+     * @type {string}
+     * @memberof KnowledgeApiGetKnowledgeMemoryCommitsByIdCheckoutByHash
+     */
+    readonly hash: string
+}
+
+/**
+ * Request parameters for getKnowledgeMemoryCommitsByIdDiff operation in KnowledgeApi.
+ * @export
+ * @interface KnowledgeApiGetKnowledgeMemoryCommitsByIdDiffRequest
+ */
+export interface KnowledgeApiGetKnowledgeMemoryCommitsByIdDiffRequest {
+    /**
+     * ID is the memory_id from the URL path.
+     * @type {string}
+     * @memberof KnowledgeApiGetKnowledgeMemoryCommitsByIdDiff
+     */
+    readonly id: string
+
+    /**
+     * From is the base commit_hash (defaults to parent of To when omitted).
+     * @type {string}
+     * @memberof KnowledgeApiGetKnowledgeMemoryCommitsByIdDiff
+     */
+    readonly from?: string
+
+    /**
+     * To is the target commit_hash (defaults to HEAD when omitted).
+     * @type {string}
+     * @memberof KnowledgeApiGetKnowledgeMemoryCommitsByIdDiff
+     */
+    readonly to?: string
+}
+
+/**
+ * Request parameters for getKnowledgeMemoryCommitsByIdLog operation in KnowledgeApi.
+ * @export
+ * @interface KnowledgeApiGetKnowledgeMemoryCommitsByIdLogRequest
+ */
+export interface KnowledgeApiGetKnowledgeMemoryCommitsByIdLogRequest {
+    /**
+     * ID is the memory_id from the URL path.
+     * @type {string}
+     * @memberof KnowledgeApiGetKnowledgeMemoryCommitsByIdLog
+     */
+    readonly id: string
+
+    /**
+     * Limit bounds the number of commits returned, newest first (default 50, max 200).
+     * @type {number}
+     * @memberof KnowledgeApiGetKnowledgeMemoryCommitsByIdLog
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getKnowledgeMemoryCompiled operation in KnowledgeApi.
+ * @export
+ * @interface KnowledgeApiGetKnowledgeMemoryCompiledRequest
+ */
+export interface KnowledgeApiGetKnowledgeMemoryCompiledRequest {
+    /**
+     * Status optionally filters compiled records to draft, verified, or published.
+     * @type {string}
+     * @memberof KnowledgeApiGetKnowledgeMemoryCompiled
+     */
+    readonly status?: string
+}
+
+/**
+ * Request parameters for getKnowledgeMemoryCompiledById operation in KnowledgeApi.
+ * @export
+ * @interface KnowledgeApiGetKnowledgeMemoryCompiledByIdRequest
+ */
+export interface KnowledgeApiGetKnowledgeMemoryCompiledByIdRequest {
+    /**
+     * ID is the compiled record identifier from the URL path.
+     * @type {string}
+     * @memberof KnowledgeApiGetKnowledgeMemoryCompiledById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getKnowledgeMemoryCompiledByIdBacklinks operation in KnowledgeApi.
+ * @export
+ * @interface KnowledgeApiGetKnowledgeMemoryCompiledByIdBacklinksRequest
+ */
+export interface KnowledgeApiGetKnowledgeMemoryCompiledByIdBacklinksRequest {
+    /**
+     * ID is the compiled record identifier from the URL path.
+     * @type {string}
+     * @memberof KnowledgeApiGetKnowledgeMemoryCompiledByIdBacklinks
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getKnowledgeMemoryInjections operation in KnowledgeApi.
+ * @export
+ * @interface KnowledgeApiGetKnowledgeMemoryInjectionsRequest
+ */
+export interface KnowledgeApiGetKnowledgeMemoryInjectionsRequest {
+    /**
+     * SessionID filters injections to one agent session.
+     * @type {string}
+     * @memberof KnowledgeApiGetKnowledgeMemoryInjections
+     */
+    readonly sessionId?: string
+
+    /**
+     * MemoryID filters injections to one memory (blast-radius forensics).
+     * @type {string}
+     * @memberof KnowledgeApiGetKnowledgeMemoryInjections
+     */
+    readonly memoryId?: string
+
+    /**
+     * CommitHash filters injections to one exact commit_hash (poisoned-commit forensics).
+     * @type {string}
+     * @memberof KnowledgeApiGetKnowledgeMemoryInjections
+     */
+    readonly commitHash?: string
+
+    /**
+     * ReceiptID filters injections to one Signed Recall Receipt.
+     * @type {string}
+     * @memberof KnowledgeApiGetKnowledgeMemoryInjections
+     */
+    readonly receiptId?: string
+
+    /**
+     * Limit bounds the number of rows returned (default 100, max 500).
+     * @type {number}
+     * @memberof KnowledgeApiGetKnowledgeMemoryInjections
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getKnowledgeMemoryMifExport operation in KnowledgeApi.
+ * @export
+ * @interface KnowledgeApiGetKnowledgeMemoryMifExportRequest
+ */
+export interface KnowledgeApiGetKnowledgeMemoryMifExportRequest {
+    /**
+     * IncludeReceipts includes recent ML-DSA-65 signed recall receipts in the MIF 1.0 archive when true.
+     * @type {boolean}
+     * @memberof KnowledgeApiGetKnowledgeMemoryMifExport
+     */
+    readonly includeReceipts?: boolean
+}
+
+/**
+ * Request parameters for getKnowledgeMemoryReceipts operation in KnowledgeApi.
+ * @export
+ * @interface KnowledgeApiGetKnowledgeMemoryReceiptsRequest
+ */
+export interface KnowledgeApiGetKnowledgeMemoryReceiptsRequest {
+    /**
+     * SessionID filters recall receipts to one agent session.
+     * @type {string}
+     * @memberof KnowledgeApiGetKnowledgeMemoryReceipts
+     */
+    readonly sessionId?: string
+
+    /**
+     * Limit bounds the number of receipts returned (default 50, max 200).
+     * @type {number}
+     * @memberof KnowledgeApiGetKnowledgeMemoryReceipts
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getKnowledgeMemoryReceiptsById operation in KnowledgeApi.
+ * @export
+ * @interface KnowledgeApiGetKnowledgeMemoryReceiptsByIdRequest
+ */
+export interface KnowledgeApiGetKnowledgeMemoryReceiptsByIdRequest {
+    /**
+     * ID is the receipt_id from the URL path.
+     * @type {string}
+     * @memberof KnowledgeApiGetKnowledgeMemoryReceiptsById
+     */
+    readonly id: string
+}
+
+/**
  * Request parameters for postKnowledgeConnectorsByProviderSync operation in KnowledgeApi.
  * @export
  * @interface KnowledgeApiPostKnowledgeConnectorsByProviderSyncRequest
@@ -1498,6 +3206,167 @@ export interface KnowledgeApiPostKnowledgeFilesSearchRequest {
 }
 
 /**
+ * Request parameters for postKnowledgeMemoryAuditByIdVerify operation in KnowledgeApi.
+ * @export
+ * @interface KnowledgeApiPostKnowledgeMemoryAuditByIdVerifyRequest
+ */
+export interface KnowledgeApiPostKnowledgeMemoryAuditByIdVerifyRequest {
+    /**
+     * ID is the memory_id from the URL path.
+     * @type {string}
+     * @memberof KnowledgeApiPostKnowledgeMemoryAuditByIdVerify
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for postKnowledgeMemoryCommits operation in KnowledgeApi.
+ * @export
+ * @interface KnowledgeApiPostKnowledgeMemoryCommitsRequest
+ */
+export interface KnowledgeApiPostKnowledgeMemoryCommitsRequest {
+    /**
+     * 
+     * @type {KnowledgeCreateCommitIn}
+     * @memberof KnowledgeApiPostKnowledgeMemoryCommits
+     */
+    readonly knowledgeCreateCommitIn: KnowledgeCreateCommitIn
+}
+
+/**
+ * Request parameters for postKnowledgeMemoryCommitsByIdRevert operation in KnowledgeApi.
+ * @export
+ * @interface KnowledgeApiPostKnowledgeMemoryCommitsByIdRevertRequest
+ */
+export interface KnowledgeApiPostKnowledgeMemoryCommitsByIdRevertRequest {
+    /**
+     * ID is the memory_id from the URL path.
+     * @type {string}
+     * @memberof KnowledgeApiPostKnowledgeMemoryCommitsByIdRevert
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {KnowledgeRevertCommitIn}
+     * @memberof KnowledgeApiPostKnowledgeMemoryCommitsByIdRevert
+     */
+    readonly knowledgeRevertCommitIn: KnowledgeRevertCommitIn
+}
+
+/**
+ * Request parameters for postKnowledgeMemoryCompiled operation in KnowledgeApi.
+ * @export
+ * @interface KnowledgeApiPostKnowledgeMemoryCompiledRequest
+ */
+export interface KnowledgeApiPostKnowledgeMemoryCompiledRequest {
+    /**
+     * 
+     * @type {KnowledgeCreateCompiledIn}
+     * @memberof KnowledgeApiPostKnowledgeMemoryCompiled
+     */
+    readonly knowledgeCreateCompiledIn: KnowledgeCreateCompiledIn
+}
+
+/**
+ * Request parameters for postKnowledgeMemoryCompiledByIdPublish operation in KnowledgeApi.
+ * @export
+ * @interface KnowledgeApiPostKnowledgeMemoryCompiledByIdPublishRequest
+ */
+export interface KnowledgeApiPostKnowledgeMemoryCompiledByIdPublishRequest {
+    /**
+     * ID is the compiled record identifier from the URL path.
+     * @type {string}
+     * @memberof KnowledgeApiPostKnowledgeMemoryCompiledByIdPublish
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {KnowledgeTransitionCompiledIn}
+     * @memberof KnowledgeApiPostKnowledgeMemoryCompiledByIdPublish
+     */
+    readonly knowledgeTransitionCompiledIn: KnowledgeTransitionCompiledIn
+}
+
+/**
+ * Request parameters for postKnowledgeMemoryCompiledByIdVerify operation in KnowledgeApi.
+ * @export
+ * @interface KnowledgeApiPostKnowledgeMemoryCompiledByIdVerifyRequest
+ */
+export interface KnowledgeApiPostKnowledgeMemoryCompiledByIdVerifyRequest {
+    /**
+     * ID is the compiled record identifier from the URL path.
+     * @type {string}
+     * @memberof KnowledgeApiPostKnowledgeMemoryCompiledByIdVerify
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {KnowledgeTransitionCompiledIn}
+     * @memberof KnowledgeApiPostKnowledgeMemoryCompiledByIdVerify
+     */
+    readonly knowledgeTransitionCompiledIn: KnowledgeTransitionCompiledIn
+}
+
+/**
+ * Request parameters for postKnowledgeMemoryInjections operation in KnowledgeApi.
+ * @export
+ * @interface KnowledgeApiPostKnowledgeMemoryInjectionsRequest
+ */
+export interface KnowledgeApiPostKnowledgeMemoryInjectionsRequest {
+    /**
+     * 
+     * @type {KnowledgeRecordInjectionIn}
+     * @memberof KnowledgeApiPostKnowledgeMemoryInjections
+     */
+    readonly knowledgeRecordInjectionIn: KnowledgeRecordInjectionIn
+}
+
+/**
+ * Request parameters for postKnowledgeMemoryMifImport operation in KnowledgeApi.
+ * @export
+ * @interface KnowledgeApiPostKnowledgeMemoryMifImportRequest
+ */
+export interface KnowledgeApiPostKnowledgeMemoryMifImportRequest {
+    /**
+     * 
+     * @type {KnowledgeMIFBundle}
+     * @memberof KnowledgeApiPostKnowledgeMemoryMifImport
+     */
+    readonly knowledgeMIFBundle: KnowledgeMIFBundle
+}
+
+/**
+ * Request parameters for postKnowledgeMemoryReceiptsVerify operation in KnowledgeApi.
+ * @export
+ * @interface KnowledgeApiPostKnowledgeMemoryReceiptsVerifyRequest
+ */
+export interface KnowledgeApiPostKnowledgeMemoryReceiptsVerifyRequest {
+    /**
+     * 
+     * @type {KnowledgeVerifyRecallReceiptIn}
+     * @memberof KnowledgeApiPostKnowledgeMemoryReceiptsVerify
+     */
+    readonly knowledgeVerifyRecallReceiptIn: KnowledgeVerifyRecallReceiptIn
+}
+
+/**
+ * Request parameters for postKnowledgeMemorySearch operation in KnowledgeApi.
+ * @export
+ * @interface KnowledgeApiPostKnowledgeMemorySearchRequest
+ */
+export interface KnowledgeApiPostKnowledgeMemorySearchRequest {
+    /**
+     * 
+     * @type {KnowledgeMemorySearchIn}
+     * @memberof KnowledgeApiPostKnowledgeMemorySearch
+     */
+    readonly knowledgeMemorySearchIn: KnowledgeMemorySearchIn
+}
+
+/**
  * Request parameters for postKnowledgeSearch operation in KnowledgeApi.
  * @export
  * @interface KnowledgeApiPostKnowledgeSearchRequest
@@ -1509,6 +3378,27 @@ export interface KnowledgeApiPostKnowledgeSearchRequest {
      * @memberof KnowledgeApiPostKnowledgeSearch
      */
     readonly knowledgeSearchIn: KnowledgeSearchIn
+}
+
+/**
+ * Request parameters for putKnowledgeMemoryCompiledById operation in KnowledgeApi.
+ * @export
+ * @interface KnowledgeApiPutKnowledgeMemoryCompiledByIdRequest
+ */
+export interface KnowledgeApiPutKnowledgeMemoryCompiledByIdRequest {
+    /**
+     * ID is the compiled record identifier from the URL path.
+     * @type {string}
+     * @memberof KnowledgeApiPutKnowledgeMemoryCompiledById
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {KnowledgeUpdateCompiledIn}
+     * @memberof KnowledgeApiPutKnowledgeMemoryCompiledById
+     */
+    readonly knowledgeUpdateCompiledIn: KnowledgeUpdateCompiledIn
 }
 
 /**
@@ -1661,6 +3551,138 @@ export class KnowledgeApi extends BaseAPI {
     }
 
     /**
+     * Returns the full per-memory hash-chained ML-DSA-65 audit trail alongside its cryptographic verification status.
+     * @summary Returns the full per-memory hash-chained ML-DSA-65 audit trail alongside its cryptographic verification status.
+     * @param {KnowledgeApiGetKnowledgeMemoryAuditByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KnowledgeApi
+     */
+    public getKnowledgeMemoryAuditById(requestParameters: KnowledgeApiGetKnowledgeMemoryAuditByIdRequest, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).getKnowledgeMemoryAuditById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the exact verified immutable snapshot of a memory at commit_hash, failing closed if the stored hash does not match its content.
+     * @summary Returns the exact verified immutable snapshot of a memory at commit_hash, failing closed if the stored hash does not match its content.
+     * @param {KnowledgeApiGetKnowledgeMemoryCommitsByIdCheckoutByHashRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KnowledgeApi
+     */
+    public getKnowledgeMemoryCommitsByIdCheckoutByHash(requestParameters: KnowledgeApiGetKnowledgeMemoryCommitsByIdCheckoutByHashRequest, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).getKnowledgeMemoryCommitsByIdCheckoutByHash(requestParameters.id, requestParameters.hash, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Computes a deterministic line-level and metadata diff between two immutable commits of a memory.
+     * @summary Computes a deterministic line-level and metadata diff between two immutable commits of a memory.
+     * @param {KnowledgeApiGetKnowledgeMemoryCommitsByIdDiffRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KnowledgeApi
+     */
+    public getKnowledgeMemoryCommitsByIdDiff(requestParameters: KnowledgeApiGetKnowledgeMemoryCommitsByIdDiffRequest, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).getKnowledgeMemoryCommitsByIdDiff(requestParameters.id, requestParameters.from, requestParameters.to, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the immutable content-addressed version history (newest first) for one memory.
+     * @summary Returns the immutable content-addressed version history (newest first) for one memory.
+     * @param {KnowledgeApiGetKnowledgeMemoryCommitsByIdLogRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KnowledgeApi
+     */
+    public getKnowledgeMemoryCommitsByIdLog(requestParameters: KnowledgeApiGetKnowledgeMemoryCommitsByIdLogRequest, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).getKnowledgeMemoryCommitsByIdLog(requestParameters.id, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists compiled knowledge records for the caller\'s org.
+     * @summary Lists compiled knowledge records for the caller\'s org.
+     * @param {KnowledgeApiGetKnowledgeMemoryCompiledRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KnowledgeApi
+     */
+    public getKnowledgeMemoryCompiled(requestParameters: KnowledgeApiGetKnowledgeMemoryCompiledRequest = {}, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).getKnowledgeMemoryCompiled(requestParameters.status, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one compiled knowledge record alongside its query-time derived backlinks.
+     * @summary Returns one compiled knowledge record alongside its query-time derived backlinks.
+     * @param {KnowledgeApiGetKnowledgeMemoryCompiledByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KnowledgeApi
+     */
+    public getKnowledgeMemoryCompiledById(requestParameters: KnowledgeApiGetKnowledgeMemoryCompiledByIdRequest, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).getKnowledgeMemoryCompiledById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Computes incoming links_to, cites, and supersedes edges dynamically at query time for any compiled record or memory ID.
+     * @summary Computes incoming links_to, cites, and supersedes edges dynamically at query time for any compiled record or memory ID.
+     * @param {KnowledgeApiGetKnowledgeMemoryCompiledByIdBacklinksRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KnowledgeApi
+     */
+    public getKnowledgeMemoryCompiledByIdBacklinks(requestParameters: KnowledgeApiGetKnowledgeMemoryCompiledByIdBacklinksRequest, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).getKnowledgeMemoryCompiledByIdBacklinks(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Queries session_memory_injections by session_id, memory_id, commit_hash, or receipt_id for poisoned-memory blast-radius forensics.
+     * @summary Queries session_memory_injections by session_id, memory_id, commit_hash, or receipt_id for poisoned-memory blast-radius forensics.
+     * @param {KnowledgeApiGetKnowledgeMemoryInjectionsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KnowledgeApi
+     */
+    public getKnowledgeMemoryInjections(requestParameters: KnowledgeApiGetKnowledgeMemoryInjectionsRequest = {}, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).getKnowledgeMemoryInjections(requestParameters.sessionId, requestParameters.memoryId, requestParameters.commitHash, requestParameters.receiptId, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Exports the caller org\'s latest memory commits, compiled records, derived semantic edges, and optional recall receipts as a MIF 1.0 JSON-LD bundle for interop with NCZ MNEMOS and zoo.network memory banks.
+     * @summary Exports the caller org\'s latest memory commits, compiled records, derived semantic edges, and optional recall receipts as a MIF 1.0 JSON-LD bundle for interop with NCZ MNEMOS and zoo.network memory banks.
+     * @param {KnowledgeApiGetKnowledgeMemoryMifExportRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KnowledgeApi
+     */
+    public getKnowledgeMemoryMifExport(requestParameters: KnowledgeApiGetKnowledgeMemoryMifExportRequest = {}, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).getKnowledgeMemoryMifExport(requestParameters.includeReceipts, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists stored Signed Recall Receipts for the caller\'s org.
+     * @summary Lists stored Signed Recall Receipts for the caller\'s org.
+     * @param {KnowledgeApiGetKnowledgeMemoryReceiptsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KnowledgeApi
+     */
+    public getKnowledgeMemoryReceipts(requestParameters: KnowledgeApiGetKnowledgeMemoryReceiptsRequest = {}, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).getKnowledgeMemoryReceipts(requestParameters.sessionId, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Fetches one stored Signed Recall Receipt by ID.
+     * @summary Fetches one stored Signed Recall Receipt by ID.
+     * @param {KnowledgeApiGetKnowledgeMemoryReceiptsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KnowledgeApi
+     */
+    public getKnowledgeMemoryReceiptsById(requestParameters: KnowledgeApiGetKnowledgeMemoryReceiptsByIdRequest, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).getKnowledgeMemoryReceiptsById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Pulls the provider\'s documents for the caller\'s org and files them as knowledge sources, which the store\'s own hook then indexes — so a synced document is retrievable exactly like a hand-written page. The org is the validated tenant and the credential is read from KMS, so an org can only ever sync its own connection. A provider failure is reported honestly (502) and recorded on the connector rather than silently swallowed.
      * @summary Pulls the provider\'s documents for the caller\'s org and files them as knowledge sources, which the store\'s own hook then indexes — so a synced document is retrievable exactly like a hand-written page.
      * @param {KnowledgeApiPostKnowledgeConnectorsByProviderSyncRequest} requestParameters Request parameters.
@@ -1720,6 +3742,126 @@ export class KnowledgeApi extends BaseAPI {
     }
 
     /**
+     * Cryptographically validates a memory\'s entire SHA-256 hash chain and FIPS 204 ML-DSA-65 signatures from GenesisHash to HEAD.
+     * @summary Cryptographically validates a memory\'s entire SHA-256 hash chain and FIPS 204 ML-DSA-65 signatures from GenesisHash to HEAD.
+     * @param {KnowledgeApiPostKnowledgeMemoryAuditByIdVerifyRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KnowledgeApi
+     */
+    public postKnowledgeMemoryAuditByIdVerify(requestParameters: KnowledgeApiPostKnowledgeMemoryAuditByIdVerifyRequest, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).postKnowledgeMemoryAuditByIdVerify(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Appends an immutable content-addressed commit to a memory\'s DAG and atomically chains a FIPS 204 ML-DSA-65 signed audit entry. When audit_required is true (the default), any signing or audit write failure rolls back the entire transaction so no unaudited mutation can ever land.
+     * @summary Appends an immutable content-addressed commit to a memory\'s DAG and atomically chains a FIPS 204 ML-DSA-65 signed audit entry.
+     * @param {KnowledgeApiPostKnowledgeMemoryCommitsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KnowledgeApi
+     */
+    public postKnowledgeMemoryCommits(requestParameters: KnowledgeApiPostKnowledgeMemoryCommitsRequest, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).postKnowledgeMemoryCommits(requestParameters.knowledgeCreateCommitIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Restores a historical commit snapshot by appending a new immutable revert commit on top of HEAD (never rewriting history) and signing the revert into the per-memory ML-DSA-65 audit chain.
+     * @summary Restores a historical commit snapshot by appending a new immutable revert commit on top of HEAD (never rewriting history) and signing the revert into the per-memory ML-DSA-65 audit chain.
+     * @param {KnowledgeApiPostKnowledgeMemoryCommitsByIdRevertRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KnowledgeApi
+     */
+    public postKnowledgeMemoryCommitsByIdRevert(requestParameters: KnowledgeApiPostKnowledgeMemoryCommitsByIdRevertRequest, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).postKnowledgeMemoryCommitsByIdRevert(requestParameters.id, requestParameters.knowledgeRevertCommitIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Validates a compiled draft through the hard verbatim-span quote firewall (ValidateCompiledDrafts) and stores it in draft state with an optimistic content_hash lock and ML-DSA-65 audit entry.
+     * @summary Validates a compiled draft through the hard verbatim-span quote firewall (ValidateCompiledDrafts) and stores it in draft state with an optimistic content_hash lock and ML-DSA-65 audit entry.
+     * @param {KnowledgeApiPostKnowledgeMemoryCompiledRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KnowledgeApi
+     */
+    public postKnowledgeMemoryCompiled(requestParameters: KnowledgeApiPostKnowledgeMemoryCompiledRequest, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).postKnowledgeMemoryCompiled(requestParameters.knowledgeCreateCompiledIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Promotes a verified compiled record to published (rejects draft records with 409 Conflict).
+     * @summary Promotes a verified compiled record to published (rejects draft records with 409 Conflict).
+     * @param {KnowledgeApiPostKnowledgeMemoryCompiledByIdPublishRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KnowledgeApi
+     */
+    public postKnowledgeMemoryCompiledByIdPublish(requestParameters: KnowledgeApiPostKnowledgeMemoryCompiledByIdPublishRequest, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).postKnowledgeMemoryCompiledByIdPublish(requestParameters.id, requestParameters.knowledgeTransitionCompiledIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Promotes a compiled record from draft to verified after verifying its optimistic content_hash lock and re-running the verbatim quote firewall against current source commits.
+     * @summary Promotes a compiled record from draft to verified after verifying its optimistic content_hash lock and re-running the verbatim quote firewall against current source commits.
+     * @param {KnowledgeApiPostKnowledgeMemoryCompiledByIdVerifyRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KnowledgeApi
+     */
+    public postKnowledgeMemoryCompiledByIdVerify(requestParameters: KnowledgeApiPostKnowledgeMemoryCompiledByIdVerifyRequest, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).postKnowledgeMemoryCompiledByIdVerify(requestParameters.id, requestParameters.knowledgeTransitionCompiledIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Logs one memory commit injected into an agent session so poisoned or stale memories can always be traced back to affected sessions.
+     * @summary Logs one memory commit injected into an agent session so poisoned or stale memories can always be traced back to affected sessions.
+     * @param {KnowledgeApiPostKnowledgeMemoryInjectionsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KnowledgeApi
+     */
+    public postKnowledgeMemoryInjections(requestParameters: KnowledgeApiPostKnowledgeMemoryInjectionsRequest, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).postKnowledgeMemoryInjections(requestParameters.knowledgeRecordInjectionIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Validates and imports a MIF 1.0 JSON-LD bundle (verifying commit hashes, verbatim quote grounding, and recall receipt signatures) into the caller org\'s signed memory DAG.
+     * @summary Validates and imports a MIF 1.0 JSON-LD bundle (verifying commit hashes, verbatim quote grounding, and recall receipt signatures) into the caller org\'s signed memory DAG.
+     * @param {KnowledgeApiPostKnowledgeMemoryMifImportRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KnowledgeApi
+     */
+    public postKnowledgeMemoryMifImport(requestParameters: KnowledgeApiPostKnowledgeMemoryMifImportRequest, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).postKnowledgeMemoryMifImport(requestParameters.knowledgeMIFBundle, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Cryptographically verifies a Pure-PQ ML-DSA-65 Signed Recall Receipt (canonical digest over query_hash, ordered hits, timestamp, tenant, and session_id plus ML-DSA-65 signature).
+     * @summary Cryptographically verifies a Pure-PQ ML-DSA-65 Signed Recall Receipt (canonical digest over query_hash, ordered hits, timestamp, tenant, and session_id plus ML-DSA-65 signature).
+     * @param {KnowledgeApiPostKnowledgeMemoryReceiptsVerifyRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KnowledgeApi
+     */
+    public postKnowledgeMemoryReceiptsVerify(requestParameters: KnowledgeApiPostKnowledgeMemoryReceiptsVerifyRequest, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).postKnowledgeMemoryReceiptsVerify(requestParameters.knowledgeVerifyRecallReceiptIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Searches the caller org\'s immutable memory commits and returns a FIPS 204 ML-DSA-65 Signed Recall Receipt. When session_id is supplied, every recalled commit is recorded in session_memory_injections, and a verified provenance span event is emitted to Hanzo O11y.
+     * @summary Searches the caller org\'s immutable memory commits and returns a FIPS 204 ML-DSA-65 Signed Recall Receipt.
+     * @param {KnowledgeApiPostKnowledgeMemorySearchRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KnowledgeApi
+     */
+    public postKnowledgeMemorySearch(requestParameters: KnowledgeApiPostKnowledgeMemorySearchRequest, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).postKnowledgeMemorySearch(requestParameters.knowledgeMemorySearchIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Rebuilds the caller org\'s retrieval from its documents: every passage is removed, and every page, memory and source is cut into passages and embedded again with the configured model; the lexical index is reconciled to the same documents. It is what an operator runs after the embedding model changes — passages of another model are never compared with the query, so until then they are unread — and what puts an org\'s retrieval right after an outage of the ai plane. It requires ORG ADMIN and runs inline: an org\'s knowledge is a few thousand documents, and the answer is the count.  The request has no body. Response: {\"vectors\": 412, \"lexical\": 412, \"removed\": 3, \"failed\": 0}
      * @summary Rebuilds the caller org\'s retrieval from its documents: every passage is removed, and every page, memory and source is cut into passages and embedded again with the configured model; the lexical index is reconciled to the same documents.
      * @param {*} [options] Override http request option.
@@ -1740,6 +3882,18 @@ export class KnowledgeApi extends BaseAPI {
      */
     public postKnowledgeSearch(requestParameters: KnowledgeApiPostKnowledgeSearchRequest, options?: RawAxiosRequestConfig) {
         return KnowledgeApiFp(this.configuration).postKnowledgeSearch(requestParameters.knowledgeSearchIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Applies a manual edit guarded by an optimistic content_hash lock (409 on stale hash), re-runs the verbatim-span quote gate, and demotes verified or published records back to draft.
+     * @summary Applies a manual edit guarded by an optimistic content_hash lock (409 on stale hash), re-runs the verbatim-span quote gate, and demotes verified or published records back to draft.
+     * @param {KnowledgeApiPutKnowledgeMemoryCompiledByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof KnowledgeApi
+     */
+    public putKnowledgeMemoryCompiledById(requestParameters: KnowledgeApiPutKnowledgeMemoryCompiledByIdRequest, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).putKnowledgeMemoryCompiledById(requestParameters.id, requestParameters.knowledgeUpdateCompiledIn, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

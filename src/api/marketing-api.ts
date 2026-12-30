@@ -34,6 +34,14 @@ import type { MarketingBeta } from '../models';
 // @ts-ignore
 import type { MarketingBetaActIn } from '../models';
 // @ts-ignore
+import type { MarketingBetaAdmitIn } from '../models';
+// @ts-ignore
+import type { MarketingBetaAdmitOut } from '../models';
+// @ts-ignore
+import type { MarketingBetaApplyIn } from '../models';
+// @ts-ignore
+import type { MarketingBetaCompleteIn } from '../models';
+// @ts-ignore
 import type { MarketingBetaIn } from '../models';
 // @ts-ignore
 import type { MarketingBetaInviteIn } from '../models';
@@ -46,7 +54,13 @@ import type { MarketingBetaInviteSentIn } from '../models';
 // @ts-ignore
 import type { MarketingBetaInvites } from '../models';
 // @ts-ignore
+import type { MarketingBetaPolicyIn } from '../models';
+// @ts-ignore
+import type { MarketingBetaPolicyView } from '../models';
+// @ts-ignore
 import type { MarketingBetaRequest } from '../models';
+// @ts-ignore
+import type { MarketingBetaUnlockIn } from '../models';
 // @ts-ignore
 import type { MarketingBroadcast } from '../models';
 // @ts-ignore
@@ -59,8 +73,6 @@ import type { MarketingBroadcastStats } from '../models';
 import type { MarketingBulkIn } from '../models';
 // @ts-ignore
 import type { MarketingBulkOut } from '../models';
-// @ts-ignore
-import type { MarketingCalendarPost } from '../models';
 // @ts-ignore
 import type { MarketingCampaign } from '../models';
 // @ts-ignore
@@ -101,8 +113,6 @@ import type { MarketingListStats } from '../models';
 import type { MarketingMailIn } from '../models';
 // @ts-ignore
 import type { MarketingMailOut } from '../models';
-// @ts-ignore
-import type { MarketingPostList } from '../models';
 // @ts-ignore
 import type { MarketingPromoList } from '../models';
 // @ts-ignore
@@ -226,44 +236,6 @@ export const MarketingApiAxiosParamCreator = function (configuration?: Configura
             // verify required parameter 'id' is not null or undefined
             assertParamExists('deleteMarketingBroadcastsById', 'id', id)
             const localVarPath = `/v1/marketing/broadcasts/{id}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Removes one of the caller org\'s posts and answers 204. A post already published is deleted from the calendar only — nothing is retracted from the network it went out on.
-         * @summary Removes one of the caller org\'s posts and answers 204.
-         * @param {string} id ID is the post id from the path, as returned by create.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        deleteMarketingCalendarById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'id' is not null or undefined
-            assertParamExists('deleteMarketingCalendarById', 'id', id)
-            const localVarPath = `/v1/marketing/calendar/{id}`
                 .replace(`{${"id"}}`, encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -689,6 +661,40 @@ export const MarketingApiAxiosParamCreator = function (configuration?: Configura
             };
         },
         /**
+         * Returns the controlled beta cohort policy (initial picks, daily unlock cadence, daily admission limit, and Founder auto-admit toggle) along with today\'s admission count and pending queue depth.  SuperAdmin only.
+         * @summary Returns the controlled beta cohort policy (initial picks, daily unlock cadence, daily admission limit, and Founder auto-admit toggle) along with today\'s admission count and pending queue depth.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getMarketingBetaPolicy: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/marketing/beta/policy`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Returns the org\'s broadcasts, newest first.
          * @summary Returns the org\'s broadcasts, newest first.
          * @param {string} [list] List keeps one list\&#39;s broadcasts, by id or slug.
@@ -786,88 +792,6 @@ export const MarketingApiAxiosParamCreator = function (configuration?: Configura
             // verify required parameter 'id' is not null or undefined
             assertParamExists('getMarketingBroadcastsByIdStats', 'id', id)
             const localVarPath = `/v1/marketing/broadcasts/{id}/stats`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Returns the org\'s calendar, latest scheduled first, optionally narrowed to one status.
-         * @summary Returns the org\'s calendar, latest scheduled first, optionally narrowed to one status.
-         * @param {string} [status] Status keeps only posts in that state (draft, scheduled, published, failed, canceled). Empty means every post.
-         * @param {number} [limit] Limit caps the rows returned; 0 means 200 and nothing above 1000 is honoured.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getMarketingCalendar: async (status?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/v1/marketing/calendar`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            if (status !== undefined) {
-                localVarQueryParameter['status'] = status;
-            }
-
-            if (limit !== undefined) {
-                localVarQueryParameter['limit'] = limit;
-            }
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Returns one of the caller org\'s posts, including the exact error behind a failed publish. A post belonging to another org reads as not found.
-         * @summary Returns one of the caller org\'s posts, including the exact error behind a failed publish.
-         * @param {string} id ID is the post id from the path, as returned by create.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getMarketingCalendarById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'id' is not null or undefined
-            assertParamExists('getMarketingCalendarById', 'id', id)
-            const localVarPath = `/v1/marketing/calendar/{id}`
                 .replace(`{${"id"}}`, encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -2234,6 +2158,126 @@ export const MarketingApiAxiosParamCreator = function (configuration?: Configura
             };
         },
         /**
+         * Admits either a specific applicant (by userId or email) or the next N pending applicants from the waitlist queue in FIFO order. When dailyAdmitLimit is greater than 0, FIFO batch admissions are capped by today\'s remaining daily capacity unless ignoreDailyLimit is set.  SuperAdmin only.
+         * @summary Admits either a specific applicant (by userId or email) or the next N pending applicants from the waitlist queue in FIFO order.
+         * @param {MarketingBetaAdmitIn} marketingBetaAdmitIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postMarketingBetaAdmit: async (marketingBetaAdmitIn: MarketingBetaAdmitIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'marketingBetaAdmitIn' is not null or undefined
+            assertParamExists('postMarketingBetaAdmit', 'marketingBetaAdmitIn', marketingBetaAdmitIn)
+            const localVarPath = `/v1/marketing/beta/admit`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(marketingBetaAdmitIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Applies the authenticated caller to the controlled beta cohort. If the caller holds an active Founders Edition entitlement and autoAdmitFounders is enabled, or if dailyAdmitLimit has remaining capacity today, the caller is admitted immediately; otherwise the caller enters the FIFO pending queue with their queuePosition.
+         * @summary Applies the authenticated caller to the controlled beta cohort.
+         * @param {MarketingBetaApplyIn} marketingBetaApplyIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postMarketingBetaApply: async (marketingBetaApplyIn: MarketingBetaApplyIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'marketingBetaApplyIn' is not null or undefined
+            assertParamExists('postMarketingBetaApply', 'marketingBetaApplyIn', marketingBetaApplyIn)
+            const localVarPath = `/v1/marketing/beta/apply`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(marketingBetaApplyIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Marks an unlocked beta app as tried/completed by the caller and emits `workflow.completed` on the authoritative event plane. Idempotent when the app is already marked completed.
+         * @summary Marks an unlocked beta app as tried/completed by the caller and emits `workflow.completed` on the authoritative event plane.
+         * @param {MarketingBetaCompleteIn} marketingBetaCompleteIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postMarketingBetaComplete: async (marketingBetaCompleteIn: MarketingBetaCompleteIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'marketingBetaCompleteIn' is not null or undefined
+            assertParamExists('postMarketingBetaComplete', 'marketingBetaCompleteIn', marketingBetaCompleteIn)
+            const localVarPath = `/v1/marketing/beta/complete`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(marketingBetaCompleteIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Reserves an invite for each address the limits admit and answers the message the member\'s mailbox sends for each: subject, text and HTML, the unsubscribe headers, with the member\'s referral link for that invite and a one-click unsubscribe for that address. Nothing is sent from here; the member\'s browser sends each from their own Gmail and reports it to POST /v1/marketing/beta/invites/sent.  An address is skipped, with why, when it is not an email address, is the member\'s own, cannot be invited (it opted out of the brand\'s email, its company did, the platform bars it, or it already holds an account: one reason for all, so no one learns which), was invited in the last 30 days, or is past the member\'s 20 a day or 100 a month. When the limits leave the member nothing to reserve the answer is 429, with Retry-After the seconds until a slot frees.
          * @summary Reserves an invite for each address the limits admit and answers the message the member\'s mailbox sends for each: subject, text and HTML, the unsubscribe headers, with the member\'s referral link for that invite and a one-click unsubscribe for that address.
          * @param {MarketingBetaInviteIn} marketingBetaInviteIn 
@@ -2347,6 +2391,46 @@ export const MarketingApiAxiosParamCreator = function (configuration?: Configura
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(marketingBetaRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Unlocks one or more catalog beta apps for an admitted caller. Already-unlocked apps are idempotent and spend no slots. When the caller has completed their initial picks (default 3), further unlocks require an accrued daily slot (+1 every 24h) or return 429 with nextUnlockAt. Each newly unlocked app grants the caller\'s `beta.<appId>` flag and emits `beta.app_unlocked`.
+         * @summary Unlocks one or more catalog beta apps for an admitted caller.
+         * @param {MarketingBetaUnlockIn} marketingBetaUnlockIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postMarketingBetaUnlock: async (marketingBetaUnlockIn: MarketingBetaUnlockIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'marketingBetaUnlockIn' is not null or undefined
+            assertParamExists('postMarketingBetaUnlock', 'marketingBetaUnlockIn', marketingBetaUnlockIn)
+            const localVarPath = `/v1/marketing/beta/unlock`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(marketingBetaUnlockIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -2513,46 +2597,6 @@ export const MarketingApiAxiosParamCreator = function (configuration?: Configura
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(marketingTestIn, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Adds a post to the content calendar. Channel and body are required. A scheduledAt in the future makes the post \"scheduled\" and the durable sweep publishes it when it comes due — claimed once, so a post publishes at most once; without one it stays a draft.
-         * @summary Adds a post to the content calendar.
-         * @param {MarketingCalendarPost} marketingCalendarPost 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        postMarketingCalendar: async (marketingCalendarPost: MarketingCalendarPost, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'marketingCalendarPost' is not null or undefined
-            assertParamExists('postMarketingCalendar', 'marketingCalendarPost', marketingCalendarPost)
-            const localVarPath = `/v1/marketing/calendar`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(marketingCalendarPost, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -3570,20 +3614,16 @@ export const MarketingApiAxiosParamCreator = function (configuration?: Configura
             };
         },
         /**
-         * Replaces a post\'s editable fields. It is a full write, not a patch, and it RESETS the lifecycle from the schedule: a scheduledAt makes the post \"scheduled\" again and none makes it a draft — so editing a failed post requeues it rather than leaving it stuck.
-         * @summary Replaces a post\'s editable fields.
-         * @param {string} id ID is the server-assigned post id (\&quot;cal_\&quot; + 128 random bits).
-         * @param {MarketingCalendarPost} marketingCalendarPost 
+         * Updates the controlled beta cohort policy. Omitted fields keep their current values; dailyAdmitLimit=0 switches admission to manual SuperAdmin approval only (Founders still auto-admit when autoAdmitFounders is true).  SuperAdmin only.
+         * @summary Updates the controlled beta cohort policy.
+         * @param {MarketingBetaPolicyIn} marketingBetaPolicyIn 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        putMarketingCalendarById: async (id: string, marketingCalendarPost: MarketingCalendarPost, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'id' is not null or undefined
-            assertParamExists('putMarketingCalendarById', 'id', id)
-            // verify required parameter 'marketingCalendarPost' is not null or undefined
-            assertParamExists('putMarketingCalendarById', 'marketingCalendarPost', marketingCalendarPost)
-            const localVarPath = `/v1/marketing/calendar/{id}`
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+        putMarketingBetaPolicy: async (marketingBetaPolicyIn: MarketingBetaPolicyIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'marketingBetaPolicyIn' is not null or undefined
+            assertParamExists('putMarketingBetaPolicy', 'marketingBetaPolicyIn', marketingBetaPolicyIn)
+            const localVarPath = `/v1/marketing/beta/policy`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -3606,7 +3646,7 @@ export const MarketingApiAxiosParamCreator = function (configuration?: Configura
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(marketingCalendarPost, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(marketingBetaPolicyIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -3860,19 +3900,6 @@ export const MarketingApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Removes one of the caller org\'s posts and answers 204. A post already published is deleted from the calendar only — nothing is retracted from the network it went out on.
-         * @summary Removes one of the caller org\'s posts and answers 204.
-         * @param {string} id ID is the post id from the path, as returned by create.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async deleteMarketingCalendarById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteMarketingCalendarById(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['MarketingApi.deleteMarketingCalendarById']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
          * Removes one of the caller org\'s campaigns and answers 204. A campaign belonging to another org reads as not found and is left untouched.
          * @summary Removes one of the caller org\'s campaigns and answers 204.
          * @param {string} id ID is the campaign id from the path, as returned by create.
@@ -4006,6 +4033,18 @@ export const MarketingApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns the controlled beta cohort policy (initial picks, daily unlock cadence, daily admission limit, and Founder auto-admit toggle) along with today\'s admission count and pending queue depth.  SuperAdmin only.
+         * @summary Returns the controlled beta cohort policy (initial picks, daily unlock cadence, daily admission limit, and Founder auto-admit toggle) along with today\'s admission count and pending queue depth.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getMarketingBetaPolicy(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MarketingBetaPolicyView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getMarketingBetaPolicy(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['MarketingApi.getMarketingBetaPolicy']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns the org\'s broadcasts, newest first.
          * @summary Returns the org\'s broadcasts, newest first.
          * @param {string} [list] List keeps one list\&#39;s broadcasts, by id or slug.
@@ -4044,33 +4083,6 @@ export const MarketingApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getMarketingBroadcastsByIdStats(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['MarketingApi.getMarketingBroadcastsByIdStats']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Returns the org\'s calendar, latest scheduled first, optionally narrowed to one status.
-         * @summary Returns the org\'s calendar, latest scheduled first, optionally narrowed to one status.
-         * @param {string} [status] Status keeps only posts in that state (draft, scheduled, published, failed, canceled). Empty means every post.
-         * @param {number} [limit] Limit caps the rows returned; 0 means 200 and nothing above 1000 is honoured.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getMarketingCalendar(status?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MarketingPostList>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getMarketingCalendar(status, limit, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['MarketingApi.getMarketingCalendar']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Returns one of the caller org\'s posts, including the exact error behind a failed publish. A post belonging to another org reads as not found.
-         * @summary Returns one of the caller org\'s posts, including the exact error behind a failed publish.
-         * @param {string} id ID is the post id from the path, as returned by create.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getMarketingCalendarById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MarketingCalendarPost>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getMarketingCalendarById(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['MarketingApi.getMarketingCalendarById']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -4502,6 +4514,45 @@ export const MarketingApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Admits either a specific applicant (by userId or email) or the next N pending applicants from the waitlist queue in FIFO order. When dailyAdmitLimit is greater than 0, FIFO batch admissions are capped by today\'s remaining daily capacity unless ignoreDailyLimit is set.  SuperAdmin only.
+         * @summary Admits either a specific applicant (by userId or email) or the next N pending applicants from the waitlist queue in FIFO order.
+         * @param {MarketingBetaAdmitIn} marketingBetaAdmitIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postMarketingBetaAdmit(marketingBetaAdmitIn: MarketingBetaAdmitIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MarketingBetaAdmitOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postMarketingBetaAdmit(marketingBetaAdmitIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['MarketingApi.postMarketingBetaAdmit']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Applies the authenticated caller to the controlled beta cohort. If the caller holds an active Founders Edition entitlement and autoAdmitFounders is enabled, or if dailyAdmitLimit has remaining capacity today, the caller is admitted immediately; otherwise the caller enters the FIFO pending queue with their queuePosition.
+         * @summary Applies the authenticated caller to the controlled beta cohort.
+         * @param {MarketingBetaApplyIn} marketingBetaApplyIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postMarketingBetaApply(marketingBetaApplyIn: MarketingBetaApplyIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MarketingBeta>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postMarketingBetaApply(marketingBetaApplyIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['MarketingApi.postMarketingBetaApply']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Marks an unlocked beta app as tried/completed by the caller and emits `workflow.completed` on the authoritative event plane. Idempotent when the app is already marked completed.
+         * @summary Marks an unlocked beta app as tried/completed by the caller and emits `workflow.completed` on the authoritative event plane.
+         * @param {MarketingBetaCompleteIn} marketingBetaCompleteIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postMarketingBetaComplete(marketingBetaCompleteIn: MarketingBetaCompleteIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MarketingBeta>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postMarketingBetaComplete(marketingBetaCompleteIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['MarketingApi.postMarketingBetaComplete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Reserves an invite for each address the limits admit and answers the message the member\'s mailbox sends for each: subject, text and HTML, the unsubscribe headers, with the member\'s referral link for that invite and a one-click unsubscribe for that address. Nothing is sent from here; the member\'s browser sends each from their own Gmail and reports it to POST /v1/marketing/beta/invites/sent.  An address is skipped, with why, when it is not an email address, is the member\'s own, cannot be invited (it opted out of the brand\'s email, its company did, the platform bars it, or it already holds an account: one reason for all, so no one learns which), was invited in the last 30 days, or is past the member\'s 20 a day or 100 a month. When the limits leave the member nothing to reserve the answer is 429, with Retry-After the seconds until a slot frees.
          * @summary Reserves an invite for each address the limits admit and answers the message the member\'s mailbox sends for each: subject, text and HTML, the unsubscribe headers, with the member\'s referral link for that invite and a one-click unsubscribe for that address.
          * @param {MarketingBetaInviteIn} marketingBetaInviteIn 
@@ -4538,6 +4589,19 @@ export const MarketingApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postMarketingBetaRequest(marketingBetaRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['MarketingApi.postMarketingBetaRequest']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Unlocks one or more catalog beta apps for an admitted caller. Already-unlocked apps are idempotent and spend no slots. When the caller has completed their initial picks (default 3), further unlocks require an accrued daily slot (+1 every 24h) or return 429 with nextUnlockAt. Each newly unlocked app grants the caller\'s `beta.<appId>` flag and emits `beta.app_unlocked`.
+         * @summary Unlocks one or more catalog beta apps for an admitted caller.
+         * @param {MarketingBetaUnlockIn} marketingBetaUnlockIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postMarketingBetaUnlock(marketingBetaUnlockIn: MarketingBetaUnlockIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MarketingBeta>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postMarketingBetaUnlock(marketingBetaUnlockIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['MarketingApi.postMarketingBetaUnlock']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -4592,19 +4656,6 @@ export const MarketingApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postMarketingBroadcastsByIdTest(id, marketingTestIn, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['MarketingApi.postMarketingBroadcastsByIdTest']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Adds a post to the content calendar. Channel and body are required. A scheduledAt in the future makes the post \"scheduled\" and the durable sweep publishes it when it comes due — claimed once, so a post publishes at most once; without one it stays a draft.
-         * @summary Adds a post to the content calendar.
-         * @param {MarketingCalendarPost} marketingCalendarPost 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async postMarketingCalendar(marketingCalendarPost: MarketingCalendarPost, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MarketingCalendarPost>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.postMarketingCalendar(marketingCalendarPost, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['MarketingApi.postMarketingCalendar']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -4934,17 +4985,16 @@ export const MarketingApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Replaces a post\'s editable fields. It is a full write, not a patch, and it RESETS the lifecycle from the schedule: a scheduledAt makes the post \"scheduled\" again and none makes it a draft — so editing a failed post requeues it rather than leaving it stuck.
-         * @summary Replaces a post\'s editable fields.
-         * @param {string} id ID is the server-assigned post id (\&quot;cal_\&quot; + 128 random bits).
-         * @param {MarketingCalendarPost} marketingCalendarPost 
+         * Updates the controlled beta cohort policy. Omitted fields keep their current values; dailyAdmitLimit=0 switches admission to manual SuperAdmin approval only (Founders still auto-admit when autoAdmitFounders is true).  SuperAdmin only.
+         * @summary Updates the controlled beta cohort policy.
+         * @param {MarketingBetaPolicyIn} marketingBetaPolicyIn 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async putMarketingCalendarById(id: string, marketingCalendarPost: MarketingCalendarPost, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MarketingCalendarPost>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.putMarketingCalendarById(id, marketingCalendarPost, options);
+        async putMarketingBetaPolicy(marketingBetaPolicyIn: MarketingBetaPolicyIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MarketingBetaPolicyView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.putMarketingBetaPolicy(marketingBetaPolicyIn, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['MarketingApi.putMarketingCalendarById']?.[localVarOperationServerIndex]?.url;
+            const localVarOperationServerBasePath = operationServerMap['MarketingApi.putMarketingBetaPolicy']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -5046,16 +5096,6 @@ export const MarketingApiFactory = function (configuration?: Configuration, base
             return localVarFp.deleteMarketingBroadcastsById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Removes one of the caller org\'s posts and answers 204. A post already published is deleted from the calendar only — nothing is retracted from the network it went out on.
-         * @summary Removes one of the caller org\'s posts and answers 204.
-         * @param {MarketingApiDeleteMarketingCalendarByIdRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        deleteMarketingCalendarById(requestParameters: MarketingApiDeleteMarketingCalendarByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.deleteMarketingCalendarById(requestParameters.id, options).then((request) => request(axios, basePath));
-        },
-        /**
          * Removes one of the caller org\'s campaigns and answers 204. A campaign belonging to another org reads as not found and is left untouched.
          * @summary Removes one of the caller org\'s campaigns and answers 204.
          * @param {MarketingApiDeleteMarketingCampaignsByIdRequest} requestParameters Request parameters.
@@ -5154,6 +5194,15 @@ export const MarketingApiFactory = function (configuration?: Configuration, base
             return localVarFp.getMarketingBetaInvites(options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns the controlled beta cohort policy (initial picks, daily unlock cadence, daily admission limit, and Founder auto-admit toggle) along with today\'s admission count and pending queue depth.  SuperAdmin only.
+         * @summary Returns the controlled beta cohort policy (initial picks, daily unlock cadence, daily admission limit, and Founder auto-admit toggle) along with today\'s admission count and pending queue depth.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getMarketingBetaPolicy(options?: RawAxiosRequestConfig): AxiosPromise<MarketingBetaPolicyView> {
+            return localVarFp.getMarketingBetaPolicy(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns the org\'s broadcasts, newest first.
          * @summary Returns the org\'s broadcasts, newest first.
          * @param {MarketingApiGetMarketingBroadcastsRequest} requestParameters Request parameters.
@@ -5182,26 +5231,6 @@ export const MarketingApiFactory = function (configuration?: Configuration, base
          */
         getMarketingBroadcastsByIdStats(requestParameters: MarketingApiGetMarketingBroadcastsByIdStatsRequest, options?: RawAxiosRequestConfig): AxiosPromise<MarketingBroadcastStats> {
             return localVarFp.getMarketingBroadcastsByIdStats(requestParameters.id, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Returns the org\'s calendar, latest scheduled first, optionally narrowed to one status.
-         * @summary Returns the org\'s calendar, latest scheduled first, optionally narrowed to one status.
-         * @param {MarketingApiGetMarketingCalendarRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getMarketingCalendar(requestParameters: MarketingApiGetMarketingCalendarRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<MarketingPostList> {
-            return localVarFp.getMarketingCalendar(requestParameters.status, requestParameters.limit, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Returns one of the caller org\'s posts, including the exact error behind a failed publish. A post belonging to another org reads as not found.
-         * @summary Returns one of the caller org\'s posts, including the exact error behind a failed publish.
-         * @param {MarketingApiGetMarketingCalendarByIdRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getMarketingCalendarById(requestParameters: MarketingApiGetMarketingCalendarByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<MarketingCalendarPost> {
-            return localVarFp.getMarketingCalendarById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns the org\'s campaigns, most recently updated first, optionally narrowed to one lifecycle status.
@@ -5499,6 +5528,36 @@ export const MarketingApiFactory = function (configuration?: Configuration, base
             return localVarFp.postMarketingBetaActions(requestParameters.marketingBetaActIn, options).then((request) => request(axios, basePath));
         },
         /**
+         * Admits either a specific applicant (by userId or email) or the next N pending applicants from the waitlist queue in FIFO order. When dailyAdmitLimit is greater than 0, FIFO batch admissions are capped by today\'s remaining daily capacity unless ignoreDailyLimit is set.  SuperAdmin only.
+         * @summary Admits either a specific applicant (by userId or email) or the next N pending applicants from the waitlist queue in FIFO order.
+         * @param {MarketingApiPostMarketingBetaAdmitRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postMarketingBetaAdmit(requestParameters: MarketingApiPostMarketingBetaAdmitRequest, options?: RawAxiosRequestConfig): AxiosPromise<MarketingBetaAdmitOut> {
+            return localVarFp.postMarketingBetaAdmit(requestParameters.marketingBetaAdmitIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Applies the authenticated caller to the controlled beta cohort. If the caller holds an active Founders Edition entitlement and autoAdmitFounders is enabled, or if dailyAdmitLimit has remaining capacity today, the caller is admitted immediately; otherwise the caller enters the FIFO pending queue with their queuePosition.
+         * @summary Applies the authenticated caller to the controlled beta cohort.
+         * @param {MarketingApiPostMarketingBetaApplyRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postMarketingBetaApply(requestParameters: MarketingApiPostMarketingBetaApplyRequest, options?: RawAxiosRequestConfig): AxiosPromise<MarketingBeta> {
+            return localVarFp.postMarketingBetaApply(requestParameters.marketingBetaApplyIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Marks an unlocked beta app as tried/completed by the caller and emits `workflow.completed` on the authoritative event plane. Idempotent when the app is already marked completed.
+         * @summary Marks an unlocked beta app as tried/completed by the caller and emits `workflow.completed` on the authoritative event plane.
+         * @param {MarketingApiPostMarketingBetaCompleteRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postMarketingBetaComplete(requestParameters: MarketingApiPostMarketingBetaCompleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<MarketingBeta> {
+            return localVarFp.postMarketingBetaComplete(requestParameters.marketingBetaCompleteIn, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Reserves an invite for each address the limits admit and answers the message the member\'s mailbox sends for each: subject, text and HTML, the unsubscribe headers, with the member\'s referral link for that invite and a one-click unsubscribe for that address. Nothing is sent from here; the member\'s browser sends each from their own Gmail and reports it to POST /v1/marketing/beta/invites/sent.  An address is skipped, with why, when it is not an email address, is the member\'s own, cannot be invited (it opted out of the brand\'s email, its company did, the platform bars it, or it already holds an account: one reason for all, so no one learns which), was invited in the last 30 days, or is past the member\'s 20 a day or 100 a month. When the limits leave the member nothing to reserve the answer is 429, with Retry-After the seconds until a slot frees.
          * @summary Reserves an invite for each address the limits admit and answers the message the member\'s mailbox sends for each: subject, text and HTML, the unsubscribe headers, with the member\'s referral link for that invite and a one-click unsubscribe for that address.
          * @param {MarketingApiPostMarketingBetaInvitesRequest} requestParameters Request parameters.
@@ -5527,6 +5586,16 @@ export const MarketingApiFactory = function (configuration?: Configuration, base
          */
         postMarketingBetaRequest(requestParameters: MarketingApiPostMarketingBetaRequestRequest, options?: RawAxiosRequestConfig): AxiosPromise<MarketingBeta> {
             return localVarFp.postMarketingBetaRequest(requestParameters.marketingBetaRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Unlocks one or more catalog beta apps for an admitted caller. Already-unlocked apps are idempotent and spend no slots. When the caller has completed their initial picks (default 3), further unlocks require an accrued daily slot (+1 every 24h) or return 429 with nextUnlockAt. Each newly unlocked app grants the caller\'s `beta.<appId>` flag and emits `beta.app_unlocked`.
+         * @summary Unlocks one or more catalog beta apps for an admitted caller.
+         * @param {MarketingApiPostMarketingBetaUnlockRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postMarketingBetaUnlock(requestParameters: MarketingApiPostMarketingBetaUnlockRequest, options?: RawAxiosRequestConfig): AxiosPromise<MarketingBeta> {
+            return localVarFp.postMarketingBetaUnlock(requestParameters.marketingBetaUnlockIn, options).then((request) => request(axios, basePath));
         },
         /**
          * Composes a broadcast to one of the org\'s lists, or a segment of it, and answers 201 with it. With scheduledAt it is scheduled; without, a draft until sent.  Org admin only.
@@ -5567,16 +5636,6 @@ export const MarketingApiFactory = function (configuration?: Configuration, base
          */
         postMarketingBroadcastsByIdTest(requestParameters: MarketingApiPostMarketingBroadcastsByIdTestRequest, options?: RawAxiosRequestConfig): AxiosPromise<MarketingTestOut> {
             return localVarFp.postMarketingBroadcastsByIdTest(requestParameters.id, requestParameters.marketingTestIn, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Adds a post to the content calendar. Channel and body are required. A scheduledAt in the future makes the post \"scheduled\" and the durable sweep publishes it when it comes due — claimed once, so a post publishes at most once; without one it stays a draft.
-         * @summary Adds a post to the content calendar.
-         * @param {MarketingApiPostMarketingCalendarRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        postMarketingCalendar(requestParameters: MarketingApiPostMarketingCalendarRequest, options?: RawAxiosRequestConfig): AxiosPromise<MarketingCalendarPost> {
-            return localVarFp.postMarketingCalendar(requestParameters.marketingCalendarPost, options).then((request) => request(axios, basePath));
         },
         /**
          * Registers a campaign in the caller\'s org. Name is required; channel defaults to email and status to draft, and a future scheduledAt with no explicit status makes the campaign \"scheduled\". Budget and spend are cents and are clamped to >= 0. The id, createdAt and updatedAt of the input are ignored — the server assigns them.
@@ -5819,14 +5878,14 @@ export const MarketingApiFactory = function (configuration?: Configuration, base
             return localVarFp.putMarketingBeta(requestParameters.marketingBetaIn, options).then((request) => request(axios, basePath));
         },
         /**
-         * Replaces a post\'s editable fields. It is a full write, not a patch, and it RESETS the lifecycle from the schedule: a scheduledAt makes the post \"scheduled\" again and none makes it a draft — so editing a failed post requeues it rather than leaving it stuck.
-         * @summary Replaces a post\'s editable fields.
-         * @param {MarketingApiPutMarketingCalendarByIdRequest} requestParameters Request parameters.
+         * Updates the controlled beta cohort policy. Omitted fields keep their current values; dailyAdmitLimit=0 switches admission to manual SuperAdmin approval only (Founders still auto-admit when autoAdmitFounders is true).  SuperAdmin only.
+         * @summary Updates the controlled beta cohort policy.
+         * @param {MarketingApiPutMarketingBetaPolicyRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        putMarketingCalendarById(requestParameters: MarketingApiPutMarketingCalendarByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<MarketingCalendarPost> {
-            return localVarFp.putMarketingCalendarById(requestParameters.id, requestParameters.marketingCalendarPost, options).then((request) => request(axios, basePath));
+        putMarketingBetaPolicy(requestParameters: MarketingApiPutMarketingBetaPolicyRequest, options?: RawAxiosRequestConfig): AxiosPromise<MarketingBetaPolicyView> {
+            return localVarFp.putMarketingBetaPolicy(requestParameters.marketingBetaPolicyIn, options).then((request) => request(axios, basePath));
         },
         /**
          * Replaces a campaign\'s editable fields. It is a full write, not a patch: every field takes the value in the body, and an omitted one is cleared. The id comes from the path — the body cannot retarget another campaign — and createdAt is never rewritten.
@@ -5905,20 +5964,6 @@ export interface MarketingApiDeleteMarketingBroadcastsByIdRequest {
      * ID is the broadcast\&#39;s id.
      * @type {string}
      * @memberof MarketingApiDeleteMarketingBroadcastsById
-     */
-    readonly id: string
-}
-
-/**
- * Request parameters for deleteMarketingCalendarById operation in MarketingApi.
- * @export
- * @interface MarketingApiDeleteMarketingCalendarByIdRequest
- */
-export interface MarketingApiDeleteMarketingCalendarByIdRequest {
-    /**
-     * ID is the post id from the path, as returned by create.
-     * @type {string}
-     * @memberof MarketingApiDeleteMarketingCalendarById
      */
     readonly id: string
 }
@@ -6122,41 +6167,6 @@ export interface MarketingApiGetMarketingBroadcastsByIdStatsRequest {
      * ID is the broadcast\&#39;s id.
      * @type {string}
      * @memberof MarketingApiGetMarketingBroadcastsByIdStats
-     */
-    readonly id: string
-}
-
-/**
- * Request parameters for getMarketingCalendar operation in MarketingApi.
- * @export
- * @interface MarketingApiGetMarketingCalendarRequest
- */
-export interface MarketingApiGetMarketingCalendarRequest {
-    /**
-     * Status keeps only posts in that state (draft, scheduled, published, failed, canceled). Empty means every post.
-     * @type {string}
-     * @memberof MarketingApiGetMarketingCalendar
-     */
-    readonly status?: string
-
-    /**
-     * Limit caps the rows returned; 0 means 200 and nothing above 1000 is honoured.
-     * @type {number}
-     * @memberof MarketingApiGetMarketingCalendar
-     */
-    readonly limit?: number
-}
-
-/**
- * Request parameters for getMarketingCalendarById operation in MarketingApi.
- * @export
- * @interface MarketingApiGetMarketingCalendarByIdRequest
- */
-export interface MarketingApiGetMarketingCalendarByIdRequest {
-    /**
-     * ID is the post id from the path, as returned by create.
-     * @type {string}
-     * @memberof MarketingApiGetMarketingCalendarById
      */
     readonly id: string
 }
@@ -6813,6 +6823,48 @@ export interface MarketingApiPostMarketingBetaActionsRequest {
 }
 
 /**
+ * Request parameters for postMarketingBetaAdmit operation in MarketingApi.
+ * @export
+ * @interface MarketingApiPostMarketingBetaAdmitRequest
+ */
+export interface MarketingApiPostMarketingBetaAdmitRequest {
+    /**
+     * 
+     * @type {MarketingBetaAdmitIn}
+     * @memberof MarketingApiPostMarketingBetaAdmit
+     */
+    readonly marketingBetaAdmitIn: MarketingBetaAdmitIn
+}
+
+/**
+ * Request parameters for postMarketingBetaApply operation in MarketingApi.
+ * @export
+ * @interface MarketingApiPostMarketingBetaApplyRequest
+ */
+export interface MarketingApiPostMarketingBetaApplyRequest {
+    /**
+     * 
+     * @type {MarketingBetaApplyIn}
+     * @memberof MarketingApiPostMarketingBetaApply
+     */
+    readonly marketingBetaApplyIn: MarketingBetaApplyIn
+}
+
+/**
+ * Request parameters for postMarketingBetaComplete operation in MarketingApi.
+ * @export
+ * @interface MarketingApiPostMarketingBetaCompleteRequest
+ */
+export interface MarketingApiPostMarketingBetaCompleteRequest {
+    /**
+     * 
+     * @type {MarketingBetaCompleteIn}
+     * @memberof MarketingApiPostMarketingBetaComplete
+     */
+    readonly marketingBetaCompleteIn: MarketingBetaCompleteIn
+}
+
+/**
  * Request parameters for postMarketingBetaInvites operation in MarketingApi.
  * @export
  * @interface MarketingApiPostMarketingBetaInvitesRequest
@@ -6852,6 +6904,20 @@ export interface MarketingApiPostMarketingBetaRequestRequest {
      * @memberof MarketingApiPostMarketingBetaRequest
      */
     readonly marketingBetaRequest: MarketingBetaRequest
+}
+
+/**
+ * Request parameters for postMarketingBetaUnlock operation in MarketingApi.
+ * @export
+ * @interface MarketingApiPostMarketingBetaUnlockRequest
+ */
+export interface MarketingApiPostMarketingBetaUnlockRequest {
+    /**
+     * 
+     * @type {MarketingBetaUnlockIn}
+     * @memberof MarketingApiPostMarketingBetaUnlock
+     */
+    readonly marketingBetaUnlockIn: MarketingBetaUnlockIn
 }
 
 /**
@@ -6922,20 +6988,6 @@ export interface MarketingApiPostMarketingBroadcastsByIdTestRequest {
      * @memberof MarketingApiPostMarketingBroadcastsByIdTest
      */
     readonly marketingTestIn: MarketingTestIn
-}
-
-/**
- * Request parameters for postMarketingCalendar operation in MarketingApi.
- * @export
- * @interface MarketingApiPostMarketingCalendarRequest
- */
-export interface MarketingApiPostMarketingCalendarRequest {
-    /**
-     * 
-     * @type {MarketingCalendarPost}
-     * @memberof MarketingApiPostMarketingCalendar
-     */
-    readonly marketingCalendarPost: MarketingCalendarPost
 }
 
 /**
@@ -7373,24 +7425,17 @@ export interface MarketingApiPutMarketingBetaRequest {
 }
 
 /**
- * Request parameters for putMarketingCalendarById operation in MarketingApi.
+ * Request parameters for putMarketingBetaPolicy operation in MarketingApi.
  * @export
- * @interface MarketingApiPutMarketingCalendarByIdRequest
+ * @interface MarketingApiPutMarketingBetaPolicyRequest
  */
-export interface MarketingApiPutMarketingCalendarByIdRequest {
-    /**
-     * ID is the server-assigned post id (\&quot;cal_\&quot; + 128 random bits).
-     * @type {string}
-     * @memberof MarketingApiPutMarketingCalendarById
-     */
-    readonly id: string
-
+export interface MarketingApiPutMarketingBetaPolicyRequest {
     /**
      * 
-     * @type {MarketingCalendarPost}
-     * @memberof MarketingApiPutMarketingCalendarById
+     * @type {MarketingBetaPolicyIn}
+     * @memberof MarketingApiPutMarketingBetaPolicy
      */
-    readonly marketingCalendarPost: MarketingCalendarPost
+    readonly marketingBetaPolicyIn: MarketingBetaPolicyIn
 }
 
 /**
@@ -7516,18 +7561,6 @@ export class MarketingApi extends BaseAPI {
     }
 
     /**
-     * Removes one of the caller org\'s posts and answers 204. A post already published is deleted from the calendar only — nothing is retracted from the network it went out on.
-     * @summary Removes one of the caller org\'s posts and answers 204.
-     * @param {MarketingApiDeleteMarketingCalendarByIdRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof MarketingApi
-     */
-    public deleteMarketingCalendarById(requestParameters: MarketingApiDeleteMarketingCalendarByIdRequest, options?: RawAxiosRequestConfig) {
-        return MarketingApiFp(this.configuration).deleteMarketingCalendarById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
      * Removes one of the caller org\'s campaigns and answers 204. A campaign belonging to another org reads as not found and is left untouched.
      * @summary Removes one of the caller org\'s campaigns and answers 204.
      * @param {MarketingApiDeleteMarketingCampaignsByIdRequest} requestParameters Request parameters.
@@ -7646,6 +7679,17 @@ export class MarketingApi extends BaseAPI {
     }
 
     /**
+     * Returns the controlled beta cohort policy (initial picks, daily unlock cadence, daily admission limit, and Founder auto-admit toggle) along with today\'s admission count and pending queue depth.  SuperAdmin only.
+     * @summary Returns the controlled beta cohort policy (initial picks, daily unlock cadence, daily admission limit, and Founder auto-admit toggle) along with today\'s admission count and pending queue depth.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MarketingApi
+     */
+    public getMarketingBetaPolicy(options?: RawAxiosRequestConfig) {
+        return MarketingApiFp(this.configuration).getMarketingBetaPolicy(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns the org\'s broadcasts, newest first.
      * @summary Returns the org\'s broadcasts, newest first.
      * @param {MarketingApiGetMarketingBroadcastsRequest} requestParameters Request parameters.
@@ -7679,30 +7723,6 @@ export class MarketingApi extends BaseAPI {
      */
     public getMarketingBroadcastsByIdStats(requestParameters: MarketingApiGetMarketingBroadcastsByIdStatsRequest, options?: RawAxiosRequestConfig) {
         return MarketingApiFp(this.configuration).getMarketingBroadcastsByIdStats(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Returns the org\'s calendar, latest scheduled first, optionally narrowed to one status.
-     * @summary Returns the org\'s calendar, latest scheduled first, optionally narrowed to one status.
-     * @param {MarketingApiGetMarketingCalendarRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof MarketingApi
-     */
-    public getMarketingCalendar(requestParameters: MarketingApiGetMarketingCalendarRequest = {}, options?: RawAxiosRequestConfig) {
-        return MarketingApiFp(this.configuration).getMarketingCalendar(requestParameters.status, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Returns one of the caller org\'s posts, including the exact error behind a failed publish. A post belonging to another org reads as not found.
-     * @summary Returns one of the caller org\'s posts, including the exact error behind a failed publish.
-     * @param {MarketingApiGetMarketingCalendarByIdRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof MarketingApi
-     */
-    public getMarketingCalendarById(requestParameters: MarketingApiGetMarketingCalendarByIdRequest, options?: RawAxiosRequestConfig) {
-        return MarketingApiFp(this.configuration).getMarketingCalendarById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -8061,6 +8081,42 @@ export class MarketingApi extends BaseAPI {
     }
 
     /**
+     * Admits either a specific applicant (by userId or email) or the next N pending applicants from the waitlist queue in FIFO order. When dailyAdmitLimit is greater than 0, FIFO batch admissions are capped by today\'s remaining daily capacity unless ignoreDailyLimit is set.  SuperAdmin only.
+     * @summary Admits either a specific applicant (by userId or email) or the next N pending applicants from the waitlist queue in FIFO order.
+     * @param {MarketingApiPostMarketingBetaAdmitRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MarketingApi
+     */
+    public postMarketingBetaAdmit(requestParameters: MarketingApiPostMarketingBetaAdmitRequest, options?: RawAxiosRequestConfig) {
+        return MarketingApiFp(this.configuration).postMarketingBetaAdmit(requestParameters.marketingBetaAdmitIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Applies the authenticated caller to the controlled beta cohort. If the caller holds an active Founders Edition entitlement and autoAdmitFounders is enabled, or if dailyAdmitLimit has remaining capacity today, the caller is admitted immediately; otherwise the caller enters the FIFO pending queue with their queuePosition.
+     * @summary Applies the authenticated caller to the controlled beta cohort.
+     * @param {MarketingApiPostMarketingBetaApplyRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MarketingApi
+     */
+    public postMarketingBetaApply(requestParameters: MarketingApiPostMarketingBetaApplyRequest, options?: RawAxiosRequestConfig) {
+        return MarketingApiFp(this.configuration).postMarketingBetaApply(requestParameters.marketingBetaApplyIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Marks an unlocked beta app as tried/completed by the caller and emits `workflow.completed` on the authoritative event plane. Idempotent when the app is already marked completed.
+     * @summary Marks an unlocked beta app as tried/completed by the caller and emits `workflow.completed` on the authoritative event plane.
+     * @param {MarketingApiPostMarketingBetaCompleteRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MarketingApi
+     */
+    public postMarketingBetaComplete(requestParameters: MarketingApiPostMarketingBetaCompleteRequest, options?: RawAxiosRequestConfig) {
+        return MarketingApiFp(this.configuration).postMarketingBetaComplete(requestParameters.marketingBetaCompleteIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Reserves an invite for each address the limits admit and answers the message the member\'s mailbox sends for each: subject, text and HTML, the unsubscribe headers, with the member\'s referral link for that invite and a one-click unsubscribe for that address. Nothing is sent from here; the member\'s browser sends each from their own Gmail and reports it to POST /v1/marketing/beta/invites/sent.  An address is skipped, with why, when it is not an email address, is the member\'s own, cannot be invited (it opted out of the brand\'s email, its company did, the platform bars it, or it already holds an account: one reason for all, so no one learns which), was invited in the last 30 days, or is past the member\'s 20 a day or 100 a month. When the limits leave the member nothing to reserve the answer is 429, with Retry-After the seconds until a slot frees.
      * @summary Reserves an invite for each address the limits admit and answers the message the member\'s mailbox sends for each: subject, text and HTML, the unsubscribe headers, with the member\'s referral link for that invite and a one-click unsubscribe for that address.
      * @param {MarketingApiPostMarketingBetaInvitesRequest} requestParameters Request parameters.
@@ -8094,6 +8150,18 @@ export class MarketingApi extends BaseAPI {
      */
     public postMarketingBetaRequest(requestParameters: MarketingApiPostMarketingBetaRequestRequest, options?: RawAxiosRequestConfig) {
         return MarketingApiFp(this.configuration).postMarketingBetaRequest(requestParameters.marketingBetaRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Unlocks one or more catalog beta apps for an admitted caller. Already-unlocked apps are idempotent and spend no slots. When the caller has completed their initial picks (default 3), further unlocks require an accrued daily slot (+1 every 24h) or return 429 with nextUnlockAt. Each newly unlocked app grants the caller\'s `beta.<appId>` flag and emits `beta.app_unlocked`.
+     * @summary Unlocks one or more catalog beta apps for an admitted caller.
+     * @param {MarketingApiPostMarketingBetaUnlockRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof MarketingApi
+     */
+    public postMarketingBetaUnlock(requestParameters: MarketingApiPostMarketingBetaUnlockRequest, options?: RawAxiosRequestConfig) {
+        return MarketingApiFp(this.configuration).postMarketingBetaUnlock(requestParameters.marketingBetaUnlockIn, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -8142,18 +8210,6 @@ export class MarketingApi extends BaseAPI {
      */
     public postMarketingBroadcastsByIdTest(requestParameters: MarketingApiPostMarketingBroadcastsByIdTestRequest, options?: RawAxiosRequestConfig) {
         return MarketingApiFp(this.configuration).postMarketingBroadcastsByIdTest(requestParameters.id, requestParameters.marketingTestIn, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Adds a post to the content calendar. Channel and body are required. A scheduledAt in the future makes the post \"scheduled\" and the durable sweep publishes it when it comes due — claimed once, so a post publishes at most once; without one it stays a draft.
-     * @summary Adds a post to the content calendar.
-     * @param {MarketingApiPostMarketingCalendarRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof MarketingApi
-     */
-    public postMarketingCalendar(requestParameters: MarketingApiPostMarketingCalendarRequest, options?: RawAxiosRequestConfig) {
-        return MarketingApiFp(this.configuration).postMarketingCalendar(requestParameters.marketingCalendarPost, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -8445,15 +8501,15 @@ export class MarketingApi extends BaseAPI {
     }
 
     /**
-     * Replaces a post\'s editable fields. It is a full write, not a patch, and it RESETS the lifecycle from the schedule: a scheduledAt makes the post \"scheduled\" again and none makes it a draft — so editing a failed post requeues it rather than leaving it stuck.
-     * @summary Replaces a post\'s editable fields.
-     * @param {MarketingApiPutMarketingCalendarByIdRequest} requestParameters Request parameters.
+     * Updates the controlled beta cohort policy. Omitted fields keep their current values; dailyAdmitLimit=0 switches admission to manual SuperAdmin approval only (Founders still auto-admit when autoAdmitFounders is true).  SuperAdmin only.
+     * @summary Updates the controlled beta cohort policy.
+     * @param {MarketingApiPutMarketingBetaPolicyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof MarketingApi
      */
-    public putMarketingCalendarById(requestParameters: MarketingApiPutMarketingCalendarByIdRequest, options?: RawAxiosRequestConfig) {
-        return MarketingApiFp(this.configuration).putMarketingCalendarById(requestParameters.id, requestParameters.marketingCalendarPost, options).then((request) => request(this.axios, this.basePath));
+    public putMarketingBetaPolicy(requestParameters: MarketingApiPutMarketingBetaPolicyRequest, options?: RawAxiosRequestConfig) {
+        return MarketingApiFp(this.configuration).putMarketingBetaPolicy(requestParameters.marketingBetaPolicyIn, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

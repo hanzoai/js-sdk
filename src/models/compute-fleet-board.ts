@@ -16,6 +16,9 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { ComputeFleetUnit } from './compute-fleet-unit';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { ComputeSourceFailure } from './compute-source-failure';
 
 /**
  * 
@@ -23,6 +26,12 @@ import type { ComputeFleetUnit } from './compute-fleet-unit';
  * @interface ComputeFleetBoard
  */
 export interface ComputeFleetBoard {
+    /**
+     * Degraded identifies unavailable sources. Queue counts for BYO workers are unknown when the queue is listed here.
+     * @type {Array<ComputeSourceFailure>}
+     * @memberof ComputeFleetBoard
+     */
+    'degraded'?: Array<ComputeSourceFailure>;
     /**
      * Units is the union across sources — agent run-targets, BYO workers, BYO clusters and Visor machines — each row naming the source it came from.
      * @type {Array<ComputeFleetUnit>}

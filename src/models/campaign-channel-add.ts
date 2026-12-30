@@ -39,7 +39,13 @@ export interface CampaignChannelAdd {
      */
     'kind'?: string;
     /**
-     * Platform is the provider within the kind — meta, google, x, instagram, or the email provider.
+     * Placements lists target ad surfaces for this channel (e.g. facebook, instagram, reddit). Optional.
+     * @type {Array<string>}
+     * @memberof CampaignChannelAdd
+     */
+    'placements'?: Array<string>;
+    /**
+     * Platform is the provider within the kind — meta, google, x, instagram, reddit, linkedin, or the email provider.
      * @type {string}
      * @memberof CampaignChannelAdd
      */

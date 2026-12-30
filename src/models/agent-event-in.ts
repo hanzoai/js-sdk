@@ -44,5 +44,11 @@ export interface AgentEventIn {
      * @memberof AgentEventIn
      */
     'payload'?: any;
+    /**
+     * RequestID names this append so it can be made again safely: a second append to the same session with the same id stores nothing and answers with the turn the first one stored; the same id with another turn is refused 422. Up to 256 bytes, no control characters. Leave it out and every append is its own turn.
+     * @type {string}
+     * @memberof AgentEventIn
+     */
+    'requestId'?: string;
 }
 

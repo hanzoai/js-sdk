@@ -33,7 +33,7 @@ export interface GitPushFile {
      */
     'encoding'?: string;
     /**
-     * Path is repo-relative. Absolute or traversing paths, and paths inside .git, are refused. A path that changes CI (.hanzo/workflows, .github/workflows, .forgejo, .gitea) needs an org admin.
+     * Path is repo-relative. Absolute or traversing paths, and paths inside .git, are refused. A path that changes CI (.hanzo/workflows, .github/workflows) needs an org admin.
      * @type {string}
      * @memberof GitPushFile
      */

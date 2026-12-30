@@ -21,31 +21,31 @@
  */
 export interface TaskBoardView {
     /**
-     * CreatedAt is when the board was created, in unix seconds. 0 on a forge board for the same reason Description is absent.
+     * CreatedAt is when the board was created, in unix seconds. 0 on Hanzo Factory board for the same reason Description is absent.
      * @type {number}
      * @memberof TaskBoardView
      */
     'createdAt'?: number;
     /**
-     * Description is whatever an index board was created with. Absent on a forge board: this projection takes the repository\'s name and nothing else about the repository.
+     * Description is whatever an index board was created with. Absent on Hanzo Factory board: this projection takes the repository\'s name and nothing else about the repository.
      * @type {string}
      * @memberof TaskBoardView
      */
     'description'?: string;
     /**
-     * ID is the board\'s opaque handle, and it is NOT how you address it — Key is. Its shape says which source answered: a forge board\'s is the repository\'s full name (\"hanzoai/cloud\"), an index board\'s a minted \"prj_\" id.
+     * ID is the board\'s opaque handle, and it is NOT how you address it — Key is. Its shape says which source answered: Hanzo Factory board\'s is the repository\'s full name (\"hanzoai/cloud\"), an index board\'s a minted \"prj_\" id.
      * @type {string}
      * @memberof TaskBoardView
      */
     'id'?: string;
     /**
-     * Key addresses the board everywhere else — /v1/task/projects/<key>/issues — and prefixes every issue identifier on it. An index board\'s key is 2-8 uppercase alphanumerics starting with a letter (\"ENG\", \"OPS2\") and is matched case-insensitively; a forge board\'s is the repository name as the forge spells it.
+     * Key addresses the board everywhere else — /v1/task/projects/<key>/issues — and prefixes every issue identifier on it. An index board\'s key is 2-8 uppercase alphanumerics starting with a letter (\"ENG\", \"OPS2\") and is matched case-insensitively; Hanzo Factory board\'s is the repository name as Hanzo Factory spells it.
      * @type {string}
      * @memberof TaskBoardView
      */
     'key'?: string;
     /**
-     * Name is the board\'s display name. For a forge board it is the repository name, so it equals Key; an index board carries its own.
+     * Name is the board\'s display name. For Hanzo Factory board it is the repository name, so it equals Key; an index board carries its own.
      * @type {string}
      * @memberof TaskBoardView
      */
@@ -57,7 +57,7 @@ export interface TaskBoardView {
      */
     'org'?: string;
     /**
-     * UpdatedAt is when the board record last changed, in unix seconds — the BOARD, not the work on it, so filing an issue does not move it. 0 on a forge board.
+     * UpdatedAt is when the board record last changed, in unix seconds — the BOARD, not the work on it, so filing an issue does not move it. 0 on Hanzo Factory board.
      * @type {number}
      * @memberof TaskBoardView
      */

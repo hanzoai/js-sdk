@@ -51,7 +51,7 @@ export interface SocialSocialPost {
      */
     'error'?: string;
     /**
-     * ExternalGroup is the Postiz group the post belongs to (optional).
+     * ExternalGroup is the employee or brand group the post belongs to (optional).
      * @type {string}
      * @memberof SocialSocialPost
      */
@@ -63,13 +63,7 @@ export interface SocialSocialPost {
      */
     'externalId'?: string;
     /**
-     * ExternalIDPostiz is the Postiz post id, set only for origin=postiz rows.
-     * @type {string}
-     * @memberof SocialSocialPost
-     */
-    'externalIdPostiz'?: string;
-    /**
-     * ExternalIntegrationId is the Postiz integration id that published it.
+     * ExternalIntegrationId is the upstream connector account id that published it, when set.
      * @type {string}
      * @memberof SocialSocialPost
      */
@@ -87,13 +81,13 @@ export interface SocialSocialPost {
      */
     'media'?: Array<string>;
     /**
-     * Origin is who owns the post: \"native\" (a Hanzo user created it) or \"postiz\" (mirrored from Postiz via ingest/poller). Mirrored posts are read-only — clients may not create, update, publish or schedule them.
+     * Origin records the post\'s creation source (\"native\").
      * @type {string}
      * @memberof SocialSocialPost
      */
     'origin'?: string;
     /**
-     * ReleaseURL is the live URL Postiz returned for the published post.
+     * ReleaseURL is the public permalink of the published post when returned by the network.
      * @type {string}
      * @memberof SocialSocialPost
      */
@@ -105,7 +99,7 @@ export interface SocialSocialPost {
      */
     'scheduleAt'?: number;
     /**
-     * Status is the post\'s lifecycle state: draft, scheduled, published or failed. A fifth, transient publishing state exists while a publish attempt holds the claim; it is never settable from a request and a caller sees it only if it reads a post mid-attempt.
+     * Status is the post\'s lifecycle state: draft or scheduled (set by the caller), then submitted, published, failed or rejected (the provider\'s answer). A transient publishing state exists while a publish attempt holds the claim; it is never settable from a request.
      * @type {string}
      * @memberof SocialSocialPost
      */

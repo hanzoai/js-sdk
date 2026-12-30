@@ -13,6 +13,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { ComputeComputeReceiptEnvelope } from './compute-compute-receipt-envelope';
 
 /**
  * 
@@ -26,6 +29,24 @@ export interface ComputeJobCanceled {
      * @memberof ComputeJobCanceled
      */
     'canceled'?: string;
+    /**
+     * FencingToken is the authoritative post-cancel Quasar fencing epoch that fences out any active worker.
+     * @type {number}
+     * @memberof ComputeJobCanceled
+     */
+    'fencing_token'?: number;
+    /**
+     * LeaseKey is the canonical Quasar job lease key that was fenced.
+     * @type {string}
+     * @memberof ComputeJobCanceled
+     */
+    'lease_key'?: string;
+    /**
+     * Receipt is the FIPS 204 ML-DSA-65 signed cancellation receipt.
+     * @type {ComputeComputeReceiptEnvelope}
+     * @memberof ComputeJobCanceled
+     */
+    'receipt'?: ComputeComputeReceiptEnvelope;
     /**
      * Run is the run id the cancel was applied to.
      * @type {string}

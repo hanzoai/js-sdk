@@ -39,6 +39,12 @@ export interface BillingInvoice {
      */
     'amountPaidCents'?: number;
     /**
+     * ClientRef is the optional caller-supplied reference stored on the invoice.
+     * @type {string}
+     * @memberof BillingInvoice
+     */
+    'clientRef'?: string;
+    /**
      * CreatedAt is when the draft was raised, RFC3339.
      * @type {string}
      * @memberof BillingInvoice

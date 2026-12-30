@@ -21,6 +21,12 @@
  */
 export interface ComputeJobCancel {
     /**
+     * FencingToken optionally pins the minimum expected Quasar job lease epoch; a stale lower token is rejected fail-closed with 409 Conflict.
+     * @type {number}
+     * @memberof ComputeJobCancel
+     */
+    'fencing_token'?: number;
+    /**
      * ID is the job (activity) id, from the URL path.
      * @type {string}
      * @memberof ComputeJobCancel

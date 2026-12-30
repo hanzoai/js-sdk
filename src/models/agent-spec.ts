@@ -53,5 +53,11 @@ export interface AgentSpec {
      * @memberof AgentSpec
      */
     'os'?: string;
+    /**
+     * ReadOnlyRuns says this machine\'s harness can run one routed run against a read-only workspace, without commit, push or PR, and refuses one it cannot honour. Absent or false means unsupported: a read-only run is never sent here. It is advertised by the harness itself, not inferred from os/arch/GPUs.
+     * @type {boolean}
+     * @memberof AgentSpec
+     */
+    'readOnlyRuns'?: boolean;
 }
 

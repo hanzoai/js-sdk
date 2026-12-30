@@ -22,6 +22,8 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
+import type { CloudflareAIGatewayCreate } from '../models';
+// @ts-ignore
 import type { CloudflareAISearchInstanceCreate } from '../models';
 // @ts-ignore
 import type { CloudflareAISearchInstanceUpdate } from '../models';
@@ -61,6 +63,44 @@ import type { ProblemDetails } from '../models';
  */
 export const CloudflareApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * Deletes a Cloudflare AI Gateway from the org\'s Cloudflare account. Requires org admin.
+         * @summary Deletes a Cloudflare AI Gateway from the org\'s Cloudflare account.
+         * @param {string} id ID is the Cloudflare AI Gateway slug.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteCloudflareAiGatewayById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteCloudflareAiGatewayById', 'id', id)
+            const localVarPath = `/v1/cloudflare/ai-gateway/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * Deletes an AI Search instance from the org\'s own namespace, and its index with it. Requires org admin.
          * @summary Deletes an AI Search instance from the org\'s own namespace, and its index with it.
@@ -397,6 +437,93 @@ export const CloudflareApiAxiosParamCreator = function (configuration?: Configur
             }
 
             const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists the Cloudflare AI Gateways on the org\'s Cloudflare account. Any org member may read.
+         * @summary Lists the Cloudflare AI Gateways on the org\'s Cloudflare account.
+         * @param {string} [page] Page is the 1-based page of AI Gateways to return.
+         * @param {string} [perPage] PerPage is how many AI Gateways one page holds.
+         * @param {string} [search] Search filters gateways whose id contains this substring.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCloudflareAiGateway: async (page?: string, perPage?: string, search?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/cloudflare/ai-gateway`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (perPage !== undefined) {
+                localVarQueryParameter['per_page'] = perPage;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reads one Cloudflare AI Gateway on the org\'s Cloudflare account. Any org member may read.
+         * @summary Reads one Cloudflare AI Gateway on the org\'s Cloudflare account.
+         * @param {string} id ID is the Cloudflare AI Gateway slug.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCloudflareAiGatewayById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getCloudflareAiGatewayById', 'id', id)
+            const localVarPath = `/v1/cloudflare/ai-gateway/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -1103,6 +1230,46 @@ export const CloudflareApiAxiosParamCreator = function (configuration?: Configur
             };
         },
         /**
+         * Creates a Cloudflare AI Gateway on the org\'s Cloudflare account and relays Cloudflare\'s gateway record. Requires org admin.
+         * @summary Creates a Cloudflare AI Gateway on the org\'s Cloudflare account and relays Cloudflare\'s gateway record.
+         * @param {CloudflareAIGatewayCreate} cloudflareAIGatewayCreate 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCloudflareAiGateway: async (cloudflareAIGatewayCreate: CloudflareAIGatewayCreate, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'cloudflareAIGatewayCreate' is not null or undefined
+            assertParamExists('postCloudflareAiGateway', 'cloudflareAIGatewayCreate', cloudflareAIGatewayCreate)
+            const localVarPath = `/v1/cloudflare/ai-gateway`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(cloudflareAIGatewayCreate, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Creates an AI Search instance in the org\'s own namespace on its Cloudflare account and relays Cloudflare\'s record of it. The namespace is derived from the org and is not a parameter: a body naming another namespace, `default` included, is refused with 400 before anything reaches Cloudflare. Every other field is forwarded as written. Create the namespace first (POST /v1/cloudflare/ai-search/namespace). Requires org admin.
          * @summary Creates an AI Search instance in the org\'s own namespace on its Cloudflare account and relays Cloudflare\'s record of it.
          * @param {CloudflareAISearchInstanceCreate} cloudflareAISearchInstanceCreate 
@@ -1745,6 +1912,19 @@ export const CloudflareApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CloudflareApiAxiosParamCreator(configuration)
     return {
         /**
+         * Deletes a Cloudflare AI Gateway from the org\'s Cloudflare account. Requires org admin.
+         * @summary Deletes a Cloudflare AI Gateway from the org\'s Cloudflare account.
+         * @param {string} id ID is the Cloudflare AI Gateway slug.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteCloudflareAiGatewayById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteCloudflareAiGatewayById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CloudflareApi.deleteCloudflareAiGatewayById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Deletes an AI Search instance from the org\'s own namespace, and its index with it. Requires org admin.
          * @summary Deletes an AI Search instance from the org\'s own namespace, and its index with it.
          * @param {string} instance Instance is the AI Search instance id.
@@ -1862,6 +2042,34 @@ export const CloudflareApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deleteCloudflareWorkersZonesByZoneRoutesByRoute(zone, route, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CloudflareApi.deleteCloudflareWorkersZonesByZoneRoutesByRoute']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists the Cloudflare AI Gateways on the org\'s Cloudflare account. Any org member may read.
+         * @summary Lists the Cloudflare AI Gateways on the org\'s Cloudflare account.
+         * @param {string} [page] Page is the 1-based page of AI Gateways to return.
+         * @param {string} [perPage] PerPage is how many AI Gateways one page holds.
+         * @param {string} [search] Search filters gateways whose id contains this substring.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCloudflareAiGateway(page?: string, perPage?: string, search?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCloudflareAiGateway(page, perPage, search, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CloudflareApi.getCloudflareAiGateway']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reads one Cloudflare AI Gateway on the org\'s Cloudflare account. Any org member may read.
+         * @summary Reads one Cloudflare AI Gateway on the org\'s Cloudflare account.
+         * @param {string} id ID is the Cloudflare AI Gateway slug.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCloudflareAiGatewayById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCloudflareAiGatewayById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CloudflareApi.getCloudflareAiGatewayById']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -2087,6 +2295,19 @@ export const CloudflareApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Creates a Cloudflare AI Gateway on the org\'s Cloudflare account and relays Cloudflare\'s gateway record. Requires org admin.
+         * @summary Creates a Cloudflare AI Gateway on the org\'s Cloudflare account and relays Cloudflare\'s gateway record.
+         * @param {CloudflareAIGatewayCreate} cloudflareAIGatewayCreate 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postCloudflareAiGateway(cloudflareAIGatewayCreate: CloudflareAIGatewayCreate, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postCloudflareAiGateway(cloudflareAIGatewayCreate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CloudflareApi.postCloudflareAiGateway']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Creates an AI Search instance in the org\'s own namespace on its Cloudflare account and relays Cloudflare\'s record of it. The namespace is derived from the org and is not a parameter: a body naming another namespace, `default` included, is refused with 400 before anything reaches Cloudflare. Every other field is forwarded as written. Create the namespace first (POST /v1/cloudflare/ai-search/namespace). Requires org admin.
          * @summary Creates an AI Search instance in the org\'s own namespace on its Cloudflare account and relays Cloudflare\'s record of it.
          * @param {CloudflareAISearchInstanceCreate} cloudflareAISearchInstanceCreate 
@@ -2301,6 +2522,16 @@ export const CloudflareApiFactory = function (configuration?: Configuration, bas
     const localVarFp = CloudflareApiFp(configuration)
     return {
         /**
+         * Deletes a Cloudflare AI Gateway from the org\'s Cloudflare account. Requires org admin.
+         * @summary Deletes a Cloudflare AI Gateway from the org\'s Cloudflare account.
+         * @param {CloudflareApiDeleteCloudflareAiGatewayByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteCloudflareAiGatewayById(requestParameters: CloudflareApiDeleteCloudflareAiGatewayByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<any> {
+            return localVarFp.deleteCloudflareAiGatewayById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Deletes an AI Search instance from the org\'s own namespace, and its index with it. Requires org admin.
          * @summary Deletes an AI Search instance from the org\'s own namespace, and its index with it.
          * @param {CloudflareApiDeleteCloudflareAiSearchInstancesByInstanceRequest} requestParameters Request parameters.
@@ -2389,6 +2620,26 @@ export const CloudflareApiFactory = function (configuration?: Configuration, bas
          */
         deleteCloudflareWorkersZonesByZoneRoutesByRoute(requestParameters: CloudflareApiDeleteCloudflareWorkersZonesByZoneRoutesByRouteRequest, options?: RawAxiosRequestConfig): AxiosPromise<any> {
             return localVarFp.deleteCloudflareWorkersZonesByZoneRoutesByRoute(requestParameters.zone, requestParameters.route, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists the Cloudflare AI Gateways on the org\'s Cloudflare account. Any org member may read.
+         * @summary Lists the Cloudflare AI Gateways on the org\'s Cloudflare account.
+         * @param {CloudflareApiGetCloudflareAiGatewayRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCloudflareAiGateway(requestParameters: CloudflareApiGetCloudflareAiGatewayRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<any> {
+            return localVarFp.getCloudflareAiGateway(requestParameters.page, requestParameters.perPage, requestParameters.search, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reads one Cloudflare AI Gateway on the org\'s Cloudflare account. Any org member may read.
+         * @summary Reads one Cloudflare AI Gateway on the org\'s Cloudflare account.
+         * @param {CloudflareApiGetCloudflareAiGatewayByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCloudflareAiGatewayById(requestParameters: CloudflareApiGetCloudflareAiGatewayByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<any> {
+            return localVarFp.getCloudflareAiGatewayById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
          * Lists the AI Search instances in the org\'s own namespace on its Cloudflare account. Instances in any other namespace, `default` included, are not this org\'s and are never listed. Any org member may read.
@@ -2546,6 +2797,16 @@ export const CloudflareApiFactory = function (configuration?: Configuration, bas
             return localVarFp.getCloudflareZonesByZoneAnalytics(requestParameters.zone, requestParameters.since, requestParameters.until, requestParameters.continuous, options).then((request) => request(axios, basePath));
         },
         /**
+         * Creates a Cloudflare AI Gateway on the org\'s Cloudflare account and relays Cloudflare\'s gateway record. Requires org admin.
+         * @summary Creates a Cloudflare AI Gateway on the org\'s Cloudflare account and relays Cloudflare\'s gateway record.
+         * @param {CloudflareApiPostCloudflareAiGatewayRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCloudflareAiGateway(requestParameters: CloudflareApiPostCloudflareAiGatewayRequest, options?: RawAxiosRequestConfig): AxiosPromise<any> {
+            return localVarFp.postCloudflareAiGateway(requestParameters.cloudflareAIGatewayCreate, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Creates an AI Search instance in the org\'s own namespace on its Cloudflare account and relays Cloudflare\'s record of it. The namespace is derived from the org and is not a parameter: a body naming another namespace, `default` included, is refused with 400 before anything reaches Cloudflare. Every other field is forwarded as written. Create the namespace first (POST /v1/cloudflare/ai-search/namespace). Requires org admin.
          * @summary Creates an AI Search instance in the org\'s own namespace on its Cloudflare account and relays Cloudflare\'s record of it.
          * @param {CloudflareApiPostCloudflareAiSearchInstancesRequest} requestParameters Request parameters.
@@ -2699,6 +2960,20 @@ export const CloudflareApiFactory = function (configuration?: Configuration, bas
 };
 
 /**
+ * Request parameters for deleteCloudflareAiGatewayById operation in CloudflareApi.
+ * @export
+ * @interface CloudflareApiDeleteCloudflareAiGatewayByIdRequest
+ */
+export interface CloudflareApiDeleteCloudflareAiGatewayByIdRequest {
+    /**
+     * ID is the Cloudflare AI Gateway slug.
+     * @type {string}
+     * @memberof CloudflareApiDeleteCloudflareAiGatewayById
+     */
+    readonly id: string
+}
+
+/**
  * Request parameters for deleteCloudflareAiSearchInstancesByInstance operation in CloudflareApi.
  * @export
  * @interface CloudflareApiDeleteCloudflareAiSearchInstancesByInstanceRequest
@@ -2843,6 +3118,48 @@ export interface CloudflareApiDeleteCloudflareWorkersZonesByZoneRoutesByRouteReq
      * @memberof CloudflareApiDeleteCloudflareWorkersZonesByZoneRoutesByRoute
      */
     readonly route: string
+}
+
+/**
+ * Request parameters for getCloudflareAiGateway operation in CloudflareApi.
+ * @export
+ * @interface CloudflareApiGetCloudflareAiGatewayRequest
+ */
+export interface CloudflareApiGetCloudflareAiGatewayRequest {
+    /**
+     * Page is the 1-based page of AI Gateways to return.
+     * @type {string}
+     * @memberof CloudflareApiGetCloudflareAiGateway
+     */
+    readonly page?: string
+
+    /**
+     * PerPage is how many AI Gateways one page holds.
+     * @type {string}
+     * @memberof CloudflareApiGetCloudflareAiGateway
+     */
+    readonly perPage?: string
+
+    /**
+     * Search filters gateways whose id contains this substring.
+     * @type {string}
+     * @memberof CloudflareApiGetCloudflareAiGateway
+     */
+    readonly search?: string
+}
+
+/**
+ * Request parameters for getCloudflareAiGatewayById operation in CloudflareApi.
+ * @export
+ * @interface CloudflareApiGetCloudflareAiGatewayByIdRequest
+ */
+export interface CloudflareApiGetCloudflareAiGatewayByIdRequest {
+    /**
+     * ID is the Cloudflare AI Gateway slug.
+     * @type {string}
+     * @memberof CloudflareApiGetCloudflareAiGatewayById
+     */
+    readonly id: string
 }
 
 /**
@@ -3133,6 +3450,20 @@ export interface CloudflareApiGetCloudflareZonesByZoneAnalyticsRequest {
 }
 
 /**
+ * Request parameters for postCloudflareAiGateway operation in CloudflareApi.
+ * @export
+ * @interface CloudflareApiPostCloudflareAiGatewayRequest
+ */
+export interface CloudflareApiPostCloudflareAiGatewayRequest {
+    /**
+     * 
+     * @type {CloudflareAIGatewayCreate}
+     * @memberof CloudflareApiPostCloudflareAiGateway
+     */
+    readonly cloudflareAIGatewayCreate: CloudflareAIGatewayCreate
+}
+
+/**
  * Request parameters for postCloudflareAiSearchInstances operation in CloudflareApi.
  * @export
  * @interface CloudflareApiPostCloudflareAiSearchInstancesRequest
@@ -3413,6 +3744,18 @@ export interface CloudflareApiPutCloudflareWorkersScriptsByScriptRequest {
  */
 export class CloudflareApi extends BaseAPI {
     /**
+     * Deletes a Cloudflare AI Gateway from the org\'s Cloudflare account. Requires org admin.
+     * @summary Deletes a Cloudflare AI Gateway from the org\'s Cloudflare account.
+     * @param {CloudflareApiDeleteCloudflareAiGatewayByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CloudflareApi
+     */
+    public deleteCloudflareAiGatewayById(requestParameters: CloudflareApiDeleteCloudflareAiGatewayByIdRequest, options?: RawAxiosRequestConfig) {
+        return CloudflareApiFp(this.configuration).deleteCloudflareAiGatewayById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Deletes an AI Search instance from the org\'s own namespace, and its index with it. Requires org admin.
      * @summary Deletes an AI Search instance from the org\'s own namespace, and its index with it.
      * @param {CloudflareApiDeleteCloudflareAiSearchInstancesByInstanceRequest} requestParameters Request parameters.
@@ -3518,6 +3861,30 @@ export class CloudflareApi extends BaseAPI {
      */
     public deleteCloudflareWorkersZonesByZoneRoutesByRoute(requestParameters: CloudflareApiDeleteCloudflareWorkersZonesByZoneRoutesByRouteRequest, options?: RawAxiosRequestConfig) {
         return CloudflareApiFp(this.configuration).deleteCloudflareWorkersZonesByZoneRoutesByRoute(requestParameters.zone, requestParameters.route, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists the Cloudflare AI Gateways on the org\'s Cloudflare account. Any org member may read.
+     * @summary Lists the Cloudflare AI Gateways on the org\'s Cloudflare account.
+     * @param {CloudflareApiGetCloudflareAiGatewayRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CloudflareApi
+     */
+    public getCloudflareAiGateway(requestParameters: CloudflareApiGetCloudflareAiGatewayRequest = {}, options?: RawAxiosRequestConfig) {
+        return CloudflareApiFp(this.configuration).getCloudflareAiGateway(requestParameters.page, requestParameters.perPage, requestParameters.search, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reads one Cloudflare AI Gateway on the org\'s Cloudflare account. Any org member may read.
+     * @summary Reads one Cloudflare AI Gateway on the org\'s Cloudflare account.
+     * @param {CloudflareApiGetCloudflareAiGatewayByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CloudflareApi
+     */
+    public getCloudflareAiGatewayById(requestParameters: CloudflareApiGetCloudflareAiGatewayByIdRequest, options?: RawAxiosRequestConfig) {
+        return CloudflareApiFp(this.configuration).getCloudflareAiGatewayById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -3705,6 +4072,18 @@ export class CloudflareApi extends BaseAPI {
      */
     public getCloudflareZonesByZoneAnalytics(requestParameters: CloudflareApiGetCloudflareZonesByZoneAnalyticsRequest, options?: RawAxiosRequestConfig) {
         return CloudflareApiFp(this.configuration).getCloudflareZonesByZoneAnalytics(requestParameters.zone, requestParameters.since, requestParameters.until, requestParameters.continuous, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creates a Cloudflare AI Gateway on the org\'s Cloudflare account and relays Cloudflare\'s gateway record. Requires org admin.
+     * @summary Creates a Cloudflare AI Gateway on the org\'s Cloudflare account and relays Cloudflare\'s gateway record.
+     * @param {CloudflareApiPostCloudflareAiGatewayRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CloudflareApi
+     */
+    public postCloudflareAiGateway(requestParameters: CloudflareApiPostCloudflareAiGatewayRequest, options?: RawAxiosRequestConfig) {
+        return CloudflareApiFp(this.configuration).postCloudflareAiGateway(requestParameters.cloudflareAIGatewayCreate, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

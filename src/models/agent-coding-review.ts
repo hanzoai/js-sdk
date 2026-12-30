@@ -27,7 +27,7 @@ export interface AgentCodingReview {
      */
     'at'?: string;
     /**
-     * Author is the reviewer\'s forge login.
+     * Author is the reviewer\'s Factory login.
      * @type {string}
      * @memberof AgentCodingReview
      */

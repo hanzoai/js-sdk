@@ -16,6 +16,9 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { BillingMoney } from './billing-money';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { BillingReceiptEnvelopeV1 } from './billing-receipt-envelope-v1';
 
 /**
  * 
@@ -53,6 +56,12 @@ export interface BillingUsageReport {
      * @memberof BillingUsageReport
      */
     'project'?: string;
+    /**
+     * Receipt optionally carries a canonical signed ReceiptEnvelopeV1 binding commitments, Quasar fencing token, and ML-DSA-65 signature to this debit.
+     * @type {BillingReceiptEnvelopeV1}
+     * @memberof BillingUsageReport
+     */
+    'receipt'?: BillingReceiptEnvelopeV1;
     /**
      * Service scopes the debit for spend caps and attributes it to a product, as a lowercase slug. Empty takes the reporting application\'s name.
      * @type {string}

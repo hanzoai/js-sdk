@@ -105,6 +105,12 @@ export interface IamCert {
      */
     'id'?: string;
     /**
+     * LegacyInterop explicitly opts a signing Cert into a legacy classical algorithm (RS256, RS512, ES256, ES384, ES512).  WARNING: Enabling legacy classical cryptography exposes tokens signed by this Cert to quantum-vulnerable algorithms (Shor\'s algorithm against RSA/ECDSA). Omit this field (default false) to enforce native post-quantum ML-DSA-65 (FIPS 204).
+     * @type {boolean}
+     * @memberof IamCert
+     */
+    'legacyInterop'?: boolean;
+    /**
      * 
      * @type {string}
      * @memberof IamCert

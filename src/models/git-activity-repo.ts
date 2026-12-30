@@ -39,7 +39,7 @@ export interface GitActivityRepo {
      */
     'description'?: string;
     /**
-     * Forge is its page on the forge.
+     * Forge is its page on Hanzo Factory.
      * @type {string}
      * @memberof GitActivityRepo
      */
@@ -75,7 +75,7 @@ export interface GitActivityRepo {
      */
     'merges'?: number;
     /**
-     * Mirror is whether the forge pulls it from github.com.
+     * Mirror is whether Hanzo Factory pulls it from github.com.
      * @type {boolean}
      * @memberof GitActivityRepo
      */
@@ -105,7 +105,7 @@ export interface GitActivityRepo {
      */
     'repo'?: string;
     /**
-     * Stars is its stars on the forge.
+     * Stars is its stars on Hanzo Factory.
      * @type {number}
      * @memberof GitActivityRepo
      */

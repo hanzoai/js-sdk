@@ -21,17 +21,41 @@
  */
 export interface AdUpdateCampaignIn {
     /**
-     * Account is the provider ad-account this campaign runs on (Meta act_<id>). Optional.
+     * Account is the provider ad-account this campaign runs on (Meta act_<id>, Reddit account id, LinkedIn sponsored account). Optional.
      * @type {string}
      * @memberof AdUpdateCampaignIn
      */
     'account'?: string;
+    /**
+     * AdSetID is an existing provider ad set or ad group identifier. Optional.
+     * @type {string}
+     * @memberof AdUpdateCampaignIn
+     */
+    'adset_id'?: string;
     /**
      * Budget is the campaign budget in MINOR units (cents). Negative values clamp to 0.
      * @type {number}
      * @memberof AdUpdateCampaignIn
      */
     'budget'?: number;
+    /**
+     * CreativeID is an existing provider creative identifier. Optional.
+     * @type {string}
+     * @memberof AdUpdateCampaignIn
+     */
+    'creative_id'?: string;
+    /**
+     * LandingURL is the destination URL promoted by the campaign\'s ad creatives. Optional.
+     * @type {string}
+     * @memberof AdUpdateCampaignIn
+     */
+    'landing_url'?: string;
+    /**
+     * MaxDailyBudgetCents is the hard ceiling on daily budget in MINOR units (cents) during scaling. Optional.
+     * @type {number}
+     * @memberof AdUpdateCampaignIn
+     */
+    'max_daily_budget_cents'?: number;
     /**
      * Name is the campaign\'s display label. Required; trimmed and bounded to 1024 bytes.
      * @type {string}
@@ -45,11 +69,29 @@ export interface AdUpdateCampaignIn {
      */
     'objective'?: string;
     /**
-     * Platform is the ad network: meta, google, tiktok or x. Empty defaults to meta.
+     * PageID is the Facebook Page identifier used to publish Meta ad creatives. Optional.
+     * @type {string}
+     * @memberof AdUpdateCampaignIn
+     */
+    'page_id'?: string;
+    /**
+     * Placements lists target ad surfaces (e.g. facebook, instagram, reddit). Optional.
+     * @type {Array<string>}
+     * @memberof AdUpdateCampaignIn
+     */
+    'placements'?: Array<string>;
+    /**
+     * Platform is the ad network: meta, google, tiktok, x, reddit or linkedin. Empty defaults to meta.
      * @type {string}
      * @memberof AdUpdateCampaignIn
      */
     'platform'?: string;
+    /**
+     * ScaleFactor is the multiplier applied when scaling budget up or down (e.g. 1.20). Optional.
+     * @type {number}
+     * @memberof AdUpdateCampaignIn
+     */
+    'scale_factor'?: number;
     /**
      * Spend is the amount spent so far in MINOR units (cents). Negative values clamp to 0.
      * @type {number}
@@ -62,5 +104,11 @@ export interface AdUpdateCampaignIn {
      * @memberof AdUpdateCampaignIn
      */
     'status'?: string;
+    /**
+     * TargetCPACents is the target CPA threshold in MINOR units (cents) for automated scaling rules. Optional.
+     * @type {number}
+     * @memberof AdUpdateCampaignIn
+     */
+    'target_cpa_cents'?: number;
 }
 

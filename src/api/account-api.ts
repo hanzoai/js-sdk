@@ -48,7 +48,7 @@ import type { ProblemDetails } from '../models';
 export const AccountApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * Revokes exactly one API key, by id. Every other key keeps working. The key stays listed as revoked, with who revoked it and when, and can never be used again. IAM refuses it at once; cloud caches a resolved key for up to 60 seconds, so a request inside that window may still be served.  A member revokes their own keys; an org admin revokes any of the org\'s, and revoking someone else\'s is recorded on the audit trail.
+         * Revokes exactly one API key, by id. Every other key keeps working. The key stays listed as revoked, with who revoked it and when, and can never be used again. IAM refuses it at once; cloud caches a resolved key for up to 60 seconds, so a request inside that window may still be served (an IAM readback verifies authoritative IAM state, not fleet-wide cache invalidation).  A member revokes their own keys; an org admin revokes any of the org\'s, and revoking someone else\'s is recorded on the audit trail.
          * @summary Revokes exactly one API key, by id.
          * @param {string} id ID is the key to act on, from the path.
          * @param {*} [options] Override http request option.
@@ -477,7 +477,7 @@ export const AccountApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = AccountApiAxiosParamCreator(configuration)
     return {
         /**
-         * Revokes exactly one API key, by id. Every other key keeps working. The key stays listed as revoked, with who revoked it and when, and can never be used again. IAM refuses it at once; cloud caches a resolved key for up to 60 seconds, so a request inside that window may still be served.  A member revokes their own keys; an org admin revokes any of the org\'s, and revoking someone else\'s is recorded on the audit trail.
+         * Revokes exactly one API key, by id. Every other key keeps working. The key stays listed as revoked, with who revoked it and when, and can never be used again. IAM refuses it at once; cloud caches a resolved key for up to 60 seconds, so a request inside that window may still be served (an IAM readback verifies authoritative IAM state, not fleet-wide cache invalidation).  A member revokes their own keys; an org admin revokes any of the org\'s, and revoking someone else\'s is recorded on the audit trail.
          * @summary Revokes exactly one API key, by id.
          * @param {string} id ID is the key to act on, from the path.
          * @param {*} [options] Override http request option.
@@ -629,7 +629,7 @@ export const AccountApiFactory = function (configuration?: Configuration, basePa
     const localVarFp = AccountApiFp(configuration)
     return {
         /**
-         * Revokes exactly one API key, by id. Every other key keeps working. The key stays listed as revoked, with who revoked it and when, and can never be used again. IAM refuses it at once; cloud caches a resolved key for up to 60 seconds, so a request inside that window may still be served.  A member revokes their own keys; an org admin revokes any of the org\'s, and revoking someone else\'s is recorded on the audit trail.
+         * Revokes exactly one API key, by id. Every other key keeps working. The key stays listed as revoked, with who revoked it and when, and can never be used again. IAM refuses it at once; cloud caches a resolved key for up to 60 seconds, so a request inside that window may still be served (an IAM readback verifies authoritative IAM state, not fleet-wide cache invalidation).  A member revokes their own keys; an org admin revokes any of the org\'s, and revoking someone else\'s is recorded on the audit trail.
          * @summary Revokes exactly one API key, by id.
          * @param {AccountApiDeleteAccountKeysByIdRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -864,7 +864,7 @@ export interface AccountApiPostAccountOrgsRequest {
  */
 export class AccountApi extends BaseAPI {
     /**
-     * Revokes exactly one API key, by id. Every other key keeps working. The key stays listed as revoked, with who revoked it and when, and can never be used again. IAM refuses it at once; cloud caches a resolved key for up to 60 seconds, so a request inside that window may still be served.  A member revokes their own keys; an org admin revokes any of the org\'s, and revoking someone else\'s is recorded on the audit trail.
+     * Revokes exactly one API key, by id. Every other key keeps working. The key stays listed as revoked, with who revoked it and when, and can never be used again. IAM refuses it at once; cloud caches a resolved key for up to 60 seconds, so a request inside that window may still be served (an IAM readback verifies authoritative IAM state, not fleet-wide cache invalidation).  A member revokes their own keys; an org admin revokes any of the org\'s, and revoking someone else\'s is recorded on the audit trail.
      * @summary Revokes exactly one API key, by id.
      * @param {AccountApiDeleteAccountKeysByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.

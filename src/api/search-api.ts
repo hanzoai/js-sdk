@@ -22,17 +22,420 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
+import type { AskRequest } from '../models';
+// @ts-ignore
 import type { ProblemDetails } from '../models';
+// @ts-ignore
+import type { SearchCatalogPage } from '../models';
+// @ts-ignore
+import type { SearchCategory } from '../models';
+// @ts-ignore
+import type { SearchCategoryIn } from '../models';
+// @ts-ignore
+import type { SearchDeleted } from '../models';
 // @ts-ignore
 import type { SearchFusion } from '../models';
 // @ts-ignore
+import type { SearchReport } from '../models';
+// @ts-ignore
 import type { SearchRequest } from '../models';
+// @ts-ignore
+import type { SearchSeoAuditIn } from '../models';
+// @ts-ignore
+import type { SearchSeoAuditOut } from '../models';
+// @ts-ignore
+import type { SearchSeoBacklinkIn } from '../models';
+// @ts-ignore
+import type { SearchSeoBacklinkOut } from '../models';
+// @ts-ignore
+import type { SearchSeoCompetitorIn } from '../models';
+// @ts-ignore
+import type { SearchSeoCompetitorOut } from '../models';
+// @ts-ignore
+import type { SearchSeoIdeaIn } from '../models';
+// @ts-ignore
+import type { SearchSeoIdeaOut } from '../models';
+// @ts-ignore
+import type { SearchSeoKeywordIn } from '../models';
+// @ts-ignore
+import type { SearchSeoKeywordOut } from '../models';
+// @ts-ignore
+import type { SearchSeoRankIn } from '../models';
+// @ts-ignore
+import type { SearchSeoRankOut } from '../models';
+// @ts-ignore
+import type { SearchSeoRateOut } from '../models';
+// @ts-ignore
+import type { SearchTaxon } from '../models';
+// @ts-ignore
+import type { SearchTaxonIn } from '../models';
+// @ts-ignore
+import type { SearchTaxonomy } from '../models';
+// @ts-ignore
+import type { SearchWebQuestion } from '../models';
 /**
  * SearchApi - axios parameter creator
  * @export
  */
 export const SearchApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * Removes one empty category. A category that still has taxa filed under it is refused with 409 and a count: deleting the label off a group must never silently take the products wearing it, and the alternative — orphan rows naming a category that no longer exists — is a catalogue that cannot be rendered. Move or delete its taxa first. An id no category holds is a 404.
+         * @summary Removes one empty category.
+         * @param {string} id ID is the slug to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteTaxonomyCategoriesById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteTaxonomyCategoriesById', 'id', id)
+            const localVarPath = `/v1/taxonomy/categories/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Removes one product from the catalogue. An id no taxon holds is a 404. To take a product out of view without losing what was written about it, set `published` to false instead.
+         * @summary Removes one product from the catalogue.
+         * @param {string} id ID is the slug to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteTaxonomyTaxaById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteTaxonomyTaxaById', 'id', id)
+            const localVarPath = `/v1/taxonomy/taxa/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Searches AND browses the cross-org catalog: every project, app and site the fleet has built, whichever org built it.  It reads TWO corpora and returns them as one page — the published, world-readable catalog that every caller sees, plus the caller\'s OWN org\'s private entries when the request carries a validated principal. Each row says which it came from in `scope`, so a client can warn before sharing a link. An anonymous caller simply gets the published one; no filter can ever widen a caller into another tenant\'s corpus, because the query that would return it is never run for them.  A request with no q is a browse rather than a search, and both answer the same shape: the page, the total before paging, and the facet counts over the whole matching set.
+         * @summary Searches AND browses the cross-org catalog: every project, app and site the fleet has built, whichever org built it.
+         * @param {string} [q] Q is the free-text query the lexical index scores relevance on. Empty is a browse rather than a search — the same request either way.
+         * @param {string} [org] Org narrows to one builder org: hanzo | lux | zoo. Case-insensitive.
+         * @param {string} [kind] Kind narrows to repo | site. Case-insensitive.
+         * @param {string} [origin] Origin narrows to what a row IS to you: template | community | third-party | product. This is the axis the two hanzo.app lanes are cut on.
+         * @param {string} [archetype] Archetype narrows to one project archetype. Case-insensitive.
+         * @param {string} [language] Language narrows to one implementation language. Case-insensitive.
+         * @param {string} [template] Template narrows a lane to ONE lineage: the id of the parent everything returned was forked from.
+         * @param {string} [forkable] Forkable is tri-state: \&quot;true\&quot; selects the forkable rows, \&quot;false\&quot; selects the rest, and anything else — including absent — applies no filter at all.
+         * @param {string} [limit] Limit caps the page at 200, default 50. A value that is not a non-negative integer falls back to the default.
+         * @param {string} [offset] Offset is where the page starts, default 0, with the same tolerance.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCatalog: async (q?: string, org?: string, kind?: string, origin?: string, archetype?: string, language?: string, template?: string, forkable?: string, limit?: string, offset?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/catalog`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (kind !== undefined) {
+                localVarQueryParameter['kind'] = kind;
+            }
+
+            if (origin !== undefined) {
+                localVarQueryParameter['origin'] = origin;
+            }
+
+            if (archetype !== undefined) {
+                localVarQueryParameter['archetype'] = archetype;
+            }
+
+            if (language !== undefined) {
+                localVarQueryParameter['language'] = language;
+            }
+
+            if (template !== undefined) {
+                localVarQueryParameter['template'] = template;
+            }
+
+            if (forkable !== undefined) {
+                localVarQueryParameter['forkable'] = forkable;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the product catalogue as this caller sees it: the PLATFORM catalogue — Hanzo\'s own products, the part that is true for everyone — plus the caller\'s own org\'s rows, every category in display order and each carrying the products filed under it in theirs. Another customer\'s rows are never in it. It is readable signed out, and a signed-out visitor gets the platform catalogue alone, which is what the marketing landing renders from.  Where the caller\'s org and the platform hold the same id, the caller\'s own row is the one served. That rule exists because ids are unique per ORG and not globally — two customers may each have a \"crm\", and refusing the second would tell one of them the other exists — so a collision with the platform is possible by construction and something has to win deterministically. Yours does: your own catalogue is the one you edited.  `?brand=` narrows it the way a brand\'s own console does: only the categories that brand admits, and within them only the taxa scoped to it. An unpublished row is served only to whoever may edit it — a SuperAdmin for the platform\'s, an org admin for their own — so a product can be staged before anyone sees it without becoming invisible to the person staging it.
+         * @summary Returns the product catalogue as this caller sees it: the PLATFORM catalogue — Hanzo\'s own products, the part that is true for everyone — plus the caller\'s own org\'s rows, every category in display order and each carrying the products filed under it in theirs.
+         * @param {string} [brand] Brand returns only what that brand\&#39;s console shows — the categories it admits, and within them the taxa scoped to it. Empty returns everything.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTaxonomy: async (brand?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/taxonomy`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (brand !== undefined) {
+                localVarQueryParameter['brand'] = brand;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Answers a natural-language question about the CALLER\'S OWN org, from real figures rather than from the model\'s memory.  The question is classified to a grounded domain, that domain\'s read runs IN-PROCESS under the caller\'s own credentials, and only then is the result narrated. So the figures and their sources are the domain\'s, resolved before any model call and never altered by one — a wrong answer is a wrong query, never an invention.  Domains: books (the org\'s ledger), projects (what is built and what of it is deployed), git (the org\'s repositories and what changed in them), and web (search, news, research, deep). A validated principal is required; the answer is scoped to that principal\'s org and nothing else.
+         * @summary Ask a grounded question about your own org
+         * @param {AskRequest} [askRequest] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAsk: async (askRequest?: AskRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/ask`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(askRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Creates or replaces one category and returns it as stored. The id in the URL is the one it is filed under whatever the body says, so a category can never be written under a name it was not addressed by — which also makes create and replace the same act, and is why there is no POST beside this.  Platform SuperAdmin only: one catalogue serves every tenant, so an org admin who could rename a category would rename it for all of them.
+         * @summary Creates or replaces one category and returns it as stored.
+         * @param {string} id ID is the category slug to write, from the path.
+         * @param {SearchCategoryIn} searchCategoryIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putTaxonomyCategoriesById: async (id: string, searchCategoryIn: SearchCategoryIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('putTaxonomyCategoriesById', 'id', id)
+            // verify required parameter 'searchCategoryIn' is not null or undefined
+            assertParamExists('putTaxonomyCategoriesById', 'searchCategoryIn', searchCategoryIn)
+            const localVarPath = `/v1/taxonomy/categories/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(searchCategoryIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Creates or replaces one product and returns it as stored. The id in the URL is the one it is filed under whatever the body says. The category must already exist — a taxon naming a category that does not is refused with 400 rather than stored where nothing can render it.  A taxon opens exactly one way: `route` for a product the console renders itself, or `href` for one that genuinely lives at its own domain. Giving both, or neither, is refused.  Platform SuperAdmin only.
+         * @summary Creates or replaces one product and returns it as stored.
+         * @param {string} id ID is the taxon slug to write, from the path.
+         * @param {SearchTaxonIn} searchTaxonIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putTaxonomyTaxaById: async (id: string, searchTaxonIn: SearchTaxonIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('putTaxonomyTaxaById', 'id', id)
+            // verify required parameter 'searchTaxonIn' is not null or undefined
+            assertParamExists('putTaxonomyTaxaById', 'searchTaxonIn', searchTaxonIn)
+            const localVarPath = `/v1/taxonomy/taxa/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(searchTaxonIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Researches a question on the live web and answers it with its sources cited.  This is the DEEP one. It plans the question into topics, runs several web searches, FETCHES AND READS the pages it finds, ranks them, and writes a grounded answer with inline markdown citations. Use it for anything that needs evidence, comparison or current fact — \"what changed in X\", \"compare A and B\", \"is this claim true\". For a plain list of links, use search_web instead; for one page you already have the URL of, use read_page.  `mode` buys depth: `search` is a single fast pass, `news` biases to recency, `research` plans and iterates, `deep` surveys widest. `sources` narrows the evidence to `web`, `news`, `academic`, `github`, `reddit` or `x` — each becomes a site-scoped search, which is how this reaches X/Twitter posts.  EVERY CITATION IS A PAGE THIS CALL FETCHED. That is a property of the text and not an instruction to the model: each source is fenced with a per-request nonce so a crawled page cannot print itself a source number, and every markdown link in the answer is checked against the gathered set before it is returned. So a link in `answer` always appears in `sources`, and a page that was not read cannot be cited.  It is BOUNDED and it degrades rather than failing: a mode\'s rounds, wall clock and token ceiling all cap it, and a search that finds little or a page that will not load yields a thinner answer, never an error. A validated principal is required, and the answer is billed once to that principal\'s org.
+         * @summary Research a question on the live web and answer it with sources cited
+         * @param {SearchWebQuestion} searchWebQuestion 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        researchWeb: async (searchWebQuestion: SearchWebQuestion, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'searchWebQuestion' is not null or undefined
+            assertParamExists('researchWeb', 'searchWebQuestion', searchWebQuestion)
+            const localVarPath = `/v1/ask/web`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(searchWebQuestion, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * Is the typed op behind POST /v1/search. It does exactly two things the in-process entry point must not do: resolve the tenant from the validated principal, and refuse when there is none. Everything else is ForOrg.
          * @summary Hybrid search over the org\'s own corpora
@@ -73,6 +476,280 @@ export const SearchApiAxiosParamCreator = function (configuration?: Configuratio
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * Fetches one page and reports what it gets wrong.  It returns the page\'s on-page score, its title and description, how much readable text it carries, and the full set of named checks — is it https, does it have one h1, is the title duplicated, is it slow, is it a redirect, is anything on it broken. It is the technical half of search visibility, and it is the half a developer can act on this afternoon.  ONE PAGE, LIVE, IN THIS REQUEST. It is deliberately not a site crawl: a crawl is a job with a lifecycle, and this answers the same questions about the page somebody is actually looking at, now, with no task id to poll. Point it at the pages that matter one at a time.  It is priced per page fetched, which is one.
+         * @summary Fetch one page and report what it gets wrong
+         * @param {SearchSeoAuditIn} searchSeoAuditIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        seoAudit: async (searchSeoAuditIn: SearchSeoAuditIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'searchSeoAuditIn' is not null or undefined
+            assertParamExists('seoAudit', 'searchSeoAuditIn', searchSeoAuditIn)
+            const localVarPath = `/v1/seo/audit`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(searchSeoAuditIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Summarises who links to a target.  It returns the authority score, how many links point at it and from how many distinct sites, how many of those are broken, and how much of the profile reads as spam. Distinct sites is the number to read: a thousand links from one domain is one endorsement, and a profile that grew fast in links and not in domains is usually a profile somebody bought.  The target can be a whole domain, a subdomain, or one page URL — the summary is scoped to whatever is named. It is priced per request, so a domain with ten million links costs the same as one with ten.
+         * @summary Who links to a target, and how much of it is broken or spam
+         * @param {SearchSeoBacklinkIn} searchSeoBacklinkIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        seoBacklink: async (searchSeoBacklinkIn: SearchSeoBacklinkIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'searchSeoBacklinkIn' is not null or undefined
+            assertParamExists('seoBacklink', 'searchSeoBacklinkIn', searchSeoBacklinkIn)
+            const localVarPath = `/v1/seo/backlinks`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(searchSeoBacklinkIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Names the domains that place for the same phrases.  Given a set of phrases it returns the sites that appear across them, with each one\'s average position, how many of the phrases it places for, its share of the available attention and the visits that earns. It answers \"who am I actually up against here\", which is a different question from \"who do I think my competitors are\" and frequently a different answer.  Pair it with seoRank: this says who is in the race, seoRank says where any one of them finishes. It is priced per row, so Limit decides the cost.
+         * @summary The domains that place for the same phrases
+         * @param {SearchSeoCompetitorIn} searchSeoCompetitorIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        seoCompetitor: async (searchSeoCompetitorIn: SearchSeoCompetitorIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'searchSeoCompetitorIn' is not null or undefined
+            assertParamExists('seoCompetitor', 'searchSeoCompetitorIn', searchSeoCompetitorIn)
+            const localVarPath = `/v1/seo/competitors`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(searchSeoCompetitorIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Grows a seed phrase into the phrases nobody named yet.  It takes phrases you have and returns phrases in the same category that you do not — relevant rather than merely containing the seed — each with its search volume, click cost, competition and how hard its first page is to reach. This is where a keyword list comes FROM; seoKeyword is where a list you already have gets measured.  It is priced per row, so Limit is the knob that decides what the call costs. Total says how many more there were.
+         * @summary Grow a seed phrase into the phrases nobody named yet
+         * @param {SearchSeoIdeaIn} searchSeoIdeaIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        seoIdea: async (searchSeoIdeaIn: SearchSeoIdeaIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'searchSeoIdeaIn' is not null or undefined
+            assertParamExists('seoIdea', 'searchSeoIdeaIn', searchSeoIdeaIn)
+            const localVarPath = `/v1/seo/ideas`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(searchSeoIdeaIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Measures phrases the caller already has.  It answers, for each phrase named, how many people search it in a month, what an advertising click on it costs, and how contested that advertising is. This is the ground fact of search: everything else on this surface is a question about phrases, and this is the one that says whether a phrase is worth having.  Give it phrases you already suspect. To find phrases you have not thought of, use seoIdea; to find the ones a site already places for, use seoRank.  The market defaults to the United States in English. It is priced per request rather than per phrase, so asking about fifty phrases costs what asking about one does.
+         * @summary How often named phrases are searched, and what a click costs
+         * @param {SearchSeoKeywordIn} searchSeoKeywordIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        seoKeyword: async (searchSeoKeywordIn: SearchSeoKeywordIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'searchSeoKeywordIn' is not null or undefined
+            assertParamExists('seoKeyword', 'searchSeoKeywordIn', searchSeoKeywordIn)
+            const localVarPath = `/v1/seo/keywords`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(searchSeoKeywordIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reports every phrase a domain already places for.  For each one it gives the phrase, the position on the results page, the page of the site that placed, that result\'s headline, the phrase\'s monthly searches and the visits the placement is estimated to earn. It is the single most direct question about a site\'s search visibility — yours or a competitor\'s, since it takes any domain.  Position is the ABSOLUTE rank, counting every element on the page — the ads, the answer boxes, the map — because that is what a person scrolling actually passes. An organic-only rank flatters a result that sits below half a screen of other things.  It is priced per row, so Limit decides what the call costs, and Total says how many more there were.
+         * @summary Every phrase a domain already places for, with its position
+         * @param {SearchSeoRankIn} searchSeoRankIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        seoRank: async (searchSeoRankIn: SearchSeoRankIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'searchSeoRankIn' is not null or undefined
+            assertParamExists('seoRank', 'searchSeoRankIn', searchSeoRankIn)
+            const localVarPath = `/v1/seo/rankings`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(searchSeoRankIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Publishes what every call on this surface costs.  The numbers are read from the upstream\'s own published price list, not from a table kept here, so a price change on their side moves this card within the hour and moves what is debited with it. That is the whole of the pricing model: this surface resells at cost, and the cost is theirs to state.  A row has two numbers because a call has two costs: a flat charge for asking, and a charge per row returned. An op priced per request reports zero for the second, and for one priced per row the total is `request + result x limit` — which is the amount your balance is authorized against before the call, and roughly what you will be debited after it.  It is a read and it is free: asking what something costs must not require the balance that would pay for it. If the upstream cannot be reached the card comes back empty rather than stale — a price nobody can confirm is not a price.
+         * @summary What each call on this surface costs, from the vendor\'s own list
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        seoRate: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/seo/rates`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -83,6 +760,121 @@ export const SearchApiAxiosParamCreator = function (configuration?: Configuratio
 export const SearchApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = SearchApiAxiosParamCreator(configuration)
     return {
+        /**
+         * Removes one empty category. A category that still has taxa filed under it is refused with 409 and a count: deleting the label off a group must never silently take the products wearing it, and the alternative — orphan rows naming a category that no longer exists — is a catalogue that cannot be rendered. Move or delete its taxa first. An id no category holds is a 404.
+         * @summary Removes one empty category.
+         * @param {string} id ID is the slug to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteTaxonomyCategoriesById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SearchDeleted>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteTaxonomyCategoriesById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SearchApi.deleteTaxonomyCategoriesById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Removes one product from the catalogue. An id no taxon holds is a 404. To take a product out of view without losing what was written about it, set `published` to false instead.
+         * @summary Removes one product from the catalogue.
+         * @param {string} id ID is the slug to act on, from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteTaxonomyTaxaById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SearchDeleted>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteTaxonomyTaxaById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SearchApi.deleteTaxonomyTaxaById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Searches AND browses the cross-org catalog: every project, app and site the fleet has built, whichever org built it.  It reads TWO corpora and returns them as one page — the published, world-readable catalog that every caller sees, plus the caller\'s OWN org\'s private entries when the request carries a validated principal. Each row says which it came from in `scope`, so a client can warn before sharing a link. An anonymous caller simply gets the published one; no filter can ever widen a caller into another tenant\'s corpus, because the query that would return it is never run for them.  A request with no q is a browse rather than a search, and both answer the same shape: the page, the total before paging, and the facet counts over the whole matching set.
+         * @summary Searches AND browses the cross-org catalog: every project, app and site the fleet has built, whichever org built it.
+         * @param {string} [q] Q is the free-text query the lexical index scores relevance on. Empty is a browse rather than a search — the same request either way.
+         * @param {string} [org] Org narrows to one builder org: hanzo | lux | zoo. Case-insensitive.
+         * @param {string} [kind] Kind narrows to repo | site. Case-insensitive.
+         * @param {string} [origin] Origin narrows to what a row IS to you: template | community | third-party | product. This is the axis the two hanzo.app lanes are cut on.
+         * @param {string} [archetype] Archetype narrows to one project archetype. Case-insensitive.
+         * @param {string} [language] Language narrows to one implementation language. Case-insensitive.
+         * @param {string} [template] Template narrows a lane to ONE lineage: the id of the parent everything returned was forked from.
+         * @param {string} [forkable] Forkable is tri-state: \&quot;true\&quot; selects the forkable rows, \&quot;false\&quot; selects the rest, and anything else — including absent — applies no filter at all.
+         * @param {string} [limit] Limit caps the page at 200, default 50. A value that is not a non-negative integer falls back to the default.
+         * @param {string} [offset] Offset is where the page starts, default 0, with the same tolerance.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getCatalog(q?: string, org?: string, kind?: string, origin?: string, archetype?: string, language?: string, template?: string, forkable?: string, limit?: string, offset?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SearchCatalogPage>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCatalog(q, org, kind, origin, archetype, language, template, forkable, limit, offset, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SearchApi.getCatalog']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the product catalogue as this caller sees it: the PLATFORM catalogue — Hanzo\'s own products, the part that is true for everyone — plus the caller\'s own org\'s rows, every category in display order and each carrying the products filed under it in theirs. Another customer\'s rows are never in it. It is readable signed out, and a signed-out visitor gets the platform catalogue alone, which is what the marketing landing renders from.  Where the caller\'s org and the platform hold the same id, the caller\'s own row is the one served. That rule exists because ids are unique per ORG and not globally — two customers may each have a \"crm\", and refusing the second would tell one of them the other exists — so a collision with the platform is possible by construction and something has to win deterministically. Yours does: your own catalogue is the one you edited.  `?brand=` narrows it the way a brand\'s own console does: only the categories that brand admits, and within them only the taxa scoped to it. An unpublished row is served only to whoever may edit it — a SuperAdmin for the platform\'s, an org admin for their own — so a product can be staged before anyone sees it without becoming invisible to the person staging it.
+         * @summary Returns the product catalogue as this caller sees it: the PLATFORM catalogue — Hanzo\'s own products, the part that is true for everyone — plus the caller\'s own org\'s rows, every category in display order and each carrying the products filed under it in theirs.
+         * @param {string} [brand] Brand returns only what that brand\&#39;s console shows — the categories it admits, and within them the taxa scoped to it. Empty returns everything.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getTaxonomy(brand?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SearchTaxonomy>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTaxonomy(brand, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SearchApi.getTaxonomy']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Answers a natural-language question about the CALLER\'S OWN org, from real figures rather than from the model\'s memory.  The question is classified to a grounded domain, that domain\'s read runs IN-PROCESS under the caller\'s own credentials, and only then is the result narrated. So the figures and their sources are the domain\'s, resolved before any model call and never altered by one — a wrong answer is a wrong query, never an invention.  Domains: books (the org\'s ledger), projects (what is built and what of it is deployed), git (the org\'s repositories and what changed in them), and web (search, news, research, deep). A validated principal is required; the answer is scoped to that principal\'s org and nothing else.
+         * @summary Ask a grounded question about your own org
+         * @param {AskRequest} [askRequest] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postAsk(askRequest?: AskRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postAsk(askRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SearchApi.postAsk']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Creates or replaces one category and returns it as stored. The id in the URL is the one it is filed under whatever the body says, so a category can never be written under a name it was not addressed by — which also makes create and replace the same act, and is why there is no POST beside this.  Platform SuperAdmin only: one catalogue serves every tenant, so an org admin who could rename a category would rename it for all of them.
+         * @summary Creates or replaces one category and returns it as stored.
+         * @param {string} id ID is the category slug to write, from the path.
+         * @param {SearchCategoryIn} searchCategoryIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async putTaxonomyCategoriesById(id: string, searchCategoryIn: SearchCategoryIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SearchCategory>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.putTaxonomyCategoriesById(id, searchCategoryIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SearchApi.putTaxonomyCategoriesById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Creates or replaces one product and returns it as stored. The id in the URL is the one it is filed under whatever the body says. The category must already exist — a taxon naming a category that does not is refused with 400 rather than stored where nothing can render it.  A taxon opens exactly one way: `route` for a product the console renders itself, or `href` for one that genuinely lives at its own domain. Giving both, or neither, is refused.  Platform SuperAdmin only.
+         * @summary Creates or replaces one product and returns it as stored.
+         * @param {string} id ID is the taxon slug to write, from the path.
+         * @param {SearchTaxonIn} searchTaxonIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async putTaxonomyTaxaById(id: string, searchTaxonIn: SearchTaxonIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SearchTaxon>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.putTaxonomyTaxaById(id, searchTaxonIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SearchApi.putTaxonomyTaxaById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Researches a question on the live web and answers it with its sources cited.  This is the DEEP one. It plans the question into topics, runs several web searches, FETCHES AND READS the pages it finds, ranks them, and writes a grounded answer with inline markdown citations. Use it for anything that needs evidence, comparison or current fact — \"what changed in X\", \"compare A and B\", \"is this claim true\". For a plain list of links, use search_web instead; for one page you already have the URL of, use read_page.  `mode` buys depth: `search` is a single fast pass, `news` biases to recency, `research` plans and iterates, `deep` surveys widest. `sources` narrows the evidence to `web`, `news`, `academic`, `github`, `reddit` or `x` — each becomes a site-scoped search, which is how this reaches X/Twitter posts.  EVERY CITATION IS A PAGE THIS CALL FETCHED. That is a property of the text and not an instruction to the model: each source is fenced with a per-request nonce so a crawled page cannot print itself a source number, and every markdown link in the answer is checked against the gathered set before it is returned. So a link in `answer` always appears in `sources`, and a page that was not read cannot be cited.  It is BOUNDED and it degrades rather than failing: a mode\'s rounds, wall clock and token ceiling all cap it, and a search that finds little or a page that will not load yields a thinner answer, never an error. A validated principal is required, and the answer is billed once to that principal\'s org.
+         * @summary Research a question on the live web and answer it with sources cited
+         * @param {SearchWebQuestion} searchWebQuestion 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async researchWeb(searchWebQuestion: SearchWebQuestion, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SearchReport>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.researchWeb(searchWebQuestion, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SearchApi.researchWeb']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
         /**
          * Is the typed op behind POST /v1/search. It does exactly two things the in-process entry point must not do: resolve the tenant from the validated principal, and refuse when there is none. Everything else is ForOrg.
          * @summary Hybrid search over the org\'s own corpora
@@ -96,6 +888,96 @@ export const SearchApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['SearchApi.search']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * Fetches one page and reports what it gets wrong.  It returns the page\'s on-page score, its title and description, how much readable text it carries, and the full set of named checks — is it https, does it have one h1, is the title duplicated, is it slow, is it a redirect, is anything on it broken. It is the technical half of search visibility, and it is the half a developer can act on this afternoon.  ONE PAGE, LIVE, IN THIS REQUEST. It is deliberately not a site crawl: a crawl is a job with a lifecycle, and this answers the same questions about the page somebody is actually looking at, now, with no task id to poll. Point it at the pages that matter one at a time.  It is priced per page fetched, which is one.
+         * @summary Fetch one page and report what it gets wrong
+         * @param {SearchSeoAuditIn} searchSeoAuditIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async seoAudit(searchSeoAuditIn: SearchSeoAuditIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SearchSeoAuditOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.seoAudit(searchSeoAuditIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SearchApi.seoAudit']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Summarises who links to a target.  It returns the authority score, how many links point at it and from how many distinct sites, how many of those are broken, and how much of the profile reads as spam. Distinct sites is the number to read: a thousand links from one domain is one endorsement, and a profile that grew fast in links and not in domains is usually a profile somebody bought.  The target can be a whole domain, a subdomain, or one page URL — the summary is scoped to whatever is named. It is priced per request, so a domain with ten million links costs the same as one with ten.
+         * @summary Who links to a target, and how much of it is broken or spam
+         * @param {SearchSeoBacklinkIn} searchSeoBacklinkIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async seoBacklink(searchSeoBacklinkIn: SearchSeoBacklinkIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SearchSeoBacklinkOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.seoBacklink(searchSeoBacklinkIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SearchApi.seoBacklink']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Names the domains that place for the same phrases.  Given a set of phrases it returns the sites that appear across them, with each one\'s average position, how many of the phrases it places for, its share of the available attention and the visits that earns. It answers \"who am I actually up against here\", which is a different question from \"who do I think my competitors are\" and frequently a different answer.  Pair it with seoRank: this says who is in the race, seoRank says where any one of them finishes. It is priced per row, so Limit decides the cost.
+         * @summary The domains that place for the same phrases
+         * @param {SearchSeoCompetitorIn} searchSeoCompetitorIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async seoCompetitor(searchSeoCompetitorIn: SearchSeoCompetitorIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SearchSeoCompetitorOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.seoCompetitor(searchSeoCompetitorIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SearchApi.seoCompetitor']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Grows a seed phrase into the phrases nobody named yet.  It takes phrases you have and returns phrases in the same category that you do not — relevant rather than merely containing the seed — each with its search volume, click cost, competition and how hard its first page is to reach. This is where a keyword list comes FROM; seoKeyword is where a list you already have gets measured.  It is priced per row, so Limit is the knob that decides what the call costs. Total says how many more there were.
+         * @summary Grow a seed phrase into the phrases nobody named yet
+         * @param {SearchSeoIdeaIn} searchSeoIdeaIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async seoIdea(searchSeoIdeaIn: SearchSeoIdeaIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SearchSeoIdeaOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.seoIdea(searchSeoIdeaIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SearchApi.seoIdea']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Measures phrases the caller already has.  It answers, for each phrase named, how many people search it in a month, what an advertising click on it costs, and how contested that advertising is. This is the ground fact of search: everything else on this surface is a question about phrases, and this is the one that says whether a phrase is worth having.  Give it phrases you already suspect. To find phrases you have not thought of, use seoIdea; to find the ones a site already places for, use seoRank.  The market defaults to the United States in English. It is priced per request rather than per phrase, so asking about fifty phrases costs what asking about one does.
+         * @summary How often named phrases are searched, and what a click costs
+         * @param {SearchSeoKeywordIn} searchSeoKeywordIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async seoKeyword(searchSeoKeywordIn: SearchSeoKeywordIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SearchSeoKeywordOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.seoKeyword(searchSeoKeywordIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SearchApi.seoKeyword']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reports every phrase a domain already places for.  For each one it gives the phrase, the position on the results page, the page of the site that placed, that result\'s headline, the phrase\'s monthly searches and the visits the placement is estimated to earn. It is the single most direct question about a site\'s search visibility — yours or a competitor\'s, since it takes any domain.  Position is the ABSOLUTE rank, counting every element on the page — the ads, the answer boxes, the map — because that is what a person scrolling actually passes. An organic-only rank flatters a result that sits below half a screen of other things.  It is priced per row, so Limit decides what the call costs, and Total says how many more there were.
+         * @summary Every phrase a domain already places for, with its position
+         * @param {SearchSeoRankIn} searchSeoRankIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async seoRank(searchSeoRankIn: SearchSeoRankIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SearchSeoRankOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.seoRank(searchSeoRankIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SearchApi.seoRank']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Publishes what every call on this surface costs.  The numbers are read from the upstream\'s own published price list, not from a table kept here, so a price change on their side moves this card within the hour and moves what is debited with it. That is the whole of the pricing model: this surface resells at cost, and the cost is theirs to state.  A row has two numbers because a call has two costs: a flat charge for asking, and a charge per row returned. An op priced per request reports zero for the second, and for one priced per row the total is `request + result x limit` — which is the amount your balance is authorized against before the call, and roughly what you will be debited after it.  It is a read and it is free: asking what something costs must not require the balance that would pay for it. If the upstream cannot be reached the card comes back empty rather than stale — a price nobody can confirm is not a price.
+         * @summary What each call on this surface costs, from the vendor\'s own list
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async seoRate(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SearchSeoRateOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.seoRate(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SearchApi.seoRate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -107,6 +989,86 @@ export const SearchApiFactory = function (configuration?: Configuration, basePat
     const localVarFp = SearchApiFp(configuration)
     return {
         /**
+         * Removes one empty category. A category that still has taxa filed under it is refused with 409 and a count: deleting the label off a group must never silently take the products wearing it, and the alternative — orphan rows naming a category that no longer exists — is a catalogue that cannot be rendered. Move or delete its taxa first. An id no category holds is a 404.
+         * @summary Removes one empty category.
+         * @param {SearchApiDeleteTaxonomyCategoriesByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteTaxonomyCategoriesById(requestParameters: SearchApiDeleteTaxonomyCategoriesByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<SearchDeleted> {
+            return localVarFp.deleteTaxonomyCategoriesById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Removes one product from the catalogue. An id no taxon holds is a 404. To take a product out of view without losing what was written about it, set `published` to false instead.
+         * @summary Removes one product from the catalogue.
+         * @param {SearchApiDeleteTaxonomyTaxaByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteTaxonomyTaxaById(requestParameters: SearchApiDeleteTaxonomyTaxaByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<SearchDeleted> {
+            return localVarFp.deleteTaxonomyTaxaById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Searches AND browses the cross-org catalog: every project, app and site the fleet has built, whichever org built it.  It reads TWO corpora and returns them as one page — the published, world-readable catalog that every caller sees, plus the caller\'s OWN org\'s private entries when the request carries a validated principal. Each row says which it came from in `scope`, so a client can warn before sharing a link. An anonymous caller simply gets the published one; no filter can ever widen a caller into another tenant\'s corpus, because the query that would return it is never run for them.  A request with no q is a browse rather than a search, and both answer the same shape: the page, the total before paging, and the facet counts over the whole matching set.
+         * @summary Searches AND browses the cross-org catalog: every project, app and site the fleet has built, whichever org built it.
+         * @param {SearchApiGetCatalogRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getCatalog(requestParameters: SearchApiGetCatalogRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<SearchCatalogPage> {
+            return localVarFp.getCatalog(requestParameters.q, requestParameters.org, requestParameters.kind, requestParameters.origin, requestParameters.archetype, requestParameters.language, requestParameters.template, requestParameters.forkable, requestParameters.limit, requestParameters.offset, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the product catalogue as this caller sees it: the PLATFORM catalogue — Hanzo\'s own products, the part that is true for everyone — plus the caller\'s own org\'s rows, every category in display order and each carrying the products filed under it in theirs. Another customer\'s rows are never in it. It is readable signed out, and a signed-out visitor gets the platform catalogue alone, which is what the marketing landing renders from.  Where the caller\'s org and the platform hold the same id, the caller\'s own row is the one served. That rule exists because ids are unique per ORG and not globally — two customers may each have a \"crm\", and refusing the second would tell one of them the other exists — so a collision with the platform is possible by construction and something has to win deterministically. Yours does: your own catalogue is the one you edited.  `?brand=` narrows it the way a brand\'s own console does: only the categories that brand admits, and within them only the taxa scoped to it. An unpublished row is served only to whoever may edit it — a SuperAdmin for the platform\'s, an org admin for their own — so a product can be staged before anyone sees it without becoming invisible to the person staging it.
+         * @summary Returns the product catalogue as this caller sees it: the PLATFORM catalogue — Hanzo\'s own products, the part that is true for everyone — plus the caller\'s own org\'s rows, every category in display order and each carrying the products filed under it in theirs.
+         * @param {SearchApiGetTaxonomyRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getTaxonomy(requestParameters: SearchApiGetTaxonomyRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<SearchTaxonomy> {
+            return localVarFp.getTaxonomy(requestParameters.brand, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Answers a natural-language question about the CALLER\'S OWN org, from real figures rather than from the model\'s memory.  The question is classified to a grounded domain, that domain\'s read runs IN-PROCESS under the caller\'s own credentials, and only then is the result narrated. So the figures and their sources are the domain\'s, resolved before any model call and never altered by one — a wrong answer is a wrong query, never an invention.  Domains: books (the org\'s ledger), projects (what is built and what of it is deployed), git (the org\'s repositories and what changed in them), and web (search, news, research, deep). A validated principal is required; the answer is scoped to that principal\'s org and nothing else.
+         * @summary Ask a grounded question about your own org
+         * @param {SearchApiPostAskRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAsk(requestParameters: SearchApiPostAskRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postAsk(requestParameters.askRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Creates or replaces one category and returns it as stored. The id in the URL is the one it is filed under whatever the body says, so a category can never be written under a name it was not addressed by — which also makes create and replace the same act, and is why there is no POST beside this.  Platform SuperAdmin only: one catalogue serves every tenant, so an org admin who could rename a category would rename it for all of them.
+         * @summary Creates or replaces one category and returns it as stored.
+         * @param {SearchApiPutTaxonomyCategoriesByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putTaxonomyCategoriesById(requestParameters: SearchApiPutTaxonomyCategoriesByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<SearchCategory> {
+            return localVarFp.putTaxonomyCategoriesById(requestParameters.id, requestParameters.searchCategoryIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Creates or replaces one product and returns it as stored. The id in the URL is the one it is filed under whatever the body says. The category must already exist — a taxon naming a category that does not is refused with 400 rather than stored where nothing can render it.  A taxon opens exactly one way: `route` for a product the console renders itself, or `href` for one that genuinely lives at its own domain. Giving both, or neither, is refused.  Platform SuperAdmin only.
+         * @summary Creates or replaces one product and returns it as stored.
+         * @param {SearchApiPutTaxonomyTaxaByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putTaxonomyTaxaById(requestParameters: SearchApiPutTaxonomyTaxaByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<SearchTaxon> {
+            return localVarFp.putTaxonomyTaxaById(requestParameters.id, requestParameters.searchTaxonIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Researches a question on the live web and answers it with its sources cited.  This is the DEEP one. It plans the question into topics, runs several web searches, FETCHES AND READS the pages it finds, ranks them, and writes a grounded answer with inline markdown citations. Use it for anything that needs evidence, comparison or current fact — \"what changed in X\", \"compare A and B\", \"is this claim true\". For a plain list of links, use search_web instead; for one page you already have the URL of, use read_page.  `mode` buys depth: `search` is a single fast pass, `news` biases to recency, `research` plans and iterates, `deep` surveys widest. `sources` narrows the evidence to `web`, `news`, `academic`, `github`, `reddit` or `x` — each becomes a site-scoped search, which is how this reaches X/Twitter posts.  EVERY CITATION IS A PAGE THIS CALL FETCHED. That is a property of the text and not an instruction to the model: each source is fenced with a per-request nonce so a crawled page cannot print itself a source number, and every markdown link in the answer is checked against the gathered set before it is returned. So a link in `answer` always appears in `sources`, and a page that was not read cannot be cited.  It is BOUNDED and it degrades rather than failing: a mode\'s rounds, wall clock and token ceiling all cap it, and a search that finds little or a page that will not load yields a thinner answer, never an error. A validated principal is required, and the answer is billed once to that principal\'s org.
+         * @summary Research a question on the live web and answer it with sources cited
+         * @param {SearchApiResearchWebRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        researchWeb(requestParameters: SearchApiResearchWebRequest, options?: RawAxiosRequestConfig): AxiosPromise<SearchReport> {
+            return localVarFp.researchWeb(requestParameters.searchWebQuestion, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Is the typed op behind POST /v1/search. It does exactly two things the in-process entry point must not do: resolve the tenant from the validated principal, and refuse when there is none. Everything else is ForOrg.
          * @summary Hybrid search over the org\'s own corpora
          * @param {SearchApiSearchRequest} requestParameters Request parameters.
@@ -116,8 +1078,266 @@ export const SearchApiFactory = function (configuration?: Configuration, basePat
         search(requestParameters: SearchApiSearchRequest, options?: RawAxiosRequestConfig): AxiosPromise<SearchFusion> {
             return localVarFp.search(requestParameters.searchRequest, options).then((request) => request(axios, basePath));
         },
+        /**
+         * Fetches one page and reports what it gets wrong.  It returns the page\'s on-page score, its title and description, how much readable text it carries, and the full set of named checks — is it https, does it have one h1, is the title duplicated, is it slow, is it a redirect, is anything on it broken. It is the technical half of search visibility, and it is the half a developer can act on this afternoon.  ONE PAGE, LIVE, IN THIS REQUEST. It is deliberately not a site crawl: a crawl is a job with a lifecycle, and this answers the same questions about the page somebody is actually looking at, now, with no task id to poll. Point it at the pages that matter one at a time.  It is priced per page fetched, which is one.
+         * @summary Fetch one page and report what it gets wrong
+         * @param {SearchApiSeoAuditRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        seoAudit(requestParameters: SearchApiSeoAuditRequest, options?: RawAxiosRequestConfig): AxiosPromise<SearchSeoAuditOut> {
+            return localVarFp.seoAudit(requestParameters.searchSeoAuditIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Summarises who links to a target.  It returns the authority score, how many links point at it and from how many distinct sites, how many of those are broken, and how much of the profile reads as spam. Distinct sites is the number to read: a thousand links from one domain is one endorsement, and a profile that grew fast in links and not in domains is usually a profile somebody bought.  The target can be a whole domain, a subdomain, or one page URL — the summary is scoped to whatever is named. It is priced per request, so a domain with ten million links costs the same as one with ten.
+         * @summary Who links to a target, and how much of it is broken or spam
+         * @param {SearchApiSeoBacklinkRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        seoBacklink(requestParameters: SearchApiSeoBacklinkRequest, options?: RawAxiosRequestConfig): AxiosPromise<SearchSeoBacklinkOut> {
+            return localVarFp.seoBacklink(requestParameters.searchSeoBacklinkIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Names the domains that place for the same phrases.  Given a set of phrases it returns the sites that appear across them, with each one\'s average position, how many of the phrases it places for, its share of the available attention and the visits that earns. It answers \"who am I actually up against here\", which is a different question from \"who do I think my competitors are\" and frequently a different answer.  Pair it with seoRank: this says who is in the race, seoRank says where any one of them finishes. It is priced per row, so Limit decides the cost.
+         * @summary The domains that place for the same phrases
+         * @param {SearchApiSeoCompetitorRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        seoCompetitor(requestParameters: SearchApiSeoCompetitorRequest, options?: RawAxiosRequestConfig): AxiosPromise<SearchSeoCompetitorOut> {
+            return localVarFp.seoCompetitor(requestParameters.searchSeoCompetitorIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Grows a seed phrase into the phrases nobody named yet.  It takes phrases you have and returns phrases in the same category that you do not — relevant rather than merely containing the seed — each with its search volume, click cost, competition and how hard its first page is to reach. This is where a keyword list comes FROM; seoKeyword is where a list you already have gets measured.  It is priced per row, so Limit is the knob that decides what the call costs. Total says how many more there were.
+         * @summary Grow a seed phrase into the phrases nobody named yet
+         * @param {SearchApiSeoIdeaRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        seoIdea(requestParameters: SearchApiSeoIdeaRequest, options?: RawAxiosRequestConfig): AxiosPromise<SearchSeoIdeaOut> {
+            return localVarFp.seoIdea(requestParameters.searchSeoIdeaIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Measures phrases the caller already has.  It answers, for each phrase named, how many people search it in a month, what an advertising click on it costs, and how contested that advertising is. This is the ground fact of search: everything else on this surface is a question about phrases, and this is the one that says whether a phrase is worth having.  Give it phrases you already suspect. To find phrases you have not thought of, use seoIdea; to find the ones a site already places for, use seoRank.  The market defaults to the United States in English. It is priced per request rather than per phrase, so asking about fifty phrases costs what asking about one does.
+         * @summary How often named phrases are searched, and what a click costs
+         * @param {SearchApiSeoKeywordRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        seoKeyword(requestParameters: SearchApiSeoKeywordRequest, options?: RawAxiosRequestConfig): AxiosPromise<SearchSeoKeywordOut> {
+            return localVarFp.seoKeyword(requestParameters.searchSeoKeywordIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reports every phrase a domain already places for.  For each one it gives the phrase, the position on the results page, the page of the site that placed, that result\'s headline, the phrase\'s monthly searches and the visits the placement is estimated to earn. It is the single most direct question about a site\'s search visibility — yours or a competitor\'s, since it takes any domain.  Position is the ABSOLUTE rank, counting every element on the page — the ads, the answer boxes, the map — because that is what a person scrolling actually passes. An organic-only rank flatters a result that sits below half a screen of other things.  It is priced per row, so Limit decides what the call costs, and Total says how many more there were.
+         * @summary Every phrase a domain already places for, with its position
+         * @param {SearchApiSeoRankRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        seoRank(requestParameters: SearchApiSeoRankRequest, options?: RawAxiosRequestConfig): AxiosPromise<SearchSeoRankOut> {
+            return localVarFp.seoRank(requestParameters.searchSeoRankIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Publishes what every call on this surface costs.  The numbers are read from the upstream\'s own published price list, not from a table kept here, so a price change on their side moves this card within the hour and moves what is debited with it. That is the whole of the pricing model: this surface resells at cost, and the cost is theirs to state.  A row has two numbers because a call has two costs: a flat charge for asking, and a charge per row returned. An op priced per request reports zero for the second, and for one priced per row the total is `request + result x limit` — which is the amount your balance is authorized against before the call, and roughly what you will be debited after it.  It is a read and it is free: asking what something costs must not require the balance that would pay for it. If the upstream cannot be reached the card comes back empty rather than stale — a price nobody can confirm is not a price.
+         * @summary What each call on this surface costs, from the vendor\'s own list
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        seoRate(options?: RawAxiosRequestConfig): AxiosPromise<SearchSeoRateOut> {
+            return localVarFp.seoRate(options).then((request) => request(axios, basePath));
+        },
     };
 };
+
+/**
+ * Request parameters for deleteTaxonomyCategoriesById operation in SearchApi.
+ * @export
+ * @interface SearchApiDeleteTaxonomyCategoriesByIdRequest
+ */
+export interface SearchApiDeleteTaxonomyCategoriesByIdRequest {
+    /**
+     * ID is the slug to act on, from the path.
+     * @type {string}
+     * @memberof SearchApiDeleteTaxonomyCategoriesById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for deleteTaxonomyTaxaById operation in SearchApi.
+ * @export
+ * @interface SearchApiDeleteTaxonomyTaxaByIdRequest
+ */
+export interface SearchApiDeleteTaxonomyTaxaByIdRequest {
+    /**
+     * ID is the slug to act on, from the path.
+     * @type {string}
+     * @memberof SearchApiDeleteTaxonomyTaxaById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getCatalog operation in SearchApi.
+ * @export
+ * @interface SearchApiGetCatalogRequest
+ */
+export interface SearchApiGetCatalogRequest {
+    /**
+     * Q is the free-text query the lexical index scores relevance on. Empty is a browse rather than a search — the same request either way.
+     * @type {string}
+     * @memberof SearchApiGetCatalog
+     */
+    readonly q?: string
+
+    /**
+     * Org narrows to one builder org: hanzo | lux | zoo. Case-insensitive.
+     * @type {string}
+     * @memberof SearchApiGetCatalog
+     */
+    readonly org?: string
+
+    /**
+     * Kind narrows to repo | site. Case-insensitive.
+     * @type {string}
+     * @memberof SearchApiGetCatalog
+     */
+    readonly kind?: string
+
+    /**
+     * Origin narrows to what a row IS to you: template | community | third-party | product. This is the axis the two hanzo.app lanes are cut on.
+     * @type {string}
+     * @memberof SearchApiGetCatalog
+     */
+    readonly origin?: string
+
+    /**
+     * Archetype narrows to one project archetype. Case-insensitive.
+     * @type {string}
+     * @memberof SearchApiGetCatalog
+     */
+    readonly archetype?: string
+
+    /**
+     * Language narrows to one implementation language. Case-insensitive.
+     * @type {string}
+     * @memberof SearchApiGetCatalog
+     */
+    readonly language?: string
+
+    /**
+     * Template narrows a lane to ONE lineage: the id of the parent everything returned was forked from.
+     * @type {string}
+     * @memberof SearchApiGetCatalog
+     */
+    readonly template?: string
+
+    /**
+     * Forkable is tri-state: \&quot;true\&quot; selects the forkable rows, \&quot;false\&quot; selects the rest, and anything else — including absent — applies no filter at all.
+     * @type {string}
+     * @memberof SearchApiGetCatalog
+     */
+    readonly forkable?: string
+
+    /**
+     * Limit caps the page at 200, default 50. A value that is not a non-negative integer falls back to the default.
+     * @type {string}
+     * @memberof SearchApiGetCatalog
+     */
+    readonly limit?: string
+
+    /**
+     * Offset is where the page starts, default 0, with the same tolerance.
+     * @type {string}
+     * @memberof SearchApiGetCatalog
+     */
+    readonly offset?: string
+}
+
+/**
+ * Request parameters for getTaxonomy operation in SearchApi.
+ * @export
+ * @interface SearchApiGetTaxonomyRequest
+ */
+export interface SearchApiGetTaxonomyRequest {
+    /**
+     * Brand returns only what that brand\&#39;s console shows — the categories it admits, and within them the taxa scoped to it. Empty returns everything.
+     * @type {string}
+     * @memberof SearchApiGetTaxonomy
+     */
+    readonly brand?: string
+}
+
+/**
+ * Request parameters for postAsk operation in SearchApi.
+ * @export
+ * @interface SearchApiPostAskRequest
+ */
+export interface SearchApiPostAskRequest {
+    /**
+     * 
+     * @type {AskRequest}
+     * @memberof SearchApiPostAsk
+     */
+    readonly askRequest?: AskRequest
+}
+
+/**
+ * Request parameters for putTaxonomyCategoriesById operation in SearchApi.
+ * @export
+ * @interface SearchApiPutTaxonomyCategoriesByIdRequest
+ */
+export interface SearchApiPutTaxonomyCategoriesByIdRequest {
+    /**
+     * ID is the category slug to write, from the path.
+     * @type {string}
+     * @memberof SearchApiPutTaxonomyCategoriesById
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {SearchCategoryIn}
+     * @memberof SearchApiPutTaxonomyCategoriesById
+     */
+    readonly searchCategoryIn: SearchCategoryIn
+}
+
+/**
+ * Request parameters for putTaxonomyTaxaById operation in SearchApi.
+ * @export
+ * @interface SearchApiPutTaxonomyTaxaByIdRequest
+ */
+export interface SearchApiPutTaxonomyTaxaByIdRequest {
+    /**
+     * ID is the taxon slug to write, from the path.
+     * @type {string}
+     * @memberof SearchApiPutTaxonomyTaxaById
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {SearchTaxonIn}
+     * @memberof SearchApiPutTaxonomyTaxaById
+     */
+    readonly searchTaxonIn: SearchTaxonIn
+}
+
+/**
+ * Request parameters for researchWeb operation in SearchApi.
+ * @export
+ * @interface SearchApiResearchWebRequest
+ */
+export interface SearchApiResearchWebRequest {
+    /**
+     * 
+     * @type {SearchWebQuestion}
+     * @memberof SearchApiResearchWeb
+     */
+    readonly searchWebQuestion: SearchWebQuestion
+}
 
 /**
  * Request parameters for search operation in SearchApi.
@@ -134,12 +1354,192 @@ export interface SearchApiSearchRequest {
 }
 
 /**
+ * Request parameters for seoAudit operation in SearchApi.
+ * @export
+ * @interface SearchApiSeoAuditRequest
+ */
+export interface SearchApiSeoAuditRequest {
+    /**
+     * 
+     * @type {SearchSeoAuditIn}
+     * @memberof SearchApiSeoAudit
+     */
+    readonly searchSeoAuditIn: SearchSeoAuditIn
+}
+
+/**
+ * Request parameters for seoBacklink operation in SearchApi.
+ * @export
+ * @interface SearchApiSeoBacklinkRequest
+ */
+export interface SearchApiSeoBacklinkRequest {
+    /**
+     * 
+     * @type {SearchSeoBacklinkIn}
+     * @memberof SearchApiSeoBacklink
+     */
+    readonly searchSeoBacklinkIn: SearchSeoBacklinkIn
+}
+
+/**
+ * Request parameters for seoCompetitor operation in SearchApi.
+ * @export
+ * @interface SearchApiSeoCompetitorRequest
+ */
+export interface SearchApiSeoCompetitorRequest {
+    /**
+     * 
+     * @type {SearchSeoCompetitorIn}
+     * @memberof SearchApiSeoCompetitor
+     */
+    readonly searchSeoCompetitorIn: SearchSeoCompetitorIn
+}
+
+/**
+ * Request parameters for seoIdea operation in SearchApi.
+ * @export
+ * @interface SearchApiSeoIdeaRequest
+ */
+export interface SearchApiSeoIdeaRequest {
+    /**
+     * 
+     * @type {SearchSeoIdeaIn}
+     * @memberof SearchApiSeoIdea
+     */
+    readonly searchSeoIdeaIn: SearchSeoIdeaIn
+}
+
+/**
+ * Request parameters for seoKeyword operation in SearchApi.
+ * @export
+ * @interface SearchApiSeoKeywordRequest
+ */
+export interface SearchApiSeoKeywordRequest {
+    /**
+     * 
+     * @type {SearchSeoKeywordIn}
+     * @memberof SearchApiSeoKeyword
+     */
+    readonly searchSeoKeywordIn: SearchSeoKeywordIn
+}
+
+/**
+ * Request parameters for seoRank operation in SearchApi.
+ * @export
+ * @interface SearchApiSeoRankRequest
+ */
+export interface SearchApiSeoRankRequest {
+    /**
+     * 
+     * @type {SearchSeoRankIn}
+     * @memberof SearchApiSeoRank
+     */
+    readonly searchSeoRankIn: SearchSeoRankIn
+}
+
+/**
  * SearchApi - object-oriented interface
  * @export
  * @class SearchApi
  * @extends {BaseAPI}
  */
 export class SearchApi extends BaseAPI {
+    /**
+     * Removes one empty category. A category that still has taxa filed under it is refused with 409 and a count: deleting the label off a group must never silently take the products wearing it, and the alternative — orphan rows naming a category that no longer exists — is a catalogue that cannot be rendered. Move or delete its taxa first. An id no category holds is a 404.
+     * @summary Removes one empty category.
+     * @param {SearchApiDeleteTaxonomyCategoriesByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SearchApi
+     */
+    public deleteTaxonomyCategoriesById(requestParameters: SearchApiDeleteTaxonomyCategoriesByIdRequest, options?: RawAxiosRequestConfig) {
+        return SearchApiFp(this.configuration).deleteTaxonomyCategoriesById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Removes one product from the catalogue. An id no taxon holds is a 404. To take a product out of view without losing what was written about it, set `published` to false instead.
+     * @summary Removes one product from the catalogue.
+     * @param {SearchApiDeleteTaxonomyTaxaByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SearchApi
+     */
+    public deleteTaxonomyTaxaById(requestParameters: SearchApiDeleteTaxonomyTaxaByIdRequest, options?: RawAxiosRequestConfig) {
+        return SearchApiFp(this.configuration).deleteTaxonomyTaxaById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Searches AND browses the cross-org catalog: every project, app and site the fleet has built, whichever org built it.  It reads TWO corpora and returns them as one page — the published, world-readable catalog that every caller sees, plus the caller\'s OWN org\'s private entries when the request carries a validated principal. Each row says which it came from in `scope`, so a client can warn before sharing a link. An anonymous caller simply gets the published one; no filter can ever widen a caller into another tenant\'s corpus, because the query that would return it is never run for them.  A request with no q is a browse rather than a search, and both answer the same shape: the page, the total before paging, and the facet counts over the whole matching set.
+     * @summary Searches AND browses the cross-org catalog: every project, app and site the fleet has built, whichever org built it.
+     * @param {SearchApiGetCatalogRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SearchApi
+     */
+    public getCatalog(requestParameters: SearchApiGetCatalogRequest = {}, options?: RawAxiosRequestConfig) {
+        return SearchApiFp(this.configuration).getCatalog(requestParameters.q, requestParameters.org, requestParameters.kind, requestParameters.origin, requestParameters.archetype, requestParameters.language, requestParameters.template, requestParameters.forkable, requestParameters.limit, requestParameters.offset, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the product catalogue as this caller sees it: the PLATFORM catalogue — Hanzo\'s own products, the part that is true for everyone — plus the caller\'s own org\'s rows, every category in display order and each carrying the products filed under it in theirs. Another customer\'s rows are never in it. It is readable signed out, and a signed-out visitor gets the platform catalogue alone, which is what the marketing landing renders from.  Where the caller\'s org and the platform hold the same id, the caller\'s own row is the one served. That rule exists because ids are unique per ORG and not globally — two customers may each have a \"crm\", and refusing the second would tell one of them the other exists — so a collision with the platform is possible by construction and something has to win deterministically. Yours does: your own catalogue is the one you edited.  `?brand=` narrows it the way a brand\'s own console does: only the categories that brand admits, and within them only the taxa scoped to it. An unpublished row is served only to whoever may edit it — a SuperAdmin for the platform\'s, an org admin for their own — so a product can be staged before anyone sees it without becoming invisible to the person staging it.
+     * @summary Returns the product catalogue as this caller sees it: the PLATFORM catalogue — Hanzo\'s own products, the part that is true for everyone — plus the caller\'s own org\'s rows, every category in display order and each carrying the products filed under it in theirs.
+     * @param {SearchApiGetTaxonomyRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SearchApi
+     */
+    public getTaxonomy(requestParameters: SearchApiGetTaxonomyRequest = {}, options?: RawAxiosRequestConfig) {
+        return SearchApiFp(this.configuration).getTaxonomy(requestParameters.brand, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Answers a natural-language question about the CALLER\'S OWN org, from real figures rather than from the model\'s memory.  The question is classified to a grounded domain, that domain\'s read runs IN-PROCESS under the caller\'s own credentials, and only then is the result narrated. So the figures and their sources are the domain\'s, resolved before any model call and never altered by one — a wrong answer is a wrong query, never an invention.  Domains: books (the org\'s ledger), projects (what is built and what of it is deployed), git (the org\'s repositories and what changed in them), and web (search, news, research, deep). A validated principal is required; the answer is scoped to that principal\'s org and nothing else.
+     * @summary Ask a grounded question about your own org
+     * @param {SearchApiPostAskRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SearchApi
+     */
+    public postAsk(requestParameters: SearchApiPostAskRequest = {}, options?: RawAxiosRequestConfig) {
+        return SearchApiFp(this.configuration).postAsk(requestParameters.askRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creates or replaces one category and returns it as stored. The id in the URL is the one it is filed under whatever the body says, so a category can never be written under a name it was not addressed by — which also makes create and replace the same act, and is why there is no POST beside this.  Platform SuperAdmin only: one catalogue serves every tenant, so an org admin who could rename a category would rename it for all of them.
+     * @summary Creates or replaces one category and returns it as stored.
+     * @param {SearchApiPutTaxonomyCategoriesByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SearchApi
+     */
+    public putTaxonomyCategoriesById(requestParameters: SearchApiPutTaxonomyCategoriesByIdRequest, options?: RawAxiosRequestConfig) {
+        return SearchApiFp(this.configuration).putTaxonomyCategoriesById(requestParameters.id, requestParameters.searchCategoryIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creates or replaces one product and returns it as stored. The id in the URL is the one it is filed under whatever the body says. The category must already exist — a taxon naming a category that does not is refused with 400 rather than stored where nothing can render it.  A taxon opens exactly one way: `route` for a product the console renders itself, or `href` for one that genuinely lives at its own domain. Giving both, or neither, is refused.  Platform SuperAdmin only.
+     * @summary Creates or replaces one product and returns it as stored.
+     * @param {SearchApiPutTaxonomyTaxaByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SearchApi
+     */
+    public putTaxonomyTaxaById(requestParameters: SearchApiPutTaxonomyTaxaByIdRequest, options?: RawAxiosRequestConfig) {
+        return SearchApiFp(this.configuration).putTaxonomyTaxaById(requestParameters.id, requestParameters.searchTaxonIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Researches a question on the live web and answers it with its sources cited.  This is the DEEP one. It plans the question into topics, runs several web searches, FETCHES AND READS the pages it finds, ranks them, and writes a grounded answer with inline markdown citations. Use it for anything that needs evidence, comparison or current fact — \"what changed in X\", \"compare A and B\", \"is this claim true\". For a plain list of links, use search_web instead; for one page you already have the URL of, use read_page.  `mode` buys depth: `search` is a single fast pass, `news` biases to recency, `research` plans and iterates, `deep` surveys widest. `sources` narrows the evidence to `web`, `news`, `academic`, `github`, `reddit` or `x` — each becomes a site-scoped search, which is how this reaches X/Twitter posts.  EVERY CITATION IS A PAGE THIS CALL FETCHED. That is a property of the text and not an instruction to the model: each source is fenced with a per-request nonce so a crawled page cannot print itself a source number, and every markdown link in the answer is checked against the gathered set before it is returned. So a link in `answer` always appears in `sources`, and a page that was not read cannot be cited.  It is BOUNDED and it degrades rather than failing: a mode\'s rounds, wall clock and token ceiling all cap it, and a search that finds little or a page that will not load yields a thinner answer, never an error. A validated principal is required, and the answer is billed once to that principal\'s org.
+     * @summary Research a question on the live web and answer it with sources cited
+     * @param {SearchApiResearchWebRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SearchApi
+     */
+    public researchWeb(requestParameters: SearchApiResearchWebRequest, options?: RawAxiosRequestConfig) {
+        return SearchApiFp(this.configuration).researchWeb(requestParameters.searchWebQuestion, options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * Is the typed op behind POST /v1/search. It does exactly two things the in-process entry point must not do: resolve the tenant from the validated principal, and refuse when there is none. Everything else is ForOrg.
      * @summary Hybrid search over the org\'s own corpora
@@ -150,6 +1550,89 @@ export class SearchApi extends BaseAPI {
      */
     public search(requestParameters: SearchApiSearchRequest, options?: RawAxiosRequestConfig) {
         return SearchApiFp(this.configuration).search(requestParameters.searchRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Fetches one page and reports what it gets wrong.  It returns the page\'s on-page score, its title and description, how much readable text it carries, and the full set of named checks — is it https, does it have one h1, is the title duplicated, is it slow, is it a redirect, is anything on it broken. It is the technical half of search visibility, and it is the half a developer can act on this afternoon.  ONE PAGE, LIVE, IN THIS REQUEST. It is deliberately not a site crawl: a crawl is a job with a lifecycle, and this answers the same questions about the page somebody is actually looking at, now, with no task id to poll. Point it at the pages that matter one at a time.  It is priced per page fetched, which is one.
+     * @summary Fetch one page and report what it gets wrong
+     * @param {SearchApiSeoAuditRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SearchApi
+     */
+    public seoAudit(requestParameters: SearchApiSeoAuditRequest, options?: RawAxiosRequestConfig) {
+        return SearchApiFp(this.configuration).seoAudit(requestParameters.searchSeoAuditIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Summarises who links to a target.  It returns the authority score, how many links point at it and from how many distinct sites, how many of those are broken, and how much of the profile reads as spam. Distinct sites is the number to read: a thousand links from one domain is one endorsement, and a profile that grew fast in links and not in domains is usually a profile somebody bought.  The target can be a whole domain, a subdomain, or one page URL — the summary is scoped to whatever is named. It is priced per request, so a domain with ten million links costs the same as one with ten.
+     * @summary Who links to a target, and how much of it is broken or spam
+     * @param {SearchApiSeoBacklinkRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SearchApi
+     */
+    public seoBacklink(requestParameters: SearchApiSeoBacklinkRequest, options?: RawAxiosRequestConfig) {
+        return SearchApiFp(this.configuration).seoBacklink(requestParameters.searchSeoBacklinkIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Names the domains that place for the same phrases.  Given a set of phrases it returns the sites that appear across them, with each one\'s average position, how many of the phrases it places for, its share of the available attention and the visits that earns. It answers \"who am I actually up against here\", which is a different question from \"who do I think my competitors are\" and frequently a different answer.  Pair it with seoRank: this says who is in the race, seoRank says where any one of them finishes. It is priced per row, so Limit decides the cost.
+     * @summary The domains that place for the same phrases
+     * @param {SearchApiSeoCompetitorRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SearchApi
+     */
+    public seoCompetitor(requestParameters: SearchApiSeoCompetitorRequest, options?: RawAxiosRequestConfig) {
+        return SearchApiFp(this.configuration).seoCompetitor(requestParameters.searchSeoCompetitorIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Grows a seed phrase into the phrases nobody named yet.  It takes phrases you have and returns phrases in the same category that you do not — relevant rather than merely containing the seed — each with its search volume, click cost, competition and how hard its first page is to reach. This is where a keyword list comes FROM; seoKeyword is where a list you already have gets measured.  It is priced per row, so Limit is the knob that decides what the call costs. Total says how many more there were.
+     * @summary Grow a seed phrase into the phrases nobody named yet
+     * @param {SearchApiSeoIdeaRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SearchApi
+     */
+    public seoIdea(requestParameters: SearchApiSeoIdeaRequest, options?: RawAxiosRequestConfig) {
+        return SearchApiFp(this.configuration).seoIdea(requestParameters.searchSeoIdeaIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Measures phrases the caller already has.  It answers, for each phrase named, how many people search it in a month, what an advertising click on it costs, and how contested that advertising is. This is the ground fact of search: everything else on this surface is a question about phrases, and this is the one that says whether a phrase is worth having.  Give it phrases you already suspect. To find phrases you have not thought of, use seoIdea; to find the ones a site already places for, use seoRank.  The market defaults to the United States in English. It is priced per request rather than per phrase, so asking about fifty phrases costs what asking about one does.
+     * @summary How often named phrases are searched, and what a click costs
+     * @param {SearchApiSeoKeywordRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SearchApi
+     */
+    public seoKeyword(requestParameters: SearchApiSeoKeywordRequest, options?: RawAxiosRequestConfig) {
+        return SearchApiFp(this.configuration).seoKeyword(requestParameters.searchSeoKeywordIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reports every phrase a domain already places for.  For each one it gives the phrase, the position on the results page, the page of the site that placed, that result\'s headline, the phrase\'s monthly searches and the visits the placement is estimated to earn. It is the single most direct question about a site\'s search visibility — yours or a competitor\'s, since it takes any domain.  Position is the ABSOLUTE rank, counting every element on the page — the ads, the answer boxes, the map — because that is what a person scrolling actually passes. An organic-only rank flatters a result that sits below half a screen of other things.  It is priced per row, so Limit decides what the call costs, and Total says how many more there were.
+     * @summary Every phrase a domain already places for, with its position
+     * @param {SearchApiSeoRankRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SearchApi
+     */
+    public seoRank(requestParameters: SearchApiSeoRankRequest, options?: RawAxiosRequestConfig) {
+        return SearchApiFp(this.configuration).seoRank(requestParameters.searchSeoRankIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Publishes what every call on this surface costs.  The numbers are read from the upstream\'s own published price list, not from a table kept here, so a price change on their side moves this card within the hour and moves what is debited with it. That is the whole of the pricing model: this surface resells at cost, and the cost is theirs to state.  A row has two numbers because a call has two costs: a flat charge for asking, and a charge per row returned. An op priced per request reports zero for the second, and for one priced per row the total is `request + result x limit` — which is the amount your balance is authorized against before the call, and roughly what you will be debited after it.  It is a read and it is free: asking what something costs must not require the balance that would pay for it. If the upstream cannot be reached the card comes back empty rather than stale — a price nobody can confirm is not a price.
+     * @summary What each call on this surface costs, from the vendor\'s own list
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SearchApi
+     */
+    public seoRate(options?: RawAxiosRequestConfig) {
+        return SearchApiFp(this.configuration).seoRate(options).then((request) => request(this.axios, this.basePath));
     }
 }
 

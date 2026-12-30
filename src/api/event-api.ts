@@ -49,6 +49,8 @@ import type { PostEventRequest } from '../models';
 import type { ProblemDetails } from '../models';
 // @ts-ignore
 import type { ReplayBody } from '../models';
+// @ts-ignore
+import type { SourcemapReceipt } from '../models';
 /**
  * EventApi - axios parameter creator
  * @export
@@ -174,10 +176,6 @@ export const EventApiAxiosParamCreator = function (configuration?: Configuration
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -234,13 +232,48 @@ export const EventApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Reports that the unified insights surface is serving. It reads no tenant data and consults no dependency, so it answers 200 unconditionally and needs no principal — liveness must be probe-able. The warehouse-connectivity probe is a different question and lives at GET /v1/event/health.
-         * @summary Reports that the unified insights surface is serving.
+         * Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live). It runs a bounded-timeout query against the analytics Datastore to verify connectivity and inspect the newest stored fact timestamp, returning 200 when ready and 503 when storage is unreachable. It reads no tenant-specific rows and requires no principal.
+         * @summary Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live).
+         * @param {string} [mode] Mode selects the probe semantics: \&quot;live\&quot; reports process liveness without querying storage (always 200); empty or \&quot;ready\&quot; verifies Datastore connectivity and data freshness (503 when storage is unreachable).
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getEventInsightsHealth: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getEventInsightsHealth: async (mode?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/event/insights/health`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (mode !== undefined) {
+                localVarQueryParameter['mode'] = mode;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reports pure process liveness for the unified insights surface. It reads no tenant data and touches no dependency, so it answers 200 unconditionally without a principal.
+         * @summary Reports pure process liveness for the unified insights surface.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEventInsightsLivez: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/event/insights/livez`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -255,6 +288,45 @@ export const EventApiAxiosParamCreator = function (configuration?: Configuration
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live). It runs a bounded-timeout query against the analytics Datastore to verify connectivity and inspect the newest stored fact timestamp, returning 200 when ready and 503 when storage is unreachable. It reads no tenant-specific rows and requires no principal.
+         * @summary Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live).
+         * @param {string} [mode] Mode selects the probe semantics: \&quot;live\&quot; reports process liveness without querying storage (always 200); empty or \&quot;ready\&quot; verifies Datastore connectivity and data freshness (503 when storage is unreachable).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEventInsightsReadyz: async (mode?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/event/insights/readyz`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (mode !== undefined) {
+                localVarQueryParameter['mode'] = mode;
+            }
 
 
     
@@ -377,10 +449,6 @@ export const EventApiAxiosParamCreator = function (configuration?: Configuration
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -617,6 +685,58 @@ export const EventApiAxiosParamCreator = function (configuration?: Configuration
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * Stores the sourcemap of one generated script under a release, so browser errors from that release are reported, and grouped, by their original file, line and function. Frames are mapped when an error event is ingested, before it is grouped, so a fault keeps one issue across deploys that rebuild its bundle.  The body is the .map file (Source Map v3; index maps with `sections` are refused 422). `release` is the value the bundle sends as its events\' `release` — the build\'s git sha — and `file` is the path the generated script is served at. Uploading the same release and file again replaces the map.  MAPS ARE PRIVATE. They are kept in the org\'s storage and never served; there is no route that reads one back. A build should remove the .map files from what it publishes once they are uploaded.  WHO MAY CALL: the org\'s own build identity — an IAM application token acting as itself, such as the CI application a hanzoai/ci run exchanges its ID token for. The map is filed under the org the token belongs to; naming another org is 403. A person\'s token, an org API key, and a token acting for someone else are 403; no credential is 401.  BOUNDS: 413 over 15 MiB of body. 503 when storage is unavailable.
+         * @summary Upload a sourcemap for a release
+         * @param {string} release The release the bundle was stamped with: the git sha of the build, the same value its error events send as &#x60;release&#x60;.
+         * @param {string} file The path the generated script is served at, such as /assets/index-3f9a.js. A full URL is accepted; scheme, host, query and fragment are dropped.
+         * @param {File} [body] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putEventSourcemaps: async (release: string, file: string, body?: File, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'release' is not null or undefined
+            assertParamExists('putEventSourcemaps', 'release', release)
+            // verify required parameter 'file' is not null or undefined
+            assertParamExists('putEventSourcemaps', 'file', file)
+            const localVarPath = `/v1/event/sourcemaps`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (release !== undefined) {
+                localVarQueryParameter['release'] = release;
+            }
+
+            if (file !== undefined) {
+                localVarQueryParameter['file'] = file;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/octet-stream';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(body, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -684,15 +804,41 @@ export const EventApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Reports that the unified insights surface is serving. It reads no tenant data and consults no dependency, so it answers 200 unconditionally and needs no principal — liveness must be probe-able. The warehouse-connectivity probe is a different question and lives at GET /v1/event/health.
-         * @summary Reports that the unified insights surface is serving.
+         * Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live). It runs a bounded-timeout query against the analytics Datastore to verify connectivity and inspect the newest stored fact timestamp, returning 200 when ready and 503 when storage is unreachable. It reads no tenant-specific rows and requires no principal.
+         * @summary Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live).
+         * @param {string} [mode] Mode selects the probe semantics: \&quot;live\&quot; reports process liveness without querying storage (always 200); empty or \&quot;ready\&quot; verifies Datastore connectivity and data freshness (503 when storage is unreachable).
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getEventInsightsHealth(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EventInsightsStatus>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getEventInsightsHealth(options);
+        async getEventInsightsHealth(mode?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EventInsightsStatus>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEventInsightsHealth(mode, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['EventApi.getEventInsightsHealth']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reports pure process liveness for the unified insights surface. It reads no tenant data and touches no dependency, so it answers 200 unconditionally without a principal.
+         * @summary Reports pure process liveness for the unified insights surface.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getEventInsightsLivez(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EventInsightsStatus>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEventInsightsLivez(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EventApi.getEventInsightsLivez']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live). It runs a bounded-timeout query against the analytics Datastore to verify connectivity and inspect the newest stored fact timestamp, returning 200 when ready and 503 when storage is unreachable. It reads no tenant-specific rows and requires no principal.
+         * @summary Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live).
+         * @param {string} [mode] Mode selects the probe semantics: \&quot;live\&quot; reports process liveness without querying storage (always 200); empty or \&quot;ready\&quot; verifies Datastore connectivity and data freshness (503 when storage is unreachable).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getEventInsightsReadyz(mode?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EventInsightsStatus>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEventInsightsReadyz(mode, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EventApi.getEventInsightsReadyz']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -807,6 +953,21 @@ export const EventApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['EventApi.postEventReplay']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * Stores the sourcemap of one generated script under a release, so browser errors from that release are reported, and grouped, by their original file, line and function. Frames are mapped when an error event is ingested, before it is grouped, so a fault keeps one issue across deploys that rebuild its bundle.  The body is the .map file (Source Map v3; index maps with `sections` are refused 422). `release` is the value the bundle sends as its events\' `release` — the build\'s git sha — and `file` is the path the generated script is served at. Uploading the same release and file again replaces the map.  MAPS ARE PRIVATE. They are kept in the org\'s storage and never served; there is no route that reads one back. A build should remove the .map files from what it publishes once they are uploaded.  WHO MAY CALL: the org\'s own build identity — an IAM application token acting as itself, such as the CI application a hanzoai/ci run exchanges its ID token for. The map is filed under the org the token belongs to; naming another org is 403. A person\'s token, an org API key, and a token acting for someone else are 403; no credential is 401.  BOUNDS: 413 over 15 MiB of body. 503 when storage is unavailable.
+         * @summary Upload a sourcemap for a release
+         * @param {string} release The release the bundle was stamped with: the git sha of the build, the same value its error events send as &#x60;release&#x60;.
+         * @param {string} file The path the generated script is served at, such as /assets/index-3f9a.js. A full URL is accepted; scheme, host, query and fragment are dropped.
+         * @param {File} [body] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async putEventSourcemaps(release: string, file: string, body?: File, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SourcemapReceipt>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.putEventSourcemaps(release, file, body, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EventApi.putEventSourcemaps']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -857,13 +1018,33 @@ export const EventApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.getEventInsightsEvents(requestParameters.limit, requestParameters.impersonated, options).then((request) => request(axios, basePath));
         },
         /**
-         * Reports that the unified insights surface is serving. It reads no tenant data and consults no dependency, so it answers 200 unconditionally and needs no principal — liveness must be probe-able. The warehouse-connectivity probe is a different question and lives at GET /v1/event/health.
-         * @summary Reports that the unified insights surface is serving.
+         * Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live). It runs a bounded-timeout query against the analytics Datastore to verify connectivity and inspect the newest stored fact timestamp, returning 200 when ready and 503 when storage is unreachable. It reads no tenant-specific rows and requires no principal.
+         * @summary Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live).
+         * @param {EventApiGetEventInsightsHealthRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getEventInsightsHealth(options?: RawAxiosRequestConfig): AxiosPromise<EventInsightsStatus> {
-            return localVarFp.getEventInsightsHealth(options).then((request) => request(axios, basePath));
+        getEventInsightsHealth(requestParameters: EventApiGetEventInsightsHealthRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<EventInsightsStatus> {
+            return localVarFp.getEventInsightsHealth(requestParameters.mode, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reports pure process liveness for the unified insights surface. It reads no tenant data and touches no dependency, so it answers 200 unconditionally without a principal.
+         * @summary Reports pure process liveness for the unified insights surface.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEventInsightsLivez(options?: RawAxiosRequestConfig): AxiosPromise<EventInsightsStatus> {
+            return localVarFp.getEventInsightsLivez(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live). It runs a bounded-timeout query against the analytics Datastore to verify connectivity and inspect the newest stored fact timestamp, returning 200 when ready and 503 when storage is unreachable. It reads no tenant-specific rows and requires no principal.
+         * @summary Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live).
+         * @param {EventApiGetEventInsightsReadyzRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEventInsightsReadyz(requestParameters: EventApiGetEventInsightsReadyzRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<EventInsightsStatus> {
+            return localVarFp.getEventInsightsReadyz(requestParameters.mode, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns the caller org\'s analytics KPIs for one time window. Three lenses over one warehouse: llm is the live per-org LLM usage ledger (requests, tokens, spend, models, providers, errors) and is always real; web (pageviews, visitors, sessions) and commerce (orders, revenue, AOV) read the product-event table and report available=false rather than fabricating zeros when it holds nothing yet.  The web and commerce lenses count the tenant\'s own traffic: what a platform operator did while acting as someone else is left out unless impersonated asks for it (include, or only). The LLM lens reads the usage ledger, which carries no such mark, and counts every call.  The org is the validated principal\'s — never a parameter — so a caller can only ever read its own tenant. 401 without a validated bearer, 400 on an unknown range or impersonated value, 503 when the warehouse is unreachable.
@@ -944,6 +1125,16 @@ export const EventApiFactory = function (configuration?: Configuration, basePath
         postEventReplay(requestParameters: EventApiPostEventReplayRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<CaptureResult> {
             return localVarFp.postEventReplay(requestParameters.replayBody, options).then((request) => request(axios, basePath));
         },
+        /**
+         * Stores the sourcemap of one generated script under a release, so browser errors from that release are reported, and grouped, by their original file, line and function. Frames are mapped when an error event is ingested, before it is grouped, so a fault keeps one issue across deploys that rebuild its bundle.  The body is the .map file (Source Map v3; index maps with `sections` are refused 422). `release` is the value the bundle sends as its events\' `release` — the build\'s git sha — and `file` is the path the generated script is served at. Uploading the same release and file again replaces the map.  MAPS ARE PRIVATE. They are kept in the org\'s storage and never served; there is no route that reads one back. A build should remove the .map files from what it publishes once they are uploaded.  WHO MAY CALL: the org\'s own build identity — an IAM application token acting as itself, such as the CI application a hanzoai/ci run exchanges its ID token for. The map is filed under the org the token belongs to; naming another org is 403. A person\'s token, an org API key, and a token acting for someone else are 403; no credential is 401.  BOUNDS: 413 over 15 MiB of body. 503 when storage is unavailable.
+         * @summary Upload a sourcemap for a release
+         * @param {EventApiPutEventSourcemapsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        putEventSourcemaps(requestParameters: EventApiPutEventSourcemapsRequest, options?: RawAxiosRequestConfig): AxiosPromise<SourcemapReceipt> {
+            return localVarFp.putEventSourcemaps(requestParameters.release, requestParameters.file, requestParameters.body, options).then((request) => request(axios, basePath));
+        },
     };
 };
 
@@ -1022,6 +1213,34 @@ export interface EventApiGetEventInsightsEventsRequest {
      * @memberof EventApiGetEventInsightsEvents
      */
     readonly impersonated?: string
+}
+
+/**
+ * Request parameters for getEventInsightsHealth operation in EventApi.
+ * @export
+ * @interface EventApiGetEventInsightsHealthRequest
+ */
+export interface EventApiGetEventInsightsHealthRequest {
+    /**
+     * Mode selects the probe semantics: \&quot;live\&quot; reports process liveness without querying storage (always 200); empty or \&quot;ready\&quot; verifies Datastore connectivity and data freshness (503 when storage is unreachable).
+     * @type {string}
+     * @memberof EventApiGetEventInsightsHealth
+     */
+    readonly mode?: string
+}
+
+/**
+ * Request parameters for getEventInsightsReadyz operation in EventApi.
+ * @export
+ * @interface EventApiGetEventInsightsReadyzRequest
+ */
+export interface EventApiGetEventInsightsReadyzRequest {
+    /**
+     * Mode selects the probe semantics: \&quot;live\&quot; reports process liveness without querying storage (always 200); empty or \&quot;ready\&quot; verifies Datastore connectivity and data freshness (503 when storage is unreachable).
+     * @type {string}
+     * @memberof EventApiGetEventInsightsReadyz
+     */
+    readonly mode?: string
 }
 
 /**
@@ -1186,6 +1405,34 @@ export interface EventApiPostEventReplayRequest {
 }
 
 /**
+ * Request parameters for putEventSourcemaps operation in EventApi.
+ * @export
+ * @interface EventApiPutEventSourcemapsRequest
+ */
+export interface EventApiPutEventSourcemapsRequest {
+    /**
+     * The release the bundle was stamped with: the git sha of the build, the same value its error events send as &#x60;release&#x60;.
+     * @type {string}
+     * @memberof EventApiPutEventSourcemaps
+     */
+    readonly release: string
+
+    /**
+     * The path the generated script is served at, such as /assets/index-3f9a.js. A full URL is accepted; scheme, host, query and fragment are dropped.
+     * @type {string}
+     * @memberof EventApiPutEventSourcemaps
+     */
+    readonly file: string
+
+    /**
+     * 
+     * @type {File}
+     * @memberof EventApiPutEventSourcemaps
+     */
+    readonly body?: File
+}
+
+/**
  * EventApi - object-oriented interface
  * @export
  * @class EventApi
@@ -1240,14 +1487,38 @@ export class EventApi extends BaseAPI {
     }
 
     /**
-     * Reports that the unified insights surface is serving. It reads no tenant data and consults no dependency, so it answers 200 unconditionally and needs no principal — liveness must be probe-able. The warehouse-connectivity probe is a different question and lives at GET /v1/event/health.
-     * @summary Reports that the unified insights surface is serving.
+     * Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live). It runs a bounded-timeout query against the analytics Datastore to verify connectivity and inspect the newest stored fact timestamp, returning 200 when ready and 503 when storage is unreachable. It reads no tenant-specific rows and requires no principal.
+     * @summary Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live).
+     * @param {EventApiGetEventInsightsHealthRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof EventApi
      */
-    public getEventInsightsHealth(options?: RawAxiosRequestConfig) {
-        return EventApiFp(this.configuration).getEventInsightsHealth(options).then((request) => request(this.axios, this.basePath));
+    public getEventInsightsHealth(requestParameters: EventApiGetEventInsightsHealthRequest = {}, options?: RawAxiosRequestConfig) {
+        return EventApiFp(this.configuration).getEventInsightsHealth(requestParameters.mode, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reports pure process liveness for the unified insights surface. It reads no tenant data and touches no dependency, so it answers 200 unconditionally without a principal.
+     * @summary Reports pure process liveness for the unified insights surface.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EventApi
+     */
+    public getEventInsightsLivez(options?: RawAxiosRequestConfig) {
+        return EventApiFp(this.configuration).getEventInsightsLivez(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live). It runs a bounded-timeout query against the analytics Datastore to verify connectivity and inspect the newest stored fact timestamp, returning 200 when ready and 503 when storage is unreachable. It reads no tenant-specific rows and requires no principal.
+     * @summary Reports storage readiness and data freshness for the unified insights surface (or pure liveness when mode=live).
+     * @param {EventApiGetEventInsightsReadyzRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EventApi
+     */
+    public getEventInsightsReadyz(requestParameters: EventApiGetEventInsightsReadyzRequest = {}, options?: RawAxiosRequestConfig) {
+        return EventApiFp(this.configuration).getEventInsightsReadyz(requestParameters.mode, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1343,6 +1614,18 @@ export class EventApi extends BaseAPI {
      */
     public postEventReplay(requestParameters: EventApiPostEventReplayRequest = {}, options?: RawAxiosRequestConfig) {
         return EventApiFp(this.configuration).postEventReplay(requestParameters.replayBody, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Stores the sourcemap of one generated script under a release, so browser errors from that release are reported, and grouped, by their original file, line and function. Frames are mapped when an error event is ingested, before it is grouped, so a fault keeps one issue across deploys that rebuild its bundle.  The body is the .map file (Source Map v3; index maps with `sections` are refused 422). `release` is the value the bundle sends as its events\' `release` — the build\'s git sha — and `file` is the path the generated script is served at. Uploading the same release and file again replaces the map.  MAPS ARE PRIVATE. They are kept in the org\'s storage and never served; there is no route that reads one back. A build should remove the .map files from what it publishes once they are uploaded.  WHO MAY CALL: the org\'s own build identity — an IAM application token acting as itself, such as the CI application a hanzoai/ci run exchanges its ID token for. The map is filed under the org the token belongs to; naming another org is 403. A person\'s token, an org API key, and a token acting for someone else are 403; no credential is 401.  BOUNDS: 413 over 15 MiB of body. 503 when storage is unavailable.
+     * @summary Upload a sourcemap for a release
+     * @param {EventApiPutEventSourcemapsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EventApi
+     */
+    public putEventSourcemaps(requestParameters: EventApiPutEventSourcemapsRequest, options?: RawAxiosRequestConfig) {
+        return EventApiFp(this.configuration).putEventSourcemaps(requestParameters.release, requestParameters.file, requestParameters.body, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

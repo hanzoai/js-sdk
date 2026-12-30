@@ -99,6 +99,12 @@ export interface IamToken {
      */
     'denied'?: boolean;
     /**
+     * Device records that this grant was established by an RFC 8628 approval. Its tokens name the approver\'s tenancy without any reserved org, because the approval is one click on a code anybody can start. Carried across rotation, like PublicGrant.
+     * @type {boolean}
+     * @memberof IamToken
+     */
+    'device'?: boolean;
+    /**
      * 
      * @type {number}
      * @memberof IamToken
@@ -116,6 +122,12 @@ export interface IamToken {
      * @memberof IamToken
      */
     'loginHint'?: string;
+    /**
+     * Minter is the account (\"owner/name\") whose administrator filed a runner credential (internal/oidc runner.go). Every exchange of the credential asks again whether it still holds the owner role of the organization the runner is for; empty on every other row, and a credential that names none exchanges for nothing.
+     * @type {string}
+     * @memberof IamToken
+     */
+    'minter'?: string;
     /**
      * 
      * @type {string}

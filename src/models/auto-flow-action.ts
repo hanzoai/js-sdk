@@ -54,7 +54,7 @@ export interface AutoFlowAction {
      */
     'skip'?: boolean;
     /**
-     * PIECE | CODE | ROUTER | LOOP_ON_ITEMS
+     * PLUGIN | CODE | ROUTER | LOOP_ON_ITEMS
      * @type {string}
      * @memberof AutoFlowAction
      */

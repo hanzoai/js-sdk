@@ -51,6 +51,18 @@ export interface SocialChannelConnectIn {
      */
     'handle'?: string;
     /**
+     * Label optionally names a personal connection slot when Personal is true.
+     * @type {string}
+     * @memberof SocialChannelConnectIn
+     */
+    'label'?: string;
+    /**
+     * Personal connects the channel strictly under the caller\'s own personal user slot rather than shared org credentials.
+     * @type {boolean}
+     * @memberof SocialChannelConnectIn
+     */
+    'personal'?: boolean;
+    /**
      * Provider is the network to connect (for example \"x\", \"linkedin\", \"facebook\", \"instagram\", \"bluesky\", \"discord-webhook\").
      * @type {string}
      * @memberof SocialChannelConnectIn

@@ -24,6 +24,12 @@ import type { ToolTool } from './tool-tool';
  */
 export interface ToolToolList {
     /**
+     * Incomplete names the sources that did not answer this listing, and \"activation\" when the activation store could not be read. Tools from a named source are absent, not nonexistent, and with \"activation\" every activated flag reads false. Omitted when every source answered.
+     * @type {Array<string>}
+     * @memberof ToolToolList
+     */
+    'incomplete'?: Array<string>;
+    /**
      * Tools is every tool the caller may see, deduplicated by name with source precedence applied.
      * @type {Array<ToolTool>}
      * @memberof ToolToolList

@@ -81,7 +81,7 @@ export interface AgentRegisterReq {
      */
     'published'?: boolean;
     /**
-     * Repo is the code being worked on, up to 512 characters. A label the surface states; nothing resolves it against the forge.
+     * Repo is the code being worked on, up to 512 characters. A label the surface states; nothing resolves it against Hanzo Factory.
      * @type {string}
      * @memberof AgentRegisterReq
      */

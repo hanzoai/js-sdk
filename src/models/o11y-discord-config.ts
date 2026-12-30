@@ -37,12 +37,6 @@ export interface O11yDiscordConfig {
      * @type {string}
      * @memberof O11yDiscordConfig
      */
-    'avatar_url'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof O11yDiscordConfig
-     */
     'content'?: string;
     /**
      * 
@@ -62,12 +56,6 @@ export interface O11yDiscordConfig {
      * @memberof O11yDiscordConfig
      */
     'title'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof O11yDiscordConfig
-     */
-    'username'?: string;
     /**
      * 
      * @type {any}

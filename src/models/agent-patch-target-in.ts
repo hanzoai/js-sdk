@@ -33,6 +33,12 @@ export interface AgentPatchTargetIn {
      */
     'capacity'?: string;
     /**
+     * DeviceID names the /v1/devices record this machine is. A new one must be a device the machine\'s owner linked, sent by that owner (403 otherwise; 503 when the registry cannot be asked); the one already recorded is not asked about again. \"\" clears it, which an admin may do; omit it to leave it alone.
+     * @type {string}
+     * @memberof AgentPatchTargetIn
+     */
+    'deviceId'?: string;
+    /**
      * Host re-points the hostname sessions are matched by. Moving it moves the load: the session counts follow the new name from the next read.
      * @type {string}
      * @memberof AgentPatchTargetIn
@@ -44,6 +50,12 @@ export interface AgentPatchTargetIn {
      * @memberof AgentPatchTargetIn
      */
     'id'?: string;
+    /**
+     * InstructionsHash updates the optional digest of the machine\'s active local instructions (AGENTS.md / CLAUDE.md), up to 128 characters. \"\" clears it.
+     * @type {string}
+     * @memberof AgentPatchTargetIn
+     */
+    'instructionsHash'?: string;
     /**
      * Kind re-files it under laptop | cloud | gpu | cluster | machine.
      * @type {string}
@@ -74,5 +86,11 @@ export interface AgentPatchTargetIn {
      * @memberof AgentPatchTargetIn
      */
     'status'?: string;
+    /**
+     * Terminal publishes, or with \"\" clears, the machine\'s live terminal URL (https). Omit it and the stored terminal is left alone, so a heartbeat from a process that publishes none never wipes another\'s. The server stamps the time.
+     * @type {string}
+     * @memberof AgentPatchTargetIn
+     */
+    'terminal'?: string;
 }
 

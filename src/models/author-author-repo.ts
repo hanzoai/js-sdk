@@ -33,7 +33,7 @@ export interface AuthorAuthorRepo {
      */
     'createdAt'?: number;
     /**
-     * Method is HOW ownership was proven: \"oauth\" — an IAM-linked forge token showed admin or push on the repository; \"file\" — a hanzo.json on the default branch carried this author\'s verify code; or \"maintainer\" — the repository sits in a first-party namespace, where ownership is intrinsic and the treasury author holds it with no proof step. Omitted on a row written before the method was recorded.
+     * Method is HOW ownership was proven: \"oauth\" — an IAM-linked Factory token showed admin or push on the repository; \"file\" — a hanzo.json on the default branch carried this author\'s verify code; or \"maintainer\" — the repository sits in a first-party namespace, where ownership is intrinsic and the treasury author holds it with no proof step. Omitted on a row written before the method was recorded.
      * @type {string}
      * @memberof AuthorAuthorRepo
      */

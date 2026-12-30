@@ -27,7 +27,7 @@ export interface AutoPostResult {
      */
     'error'?: string;
     /**
-     * To is the account\'s platform: x, linkedin or facebook.
+     * To is the account\'s platform: x, linkedin, facebook or instagram.
      * @type {string}
      * @memberof AutoPostResult
      */

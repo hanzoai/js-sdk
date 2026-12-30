@@ -22,9 +22,31 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
+import type { PricingCallerEntitlement } from '../models';
+// @ts-ignore
 import type { PricingCard } from '../models';
 // @ts-ignore
 import type { PricingEnablementBoard } from '../models';
+// @ts-ignore
+import type { PricingFoundersEditionSKU } from '../models';
+// @ts-ignore
+import type { PricingPlanEntitlements } from '../models';
+// @ts-ignore
+import type { PricingPlanHealth } from '../models';
+// @ts-ignore
+import type { PricingPlanList } from '../models';
+// @ts-ignore
+import type { PricingPlanRegionList } from '../models';
+// @ts-ignore
+import type { PricingPlanResolution } from '../models';
+// @ts-ignore
+import type { PricingPlanSchemas } from '../models';
+// @ts-ignore
+import type { PricingPlanTierList } from '../models';
+// @ts-ignore
+import type { PricingPlanToolList } from '../models';
+// @ts-ignore
+import type { PricingPlanVocab } from '../models';
 // @ts-ignore
 import type { PricingPricingHealth } from '../models';
 // @ts-ignore
@@ -49,6 +71,558 @@ import type { ProblemDetails } from '../models';
  */
 export const PricingApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * Returns the Hanzo cloud plan catalog: every cloud tier with its price, included capacity, limits and feature list, scoped to the caller\'s catalog. A reseller org sees its own overrides in place of the canonical records it has replaced, and the canonical record for every tier it has not.
+         * @summary Returns the Hanzo cloud plan catalog: every cloud tier with its price, included capacity, limits and feature list, scoped to the caller\'s catalog.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlan: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/plan`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the blockchain RPC plan catalog: the tiers metered in monthly compute units, with their prices, limits and overage terms. It is the canonical catalog for every caller — these plans carry no reseller overrides.
+         * @summary Returns the blockchain RPC plan catalog: the tiers metered in monthly compute units, with their prices, limits and overage terms.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanBlockchain: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/plan/blockchain`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * ListDNSPlans returns the DNS plans on sale: the tiers priced on zones, records per zone and queries per day. They are the plan authority\'s rows of the dns category, the same for every caller. Answers 503 while the authority has never been read.
+         * @summary ListDNSPlans returns the DNS plans on sale: the tiers priced on zones, records per zone and queries per day.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanDns: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/plan/dns`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the authenticated caller\'s live plan and lifetime entitlement status, including Founders Edition ownership, license tokens, and refund revocation state. Unauthenticated callers receive 401.
+         * @summary Returns the authenticated caller\'s live plan and lifetime entitlement status, including Founders Edition ownership, license tokens, and refund revocation state.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanEntitlement: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/plan/entitlement`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns what one plan GRANTS and not what it costs: the canonical namespaced entitlement block and the flat license-feature list derived from it. It is the entitlement half of ResolvePlan, over the same rows and the same 404 for an id none holds — the read a licensing or quota gate makes.
+         * @summary Returns what one plan GRANTS and not what it costs: the canonical namespaced entitlement block and the flat license-feature list derived from it.
+         * @param {string} id ID is the plan\&#39;s slug in the plan authority (\&quot;go\&quot;, \&quot;team\&quot;), a slug that plan replaces, or a cloud VM plan\&#39;s id. An archived plan still resolves for a renewal, which is why this takes an id rather than a ladder position.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanEntitlementsById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getPlanEntitlementsById', 'id', id)
+            const localVarPath = `/v1/plan/entitlements/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the canonical Cyber Monday $99 Founders Edition one-time lifetime SKU metadata, scope exclusions, and license tokens.
+         * @summary Returns the canonical Cyber Monday $99 Founders Edition one-time lifetime SKU metadata, scope exclusions, and license tokens.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanFounders: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/plan/founders`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * ListGPUTiers returns the rentable GPU configurations, each with its accelerator count and model, VRAM, vCPUs, host memory and hourly price.
+         * @summary ListGPUTiers returns the rentable GPU configurations, each with its accelerator count and model, VRAM, vCPUs, host memory and hourly price.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanGpu: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/plan/gpu`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Health reports that the plans subsystem is mounted and serving. It answers from the process itself and consults neither the catalog bundle nor the goja host, so it stays \"ok\" while either is degraded.
+         * @summary Health reports that the plans subsystem is mounted and serving.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanHealth: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/plan/health`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the published pricing policy: whether pricing is transparent, the revenue-sharing terms (idle compute resale and the open-source share) and the principles the catalog is priced by.
+         * @summary Returns the published pricing policy: whether pricing is transparent, the revenue-sharing terms (idle compute resale and the open-source share) and the principles the catalog is priced by.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanPolicy: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/plan/policy`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the regions cloud capacity is offered in, each with its display name and physical location.
+         * @summary Returns the regions cloud capacity is offered in, each with its display name and physical location.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanRegions: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/plan/regions`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Resolves one plan to everything a consumer of the catalog needs at once: its canonical entitlement block, the flat license-feature list a signed license carries, its billing reference, and the catalog it came from. The id is a plan\'s slug, or a slug the plan replaces: a plan the plan authority holds a row for, whatever its status (an archived plan still resolves for a renewal), or a cloud VM plan. An id neither holds answers 404, and 503 while the authority has never been read.
+         * @summary Resolves one plan to everything a consumer of the catalog needs at once: its canonical entitlement block, the flat license-feature list a signed license carries, its billing reference, and the catalog it came from.
+         * @param {string} id ID is the plan\&#39;s slug in the plan authority (\&quot;go\&quot;, \&quot;team\&quot;), a slug that plan replaces, or a cloud VM plan\&#39;s id. An archived plan still resolves for a renewal, which is why this takes an id rather than a ladder position.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanResolveById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getPlanResolveById', 'id', id)
+            const localVarPath = `/v1/plan/resolve/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the two JSON Schema documents this surface speaks: entitlements.schema.json, which declares every entitlement key with its type, unit and enum, and plan.schema.json, which a catalog plan record conforms to.
+         * @summary Returns the two JSON Schema documents this surface speaks: entitlements.schema.json, which declares every entitlement key with its type, unit and enum, and plan.schema.json, which a catalog plan record conforms to.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanSchema: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/plan/schema`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the block-storage price block: the price per GB per month and the volume size bounds a cloud plan may attach.
+         * @summary Returns the block-storage price block: the price per GB per month and the volume size bounds a cloud plan may attach.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanStorage: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/plan/storage`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the plans a customer subscribes to that are on sale — each with its monthly and annual price, seat rules, limits, the entitlement block it grants and its billing reference. The plans are the plan authority\'s rows, the ones a card is charged from: an edit made at admin.hanzo.ai is published here within seconds. Answers 503 while the authority has never been read.
+         * @summary Returns the plans a customer subscribes to that are on sale — each with its monthly and annual price, seat rules, limits, the entitlement block it grants and its billing reference.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanSubscriptions: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/plan/subscriptions`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the per-use price of every metered tool — web search, code interpreter, image generation, speech — each with the unit it is billed in.
+         * @summary Returns the per-use price of every metered tool — web search, code interpreter, image generation, speech — each with the unit it is billed in.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanTools: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/plan/tools`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the entitlement key vocabulary: every key with its namespace, JSON type, nullability, unit, enum and title, the list of namespaces, and the engine features a license can grant. It is derived from entitlements.schema.json on every call, so it cannot fall behind the schema.
+         * @summary Returns the entitlement key vocabulary: every key with its namespace, JSON type, nullability, unit, enum and title, the list of namespaces, and the engine features a license can grant.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanVocab: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/plan/vocab`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * Returns the whole pricing catalog in one document: Zen and third-party models, providers, model families, the free-model list, plan and infrastructure pricing. Every model and provider it names is filtered to what the caller\'s org may see — the same gate the leaf routes apply, so this can never be an un-gated second source for what they hide.
          * @summary Returns the whole pricing catalog in one document: Zen and third-party models, providers, model families, the free-model list, plan and infrastructure pricing.
@@ -953,6 +1527,200 @@ export const PricingApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = PricingApiAxiosParamCreator(configuration)
     return {
         /**
+         * Returns the Hanzo cloud plan catalog: every cloud tier with its price, included capacity, limits and feature list, scoped to the caller\'s catalog. A reseller org sees its own overrides in place of the canonical records it has replaced, and the canonical record for every tier it has not.
+         * @summary Returns the Hanzo cloud plan catalog: every cloud tier with its price, included capacity, limits and feature list, scoped to the caller\'s catalog.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPlan(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PricingPlanList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPlan(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PricingApi.getPlan']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the blockchain RPC plan catalog: the tiers metered in monthly compute units, with their prices, limits and overage terms. It is the canonical catalog for every caller — these plans carry no reseller overrides.
+         * @summary Returns the blockchain RPC plan catalog: the tiers metered in monthly compute units, with their prices, limits and overage terms.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPlanBlockchain(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PricingPlanList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPlanBlockchain(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PricingApi.getPlanBlockchain']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * ListDNSPlans returns the DNS plans on sale: the tiers priced on zones, records per zone and queries per day. They are the plan authority\'s rows of the dns category, the same for every caller. Answers 503 while the authority has never been read.
+         * @summary ListDNSPlans returns the DNS plans on sale: the tiers priced on zones, records per zone and queries per day.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPlanDns(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PricingPlanList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPlanDns(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PricingApi.getPlanDns']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the authenticated caller\'s live plan and lifetime entitlement status, including Founders Edition ownership, license tokens, and refund revocation state. Unauthenticated callers receive 401.
+         * @summary Returns the authenticated caller\'s live plan and lifetime entitlement status, including Founders Edition ownership, license tokens, and refund revocation state.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPlanEntitlement(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PricingCallerEntitlement>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPlanEntitlement(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PricingApi.getPlanEntitlement']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns what one plan GRANTS and not what it costs: the canonical namespaced entitlement block and the flat license-feature list derived from it. It is the entitlement half of ResolvePlan, over the same rows and the same 404 for an id none holds — the read a licensing or quota gate makes.
+         * @summary Returns what one plan GRANTS and not what it costs: the canonical namespaced entitlement block and the flat license-feature list derived from it.
+         * @param {string} id ID is the plan\&#39;s slug in the plan authority (\&quot;go\&quot;, \&quot;team\&quot;), a slug that plan replaces, or a cloud VM plan\&#39;s id. An archived plan still resolves for a renewal, which is why this takes an id rather than a ladder position.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPlanEntitlementsById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PricingPlanEntitlements>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPlanEntitlementsById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PricingApi.getPlanEntitlementsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the canonical Cyber Monday $99 Founders Edition one-time lifetime SKU metadata, scope exclusions, and license tokens.
+         * @summary Returns the canonical Cyber Monday $99 Founders Edition one-time lifetime SKU metadata, scope exclusions, and license tokens.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPlanFounders(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PricingFoundersEditionSKU>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPlanFounders(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PricingApi.getPlanFounders']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * ListGPUTiers returns the rentable GPU configurations, each with its accelerator count and model, VRAM, vCPUs, host memory and hourly price.
+         * @summary ListGPUTiers returns the rentable GPU configurations, each with its accelerator count and model, VRAM, vCPUs, host memory and hourly price.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPlanGpu(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PricingPlanTierList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPlanGpu(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PricingApi.getPlanGpu']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Health reports that the plans subsystem is mounted and serving. It answers from the process itself and consults neither the catalog bundle nor the goja host, so it stays \"ok\" while either is degraded.
+         * @summary Health reports that the plans subsystem is mounted and serving.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPlanHealth(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PricingPlanHealth>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPlanHealth(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PricingApi.getPlanHealth']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the published pricing policy: whether pricing is transparent, the revenue-sharing terms (idle compute resale and the open-source share) and the principles the catalog is priced by.
+         * @summary Returns the published pricing policy: whether pricing is transparent, the revenue-sharing terms (idle compute resale and the open-source share) and the principles the catalog is priced by.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPlanPolicy(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<{ [key: string]: any; }>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPlanPolicy(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PricingApi.getPlanPolicy']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the regions cloud capacity is offered in, each with its display name and physical location.
+         * @summary Returns the regions cloud capacity is offered in, each with its display name and physical location.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPlanRegions(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PricingPlanRegionList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPlanRegions(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PricingApi.getPlanRegions']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Resolves one plan to everything a consumer of the catalog needs at once: its canonical entitlement block, the flat license-feature list a signed license carries, its billing reference, and the catalog it came from. The id is a plan\'s slug, or a slug the plan replaces: a plan the plan authority holds a row for, whatever its status (an archived plan still resolves for a renewal), or a cloud VM plan. An id neither holds answers 404, and 503 while the authority has never been read.
+         * @summary Resolves one plan to everything a consumer of the catalog needs at once: its canonical entitlement block, the flat license-feature list a signed license carries, its billing reference, and the catalog it came from.
+         * @param {string} id ID is the plan\&#39;s slug in the plan authority (\&quot;go\&quot;, \&quot;team\&quot;), a slug that plan replaces, or a cloud VM plan\&#39;s id. An archived plan still resolves for a renewal, which is why this takes an id rather than a ladder position.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPlanResolveById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PricingPlanResolution>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPlanResolveById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PricingApi.getPlanResolveById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the two JSON Schema documents this surface speaks: entitlements.schema.json, which declares every entitlement key with its type, unit and enum, and plan.schema.json, which a catalog plan record conforms to.
+         * @summary Returns the two JSON Schema documents this surface speaks: entitlements.schema.json, which declares every entitlement key with its type, unit and enum, and plan.schema.json, which a catalog plan record conforms to.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPlanSchema(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PricingPlanSchemas>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPlanSchema(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PricingApi.getPlanSchema']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the block-storage price block: the price per GB per month and the volume size bounds a cloud plan may attach.
+         * @summary Returns the block-storage price block: the price per GB per month and the volume size bounds a cloud plan may attach.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPlanStorage(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<{ [key: string]: any; }>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPlanStorage(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PricingApi.getPlanStorage']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the plans a customer subscribes to that are on sale — each with its monthly and annual price, seat rules, limits, the entitlement block it grants and its billing reference. The plans are the plan authority\'s rows, the ones a card is charged from: an edit made at admin.hanzo.ai is published here within seconds. Answers 503 while the authority has never been read.
+         * @summary Returns the plans a customer subscribes to that are on sale — each with its monthly and annual price, seat rules, limits, the entitlement block it grants and its billing reference.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPlanSubscriptions(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PricingPlanList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPlanSubscriptions(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PricingApi.getPlanSubscriptions']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the per-use price of every metered tool — web search, code interpreter, image generation, speech — each with the unit it is billed in.
+         * @summary Returns the per-use price of every metered tool — web search, code interpreter, image generation, speech — each with the unit it is billed in.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPlanTools(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PricingPlanToolList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPlanTools(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PricingApi.getPlanTools']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the entitlement key vocabulary: every key with its namespace, JSON type, nullability, unit, enum and title, the list of namespaces, and the engine features a license can grant. It is derived from entitlements.schema.json on every call, so it cannot fall behind the schema.
+         * @summary Returns the entitlement key vocabulary: every key with its namespace, JSON type, nullability, unit, enum and title, the list of namespaces, and the engine features a license can grant.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getPlanVocab(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PricingPlanVocab>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPlanVocab(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PricingApi.getPlanVocab']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns the whole pricing catalog in one document: Zen and third-party models, providers, model families, the free-model list, plan and infrastructure pricing. Every model and provider it names is filtered to what the caller\'s org may see — the same gate the leaf routes apply, so this can never be an un-gated second source for what they hide.
          * @summary Returns the whole pricing catalog in one document: Zen and third-party models, providers, model families, the free-model list, plan and infrastructure pricing.
          * @param {*} [options] Override http request option.
@@ -1277,6 +2045,152 @@ export const PricingApiFactory = function (configuration?: Configuration, basePa
     const localVarFp = PricingApiFp(configuration)
     return {
         /**
+         * Returns the Hanzo cloud plan catalog: every cloud tier with its price, included capacity, limits and feature list, scoped to the caller\'s catalog. A reseller org sees its own overrides in place of the canonical records it has replaced, and the canonical record for every tier it has not.
+         * @summary Returns the Hanzo cloud plan catalog: every cloud tier with its price, included capacity, limits and feature list, scoped to the caller\'s catalog.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlan(options?: RawAxiosRequestConfig): AxiosPromise<PricingPlanList> {
+            return localVarFp.getPlan(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the blockchain RPC plan catalog: the tiers metered in monthly compute units, with their prices, limits and overage terms. It is the canonical catalog for every caller — these plans carry no reseller overrides.
+         * @summary Returns the blockchain RPC plan catalog: the tiers metered in monthly compute units, with their prices, limits and overage terms.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanBlockchain(options?: RawAxiosRequestConfig): AxiosPromise<PricingPlanList> {
+            return localVarFp.getPlanBlockchain(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * ListDNSPlans returns the DNS plans on sale: the tiers priced on zones, records per zone and queries per day. They are the plan authority\'s rows of the dns category, the same for every caller. Answers 503 while the authority has never been read.
+         * @summary ListDNSPlans returns the DNS plans on sale: the tiers priced on zones, records per zone and queries per day.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanDns(options?: RawAxiosRequestConfig): AxiosPromise<PricingPlanList> {
+            return localVarFp.getPlanDns(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the authenticated caller\'s live plan and lifetime entitlement status, including Founders Edition ownership, license tokens, and refund revocation state. Unauthenticated callers receive 401.
+         * @summary Returns the authenticated caller\'s live plan and lifetime entitlement status, including Founders Edition ownership, license tokens, and refund revocation state.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanEntitlement(options?: RawAxiosRequestConfig): AxiosPromise<PricingCallerEntitlement> {
+            return localVarFp.getPlanEntitlement(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns what one plan GRANTS and not what it costs: the canonical namespaced entitlement block and the flat license-feature list derived from it. It is the entitlement half of ResolvePlan, over the same rows and the same 404 for an id none holds — the read a licensing or quota gate makes.
+         * @summary Returns what one plan GRANTS and not what it costs: the canonical namespaced entitlement block and the flat license-feature list derived from it.
+         * @param {PricingApiGetPlanEntitlementsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanEntitlementsById(requestParameters: PricingApiGetPlanEntitlementsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<PricingPlanEntitlements> {
+            return localVarFp.getPlanEntitlementsById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the canonical Cyber Monday $99 Founders Edition one-time lifetime SKU metadata, scope exclusions, and license tokens.
+         * @summary Returns the canonical Cyber Monday $99 Founders Edition one-time lifetime SKU metadata, scope exclusions, and license tokens.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanFounders(options?: RawAxiosRequestConfig): AxiosPromise<PricingFoundersEditionSKU> {
+            return localVarFp.getPlanFounders(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * ListGPUTiers returns the rentable GPU configurations, each with its accelerator count and model, VRAM, vCPUs, host memory and hourly price.
+         * @summary ListGPUTiers returns the rentable GPU configurations, each with its accelerator count and model, VRAM, vCPUs, host memory and hourly price.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanGpu(options?: RawAxiosRequestConfig): AxiosPromise<PricingPlanTierList> {
+            return localVarFp.getPlanGpu(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Health reports that the plans subsystem is mounted and serving. It answers from the process itself and consults neither the catalog bundle nor the goja host, so it stays \"ok\" while either is degraded.
+         * @summary Health reports that the plans subsystem is mounted and serving.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanHealth(options?: RawAxiosRequestConfig): AxiosPromise<PricingPlanHealth> {
+            return localVarFp.getPlanHealth(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the published pricing policy: whether pricing is transparent, the revenue-sharing terms (idle compute resale and the open-source share) and the principles the catalog is priced by.
+         * @summary Returns the published pricing policy: whether pricing is transparent, the revenue-sharing terms (idle compute resale and the open-source share) and the principles the catalog is priced by.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanPolicy(options?: RawAxiosRequestConfig): AxiosPromise<{ [key: string]: any; }> {
+            return localVarFp.getPlanPolicy(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the regions cloud capacity is offered in, each with its display name and physical location.
+         * @summary Returns the regions cloud capacity is offered in, each with its display name and physical location.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanRegions(options?: RawAxiosRequestConfig): AxiosPromise<PricingPlanRegionList> {
+            return localVarFp.getPlanRegions(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Resolves one plan to everything a consumer of the catalog needs at once: its canonical entitlement block, the flat license-feature list a signed license carries, its billing reference, and the catalog it came from. The id is a plan\'s slug, or a slug the plan replaces: a plan the plan authority holds a row for, whatever its status (an archived plan still resolves for a renewal), or a cloud VM plan. An id neither holds answers 404, and 503 while the authority has never been read.
+         * @summary Resolves one plan to everything a consumer of the catalog needs at once: its canonical entitlement block, the flat license-feature list a signed license carries, its billing reference, and the catalog it came from.
+         * @param {PricingApiGetPlanResolveByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanResolveById(requestParameters: PricingApiGetPlanResolveByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<PricingPlanResolution> {
+            return localVarFp.getPlanResolveById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the two JSON Schema documents this surface speaks: entitlements.schema.json, which declares every entitlement key with its type, unit and enum, and plan.schema.json, which a catalog plan record conforms to.
+         * @summary Returns the two JSON Schema documents this surface speaks: entitlements.schema.json, which declares every entitlement key with its type, unit and enum, and plan.schema.json, which a catalog plan record conforms to.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanSchema(options?: RawAxiosRequestConfig): AxiosPromise<PricingPlanSchemas> {
+            return localVarFp.getPlanSchema(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the block-storage price block: the price per GB per month and the volume size bounds a cloud plan may attach.
+         * @summary Returns the block-storage price block: the price per GB per month and the volume size bounds a cloud plan may attach.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanStorage(options?: RawAxiosRequestConfig): AxiosPromise<{ [key: string]: any; }> {
+            return localVarFp.getPlanStorage(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the plans a customer subscribes to that are on sale — each with its monthly and annual price, seat rules, limits, the entitlement block it grants and its billing reference. The plans are the plan authority\'s rows, the ones a card is charged from: an edit made at admin.hanzo.ai is published here within seconds. Answers 503 while the authority has never been read.
+         * @summary Returns the plans a customer subscribes to that are on sale — each with its monthly and annual price, seat rules, limits, the entitlement block it grants and its billing reference.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanSubscriptions(options?: RawAxiosRequestConfig): AxiosPromise<PricingPlanList> {
+            return localVarFp.getPlanSubscriptions(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the per-use price of every metered tool — web search, code interpreter, image generation, speech — each with the unit it is billed in.
+         * @summary Returns the per-use price of every metered tool — web search, code interpreter, image generation, speech — each with the unit it is billed in.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanTools(options?: RawAxiosRequestConfig): AxiosPromise<PricingPlanToolList> {
+            return localVarFp.getPlanTools(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the entitlement key vocabulary: every key with its namespace, JSON type, nullability, unit, enum and title, the list of namespaces, and the engine features a license can grant. It is derived from entitlements.schema.json on every call, so it cannot fall behind the schema.
+         * @summary Returns the entitlement key vocabulary: every key with its namespace, JSON type, nullability, unit, enum and title, the list of namespaces, and the engine features a license can grant.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getPlanVocab(options?: RawAxiosRequestConfig): AxiosPromise<PricingPlanVocab> {
+            return localVarFp.getPlanVocab(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns the whole pricing catalog in one document: Zen and third-party models, providers, model families, the free-model list, plan and infrastructure pricing. Every model and provider it names is filtered to what the caller\'s org may see — the same gate the leaf routes apply, so this can never be an un-gated second source for what they hide.
          * @summary Returns the whole pricing catalog in one document: Zen and third-party models, providers, model families, the free-model list, plan and infrastructure pricing.
          * @param {*} [options] Override http request option.
@@ -1516,6 +2430,34 @@ export const PricingApiFactory = function (configuration?: Configuration, basePa
 };
 
 /**
+ * Request parameters for getPlanEntitlementsById operation in PricingApi.
+ * @export
+ * @interface PricingApiGetPlanEntitlementsByIdRequest
+ */
+export interface PricingApiGetPlanEntitlementsByIdRequest {
+    /**
+     * ID is the plan\&#39;s slug in the plan authority (\&quot;go\&quot;, \&quot;team\&quot;), a slug that plan replaces, or a cloud VM plan\&#39;s id. An archived plan still resolves for a renewal, which is why this takes an id rather than a ladder position.
+     * @type {string}
+     * @memberof PricingApiGetPlanEntitlementsById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getPlanResolveById operation in PricingApi.
+ * @export
+ * @interface PricingApiGetPlanResolveByIdRequest
+ */
+export interface PricingApiGetPlanResolveByIdRequest {
+    /**
+     * ID is the plan\&#39;s slug in the plan authority (\&quot;go\&quot;, \&quot;team\&quot;), a slug that plan replaces, or a cloud VM plan\&#39;s id. An archived plan still resolves for a renewal, which is why this takes an id rather than a ladder position.
+     * @type {string}
+     * @memberof PricingApiGetPlanResolveById
+     */
+    readonly id: string
+}
+
+/**
  * Request parameters for getPricingModelByName operation in PricingApi.
  * @export
  * @interface PricingApiGetPricingModelByNameRequest
@@ -1550,6 +2492,184 @@ export interface PricingApiGetPricingModelsRequest {
  * @extends {BaseAPI}
  */
 export class PricingApi extends BaseAPI {
+    /**
+     * Returns the Hanzo cloud plan catalog: every cloud tier with its price, included capacity, limits and feature list, scoped to the caller\'s catalog. A reseller org sees its own overrides in place of the canonical records it has replaced, and the canonical record for every tier it has not.
+     * @summary Returns the Hanzo cloud plan catalog: every cloud tier with its price, included capacity, limits and feature list, scoped to the caller\'s catalog.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PricingApi
+     */
+    public getPlan(options?: RawAxiosRequestConfig) {
+        return PricingApiFp(this.configuration).getPlan(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the blockchain RPC plan catalog: the tiers metered in monthly compute units, with their prices, limits and overage terms. It is the canonical catalog for every caller — these plans carry no reseller overrides.
+     * @summary Returns the blockchain RPC plan catalog: the tiers metered in monthly compute units, with their prices, limits and overage terms.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PricingApi
+     */
+    public getPlanBlockchain(options?: RawAxiosRequestConfig) {
+        return PricingApiFp(this.configuration).getPlanBlockchain(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * ListDNSPlans returns the DNS plans on sale: the tiers priced on zones, records per zone and queries per day. They are the plan authority\'s rows of the dns category, the same for every caller. Answers 503 while the authority has never been read.
+     * @summary ListDNSPlans returns the DNS plans on sale: the tiers priced on zones, records per zone and queries per day.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PricingApi
+     */
+    public getPlanDns(options?: RawAxiosRequestConfig) {
+        return PricingApiFp(this.configuration).getPlanDns(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the authenticated caller\'s live plan and lifetime entitlement status, including Founders Edition ownership, license tokens, and refund revocation state. Unauthenticated callers receive 401.
+     * @summary Returns the authenticated caller\'s live plan and lifetime entitlement status, including Founders Edition ownership, license tokens, and refund revocation state.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PricingApi
+     */
+    public getPlanEntitlement(options?: RawAxiosRequestConfig) {
+        return PricingApiFp(this.configuration).getPlanEntitlement(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns what one plan GRANTS and not what it costs: the canonical namespaced entitlement block and the flat license-feature list derived from it. It is the entitlement half of ResolvePlan, over the same rows and the same 404 for an id none holds — the read a licensing or quota gate makes.
+     * @summary Returns what one plan GRANTS and not what it costs: the canonical namespaced entitlement block and the flat license-feature list derived from it.
+     * @param {PricingApiGetPlanEntitlementsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PricingApi
+     */
+    public getPlanEntitlementsById(requestParameters: PricingApiGetPlanEntitlementsByIdRequest, options?: RawAxiosRequestConfig) {
+        return PricingApiFp(this.configuration).getPlanEntitlementsById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the canonical Cyber Monday $99 Founders Edition one-time lifetime SKU metadata, scope exclusions, and license tokens.
+     * @summary Returns the canonical Cyber Monday $99 Founders Edition one-time lifetime SKU metadata, scope exclusions, and license tokens.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PricingApi
+     */
+    public getPlanFounders(options?: RawAxiosRequestConfig) {
+        return PricingApiFp(this.configuration).getPlanFounders(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * ListGPUTiers returns the rentable GPU configurations, each with its accelerator count and model, VRAM, vCPUs, host memory and hourly price.
+     * @summary ListGPUTiers returns the rentable GPU configurations, each with its accelerator count and model, VRAM, vCPUs, host memory and hourly price.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PricingApi
+     */
+    public getPlanGpu(options?: RawAxiosRequestConfig) {
+        return PricingApiFp(this.configuration).getPlanGpu(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Health reports that the plans subsystem is mounted and serving. It answers from the process itself and consults neither the catalog bundle nor the goja host, so it stays \"ok\" while either is degraded.
+     * @summary Health reports that the plans subsystem is mounted and serving.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PricingApi
+     */
+    public getPlanHealth(options?: RawAxiosRequestConfig) {
+        return PricingApiFp(this.configuration).getPlanHealth(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the published pricing policy: whether pricing is transparent, the revenue-sharing terms (idle compute resale and the open-source share) and the principles the catalog is priced by.
+     * @summary Returns the published pricing policy: whether pricing is transparent, the revenue-sharing terms (idle compute resale and the open-source share) and the principles the catalog is priced by.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PricingApi
+     */
+    public getPlanPolicy(options?: RawAxiosRequestConfig) {
+        return PricingApiFp(this.configuration).getPlanPolicy(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the regions cloud capacity is offered in, each with its display name and physical location.
+     * @summary Returns the regions cloud capacity is offered in, each with its display name and physical location.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PricingApi
+     */
+    public getPlanRegions(options?: RawAxiosRequestConfig) {
+        return PricingApiFp(this.configuration).getPlanRegions(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Resolves one plan to everything a consumer of the catalog needs at once: its canonical entitlement block, the flat license-feature list a signed license carries, its billing reference, and the catalog it came from. The id is a plan\'s slug, or a slug the plan replaces: a plan the plan authority holds a row for, whatever its status (an archived plan still resolves for a renewal), or a cloud VM plan. An id neither holds answers 404, and 503 while the authority has never been read.
+     * @summary Resolves one plan to everything a consumer of the catalog needs at once: its canonical entitlement block, the flat license-feature list a signed license carries, its billing reference, and the catalog it came from.
+     * @param {PricingApiGetPlanResolveByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PricingApi
+     */
+    public getPlanResolveById(requestParameters: PricingApiGetPlanResolveByIdRequest, options?: RawAxiosRequestConfig) {
+        return PricingApiFp(this.configuration).getPlanResolveById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the two JSON Schema documents this surface speaks: entitlements.schema.json, which declares every entitlement key with its type, unit and enum, and plan.schema.json, which a catalog plan record conforms to.
+     * @summary Returns the two JSON Schema documents this surface speaks: entitlements.schema.json, which declares every entitlement key with its type, unit and enum, and plan.schema.json, which a catalog plan record conforms to.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PricingApi
+     */
+    public getPlanSchema(options?: RawAxiosRequestConfig) {
+        return PricingApiFp(this.configuration).getPlanSchema(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the block-storage price block: the price per GB per month and the volume size bounds a cloud plan may attach.
+     * @summary Returns the block-storage price block: the price per GB per month and the volume size bounds a cloud plan may attach.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PricingApi
+     */
+    public getPlanStorage(options?: RawAxiosRequestConfig) {
+        return PricingApiFp(this.configuration).getPlanStorage(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the plans a customer subscribes to that are on sale — each with its monthly and annual price, seat rules, limits, the entitlement block it grants and its billing reference. The plans are the plan authority\'s rows, the ones a card is charged from: an edit made at admin.hanzo.ai is published here within seconds. Answers 503 while the authority has never been read.
+     * @summary Returns the plans a customer subscribes to that are on sale — each with its monthly and annual price, seat rules, limits, the entitlement block it grants and its billing reference.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PricingApi
+     */
+    public getPlanSubscriptions(options?: RawAxiosRequestConfig) {
+        return PricingApiFp(this.configuration).getPlanSubscriptions(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the per-use price of every metered tool — web search, code interpreter, image generation, speech — each with the unit it is billed in.
+     * @summary Returns the per-use price of every metered tool — web search, code interpreter, image generation, speech — each with the unit it is billed in.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PricingApi
+     */
+    public getPlanTools(options?: RawAxiosRequestConfig) {
+        return PricingApiFp(this.configuration).getPlanTools(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the entitlement key vocabulary: every key with its namespace, JSON type, nullability, unit, enum and title, the list of namespaces, and the engine features a license can grant. It is derived from entitlements.schema.json on every call, so it cannot fall behind the schema.
+     * @summary Returns the entitlement key vocabulary: every key with its namespace, JSON type, nullability, unit, enum and title, the list of namespaces, and the engine features a license can grant.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PricingApi
+     */
+    public getPlanVocab(options?: RawAxiosRequestConfig) {
+        return PricingApiFp(this.configuration).getPlanVocab(options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * Returns the whole pricing catalog in one document: Zen and third-party models, providers, model families, the free-model list, plan and infrastructure pricing. Every model and provider it names is filtered to what the caller\'s org may see — the same gate the leaf routes apply, so this can never be an un-gated second source for what they hide.
      * @summary Returns the whole pricing catalog in one document: Zen and third-party models, providers, model families, the free-model list, plan and infrastructure pricing.

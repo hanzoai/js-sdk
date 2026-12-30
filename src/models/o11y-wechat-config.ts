@@ -46,12 +46,6 @@ export interface O11yWechatConfig {
     'api_secret'?: any;
     /**
      * 
-     * @type {string}
-     * @memberof O11yWechatConfig
-     */
-    'api_secret_file'?: string;
-    /**
-     * 
      * @type {any}
      * @memberof O11yWechatConfig
      */

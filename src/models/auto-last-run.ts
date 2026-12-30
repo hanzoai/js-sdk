@@ -33,6 +33,18 @@ export interface AutoLastRun {
      */
     'id'?: string;
     /**
+     * Mode is the execution mode the run used: plan or build.
+     * @type {string}
+     * @memberof AutoLastRun
+     */
+    'mode'?: string;
+    /**
+     * PlanOnly is true when the run only proposed changes and executed none.
+     * @type {boolean}
+     * @memberof AutoLastRun
+     */
+    'planOnly'?: boolean;
+    /**
      * Status is succeeded, failed, running or queued.
      * @type {string}
      * @memberof AutoLastRun

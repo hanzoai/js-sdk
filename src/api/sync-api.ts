@@ -33,6 +33,10 @@ import type { SyncSyncQueued } from '../models';
 import type { SyncSyncReq } from '../models';
 // @ts-ignore
 import type { SyncSyncView } from '../models';
+// @ts-ignore
+import type { SyncSyncWebhookIn } from '../models';
+// @ts-ignore
+import type { SyncSyncWebhookOut } from '../models';
 /**
  * SyncApi - axios parameter creator
  * @export
@@ -78,12 +82,15 @@ export const SyncApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * Returns every sync link the caller\'s org has, each with its two endpoints, its direction and trigger policy, the time it last reconciled, and for a repo link its native copy on the forge — the address to clone it from, its default branch and whether it is in step. Scoped to the caller\'s own org — another tenant\'s links are structurally unreachable.
-         * @summary Returns every sync link the caller\'s org has, each with its two endpoints, its direction and trigger policy, the time it last reconciled, and for a repo link its native copy on the forge — the address to clone it from, its default branch and whether it is in step.
+         * Returns every sync link the caller\'s org has, each with its two endpoints, its direction and trigger policy, the time it last reconciled, and for a repo link its native copy on Hanzo Factory — the address to clone it from, its default branch and whether it is in step. Scoped to the caller\'s own org — another tenant\'s links are structurally unreachable. When refresh=true is passed, an on-demand, non-blocking, coalesced reconcile is triggered for each active sync without polling.
+         * @summary Returns every sync link the caller\'s org has, each with its two endpoints, its direction and trigger policy, the time it last reconciled, and for a repo link its native copy on Hanzo Factory — the address to clone it from, its default branch and whether it is in step.
+         * @param {boolean} [refresh] Refresh triggers an on-demand, non-blocking, idempotent reconcile for matching active syncs (coalesced per sync with a short cooldown).
+         * @param {number} [limit] Limit bounds how many syncs are returned and enriched. Zero returns every sync in the org; positive values are capped at 500.
+         * @param {number} [offset] Offset skips the first Offset syncs in the org\&#39;s listing before applying Limit. Negative values are treated as zero.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSync: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getSync: async (refresh?: boolean, limit?: number, offset?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/sync`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -100,6 +107,18 @@ export const SyncApiAxiosParamCreator = function (configuration?: Configuration)
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
+            if (refresh !== undefined) {
+                localVarQueryParameter['refresh'] = refresh;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -112,13 +131,14 @@ export const SyncApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * Returns one sync by id. It is org-scoped: an id belonging to another tenant is the same 404 an unknown id gives, so a probe learns nothing about what exists.
+         * Returns one sync by id. It is org-scoped: an id belonging to another tenant is the same 404 an unknown id gives, so a probe learns nothing about what exists. When refresh=true is passed, an on-demand, non-blocking, coalesced reconcile is triggered for this sync when active.
          * @summary Returns one sync by id.
-         * @param {string} id ID is the sync to act on, from the path.
+         * @param {string} id ID is the sync to read, from the path.
+         * @param {boolean} [refresh] Refresh triggers an on-demand, non-blocking, idempotent reconcile for this sync when active (coalesced with a short cooldown).
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSyncById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getSyncById: async (id: string, refresh?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('getSyncById', 'id', id)
             const localVarPath = `/v1/sync/{id}`
@@ -137,6 +157,10 @@ export const SyncApiAxiosParamCreator = function (configuration?: Configuration)
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (refresh !== undefined) {
+                localVarQueryParameter['refresh'] = refresh;
+            }
 
 
     
@@ -271,6 +295,46 @@ export const SyncApiAxiosParamCreator = function (configuration?: Configuration)
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * Ingests one event-driven webhook notification for any sync kind (git, collab, ci, drive, mail, crm, cms) scoped to the validated org. Duplicate deliveries sharing a cursor position, sourceEventId, idempotencyKey, or item content hash are deduplicated durably with zero duplicate writes.
+         * @summary Ingests one event-driven webhook notification for any sync kind (git, collab, ci, drive, mail, crm, cms) scoped to the validated org.
+         * @param {SyncSyncWebhookIn} syncSyncWebhookIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postSyncWebhook: async (syncSyncWebhookIn: SyncSyncWebhookIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'syncSyncWebhookIn' is not null or undefined
+            assertParamExists('postSyncWebhook', 'syncSyncWebhookIn', syncSyncWebhookIn)
+            const localVarPath = `/v1/sync/webhook`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(syncSyncWebhookIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -295,26 +359,30 @@ export const SyncApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns every sync link the caller\'s org has, each with its two endpoints, its direction and trigger policy, the time it last reconciled, and for a repo link its native copy on the forge — the address to clone it from, its default branch and whether it is in step. Scoped to the caller\'s own org — another tenant\'s links are structurally unreachable.
-         * @summary Returns every sync link the caller\'s org has, each with its two endpoints, its direction and trigger policy, the time it last reconciled, and for a repo link its native copy on the forge — the address to clone it from, its default branch and whether it is in step.
+         * Returns every sync link the caller\'s org has, each with its two endpoints, its direction and trigger policy, the time it last reconciled, and for a repo link its native copy on Hanzo Factory — the address to clone it from, its default branch and whether it is in step. Scoped to the caller\'s own org — another tenant\'s links are structurally unreachable. When refresh=true is passed, an on-demand, non-blocking, coalesced reconcile is triggered for each active sync without polling.
+         * @summary Returns every sync link the caller\'s org has, each with its two endpoints, its direction and trigger policy, the time it last reconciled, and for a repo link its native copy on Hanzo Factory — the address to clone it from, its default branch and whether it is in step.
+         * @param {boolean} [refresh] Refresh triggers an on-demand, non-blocking, idempotent reconcile for matching active syncs (coalesced per sync with a short cooldown).
+         * @param {number} [limit] Limit bounds how many syncs are returned and enriched. Zero returns every sync in the org; positive values are capped at 500.
+         * @param {number} [offset] Offset skips the first Offset syncs in the org\&#39;s listing before applying Limit. Negative values are treated as zero.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getSync(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SyncSyncList>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getSync(options);
+        async getSync(refresh?: boolean, limit?: number, offset?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SyncSyncList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getSync(refresh, limit, offset, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['SyncApi.getSync']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns one sync by id. It is org-scoped: an id belonging to another tenant is the same 404 an unknown id gives, so a probe learns nothing about what exists.
+         * Returns one sync by id. It is org-scoped: an id belonging to another tenant is the same 404 an unknown id gives, so a probe learns nothing about what exists. When refresh=true is passed, an on-demand, non-blocking, coalesced reconcile is triggered for this sync when active.
          * @summary Returns one sync by id.
-         * @param {string} id ID is the sync to act on, from the path.
+         * @param {string} id ID is the sync to read, from the path.
+         * @param {boolean} [refresh] Refresh triggers an on-demand, non-blocking, idempotent reconcile for this sync when active (coalesced with a short cooldown).
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getSyncById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SyncSyncView>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getSyncById(id, options);
+        async getSyncById(id: string, refresh?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SyncSyncView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getSyncById(id, refresh, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['SyncApi.getSyncById']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -359,6 +427,19 @@ export const SyncApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['SyncApi.postSyncByIdRun']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * Ingests one event-driven webhook notification for any sync kind (git, collab, ci, drive, mail, crm, cms) scoped to the validated org. Duplicate deliveries sharing a cursor position, sourceEventId, idempotencyKey, or item content hash are deduplicated durably with zero duplicate writes.
+         * @summary Ingests one event-driven webhook notification for any sync kind (git, collab, ci, drive, mail, crm, cms) scoped to the validated org.
+         * @param {SyncSyncWebhookIn} syncSyncWebhookIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postSyncWebhook(syncSyncWebhookIn: SyncSyncWebhookIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SyncSyncWebhookOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postSyncWebhook(syncSyncWebhookIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SyncApi.postSyncWebhook']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -380,23 +461,24 @@ export const SyncApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.deleteSyncById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns every sync link the caller\'s org has, each with its two endpoints, its direction and trigger policy, the time it last reconciled, and for a repo link its native copy on the forge — the address to clone it from, its default branch and whether it is in step. Scoped to the caller\'s own org — another tenant\'s links are structurally unreachable.
-         * @summary Returns every sync link the caller\'s org has, each with its two endpoints, its direction and trigger policy, the time it last reconciled, and for a repo link its native copy on the forge — the address to clone it from, its default branch and whether it is in step.
+         * Returns every sync link the caller\'s org has, each with its two endpoints, its direction and trigger policy, the time it last reconciled, and for a repo link its native copy on Hanzo Factory — the address to clone it from, its default branch and whether it is in step. Scoped to the caller\'s own org — another tenant\'s links are structurally unreachable. When refresh=true is passed, an on-demand, non-blocking, coalesced reconcile is triggered for each active sync without polling.
+         * @summary Returns every sync link the caller\'s org has, each with its two endpoints, its direction and trigger policy, the time it last reconciled, and for a repo link its native copy on Hanzo Factory — the address to clone it from, its default branch and whether it is in step.
+         * @param {SyncApiGetSyncRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSync(options?: RawAxiosRequestConfig): AxiosPromise<SyncSyncList> {
-            return localVarFp.getSync(options).then((request) => request(axios, basePath));
+        getSync(requestParameters: SyncApiGetSyncRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<SyncSyncList> {
+            return localVarFp.getSync(requestParameters.refresh, requestParameters.limit, requestParameters.offset, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns one sync by id. It is org-scoped: an id belonging to another tenant is the same 404 an unknown id gives, so a probe learns nothing about what exists.
+         * Returns one sync by id. It is org-scoped: an id belonging to another tenant is the same 404 an unknown id gives, so a probe learns nothing about what exists. When refresh=true is passed, an on-demand, non-blocking, coalesced reconcile is triggered for this sync when active.
          * @summary Returns one sync by id.
          * @param {SyncApiGetSyncByIdRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         getSyncById(requestParameters: SyncApiGetSyncByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<SyncSyncView> {
-            return localVarFp.getSyncById(requestParameters.id, options).then((request) => request(axios, basePath));
+            return localVarFp.getSyncById(requestParameters.id, requestParameters.refresh, options).then((request) => request(axios, basePath));
         },
         /**
          * Updates one sync\'s mutable policy — direction, trigger and actor — in place. The endpoints and the kind are immutable: re-pointing a sync is a delete and a create, so a link can never silently start syncing somewhere else. A field the request omits is left as it was. Changing the direction immediately reconciles the derived outbound mirror, so turning push off stops the upstream being written to rather than merely recording the intent.
@@ -428,6 +510,16 @@ export const SyncApiFactory = function (configuration?: Configuration, basePath?
         postSyncByIdRun(requestParameters: SyncApiPostSyncByIdRunRequest, options?: RawAxiosRequestConfig): AxiosPromise<SyncSyncQueued> {
             return localVarFp.postSyncByIdRun(requestParameters.id, options).then((request) => request(axios, basePath));
         },
+        /**
+         * Ingests one event-driven webhook notification for any sync kind (git, collab, ci, drive, mail, crm, cms) scoped to the validated org. Duplicate deliveries sharing a cursor position, sourceEventId, idempotencyKey, or item content hash are deduplicated durably with zero duplicate writes.
+         * @summary Ingests one event-driven webhook notification for any sync kind (git, collab, ci, drive, mail, crm, cms) scoped to the validated org.
+         * @param {SyncApiPostSyncWebhookRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postSyncWebhook(requestParameters: SyncApiPostSyncWebhookRequest, options?: RawAxiosRequestConfig): AxiosPromise<SyncSyncWebhookOut> {
+            return localVarFp.postSyncWebhook(requestParameters.syncSyncWebhookIn, options).then((request) => request(axios, basePath));
+        },
     };
 };
 
@@ -446,17 +538,52 @@ export interface SyncApiDeleteSyncByIdRequest {
 }
 
 /**
+ * Request parameters for getSync operation in SyncApi.
+ * @export
+ * @interface SyncApiGetSyncRequest
+ */
+export interface SyncApiGetSyncRequest {
+    /**
+     * Refresh triggers an on-demand, non-blocking, idempotent reconcile for matching active syncs (coalesced per sync with a short cooldown).
+     * @type {boolean}
+     * @memberof SyncApiGetSync
+     */
+    readonly refresh?: boolean
+
+    /**
+     * Limit bounds how many syncs are returned and enriched. Zero returns every sync in the org; positive values are capped at 500.
+     * @type {number}
+     * @memberof SyncApiGetSync
+     */
+    readonly limit?: number
+
+    /**
+     * Offset skips the first Offset syncs in the org\&#39;s listing before applying Limit. Negative values are treated as zero.
+     * @type {number}
+     * @memberof SyncApiGetSync
+     */
+    readonly offset?: number
+}
+
+/**
  * Request parameters for getSyncById operation in SyncApi.
  * @export
  * @interface SyncApiGetSyncByIdRequest
  */
 export interface SyncApiGetSyncByIdRequest {
     /**
-     * ID is the sync to act on, from the path.
+     * ID is the sync to read, from the path.
      * @type {string}
      * @memberof SyncApiGetSyncById
      */
     readonly id: string
+
+    /**
+     * Refresh triggers an on-demand, non-blocking, idempotent reconcile for this sync when active (coalesced with a short cooldown).
+     * @type {boolean}
+     * @memberof SyncApiGetSyncById
+     */
+    readonly refresh?: boolean
 }
 
 /**
@@ -509,6 +636,20 @@ export interface SyncApiPostSyncByIdRunRequest {
 }
 
 /**
+ * Request parameters for postSyncWebhook operation in SyncApi.
+ * @export
+ * @interface SyncApiPostSyncWebhookRequest
+ */
+export interface SyncApiPostSyncWebhookRequest {
+    /**
+     * 
+     * @type {SyncSyncWebhookIn}
+     * @memberof SyncApiPostSyncWebhook
+     */
+    readonly syncSyncWebhookIn: SyncSyncWebhookIn
+}
+
+/**
  * SyncApi - object-oriented interface
  * @export
  * @class SyncApi
@@ -528,18 +669,19 @@ export class SyncApi extends BaseAPI {
     }
 
     /**
-     * Returns every sync link the caller\'s org has, each with its two endpoints, its direction and trigger policy, the time it last reconciled, and for a repo link its native copy on the forge — the address to clone it from, its default branch and whether it is in step. Scoped to the caller\'s own org — another tenant\'s links are structurally unreachable.
-     * @summary Returns every sync link the caller\'s org has, each with its two endpoints, its direction and trigger policy, the time it last reconciled, and for a repo link its native copy on the forge — the address to clone it from, its default branch and whether it is in step.
+     * Returns every sync link the caller\'s org has, each with its two endpoints, its direction and trigger policy, the time it last reconciled, and for a repo link its native copy on Hanzo Factory — the address to clone it from, its default branch and whether it is in step. Scoped to the caller\'s own org — another tenant\'s links are structurally unreachable. When refresh=true is passed, an on-demand, non-blocking, coalesced reconcile is triggered for each active sync without polling.
+     * @summary Returns every sync link the caller\'s org has, each with its two endpoints, its direction and trigger policy, the time it last reconciled, and for a repo link its native copy on Hanzo Factory — the address to clone it from, its default branch and whether it is in step.
+     * @param {SyncApiGetSyncRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SyncApi
      */
-    public getSync(options?: RawAxiosRequestConfig) {
-        return SyncApiFp(this.configuration).getSync(options).then((request) => request(this.axios, this.basePath));
+    public getSync(requestParameters: SyncApiGetSyncRequest = {}, options?: RawAxiosRequestConfig) {
+        return SyncApiFp(this.configuration).getSync(requestParameters.refresh, requestParameters.limit, requestParameters.offset, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * Returns one sync by id. It is org-scoped: an id belonging to another tenant is the same 404 an unknown id gives, so a probe learns nothing about what exists.
+     * Returns one sync by id. It is org-scoped: an id belonging to another tenant is the same 404 an unknown id gives, so a probe learns nothing about what exists. When refresh=true is passed, an on-demand, non-blocking, coalesced reconcile is triggered for this sync when active.
      * @summary Returns one sync by id.
      * @param {SyncApiGetSyncByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -547,7 +689,7 @@ export class SyncApi extends BaseAPI {
      * @memberof SyncApi
      */
     public getSyncById(requestParameters: SyncApiGetSyncByIdRequest, options?: RawAxiosRequestConfig) {
-        return SyncApiFp(this.configuration).getSyncById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+        return SyncApiFp(this.configuration).getSyncById(requestParameters.id, requestParameters.refresh, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -584,6 +726,18 @@ export class SyncApi extends BaseAPI {
      */
     public postSyncByIdRun(requestParameters: SyncApiPostSyncByIdRunRequest, options?: RawAxiosRequestConfig) {
         return SyncApiFp(this.configuration).postSyncByIdRun(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Ingests one event-driven webhook notification for any sync kind (git, collab, ci, drive, mail, crm, cms) scoped to the validated org. Duplicate deliveries sharing a cursor position, sourceEventId, idempotencyKey, or item content hash are deduplicated durably with zero duplicate writes.
+     * @summary Ingests one event-driven webhook notification for any sync kind (git, collab, ci, drive, mail, crm, cms) scoped to the validated org.
+     * @param {SyncApiPostSyncWebhookRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SyncApi
+     */
+    public postSyncWebhook(requestParameters: SyncApiPostSyncWebhookRequest, options?: RawAxiosRequestConfig) {
+        return SyncApiFp(this.configuration).postSyncWebhook(requestParameters.syncSyncWebhookIn, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

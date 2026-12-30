@@ -30,7 +30,7 @@ export interface GitWorkflowRun {
      */
     'actor'?: string;
     /**
-     * Attempt counts the forge\'s re-runs of this run, from 1.
+     * Attempt counts Hanzo Factory\'s re-runs of this run, from 1.
      * @type {number}
      * @memberof GitWorkflowRun
      */
@@ -96,13 +96,13 @@ export interface GitWorkflowRun {
      */
     'startedAt'?: string;
     /**
-     * Status is waiting, running, success, failure, cancelled or skipped: waiting until a runner takes it (or, on the forge, while a job it needs is still going), running while it executes, and then how it ended.
+     * Status is waiting, running, success, failure, cancelled or skipped: waiting until a runner takes it (or, on Hanzo Factory, while a job it needs is still going), running while it executes, and then how it ended.
      * @type {string}
      * @memberof GitWorkflowRun
      */
     'status'?: string;
     /**
-     * Title is the run\'s display title on the forge, usually its commit\'s subject.
+     * Title is the run\'s display title on Hanzo Factory, usually its commit\'s subject.
      * @type {string}
      * @memberof GitWorkflowRun
      */
@@ -114,7 +114,7 @@ export interface GitWorkflowRun {
      */
     'updatedAt'?: number;
     /**
-     * URL is the run\'s page on the forge.
+     * URL is the run\'s page on Hanzo Factory.
      * @type {string}
      * @memberof GitWorkflowRun
      */

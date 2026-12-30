@@ -27,6 +27,18 @@ export interface CampaignChannelSpec {
      */
     'account'?: string;
     /**
+     * AdSetID is the provider ad-set or ad-group id recorded at launch when delivery targeting was created.
+     * @type {string}
+     * @memberof CampaignChannelSpec
+     */
+    'adsetId'?: string;
+    /**
+     * CreativeID is the provider creative id attached at launch.
+     * @type {string}
+     * @memberof CampaignChannelSpec
+     */
+    'creativeId'?: string;
+    /**
      * Detail is the last outcome in one secret-free line — the failure reason, or what the executor reported. Absent when there is nothing to explain.
      * @type {string}
      * @memberof CampaignChannelSpec
@@ -44,6 +56,12 @@ export interface CampaignChannelSpec {
      * @memberof CampaignChannelSpec
      */
     'kind'?: string;
+    /**
+     * Placements lists target ad surfaces for this channel (for example facebook, instagram, reddit). Optional.
+     * @type {Array<string>}
+     * @memberof CampaignChannelSpec
+     */
+    'placements'?: Array<string>;
     /**
      * Platform is the provider within the kind — meta, google, x, instagram, or the email provider.
      * @type {string}

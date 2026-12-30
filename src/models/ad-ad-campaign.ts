@@ -21,13 +21,19 @@
  */
 export interface AdAdCampaign {
     /**
-     * Account is the provider ad-account the campaign runs under, in Meta\'s act_<id> form. Empty until the org supplies one or a launch resolves it.
+     * Account is the provider ad-account the campaign runs under (e.g. Meta act_<id>, Reddit account id, LinkedIn sponsored account). Empty until supplied or resolved at launch.
      * @type {string}
      * @memberof AdAdCampaign
      */
     'account'?: string;
     /**
-     * Budget is the campaign\'s authorized spend in MINOR units (cents). Negative clamps to 0. It is the org\'s stored plan: a Meta launch creates the campaign object only, and the delivering budget lives on the ad set.
+     * AdSetID is the provider-side ad set (Meta) or ad group (Reddit) identifier recorded when a launch creates or attaches delivery targeting.
+     * @type {string}
+     * @memberof AdAdCampaign
+     */
+    'adset_id'?: string;
+    /**
+     * Budget is the campaign\'s authorized spend in MINOR units (cents). Negative clamps to 0.
      * @type {number}
      * @memberof AdAdCampaign
      */
@@ -38,6 +44,12 @@ export interface AdAdCampaign {
      * @memberof AdAdCampaign
      */
     'createdAt'?: number;
+    /**
+     * CreativeID is the provider-side ad creative identifier attached at launch or supplied ahead of launch.
+     * @type {string}
+     * @memberof AdAdCampaign
+     */
+    'creative_id'?: string;
     /**
      * ExternalID is the ad network\'s own campaign id, written by a successful launch and by nothing else — an update never touches it. Empty means this campaign has never reached its network.
      * @type {string}
@@ -51,7 +63,19 @@ export interface AdAdCampaign {
      */
     'id'?: string;
     /**
-     * Name is the campaign\'s display label, and the name Meta creates the campaign object under at launch. Required; trimmed and bounded to 1024 bytes.
+     * LandingURL is the destination URL promoted by newly created ad creatives.
+     * @type {string}
+     * @memberof AdAdCampaign
+     */
+    'landing_url'?: string;
+    /**
+     * MaxDailyBudgetCents is the hard upper ceiling on daily budget in MINOR units (cents) enforced during scaling. 0 applies bounded step protection.
+     * @type {number}
+     * @memberof AdAdCampaign
+     */
+    'max_daily_budget_cents'?: number;
+    /**
+     * Name is the campaign\'s display label, and the name the network creates the campaign object under at launch. Required; trimmed and bounded to 1024 bytes.
      * @type {string}
      * @memberof AdAdCampaign
      */
@@ -63,11 +87,29 @@ export interface AdAdCampaign {
      */
     'objective'?: string;
     /**
-     * Platform is the ad network: meta, google, tiktok or x, and nothing else — a write naming another is 400. Empty stores as meta. Only meta executes today; launching any of the other three is 501.
+     * PageID is the Facebook Page identifier used when publishing Meta ad creatives alongside an AdSet.
+     * @type {string}
+     * @memberof AdAdCampaign
+     */
+    'page_id'?: string;
+    /**
+     * Placements selects the ad surfaces this campaign targets (for example facebook, instagram, reddit). Empty defaults to the provider\'s standard mix.
+     * @type {Array<string>}
+     * @memberof AdAdCampaign
+     */
+    'placements'?: Array<string>;
+    /**
+     * Platform is the ad network: meta, google, tiktok, x, reddit or linkedin, and nothing else — a write naming another is 400. Empty stores as meta.
      * @type {string}
      * @memberof AdAdCampaign
      */
     'platform'?: string;
+    /**
+     * ScaleFactor is the bounded multiplier applied when scaling daily budget up or down (for example 1.20 for +20%). 0 defaults to 1.20 on scale-up.
+     * @type {number}
+     * @memberof AdAdCampaign
+     */
+    'scale_factor'?: number;
     /**
      * Spend is spend-to-date in MINOR units (cents), as last written through create or update. Negative clamps to 0. It is NOT read back from the network — that is a separate insights call — so 0 means nothing was recorded here, not that nothing was spent.
      * @type {number}
@@ -81,7 +123,13 @@ export interface AdAdCampaign {
      */
     'status'?: string;
     /**
-     * UpdatedAt is when the row was last written, in unix seconds — set by create, update and launch. Listings are ordered by it, newest first.
+     * TargetCPACents is the target cost-per-acquisition in MINOR units (cents) evaluated by automated scaling rules. 0 leaves CPA scaling disabled.
+     * @type {number}
+     * @memberof AdAdCampaign
+     */
+    'target_cpa_cents'?: number;
+    /**
+     * UpdatedAt is when the row was last written, in unix seconds — set by create, update, launch and scale. Listings are ordered by it, newest first.
      * @type {number}
      * @memberof AdAdCampaign
      */

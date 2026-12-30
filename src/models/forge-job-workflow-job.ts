@@ -22,6 +22,12 @@
 export interface ForgeJobWorkflowJob {
     /**
      * 
+     * @type {string}
+     * @memberof ForgeJobWorkflowJob
+     */
+    'head_sha'?: string;
+    /**
+     * 
      * @type {number}
      * @memberof ForgeJobWorkflowJob
      */

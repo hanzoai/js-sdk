@@ -39,7 +39,7 @@ export interface CaptableCaptableHolding {
      */
     'options'?: number;
     /**
-     * OwnershipPct is fullyDiluted as a percentage of the company\'s fullyDilutedShares, rounded to two decimals; 0 when nothing is issued.
+     * OwnershipPct is fullyDiluted as a percentage of the company\'s fullyDilutedShares, to two decimals. The holders\' percentages are shared out by the largest remainder, so they add to exactly 100.00; 0 when nothing is issued.
      * @type {number}
      * @memberof CaptableCaptableHolding
      */

@@ -219,10 +219,6 @@ export const FlagApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -383,7 +379,7 @@ export const FlagApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * Creates or replaces the flag definition at the path\'s key and returns the stored row. The BODY IS THE DEFINITION DOCUMENT — the flag-definition JSON object the evaluator consumes — and it is stored verbatim except that its \"key\" is forced to the key in the URL, so a document can never be filed under a name other than the one it was addressed by. Every write bumps the version and appends to the change log under the caller\'s identity. A key that lets an org into a capability that is not ga — research, machines — is a SuperAdmin\'s to set, never an org admin\'s, and its write is on the audit trail before it lands; every other key is an owner\'s or admin\'s of the org, never a member\'s.
+         * Creates or replaces the flag definition at the path\'s key and returns the stored row. The BODY IS THE DEFINITION DOCUMENT — the flag-definition JSON object the evaluator consumes — and it is stored verbatim except that its \"key\" is forced to the key in the URL, so a document can never be filed under a name other than the one it was addressed by. Every write bumps the version and appends to the change log under the caller\'s identity. A key that lets an org into a capability that is not ga — research, worlds — is a SuperAdmin\'s to set, never an org admin\'s, and its write is on the audit trail before it lands; every other key is an owner\'s or admin\'s of the org, never a member\'s.
          * @summary Creates or replaces the flag definition at the path\'s key and returns the stored row.
          * @param {string} key Key is the flag key to write, from the path.
          * @param {any} body 
@@ -630,7 +626,7 @@ export const FlagApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Creates or replaces the flag definition at the path\'s key and returns the stored row. The BODY IS THE DEFINITION DOCUMENT — the flag-definition JSON object the evaluator consumes — and it is stored verbatim except that its \"key\" is forced to the key in the URL, so a document can never be filed under a name other than the one it was addressed by. Every write bumps the version and appends to the change log under the caller\'s identity. A key that lets an org into a capability that is not ga — research, machines — is a SuperAdmin\'s to set, never an org admin\'s, and its write is on the audit trail before it lands; every other key is an owner\'s or admin\'s of the org, never a member\'s.
+         * Creates or replaces the flag definition at the path\'s key and returns the stored row. The BODY IS THE DEFINITION DOCUMENT — the flag-definition JSON object the evaluator consumes — and it is stored verbatim except that its \"key\" is forced to the key in the URL, so a document can never be filed under a name other than the one it was addressed by. Every write bumps the version and appends to the change log under the caller\'s identity. A key that lets an org into a capability that is not ga — research, worlds — is a SuperAdmin\'s to set, never an org admin\'s, and its write is on the audit trail before it lands; every other key is an owner\'s or admin\'s of the org, never a member\'s.
          * @summary Creates or replaces the flag definition at the path\'s key and returns the stored row.
          * @param {string} key Key is the flag key to write, from the path.
          * @param {any} body 
@@ -766,7 +762,7 @@ export const FlagApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.postFlagDecide(requestParameters.flagEvaluateIn, options).then((request) => request(axios, basePath));
         },
         /**
-         * Creates or replaces the flag definition at the path\'s key and returns the stored row. The BODY IS THE DEFINITION DOCUMENT — the flag-definition JSON object the evaluator consumes — and it is stored verbatim except that its \"key\" is forced to the key in the URL, so a document can never be filed under a name other than the one it was addressed by. Every write bumps the version and appends to the change log under the caller\'s identity. A key that lets an org into a capability that is not ga — research, machines — is a SuperAdmin\'s to set, never an org admin\'s, and its write is on the audit trail before it lands; every other key is an owner\'s or admin\'s of the org, never a member\'s.
+         * Creates or replaces the flag definition at the path\'s key and returns the stored row. The BODY IS THE DEFINITION DOCUMENT — the flag-definition JSON object the evaluator consumes — and it is stored verbatim except that its \"key\" is forced to the key in the URL, so a document can never be filed under a name other than the one it was addressed by. Every write bumps the version and appends to the change log under the caller\'s identity. A key that lets an org into a capability that is not ga — research, worlds — is a SuperAdmin\'s to set, never an org admin\'s, and its write is on the audit trail before it lands; every other key is an owner\'s or admin\'s of the org, never a member\'s.
          * @summary Creates or replaces the flag definition at the path\'s key and returns the stored row.
          * @param {FlagApiPutFlagDefsByKeyRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1029,7 +1025,7 @@ export class FlagApi extends BaseAPI {
     }
 
     /**
-     * Creates or replaces the flag definition at the path\'s key and returns the stored row. The BODY IS THE DEFINITION DOCUMENT — the flag-definition JSON object the evaluator consumes — and it is stored verbatim except that its \"key\" is forced to the key in the URL, so a document can never be filed under a name other than the one it was addressed by. Every write bumps the version and appends to the change log under the caller\'s identity. A key that lets an org into a capability that is not ga — research, machines — is a SuperAdmin\'s to set, never an org admin\'s, and its write is on the audit trail before it lands; every other key is an owner\'s or admin\'s of the org, never a member\'s.
+     * Creates or replaces the flag definition at the path\'s key and returns the stored row. The BODY IS THE DEFINITION DOCUMENT — the flag-definition JSON object the evaluator consumes — and it is stored verbatim except that its \"key\" is forced to the key in the URL, so a document can never be filed under a name other than the one it was addressed by. Every write bumps the version and appends to the change log under the caller\'s identity. A key that lets an org into a capability that is not ga — research, worlds — is a SuperAdmin\'s to set, never an org admin\'s, and its write is on the audit trail before it lands; every other key is an owner\'s or admin\'s of the org, never a member\'s.
      * @summary Creates or replaces the flag definition at the path\'s key and returns the stored row.
      * @param {FlagApiPutFlagDefsByKeyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.

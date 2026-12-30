@@ -24,6 +24,8 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { ProblemDetails } from '../models';
 // @ts-ignore
+import type { SettingsPrefsView } from '../models';
+// @ts-ignore
 import type { SettingsSettingsReq } from '../models';
 // @ts-ignore
 import type { SettingsView } from '../models';
@@ -53,6 +55,74 @@ export const SettingsApiAxiosParamCreator = function (configuration?: Configurat
             }
 
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the signed-in caller\'s OWN preference document — the theme, density and pinned nav that follow them across every Hanzo surface. There is no path to another user\'s preferences: not for an org admin, not for a platform SuperAdmin, because the subject is built from the validated credential and is the mandatory predicate on the read. A caller who has never saved anything gets an empty document at 200, never a 404, so the user menu always renders.
+         * @summary Returns the signed-in caller\'s OWN preference document — the theme, density and pinned nav that follow them across every Hanzo surface.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSettingsPref: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/settings/pref`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Merges a JSON object key-wise into the signed-in caller\'s OWN preference document and answers with the whole document after the merge, so a surface saves `theme` without having to send back the `density` another surface owns. The merge is SHALLOW and the key space is open: an unnamed key is left untouched, a named key is replaced whole, and a key sent with a `null` value is DELETED. The subject is the `<owner>/<name>` identity built from the validated credential and is the mandatory predicate on the write, so there is no path to another user\'s preferences — not for an org admin, not for a platform SuperAdmin. Fails closed: no validated principal is 403; an empty body or a literal `null` is 400; and a patch or a resulting document over 16 KiB or 128 keys is 413.
+         * @summary Save the preference keys your surface owns, leaving every other key alone
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchSettingsPref: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/settings/pref`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -139,6 +209,30 @@ export const SettingsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns the signed-in caller\'s OWN preference document — the theme, density and pinned nav that follow them across every Hanzo surface. There is no path to another user\'s preferences: not for an org admin, not for a platform SuperAdmin, because the subject is built from the validated credential and is the mandatory predicate on the read. A caller who has never saved anything gets an empty document at 200, never a 404, so the user menu always renders.
+         * @summary Returns the signed-in caller\'s OWN preference document — the theme, density and pinned nav that follow them across every Hanzo surface.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getSettingsPref(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SettingsPrefsView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getSettingsPref(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SettingsApi.getSettingsPref']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Merges a JSON object key-wise into the signed-in caller\'s OWN preference document and answers with the whole document after the merge, so a surface saves `theme` without having to send back the `density` another surface owns. The merge is SHALLOW and the key space is open: an unnamed key is left untouched, a named key is replaced whole, and a key sent with a `null` value is DELETED. The subject is the `<owner>/<name>` identity built from the validated credential and is the mandatory predicate on the write, so there is no path to another user\'s preferences — not for an org admin, not for a platform SuperAdmin. Fails closed: no validated principal is 403; an empty body or a literal `null` is 400; and a patch or a resulting document over 16 KiB or 128 keys is 413.
+         * @summary Save the preference keys your surface owns, leaving every other key alone
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async patchSettingsPref(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.patchSettingsPref(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SettingsApi.patchSettingsPref']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Writes the caller org\'s configuration for one product and answers the stored result, secrets masked. Secret VALUES are sealed into KMS under orgs/{org}/settings/{product}/{key} and never touch this deployment\'s database; with no KMS configured a write that carries any secret is refused whole (503) rather than dropping it or persisting it in the clear. A secret the body omits keeps its stored value, so a partial write never silently clears one.
          * @summary Writes the caller org\'s configuration for one product and answers the stored result, secrets masked.
          * @param {string} product Product is the catalog slug, from the PATH. zip binds the path last, so the URL names the product being written whatever a body field claims.
@@ -171,6 +265,24 @@ export const SettingsApiFactory = function (configuration?: Configuration, baseP
          */
         getSettingsByProduct(requestParameters: SettingsApiGetSettingsByProductRequest, options?: RawAxiosRequestConfig): AxiosPromise<SettingsView> {
             return localVarFp.getSettingsByProduct(requestParameters.product, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the signed-in caller\'s OWN preference document — the theme, density and pinned nav that follow them across every Hanzo surface. There is no path to another user\'s preferences: not for an org admin, not for a platform SuperAdmin, because the subject is built from the validated credential and is the mandatory predicate on the read. A caller who has never saved anything gets an empty document at 200, never a 404, so the user menu always renders.
+         * @summary Returns the signed-in caller\'s OWN preference document — the theme, density and pinned nav that follow them across every Hanzo surface.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSettingsPref(options?: RawAxiosRequestConfig): AxiosPromise<SettingsPrefsView> {
+            return localVarFp.getSettingsPref(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Merges a JSON object key-wise into the signed-in caller\'s OWN preference document and answers with the whole document after the merge, so a surface saves `theme` without having to send back the `density` another surface owns. The merge is SHALLOW and the key space is open: an unnamed key is left untouched, a named key is replaced whole, and a key sent with a `null` value is DELETED. The subject is the `<owner>/<name>` identity built from the validated credential and is the mandatory predicate on the write, so there is no path to another user\'s preferences — not for an org admin, not for a platform SuperAdmin. Fails closed: no validated principal is 403; an empty body or a literal `null` is 400; and a patch or a resulting document over 16 KiB or 128 keys is 413.
+         * @summary Save the preference keys your surface owns, leaving every other key alone
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchSettingsPref(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.patchSettingsPref(options).then((request) => request(axios, basePath));
         },
         /**
          * Writes the caller org\'s configuration for one product and answers the stored result, secrets masked. Secret VALUES are sealed into KMS under orgs/{org}/settings/{product}/{key} and never touch this deployment\'s database; with no KMS configured a write that carries any secret is refused whole (503) rather than dropping it or persisting it in the clear. A secret the body omits keeps its stored value, so a partial write never silently clears one.
@@ -237,6 +349,28 @@ export class SettingsApi extends BaseAPI {
      */
     public getSettingsByProduct(requestParameters: SettingsApiGetSettingsByProductRequest, options?: RawAxiosRequestConfig) {
         return SettingsApiFp(this.configuration).getSettingsByProduct(requestParameters.product, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the signed-in caller\'s OWN preference document — the theme, density and pinned nav that follow them across every Hanzo surface. There is no path to another user\'s preferences: not for an org admin, not for a platform SuperAdmin, because the subject is built from the validated credential and is the mandatory predicate on the read. A caller who has never saved anything gets an empty document at 200, never a 404, so the user menu always renders.
+     * @summary Returns the signed-in caller\'s OWN preference document — the theme, density and pinned nav that follow them across every Hanzo surface.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SettingsApi
+     */
+    public getSettingsPref(options?: RawAxiosRequestConfig) {
+        return SettingsApiFp(this.configuration).getSettingsPref(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Merges a JSON object key-wise into the signed-in caller\'s OWN preference document and answers with the whole document after the merge, so a surface saves `theme` without having to send back the `density` another surface owns. The merge is SHALLOW and the key space is open: an unnamed key is left untouched, a named key is replaced whole, and a key sent with a `null` value is DELETED. The subject is the `<owner>/<name>` identity built from the validated credential and is the mandatory predicate on the write, so there is no path to another user\'s preferences — not for an org admin, not for a platform SuperAdmin. Fails closed: no validated principal is 403; an empty body or a literal `null` is 400; and a patch or a resulting document over 16 KiB or 128 keys is 413.
+     * @summary Save the preference keys your surface owns, leaving every other key alone
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SettingsApi
+     */
+    public patchSettingsPref(options?: RawAxiosRequestConfig) {
+        return SettingsApiFp(this.configuration).patchSettingsPref(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

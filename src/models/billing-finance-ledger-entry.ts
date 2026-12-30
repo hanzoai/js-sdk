@@ -27,6 +27,12 @@ export interface BillingFinanceLedgerEntry {
      */
     'account'?: string;
     /**
+     * AmountUsd is the signed posting amount exact to 18 decimal places (from the ledger\'s atto-USD value, never rounded to cents or 0 for sub-cent usage calls), so summing AmountUsd across all postings reconciles to the exact wallet balance with zero hidden drift.
+     * @type {string}
+     * @memberof BillingFinanceLedgerEntry
+     */
+    'amountUsd'?: string;
+    /**
      * 
      * @type {number}
      * @memberof BillingFinanceLedgerEntry

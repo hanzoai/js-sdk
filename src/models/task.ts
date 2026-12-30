@@ -85,6 +85,12 @@ export interface Task {
      * @type {string}
      * @memberof Task
      */
+    'organization'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof Task
+     */
     'owner'?: string;
     /**
      * 

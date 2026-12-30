@@ -21,11 +21,35 @@
  */
 export interface PlatformRunnerBuildResp {
     /**
+     * Artifacts lists relative paths of files produced in OutputDir (bounded).
+     * @type {Array<string>}
+     * @memberof PlatformRunnerBuildResp
+     */
+    'artifacts'?: Array<string>;
+    /**
      * BuildJobID is the queued build\'s id, and what its progress is read by.
      * @type {string}
      * @memberof PlatformRunnerBuildResp
      */
     'buildJobId'?: string;
+    /**
+     * Digest is the pushed OCI manifest or index digest (`sha256:...`), populated once the build succeeds so callers can pin private and public images without a separate GHCR read:packages credential.
+     * @type {string}
+     * @memberof PlatformRunnerBuildResp
+     */
+    'digest'?: string;
+    /**
+     * DurationMS is the wall-clock duration of a native sandbox build in milliseconds.
+     * @type {number}
+     * @memberof PlatformRunnerBuildResp
+     */
+    'duration_ms'?: number;
+    /**
+     * ExitCode is the build process exit status on the native sandbox lane.
+     * @type {number}
+     * @memberof PlatformRunnerBuildResp
+     */
+    'exit_code'?: number;
     /**
      * Image is the ref the image lane will push.
      * @type {string}
@@ -39,11 +63,47 @@ export interface PlatformRunnerBuildResp {
      */
     'index'?: string;
     /**
+     * Lang is the canonical toolchain used on the native sandbox lane (bun, go, rust, or python).
+     * @type {string}
+     * @memberof PlatformRunnerBuildResp
+     */
+    'lang'?: string;
+    /**
+     * Mode identifies the build execution lane: \"sandbox\" for warm native sandbox builds or \"buildkit\" for cluster BuildKit jobs.
+     * @type {string}
+     * @memberof PlatformRunnerBuildResp
+     */
+    'mode'?: string;
+    /**
+     * Ok reports whether a synchronous native sandbox build exited with status 0. Omitted for asynchronous queued BuildKit jobs.
+     * @type {boolean}
+     * @memberof PlatformRunnerBuildResp
+     */
+    'ok'?: boolean;
+    /**
+     * OutputDir is the detected output directory produced by a native sandbox build (for example out, dist, .next, build, target/release, or bin).
+     * @type {string}
+     * @memberof PlatformRunnerBuildResp
+     */
+    'output_dir'?: string;
+    /**
+     * PeakRSSKiB is the peak resident set size of the build process in KiB when measurable inside the sandbox.
+     * @type {number}
+     * @memberof PlatformRunnerBuildResp
+     */
+    'peak_rss_kib'?: number;
+    /**
      * Platforms are the architectures the image lane will publish, echoed back.
      * @type {Array<string>}
      * @memberof PlatformRunnerBuildResp
      */
     'platforms'?: Array<string>;
+    /**
+     * Position is the build\'s place in line while it is `queued`, from 1: how many builds start before it, and it, were nothing to finish meanwhile. Absent once it runs.
+     * @type {number}
+     * @memberof PlatformRunnerBuildResp
+     */
+    'position'?: number;
     /**
      * Reason is why a failed build failed, as the cluster said it: the solve\'s error line (`error: failed to solve: ...`), a container waiting on what it cannot have, or the deadline.
      * @type {string}
@@ -57,11 +117,29 @@ export interface PlatformRunnerBuildResp {
      */
     'runnerPool'?: string;
     /**
-     * Status is `queued` until the build finishes, then `succeeded` or `failed`. The POST answers `queued`: a build that is accepted has not finished.
+     * SessionID is the warm tenant sandbox session id holding the build workspace and outputs for follow-up /v1/test or /v1/serve calls.
+     * @type {string}
+     * @memberof PlatformRunnerBuildResp
+     */
+    'session_id'?: string;
+    /**
+     * Status is `queued` while the build waits its turn, `building` once it runs, then `succeeded` or `failed`. The POST answers `queued` on BuildKit or `succeeded`/`failed` on the synchronous sandbox lane.
      * @type {string}
      * @memberof PlatformRunnerBuildResp
      */
     'status'?: string;
+    /**
+     * Stderr is the standard error captured from a native sandbox build.
+     * @type {string}
+     * @memberof PlatformRunnerBuildResp
+     */
+    'stderr'?: string;
+    /**
+     * Stdout is the standard output captured from a native sandbox build.
+     * @type {string}
+     * @memberof PlatformRunnerBuildResp
+     */
+    'stdout'?: string;
     /**
      * Tags are the extra tags the image lane will write beside Image, onto the same manifest: the request\'s, deduplicated. This is the promise — a tag absent here will not be written.
      * @type {Array<string>}

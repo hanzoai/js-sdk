@@ -57,6 +57,12 @@ export interface SocialPostCreateIn {
      */
     'group'?: string;
     /**
+     * IdempotencyKey makes the create safe to repeat: the same key again returns the posts the first call made and sends nothing.
+     * @type {string}
+     * @memberof SocialPostCreateIn
+     */
+    'idempotencyKey'?: string;
+    /**
      * Media attaches up to 10 image or video URLs to the post.
      * @type {Array<string>}
      * @memberof SocialPostCreateIn

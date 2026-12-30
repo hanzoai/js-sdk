@@ -33,7 +33,7 @@ export interface EsignEsignCompletion {
      */
     'recipientId'?: string;
     /**
-     * Sealed is whether the document sealed on this call — the field values rendered onto the PDF and a real x509 PKCS#7 signature applied.
+     * Sealed is whether the document sealed on this call — the field values rendered onto the PDF, a certificate of completion appended, and a real x509 PKCS#7 signature applied over the whole file.
      * @type {boolean}
      * @memberof EsignEsignCompletion
      */

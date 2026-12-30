@@ -13,6 +13,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { PubsubRealtime } from './pubsub-realtime';
 
 /**
  * 
@@ -32,6 +35,12 @@ export interface PubsubBusAck {
      * @memberof PubsubBusAck
      */
     'ok'?: boolean;
+    /**
+     * Realtime advertises the unified binary ZAP primary endpoint (/v1/zap), binary WebSocket fallback (/v1/ws), and canonical tenant subject for live subscriptions.
+     * @type {PubsubRealtime}
+     * @memberof PubsubBusAck
+     */
+    'realtime'?: PubsubRealtime;
     /**
      * Seq is the message\'s sequence in that stream.
      * @type {number}

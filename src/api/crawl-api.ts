@@ -26,6 +26,10 @@ import type { CrawlCrawlRequest } from '../models';
 // @ts-ignore
 import type { CrawlCrawlResult } from '../models';
 // @ts-ignore
+import type { CrawlRenderRequest } from '../models';
+// @ts-ignore
+import type { CrawlRenderResult } from '../models';
+// @ts-ignore
 import type { ProblemDetails } from '../models';
 /**
  * CrawlApi - axios parameter creator
@@ -73,6 +77,46 @@ export const CrawlApiAxiosParamCreator = function (configuration?: Configuration
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * Answers one URL as a browser draws it: its screenshot, its DOM, its text and its links.  It is the second half of read_page. read_page fetches and answers markdown, escalating to a browser only for a page too thin to read; this always draws, and costs a render each time (CRAWL_FEE_CENTS), debited only when the browser answered with a picture.  A PAGE THAT COULD NOT BE DRAWN IS A NORMAL ANSWER, as it is there. A refused address, an unreachable host, a browser that could not draw it and a caller who cannot cover the render all answer 200 with `success:false` and the reason in `error`. Non-2xx is reserved for a caller problem: 400 with the same body when there is no url, 401 when the caller has no validated principal. Check `success` before reading `data`.  The URL is caller-supplied and reached from INSIDE the cluster, so the protections are read_page\'s: only http and https, every address the guarded client dials public unicast and every redirect hop judged, the first host judged again before the browser is asked, and the browser\'s pod bounded by its egress policy. Nothing is kept: a drawn page is not archived.
+         * @summary Draw one URL in a browser and read back its screenshot, DOM, text and links
+         * @param {CrawlRenderRequest} crawlRenderRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        renderPage: async (crawlRenderRequest: CrawlRenderRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'crawlRenderRequest' is not null or undefined
+            assertParamExists('renderPage', 'crawlRenderRequest', crawlRenderRequest)
+            const localVarPath = `/v1/crawl/render`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(crawlRenderRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -96,6 +140,19 @@ export const CrawlApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['CrawlApi.readPage']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * Answers one URL as a browser draws it: its screenshot, its DOM, its text and its links.  It is the second half of read_page. read_page fetches and answers markdown, escalating to a browser only for a page too thin to read; this always draws, and costs a render each time (CRAWL_FEE_CENTS), debited only when the browser answered with a picture.  A PAGE THAT COULD NOT BE DRAWN IS A NORMAL ANSWER, as it is there. A refused address, an unreachable host, a browser that could not draw it and a caller who cannot cover the render all answer 200 with `success:false` and the reason in `error`. Non-2xx is reserved for a caller problem: 400 with the same body when there is no url, 401 when the caller has no validated principal. Check `success` before reading `data`.  The URL is caller-supplied and reached from INSIDE the cluster, so the protections are read_page\'s: only http and https, every address the guarded client dials public unicast and every redirect hop judged, the first host judged again before the browser is asked, and the browser\'s pod bounded by its egress policy. Nothing is kept: a drawn page is not archived.
+         * @summary Draw one URL in a browser and read back its screenshot, DOM, text and links
+         * @param {CrawlRenderRequest} crawlRenderRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async renderPage(crawlRenderRequest: CrawlRenderRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CrawlRenderResult>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.renderPage(crawlRenderRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CrawlApi.renderPage']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -116,6 +173,16 @@ export const CrawlApiFactory = function (configuration?: Configuration, basePath
         readPage(requestParameters: CrawlApiReadPageRequest, options?: RawAxiosRequestConfig): AxiosPromise<CrawlCrawlResult> {
             return localVarFp.readPage(requestParameters.crawlCrawlRequest, options).then((request) => request(axios, basePath));
         },
+        /**
+         * Answers one URL as a browser draws it: its screenshot, its DOM, its text and its links.  It is the second half of read_page. read_page fetches and answers markdown, escalating to a browser only for a page too thin to read; this always draws, and costs a render each time (CRAWL_FEE_CENTS), debited only when the browser answered with a picture.  A PAGE THAT COULD NOT BE DRAWN IS A NORMAL ANSWER, as it is there. A refused address, an unreachable host, a browser that could not draw it and a caller who cannot cover the render all answer 200 with `success:false` and the reason in `error`. Non-2xx is reserved for a caller problem: 400 with the same body when there is no url, 401 when the caller has no validated principal. Check `success` before reading `data`.  The URL is caller-supplied and reached from INSIDE the cluster, so the protections are read_page\'s: only http and https, every address the guarded client dials public unicast and every redirect hop judged, the first host judged again before the browser is asked, and the browser\'s pod bounded by its egress policy. Nothing is kept: a drawn page is not archived.
+         * @summary Draw one URL in a browser and read back its screenshot, DOM, text and links
+         * @param {CrawlApiRenderPageRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        renderPage(requestParameters: CrawlApiRenderPageRequest, options?: RawAxiosRequestConfig): AxiosPromise<CrawlRenderResult> {
+            return localVarFp.renderPage(requestParameters.crawlRenderRequest, options).then((request) => request(axios, basePath));
+        },
     };
 };
 
@@ -131,6 +198,20 @@ export interface CrawlApiReadPageRequest {
      * @memberof CrawlApiReadPage
      */
     readonly crawlCrawlRequest: CrawlCrawlRequest
+}
+
+/**
+ * Request parameters for renderPage operation in CrawlApi.
+ * @export
+ * @interface CrawlApiRenderPageRequest
+ */
+export interface CrawlApiRenderPageRequest {
+    /**
+     * 
+     * @type {CrawlRenderRequest}
+     * @memberof CrawlApiRenderPage
+     */
+    readonly crawlRenderRequest: CrawlRenderRequest
 }
 
 /**
@@ -150,6 +231,18 @@ export class CrawlApi extends BaseAPI {
      */
     public readPage(requestParameters: CrawlApiReadPageRequest, options?: RawAxiosRequestConfig) {
         return CrawlApiFp(this.configuration).readPage(requestParameters.crawlCrawlRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Answers one URL as a browser draws it: its screenshot, its DOM, its text and its links.  It is the second half of read_page. read_page fetches and answers markdown, escalating to a browser only for a page too thin to read; this always draws, and costs a render each time (CRAWL_FEE_CENTS), debited only when the browser answered with a picture.  A PAGE THAT COULD NOT BE DRAWN IS A NORMAL ANSWER, as it is there. A refused address, an unreachable host, a browser that could not draw it and a caller who cannot cover the render all answer 200 with `success:false` and the reason in `error`. Non-2xx is reserved for a caller problem: 400 with the same body when there is no url, 401 when the caller has no validated principal. Check `success` before reading `data`.  The URL is caller-supplied and reached from INSIDE the cluster, so the protections are read_page\'s: only http and https, every address the guarded client dials public unicast and every redirect hop judged, the first host judged again before the browser is asked, and the browser\'s pod bounded by its egress policy. Nothing is kept: a drawn page is not archived.
+     * @summary Draw one URL in a browser and read back its screenshot, DOM, text and links
+     * @param {CrawlApiRenderPageRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CrawlApi
+     */
+    public renderPage(requestParameters: CrawlApiRenderPageRequest, options?: RawAxiosRequestConfig) {
+        return CrawlApiFp(this.configuration).renderPage(requestParameters.crawlRenderRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

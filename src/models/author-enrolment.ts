@@ -27,7 +27,7 @@ export interface AuthorEnrolment {
      */
     'created'?: boolean;
     /**
-     * GithubLogin is the linked forge account.
+     * GithubLogin is the linked Factory account.
      * @type {string}
      * @memberof AuthorEnrolment
      */

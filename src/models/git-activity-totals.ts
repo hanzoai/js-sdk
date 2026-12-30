@@ -87,7 +87,7 @@ export interface GitActivityTotals {
      */
     'months'?: Array<number>;
     /**
-     * Orgs is how many orgs the estate holds on the forge.
+     * Orgs is how many orgs the estate holds on Hanzo Factory.
      * @type {number}
      * @memberof GitActivityTotals
      */
@@ -129,7 +129,7 @@ export interface GitActivityTotals {
      */
     'public'?: number;
     /**
-     * Repos is how many repositories the scope holds on the forge.
+     * Repos is how many repositories the scope holds on Hanzo Factory.
      * @type {number}
      * @memberof GitActivityTotals
      */

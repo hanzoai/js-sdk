@@ -21,7 +21,7 @@
  */
 export interface AgentCodingPullIn {
     /**
-     * Assignees are the GitHub logins it is assigned to. GitHub repositories only; a forge repository ignores them.
+     * Assignees are the GitHub logins it is assigned to. GitHub repositories only; Hanzo Factory repository ignores them.
      * @type {Array<string>}
      * @memberof AgentCodingPullIn
      */
@@ -51,7 +51,7 @@ export interface AgentCodingPullIn {
      */
     'requestId'?: string;
     /**
-     * Reviewers are the GitHub logins asked to review it. GitHub repositories only; a forge repository ignores them.
+     * Reviewers are the GitHub logins asked to review it. GitHub repositories only; Hanzo Factory repository ignores them.
      * @type {Array<string>}
      * @memberof AgentCodingPullIn
      */

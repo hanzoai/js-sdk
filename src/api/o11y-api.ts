@@ -52,9 +52,9 @@ import type { O11yDeploymentListRequest } from '../models';
 // @ts-ignore
 import type { O11yFilterAttributeValueRequest } from '../models';
 // @ts-ignore
-import type { O11yHeartbeat } from '../models';
-// @ts-ignore
 import type { O11yHostListRequest } from '../models';
+// @ts-ignore
+import type { O11yIncidentsOut } from '../models';
 // @ts-ignore
 import type { O11yInstallIntegrationRequest } from '../models';
 // @ts-ignore
@@ -429,10 +429,6 @@ import type { O11yO11yReductionSeriesOut } from '../models';
 import type { O11yO11yReductionStatsOut } from '../models';
 // @ts-ignore
 import type { O11yO11yRetentionOut } from '../models';
-// @ts-ignore
-import type { O11yO11yRetentionSetIn } from '../models';
-// @ts-ignore
-import type { O11yO11yRetentionSetOut } from '../models';
 // @ts-ignore
 import type { O11yO11yRoleCreateIn } from '../models';
 // @ts-ignore
@@ -3860,40 +3856,6 @@ export const O11yApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * Reports whether the alert path\'s heartbeat is still arriving: the dead-man\'s switch for paging. The o11y ruler fires one alert forever, labelled watchdog=\"true\", and every notification of it that reaches this process is a heartbeat — recorded as ALERT-HEARTBEAT, never sent to a human.  It answers 200 with the heartbeat\'s age while one arrived within the last 15 minutes, and 503 once none has. A 503 means the path from the ruler to this receiver stopped — the ruler, its Alertmanager, or this process — which nothing inside the cluster can be trusted to say, so something OUTSIDE it polls this and pages on the 503. Process-local, like the replay ring: a restart starts the clock again rather than answering 503 before the first beat can arrive.
-         * @summary Reports whether the alert path\'s heartbeat is still arriving: the dead-man\'s switch for paging.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getO11yAlertsHeartbeat: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/v1/o11y/alerts/heartbeat`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
          * Answers the most recent Alertmanager deliveries THIS process received, as plain text — one greppable `ALERT-RECEIVED` line per alert, followed by the `ALERT-DELIVERED` / `ALERT-UNDELIVERED` outcome of carrying it out of the process, newest last, so piping to `tail` reads in arrival order. `(none)` when nothing has landed.  Arrival and delivery are separate lines because they are separate facts that fail independently. Alertmanager can tell you it dispatched a notification, never that anything received it; this process taking the call says nothing about whether a human was reached. Reading only the first as if it were the second is how a pager stays silent for months behind a log where everything looks fine.  The ring is PROCESS-LOCAL and bounded to the last 200 lines. Both are the point: a record that outlived the process that took the call would be a claim about something nobody observed, and an unbounded log is a memory leak with a nice name. A restart empties it.
          * @summary Replay the alert records this process took
          * @param {*} [options] Override http request option.
@@ -5164,10 +5126,6 @@ export const O11yApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -5198,10 +5156,6 @@ export const O11yApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
             if (live !== undefined) {
                 localVarQueryParameter['live'] = live;
@@ -5236,10 +5190,6 @@ export const O11yApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -5378,6 +5328,40 @@ export const O11yApiAxiosParamCreator = function (configuration?: Configuration)
             if (limit !== undefined) {
                 localVarQueryParameter['limit'] = limit;
             }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns active and recently resolved aggregated observability incidents grouped by unique failure fingerprint and correlated by dependency.
+         * @summary Returns active and recently resolved aggregated observability incidents grouped by unique failure fingerprint and correlated by dependency.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getO11yIncidents: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/o11y/incidents`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -5689,10 +5673,6 @@ export const O11yApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -6979,10 +6959,6 @@ export const O11yApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -8132,10 +8108,6 @@ export const O11yApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -11226,7 +11198,7 @@ export const O11yApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * Records one Alertmanager webhook delivery and pages the on-call. Each alert prints an `ALERT-RECEIVED` line and joins the replay ring, then the batch is carried out of the process by the egress chain: the org\'s KMS-custodied Slack bot token first (the ONE product Slack egress, not a second webhook credential), then an email to `CLOUD_ALERTS_EMAIL_TO` on the org\'s own notify credential, then a plain POST to `CLOUD_ALERTS_WEBHOOK_URL` — which needs no Slack connection and so works in exactly the state that silences the first. Resolved notifications page too: \"it recovered\" is the half of an incident people are actually waiting for. An alert labelled `watchdog=\"true\"` is the path\'s heartbeat (see `GET /v1/o11y/alerts/heartbeat`) and pages nobody.  THE STATUS CODE REPORTS DELIVERY, NOT ARRIVAL. 200 `ok` means an egress accepted the batch. If none did — including when none is configured at all — it answers **503** naming the failure, so Alertmanager retries and counts it in `alertmanager_notifications_failed_total`. An alert nobody could be told about must never answer the same way as one that was delivered.  A body that will not parse is still recorded (with empty fields) rather than rejected: the delivery happened, which is the fact being recorded, and a 400 would make Alertmanager retry a malformed payload forever.  The receiver segment is Alertmanager\'s own receiver name, a parameter rather than a hand-listed route because the receiver set is config, not code.
+         * Records one Alertmanager webhook delivery and pages the on-call. Each alert prints an `ALERT-RECEIVED` line and joins the replay ring, then the batch is carried out of the process by the egress chain: the org\'s KMS-custodied Slack bot token first (the ONE product Slack egress, not a second webhook credential), then an email to `CLOUD_ALERTS_EMAIL_TO` on the org\'s own notify credential, then a plain POST to `CLOUD_ALERTS_WEBHOOK_URL` — which needs no Slack connection and so works in exactly the state that silences the first. Resolved notifications page too: \"it recovered\" is the half of an incident people are actually waiting for. An alert labelled `severity=\"none\"` is recorded and pages nobody.  THE STATUS CODE REPORTS DELIVERY, NOT ARRIVAL. 200 `ok` means an egress accepted the batch. If none did — including when none is configured at all — it answers **503** naming the failure, so Alertmanager retries and counts it in `alertmanager_notifications_failed_total`. An alert nobody could be told about must never answer the same way as one that was delivered.  A body that will not parse is still recorded (with empty fields) rather than rejected: the delivery happened, which is the fact being recorded, and a 400 would make Alertmanager retry a malformed payload forever.  The receiver segment is Alertmanager\'s own receiver name, a parameter rather than a hand-listed route because the receiver set is config, not code.
          * @summary Take an Alertmanager notification and page a human
          * @param {string} receiver 
          * @param {*} [options] Override http request option.
@@ -12982,6 +12954,40 @@ export const O11yApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
+         * Accepts canonical JSON ingest frames (`{\"table\":\"event.compute_receipt\"|\"event.poai_epoch_commitment\"|\"event.poai_settlement\",\"row\":{...}}`) and writes them to the unified Hanzo Datastore event plane via `hanzo.ai/o11y/pkg/poaireceipt.IngestHandler`.  Authenticated and fail-closed: callers must present a validated Hanzo IAM principal (an org-scoped credential or platform SuperAdmin), and any compute receipt claiming `verified: true` is independently re-verified against its FIPS 204 ML-DSA-65 signature and optional node/model registries before landing. Tampered or unauthorized receipts are rejected with 422 Unprocessable Entity; an uninitialized datastore sink fails closed with 503.
+         * @summary Ingest verified Proof-of-AI compute receipts, epoch commitments, and settlements
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postO11yPoaiIngest: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/o11y/poai/ingest`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Lists Kubernetes pods over a time range, each with its CPU and memory usage against request and limit, restart count, phase counts and attributes; filterable, groupable and paginated.
          * @summary Lists Kubernetes pods over a time range, each with its CPU and memory usage against request and limit, restart count, phase counts and attributes; filterable, groupable and paginated.
          * @param {O11yPodListRequest} o11yPodListRequest 
@@ -13619,46 +13625,6 @@ export const O11yApiAxiosParamCreator = function (configuration?: Configuration)
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(o11yO11yApdexSetIn, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Sets the org\'s retention policy for one signal: the default TTL in days, ordered per-label retention rules, and optional cold-storage settings.  Admin only, as the mux tree has always gated it (AdminAccess); the runtime\'s own gate enforces it.
-         * @summary Sets the org\'s retention policy for one signal: the default TTL in days, ordered per-label retention rules, and optional cold-storage settings.
-         * @param {O11yO11yRetentionSetIn} o11yO11yRetentionSetIn 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        postO11ySettingsTtl: async (o11yO11yRetentionSetIn: O11yO11yRetentionSetIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'o11yO11yRetentionSetIn' is not null or undefined
-            assertParamExists('postO11ySettingsTtl', 'o11yO11yRetentionSetIn', o11yO11yRetentionSetIn)
-            const localVarPath = `/v1/o11y/settings/ttl`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(o11yO11yRetentionSetIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -16836,18 +16802,6 @@ export const O11yApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Reports whether the alert path\'s heartbeat is still arriving: the dead-man\'s switch for paging. The o11y ruler fires one alert forever, labelled watchdog=\"true\", and every notification of it that reaches this process is a heartbeat — recorded as ALERT-HEARTBEAT, never sent to a human.  It answers 200 with the heartbeat\'s age while one arrived within the last 15 minutes, and 503 once none has. A 503 means the path from the ruler to this receiver stopped — the ruler, its Alertmanager, or this process — which nothing inside the cluster can be trusted to say, so something OUTSIDE it polls this and pages on the 503. Process-local, like the replay ring: a restart starts the clock again rather than answering 503 before the first beat can arrive.
-         * @summary Reports whether the alert path\'s heartbeat is still arriving: the dead-man\'s switch for paging.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getO11yAlertsHeartbeat(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<O11yHeartbeat>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getO11yAlertsHeartbeat(options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['O11yApi.getO11yAlertsHeartbeat']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
          * Answers the most recent Alertmanager deliveries THIS process received, as plain text — one greppable `ALERT-RECEIVED` line per alert, followed by the `ALERT-DELIVERED` / `ALERT-UNDELIVERED` outcome of carrying it out of the process, newest last, so piping to `tail` reads in arrival order. `(none)` when nothing has landed.  Arrival and delivery are separate lines because they are separate facts that fail independently. Alertmanager can tell you it dispatched a notification, never that anything received it; this process taking the call says nothing about whether a human was reached. Reading only the first as if it were the second is how a pager stays silent for months behind a log where everything looks fine.  The ring is PROCESS-LOCAL and bounded to the last 200 lines. Both are the point: a record that outlived the process that took the call would be a claim about something nobody observed, and an unbounded log is a memory leak with a nice name. A restart empties it.
          * @summary Replay the alert records this process took
          * @param {*} [options] Override http request option.
@@ -17278,6 +17232,18 @@ export const O11yApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getO11yHostsAttributeValues(dataSource, aggregateOperator, aggregateAttribute, attributeKey, filterAttributeKeyDataType, searchText, tagType, limit, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['O11yApi.getO11yHostsAttributeValues']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns active and recently resolved aggregated observability incidents grouped by unique failure fingerprint and correlated by dependency.
+         * @summary Returns active and recently resolved aggregated observability incidents grouped by unique failure fingerprint and correlated by dependency.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getO11yIncidents(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<O11yIncidentsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getO11yIncidents(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['O11yApi.getO11yIncidents']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -19088,7 +19054,7 @@ export const O11yApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Records one Alertmanager webhook delivery and pages the on-call. Each alert prints an `ALERT-RECEIVED` line and joins the replay ring, then the batch is carried out of the process by the egress chain: the org\'s KMS-custodied Slack bot token first (the ONE product Slack egress, not a second webhook credential), then an email to `CLOUD_ALERTS_EMAIL_TO` on the org\'s own notify credential, then a plain POST to `CLOUD_ALERTS_WEBHOOK_URL` — which needs no Slack connection and so works in exactly the state that silences the first. Resolved notifications page too: \"it recovered\" is the half of an incident people are actually waiting for. An alert labelled `watchdog=\"true\"` is the path\'s heartbeat (see `GET /v1/o11y/alerts/heartbeat`) and pages nobody.  THE STATUS CODE REPORTS DELIVERY, NOT ARRIVAL. 200 `ok` means an egress accepted the batch. If none did — including when none is configured at all — it answers **503** naming the failure, so Alertmanager retries and counts it in `alertmanager_notifications_failed_total`. An alert nobody could be told about must never answer the same way as one that was delivered.  A body that will not parse is still recorded (with empty fields) rather than rejected: the delivery happened, which is the fact being recorded, and a 400 would make Alertmanager retry a malformed payload forever.  The receiver segment is Alertmanager\'s own receiver name, a parameter rather than a hand-listed route because the receiver set is config, not code.
+         * Records one Alertmanager webhook delivery and pages the on-call. Each alert prints an `ALERT-RECEIVED` line and joins the replay ring, then the batch is carried out of the process by the egress chain: the org\'s KMS-custodied Slack bot token first (the ONE product Slack egress, not a second webhook credential), then an email to `CLOUD_ALERTS_EMAIL_TO` on the org\'s own notify credential, then a plain POST to `CLOUD_ALERTS_WEBHOOK_URL` — which needs no Slack connection and so works in exactly the state that silences the first. Resolved notifications page too: \"it recovered\" is the half of an incident people are actually waiting for. An alert labelled `severity=\"none\"` is recorded and pages nobody.  THE STATUS CODE REPORTS DELIVERY, NOT ARRIVAL. 200 `ok` means an egress accepted the batch. If none did — including when none is configured at all — it answers **503** naming the failure, so Alertmanager retries and counts it in `alertmanager_notifications_failed_total`. An alert nobody could be told about must never answer the same way as one that was delivered.  A body that will not parse is still recorded (with empty fields) rather than rejected: the delivery happened, which is the fact being recorded, and a 400 would make Alertmanager retry a malformed payload forever.  The receiver segment is Alertmanager\'s own receiver name, a parameter rather than a hand-listed route because the receiver set is config, not code.
          * @summary Take an Alertmanager notification and page a human
          * @param {string} receiver 
          * @param {*} [options] Override http request option.
@@ -19660,6 +19626,18 @@ export const O11yApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Accepts canonical JSON ingest frames (`{\"table\":\"event.compute_receipt\"|\"event.poai_epoch_commitment\"|\"event.poai_settlement\",\"row\":{...}}`) and writes them to the unified Hanzo Datastore event plane via `hanzo.ai/o11y/pkg/poaireceipt.IngestHandler`.  Authenticated and fail-closed: callers must present a validated Hanzo IAM principal (an org-scoped credential or platform SuperAdmin), and any compute receipt claiming `verified: true` is independently re-verified against its FIPS 204 ML-DSA-65 signature and optional node/model registries before landing. Tampered or unauthorized receipts are rejected with 422 Unprocessable Entity; an uninitialized datastore sink fails closed with 503.
+         * @summary Ingest verified Proof-of-AI compute receipts, epoch commitments, and settlements
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postO11yPoaiIngest(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postO11yPoaiIngest(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['O11yApi.postO11yPoaiIngest']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Lists Kubernetes pods over a time range, each with its CPU and memory usage against request and limit, restart count, phase counts and attributes; filterable, groupable and paginated.
          * @summary Lists Kubernetes pods over a time range, each with its CPU and memory usage against request and limit, restart count, phase counts and attributes; filterable, groupable and paginated.
          * @param {O11yPodListRequest} o11yPodListRequest 
@@ -19866,19 +19844,6 @@ export const O11yApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postO11ySettingsApdex(o11yO11yApdexSetIn, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['O11yApi.postO11ySettingsApdex']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Sets the org\'s retention policy for one signal: the default TTL in days, ordered per-label retention rules, and optional cold-storage settings.  Admin only, as the mux tree has always gated it (AdminAccess); the runtime\'s own gate enforces it.
-         * @summary Sets the org\'s retention policy for one signal: the default TTL in days, ordered per-label retention rules, and optional cold-storage settings.
-         * @param {O11yO11yRetentionSetIn} o11yO11yRetentionSetIn 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async postO11ySettingsTtl(o11yO11yRetentionSetIn: O11yO11yRetentionSetIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<O11yO11yRetentionSetOut>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.postO11ySettingsTtl(o11yO11yRetentionSetIn, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['O11yApi.postO11ySettingsTtl']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -21365,15 +21330,6 @@ export const O11yApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.getMyUser(options).then((request) => request(axios, basePath));
         },
         /**
-         * Reports whether the alert path\'s heartbeat is still arriving: the dead-man\'s switch for paging. The o11y ruler fires one alert forever, labelled watchdog=\"true\", and every notification of it that reaches this process is a heartbeat — recorded as ALERT-HEARTBEAT, never sent to a human.  It answers 200 with the heartbeat\'s age while one arrived within the last 15 minutes, and 503 once none has. A 503 means the path from the ruler to this receiver stopped — the ruler, its Alertmanager, or this process — which nothing inside the cluster can be trusted to say, so something OUTSIDE it polls this and pages on the 503. Process-local, like the replay ring: a restart starts the clock again rather than answering 503 before the first beat can arrive.
-         * @summary Reports whether the alert path\'s heartbeat is still arriving: the dead-man\'s switch for paging.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getO11yAlertsHeartbeat(options?: RawAxiosRequestConfig): AxiosPromise<O11yHeartbeat> {
-            return localVarFp.getO11yAlertsHeartbeat(options).then((request) => request(axios, basePath));
-        },
-        /**
          * Answers the most recent Alertmanager deliveries THIS process received, as plain text — one greppable `ALERT-RECEIVED` line per alert, followed by the `ALERT-DELIVERED` / `ALERT-UNDELIVERED` outcome of carrying it out of the process, newest last, so piping to `tail` reads in arrival order. `(none)` when nothing has landed.  Arrival and delivery are separate lines because they are separate facts that fail independently. Alertmanager can tell you it dispatched a notification, never that anything received it; this process taking the call says nothing about whether a human was reached. Reading only the first as if it were the second is how a pager stays silent for months behind a log where everything looks fine.  The ring is PROCESS-LOCAL and bounded to the last 200 lines. Both are the point: a record that outlived the process that took the call would be a claim about something nobody observed, and an unbounded log is a memory leak with a nice name. A restart empties it.
          * @summary Replay the alert records this process took
          * @param {*} [options] Override http request option.
@@ -21627,6 +21583,15 @@ export const O11yApiFactory = function (configuration?: Configuration, basePath?
          */
         getO11yHostsAttributeValues(requestParameters: O11yApiGetO11yHostsAttributeValuesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<O11yO11yInfraAttributeValuesOut> {
             return localVarFp.getO11yHostsAttributeValues(requestParameters.dataSource, requestParameters.aggregateOperator, requestParameters.aggregateAttribute, requestParameters.attributeKey, requestParameters.filterAttributeKeyDataType, requestParameters.searchText, requestParameters.tagType, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns active and recently resolved aggregated observability incidents grouped by unique failure fingerprint and correlated by dependency.
+         * @summary Returns active and recently resolved aggregated observability incidents grouped by unique failure fingerprint and correlated by dependency.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getO11yIncidents(options?: RawAxiosRequestConfig): AxiosPromise<O11yIncidentsOut> {
+            return localVarFp.getO11yIncidents(options).then((request) => request(axios, basePath));
         },
         /**
          * Reports whether the metrics and attributes an infra-monitoring section needs are being received — for each collector receiver or processor involved, what is present and what is missing, with a user-facing message and a docs link per missing piece. Ready is true only when nothing is missing.
@@ -22831,7 +22796,7 @@ export const O11yApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.pinDashboardV2(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Records one Alertmanager webhook delivery and pages the on-call. Each alert prints an `ALERT-RECEIVED` line and joins the replay ring, then the batch is carried out of the process by the egress chain: the org\'s KMS-custodied Slack bot token first (the ONE product Slack egress, not a second webhook credential), then an email to `CLOUD_ALERTS_EMAIL_TO` on the org\'s own notify credential, then a plain POST to `CLOUD_ALERTS_WEBHOOK_URL` — which needs no Slack connection and so works in exactly the state that silences the first. Resolved notifications page too: \"it recovered\" is the half of an incident people are actually waiting for. An alert labelled `watchdog=\"true\"` is the path\'s heartbeat (see `GET /v1/o11y/alerts/heartbeat`) and pages nobody.  THE STATUS CODE REPORTS DELIVERY, NOT ARRIVAL. 200 `ok` means an egress accepted the batch. If none did — including when none is configured at all — it answers **503** naming the failure, so Alertmanager retries and counts it in `alertmanager_notifications_failed_total`. An alert nobody could be told about must never answer the same way as one that was delivered.  A body that will not parse is still recorded (with empty fields) rather than rejected: the delivery happened, which is the fact being recorded, and a 400 would make Alertmanager retry a malformed payload forever.  The receiver segment is Alertmanager\'s own receiver name, a parameter rather than a hand-listed route because the receiver set is config, not code.
+         * Records one Alertmanager webhook delivery and pages the on-call. Each alert prints an `ALERT-RECEIVED` line and joins the replay ring, then the batch is carried out of the process by the egress chain: the org\'s KMS-custodied Slack bot token first (the ONE product Slack egress, not a second webhook credential), then an email to `CLOUD_ALERTS_EMAIL_TO` on the org\'s own notify credential, then a plain POST to `CLOUD_ALERTS_WEBHOOK_URL` — which needs no Slack connection and so works in exactly the state that silences the first. Resolved notifications page too: \"it recovered\" is the half of an incident people are actually waiting for. An alert labelled `severity=\"none\"` is recorded and pages nobody.  THE STATUS CODE REPORTS DELIVERY, NOT ARRIVAL. 200 `ok` means an egress accepted the batch. If none did — including when none is configured at all — it answers **503** naming the failure, so Alertmanager retries and counts it in `alertmanager_notifications_failed_total`. An alert nobody could be told about must never answer the same way as one that was delivered.  A body that will not parse is still recorded (with empty fields) rather than rejected: the delivery happened, which is the fact being recorded, and a 400 would make Alertmanager retry a malformed payload forever.  The receiver segment is Alertmanager\'s own receiver name, a parameter rather than a hand-listed route because the receiver set is config, not code.
          * @summary Take an Alertmanager notification and page a human
          * @param {O11yApiPostO11yAlertsByReceiverRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -23270,6 +23235,15 @@ export const O11yApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.postO11yNodesList(requestParameters.o11yNodeListRequest, options).then((request) => request(axios, basePath));
         },
         /**
+         * Accepts canonical JSON ingest frames (`{\"table\":\"event.compute_receipt\"|\"event.poai_epoch_commitment\"|\"event.poai_settlement\",\"row\":{...}}`) and writes them to the unified Hanzo Datastore event plane via `hanzo.ai/o11y/pkg/poaireceipt.IngestHandler`.  Authenticated and fail-closed: callers must present a validated Hanzo IAM principal (an org-scoped credential or platform SuperAdmin), and any compute receipt claiming `verified: true` is independently re-verified against its FIPS 204 ML-DSA-65 signature and optional node/model registries before landing. Tampered or unauthorized receipts are rejected with 422 Unprocessable Entity; an uninitialized datastore sink fails closed with 503.
+         * @summary Ingest verified Proof-of-AI compute receipts, epoch commitments, and settlements
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postO11yPoaiIngest(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postO11yPoaiIngest(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Lists Kubernetes pods over a time range, each with its CPU and memory usage against request and limit, restart count, phase counts and attributes; filterable, groupable and paginated.
          * @summary Lists Kubernetes pods over a time range, each with its CPU and memory usage against request and limit, restart count, phase counts and attributes; filterable, groupable and paginated.
          * @param {O11yApiPostO11yPodsListRequest} requestParameters Request parameters.
@@ -23428,16 +23402,6 @@ export const O11yApiFactory = function (configuration?: Configuration, basePath?
          */
         postO11ySettingsApdex(requestParameters: O11yApiPostO11ySettingsApdexRequest, options?: RawAxiosRequestConfig): AxiosPromise<O11yO11yApdexSetOut> {
             return localVarFp.postO11ySettingsApdex(requestParameters.o11yO11yApdexSetIn, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Sets the org\'s retention policy for one signal: the default TTL in days, ordered per-label retention rules, and optional cold-storage settings.  Admin only, as the mux tree has always gated it (AdminAccess); the runtime\'s own gate enforces it.
-         * @summary Sets the org\'s retention policy for one signal: the default TTL in days, ordered per-label retention rules, and optional cold-storage settings.
-         * @param {O11yApiPostO11ySettingsTtlRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        postO11ySettingsTtl(requestParameters: O11yApiPostO11ySettingsTtlRequest, options?: RawAxiosRequestConfig): AxiosPromise<O11yO11yRetentionSetOut> {
-            return localVarFp.postO11ySettingsTtl(requestParameters.o11yO11yRetentionSetIn, options).then((request) => request(axios, basePath));
         },
         /**
          * Places one span\'s duration among its peers: the p50/p90/p99 durations of like spans, and the percentile the given duration lands at.  Callers need the viewer role; the runtime\'s own gate enforces it.
@@ -29890,20 +29854,6 @@ export interface O11yApiPostO11ySettingsApdexRequest {
 }
 
 /**
- * Request parameters for postO11ySettingsTtl operation in O11yApi.
- * @export
- * @interface O11yApiPostO11ySettingsTtlRequest
- */
-export interface O11yApiPostO11ySettingsTtlRequest {
-    /**
-     * 
-     * @type {O11yO11yRetentionSetIn}
-     * @memberof O11yApiPostO11ySettingsTtl
-     */
-    readonly o11yO11yRetentionSetIn: O11yO11yRetentionSetIn
-}
-
-/**
  * Request parameters for postO11ySpanPercentile operation in O11yApi.
  * @export
  * @interface O11yApiPostO11ySpanPercentileRequest
@@ -31805,17 +31755,6 @@ export class O11yApi extends BaseAPI {
     }
 
     /**
-     * Reports whether the alert path\'s heartbeat is still arriving: the dead-man\'s switch for paging. The o11y ruler fires one alert forever, labelled watchdog=\"true\", and every notification of it that reaches this process is a heartbeat — recorded as ALERT-HEARTBEAT, never sent to a human.  It answers 200 with the heartbeat\'s age while one arrived within the last 15 minutes, and 503 once none has. A 503 means the path from the ruler to this receiver stopped — the ruler, its Alertmanager, or this process — which nothing inside the cluster can be trusted to say, so something OUTSIDE it polls this and pages on the 503. Process-local, like the replay ring: a restart starts the clock again rather than answering 503 before the first beat can arrive.
-     * @summary Reports whether the alert path\'s heartbeat is still arriving: the dead-man\'s switch for paging.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof O11yApi
-     */
-    public getO11yAlertsHeartbeat(options?: RawAxiosRequestConfig) {
-        return O11yApiFp(this.configuration).getO11yAlertsHeartbeat(options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
      * Answers the most recent Alertmanager deliveries THIS process received, as plain text — one greppable `ALERT-RECEIVED` line per alert, followed by the `ALERT-DELIVERED` / `ALERT-UNDELIVERED` outcome of carrying it out of the process, newest last, so piping to `tail` reads in arrival order. `(none)` when nothing has landed.  Arrival and delivery are separate lines because they are separate facts that fail independently. Alertmanager can tell you it dispatched a notification, never that anything received it; this process taking the call says nothing about whether a human was reached. Reading only the first as if it were the second is how a pager stays silent for months behind a log where everything looks fine.  The ring is PROCESS-LOCAL and bounded to the last 200 lines. Both are the point: a record that outlived the process that took the call would be a claim about something nobody observed, and an unbounded log is a memory leak with a nice name. A restart empties it.
      * @summary Replay the alert records this process took
      * @param {*} [options] Override http request option.
@@ -32120,6 +32059,17 @@ export class O11yApi extends BaseAPI {
      */
     public getO11yHostsAttributeValues(requestParameters: O11yApiGetO11yHostsAttributeValuesRequest = {}, options?: RawAxiosRequestConfig) {
         return O11yApiFp(this.configuration).getO11yHostsAttributeValues(requestParameters.dataSource, requestParameters.aggregateOperator, requestParameters.aggregateAttribute, requestParameters.attributeKey, requestParameters.filterAttributeKeyDataType, requestParameters.searchText, requestParameters.tagType, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns active and recently resolved aggregated observability incidents grouped by unique failure fingerprint and correlated by dependency.
+     * @summary Returns active and recently resolved aggregated observability incidents grouped by unique failure fingerprint and correlated by dependency.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof O11yApi
+     */
+    public getO11yIncidents(options?: RawAxiosRequestConfig) {
+        return O11yApiFp(this.configuration).getO11yIncidents(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -33571,7 +33521,7 @@ export class O11yApi extends BaseAPI {
     }
 
     /**
-     * Records one Alertmanager webhook delivery and pages the on-call. Each alert prints an `ALERT-RECEIVED` line and joins the replay ring, then the batch is carried out of the process by the egress chain: the org\'s KMS-custodied Slack bot token first (the ONE product Slack egress, not a second webhook credential), then an email to `CLOUD_ALERTS_EMAIL_TO` on the org\'s own notify credential, then a plain POST to `CLOUD_ALERTS_WEBHOOK_URL` — which needs no Slack connection and so works in exactly the state that silences the first. Resolved notifications page too: \"it recovered\" is the half of an incident people are actually waiting for. An alert labelled `watchdog=\"true\"` is the path\'s heartbeat (see `GET /v1/o11y/alerts/heartbeat`) and pages nobody.  THE STATUS CODE REPORTS DELIVERY, NOT ARRIVAL. 200 `ok` means an egress accepted the batch. If none did — including when none is configured at all — it answers **503** naming the failure, so Alertmanager retries and counts it in `alertmanager_notifications_failed_total`. An alert nobody could be told about must never answer the same way as one that was delivered.  A body that will not parse is still recorded (with empty fields) rather than rejected: the delivery happened, which is the fact being recorded, and a 400 would make Alertmanager retry a malformed payload forever.  The receiver segment is Alertmanager\'s own receiver name, a parameter rather than a hand-listed route because the receiver set is config, not code.
+     * Records one Alertmanager webhook delivery and pages the on-call. Each alert prints an `ALERT-RECEIVED` line and joins the replay ring, then the batch is carried out of the process by the egress chain: the org\'s KMS-custodied Slack bot token first (the ONE product Slack egress, not a second webhook credential), then an email to `CLOUD_ALERTS_EMAIL_TO` on the org\'s own notify credential, then a plain POST to `CLOUD_ALERTS_WEBHOOK_URL` — which needs no Slack connection and so works in exactly the state that silences the first. Resolved notifications page too: \"it recovered\" is the half of an incident people are actually waiting for. An alert labelled `severity=\"none\"` is recorded and pages nobody.  THE STATUS CODE REPORTS DELIVERY, NOT ARRIVAL. 200 `ok` means an egress accepted the batch. If none did — including when none is configured at all — it answers **503** naming the failure, so Alertmanager retries and counts it in `alertmanager_notifications_failed_total`. An alert nobody could be told about must never answer the same way as one that was delivered.  A body that will not parse is still recorded (with empty fields) rather than rejected: the delivery happened, which is the fact being recorded, and a 400 would make Alertmanager retry a malformed payload forever.  The receiver segment is Alertmanager\'s own receiver name, a parameter rather than a hand-listed route because the receiver set is config, not code.
      * @summary Take an Alertmanager notification and page a human
      * @param {O11yApiPostO11yAlertsByReceiverRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -34098,6 +34048,17 @@ export class O11yApi extends BaseAPI {
     }
 
     /**
+     * Accepts canonical JSON ingest frames (`{\"table\":\"event.compute_receipt\"|\"event.poai_epoch_commitment\"|\"event.poai_settlement\",\"row\":{...}}`) and writes them to the unified Hanzo Datastore event plane via `hanzo.ai/o11y/pkg/poaireceipt.IngestHandler`.  Authenticated and fail-closed: callers must present a validated Hanzo IAM principal (an org-scoped credential or platform SuperAdmin), and any compute receipt claiming `verified: true` is independently re-verified against its FIPS 204 ML-DSA-65 signature and optional node/model registries before landing. Tampered or unauthorized receipts are rejected with 422 Unprocessable Entity; an uninitialized datastore sink fails closed with 503.
+     * @summary Ingest verified Proof-of-AI compute receipts, epoch commitments, and settlements
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof O11yApi
+     */
+    public postO11yPoaiIngest(options?: RawAxiosRequestConfig) {
+        return O11yApiFp(this.configuration).postO11yPoaiIngest(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Lists Kubernetes pods over a time range, each with its CPU and memory usage against request and limit, restart count, phase counts and attributes; filterable, groupable and paginated.
      * @summary Lists Kubernetes pods over a time range, each with its CPU and memory usage against request and limit, restart count, phase counts and attributes; filterable, groupable and paginated.
      * @param {O11yApiPostO11yPodsListRequest} requestParameters Request parameters.
@@ -34287,18 +34248,6 @@ export class O11yApi extends BaseAPI {
      */
     public postO11ySettingsApdex(requestParameters: O11yApiPostO11ySettingsApdexRequest, options?: RawAxiosRequestConfig) {
         return O11yApiFp(this.configuration).postO11ySettingsApdex(requestParameters.o11yO11yApdexSetIn, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Sets the org\'s retention policy for one signal: the default TTL in days, ordered per-label retention rules, and optional cold-storage settings.  Admin only, as the mux tree has always gated it (AdminAccess); the runtime\'s own gate enforces it.
-     * @summary Sets the org\'s retention policy for one signal: the default TTL in days, ordered per-label retention rules, and optional cold-storage settings.
-     * @param {O11yApiPostO11ySettingsTtlRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof O11yApi
-     */
-    public postO11ySettingsTtl(requestParameters: O11yApiPostO11ySettingsTtlRequest, options?: RawAxiosRequestConfig) {
-        return O11yApiFp(this.configuration).postO11ySettingsTtl(requestParameters.o11yO11yRetentionSetIn, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

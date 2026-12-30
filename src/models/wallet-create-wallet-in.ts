@@ -51,6 +51,12 @@ export interface WalletCreateWalletIn {
      */
     'name'?: string;
     /**
+     * Scheme selects the wallet\'s cryptographic signature family: \"pulsar\" (pure post-quantum FIPS 204 ML-DSA-65), \"hybrid\" (EVM secp256k1 + ML-DSA-65), \"frost\" (Ed25519), or \"secp256k1\" (legacy EVM). Empty defaults to \"secp256k1\". P-256 and X-Wing are forbidden.
+     * @type {string}
+     * @memberof WalletCreateWalletIn
+     */
+    'scheme'?: string;
+    /**
      * Tier is the MPC wallet tier: hot, warm, cold, gas, bridge, contract_admin, validator, quarantine or disaster_recovery. Empty defaults to hot.
      * @type {string}
      * @memberof WalletCreateWalletIn

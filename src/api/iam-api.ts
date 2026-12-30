@@ -50,6 +50,8 @@ import type { IamCertsDeleteOutput } from '../models';
 // @ts-ignore
 import type { IamCertsListOutput } from '../models';
 // @ts-ignore
+import type { IamCharterBody } from '../models';
+// @ts-ignore
 import type { IamConfig } from '../models';
 // @ts-ignore
 import type { IamCreateInput } from '../models';
@@ -68,6 +70,8 @@ import type { IamDeleteResult } from '../models';
 // @ts-ignore
 import type { IamDeleteSessionOut } from '../models';
 // @ts-ignore
+import type { IamIamHealthOut } from '../models';
+// @ts-ignore
 import type { IamIdentifierBody } from '../models';
 // @ts-ignore
 import type { IamInput } from '../models';
@@ -79,6 +83,10 @@ import type { IamInvitationsDeleteOutput } from '../models';
 import type { IamInvitationsInput } from '../models';
 // @ts-ignore
 import type { IamInvitationsListOutput } from '../models';
+// @ts-ignore
+import type { IamIssueInput } from '../models';
+// @ts-ignore
+import type { IamIssueResponse } from '../models';
 // @ts-ignore
 import type { IamKey } from '../models';
 // @ts-ignore
@@ -122,17 +130,25 @@ import type { IamProvider } from '../models';
 // @ts-ignore
 import type { IamProviderResult } from '../models';
 // @ts-ignore
+import type { IamPublicStats } from '../models';
+// @ts-ignore
 import type { IamRegistration } from '../models';
 // @ts-ignore
 import type { IamReleaseOutput } from '../models';
 // @ts-ignore
 import type { IamReply } from '../models';
 // @ts-ignore
+import type { IamRevokeRequest } from '../models';
+// @ts-ignore
 import type { IamRole } from '../models';
 // @ts-ignore
 import type { IamRolesDeleteOutput } from '../models';
 // @ts-ignore
 import type { IamRolesListOutput } from '../models';
+// @ts-ignore
+import type { IamRunnerCredentialInput } from '../models';
+// @ts-ignore
+import type { IamRunnerCredentialOutput } from '../models';
 // @ts-ignore
 import type { IamSendOutput } from '../models';
 // @ts-ignore
@@ -141,6 +157,10 @@ import type { IamSession } from '../models';
 import type { IamSetAvatarInput } from '../models';
 // @ts-ignore
 import type { IamSetProfileInput } from '../models';
+// @ts-ignore
+import type { IamSetupRequest } from '../models';
+// @ts-ignore
+import type { IamSetupResponse } from '../models';
 // @ts-ignore
 import type { IamTeam } from '../models';
 // @ts-ignore
@@ -883,7 +903,7 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Removes a person from your organization. Their sessions stop working immediately and the account is gone rather than suspended — to keep the record and only stop sign-in, update the user instead.  A SuperAdmin\'s account is removed only by a SuperAdmin.
+         * Removes a person from your organization. Their sessions stop working immediately and the account is gone rather than suspended — to keep the record and only stop sign-in, update the user instead.  A SuperAdmin\'s account is removed only by a SuperAdmin, and only a SuperAdmin removes the last admin of an organization. Every token the account holds stops working at once.
          * @summary Removes a person from your organization.
          * @param {string} owner Owner is the organization the team belongs to: yours when left out.
          * @param {string} name 
@@ -1653,6 +1673,36 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
+         * Reports whether this replica holds a live identity store and can answer IAM requests. Returns 200 when ready and 503 iam_no_store otherwise so probes never route live auth traffic to a storeless replica.
+         * @summary Reports whether this replica holds a live identity store and can answer IAM requests.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIamHealth: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/iam/health`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Returns your organization\'s invitations, newest first — who has been asked to join, on what terms, and how many seats each invitation still has left.  You see the invitations of the organization your credentials run, and no one else\'s: your own, or one you own or administer.
          * @summary Returns your organization\'s invitations, newest first — who has been asked to join, on what terms, and how many seats each invitation still has left.
          * @param {string} [owner] 
@@ -1951,6 +2001,40 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
+         * Lists the factors a held sign-in may be answered with, which of them has a code out, and a masked destination for each. A page that did not hold the sign-in itself — the one a browser lands on after signing in with another identity provider — has no other way to learn them.
+         * @summary Lists the factors a held sign-in may be answered with, which of them has a code out, and a masked destination for each.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIamLoginFactors: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/iam/login/factors`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Answers either question about who belongs where: which organizations one person can act in, or who can act in one organization.  Both are org-scoped: a non-SuperAdmin may read the roster of an org it belongs to, or the tenancy of a person whose account it administers, and nothing else. The bound comes from the verified credential via principal.ScopeRead, so a request parameter can never widen it — a membership row names who may act and spend in an org, so a roster read by a stranger is a customer roster leak.
          * @summary Answers either question about who belongs where: which organizations one person can act in, or who can act in one organization.
          * @param {string} [user] User is \&quot;&lt;homeOrg&gt;/&lt;username&gt;\&quot; — which organizations that identity may act in.
@@ -1982,6 +2066,40 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             if (org !== undefined) {
                 localVarQueryParameter['org'] = org;
             }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reads the second step a held sign-in is waiting on, from the challenge cookie the sign-in page holds: its kind, and the factors it may be answered with — preferred first, each saying whether a code is already out and showing a masked destination. It changes nothing.
+         * @summary Reads the second step a held sign-in is waiting on, from the challenge cookie the sign-in page holds: its kind, and the factors it may be answered with — preferred first, each saying whether a code is already out and showing a masked destination.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIamMfaChallenge: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/iam/mfa/challenge`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -2779,6 +2897,40 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
+         * 
+         * @summary Get the SSH certificate authority public keys
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIamSshCa: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/iam/ssh/ca`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Returns your organization\'s teams, newest first — each a named set of people that roles and permissions are granted to.  Name no organization and it is yours, from your credentials. Name one you belong to and you see its teams; any other is refused.
          * @summary Returns your organization\'s teams, newest first — each a named set of people that roles and permissions are granted to.
          * @param {string} [owner] Owner is the organization whose teams to list: yours when left out.
@@ -2865,12 +3017,14 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
          * @summary Returns a page of the people in an organization, with the total so you can page through the rest.
          * @param {string} [owner] Owner is the organization whose teams to list: yours when left out.
          * @param {string} [email] Email narrows the page to the accounts carrying one address. Looking a person up by their address is a QUERY over the collection, not an item read: an address is not the natural key, two rows in one org can carry one, and a caller that gets a page SEES both — where a single-item read would have to choose, and choosing is how somebody joins a team under a colleague\&#39;s identity.
+         * @param {boolean} [isAdmin] IsAdmin narrows the page to the org\&#39;s admins: the accounts that live in it with the org-admin flag. Admins by membership are on the org\&#39;s roster, GET /v1/iam/memberships?org&#x3D;, with role admin or owner. The SuperAdmins are the people of the admin org, GET /v1/iam/users?owner&#x3D;admin, which only a SuperAdmin reads.
+         * @param {boolean} [confirmed] Confirmed narrows the page to the accounts whose address a code proved (User.Confirmed): what a leaderboard filters on to count people.
          * @param {number} [limit] 
          * @param {number} [offset] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getIamUsers: async (owner?: string, email?: string, limit?: number, offset?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getIamUsers: async (owner?: string, email?: string, isAdmin?: boolean, confirmed?: boolean, limit?: number, offset?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/iam/users`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -2893,6 +3047,14 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
 
             if (email !== undefined) {
                 localVarQueryParameter['email'] = email;
+            }
+
+            if (isAdmin !== undefined) {
+                localVarQueryParameter['isAdmin'] = isAdmin;
+            }
+
+            if (confirmed !== undefined) {
+                localVarQueryParameter['confirmed'] = confirmed;
             }
 
             if (limit !== undefined) {
@@ -3082,9 +3244,35 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Publishes the public keys that verify the tokens issued here — the one URL you point a service at so it can check a token itself, offline, without calling back and without holding any secret of ours.  Keys appear here before they start signing and stay after they stop, so a rotation never leaves a live token unverifiable. Nothing private is ever published.
+         * @summary Publishes the public keys that verify the tokens issued here — the one URL you point a service at so it can check a token itself, offline, without calling back and without holding any secret of ours.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIamWellKnownJwksJson: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/iam/.well-known/jwks.json`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
 
 
     
@@ -3116,10 +3304,6 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -3149,10 +3333,6 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -3537,8 +3717,43 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
+         * Answers with live aggregate counts of active Hanzo IAM users and organizations. Results are cached in-process for 5 minutes and carry public edge Cache-Control headers. When the identity store is unavailable, it fails closed with HTTP 503 rather than returning zeroes.
+         * @summary Public aggregate counts of Hanzo IAM users and organizations
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        iamPublicStats: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/iam/stats`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Returns the organizations you can act in, the ones you belong to first and the rest after, newest first, narrowed by an optional query against the name or the display name.  Platform operators see every organization; everyone else sees their own. Pass the cursor from the previous page to continue; an empty cursor in the answer means there is nothing more.  THE SCOPE IS THE HANDLER\'S OWN, so it holds at every endpoint. The Guard refuses a bearerless request before this runs, but the MCP server carries a typed op to its handler with no middleware in front of it — a handler that read no principal would answer such a caller with the whole registry. Reading the principal here is what makes the answer the same one over both.
          * @summary Returns the organizations you can act in, the ones you belong to first and the rest after, newest first, narrowed by an optional query against the name or the display name.
+         * @param {string} [cFConnectingIP] 
          * @param {string} [xForwardedFor] 
          * @param {string} [q] 
          * @param {number} [limit] 
@@ -3546,7 +3761,7 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        listOrganizations: async (xForwardedFor?: string, q?: string, limit?: number, cursor?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        listOrganizations: async (cFConnectingIP?: string, xForwardedFor?: string, q?: string, limit?: number, cursor?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/iam/organizations`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -3577,6 +3792,9 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
 
 
     
+            if (cFConnectingIP != null) {
+                localVarHeaderParameter['CF-Connecting-IP'] = String(cFConnectingIP);
+            }
             if (xForwardedFor != null) {
                 localVarHeaderParameter['X-Forwarded-For'] = String(xForwardedFor);
             }
@@ -3965,7 +4183,7 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Adds a signing certificate your applications can verify tokens against — the call you make to stage the next one before a rotation. A name already used in your organization is refused.  It registers the certificate\'s IDENTITY: its name (which is the JWKS `kid`), its algorithm, its expiry. Key material does not travel this way and cannot: the private key is not part of the Cert\'s JSON, so it is neither served here nor accepted here. It is supplied to the process by the deployment, under the name registered here (internal/keyring). Staging a rotation is therefore two halves — this call names the key, and the deployment provides it.
+         * Adds a signing certificate your applications can verify tokens against — the call you make to stage the next one before a rotation. A name already used in your organization is refused.  It registers the certificate\'s IDENTITY: its name (which is the JWKS `kid`), its algorithm, its expiry. Key material does not travel this way and cannot: the private key is not part of the Cert\'s JSON, so it is neither served here nor accepted here. It is supplied to the process by the deployment, under the name registered here (internal/keyring). Staging a rotation is therefore two halves — this call names the key, and the deployment provides it.  A cert created with scope \"tenant\" is the one exception, and it is the organization\'s own: IAM generates its key pair, keeps the private half in the deployment\'s tenant key vault and stores the public half, so the organization\'s applications can sign with a key no platform verifier trusts. It is published only in the organization\'s own key set, under the organization\'s own issuer. Send a lowercase name and, optionally, expireInYears; any key material in the request is refused. Its name may not be one a platform signing cert holds.
          * @summary Adds a signing certificate your applications can verify tokens against — the call you make to stage the next one before a rotation.
          * @param {IamCert} iamCert 
          * @param {*} [options] Override http request option.
@@ -3998,6 +4216,58 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(iamCert, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Founds the org of one account that never reached it: it moves the account into the org it owns already, or into one founded for it, and answers which. With dryRun it answers and writes nothing.  The account keeps its identity — the same stored id, username and address — and brings its keys, passkeys, grants and seats in other orgs with it. Only a platform operator may, and the attempt is recorded whether or not it succeeds.
+         * @summary Founds the org of one account that never reached it: it moves the account into the org it owns already, or into one founded for it, and answers which.
+         * @param {IamCharterBody} iamCharterBody 
+         * @param {string} [authorization] 
+         * @param {string} [cFConnectingIP] 
+         * @param {string} [xForwardedFor] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIamCharter: async (iamCharterBody: IamCharterBody, authorization?: string, cFConnectingIP?: string, xForwardedFor?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'iamCharterBody' is not null or undefined
+            assertParamExists('postIamCharter', 'iamCharterBody', iamCharterBody)
+            const localVarPath = `/v1/iam/charter`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            if (authorization != null) {
+                localVarHeaderParameter['Authorization'] = String(authorization);
+            }
+            if (cFConnectingIP != null) {
+                localVarHeaderParameter['CF-Connecting-IP'] = String(cFConnectingIP);
+            }
+            if (xForwardedFor != null) {
+                localVarHeaderParameter['X-Forwarded-For'] = String(xForwardedFor);
+            }
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(iamCharterBody, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -4229,6 +4499,54 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
+         * Atomically transitions one API key into the terminal Revoked state without touching any editable policy fields (display name, scope, expiration). If the key is already revoked, it returns the authoritative row untouched so the first revoker and revoke timestamp are always preserved.
+         * @summary Atomically transitions one API key into the terminal Revoked state without touching any editable policy fields (display name, scope, expiration).
+         * @param {string} owner 
+         * @param {string} name 
+         * @param {IamRevokeRequest} iamRevokeRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIamKeysByOwnerByNameRevocation: async (owner: string, name: string, iamRevokeRequest: IamRevokeRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'owner' is not null or undefined
+            assertParamExists('postIamKeysByOwnerByNameRevocation', 'owner', owner)
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('postIamKeysByOwnerByNameRevocation', 'name', name)
+            // verify required parameter 'iamRevokeRequest' is not null or undefined
+            assertParamExists('postIamKeysByOwnerByNameRevocation', 'iamRevokeRequest', iamRevokeRequest)
+            const localVarPath = `/v1/iam/keys/{owner}/{name}/revocation`
+                .replace(`{${"owner"}}`, encodeURIComponent(String(owner)))
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(iamRevokeRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Starts connecting another sign-in identity to the account you are already signed in as. It answers with an address for your browser to open; from there you go to the provider, and when it returns, that identity is attached and you come back to returnUri. Only the browser where you are signed in here can carry a link through.  Your account is fixed here, from the credential you are already holding, and is carried server-side for the rest of the round-trip — so nothing that happens at the provider can point the link at somebody else.
          * @summary Starts connecting another sign-in identity to the account you are already signed in as.
          * @param {*} [options] Override http request option.
@@ -4297,6 +4615,40 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
+         * Sends a one-time code over the factor the person picked. The request names a factor and never a destination: the address is the account\'s own, and only a factor this sign-in was held offering is served. A code asked for again too soon answers with the one already out.
+         * @summary Sends a one-time code over the factor the person picked.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIamLoginFactors: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/iam/login/factors`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Lets a person or an application act in an organization. It is the grant behind \"add someone to the team\", and it is safe to repeat — granting a membership that already exists changes nothing. Granting membership IS the org\'s authority to give, so it takes the same gate a write to that org\'s own registry row takes: a SuperAdmin, an admin of the org itself, or an org-admin-capable confidential client. One rule, one place (internal/authz).
          * @summary Lets a person or an application act in an organization.
          * @param {*} [options] Override http request option.
@@ -4338,6 +4690,40 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
          */
         postIamMfaPreferred: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/iam/mfa/preferred`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Sends a one-time code for one of the held sign-in\'s delivered factors (sms or email), to the destination on file and nowhere else. Asked again too soon, it refuses rather than send twice.
+         * @summary Sends a one-time code for one of the held sign-in\'s delivered factors (sms or email), to the destination on file and nowhere else.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIamMfaSend: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/iam/mfa/send`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -4603,7 +4989,7 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Completes a sign-in that came in through another identity provider and still owes a second factor. The person supplies the factor here and the login finishes.  The account is fixed when the challenge is issued, not by the request, so no one can redirect a half-finished login onto somebody else\'s account. A wrong factor uses the challenge up: retrying means starting the sign-in again, the same as a mistyped password.
+         * Completes a sign-in that came in through another identity provider and still owes a second factor. The person supplies the factor here and the login finishes.  The account is fixed when the challenge is issued, not by the request, so no one can redirect a half-finished login onto somebody else\'s account. A wrong answer may be tried again a few times; after that the sign-in starts over.
          * @summary Completes a sign-in that came in through another identity provider and still owes a second factor.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -4637,7 +5023,7 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Answers whether an access token is still good, and what it is good for — the check a resource server of yours makes before honouring a token it did not mint.  A token counts as active only if it verifies AND has not been revoked, so a revoked token reads as dead here immediately rather than until it expires. A token that is unknown, expired or revoked answers simply that it is not active, and nothing more — the endpoint is not a way to learn about tokens you were not given.
+         * Answers whether an access token is still good, and what it is good for — the check a resource server of yours makes before honouring a token it did not mint.  A token counts as active only if it verifies AND has not been revoked, so a revoked token reads as dead here immediately rather than until it expires. A token that is unknown, expired or revoked answers simply that it is not active, and nothing more — the endpoint is not a way to learn about tokens you were not given.  A genuine store/database error answers HTTP 503 Service Unavailable rather than 200 {\"active\": false}, so callers (such as cloud verifying delegated run tokens) distinguish a transient store fault from permanent revocation.
          * @summary Answers whether an access token is still good, and what it is good for — the check a resource server of yours makes before honouring a token it did not mint.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -5169,6 +5555,82 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
+         * 
+         * @summary Mint a runner credential for an organization
+         * @param {IamRunnerCredentialInput} iamRunnerCredentialInput 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIamServiceAccountsRunner: async (iamRunnerCredentialInput: IamRunnerCredentialInput, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'iamRunnerCredentialInput' is not null or undefined
+            assertParamExists('postIamServiceAccountsRunner', 'iamRunnerCredentialInput', iamRunnerCredentialInput)
+            const localVarPath = `/v1/iam/service-accounts/runner`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(iamRunnerCredentialInput, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Bootstrap the initial owner=admin account using the one-time setup token
+         * @param {IamSetupRequest} iamSetupRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIamSetup: async (iamSetupRequest: IamSetupRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'iamSetupRequest' is not null or undefined
+            assertParamExists('postIamSetup', 'iamSetupRequest', iamSetupRequest)
+            const localVarPath = `/v1/iam/setup`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(iamSetupRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Completes a sign-in: it exchanges the one-time code your application was handed at the end of the login flow for a live session, and returns the signed-in account.  The code works once. This is the call that turns a finished login into something your application can act on.
          * @summary Completes a sign-in: it exchanges the one-time code your application was handed at the end of the login flow for a live session, and returns the signed-in account.
          * @param {*} [options] Override http request option.
@@ -5230,6 +5692,86 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Issue a short-lived SSH user certificate (CA alias)
+         * @param {IamIssueInput} iamIssueInput 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIamSshCa: async (iamIssueInput: IamIssueInput, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'iamIssueInput' is not null or undefined
+            assertParamExists('postIamSshCa', 'iamIssueInput', iamIssueInput)
+            const localVarPath = `/v1/iam/ssh/ca`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(iamIssueInput, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Issue a short-lived SSH user certificate
+         * @param {IamIssueInput} iamIssueInput 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIamSshCertificate: async (iamIssueInput: IamIssueInput, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'iamIssueInput' is not null or undefined
+            assertParamExists('postIamSshCertificate', 'iamIssueInput', iamIssueInput)
+            const localVarPath = `/v1/iam/ssh/certificate`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(iamIssueInput, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -5345,7 +5887,7 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Adds a person to your organization. Send a password and it becomes the one they sign in with; it is hashed before it is stored and never comes back in any response.  The username is checked against the same rule every account in the Hanzo Cloud is held to, whichever way it was created — this call, password signup, a social sign-in, or SCIM — so a name accepted here works everywhere.  A name already taken in your organization is refused rather than overwritten.
+         * Adds a person to your organization. Send a password and it becomes the one they sign in with; it is hashed before it is stored and never comes back in any response.  The username is checked against the same rule every account in the Hanzo Cloud is held to, whichever way it was created — this call, password signup, a social sign-in, or SCIM — so a name accepted here works everywhere.  A name already taken in your organization is refused rather than overwritten.  Send `isAdmin: true` to create them as an admin of their organization. A SuperAdmin may do that in any organization; an organization\'s admin may in their own, unless the platform runs it (a brand), where only a SuperAdmin may. Anyone else is refused, never ignored. The answer states `isAdmin` as stored.
          * @summary Adds a person to your organization.
          * @param {IamCreateInput} iamCreateInput 
          * @param {*} [options] Override http request option.
@@ -5461,7 +6003,7 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Completes a wallet sign-in: it verifies the signed challenge and, if it holds, signs the wallet\'s owner in.  This IS the login — it answers exactly as a password sign-in does, so the rest of your flow does not branch on how somebody arrived.  A wallet no account holds yet creates one, and one address or one network creates only so many in a window, a day by default. Past that the answer is 429 with Retry-After and code wallet_signup_capped; data names the bound (\"ip\" or \"subnet\"), its limit, and its window in seconds. A wallet already on file is never counted.
+         * Completes a wallet sign-in: it verifies the signed challenge and, if it holds, signs the wallet\'s owner in.  This IS the login — it answers exactly as a password sign-in does, so the rest of your flow does not branch on how somebody arrived.  A wallet no account holds yet creates one, and one address or one network creates only so many in a window, a day by default. Past that the answer is 429 with Retry-After and code wallet_signup_capped; data names the bound (\"ip\" or \"subnet\"), its limit, and its window in seconds. A wallet already on file is never counted.  Every account holds an email address a code proved. A first-seen wallet creates one only when the same request carries `email` and the `code` IAM sent to it (POST /v1/iam/verification-codes); an account made by a wallet alone before that was required signs in only once it supplies them, and is the same account after. Without them the answer is 400 code email_required. A throwaway or malformed address is 400 email_invalid, one another account holds is email_taken, and a wrong code is email_code_invalid.
          * @summary Completes a wallet sign-in: it verifies the signed challenge and, if it holds, signs the wallet\'s owner in.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -6044,6 +6586,7 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
          * @param {IamPasswordBody} iamPasswordBody 
          * @param {string} [cookie] 
          * @param {string} [authorization] 
+         * @param {string} [xMFAChallenge] 
          * @param {string} [secFetchSite] 
          * @param {string} [origin] 
          * @param {string} [host] 
@@ -6051,7 +6594,7 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        putIamPassword: async (iamPasswordBody: IamPasswordBody, cookie?: string, authorization?: string, secFetchSite?: string, origin?: string, host?: string, contentType?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        putIamPassword: async (iamPasswordBody: IamPasswordBody, cookie?: string, authorization?: string, xMFAChallenge?: string, secFetchSite?: string, origin?: string, host?: string, contentType?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'iamPasswordBody' is not null or undefined
             assertParamExists('putIamPassword', 'iamPasswordBody', iamPasswordBody)
             const localVarPath = `/v1/iam/password`;
@@ -6079,6 +6622,9 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             }
             if (authorization != null) {
                 localVarHeaderParameter['Authorization'] = String(authorization);
+            }
+            if (xMFAChallenge != null) {
+                localVarHeaderParameter['X-MFA-Challenge'] = String(xMFAChallenge);
             }
             if (secFetchSite != null) {
                 localVarHeaderParameter['Sec-Fetch-Site'] = String(secFetchSite);
@@ -6342,11 +6888,12 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
          * @param {string} [origin] 
          * @param {string} [host] 
          * @param {string} [contentType] 
+         * @param {string} [cFConnectingIP] 
          * @param {string} [xForwardedFor] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        putIamTerms: async (iamTermsBody: IamTermsBody, cookie?: string, authorization?: string, secFetchSite?: string, origin?: string, host?: string, contentType?: string, xForwardedFor?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        putIamTerms: async (iamTermsBody: IamTermsBody, cookie?: string, authorization?: string, secFetchSite?: string, origin?: string, host?: string, contentType?: string, cFConnectingIP?: string, xForwardedFor?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'iamTermsBody' is not null or undefined
             assertParamExists('putIamTerms', 'iamTermsBody', iamTermsBody)
             const localVarPath = `/v1/iam/terms`;
@@ -6387,6 +6934,9 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             if (contentType != null) {
                 localVarHeaderParameter['Content-Type'] = String(contentType);
             }
+            if (cFConnectingIP != null) {
+                localVarHeaderParameter['CF-Connecting-IP'] = String(cFConnectingIP);
+            }
             if (xForwardedFor != null) {
                 localVarHeaderParameter['X-Forwarded-For'] = String(xForwardedFor);
             }
@@ -6401,7 +6951,7 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Changes a person\'s profile, their roles, or the credentials they sign in with. Send a password to reset it; leave it out and their current one keeps working.  Who they are does not change: their organization, username and the identifier their existing sessions are keyed on all survive the write, so an update never signs anyone out.  A SuperAdmin\'s account is changed only by a SuperAdmin.
+         * Changes a person\'s profile, their roles, or the credentials they sign in with. Send a password to reset it; leave it out and their current one keeps working.  Who they are does not change: their organization, username and the identifier their existing sessions are keyed on all survive the write, so an update never signs anyone out.  A SuperAdmin\'s account is changed only by a SuperAdmin.  Send `isAdmin` to make them an admin of their organization or to stop them being one; leave it out and it stays as it is. A SuperAdmin may change it on anyone. An organization\'s admin may change it on the other people of their own organization, except that only a SuperAdmin makes an admin in an organization the platform runs, nobody makes themselves one, and the last admin is not removed. Anyone else is refused, never ignored. Stopping someone being an admin signs them out everywhere at once: every token they hold stops working. The answer states `isAdmin` as stored.
          * @summary Changes a person\'s profile, their roles, or the credentials they sign in with.
          * @param {string} owner 
          * @param {string} name 
@@ -7191,7 +7741,7 @@ export const IamApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Removes a person from your organization. Their sessions stop working immediately and the account is gone rather than suspended — to keep the record and only stop sign-in, update the user instead.  A SuperAdmin\'s account is removed only by a SuperAdmin.
+         * Removes a person from your organization. Their sessions stop working immediately and the account is gone rather than suspended — to keep the record and only stop sign-in, update the user instead.  A SuperAdmin\'s account is removed only by a SuperAdmin, and only a SuperAdmin removes the last admin of an organization. Every token the account holds stops working at once.
          * @summary Removes a person from your organization.
          * @param {string} owner Owner is the organization the team belongs to: yours when left out.
          * @param {string} name 
@@ -7448,6 +7998,18 @@ export const IamApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Reports whether this replica holds a live identity store and can answer IAM requests. Returns 200 when ready and 503 iam_no_store otherwise so probes never route live auth traffic to a storeless replica.
+         * @summary Reports whether this replica holds a live identity store and can answer IAM requests.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getIamHealth(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IamIamHealthOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getIamHealth(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IamApi.getIamHealth']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns your organization\'s invitations, newest first — who has been asked to join, on what terms, and how many seats each invitation still has left.  You see the invitations of the organization your credentials run, and no one else\'s: your own, or one you own or administer.
          * @summary Returns your organization\'s invitations, newest first — who has been asked to join, on what terms, and how many seats each invitation still has left.
          * @param {string} [owner] 
@@ -7550,6 +8112,18 @@ export const IamApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Lists the factors a held sign-in may be answered with, which of them has a code out, and a masked destination for each. A page that did not hold the sign-in itself — the one a browser lands on after signing in with another identity provider — has no other way to learn them.
+         * @summary Lists the factors a held sign-in may be answered with, which of them has a code out, and a masked destination for each.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getIamLoginFactors(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getIamLoginFactors(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IamApi.getIamLoginFactors']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Answers either question about who belongs where: which organizations one person can act in, or who can act in one organization.  Both are org-scoped: a non-SuperAdmin may read the roster of an org it belongs to, or the tenancy of a person whose account it administers, and nothing else. The bound comes from the verified credential via principal.ScopeRead, so a request parameter can never widen it — a membership row names who may act and spend in an org, so a roster read by a stranger is a customer roster leak.
          * @summary Answers either question about who belongs where: which organizations one person can act in, or who can act in one organization.
          * @param {string} [user] User is \&quot;&lt;homeOrg&gt;/&lt;username&gt;\&quot; — which organizations that identity may act in.
@@ -7561,6 +8135,18 @@ export const IamApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getIamMemberships(user, org, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['IamApi.getIamMemberships']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reads the second step a held sign-in is waiting on, from the challenge cookie the sign-in page holds: its kind, and the factors it may be answered with — preferred first, each saying whether a code is already out and showing a masked destination. It changes nothing.
+         * @summary Reads the second step a held sign-in is waiting on, from the challenge cookie the sign-in page holds: its kind, and the factors it may be answered with — preferred first, each saying whether a code is already out and showing a masked destination.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getIamMfaChallenge(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getIamMfaChallenge(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IamApi.getIamMfaChallenge']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -7832,6 +8418,18 @@ export const IamApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * 
+         * @summary Get the SSH certificate authority public keys
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getIamSshCa(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<string>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getIamSshCa(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IamApi.getIamSshCa']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns your organization\'s teams, newest first — each a named set of people that roles and permissions are granted to.  Name no organization and it is yours, from your credentials. Name one you belong to and you see its teams; any other is refused.
          * @summary Returns your organization\'s teams, newest first — each a named set of people that roles and permissions are granted to.
          * @param {string} [owner] Owner is the organization whose teams to list: yours when left out.
@@ -7863,13 +8461,15 @@ export const IamApiFp = function(configuration?: Configuration) {
          * @summary Returns a page of the people in an organization, with the total so you can page through the rest.
          * @param {string} [owner] Owner is the organization whose teams to list: yours when left out.
          * @param {string} [email] Email narrows the page to the accounts carrying one address. Looking a person up by their address is a QUERY over the collection, not an item read: an address is not the natural key, two rows in one org can carry one, and a caller that gets a page SEES both — where a single-item read would have to choose, and choosing is how somebody joins a team under a colleague\&#39;s identity.
+         * @param {boolean} [isAdmin] IsAdmin narrows the page to the org\&#39;s admins: the accounts that live in it with the org-admin flag. Admins by membership are on the org\&#39;s roster, GET /v1/iam/memberships?org&#x3D;, with role admin or owner. The SuperAdmins are the people of the admin org, GET /v1/iam/users?owner&#x3D;admin, which only a SuperAdmin reads.
+         * @param {boolean} [confirmed] Confirmed narrows the page to the accounts whose address a code proved (User.Confirmed): what a leaderboard filters on to count people.
          * @param {number} [limit] 
          * @param {number} [offset] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getIamUsers(owner?: string, email?: string, limit?: number, offset?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IamListOutput>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getIamUsers(owner, email, limit, offset, options);
+        async getIamUsers(owner?: string, email?: string, isAdmin?: boolean, confirmed?: boolean, limit?: number, offset?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IamListOutput>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getIamUsers(owner, email, isAdmin, confirmed, limit, offset, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['IamApi.getIamUsers']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -7935,6 +8535,18 @@ export const IamApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getIamWellKnownJwks(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['IamApi.getIamWellKnownJwks']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Publishes the public keys that verify the tokens issued here — the one URL you point a service at so it can check a token itself, offline, without calling back and without holding any secret of ours.  Keys appear here before they start signing and stay after they stop, so a rotation never leaves a live token unverifiable. Nothing private is ever published.
+         * @summary Publishes the public keys that verify the tokens issued here — the one URL you point a service at so it can check a token itself, offline, without calling back and without holding any secret of ours.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getIamWellKnownJwksJson(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getIamWellKnownJwksJson(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IamApi.getIamWellKnownJwksJson']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -8086,8 +8698,21 @@ export const IamApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Answers with live aggregate counts of active Hanzo IAM users and organizations. Results are cached in-process for 5 minutes and carry public edge Cache-Control headers. When the identity store is unavailable, it fails closed with HTTP 503 rather than returning zeroes.
+         * @summary Public aggregate counts of Hanzo IAM users and organizations
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async iamPublicStats(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IamPublicStats>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.iamPublicStats(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IamApi.iamPublicStats']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns the organizations you can act in, the ones you belong to first and the rest after, newest first, narrowed by an optional query against the name or the display name.  Platform operators see every organization; everyone else sees their own. Pass the cursor from the previous page to continue; an empty cursor in the answer means there is nothing more.  THE SCOPE IS THE HANDLER\'S OWN, so it holds at every endpoint. The Guard refuses a bearerless request before this runs, but the MCP server carries a typed op to its handler with no middleware in front of it — a handler that read no principal would answer such a caller with the whole registry. Reading the principal here is what makes the answer the same one over both.
          * @summary Returns the organizations you can act in, the ones you belong to first and the rest after, newest first, narrowed by an optional query against the name or the display name.
+         * @param {string} [cFConnectingIP] 
          * @param {string} [xForwardedFor] 
          * @param {string} [q] 
          * @param {number} [limit] 
@@ -8095,8 +8720,8 @@ export const IamApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async listOrganizations(xForwardedFor?: string, q?: string, limit?: number, cursor?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IamListOrganizationsOutput>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.listOrganizations(xForwardedFor, q, limit, cursor, options);
+        async listOrganizations(cFConnectingIP?: string, xForwardedFor?: string, q?: string, limit?: number, cursor?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IamListOrganizationsOutput>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listOrganizations(cFConnectingIP, xForwardedFor, q, limit, cursor, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['IamApi.listOrganizations']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -8224,7 +8849,7 @@ export const IamApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Adds a signing certificate your applications can verify tokens against — the call you make to stage the next one before a rotation. A name already used in your organization is refused.  It registers the certificate\'s IDENTITY: its name (which is the JWKS `kid`), its algorithm, its expiry. Key material does not travel this way and cannot: the private key is not part of the Cert\'s JSON, so it is neither served here nor accepted here. It is supplied to the process by the deployment, under the name registered here (internal/keyring). Staging a rotation is therefore two halves — this call names the key, and the deployment provides it.
+         * Adds a signing certificate your applications can verify tokens against — the call you make to stage the next one before a rotation. A name already used in your organization is refused.  It registers the certificate\'s IDENTITY: its name (which is the JWKS `kid`), its algorithm, its expiry. Key material does not travel this way and cannot: the private key is not part of the Cert\'s JSON, so it is neither served here nor accepted here. It is supplied to the process by the deployment, under the name registered here (internal/keyring). Staging a rotation is therefore two halves — this call names the key, and the deployment provides it.  A cert created with scope \"tenant\" is the one exception, and it is the organization\'s own: IAM generates its key pair, keeps the private half in the deployment\'s tenant key vault and stores the public half, so the organization\'s applications can sign with a key no platform verifier trusts. It is published only in the organization\'s own key set, under the organization\'s own issuer. Send a lowercase name and, optionally, expireInYears; any key material in the request is refused. Its name may not be one a platform signing cert holds.
          * @summary Adds a signing certificate your applications can verify tokens against — the call you make to stage the next one before a rotation.
          * @param {IamCert} iamCert 
          * @param {*} [options] Override http request option.
@@ -8234,6 +8859,22 @@ export const IamApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postIamCerts(iamCert, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['IamApi.postIamCerts']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Founds the org of one account that never reached it: it moves the account into the org it owns already, or into one founded for it, and answers which. With dryRun it answers and writes nothing.  The account keeps its identity — the same stored id, username and address — and brings its keys, passkeys, grants and seats in other orgs with it. Only a platform operator may, and the attempt is recorded whether or not it succeeds.
+         * @summary Founds the org of one account that never reached it: it moves the account into the org it owns already, or into one founded for it, and answers which.
+         * @param {IamCharterBody} iamCharterBody 
+         * @param {string} [authorization] 
+         * @param {string} [cFConnectingIP] 
+         * @param {string} [xForwardedFor] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postIamCharter(iamCharterBody: IamCharterBody, authorization?: string, cFConnectingIP?: string, xForwardedFor?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IamAnswer>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postIamCharter(iamCharterBody, authorization, cFConnectingIP, xForwardedFor, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IamApi.postIamCharter']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -8309,6 +8950,21 @@ export const IamApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Atomically transitions one API key into the terminal Revoked state without touching any editable policy fields (display name, scope, expiration). If the key is already revoked, it returns the authoritative row untouched so the first revoker and revoke timestamp are always preserved.
+         * @summary Atomically transitions one API key into the terminal Revoked state without touching any editable policy fields (display name, scope, expiration).
+         * @param {string} owner 
+         * @param {string} name 
+         * @param {IamRevokeRequest} iamRevokeRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postIamKeysByOwnerByNameRevocation(owner: string, name: string, iamRevokeRequest: IamRevokeRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IamKey>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postIamKeysByOwnerByNameRevocation(owner, name, iamRevokeRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IamApi.postIamKeysByOwnerByNameRevocation']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Starts connecting another sign-in identity to the account you are already signed in as. It answers with an address for your browser to open; from there you go to the provider, and when it returns, that identity is attached and you come back to returnUri. Only the browser where you are signed in here can carry a link through.  Your account is fixed here, from the credential you are already holding, and is carried server-side for the rest of the round-trip — so nothing that happens at the provider can point the link at somebody else.
          * @summary Starts connecting another sign-in identity to the account you are already signed in as.
          * @param {*} [options] Override http request option.
@@ -8333,6 +8989,18 @@ export const IamApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Sends a one-time code over the factor the person picked. The request names a factor and never a destination: the address is the account\'s own, and only a factor this sign-in was held offering is served. A code asked for again too soon answers with the one already out.
+         * @summary Sends a one-time code over the factor the person picked.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postIamLoginFactors(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postIamLoginFactors(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IamApi.postIamLoginFactors']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Lets a person or an application act in an organization. It is the grant behind \"add someone to the team\", and it is safe to repeat — granting a membership that already exists changes nothing. Granting membership IS the org\'s authority to give, so it takes the same gate a write to that org\'s own registry row takes: a SuperAdmin, an admin of the org itself, or an org-admin-capable confidential client. One rule, one place (internal/authz).
          * @summary Lets a person or an application act in an organization.
          * @param {*} [options] Override http request option.
@@ -8354,6 +9022,18 @@ export const IamApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postIamMfaPreferred(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['IamApi.postIamMfaPreferred']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Sends a one-time code for one of the held sign-in\'s delivered factors (sms or email), to the destination on file and nowhere else. Asked again too soon, it refuses rather than send twice.
+         * @summary Sends a one-time code for one of the held sign-in\'s delivered factors (sms or email), to the destination on file and nowhere else.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postIamMfaSend(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postIamMfaSend(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IamApi.postIamMfaSend']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -8441,7 +9121,7 @@ export const IamApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Completes a sign-in that came in through another identity provider and still owes a second factor. The person supplies the factor here and the login finishes.  The account is fixed when the challenge is issued, not by the request, so no one can redirect a half-finished login onto somebody else\'s account. A wrong factor uses the challenge up: retrying means starting the sign-in again, the same as a mistyped password.
+         * Completes a sign-in that came in through another identity provider and still owes a second factor. The person supplies the factor here and the login finishes.  The account is fixed when the challenge is issued, not by the request, so no one can redirect a half-finished login onto somebody else\'s account. A wrong answer may be tried again a few times; after that the sign-in starts over.
          * @summary Completes a sign-in that came in through another identity provider and still owes a second factor.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -8453,7 +9133,7 @@ export const IamApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Answers whether an access token is still good, and what it is good for — the check a resource server of yours makes before honouring a token it did not mint.  A token counts as active only if it verifies AND has not been revoked, so a revoked token reads as dead here immediately rather than until it expires. A token that is unknown, expired or revoked answers simply that it is not active, and nothing more — the endpoint is not a way to learn about tokens you were not given.
+         * Answers whether an access token is still good, and what it is good for — the check a resource server of yours makes before honouring a token it did not mint.  A token counts as active only if it verifies AND has not been revoked, so a revoked token reads as dead here immediately rather than until it expires. A token that is unknown, expired or revoked answers simply that it is not active, and nothing more — the endpoint is not a way to learn about tokens you were not given.  A genuine store/database error answers HTTP 503 Service Unavailable rather than 200 {\"active\": false}, so callers (such as cloud verifying delegated run tokens) distinguish a transient store fault from permanent revocation.
          * @summary Answers whether an access token is still good, and what it is good for — the check a resource server of yours makes before honouring a token it did not mint.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -8637,6 +9317,32 @@ export const IamApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * 
+         * @summary Mint a runner credential for an organization
+         * @param {IamRunnerCredentialInput} iamRunnerCredentialInput 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postIamServiceAccountsRunner(iamRunnerCredentialInput: IamRunnerCredentialInput, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IamRunnerCredentialOutput>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postIamServiceAccountsRunner(iamRunnerCredentialInput, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IamApi.postIamServiceAccountsRunner']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Bootstrap the initial owner=admin account using the one-time setup token
+         * @param {IamSetupRequest} iamSetupRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postIamSetup(iamSetupRequest: IamSetupRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IamSetupResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postIamSetup(iamSetupRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IamApi.postIamSetup']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Completes a sign-in: it exchanges the one-time code your application was handed at the end of the login flow for a live session, and returns the signed-in account.  The code works once. This is the call that turns a finished login into something your application can act on.
          * @summary Completes a sign-in: it exchanges the one-time code your application was handed at the end of the login flow for a live session, and returns the signed-in account.
          * @param {*} [options] Override http request option.
@@ -8658,6 +9364,32 @@ export const IamApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postIamSignup(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['IamApi.postIamSignup']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Issue a short-lived SSH user certificate (CA alias)
+         * @param {IamIssueInput} iamIssueInput 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postIamSshCa(iamIssueInput: IamIssueInput, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IamIssueResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postIamSshCa(iamIssueInput, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IamApi.postIamSshCa']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Issue a short-lived SSH user certificate
+         * @param {IamIssueInput} iamIssueInput 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postIamSshCertificate(iamIssueInput: IamIssueInput, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IamIssueResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postIamSshCertificate(iamIssueInput, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IamApi.postIamSshCertificate']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -8698,7 +9430,7 @@ export const IamApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Adds a person to your organization. Send a password and it becomes the one they sign in with; it is hashed before it is stored and never comes back in any response.  The username is checked against the same rule every account in the Hanzo Cloud is held to, whichever way it was created — this call, password signup, a social sign-in, or SCIM — so a name accepted here works everywhere.  A name already taken in your organization is refused rather than overwritten.
+         * Adds a person to your organization. Send a password and it becomes the one they sign in with; it is hashed before it is stored and never comes back in any response.  The username is checked against the same rule every account in the Hanzo Cloud is held to, whichever way it was created — this call, password signup, a social sign-in, or SCIM — so a name accepted here works everywhere.  A name already taken in your organization is refused rather than overwritten.  Send `isAdmin: true` to create them as an admin of their organization. A SuperAdmin may do that in any organization; an organization\'s admin may in their own, unless the platform runs it (a brand), where only a SuperAdmin may. Anyone else is refused, never ignored. The answer states `isAdmin` as stored.
          * @summary Adds a person to your organization.
          * @param {IamCreateInput} iamCreateInput 
          * @param {*} [options] Override http request option.
@@ -8737,7 +9469,7 @@ export const IamApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Completes a wallet sign-in: it verifies the signed challenge and, if it holds, signs the wallet\'s owner in.  This IS the login — it answers exactly as a password sign-in does, so the rest of your flow does not branch on how somebody arrived.  A wallet no account holds yet creates one, and one address or one network creates only so many in a window, a day by default. Past that the answer is 429 with Retry-After and code wallet_signup_capped; data names the bound (\"ip\" or \"subnet\"), its limit, and its window in seconds. A wallet already on file is never counted.
+         * Completes a wallet sign-in: it verifies the signed challenge and, if it holds, signs the wallet\'s owner in.  This IS the login — it answers exactly as a password sign-in does, so the rest of your flow does not branch on how somebody arrived.  A wallet no account holds yet creates one, and one address or one network creates only so many in a window, a day by default. Past that the answer is 429 with Retry-After and code wallet_signup_capped; data names the bound (\"ip\" or \"subnet\"), its limit, and its window in seconds. A wallet already on file is never counted.  Every account holds an email address a code proved. A first-seen wallet creates one only when the same request carries `email` and the `code` IAM sent to it (POST /v1/iam/verification-codes); an account made by a wallet alone before that was required signs in only once it supplies them, and is the same account after. Without them the answer is 400 code email_required. A throwaway or malformed address is 400 email_invalid, one another account holds is email_taken, and a wrong code is email_code_invalid.
          * @summary Completes a wallet sign-in: it verifies the signed challenge and, if it holds, signs the wallet\'s owner in.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -8928,6 +9660,7 @@ export const IamApiFp = function(configuration?: Configuration) {
          * @param {IamPasswordBody} iamPasswordBody 
          * @param {string} [cookie] 
          * @param {string} [authorization] 
+         * @param {string} [xMFAChallenge] 
          * @param {string} [secFetchSite] 
          * @param {string} [origin] 
          * @param {string} [host] 
@@ -8935,8 +9668,8 @@ export const IamApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async putIamPassword(iamPasswordBody: IamPasswordBody, cookie?: string, authorization?: string, secFetchSite?: string, origin?: string, host?: string, contentType?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IamAnswer>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.putIamPassword(iamPasswordBody, cookie, authorization, secFetchSite, origin, host, contentType, options);
+        async putIamPassword(iamPasswordBody: IamPasswordBody, cookie?: string, authorization?: string, xMFAChallenge?: string, secFetchSite?: string, origin?: string, host?: string, contentType?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IamAnswer>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.putIamPassword(iamPasswordBody, cookie, authorization, xMFAChallenge, secFetchSite, origin, host, contentType, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['IamApi.putIamPassword']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -9024,18 +9757,19 @@ export const IamApiFp = function(configuration?: Configuration) {
          * @param {string} [origin] 
          * @param {string} [host] 
          * @param {string} [contentType] 
+         * @param {string} [cFConnectingIP] 
          * @param {string} [xForwardedFor] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async putIamTerms(iamTermsBody: IamTermsBody, cookie?: string, authorization?: string, secFetchSite?: string, origin?: string, host?: string, contentType?: string, xForwardedFor?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IamAnswer>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.putIamTerms(iamTermsBody, cookie, authorization, secFetchSite, origin, host, contentType, xForwardedFor, options);
+        async putIamTerms(iamTermsBody: IamTermsBody, cookie?: string, authorization?: string, secFetchSite?: string, origin?: string, host?: string, contentType?: string, cFConnectingIP?: string, xForwardedFor?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IamAnswer>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.putIamTerms(iamTermsBody, cookie, authorization, secFetchSite, origin, host, contentType, cFConnectingIP, xForwardedFor, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['IamApi.putIamTerms']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Changes a person\'s profile, their roles, or the credentials they sign in with. Send a password to reset it; leave it out and their current one keeps working.  Who they are does not change: their organization, username and the identifier their existing sessions are keyed on all survive the write, so an update never signs anyone out.  A SuperAdmin\'s account is changed only by a SuperAdmin.
+         * Changes a person\'s profile, their roles, or the credentials they sign in with. Send a password to reset it; leave it out and their current one keeps working.  Who they are does not change: their organization, username and the identifier their existing sessions are keyed on all survive the write, so an update never signs anyone out.  A SuperAdmin\'s account is changed only by a SuperAdmin.  Send `isAdmin` to make them an admin of their organization or to stop them being one; leave it out and it stays as it is. A SuperAdmin may change it on anyone. An organization\'s admin may change it on the other people of their own organization, except that only a SuperAdmin makes an admin in an organization the platform runs, nobody makes themselves one, and the last admin is not removed. Anyone else is refused, never ignored. Stopping someone being an admin signs them out everywhere at once: every token they hold stops working. The answer states `isAdmin` as stored.
          * @summary Changes a person\'s profile, their roles, or the credentials they sign in with.
          * @param {string} owner 
          * @param {string} name 
@@ -9388,7 +10122,7 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.deleteIamTeamsByName(requestParameters.name, requestParameters.owner, options).then((request) => request(axios, basePath));
         },
         /**
-         * Removes a person from your organization. Their sessions stop working immediately and the account is gone rather than suspended — to keep the record and only stop sign-in, update the user instead.  A SuperAdmin\'s account is removed only by a SuperAdmin.
+         * Removes a person from your organization. Their sessions stop working immediately and the account is gone rather than suspended — to keep the record and only stop sign-in, update the user instead.  A SuperAdmin\'s account is removed only by a SuperAdmin, and only a SuperAdmin removes the last admin of an organization. Every token the account holds stops working at once.
          * @summary Removes a person from your organization.
          * @param {IamApiDeleteIamUsersByOwnerByNameRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -9575,6 +10309,15 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.getIamConsent(options).then((request) => request(axios, basePath));
         },
         /**
+         * Reports whether this replica holds a live identity store and can answer IAM requests. Returns 200 when ready and 503 iam_no_store otherwise so probes never route live auth traffic to a storeless replica.
+         * @summary Reports whether this replica holds a live identity store and can answer IAM requests.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIamHealth(options?: RawAxiosRequestConfig): AxiosPromise<IamIamHealthOut> {
+            return localVarFp.getIamHealth(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns your organization\'s invitations, newest first — who has been asked to join, on what terms, and how many seats each invitation still has left.  You see the invitations of the organization your credentials run, and no one else\'s: your own, or one you own or administer.
          * @summary Returns your organization\'s invitations, newest first — who has been asked to join, on what terms, and how many seats each invitation still has left.
          * @param {IamApiGetIamInvitationsRequest} requestParameters Request parameters.
@@ -9651,6 +10394,15 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.getIamLinkedAccounts(options).then((request) => request(axios, basePath));
         },
         /**
+         * Lists the factors a held sign-in may be answered with, which of them has a code out, and a masked destination for each. A page that did not hold the sign-in itself — the one a browser lands on after signing in with another identity provider — has no other way to learn them.
+         * @summary Lists the factors a held sign-in may be answered with, which of them has a code out, and a masked destination for each.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIamLoginFactors(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.getIamLoginFactors(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Answers either question about who belongs where: which organizations one person can act in, or who can act in one organization.  Both are org-scoped: a non-SuperAdmin may read the roster of an org it belongs to, or the tenancy of a person whose account it administers, and nothing else. The bound comes from the verified credential via principal.ScopeRead, so a request parameter can never widen it — a membership row names who may act and spend in an org, so a roster read by a stranger is a customer roster leak.
          * @summary Answers either question about who belongs where: which organizations one person can act in, or who can act in one organization.
          * @param {IamApiGetIamMembershipsRequest} requestParameters Request parameters.
@@ -9659,6 +10411,15 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
          */
         getIamMemberships(requestParameters: IamApiGetIamMembershipsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<IamAnswer> {
             return localVarFp.getIamMemberships(requestParameters.user, requestParameters.org, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reads the second step a held sign-in is waiting on, from the challenge cookie the sign-in page holds: its kind, and the factors it may be answered with — preferred first, each saying whether a code is already out and showing a masked destination. It changes nothing.
+         * @summary Reads the second step a held sign-in is waiting on, from the challenge cookie the sign-in page holds: its kind, and the factors it may be answered with — preferred first, each saying whether a code is already out and showing a masked destination.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIamMfaChallenge(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.getIamMfaChallenge(options).then((request) => request(axios, basePath));
         },
         /**
          * Starts a sign-in — the address you send a browser to, and the beginning of every OAuth and OpenID Connect flow.  If the person is ALREADY signed in here, it does not ask them again: it returns them to the application with a one-time code and they never see this page. When SEVERAL people are signed in on the browser and the request names none of them, it asks which one, with the account chooser. Otherwise it shows the right way to sign in for the application they are signing in to, or hands off to another identity provider if that is what they pick.  A client can say what it wants with `prompt`: `none` means answer without any screen at all — with the code if a session exists, with an error if not (`account_selection_required` when several accounts are signed in and none is named), but never with a page; `login` means ask for the password again even if a session exists; `select_account` means let the person choose among the accounts signed in on this browser, or sign in to another. `login_hint` names which of those accounts the request is for.  It returns only to an address the application has registered. That check happens before anything else, so a request naming an unregistered address is refused where the person can see it rather than being bounced onwards.
@@ -9860,6 +10621,15 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.getIamServiceAccounts(requestParameters.organization, requestParameters.p, requestParameters.pageSize, options).then((request) => request(axios, basePath));
         },
         /**
+         * 
+         * @summary Get the SSH certificate authority public keys
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIamSshCa(options?: RawAxiosRequestConfig): AxiosPromise<string> {
+            return localVarFp.getIamSshCa(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns your organization\'s teams, newest first — each a named set of people that roles and permissions are granted to.  Name no organization and it is yours, from your credentials. Name one you belong to and you see its teams; any other is refused.
          * @summary Returns your organization\'s teams, newest first — each a named set of people that roles and permissions are granted to.
          * @param {IamApiGetIamTeamsRequest} requestParameters Request parameters.
@@ -9887,7 +10657,7 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
          * @throws {RequiredError}
          */
         getIamUsers(requestParameters: IamApiGetIamUsersRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<IamListOutput> {
-            return localVarFp.getIamUsers(requestParameters.owner, requestParameters.email, requestParameters.limit, requestParameters.offset, options).then((request) => request(axios, basePath));
+            return localVarFp.getIamUsers(requestParameters.owner, requestParameters.email, requestParameters.isAdmin, requestParameters.confirmed, requestParameters.limit, requestParameters.offset, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns one person in your organization, addressed by their username or by their email address. Passwords, API secrets and MFA material are stripped from the response.  An address that names two accounts names none: the read refuses rather than picking one, and says so instead of reporting \"no such user\". Handing back an arbitrary one of two rows is how somebody gets added to a team under a colleague\'s identity.
@@ -9934,6 +10704,15 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
          */
         getIamWellKnownJwks(options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.getIamWellKnownJwks(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Publishes the public keys that verify the tokens issued here — the one URL you point a service at so it can check a token itself, offline, without calling back and without holding any secret of ours.  Keys appear here before they start signing and stay after they stop, so a rotation never leaves a live token unverifiable. Nothing private is ever published.
+         * @summary Publishes the public keys that verify the tokens issued here — the one URL you point a service at so it can check a token itself, offline, without calling back and without holding any secret of ours.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIamWellKnownJwksJson(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.getIamWellKnownJwksJson(options).then((request) => request(axios, basePath));
         },
         /**
          * Returns the OpenID Connect discovery document — the one URL you point a standards-compliant client at so it can find every other endpoint on its own, instead of you configuring them by hand.  It advertises only what is actually implemented, so a client that reads it cannot ask for a flow that will fail: the authorization-code flow, PKCE with S256, the supported grants, and the signing algorithms whose public keys the JWKS really publishes.  The issuer is derived from the host you asked on and is the same value the tokens carry, so a client that pins the issuer never sees it change.
@@ -10043,6 +10822,15 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.getWebauthnCredential(requestParameters.owner, requestParameters.name, options).then((request) => request(axios, basePath));
         },
         /**
+         * Answers with live aggregate counts of active Hanzo IAM users and organizations. Results are cached in-process for 5 minutes and carry public edge Cache-Control headers. When the identity store is unavailable, it fails closed with HTTP 503 rather than returning zeroes.
+         * @summary Public aggregate counts of Hanzo IAM users and organizations
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        iamPublicStats(options?: RawAxiosRequestConfig): AxiosPromise<IamPublicStats> {
+            return localVarFp.iamPublicStats(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns the organizations you can act in, the ones you belong to first and the rest after, newest first, narrowed by an optional query against the name or the display name.  Platform operators see every organization; everyone else sees their own. Pass the cursor from the previous page to continue; an empty cursor in the answer means there is nothing more.  THE SCOPE IS THE HANDLER\'S OWN, so it holds at every endpoint. The Guard refuses a bearerless request before this runs, but the MCP server carries a typed op to its handler with no middleware in front of it — a handler that read no principal would answer such a caller with the whole registry. Reading the principal here is what makes the answer the same one over both.
          * @summary Returns the organizations you can act in, the ones you belong to first and the rest after, newest first, narrowed by an optional query against the name or the display name.
          * @param {IamApiListOrganizationsRequest} requestParameters Request parameters.
@@ -10050,7 +10838,7 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
          * @throws {RequiredError}
          */
         listOrganizations(requestParameters: IamApiListOrganizationsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<IamListOrganizationsOutput> {
-            return localVarFp.listOrganizations(requestParameters.xForwardedFor, requestParameters.q, requestParameters.limit, requestParameters.cursor, options).then((request) => request(axios, basePath));
+            return localVarFp.listOrganizations(requestParameters.cFConnectingIP, requestParameters.xForwardedFor, requestParameters.q, requestParameters.limit, requestParameters.cursor, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns your organization\'s providers, newest first — the identity providers your people sign in with, and the senders and connectors your applications go through.  You see your own organization\'s providers and no one else\'s; which organization that is comes from your credentials, not from the request.
@@ -10142,7 +10930,7 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postIamAuthIdentifier(requestParameters.iamIdentifierBody, requestParameters.cFConnectingIP, requestParameters.xForwardedFor, options).then((request) => request(axios, basePath));
         },
         /**
-         * Adds a signing certificate your applications can verify tokens against — the call you make to stage the next one before a rotation. A name already used in your organization is refused.  It registers the certificate\'s IDENTITY: its name (which is the JWKS `kid`), its algorithm, its expiry. Key material does not travel this way and cannot: the private key is not part of the Cert\'s JSON, so it is neither served here nor accepted here. It is supplied to the process by the deployment, under the name registered here (internal/keyring). Staging a rotation is therefore two halves — this call names the key, and the deployment provides it.
+         * Adds a signing certificate your applications can verify tokens against — the call you make to stage the next one before a rotation. A name already used in your organization is refused.  It registers the certificate\'s IDENTITY: its name (which is the JWKS `kid`), its algorithm, its expiry. Key material does not travel this way and cannot: the private key is not part of the Cert\'s JSON, so it is neither served here nor accepted here. It is supplied to the process by the deployment, under the name registered here (internal/keyring). Staging a rotation is therefore two halves — this call names the key, and the deployment provides it.  A cert created with scope \"tenant\" is the one exception, and it is the organization\'s own: IAM generates its key pair, keeps the private half in the deployment\'s tenant key vault and stores the public half, so the organization\'s applications can sign with a key no platform verifier trusts. It is published only in the organization\'s own key set, under the organization\'s own issuer. Send a lowercase name and, optionally, expireInYears; any key material in the request is refused. Its name may not be one a platform signing cert holds.
          * @summary Adds a signing certificate your applications can verify tokens against — the call you make to stage the next one before a rotation.
          * @param {IamApiPostIamCertsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -10150,6 +10938,16 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
          */
         postIamCerts(requestParameters: IamApiPostIamCertsRequest, options?: RawAxiosRequestConfig): AxiosPromise<IamCert> {
             return localVarFp.postIamCerts(requestParameters.iamCert, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Founds the org of one account that never reached it: it moves the account into the org it owns already, or into one founded for it, and answers which. With dryRun it answers and writes nothing.  The account keeps its identity — the same stored id, username and address — and brings its keys, passkeys, grants and seats in other orgs with it. Only a platform operator may, and the attempt is recorded whether or not it succeeds.
+         * @summary Founds the org of one account that never reached it: it moves the account into the org it owns already, or into one founded for it, and answers which.
+         * @param {IamApiPostIamCharterRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIamCharter(requestParameters: IamApiPostIamCharterRequest, options?: RawAxiosRequestConfig): AxiosPromise<IamAnswer> {
+            return localVarFp.postIamCharter(requestParameters.iamCharterBody, requestParameters.authorization, requestParameters.cFConnectingIP, requestParameters.xForwardedFor, options).then((request) => request(axios, basePath));
         },
         /**
          * Takes away a person\'s or an application\'s right to act in an organization. Their account survives; what ends is their access to that organization. Revoking a membership that is already gone reports that nothing was removed rather than failing, so a retry is safe. It is the mirror of ensure and takes the SAME gate: revoking membership is the org\'s authority to give or take, so a SuperAdmin, an admin of the org itself, or an org-admin-capable confidential client. Idempotent through the store — deleting an absent membership reports removed=false, never an error — so a retried revoke is safe.
@@ -10201,6 +10999,16 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postIamKeys(requestParameters.iamKey, options).then((request) => request(axios, basePath));
         },
         /**
+         * Atomically transitions one API key into the terminal Revoked state without touching any editable policy fields (display name, scope, expiration). If the key is already revoked, it returns the authoritative row untouched so the first revoker and revoke timestamp are always preserved.
+         * @summary Atomically transitions one API key into the terminal Revoked state without touching any editable policy fields (display name, scope, expiration).
+         * @param {IamApiPostIamKeysByOwnerByNameRevocationRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIamKeysByOwnerByNameRevocation(requestParameters: IamApiPostIamKeysByOwnerByNameRevocationRequest, options?: RawAxiosRequestConfig): AxiosPromise<IamKey> {
+            return localVarFp.postIamKeysByOwnerByNameRevocation(requestParameters.owner, requestParameters.name, requestParameters.iamRevokeRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Starts connecting another sign-in identity to the account you are already signed in as. It answers with an address for your browser to open; from there you go to the provider, and when it returns, that identity is attached and you come back to returnUri. Only the browser where you are signed in here can carry a link through.  Your account is fixed here, from the credential you are already holding, and is carried server-side for the rest of the round-trip — so nothing that happens at the provider can point the link at somebody else.
          * @summary Starts connecting another sign-in identity to the account you are already signed in as.
          * @param {*} [options] Override http request option.
@@ -10219,6 +11027,15 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postIamLogin(options).then((request) => request(axios, basePath));
         },
         /**
+         * Sends a one-time code over the factor the person picked. The request names a factor and never a destination: the address is the account\'s own, and only a factor this sign-in was held offering is served. A code asked for again too soon answers with the one already out.
+         * @summary Sends a one-time code over the factor the person picked.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIamLoginFactors(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postIamLoginFactors(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Lets a person or an application act in an organization. It is the grant behind \"add someone to the team\", and it is safe to repeat — granting a membership that already exists changes nothing. Granting membership IS the org\'s authority to give, so it takes the same gate a write to that org\'s own registry row takes: a SuperAdmin, an admin of the org itself, or an org-admin-capable confidential client. One rule, one place (internal/authz).
          * @summary Lets a person or an application act in an organization.
          * @param {*} [options] Override http request option.
@@ -10235,6 +11052,15 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
          */
         postIamMfaPreferred(options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.postIamMfaPreferred(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Sends a one-time code for one of the held sign-in\'s delivered factors (sms or email), to the destination on file and nowhere else. Asked again too soon, it refuses rather than send twice.
+         * @summary Sends a one-time code for one of the held sign-in\'s delivered factors (sms or email), to the destination on file and nowhere else.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIamMfaSend(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postIamMfaSend(options).then((request) => request(axios, basePath));
         },
         /**
          * Finishes the enrolment: from here the account\'s sign-ins ask for this factor. It requires the proof initiate handed out — a passcode from the authenticator, or the code that was sent — and verifies it BEFORE writing anything.  Verifying BEFORE writing is what keeps a client that never completed the proof — a skipped verify step, a QR scanned into the wrong app, a bug — from switching on a factor no code can satisfy. That would lock the account out with no self-service way back: the gate holds the sign-in before minting, so the person could not obtain the bearer that disable requires.  The recovery codes are minted here and returned ONCE, on the first factor the account adds. Answering with them is the way back in when no factor can be produced, so they are the same value the row\'s digests were made from — by construction, not by a client echoing them back.
@@ -10300,7 +11126,7 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postIamOauthDeviceInfo(options).then((request) => request(axios, basePath));
         },
         /**
-         * Completes a sign-in that came in through another identity provider and still owes a second factor. The person supplies the factor here and the login finishes.  The account is fixed when the challenge is issued, not by the request, so no one can redirect a half-finished login onto somebody else\'s account. A wrong factor uses the challenge up: retrying means starting the sign-in again, the same as a mistyped password.
+         * Completes a sign-in that came in through another identity provider and still owes a second factor. The person supplies the factor here and the login finishes.  The account is fixed when the challenge is issued, not by the request, so no one can redirect a half-finished login onto somebody else\'s account. A wrong answer may be tried again a few times; after that the sign-in starts over.
          * @summary Completes a sign-in that came in through another identity provider and still owes a second factor.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -10309,7 +11135,7 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postIamOauthFederationMfa(options).then((request) => request(axios, basePath));
         },
         /**
-         * Answers whether an access token is still good, and what it is good for — the check a resource server of yours makes before honouring a token it did not mint.  A token counts as active only if it verifies AND has not been revoked, so a revoked token reads as dead here immediately rather than until it expires. A token that is unknown, expired or revoked answers simply that it is not active, and nothing more — the endpoint is not a way to learn about tokens you were not given.
+         * Answers whether an access token is still good, and what it is good for — the check a resource server of yours makes before honouring a token it did not mint.  A token counts as active only if it verifies AND has not been revoked, so a revoked token reads as dead here immediately rather than until it expires. A token that is unknown, expired or revoked answers simply that it is not active, and nothing more — the endpoint is not a way to learn about tokens you were not given.  A genuine store/database error answers HTTP 503 Service Unavailable rather than 200 {\"active\": false}, so callers (such as cloud verifying delegated run tokens) distinguish a transient store fault from permanent revocation.
          * @summary Answers whether an access token is still good, and what it is good for — the check a resource server of yours makes before honouring a token it did not mint.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -10448,6 +11274,26 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postIamServiceAccountsByNameKeys(requestParameters.name, options).then((request) => request(axios, basePath));
         },
         /**
+         * 
+         * @summary Mint a runner credential for an organization
+         * @param {IamApiPostIamServiceAccountsRunnerRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIamServiceAccountsRunner(requestParameters: IamApiPostIamServiceAccountsRunnerRequest, options?: RawAxiosRequestConfig): AxiosPromise<IamRunnerCredentialOutput> {
+            return localVarFp.postIamServiceAccountsRunner(requestParameters.iamRunnerCredentialInput, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Bootstrap the initial owner=admin account using the one-time setup token
+         * @param {IamApiPostIamSetupRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIamSetup(requestParameters: IamApiPostIamSetupRequest, options?: RawAxiosRequestConfig): AxiosPromise<IamSetupResponse> {
+            return localVarFp.postIamSetup(requestParameters.iamSetupRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Completes a sign-in: it exchanges the one-time code your application was handed at the end of the login flow for a live session, and returns the signed-in account.  The code works once. This is the call that turns a finished login into something your application can act on.
          * @summary Completes a sign-in: it exchanges the one-time code your application was handed at the end of the login flow for a live session, and returns the signed-in account.
          * @param {*} [options] Override http request option.
@@ -10464,6 +11310,26 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
          */
         postIamSignup(options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.postIamSignup(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Issue a short-lived SSH user certificate (CA alias)
+         * @param {IamApiPostIamSshCaRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIamSshCa(requestParameters: IamApiPostIamSshCaRequest, options?: RawAxiosRequestConfig): AxiosPromise<IamIssueResponse> {
+            return localVarFp.postIamSshCa(requestParameters.iamIssueInput, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Issue a short-lived SSH user certificate
+         * @param {IamApiPostIamSshCertificateRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postIamSshCertificate(requestParameters: IamApiPostIamSshCertificateRequest, options?: RawAxiosRequestConfig): AxiosPromise<IamIssueResponse> {
+            return localVarFp.postIamSshCertificate(requestParameters.iamIssueInput, options).then((request) => request(axios, basePath));
         },
         /**
          * Makes a team — a named set of people that roles and permissions grant to. Granting to a team rather than to each person keeps access correct as people come and go: add someone and they inherit what the team can do. A name already used in your organization is refused.
@@ -10494,7 +11360,7 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postIamUnlink(options).then((request) => request(axios, basePath));
         },
         /**
-         * Adds a person to your organization. Send a password and it becomes the one they sign in with; it is hashed before it is stored and never comes back in any response.  The username is checked against the same rule every account in the Hanzo Cloud is held to, whichever way it was created — this call, password signup, a social sign-in, or SCIM — so a name accepted here works everywhere.  A name already taken in your organization is refused rather than overwritten.
+         * Adds a person to your organization. Send a password and it becomes the one they sign in with; it is hashed before it is stored and never comes back in any response.  The username is checked against the same rule every account in the Hanzo Cloud is held to, whichever way it was created — this call, password signup, a social sign-in, or SCIM — so a name accepted here works everywhere.  A name already taken in your organization is refused rather than overwritten.  Send `isAdmin: true` to create them as an admin of their organization. A SuperAdmin may do that in any organization; an organization\'s admin may in their own, unless the platform runs it (a brand), where only a SuperAdmin may. Anyone else is refused, never ignored. The answer states `isAdmin` as stored.
          * @summary Adds a person to your organization.
          * @param {IamApiPostIamUsersRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -10523,7 +11389,7 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postIamVerificationCodes(options).then((request) => request(axios, basePath));
         },
         /**
-         * Completes a wallet sign-in: it verifies the signed challenge and, if it holds, signs the wallet\'s owner in.  This IS the login — it answers exactly as a password sign-in does, so the rest of your flow does not branch on how somebody arrived.  A wallet no account holds yet creates one, and one address or one network creates only so many in a window, a day by default. Past that the answer is 429 with Retry-After and code wallet_signup_capped; data names the bound (\"ip\" or \"subnet\"), its limit, and its window in seconds. A wallet already on file is never counted.
+         * Completes a wallet sign-in: it verifies the signed challenge and, if it holds, signs the wallet\'s owner in.  This IS the login — it answers exactly as a password sign-in does, so the rest of your flow does not branch on how somebody arrived.  A wallet no account holds yet creates one, and one address or one network creates only so many in a window, a day by default. Past that the answer is 429 with Retry-After and code wallet_signup_capped; data names the bound (\"ip\" or \"subnet\"), its limit, and its window in seconds. A wallet already on file is never counted.  Every account holds an email address a code proved. A first-seen wallet creates one only when the same request carries `email` and the `code` IAM sent to it (POST /v1/iam/verification-codes); an account made by a wallet alone before that was required signs in only once it supplies them, and is the same account after. Without them the answer is 400 code email_required. A throwaway or malformed address is 400 email_invalid, one another account holds is email_taken, and a wrong code is email_code_invalid.
          * @summary Completes a wallet sign-in: it verifies the signed challenge and, if it holds, signs the wallet\'s owner in.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -10655,7 +11521,7 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
          * @throws {RequiredError}
          */
         putIamPassword(requestParameters: IamApiPutIamPasswordRequest, options?: RawAxiosRequestConfig): AxiosPromise<IamAnswer> {
-            return localVarFp.putIamPassword(requestParameters.iamPasswordBody, requestParameters.cookie, requestParameters.authorization, requestParameters.secFetchSite, requestParameters.origin, requestParameters.host, requestParameters.contentType, options).then((request) => request(axios, basePath));
+            return localVarFp.putIamPassword(requestParameters.iamPasswordBody, requestParameters.cookie, requestParameters.authorization, requestParameters.xMFAChallenge, requestParameters.secFetchSite, requestParameters.origin, requestParameters.host, requestParameters.contentType, options).then((request) => request(axios, basePath));
         },
         /**
          * Changes who a permission grants to, what it allows, or the resources it covers. Access changes as soon as the write lands. What the permission is called does not change, and neither does when it was created.
@@ -10715,10 +11581,10 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
          * @throws {RequiredError}
          */
         putIamTerms(requestParameters: IamApiPutIamTermsRequest, options?: RawAxiosRequestConfig): AxiosPromise<IamAnswer> {
-            return localVarFp.putIamTerms(requestParameters.iamTermsBody, requestParameters.cookie, requestParameters.authorization, requestParameters.secFetchSite, requestParameters.origin, requestParameters.host, requestParameters.contentType, requestParameters.xForwardedFor, options).then((request) => request(axios, basePath));
+            return localVarFp.putIamTerms(requestParameters.iamTermsBody, requestParameters.cookie, requestParameters.authorization, requestParameters.secFetchSite, requestParameters.origin, requestParameters.host, requestParameters.contentType, requestParameters.cFConnectingIP, requestParameters.xForwardedFor, options).then((request) => request(axios, basePath));
         },
         /**
-         * Changes a person\'s profile, their roles, or the credentials they sign in with. Send a password to reset it; leave it out and their current one keeps working.  Who they are does not change: their organization, username and the identifier their existing sessions are keyed on all survive the write, so an update never signs anyone out.  A SuperAdmin\'s account is changed only by a SuperAdmin.
+         * Changes a person\'s profile, their roles, or the credentials they sign in with. Send a password to reset it; leave it out and their current one keeps working.  Who they are does not change: their organization, username and the identifier their existing sessions are keyed on all survive the write, so an update never signs anyone out.  A SuperAdmin\'s account is changed only by a SuperAdmin.  Send `isAdmin` to make them an admin of their organization or to stop them being one; leave it out and it stays as it is. A SuperAdmin may change it on anyone. An organization\'s admin may change it on the other people of their own organization, except that only a SuperAdmin makes an admin in an organization the platform runs, nobody makes themselves one, and the last admin is not removed. Anyone else is refused, never ignored. Stopping someone being an admin signs them out everywhere at once: every token they hold stops working. The answer states `isAdmin` as stored.
          * @summary Changes a person\'s profile, their roles, or the credentials they sign in with.
          * @param {IamApiPutIamUsersByOwnerByNameRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -11778,6 +12644,20 @@ export interface IamApiGetIamUsersRequest {
     readonly email?: string
 
     /**
+     * IsAdmin narrows the page to the org\&#39;s admins: the accounts that live in it with the org-admin flag. Admins by membership are on the org\&#39;s roster, GET /v1/iam/memberships?org&#x3D;, with role admin or owner. The SuperAdmins are the people of the admin org, GET /v1/iam/users?owner&#x3D;admin, which only a SuperAdmin reads.
+     * @type {boolean}
+     * @memberof IamApiGetIamUsers
+     */
+    readonly isAdmin?: boolean
+
+    /**
+     * Confirmed narrows the page to the accounts whose address a code proved (User.Confirmed): what a leaderboard filters on to count people.
+     * @type {boolean}
+     * @memberof IamApiGetIamUsers
+     */
+    readonly confirmed?: boolean
+
+    /**
      * 
      * @type {number}
      * @memberof IamApiGetIamUsers
@@ -11999,6 +12879,13 @@ export interface IamApiListOrganizationsRequest {
      * @type {string}
      * @memberof IamApiListOrganizations
      */
+    readonly cFConnectingIP?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof IamApiListOrganizations
+     */
     readonly xForwardedFor?: string
 
     /**
@@ -12192,6 +13079,41 @@ export interface IamApiPostIamCertsRequest {
 }
 
 /**
+ * Request parameters for postIamCharter operation in IamApi.
+ * @export
+ * @interface IamApiPostIamCharterRequest
+ */
+export interface IamApiPostIamCharterRequest {
+    /**
+     * 
+     * @type {IamCharterBody}
+     * @memberof IamApiPostIamCharter
+     */
+    readonly iamCharterBody: IamCharterBody
+
+    /**
+     * 
+     * @type {string}
+     * @memberof IamApiPostIamCharter
+     */
+    readonly authorization?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof IamApiPostIamCharter
+     */
+    readonly cFConnectingIP?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof IamApiPostIamCharter
+     */
+    readonly xForwardedFor?: string
+}
+
+/**
  * Request parameters for postIamInvitations operation in IamApi.
  * @export
  * @interface IamApiPostIamInvitationsRequest
@@ -12304,6 +13226,34 @@ export interface IamApiPostIamKeysRequest {
 }
 
 /**
+ * Request parameters for postIamKeysByOwnerByNameRevocation operation in IamApi.
+ * @export
+ * @interface IamApiPostIamKeysByOwnerByNameRevocationRequest
+ */
+export interface IamApiPostIamKeysByOwnerByNameRevocationRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof IamApiPostIamKeysByOwnerByNameRevocation
+     */
+    readonly owner: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof IamApiPostIamKeysByOwnerByNameRevocation
+     */
+    readonly name: string
+
+    /**
+     * 
+     * @type {IamRevokeRequest}
+     * @memberof IamApiPostIamKeysByOwnerByNameRevocation
+     */
+    readonly iamRevokeRequest: IamRevokeRequest
+}
+
+/**
  * Request parameters for postIamPermissions operation in IamApi.
  * @export
  * @interface IamApiPostIamPermissionsRequest
@@ -12357,6 +13307,62 @@ export interface IamApiPostIamServiceAccountsByNameKeysRequest {
      * @memberof IamApiPostIamServiceAccountsByNameKeys
      */
     readonly name: string
+}
+
+/**
+ * Request parameters for postIamServiceAccountsRunner operation in IamApi.
+ * @export
+ * @interface IamApiPostIamServiceAccountsRunnerRequest
+ */
+export interface IamApiPostIamServiceAccountsRunnerRequest {
+    /**
+     * 
+     * @type {IamRunnerCredentialInput}
+     * @memberof IamApiPostIamServiceAccountsRunner
+     */
+    readonly iamRunnerCredentialInput: IamRunnerCredentialInput
+}
+
+/**
+ * Request parameters for postIamSetup operation in IamApi.
+ * @export
+ * @interface IamApiPostIamSetupRequest
+ */
+export interface IamApiPostIamSetupRequest {
+    /**
+     * 
+     * @type {IamSetupRequest}
+     * @memberof IamApiPostIamSetup
+     */
+    readonly iamSetupRequest: IamSetupRequest
+}
+
+/**
+ * Request parameters for postIamSshCa operation in IamApi.
+ * @export
+ * @interface IamApiPostIamSshCaRequest
+ */
+export interface IamApiPostIamSshCaRequest {
+    /**
+     * 
+     * @type {IamIssueInput}
+     * @memberof IamApiPostIamSshCa
+     */
+    readonly iamIssueInput: IamIssueInput
+}
+
+/**
+ * Request parameters for postIamSshCertificate operation in IamApi.
+ * @export
+ * @interface IamApiPostIamSshCertificateRequest
+ */
+export interface IamApiPostIamSshCertificateRequest {
+    /**
+     * 
+     * @type {IamIssueInput}
+     * @memberof IamApiPostIamSshCertificate
+     */
+    readonly iamIssueInput: IamIssueInput
 }
 
 /**
@@ -12706,6 +13712,13 @@ export interface IamApiPutIamPasswordRequest {
      * @type {string}
      * @memberof IamApiPutIamPassword
      */
+    readonly xMFAChallenge?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof IamApiPutIamPassword
+     */
     readonly secFetchSite?: string
 
     /**
@@ -12910,6 +13923,13 @@ export interface IamApiPutIamTermsRequest {
      * @memberof IamApiPutIamTerms
      */
     readonly contentType?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof IamApiPutIamTerms
+     */
+    readonly cFConnectingIP?: string
 
     /**
      * 
@@ -13424,7 +14444,7 @@ export class IamApi extends BaseAPI {
     }
 
     /**
-     * Removes a person from your organization. Their sessions stop working immediately and the account is gone rather than suspended — to keep the record and only stop sign-in, update the user instead.  A SuperAdmin\'s account is removed only by a SuperAdmin.
+     * Removes a person from your organization. Their sessions stop working immediately and the account is gone rather than suspended — to keep the record and only stop sign-in, update the user instead.  A SuperAdmin\'s account is removed only by a SuperAdmin, and only a SuperAdmin removes the last admin of an organization. Every token the account holds stops working at once.
      * @summary Removes a person from your organization.
      * @param {IamApiDeleteIamUsersByOwnerByNameRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -13649,6 +14669,17 @@ export class IamApi extends BaseAPI {
     }
 
     /**
+     * Reports whether this replica holds a live identity store and can answer IAM requests. Returns 200 when ready and 503 iam_no_store otherwise so probes never route live auth traffic to a storeless replica.
+     * @summary Reports whether this replica holds a live identity store and can answer IAM requests.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IamApi
+     */
+    public getIamHealth(options?: RawAxiosRequestConfig) {
+        return IamApiFp(this.configuration).getIamHealth(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns your organization\'s invitations, newest first — who has been asked to join, on what terms, and how many seats each invitation still has left.  You see the invitations of the organization your credentials run, and no one else\'s: your own, or one you own or administer.
      * @summary Returns your organization\'s invitations, newest first — who has been asked to join, on what terms, and how many seats each invitation still has left.
      * @param {IamApiGetIamInvitationsRequest} requestParameters Request parameters.
@@ -13741,6 +14772,17 @@ export class IamApi extends BaseAPI {
     }
 
     /**
+     * Lists the factors a held sign-in may be answered with, which of them has a code out, and a masked destination for each. A page that did not hold the sign-in itself — the one a browser lands on after signing in with another identity provider — has no other way to learn them.
+     * @summary Lists the factors a held sign-in may be answered with, which of them has a code out, and a masked destination for each.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IamApi
+     */
+    public getIamLoginFactors(options?: RawAxiosRequestConfig) {
+        return IamApiFp(this.configuration).getIamLoginFactors(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Answers either question about who belongs where: which organizations one person can act in, or who can act in one organization.  Both are org-scoped: a non-SuperAdmin may read the roster of an org it belongs to, or the tenancy of a person whose account it administers, and nothing else. The bound comes from the verified credential via principal.ScopeRead, so a request parameter can never widen it — a membership row names who may act and spend in an org, so a roster read by a stranger is a customer roster leak.
      * @summary Answers either question about who belongs where: which organizations one person can act in, or who can act in one organization.
      * @param {IamApiGetIamMembershipsRequest} requestParameters Request parameters.
@@ -13750,6 +14792,17 @@ export class IamApi extends BaseAPI {
      */
     public getIamMemberships(requestParameters: IamApiGetIamMembershipsRequest = {}, options?: RawAxiosRequestConfig) {
         return IamApiFp(this.configuration).getIamMemberships(requestParameters.user, requestParameters.org, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reads the second step a held sign-in is waiting on, from the challenge cookie the sign-in page holds: its kind, and the factors it may be answered with — preferred first, each saying whether a code is already out and showing a masked destination. It changes nothing.
+     * @summary Reads the second step a held sign-in is waiting on, from the challenge cookie the sign-in page holds: its kind, and the factors it may be answered with — preferred first, each saying whether a code is already out and showing a masked destination.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IamApi
+     */
+    public getIamMfaChallenge(options?: RawAxiosRequestConfig) {
+        return IamApiFp(this.configuration).getIamMfaChallenge(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -13994,6 +15047,17 @@ export class IamApi extends BaseAPI {
     }
 
     /**
+     * 
+     * @summary Get the SSH certificate authority public keys
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IamApi
+     */
+    public getIamSshCa(options?: RawAxiosRequestConfig) {
+        return IamApiFp(this.configuration).getIamSshCa(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns your organization\'s teams, newest first — each a named set of people that roles and permissions are granted to.  Name no organization and it is yours, from your credentials. Name one you belong to and you see its teams; any other is refused.
      * @summary Returns your organization\'s teams, newest first — each a named set of people that roles and permissions are granted to.
      * @param {IamApiGetIamTeamsRequest} requestParameters Request parameters.
@@ -14026,7 +15090,7 @@ export class IamApi extends BaseAPI {
      * @memberof IamApi
      */
     public getIamUsers(requestParameters: IamApiGetIamUsersRequest = {}, options?: RawAxiosRequestConfig) {
-        return IamApiFp(this.configuration).getIamUsers(requestParameters.owner, requestParameters.email, requestParameters.limit, requestParameters.offset, options).then((request) => request(this.axios, this.basePath));
+        return IamApiFp(this.configuration).getIamUsers(requestParameters.owner, requestParameters.email, requestParameters.isAdmin, requestParameters.confirmed, requestParameters.limit, requestParameters.offset, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -14083,6 +15147,17 @@ export class IamApi extends BaseAPI {
      */
     public getIamWellKnownJwks(options?: RawAxiosRequestConfig) {
         return IamApiFp(this.configuration).getIamWellKnownJwks(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Publishes the public keys that verify the tokens issued here — the one URL you point a service at so it can check a token itself, offline, without calling back and without holding any secret of ours.  Keys appear here before they start signing and stay after they stop, so a rotation never leaves a live token unverifiable. Nothing private is ever published.
+     * @summary Publishes the public keys that verify the tokens issued here — the one URL you point a service at so it can check a token itself, offline, without calling back and without holding any secret of ours.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IamApi
+     */
+    public getIamWellKnownJwksJson(options?: RawAxiosRequestConfig) {
+        return IamApiFp(this.configuration).getIamWellKnownJwksJson(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -14215,6 +15290,17 @@ export class IamApi extends BaseAPI {
     }
 
     /**
+     * Answers with live aggregate counts of active Hanzo IAM users and organizations. Results are cached in-process for 5 minutes and carry public edge Cache-Control headers. When the identity store is unavailable, it fails closed with HTTP 503 rather than returning zeroes.
+     * @summary Public aggregate counts of Hanzo IAM users and organizations
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IamApi
+     */
+    public iamPublicStats(options?: RawAxiosRequestConfig) {
+        return IamApiFp(this.configuration).iamPublicStats(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns the organizations you can act in, the ones you belong to first and the rest after, newest first, narrowed by an optional query against the name or the display name.  Platform operators see every organization; everyone else sees their own. Pass the cursor from the previous page to continue; an empty cursor in the answer means there is nothing more.  THE SCOPE IS THE HANDLER\'S OWN, so it holds at every endpoint. The Guard refuses a bearerless request before this runs, but the MCP server carries a typed op to its handler with no middleware in front of it — a handler that read no principal would answer such a caller with the whole registry. Reading the principal here is what makes the answer the same one over both.
      * @summary Returns the organizations you can act in, the ones you belong to first and the rest after, newest first, narrowed by an optional query against the name or the display name.
      * @param {IamApiListOrganizationsRequest} requestParameters Request parameters.
@@ -14223,7 +15309,7 @@ export class IamApi extends BaseAPI {
      * @memberof IamApi
      */
     public listOrganizations(requestParameters: IamApiListOrganizationsRequest = {}, options?: RawAxiosRequestConfig) {
-        return IamApiFp(this.configuration).listOrganizations(requestParameters.xForwardedFor, requestParameters.q, requestParameters.limit, requestParameters.cursor, options).then((request) => request(this.axios, this.basePath));
+        return IamApiFp(this.configuration).listOrganizations(requestParameters.cFConnectingIP, requestParameters.xForwardedFor, requestParameters.q, requestParameters.limit, requestParameters.cursor, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -14334,7 +15420,7 @@ export class IamApi extends BaseAPI {
     }
 
     /**
-     * Adds a signing certificate your applications can verify tokens against — the call you make to stage the next one before a rotation. A name already used in your organization is refused.  It registers the certificate\'s IDENTITY: its name (which is the JWKS `kid`), its algorithm, its expiry. Key material does not travel this way and cannot: the private key is not part of the Cert\'s JSON, so it is neither served here nor accepted here. It is supplied to the process by the deployment, under the name registered here (internal/keyring). Staging a rotation is therefore two halves — this call names the key, and the deployment provides it.
+     * Adds a signing certificate your applications can verify tokens against — the call you make to stage the next one before a rotation. A name already used in your organization is refused.  It registers the certificate\'s IDENTITY: its name (which is the JWKS `kid`), its algorithm, its expiry. Key material does not travel this way and cannot: the private key is not part of the Cert\'s JSON, so it is neither served here nor accepted here. It is supplied to the process by the deployment, under the name registered here (internal/keyring). Staging a rotation is therefore two halves — this call names the key, and the deployment provides it.  A cert created with scope \"tenant\" is the one exception, and it is the organization\'s own: IAM generates its key pair, keeps the private half in the deployment\'s tenant key vault and stores the public half, so the organization\'s applications can sign with a key no platform verifier trusts. It is published only in the organization\'s own key set, under the organization\'s own issuer. Send a lowercase name and, optionally, expireInYears; any key material in the request is refused. Its name may not be one a platform signing cert holds.
      * @summary Adds a signing certificate your applications can verify tokens against — the call you make to stage the next one before a rotation.
      * @param {IamApiPostIamCertsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -14343,6 +15429,18 @@ export class IamApi extends BaseAPI {
      */
     public postIamCerts(requestParameters: IamApiPostIamCertsRequest, options?: RawAxiosRequestConfig) {
         return IamApiFp(this.configuration).postIamCerts(requestParameters.iamCert, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Founds the org of one account that never reached it: it moves the account into the org it owns already, or into one founded for it, and answers which. With dryRun it answers and writes nothing.  The account keeps its identity — the same stored id, username and address — and brings its keys, passkeys, grants and seats in other orgs with it. Only a platform operator may, and the attempt is recorded whether or not it succeeds.
+     * @summary Founds the org of one account that never reached it: it moves the account into the org it owns already, or into one founded for it, and answers which.
+     * @param {IamApiPostIamCharterRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IamApi
+     */
+    public postIamCharter(requestParameters: IamApiPostIamCharterRequest, options?: RawAxiosRequestConfig) {
+        return IamApiFp(this.configuration).postIamCharter(requestParameters.iamCharterBody, requestParameters.authorization, requestParameters.cFConnectingIP, requestParameters.xForwardedFor, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -14405,6 +15503,18 @@ export class IamApi extends BaseAPI {
     }
 
     /**
+     * Atomically transitions one API key into the terminal Revoked state without touching any editable policy fields (display name, scope, expiration). If the key is already revoked, it returns the authoritative row untouched so the first revoker and revoke timestamp are always preserved.
+     * @summary Atomically transitions one API key into the terminal Revoked state without touching any editable policy fields (display name, scope, expiration).
+     * @param {IamApiPostIamKeysByOwnerByNameRevocationRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IamApi
+     */
+    public postIamKeysByOwnerByNameRevocation(requestParameters: IamApiPostIamKeysByOwnerByNameRevocationRequest, options?: RawAxiosRequestConfig) {
+        return IamApiFp(this.configuration).postIamKeysByOwnerByNameRevocation(requestParameters.owner, requestParameters.name, requestParameters.iamRevokeRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Starts connecting another sign-in identity to the account you are already signed in as. It answers with an address for your browser to open; from there you go to the provider, and when it returns, that identity is attached and you come back to returnUri. Only the browser where you are signed in here can carry a link through.  Your account is fixed here, from the credential you are already holding, and is carried server-side for the rest of the round-trip — so nothing that happens at the provider can point the link at somebody else.
      * @summary Starts connecting another sign-in identity to the account you are already signed in as.
      * @param {*} [options] Override http request option.
@@ -14427,6 +15537,17 @@ export class IamApi extends BaseAPI {
     }
 
     /**
+     * Sends a one-time code over the factor the person picked. The request names a factor and never a destination: the address is the account\'s own, and only a factor this sign-in was held offering is served. A code asked for again too soon answers with the one already out.
+     * @summary Sends a one-time code over the factor the person picked.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IamApi
+     */
+    public postIamLoginFactors(options?: RawAxiosRequestConfig) {
+        return IamApiFp(this.configuration).postIamLoginFactors(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Lets a person or an application act in an organization. It is the grant behind \"add someone to the team\", and it is safe to repeat — granting a membership that already exists changes nothing. Granting membership IS the org\'s authority to give, so it takes the same gate a write to that org\'s own registry row takes: a SuperAdmin, an admin of the org itself, or an org-admin-capable confidential client. One rule, one place (internal/authz).
      * @summary Lets a person or an application act in an organization.
      * @param {*} [options] Override http request option.
@@ -14446,6 +15567,17 @@ export class IamApi extends BaseAPI {
      */
     public postIamMfaPreferred(options?: RawAxiosRequestConfig) {
         return IamApiFp(this.configuration).postIamMfaPreferred(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Sends a one-time code for one of the held sign-in\'s delivered factors (sms or email), to the destination on file and nowhere else. Asked again too soon, it refuses rather than send twice.
+     * @summary Sends a one-time code for one of the held sign-in\'s delivered factors (sms or email), to the destination on file and nowhere else.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IamApi
+     */
+    public postIamMfaSend(options?: RawAxiosRequestConfig) {
+        return IamApiFp(this.configuration).postIamMfaSend(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -14526,7 +15658,7 @@ export class IamApi extends BaseAPI {
     }
 
     /**
-     * Completes a sign-in that came in through another identity provider and still owes a second factor. The person supplies the factor here and the login finishes.  The account is fixed when the challenge is issued, not by the request, so no one can redirect a half-finished login onto somebody else\'s account. A wrong factor uses the challenge up: retrying means starting the sign-in again, the same as a mistyped password.
+     * Completes a sign-in that came in through another identity provider and still owes a second factor. The person supplies the factor here and the login finishes.  The account is fixed when the challenge is issued, not by the request, so no one can redirect a half-finished login onto somebody else\'s account. A wrong answer may be tried again a few times; after that the sign-in starts over.
      * @summary Completes a sign-in that came in through another identity provider and still owes a second factor.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -14537,7 +15669,7 @@ export class IamApi extends BaseAPI {
     }
 
     /**
-     * Answers whether an access token is still good, and what it is good for — the check a resource server of yours makes before honouring a token it did not mint.  A token counts as active only if it verifies AND has not been revoked, so a revoked token reads as dead here immediately rather than until it expires. A token that is unknown, expired or revoked answers simply that it is not active, and nothing more — the endpoint is not a way to learn about tokens you were not given.
+     * Answers whether an access token is still good, and what it is good for — the check a resource server of yours makes before honouring a token it did not mint.  A token counts as active only if it verifies AND has not been revoked, so a revoked token reads as dead here immediately rather than until it expires. A token that is unknown, expired or revoked answers simply that it is not active, and nothing more — the endpoint is not a way to learn about tokens you were not given.  A genuine store/database error answers HTTP 503 Service Unavailable rather than 200 {\"active\": false}, so callers (such as cloud verifying delegated run tokens) distinguish a transient store fault from permanent revocation.
      * @summary Answers whether an access token is still good, and what it is good for — the check a resource server of yours makes before honouring a token it did not mint.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -14706,6 +15838,30 @@ export class IamApi extends BaseAPI {
     }
 
     /**
+     * 
+     * @summary Mint a runner credential for an organization
+     * @param {IamApiPostIamServiceAccountsRunnerRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IamApi
+     */
+    public postIamServiceAccountsRunner(requestParameters: IamApiPostIamServiceAccountsRunnerRequest, options?: RawAxiosRequestConfig) {
+        return IamApiFp(this.configuration).postIamServiceAccountsRunner(requestParameters.iamRunnerCredentialInput, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Bootstrap the initial owner=admin account using the one-time setup token
+     * @param {IamApiPostIamSetupRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IamApi
+     */
+    public postIamSetup(requestParameters: IamApiPostIamSetupRequest, options?: RawAxiosRequestConfig) {
+        return IamApiFp(this.configuration).postIamSetup(requestParameters.iamSetupRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Completes a sign-in: it exchanges the one-time code your application was handed at the end of the login flow for a live session, and returns the signed-in account.  The code works once. This is the call that turns a finished login into something your application can act on.
      * @summary Completes a sign-in: it exchanges the one-time code your application was handed at the end of the login flow for a live session, and returns the signed-in account.
      * @param {*} [options] Override http request option.
@@ -14725,6 +15881,30 @@ export class IamApi extends BaseAPI {
      */
     public postIamSignup(options?: RawAxiosRequestConfig) {
         return IamApiFp(this.configuration).postIamSignup(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Issue a short-lived SSH user certificate (CA alias)
+     * @param {IamApiPostIamSshCaRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IamApi
+     */
+    public postIamSshCa(requestParameters: IamApiPostIamSshCaRequest, options?: RawAxiosRequestConfig) {
+        return IamApiFp(this.configuration).postIamSshCa(requestParameters.iamIssueInput, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Issue a short-lived SSH user certificate
+     * @param {IamApiPostIamSshCertificateRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof IamApi
+     */
+    public postIamSshCertificate(requestParameters: IamApiPostIamSshCertificateRequest, options?: RawAxiosRequestConfig) {
+        return IamApiFp(this.configuration).postIamSshCertificate(requestParameters.iamIssueInput, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -14762,7 +15942,7 @@ export class IamApi extends BaseAPI {
     }
 
     /**
-     * Adds a person to your organization. Send a password and it becomes the one they sign in with; it is hashed before it is stored and never comes back in any response.  The username is checked against the same rule every account in the Hanzo Cloud is held to, whichever way it was created — this call, password signup, a social sign-in, or SCIM — so a name accepted here works everywhere.  A name already taken in your organization is refused rather than overwritten.
+     * Adds a person to your organization. Send a password and it becomes the one they sign in with; it is hashed before it is stored and never comes back in any response.  The username is checked against the same rule every account in the Hanzo Cloud is held to, whichever way it was created — this call, password signup, a social sign-in, or SCIM — so a name accepted here works everywhere.  A name already taken in your organization is refused rather than overwritten.  Send `isAdmin: true` to create them as an admin of their organization. A SuperAdmin may do that in any organization; an organization\'s admin may in their own, unless the platform runs it (a brand), where only a SuperAdmin may. Anyone else is refused, never ignored. The answer states `isAdmin` as stored.
      * @summary Adds a person to your organization.
      * @param {IamApiPostIamUsersRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -14797,7 +15977,7 @@ export class IamApi extends BaseAPI {
     }
 
     /**
-     * Completes a wallet sign-in: it verifies the signed challenge and, if it holds, signs the wallet\'s owner in.  This IS the login — it answers exactly as a password sign-in does, so the rest of your flow does not branch on how somebody arrived.  A wallet no account holds yet creates one, and one address or one network creates only so many in a window, a day by default. Past that the answer is 429 with Retry-After and code wallet_signup_capped; data names the bound (\"ip\" or \"subnet\"), its limit, and its window in seconds. A wallet already on file is never counted.
+     * Completes a wallet sign-in: it verifies the signed challenge and, if it holds, signs the wallet\'s owner in.  This IS the login — it answers exactly as a password sign-in does, so the rest of your flow does not branch on how somebody arrived.  A wallet no account holds yet creates one, and one address or one network creates only so many in a window, a day by default. Past that the answer is 429 with Retry-After and code wallet_signup_capped; data names the bound (\"ip\" or \"subnet\"), its limit, and its window in seconds. A wallet already on file is never counted.  Every account holds an email address a code proved. A first-seen wallet creates one only when the same request carries `email` and the `code` IAM sent to it (POST /v1/iam/verification-codes); an account made by a wallet alone before that was required signs in only once it supplies them, and is the same account after. Without them the answer is 400 code email_required. A throwaway or malformed address is 400 email_invalid, one another account holds is email_taken, and a wrong code is email_code_invalid.
      * @summary Completes a wallet sign-in: it verifies the signed challenge and, if it holds, signs the wallet\'s owner in.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -14956,7 +16136,7 @@ export class IamApi extends BaseAPI {
      * @memberof IamApi
      */
     public putIamPassword(requestParameters: IamApiPutIamPasswordRequest, options?: RawAxiosRequestConfig) {
-        return IamApiFp(this.configuration).putIamPassword(requestParameters.iamPasswordBody, requestParameters.cookie, requestParameters.authorization, requestParameters.secFetchSite, requestParameters.origin, requestParameters.host, requestParameters.contentType, options).then((request) => request(this.axios, this.basePath));
+        return IamApiFp(this.configuration).putIamPassword(requestParameters.iamPasswordBody, requestParameters.cookie, requestParameters.authorization, requestParameters.xMFAChallenge, requestParameters.secFetchSite, requestParameters.origin, requestParameters.host, requestParameters.contentType, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -15028,11 +16208,11 @@ export class IamApi extends BaseAPI {
      * @memberof IamApi
      */
     public putIamTerms(requestParameters: IamApiPutIamTermsRequest, options?: RawAxiosRequestConfig) {
-        return IamApiFp(this.configuration).putIamTerms(requestParameters.iamTermsBody, requestParameters.cookie, requestParameters.authorization, requestParameters.secFetchSite, requestParameters.origin, requestParameters.host, requestParameters.contentType, requestParameters.xForwardedFor, options).then((request) => request(this.axios, this.basePath));
+        return IamApiFp(this.configuration).putIamTerms(requestParameters.iamTermsBody, requestParameters.cookie, requestParameters.authorization, requestParameters.secFetchSite, requestParameters.origin, requestParameters.host, requestParameters.contentType, requestParameters.cFConnectingIP, requestParameters.xForwardedFor, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * Changes a person\'s profile, their roles, or the credentials they sign in with. Send a password to reset it; leave it out and their current one keeps working.  Who they are does not change: their organization, username and the identifier their existing sessions are keyed on all survive the write, so an update never signs anyone out.  A SuperAdmin\'s account is changed only by a SuperAdmin.
+     * Changes a person\'s profile, their roles, or the credentials they sign in with. Send a password to reset it; leave it out and their current one keeps working.  Who they are does not change: their organization, username and the identifier their existing sessions are keyed on all survive the write, so an update never signs anyone out.  A SuperAdmin\'s account is changed only by a SuperAdmin.  Send `isAdmin` to make them an admin of their organization or to stop them being one; leave it out and it stays as it is. A SuperAdmin may change it on anyone. An organization\'s admin may change it on the other people of their own organization, except that only a SuperAdmin makes an admin in an organization the platform runs, nobody makes themselves one, and the last admin is not removed. Anyone else is refused, never ignored. Stopping someone being an admin signs them out everywhere at once: every token they hold stops working. The answer states `isAdmin` as stored.
      * @summary Changes a person\'s profile, their roles, or the credentials they sign in with.
      * @param {IamApiPutIamUsersByOwnerByNameRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.

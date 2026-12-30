@@ -27,7 +27,7 @@ export interface AgentAgentRunView {
      */
     'actor'?: string;
     /**
-     * What an operator needs to answer \"what ran, for whom, and what did it do\" — and, through traceId, to leave this record for the waterfall of the very same run rather than a search that hopefully lands near it.  Agent is on the row because the org-wide feed lists runs across agents, and a run that cannot name its agent is an orphan in exactly the view built to make sense of many of them. Every field is omitempty: a run recorded before these columns existed reports absence rather than a zero it never measured.
+     * What an operator needs to answer \"what ran, for whom, and what did it do\" — and, through traceId, to leave this record for the waterfall of the very same run rather than a search that hopefully lands near it.  Agent is on the row because the org-wide feed lists runs across agents, and a run that cannot name its agent is an orphan in exactly the view built to make sense of many of them. Every field but MicroUSD is omitempty: a run recorded before these columns existed reports absence rather than a zero it never measured.
      * @type {string}
      * @memberof AgentAgentRunView
      */
@@ -69,7 +69,7 @@ export interface AgentAgentRunView {
      */
     'input'?: string;
     /**
-     * MicroUSD is what the run spent, integer micro-USD. Absent when nothing was metered.
+     * MicroUSD is what the run spent, integer micro-USD: 0 for a run that cost nothing.
      * @type {number}
      * @memberof AgentAgentRunView
      */
@@ -93,7 +93,7 @@ export interface AgentAgentRunView {
      */
     'promptTokens'?: number;
     /**
-     * Status is the run\'s outcome, and there are exactly two: \"ok\" when the model answered, \"error\" when it did not. It is written when the run ends, so no row here is in flight.
+     * Status is the run\'s state: \"running\" while an async run is still executing, \"ok\" when the model answered, or \"error\" when it failed.
      * @type {string}
      * @memberof AgentAgentRunView
      */

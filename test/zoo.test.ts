@@ -547,6 +547,91 @@ function startMockServer() {
   return new Promise((resolve) => {
     server.listen(0, '127.0.0.1', () => {
       const { port } = server.address();
+      if (typeof (globalThis as any).Bun !== 'undefined') {
+        const bunSrv = (globalThis as any).Bun.serve({
+          port: 0,
+          hostname: '127.0.0.1',
+          fetch(req: Request, srv: any) {
+            const u = new URL(req.url);
+            if (u.pathname === '/v1/ws') {
+              if (srv.upgrade(req, { data: { expectedAcks: 0, receivedAcks: 0 } })) return undefined;
+              return new Response('upgrade failed', { status: 400 });
+            }
+            return (async () => {
+              const headers = new Headers(req.headers);
+              const init: RequestInit = { method: req.method, headers };
+              if (req.method !== 'GET' && req.method !== 'HEAD') {
+                init.body = await req.arrayBuffer();
+              }
+              return fetch(`http://127.0.0.1:${port}${u.pathname}${u.search}`, init);
+            })();
+          },
+          websocket: {
+            message(ws: any, message: any) {
+              const payload = Buffer.isBuffer(message) ? message : Buffer.from(message);
+              const call = parseZapRequest(payload);
+              if (call.method === 0x0010) {
+                const subId = call.payload.readUInt32LE(1);
+                const cursor = Number(call.payload.readBigUInt64LE(5));
+                const topicLen = call.payload.readUInt16LE(13);
+                const topic = call.payload.subarray(15, 15 + topicLen).toString('utf8');
+                const cap = call.cap.toString('utf8');
+                zapSubscribes.push({ transport: 'ws', subId, cursor, topic, cap });
+
+                if (topic.includes('t-forbidden-')) {
+                  ws.sendBinary(buildZapResponse(403, call.promiseId, Buffer.from(JSON.stringify({ code: 'forbidden', detail: 'private scope refused' }))));
+                  setTimeout(() => ws.close(), 10);
+                  return;
+                }
+                if (topic.endsWith('-zoo.private') && cap !== 'tok-initial' && cap !== 'tok-fresh') {
+                  ws.sendBinary(buildZapResponse(401, call.promiseId, Buffer.from('IAM bearer required for private topic')));
+                  setTimeout(() => ws.close(), 10);
+                  return;
+                }
+                if (failAuthOnce && cap === 'tok-initial') {
+                  ws.sendBinary(buildZapResponse(401, call.promiseId, Buffer.from('token expired')));
+                  setTimeout(() => ws.close(), 10);
+                  return;
+                }
+
+                const visibility = topic.endsWith('-zoo.private') ? 'private' : 'public';
+                const events = sampleZooEvents('hanzo', topic, visibility).filter((e) => e.seq > cursor);
+                const latestSeq = events.length > 0 ? events.at(-1).seq : cursor;
+                ws.data.expectedAcks = events.length;
+                ws.sendBinary(buildZapResponse(200, call.promiseId, encodeSubscribeAckBody(subId, latestSeq)));
+                for (const e of events) {
+                  ws.sendBinary(buildZapResponse(200, call.promiseId, encodeEventPushBody(e.seq, subId, e.topic, e.body)));
+                }
+                if (!wsHold && ws.data.expectedAcks === 0) {
+                  setTimeout(() => ws.close(), 10);
+                }
+              } else if (call.method === 0x0012) {
+                assert.equal(call.payload.readUInt8(0), 1);
+                const seq = Number(call.payload.readBigUInt64LE(1));
+                wsAcks.push(seq);
+                ws.data.receivedAcks += 1;
+                ws.sendBinary(buildZapResponse(200, call.promiseId, Buffer.from([1, 1])));
+                if (!wsHold && ws.data.receivedAcks >= ws.data.expectedAcks) {
+                  setTimeout(() => ws.close(), 10);
+                }
+              }
+            },
+          },
+        });
+        resolve({
+          base: `http://127.0.0.1:${bunSrv.port}`,
+          calls,
+          zapSubscribes,
+          wsAcks,
+          setFailAuthOnce: (v) => { failAuthOnce = v; },
+          setWsHold: (v) => { wsHold = v; },
+          close: () => {
+            bunSrv.stop(true);
+            return new Promise((r) => server.close(r));
+          },
+        });
+        return;
+      }
       resolve({
         base: `http://127.0.0.1:${port}`,
         calls,

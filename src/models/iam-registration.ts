@@ -57,7 +57,13 @@ export interface IamRegistration {
      */
     'enableSignUp'?: boolean;
     /**
-     * ExpireInHours and RefreshExpireInHours are the application\'s token lifetimes. They are the ONLY declarative way to say that a refresh token must OUTLIVE its access token: with neither stated, oidc.refreshTTL clamps the refresh lifetime to the access lifetime, so the refresh_token grant the registration advertises expires at the same instant as the token it was meant to renew and can never be exercised. `hanzo-cli` sat in exactly that state — a browser re-login every hour, and a live refresh returning 401.  POINTERS, for the same reason as IsShared: a plain float would read as 0 on every reconcile that says nothing and reset a deliberate lifetime back to the default. Nil means \"not stated, leave it\".
+     * EnableSigninSession permits silent single sign-on from an existing IdP session for ordinary applications (never reserved-org applications). A POINTER so a reconcile that omits it preserves the stored setting.
+     * @type {boolean}
+     * @memberof IamRegistration
+     */
+    'enableSigninSession'?: boolean;
+    /**
+     * ExpireInHours and RefreshExpireInHours are the application\'s token lifetimes in hours. When omitted on creation, a new registration is seeded with schema.DefaultExpireInHours (168h / 7 days) and schema.DefaultRefreshExpireInHours (720h / 30 days) — and oidc.refreshTTL falls back to max(appTTL(app), 720h) when RefreshExpireInHours is unset, so interactive clients never inherit a dead-on-arrival refresh token.  POINTERS, for the same reason as IsShared: a plain float would read as 0 on every reconcile that says nothing and reset a deliberate lifetime back to the default. Nil means \"not stated, leave it\".
      * @type {number}
      * @memberof IamRegistration
      */
@@ -104,6 +110,12 @@ export interface IamRegistration {
      * @memberof IamRegistration
      */
     'refreshExpireInHours'?: number;
+    /**
+     * Scopes declares the application\'s OAuth scope ceiling (e.g. [\"read:repository\", \"read:package\"]). A POINTER so omitting it preserves what the application already holds rather than clearing it on reconcile.
+     * @type {Array<string>}
+     * @memberof IamRegistration
+     */
+    'scopes'?: Array<string>;
     /**
      * SigninUrl is where this application\'s people sign in, when that is not the issuer: the origin of the page IAM sends them to for the approval of a device sign-in, and the hosted login of an authorize request. An absolute https URL, or \"\" to say the issuer. A POINTER so a reconcile that omits it preserves what the application has. IAM prints it only for an origin the operator configured as a sign-in origin of the issuer (oidc verificationOrigin).
      * @type {string}

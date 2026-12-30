@@ -54,11 +54,23 @@ export interface PlatformRunnerBuildReq {
      */
     'bucket'?: string;
     /**
+     * Command overrides the default language build command on the native sandbox lane (for example \"bun run build:docs\").
+     * @type {string}
+     * @memberof PlatformRunnerBuildReq
+     */
+    'command'?: string;
+    /**
      * Context is the build context path within the repo.
      * @type {string}
      * @memberof PlatformRunnerBuildReq
      */
     'context'?: string;
+    /**
+     * Dir is an optional relative subdirectory within the repository or sandbox workspace to build on the native sandbox lane.
+     * @type {string}
+     * @memberof PlatformRunnerBuildReq
+     */
+    'dir'?: string;
     /**
      * DockerTarget is the multi-stage build target to stop at.
      * @type {string}
@@ -72,11 +84,29 @@ export interface PlatformRunnerBuildReq {
      */
     'dockerfile'?: string;
     /**
+     * Env supplies additional environment variables for a native sandbox build. Keys must match ^[A-Za-z_][A-Za-z0-9_]*$.
+     * @type {{ [key: string]: string; }}
+     * @memberof PlatformRunnerBuildReq
+     */
+    'env'?: { [key: string]: string; };
+    /**
      * Image is the output image ref to push. Required on the image lane, and it must target a registry namespace the caller\'s org owns.
      * @type {string}
      * @memberof PlatformRunnerBuildReq
      */
     'image'?: string;
+    /**
+     * Kind selects the build mode: bun, site, static, or native run directly in a warm tenant sandbox (bypassing BuildKit); container, image, or buildkit route to the cluster BuildKit launcher.
+     * @type {string}
+     * @memberof PlatformRunnerBuildReq
+     */
+    'kind'?: string;
+    /**
+     * Lang selects the toolchain on the native sandbox lane: bun (or ts, js, tsx, jsx), go, rust (or rs), or python (or py). Empty auto-detects from lockfile or project manifest.
+     * @type {string}
+     * @memberof PlatformRunnerBuildReq
+     */
+    'lang'?: string;
     /**
      * OS is the target operating system for the artifact lane.
      * @type {string}
@@ -101,6 +131,12 @@ export interface PlatformRunnerBuildReq {
      * @memberof PlatformRunnerBuildReq
      */
     'repo'?: string;
+    /**
+     * SessionID resumes an existing warm tenant sandbox for the native build lane instead of leasing a fresh one.
+     * @type {string}
+     * @memberof PlatformRunnerBuildReq
+     */
+    'session_id'?: string;
     /**
      * SHA is the commit to pin; it wins over Ref and Branch.
      * @type {string}

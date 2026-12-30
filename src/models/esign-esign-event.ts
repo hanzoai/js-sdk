@@ -33,7 +33,7 @@ export interface EsignEsignEvent {
      */
     'data'?: any;
     /**
-     * Email is the email of whoever caused it, null for an event with no actor — the sender\'s own calls are recorded without one.
+     * Email is the email of whoever caused it, null for an event with no actor — the platform\'s own completion of a document, for one. A sender\'s call carries the email of the principal that made it when its token states one.
      * @type {string}
      * @memberof EsignEsignEvent
      */
@@ -45,16 +45,28 @@ export interface EsignEsignEvent {
      */
     'id'?: string;
     /**
+     * IPAddress is the address the request came from, as the platform\'s proxy-trust rules resolve it — never a header the caller wrote. Null for an event with no request behind it.
+     * @type {string}
+     * @memberof EsignEsignEvent
+     */
+    'ipAddress'?: string;
+    /**
      * Name is the name of whoever caused it, null when it was not recorded.
      * @type {string}
      * @memberof EsignEsignEvent
      */
     'name'?: string;
     /**
-     * Type is what happened: DOCUMENT_CREATED, RECIPIENT_CREATED, FIELD_CREATED, DOCUMENT_SENT, DOCUMENT_OPENED, DOCUMENT_FIELD_INSERTED, DOCUMENT_RECIPIENT_COMPLETED, DOCUMENT_RECIPIENT_REJECTED or DOCUMENT_COMPLETED.
+     * Type is what happened: DOCUMENT_CREATED, RECIPIENT_CREATED, FIELD_CREATED, DOCUMENT_SENT, DOCUMENT_VOIDED, DOCUMENT_OPENED, DOCUMENT_FIELD_INSERTED, DOCUMENT_RECIPIENT_COMPLETED, DOCUMENT_RECIPIENT_REJECTED, DOCUMENT_COMPLETED or DOCUMENT_SEALED. A draft\'s layout also records FIELD_DELETED.
      * @type {string}
      * @memberof EsignEsignEvent
      */
     'type'?: string;
+    /**
+     * UserAgent is the browser or client the request came from, as it said, cut to 512 bytes. Null for an event with no request behind it.
+     * @type {string}
+     * @memberof EsignEsignEvent
+     */
+    'userAgent'?: string;
 }
 

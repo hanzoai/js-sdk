@@ -33,13 +33,13 @@ export interface GitPoolHealth {
      */
     'labels'?: Array<string>;
     /**
-     * LastOnline is when any of them was last heard from, in unix seconds; 0 when none ever was, or the forge does not say.
+     * LastOnline is when any of them was last heard from, in unix seconds; 0 when none ever was, or Hanzo Factory does not say.
      * @type {number}
      * @memberof GitPoolHealth
      */
     'lastOnline'?: number;
     /**
-     * Online is how many of those the forge heard from lately.
+     * Online is how many of those Hanzo Factory heard from lately.
      * @type {number}
      * @memberof GitPoolHealth
      */
@@ -57,7 +57,7 @@ export interface GitPoolHealth {
      */
     'queued'?: number;
     /**
-     * Runners is how many registered forge runners carry every one of them.
+     * Runners is how many registered Factory runners carry every one of them.
      * @type {number}
      * @memberof GitPoolHealth
      */

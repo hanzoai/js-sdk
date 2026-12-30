@@ -578,12 +578,12 @@ export class Zoo {
       };
 
       const onAbort = (): void => {
+        finish(makeAbortError());
         try {
           ws.close(1000, 'aborted');
         } catch {
           // Ignore close races on abort.
         }
-        finish(makeAbortError());
       };
       if (signal) {
         signal.addEventListener('abort', onAbort, { once: true });
@@ -650,12 +650,12 @@ export class Zoo {
               resolveAck();
             } else {
               const fault = faultFromZapError(resp.status, resp.body);
+              finish(fault);
               try {
                 ws.close(1000, 'subscribe_rejected');
               } catch {
                 // Ignore close error.
               }
-              finish(fault);
             }
           }
         })();

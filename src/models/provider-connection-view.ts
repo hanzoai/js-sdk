@@ -63,6 +63,12 @@ export interface ProviderConnectionView {
      */
     'label'?: string;
     /**
+     * Personal is true when this connection belongs exclusively to the calling user rather than the shared organization slot.
+     * @type {boolean}
+     * @memberof ProviderConnectionView
+     */
+    'personal'?: boolean;
+    /**
      * Provider is the connected provider\'s registry id. Empty where the reader already knows it, which is every org-plane card.
      * @type {string}
      * @memberof ProviderConnectionView

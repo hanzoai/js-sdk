@@ -24,11 +24,15 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { AdAdCampaign } from '../models';
 // @ts-ignore
+import type { AdAdScaleOut } from '../models';
+// @ts-ignore
 import type { AdAdSummary } from '../models';
 // @ts-ignore
 import type { AdCampaignInput } from '../models';
 // @ts-ignore
 import type { AdCampaignList } from '../models';
+// @ts-ignore
+import type { AdScaleCampaignIn } from '../models';
 // @ts-ignore
 import type { AdUpdateCampaignIn } from '../models';
 // @ts-ignore
@@ -234,7 +238,7 @@ export const AdApiAxiosParamCreator = function (configuration?: Configuration) {
             };
         },
         /**
-         * Creates the campaign on its platform under the CALLER ORG\'S own connected ad account, records the provider campaign id, flips the stored campaign to active and answers the updated record. No ad-network token is held here: it is resolved from KMS through the org\'s connector at launch time, BEFORE any provider call, so an org that has not connected that platform gets 424 and no spend can ever start on a connection the org did not make. Meta is executed for real; a campaign on a platform whose provider is not wired yet answers 501 even when the connector is connected, and an edge failure at the platform is 502. The optional {account} body overrides the target ad account for this launch and is TOLERANT — a malformed or non-JSON body is ignored and the campaign launches on its stored account rather than being refused. A campaign id another org owns reads as not found.
+         * Creates the campaign on its platform under the CALLER ORG\'S own connected ad account, records the provider campaign id, flips the stored campaign to active and answers the updated record. No ad-network token is held here: it is resolved from KMS through the org\'s connector at launch time, BEFORE any provider call, so an org that has not connected that platform gets 424 and no spend can ever start on a connection the org did not make. Meta, Reddit, and LinkedIn are executed for real; a campaign on a platform whose provider is not wired yet answers 501 even when the connector is connected, and an edge failure at the platform is 502. The optional body overrides target account, placements, creative, landing URL, page ID, or targeting for this launch and is TOLERANT — a malformed or non-JSON body is ignored and the campaign launches on its stored settings rather than being refused. A campaign id another org owns reads as not found.
          * @summary Run one of your stored campaigns on its ad network
          * @param {string} id 
          * @param {*} [options] Override http request option.
@@ -265,6 +269,50 @@ export const AdApiAxiosParamCreator = function (configuration?: Configuration) {
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Evaluates live provider insights (CPA/ROAS/spend) and applies a bounded daily budget adjustment or safety pause on overspend/underperformance for one launched campaign belonging to the caller\'s org.
+         * @summary Evaluates live provider insights (CPA/ROAS/spend) and applies a bounded daily budget adjustment or safety pause on overspend/underperformance for one launched campaign belonging to the caller\'s org.
+         * @param {string} id 
+         * @param {AdScaleCampaignIn} adScaleCampaignIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAdCampaignsByIdScale: async (id: string, adScaleCampaignIn: AdScaleCampaignIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postAdCampaignsByIdScale', 'id', id)
+            // verify required parameter 'adScaleCampaignIn' is not null or undefined
+            assertParamExists('postAdCampaignsByIdScale', 'adScaleCampaignIn', adScaleCampaignIn)
+            const localVarPath = `/v1/ad/campaigns/{id}/scale`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(adScaleCampaignIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -391,7 +439,7 @@ export const AdApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Creates the campaign on its platform under the CALLER ORG\'S own connected ad account, records the provider campaign id, flips the stored campaign to active and answers the updated record. No ad-network token is held here: it is resolved from KMS through the org\'s connector at launch time, BEFORE any provider call, so an org that has not connected that platform gets 424 and no spend can ever start on a connection the org did not make. Meta is executed for real; a campaign on a platform whose provider is not wired yet answers 501 even when the connector is connected, and an edge failure at the platform is 502. The optional {account} body overrides the target ad account for this launch and is TOLERANT — a malformed or non-JSON body is ignored and the campaign launches on its stored account rather than being refused. A campaign id another org owns reads as not found.
+         * Creates the campaign on its platform under the CALLER ORG\'S own connected ad account, records the provider campaign id, flips the stored campaign to active and answers the updated record. No ad-network token is held here: it is resolved from KMS through the org\'s connector at launch time, BEFORE any provider call, so an org that has not connected that platform gets 424 and no spend can ever start on a connection the org did not make. Meta, Reddit, and LinkedIn are executed for real; a campaign on a platform whose provider is not wired yet answers 501 even when the connector is connected, and an edge failure at the platform is 502. The optional body overrides target account, placements, creative, landing URL, page ID, or targeting for this launch and is TOLERANT — a malformed or non-JSON body is ignored and the campaign launches on its stored settings rather than being refused. A campaign id another org owns reads as not found.
          * @summary Run one of your stored campaigns on its ad network
          * @param {string} id 
          * @param {*} [options] Override http request option.
@@ -401,6 +449,20 @@ export const AdApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postAdCampaignsByIdLaunch(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdApi.postAdCampaignsByIdLaunch']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Evaluates live provider insights (CPA/ROAS/spend) and applies a bounded daily budget adjustment or safety pause on overspend/underperformance for one launched campaign belonging to the caller\'s org.
+         * @summary Evaluates live provider insights (CPA/ROAS/spend) and applies a bounded daily budget adjustment or safety pause on overspend/underperformance for one launched campaign belonging to the caller\'s org.
+         * @param {string} id 
+         * @param {AdScaleCampaignIn} adScaleCampaignIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postAdCampaignsByIdScale(id: string, adScaleCampaignIn: AdScaleCampaignIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdAdScaleOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postAdCampaignsByIdScale(id, adScaleCampaignIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdApi.postAdCampaignsByIdScale']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -477,7 +539,7 @@ export const AdApiFactory = function (configuration?: Configuration, basePath?: 
             return localVarFp.postAdCampaigns(requestParameters.adCampaignInput, options).then((request) => request(axios, basePath));
         },
         /**
-         * Creates the campaign on its platform under the CALLER ORG\'S own connected ad account, records the provider campaign id, flips the stored campaign to active and answers the updated record. No ad-network token is held here: it is resolved from KMS through the org\'s connector at launch time, BEFORE any provider call, so an org that has not connected that platform gets 424 and no spend can ever start on a connection the org did not make. Meta is executed for real; a campaign on a platform whose provider is not wired yet answers 501 even when the connector is connected, and an edge failure at the platform is 502. The optional {account} body overrides the target ad account for this launch and is TOLERANT — a malformed or non-JSON body is ignored and the campaign launches on its stored account rather than being refused. A campaign id another org owns reads as not found.
+         * Creates the campaign on its platform under the CALLER ORG\'S own connected ad account, records the provider campaign id, flips the stored campaign to active and answers the updated record. No ad-network token is held here: it is resolved from KMS through the org\'s connector at launch time, BEFORE any provider call, so an org that has not connected that platform gets 424 and no spend can ever start on a connection the org did not make. Meta, Reddit, and LinkedIn are executed for real; a campaign on a platform whose provider is not wired yet answers 501 even when the connector is connected, and an edge failure at the platform is 502. The optional body overrides target account, placements, creative, landing URL, page ID, or targeting for this launch and is TOLERANT — a malformed or non-JSON body is ignored and the campaign launches on its stored settings rather than being refused. A campaign id another org owns reads as not found.
          * @summary Run one of your stored campaigns on its ad network
          * @param {AdApiPostAdCampaignsByIdLaunchRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -485,6 +547,16 @@ export const AdApiFactory = function (configuration?: Configuration, basePath?: 
          */
         postAdCampaignsByIdLaunch(requestParameters: AdApiPostAdCampaignsByIdLaunchRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.postAdCampaignsByIdLaunch(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Evaluates live provider insights (CPA/ROAS/spend) and applies a bounded daily budget adjustment or safety pause on overspend/underperformance for one launched campaign belonging to the caller\'s org.
+         * @summary Evaluates live provider insights (CPA/ROAS/spend) and applies a bounded daily budget adjustment or safety pause on overspend/underperformance for one launched campaign belonging to the caller\'s org.
+         * @param {AdApiPostAdCampaignsByIdScaleRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postAdCampaignsByIdScale(requestParameters: AdApiPostAdCampaignsByIdScaleRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdAdScaleOut> {
+            return localVarFp.postAdCampaignsByIdScale(requestParameters.id, requestParameters.adScaleCampaignIn, options).then((request) => request(axios, basePath));
         },
         /**
          * Replaces the user-owned fields of one of the caller org\'s campaigns and answers the stored row. It is a full replace, not a patch: every field is written from the request, so an omitted one is cleared. externalId is launch-owned and is never touched here, so editing a campaign cannot break its link to a live provider execution.
@@ -577,6 +649,27 @@ export interface AdApiPostAdCampaignsByIdLaunchRequest {
 }
 
 /**
+ * Request parameters for postAdCampaignsByIdScale operation in AdApi.
+ * @export
+ * @interface AdApiPostAdCampaignsByIdScaleRequest
+ */
+export interface AdApiPostAdCampaignsByIdScaleRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AdApiPostAdCampaignsByIdScale
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {AdScaleCampaignIn}
+     * @memberof AdApiPostAdCampaignsByIdScale
+     */
+    readonly adScaleCampaignIn: AdScaleCampaignIn
+}
+
+/**
  * Request parameters for putAdCampaignsById operation in AdApi.
  * @export
  * @interface AdApiPutAdCampaignsByIdRequest
@@ -664,7 +757,7 @@ export class AdApi extends BaseAPI {
     }
 
     /**
-     * Creates the campaign on its platform under the CALLER ORG\'S own connected ad account, records the provider campaign id, flips the stored campaign to active and answers the updated record. No ad-network token is held here: it is resolved from KMS through the org\'s connector at launch time, BEFORE any provider call, so an org that has not connected that platform gets 424 and no spend can ever start on a connection the org did not make. Meta is executed for real; a campaign on a platform whose provider is not wired yet answers 501 even when the connector is connected, and an edge failure at the platform is 502. The optional {account} body overrides the target ad account for this launch and is TOLERANT — a malformed or non-JSON body is ignored and the campaign launches on its stored account rather than being refused. A campaign id another org owns reads as not found.
+     * Creates the campaign on its platform under the CALLER ORG\'S own connected ad account, records the provider campaign id, flips the stored campaign to active and answers the updated record. No ad-network token is held here: it is resolved from KMS through the org\'s connector at launch time, BEFORE any provider call, so an org that has not connected that platform gets 424 and no spend can ever start on a connection the org did not make. Meta, Reddit, and LinkedIn are executed for real; a campaign on a platform whose provider is not wired yet answers 501 even when the connector is connected, and an edge failure at the platform is 502. The optional body overrides target account, placements, creative, landing URL, page ID, or targeting for this launch and is TOLERANT — a malformed or non-JSON body is ignored and the campaign launches on its stored settings rather than being refused. A campaign id another org owns reads as not found.
      * @summary Run one of your stored campaigns on its ad network
      * @param {AdApiPostAdCampaignsByIdLaunchRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -673,6 +766,18 @@ export class AdApi extends BaseAPI {
      */
     public postAdCampaignsByIdLaunch(requestParameters: AdApiPostAdCampaignsByIdLaunchRequest, options?: RawAxiosRequestConfig) {
         return AdApiFp(this.configuration).postAdCampaignsByIdLaunch(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Evaluates live provider insights (CPA/ROAS/spend) and applies a bounded daily budget adjustment or safety pause on overspend/underperformance for one launched campaign belonging to the caller\'s org.
+     * @summary Evaluates live provider insights (CPA/ROAS/spend) and applies a bounded daily budget adjustment or safety pause on overspend/underperformance for one launched campaign belonging to the caller\'s org.
+     * @param {AdApiPostAdCampaignsByIdScaleRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdApi
+     */
+    public postAdCampaignsByIdScale(requestParameters: AdApiPostAdCampaignsByIdScaleRequest, options?: RawAxiosRequestConfig) {
+        return AdApiFp(this.configuration).postAdCampaignsByIdScale(requestParameters.id, requestParameters.adScaleCampaignIn, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

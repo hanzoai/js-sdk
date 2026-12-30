@@ -43,6 +43,12 @@ export interface Scale {
      * @type {string}
      * @memberof Scale
      */
+    'organization'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof Scale
+     */
     'owner'?: string;
     /**
      * 

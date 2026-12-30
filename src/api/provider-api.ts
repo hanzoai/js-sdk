@@ -56,6 +56,10 @@ import type { ProviderGithubBackfillResult } from '../models';
 // @ts-ignore
 import type { ProviderGithubBranchesOut } from '../models';
 // @ts-ignore
+import type { ProviderGithubCreateRepoOut } from '../models';
+// @ts-ignore
+import type { ProviderGithubCreateRepoReq } from '../models';
+// @ts-ignore
 import type { ProviderGithubForkOut } from '../models';
 // @ts-ignore
 import type { ProviderGithubForkReq } from '../models';
@@ -78,6 +82,24 @@ import type { ProviderGithubPagesUpdatedOut } from '../models';
 // @ts-ignore
 import type { ProviderGithubPagesView } from '../models';
 // @ts-ignore
+import type { ProviderGithubPull } from '../models';
+// @ts-ignore
+import type { ProviderGithubPullCommentIn } from '../models';
+// @ts-ignore
+import type { ProviderGithubPullCommentOut } from '../models';
+// @ts-ignore
+import type { ProviderGithubPullCreateIn } from '../models';
+// @ts-ignore
+import type { ProviderGithubPullDetailOut } from '../models';
+// @ts-ignore
+import type { ProviderGithubPullMergeIn } from '../models';
+// @ts-ignore
+import type { ProviderGithubPullMergeOut } from '../models';
+// @ts-ignore
+import type { ProviderGithubPullUpdateIn } from '../models';
+// @ts-ignore
+import type { ProviderGithubPullsOut } from '../models';
+// @ts-ignore
 import type { ProviderGithubReposOut } from '../models';
 // @ts-ignore
 import type { ProviderGithubSearchOut } from '../models';
@@ -94,7 +116,47 @@ import type { ProviderGithubUserDisconnectOut } from '../models';
 // @ts-ignore
 import type { ProviderGithubUserOut } from '../models';
 // @ts-ignore
+import type { ProviderGitlabCreateProjectOut } from '../models';
+// @ts-ignore
+import type { ProviderGitlabCreateProjectReq } from '../models';
+// @ts-ignore
 import type { ProviderGitlabProjectsOut } from '../models';
+// @ts-ignore
+import type { ProviderGoogleCalendarCreateEventIn } from '../models';
+// @ts-ignore
+import type { ProviderGoogleCalendarDeleteEventOut } from '../models';
+// @ts-ignore
+import type { ProviderGoogleCalendarEvent } from '../models';
+// @ts-ignore
+import type { ProviderGoogleCalendarListEventsOut } from '../models';
+// @ts-ignore
+import type { ProviderGoogleCalendarUpdateEventIn } from '../models';
+// @ts-ignore
+import type { ProviderGoogleDriveCreateFolderIn } from '../models';
+// @ts-ignore
+import type { ProviderGoogleDriveFile } from '../models';
+// @ts-ignore
+import type { ProviderGoogleDriveFileDetailOut } from '../models';
+// @ts-ignore
+import type { ProviderGoogleDriveListFilesOut } from '../models';
+// @ts-ignore
+import type { ProviderGoogleDriveShareFileIn } from '../models';
+// @ts-ignore
+import type { ProviderGoogleDriveShareOut } from '../models';
+// @ts-ignore
+import type { ProviderGoogleDriveUploadFileIn } from '../models';
+// @ts-ignore
+import type { ProviderGoogleGmailCreateDraftIn } from '../models';
+// @ts-ignore
+import type { ProviderGoogleGmailDraftOut } from '../models';
+// @ts-ignore
+import type { ProviderGoogleGmailListMessagesOut } from '../models';
+// @ts-ignore
+import type { ProviderGoogleGmailMessageOut } from '../models';
+// @ts-ignore
+import type { ProviderGoogleGmailSendIn } from '../models';
+// @ts-ignore
+import type { ProviderGoogleGmailSendOut } from '../models';
 // @ts-ignore
 import type { ProviderGoogleUserCompleteIn } from '../models';
 // @ts-ignore
@@ -120,7 +182,23 @@ import type { ProviderLinearCommentOut } from '../models';
 // @ts-ignore
 import type { ProviderListOut } from '../models';
 // @ts-ignore
+import type { ProviderMetaDMSendIn } from '../models';
+// @ts-ignore
+import type { ProviderMetaDMSendOut } from '../models';
+// @ts-ignore
+import type { ProviderMetaSurfaceDMSendIn } from '../models';
+// @ts-ignore
+import type { ProviderMirrorSetupOut } from '../models';
+// @ts-ignore
+import type { ProviderMirrorSetupReq } from '../models';
+// @ts-ignore
 import type { ProviderProviderView } from '../models';
+// @ts-ignore
+import type { ProviderQuickbooksCompaniesOut } from '../models';
+// @ts-ignore
+import type { ProviderQuickbooksQueryOut } from '../models';
+// @ts-ignore
+import type { ProviderQuickbooksReportOut } from '../models';
 // @ts-ignore
 import type { ProviderRefreshOut } from '../models';
 // @ts-ignore
@@ -161,6 +239,10 @@ import type { ProviderVerifyOut } from '../models';
 import type { ProviderWhatsappGroupIn } from '../models';
 // @ts-ignore
 import type { ProviderWhatsappGroupOut } from '../models';
+// @ts-ignore
+import type { ProviderXDMSendIn } from '../models';
+// @ts-ignore
+import type { ProviderXDMSendOut } from '../models';
 /**
  * ProviderApi - axios parameter creator
  * @export
@@ -231,6 +313,49 @@ export const ProviderApiAxiosParamCreator = function (configuration?: Configurat
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Deletes or cancels an event from the signed-in caller\'s Google Calendar.
+         * @summary Deletes or cancels an event from the signed-in caller\'s Google Calendar.
+         * @param {string} id ID is the Google Calendar event ID from the :id path parameter.
+         * @param {string} [calendarId] CalendarID selects which calendar holds the event (defaults to \&quot;primary\&quot;).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteProviderGoogleCalendarEventsById: async (id: string, calendarId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteProviderGoogleCalendarEventsById', 'id', id)
+            const localVarPath = `/v1/provider/google/calendar/events/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (calendarId !== undefined) {
+                localVarQueryParameter['calendarId'] = calendarId;
+            }
 
 
     
@@ -678,7 +803,56 @@ export const ProviderApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Lists the GitHub repositories the caller may work on, most recently pushed first, searched and paged on the server.  A person who connected their own GitHub sees what their token reaches in this App\'s installations. An org admin who has not sees every repository in the installations their org holds. Anyone else gets an empty page with connected:false, which is the console\'s cue to ask them to connect.
+         * Lists pull requests across the caller\'s connected GitHub repositories (up to the 20 most-recently-pushed repositories), or narrowed to one repository via `repo=owner/name`. When the caller has no connected GitHub account or org installation, answers 200 with connected:false and an empty list.
+         * @summary Lists pull requests across the caller\'s connected GitHub repositories (up to the 20 most-recently-pushed repositories), or narrowed to one repository via `repo=owner/name`.
+         * @param {string} [repo] Repo narrows the list to one connected repository (\&quot;owner/name\&quot;). When empty, lists across up to the 20 most-recently-pushed connected repositories.
+         * @param {string} [state] State filters pull requests by GitHub state: \&quot;open\&quot; (default), \&quot;closed\&quot; or \&quot;all\&quot;.
+         * @param {number} [limit] Limit caps how many pull requests are returned: 1 to 100, default 30.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderGithubPulls: async (repo?: string, state?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/provider/github/pulls`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (repo !== undefined) {
+                localVarQueryParameter['repo'] = repo;
+            }
+
+            if (state !== undefined) {
+                localVarQueryParameter['state'] = state;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists the GitHub repositories the caller may work on, most recently pushed first, searched and paged on the server.  A person who connected their own GitHub sees what their token reaches in this App\'s installations. An org admin who has not sees every repository in the installations their org holds (with connected:true whenever the org holds an active installation, even with zero repositories). Anyone else gets an empty page with connected:false, which is the console\'s cue to ask them to connect.
          * @summary Lists the GitHub repositories the caller may work on, most recently pushed first, searched and paged on the server.
          * @param {string} [q] Q keeps repositories whose owner/name contains it, case-insensitively.
          * @param {string} [owner] Owner keeps one GitHub account\&#39;s repositories — an org or a user login.
@@ -776,6 +950,104 @@ export const ProviderApiAxiosParamCreator = function (configuration?: Configurat
             if (after !== undefined) {
                 localVarQueryParameter['after'] = after;
             }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists pull requests on one connected GitHub repository, most recently updated first. The repository must be in the caller\'s connected set or this answers 404.
+         * @summary Lists pull requests on one connected GitHub repository, most recently updated first.
+         * @param {string} owner Owner is the GitHub account that holds the repository.
+         * @param {string} repo Repo is the repository\&#39;s name within that account.
+         * @param {string} [state] State filters pull requests by GitHub state: \&quot;open\&quot; (default), \&quot;closed\&quot; or \&quot;all\&quot;.
+         * @param {number} [limit] Limit caps how many pull requests are returned: 1 to 100, default 30.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderGithubReposByOwnerByRepoPulls: async (owner: string, repo: string, state?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'owner' is not null or undefined
+            assertParamExists('getProviderGithubReposByOwnerByRepoPulls', 'owner', owner)
+            // verify required parameter 'repo' is not null or undefined
+            assertParamExists('getProviderGithubReposByOwnerByRepoPulls', 'repo', repo)
+            const localVarPath = `/v1/provider/github/repos/{owner}/{repo}/pulls`
+                .replace(`{${"owner"}}`, encodeURIComponent(String(owner)))
+                .replace(`{${"repo"}}`, encodeURIComponent(String(repo)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (state !== undefined) {
+                localVarQueryParameter['state'] = state;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reads one pull request on a connected GitHub repository, including its changed files, commit statuses, check runs and mergeability. The repository must be in the caller\'s connected set or this answers 404.
+         * @summary Reads one pull request on a connected GitHub repository, including its changed files, commit statuses, check runs and mergeability.
+         * @param {string} owner Owner is the GitHub account that holds the repository.
+         * @param {string} repo Repo is the repository\&#39;s name within that account.
+         * @param {number} number Number is the pull request number within the repository.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderGithubReposByOwnerByRepoPullsByNumber: async (owner: string, repo: string, number: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'owner' is not null or undefined
+            assertParamExists('getProviderGithubReposByOwnerByRepoPullsByNumber', 'owner', owner)
+            // verify required parameter 'repo' is not null or undefined
+            assertParamExists('getProviderGithubReposByOwnerByRepoPullsByNumber', 'repo', repo)
+            // verify required parameter 'number' is not null or undefined
+            assertParamExists('getProviderGithubReposByOwnerByRepoPullsByNumber', 'number', number)
+            const localVarPath = `/v1/provider/github/repos/{owner}/{repo}/pulls/{number}`
+                .replace(`{${"owner"}}`, encodeURIComponent(String(owner)))
+                .replace(`{${"repo"}}`, encodeURIComponent(String(repo)))
+                .replace(`{${"number"}}`, encodeURIComponent(String(number)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
 
     
@@ -929,8 +1201,261 @@ export const ProviderApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Reports whether the caller has connected their own Google account in the org they act in, and as whom.
-         * @summary Reports whether the caller has connected their own Google account in the org they act in, and as whom.
+         * Lists upcoming or matching events on the signed-in caller\'s Google Calendar (defaulting to the \"primary\" calendar).
+         * @summary Lists upcoming or matching events on the signed-in caller\'s Google Calendar (defaulting to the \"primary\" calendar).
+         * @param {string} [calendarId] CalendarID selects which calendar to query (defaults to \&quot;primary\&quot;).
+         * @param {string} [timeMin] TimeMin is an optional RFC 3339 lower bound (inclusive) for event end times.
+         * @param {string} [timeMax] TimeMax is an optional RFC 3339 upper bound (exclusive) for event start times.
+         * @param {string} [q] Q is an optional free-text search query across summary, description, location, and attendees.
+         * @param {number} [maxResults] MaxResults caps how many events are returned per page (1-100, default 25).
+         * @param {string} [pageToken] PageToken continues listing from the previous response\&#39;s nextPageToken.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderGoogleCalendarEvents: async (calendarId?: string, timeMin?: string, timeMax?: string, q?: string, maxResults?: number, pageToken?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/provider/google/calendar/events`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (calendarId !== undefined) {
+                localVarQueryParameter['calendarId'] = calendarId;
+            }
+
+            if (timeMin !== undefined) {
+                localVarQueryParameter['timeMin'] = timeMin;
+            }
+
+            if (timeMax !== undefined) {
+                localVarQueryParameter['timeMax'] = timeMax;
+            }
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (maxResults !== undefined) {
+                localVarQueryParameter['maxResults'] = maxResults;
+            }
+
+            if (pageToken !== undefined) {
+                localVarQueryParameter['pageToken'] = pageToken;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists or searches files in the signed-in caller\'s own Google Drive. Supports optional Drive query expressions, parent folder scoping, pagination, and Shared Drives.
+         * @summary Lists or searches files in the signed-in caller\'s own Google Drive.
+         * @param {string} [q] Q is an optional Google Drive query expression, e.g. \&quot;name contains \&#39;proposal\&#39;\&quot;.
+         * @param {string} [folderId] FolderID restricts results to direct children of the given Drive folder ID.
+         * @param {number} [pageSize] PageSize caps how many files are returned per page (1-100, default 25).
+         * @param {string} [pageToken] PageToken continues listing from the previous response\&#39;s nextPageToken.
+         * @param {boolean} [includeSharedDrives] IncludeSharedDrives includes items from Shared Drives in addition to My Drive when true.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderGoogleDriveFiles: async (q?: string, folderId?: string, pageSize?: number, pageToken?: string, includeSharedDrives?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/provider/google/drive/files`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (folderId !== undefined) {
+                localVarQueryParameter['folderId'] = folderId;
+            }
+
+            if (pageSize !== undefined) {
+                localVarQueryParameter['pageSize'] = pageSize;
+            }
+
+            if (pageToken !== undefined) {
+                localVarQueryParameter['pageToken'] = pageToken;
+            }
+
+            if (includeSharedDrives !== undefined) {
+                localVarQueryParameter['includeSharedDrives'] = includeSharedDrives;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Retrieves metadata for one file in the caller\'s Google Drive and optionally exports or downloads its text content (Google Docs as text/plain, Sheets as text/csv, Slides as text/plain, and text-based files capped at 256 KiB).
+         * @summary Retrieves metadata for one file in the caller\'s Google Drive and optionally exports or downloads its text content (Google Docs as text/plain, Sheets as text/csv, Slides as text/plain, and text-based files capped at 256 KiB).
+         * @param {string} id ID is the Google Drive file ID from the :id path parameter.
+         * @param {boolean} [includeContent] IncludeContent exports or downloads readable text content alongside metadata when true (Google Docs as text/plain, Sheets as text/csv, Slides as text/plain, and plain text/JSON/Markdown/XML files capped at 256 KiB).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderGoogleDriveFilesById: async (id: string, includeContent?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getProviderGoogleDriveFilesById', 'id', id)
+            const localVarPath = `/v1/provider/google/drive/files/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (includeContent !== undefined) {
+                localVarQueryParameter['includeContent'] = includeContent;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists or searches messages in the signed-in caller\'s Gmail mailbox and returns header summaries (subject, from, to, date, snippet).
+         * @summary Lists or searches messages in the signed-in caller\'s Gmail mailbox and returns header summaries (subject, from, to, date, snippet).
+         * @param {string} [q] Q is an optional Gmail search query, e.g. \&quot;from:alice@example.com is:unread\&quot;.
+         * @param {number} [maxResults] MaxResults caps how many messages are returned per page (1-50, default 20).
+         * @param {string} [pageToken] PageToken continues listing from the previous response\&#39;s nextPageToken.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderGoogleGmailMessages: async (q?: string, maxResults?: number, pageToken?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/provider/google/gmail/messages`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (maxResults !== undefined) {
+                localVarQueryParameter['maxResults'] = maxResults;
+            }
+
+            if (pageToken !== undefined) {
+                localVarQueryParameter['pageToken'] = pageToken;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reads one full Gmail message (headers and decoded UTF-8 body, safely capped at 256 KiB) from the signed-in caller\'s mailbox.
+         * @summary Reads one full Gmail message (headers and decoded UTF-8 body, safely capped at 256 KiB) from the signed-in caller\'s mailbox.
+         * @param {string} id ID is the Gmail message ID from the :id path parameter.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderGoogleGmailMessagesById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getProviderGoogleGmailMessagesById', 'id', id)
+            const localVarPath = `/v1/provider/google/gmail/messages/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reports whether the caller has connected their own Google Workspace account in the org they act in, as whom, and which capabilities (Drive, Gmail read/send, Calendar) are granted.
+         * @summary Reports whether the caller has connected their own Google Workspace account in the org they act in, as whom, and which capabilities (Drive, Gmail read/send, Calendar) are granted.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -984,6 +1509,254 @@ export const ProviderApiAxiosParamCreator = function (configuration?: Configurat
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Answers LinkedIn webhook CRC challenge requests.
+         * @summary Answers LinkedIn webhook CRC challenge requests.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderLinkedinWebhook: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/provider/linkedin/webhook`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Meta calls this once when the Facebook Page Messenger and Instagram Direct webhook is subscribed, carrying META_WEBHOOK_VERIFY_TOKEN and a challenge to echo. The token is compared in constant time before echoing the challenge.
+         * @summary Meta Messenger & Instagram DM subscription challenge
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderMetaMessagingWebhook: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/provider/meta/messaging/webhook`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Queries the connected QuickBooks Online company\'s Chart of Accounts (`SELECT * FROM Account MAXRESULTS 1000`) using the org\'s KMS-custodied OAuth credential, automatically rotating expiring access tokens before calling Intuit.
+         * @summary Queries the connected QuickBooks Online company\'s Chart of Accounts (`SELECT * FROM Account MAXRESULTS 1000`) using the org\'s KMS-custodied OAuth credential, automatically rotating expiring access tokens before calling Intuit.
+         * @param {string} [realmId] RealmID selects which connected QuickBooks company to query; optional when only one company is connected.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderQuickbooksAccounts: async (realmId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/provider/quickbooks/accounts`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (realmId !== undefined) {
+                localVarQueryParameter['realmId'] = realmId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists every QuickBooks Online company connected for the caller\'s org, including each company\'s Intuit realmId, display label, connection timestamp, and access-token expiry. Tokens stay sealed in KMS and never appear in the response.
+         * @summary Lists every QuickBooks Online company connected for the caller\'s org, including each company\'s Intuit realmId, display label, connection timestamp, and access-token expiry.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderQuickbooksCompanies: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/provider/quickbooks/companies`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Fetches a live financial report (`ProfitAndLoss`, `BalanceSheet`, `TrialBalance`, or `GeneralLedger`) from QuickBooks Online for a connected company over an optional `start_date`..`end_date` window under `Accrual` (default) or `Cash` basis.
+         * @summary Fetches a live financial report (`ProfitAndLoss`, `BalanceSheet`, `TrialBalance`, or `GeneralLedger`) from QuickBooks Online for a connected company over an optional `start_date`..`end_date` window under `Accrual` (default) or `Cash` basis.
+         * @param {string} report Report is the QuickBooks Online report name from the :report path parameter: ProfitAndLoss, BalanceSheet, TrialBalance, or GeneralLedger.
+         * @param {string} [realmId] RealmID selects which connected QuickBooks company to query; optional when only one company is connected.
+         * @param {string} [startDate] StartDate is the optional report start date in YYYY-MM-DD format.
+         * @param {string} [endDate] EndDate is the optional report end date in YYYY-MM-DD format.
+         * @param {string} [accountingMethod] AccountingMethod selects \&quot;Accrual\&quot; (default) or \&quot;Cash\&quot; accounting basis.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderQuickbooksReportsByReport: async (report: string, realmId?: string, startDate?: string, endDate?: string, accountingMethod?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'report' is not null or undefined
+            assertParamExists('getProviderQuickbooksReportsByReport', 'report', report)
+            const localVarPath = `/v1/provider/quickbooks/reports/{report}`
+                .replace(`{${"report"}}`, encodeURIComponent(String(report)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (realmId !== undefined) {
+                localVarQueryParameter['realmId'] = realmId;
+            }
+
+            if (startDate !== undefined) {
+                localVarQueryParameter['start_date'] = startDate;
+            }
+
+            if (endDate !== undefined) {
+                localVarQueryParameter['end_date'] = endDate;
+            }
+
+            if (accountingMethod !== undefined) {
+                localVarQueryParameter['accounting_method'] = accountingMethod;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Queries live transaction records (`JournalEntry`, `Purchase`, `Invoice`, `Bill`, or `Deposit`) from a connected QuickBooks Online company.
+         * @summary Queries live transaction records (`JournalEntry`, `Purchase`, `Invoice`, `Bill`, or `Deposit`) from a connected QuickBooks Online company.
+         * @param {string} [realmId] RealmID selects which connected QuickBooks company to query; optional when only one company is connected.
+         * @param {string} [entity] Entity selects the QuickBooks transaction entity: JournalEntry (default), Purchase, Invoice, Bill, or Deposit.
+         * @param {number} [max] Max caps the maximum number of records returned (1..1000, default 200).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderQuickbooksTransactions: async (realmId?: string, entity?: string, max?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/provider/quickbooks/transactions`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (realmId !== undefined) {
+                localVarQueryParameter['realmId'] = realmId;
+            }
+
+            if (entity !== undefined) {
+                localVarQueryParameter['entity'] = entity;
+            }
+
+            if (max !== undefined) {
+                localVarQueryParameter['max'] = max;
+            }
 
 
     
@@ -1479,6 +2252,40 @@ export const ProviderApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
+         * Echoes Meta Threads webhook verification challenges.
+         * @summary Echoes Meta Threads webhook verification challenges.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderThreadsWebhook: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/provider/threads/webhook`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Completes an X consent that arrived on the twitter spelling of the callback. The consent URL this process sends is /v1/provider/x/callback. The X app is also registered at this address, so a browser sent there still finishes the same flow. State is signed for provider x, and the answer is a redirect.
          * @summary Completes an X consent that arrived on the twitter spelling of the callback.
          * @param {*} [options] Override http request option.
@@ -1579,6 +2386,170 @@ export const ProviderApiAxiosParamCreator = function (configuration?: Configurat
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Answers X Account Activity API CRC verification challenges using HMAC-SHA256.
+         * @summary Answers X Account Activity API CRC verification challenges using HMAC-SHA256.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderXDmWebhook: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/provider/x/dm/webhook`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Echoes PubSubHubbub / WebSub subscription challenges for YouTube Channel push notifications.
+         * @summary Echoes PubSubHubbub / WebSub subscription challenges for YouTube Channel push notifications.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderYoutubeWebhook: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/provider/youtube/webhook`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Edits an existing pull request (title, body, state or base branch) on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+         * @summary Edits an existing pull request (title, body, state or base branch) on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+         * @param {string} owner Owner is the GitHub account that holds the repository.
+         * @param {string} repo Repo is the repository\&#39;s name within that account.
+         * @param {number} number Number is the pull request number within the repository.
+         * @param {ProviderGithubPullUpdateIn} providerGithubPullUpdateIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchProviderGithubReposByOwnerByRepoPullsByNumber: async (owner: string, repo: string, number: number, providerGithubPullUpdateIn: ProviderGithubPullUpdateIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'owner' is not null or undefined
+            assertParamExists('patchProviderGithubReposByOwnerByRepoPullsByNumber', 'owner', owner)
+            // verify required parameter 'repo' is not null or undefined
+            assertParamExists('patchProviderGithubReposByOwnerByRepoPullsByNumber', 'repo', repo)
+            // verify required parameter 'number' is not null or undefined
+            assertParamExists('patchProviderGithubReposByOwnerByRepoPullsByNumber', 'number', number)
+            // verify required parameter 'providerGithubPullUpdateIn' is not null or undefined
+            assertParamExists('patchProviderGithubReposByOwnerByRepoPullsByNumber', 'providerGithubPullUpdateIn', providerGithubPullUpdateIn)
+            const localVarPath = `/v1/provider/github/repos/{owner}/{repo}/pulls/{number}`
+                .replace(`{${"owner"}}`, encodeURIComponent(String(owner)))
+                .replace(`{${"repo"}}`, encodeURIComponent(String(repo)))
+                .replace(`{${"number"}}`, encodeURIComponent(String(number)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(providerGithubPullUpdateIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Updates one or more fields of an existing event on the signed-in caller\'s Google Calendar.
+         * @summary Updates one or more fields of an existing event on the signed-in caller\'s Google Calendar.
+         * @param {string} id ID is the Google Calendar event ID from the :id path parameter.
+         * @param {ProviderGoogleCalendarUpdateEventIn} providerGoogleCalendarUpdateEventIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchProviderGoogleCalendarEventsById: async (id: string, providerGoogleCalendarUpdateEventIn: ProviderGoogleCalendarUpdateEventIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('patchProviderGoogleCalendarEventsById', 'id', id)
+            // verify required parameter 'providerGoogleCalendarUpdateEventIn' is not null or undefined
+            assertParamExists('patchProviderGoogleCalendarEventsById', 'providerGoogleCalendarUpdateEventIn', providerGoogleCalendarUpdateEventIn)
+            const localVarPath = `/v1/provider/google/calendar/events/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(providerGoogleCalendarUpdateEventIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1996,7 +2967,47 @@ export const ProviderApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Receives the forge\'s workflow_job delivery. The signature over the raw body is checked against the secret at KMS forge.WebhookRef before anything is decoded; a queued job becomes one ephemeral runner Job on the cluster, minted a registration token for exactly that job. Every other action is answered 200 and ignored.
+         * Sends a Facebook Page Messenger direct message for the calling org via its connected Facebook Page and records the outbound DM interaction.
+         * @summary Sends a Facebook Page Messenger direct message for the calling org via its connected Facebook Page and records the outbound DM interaction.
+         * @param {ProviderMetaSurfaceDMSendIn} providerMetaSurfaceDMSendIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderFacebookDm: async (providerMetaSurfaceDMSendIn: ProviderMetaSurfaceDMSendIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'providerMetaSurfaceDMSendIn' is not null or undefined
+            assertParamExists('postProviderFacebookDm', 'providerMetaSurfaceDMSendIn', providerMetaSurfaceDMSendIn)
+            const localVarPath = `/v1/provider/facebook/dm`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(providerMetaSurfaceDMSendIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Receives Hanzo Factory\'s workflow_job delivery. The signature over the raw body is checked against the secret at KMS forge.WebhookRef before anything is decoded; a queued job becomes one ephemeral runner Job on the cluster, started for exactly that job: its runner takes that job and no other, under its org\'s own runner credential, which only the pod\'s broker holds. A job of a pull request, of any action, also writes what its commit\'s runs say to GitHub as the commit status hanzo/ci. Every other action is answered 200 and ignored.
          * @summary Forge workflow_job webhook
          * @param {ForgeJob} [forgeJob] 
          * @param {*} [options] Override http request option.
@@ -2034,8 +3045,8 @@ export const ProviderApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Forks a granted repository.  GitHub\'s fork is ASYNCHRONOUS: it answers 202 with the target repo and populates it in the background, and it answers the same 202 when the fork already exists. So this reports what GitHub said rather than waiting — a call that blocked until the clone finished would time out on a large repository and tell the caller nothing it does not already know.
-         * @summary Forks a granted repository.
+         * Forks either an owner-qualified repository (\"owner/repo\", using the caller\'s connected personal GitHub OAuth token or a matching installation grant) or a bare repository name granted to the org\'s installation.  GitHub\'s fork is ASYNCHRONOUS: it answers 202 with the target repo and populates it in the background, and it answers the same 202 when the fork already exists. So this reports what GitHub said rather than waiting — a call that blocked until the clone finished would time out on a large repository and tell the caller nothing it does not already know.
+         * @summary Forks either an owner-qualified repository (\"owner/repo\", using the caller\'s connected personal GitHub OAuth token or a matching installation grant) or a bare repository name granted to the org\'s installation.
          * @param {ProviderGithubForkReq} providerGithubForkReq 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2107,6 +3118,198 @@ export const ProviderApiAxiosParamCreator = function (configuration?: Configurat
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(providerGithubBackfillIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Creates a repository on GitHub under the caller\'s connected personal GitHub account (when org is omitted) or under a GitHub organization (when org is set).  Creating under a personal account uses the caller\'s connected GitHub user OAuth token (/v1/provider/github/user/connect). Creating under a GitHub organization prefers the caller\'s connected GitHub user token and falls back to the org\'s bound GitHub App installation token when that installation is an Organization. If a repository with the same name already exists on the target account (422), the existing repository is fetched and returned idempotently with existing:true. When link_repo is set, the repository\'s clone URL is also registered as an outbound mirror target on that Hanzo Git repository.
+         * @summary Creates a repository on GitHub under the caller\'s connected personal GitHub account (when org is omitted) or under a GitHub organization (when org is set).
+         * @param {ProviderGithubCreateRepoReq} providerGithubCreateRepoReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGithubRepos: async (providerGithubCreateRepoReq: ProviderGithubCreateRepoReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'providerGithubCreateRepoReq' is not null or undefined
+            assertParamExists('postProviderGithubRepos', 'providerGithubCreateRepoReq', providerGithubCreateRepoReq)
+            const localVarPath = `/v1/provider/github/repos`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(providerGithubCreateRepoReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Opens a new pull request on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+         * @summary Opens a new pull request on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+         * @param {string} owner Owner is the GitHub account that holds the repository.
+         * @param {string} repo Repo is the repository\&#39;s name within that account.
+         * @param {ProviderGithubPullCreateIn} providerGithubPullCreateIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGithubReposByOwnerByRepoPulls: async (owner: string, repo: string, providerGithubPullCreateIn: ProviderGithubPullCreateIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'owner' is not null or undefined
+            assertParamExists('postProviderGithubReposByOwnerByRepoPulls', 'owner', owner)
+            // verify required parameter 'repo' is not null or undefined
+            assertParamExists('postProviderGithubReposByOwnerByRepoPulls', 'repo', repo)
+            // verify required parameter 'providerGithubPullCreateIn' is not null or undefined
+            assertParamExists('postProviderGithubReposByOwnerByRepoPulls', 'providerGithubPullCreateIn', providerGithubPullCreateIn)
+            const localVarPath = `/v1/provider/github/repos/{owner}/{repo}/pulls`
+                .replace(`{${"owner"}}`, encodeURIComponent(String(owner)))
+                .replace(`{${"repo"}}`, encodeURIComponent(String(repo)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(providerGithubPullCreateIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Posts a conversation comment on a pull request on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+         * @summary Posts a conversation comment on a pull request on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+         * @param {string} owner Owner is the GitHub account that holds the repository.
+         * @param {string} repo Repo is the repository\&#39;s name within that account.
+         * @param {number} number Number is the pull request number within the repository.
+         * @param {ProviderGithubPullCommentIn} providerGithubPullCommentIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGithubReposByOwnerByRepoPullsByNumberComments: async (owner: string, repo: string, number: number, providerGithubPullCommentIn: ProviderGithubPullCommentIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'owner' is not null or undefined
+            assertParamExists('postProviderGithubReposByOwnerByRepoPullsByNumberComments', 'owner', owner)
+            // verify required parameter 'repo' is not null or undefined
+            assertParamExists('postProviderGithubReposByOwnerByRepoPullsByNumberComments', 'repo', repo)
+            // verify required parameter 'number' is not null or undefined
+            assertParamExists('postProviderGithubReposByOwnerByRepoPullsByNumberComments', 'number', number)
+            // verify required parameter 'providerGithubPullCommentIn' is not null or undefined
+            assertParamExists('postProviderGithubReposByOwnerByRepoPullsByNumberComments', 'providerGithubPullCommentIn', providerGithubPullCommentIn)
+            const localVarPath = `/v1/provider/github/repos/{owner}/{repo}/pulls/{number}/comments`
+                .replace(`{${"owner"}}`, encodeURIComponent(String(owner)))
+                .replace(`{${"repo"}}`, encodeURIComponent(String(repo)))
+                .replace(`{${"number"}}`, encodeURIComponent(String(number)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(providerGithubPullCommentIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Merges one pull request on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+         * @summary Merges one pull request on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+         * @param {string} owner Owner is the GitHub account that holds the repository.
+         * @param {string} repo Repo is the repository\&#39;s name within that account.
+         * @param {number} number Number is the pull request number within the repository.
+         * @param {ProviderGithubPullMergeIn} providerGithubPullMergeIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGithubReposByOwnerByRepoPullsByNumberMerge: async (owner: string, repo: string, number: number, providerGithubPullMergeIn: ProviderGithubPullMergeIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'owner' is not null or undefined
+            assertParamExists('postProviderGithubReposByOwnerByRepoPullsByNumberMerge', 'owner', owner)
+            // verify required parameter 'repo' is not null or undefined
+            assertParamExists('postProviderGithubReposByOwnerByRepoPullsByNumberMerge', 'repo', repo)
+            // verify required parameter 'number' is not null or undefined
+            assertParamExists('postProviderGithubReposByOwnerByRepoPullsByNumberMerge', 'number', number)
+            // verify required parameter 'providerGithubPullMergeIn' is not null or undefined
+            assertParamExists('postProviderGithubReposByOwnerByRepoPullsByNumberMerge', 'providerGithubPullMergeIn', providerGithubPullMergeIn)
+            const localVarPath = `/v1/provider/github/repos/{owner}/{repo}/pulls/{number}/merge`
+                .replace(`{${"owner"}}`, encodeURIComponent(String(owner)))
+                .replace(`{${"repo"}}`, encodeURIComponent(String(repo)))
+                .replace(`{${"number"}}`, encodeURIComponent(String(number)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(providerGithubPullMergeIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -2424,8 +3627,326 @@ export const ProviderApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Finishes connecting the caller\'s Google account: it takes the authorization the callback parked, trades it for the person\'s tokens, and seals them. Only the person who started the flow can complete it — another person\'s grant id is simply not found — and a grant completes once. A grant that leaves out sending mail, or offline access, is refused and nothing is kept: a connection that cannot send is not one this surface offers.
-         * @summary Finishes connecting the caller\'s Google account: it takes the authorization the callback parked, trades it for the person\'s tokens, and seals them.
+         * Creates a project on GitLab under the org\'s connected GitLab personal namespace (when group is omitted) or under a GitLab group (when group is set).  The credential is read from the org\'s KMS-custodied GitLab OAuth token (/v1/provider/gitlab/connect) and is never echoed in responses or logs. If a project with the same path already exists in the target namespace (HTTP 400 \"has already been taken\"), the existing project is fetched and returned idempotently with existing:true. When link_repo is set, the project\'s HTTPS clone URL is registered as an outbound mirror target on that Hanzo Git repository; when sync_webhook is true (or link_repo is set with a configured webhook/sync secret), a GitLab webhook for push, tag_push, issues, merge_requests, note, and pipeline events to https://api.hanzo.ai/v1/provider/gitlab/webhook is ensured idempotently.
+         * @summary Creates a project on GitLab under the org\'s connected GitLab personal namespace (when group is omitted) or under a GitLab group (when group is set).
+         * @param {ProviderGitlabCreateProjectReq} providerGitlabCreateProjectReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGitlabProjects: async (providerGitlabCreateProjectReq: ProviderGitlabCreateProjectReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'providerGitlabCreateProjectReq' is not null or undefined
+            assertParamExists('postProviderGitlabProjects', 'providerGitlabCreateProjectReq', providerGitlabCreateProjectReq)
+            const localVarPath = `/v1/provider/gitlab/projects`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(providerGitlabCreateProjectReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * The address GitLab delivers Merge Request, Issue, Note, and Push hooks to. Each verified delivery is handed to the automations engine as a verified `gitlab` trigger (skipping bot actors to prevent automation loops), enabling unified tri-forge (Factory, GitHub, GitLab) triage into Hanzo Inbox.  Authentication is the secret token GitLab echoes in `X-Gitlab-Token`, verified fail-closed in constant time against the organization\'s KMS secret (with `GITLAB_WEBHOOK_SECRET` fallback for group/system hooks). Missing or invalid tokens are refused with 401; unknown organizations and unsupported event kinds answer a benign 200 so GitLab does not retry-storm.  The caller here is the PLATFORM, not a Hanzo tenant, so there is no bearer and no principal. The signature check IS the authentication, and it fails closed. The tenant is never read from the payload either: it is resolved from the verified platform identifier through the connection map, so an event from a workspace nobody connected does nothing. Refusals are written with their own status rather than being flattened to a 500, so a rejected signature reads as 401 and a malformed body as 400.
+         * @summary GitLab webhook
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGitlabWebhook: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/provider/gitlab/webhook`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Creates a new event on the signed-in caller\'s Google Calendar and records the mutation in the audit trail.
+         * @summary Creates a new event on the signed-in caller\'s Google Calendar and records the mutation in the audit trail.
+         * @param {ProviderGoogleCalendarCreateEventIn} providerGoogleCalendarCreateEventIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGoogleCalendarEvents: async (providerGoogleCalendarCreateEventIn: ProviderGoogleCalendarCreateEventIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'providerGoogleCalendarCreateEventIn' is not null or undefined
+            assertParamExists('postProviderGoogleCalendarEvents', 'providerGoogleCalendarCreateEventIn', providerGoogleCalendarCreateEventIn)
+            const localVarPath = `/v1/provider/google/calendar/events`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(providerGoogleCalendarCreateEventIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Uploads a new file or updates an existing file (when fileId is provided) in the signed-in caller\'s Google Drive using multipart upload. Accepts either plain UTF-8 text (`content`) or base64 binary (`contentBase64`).
+         * @summary Uploads a new file or updates an existing file (when fileId is provided) in the signed-in caller\'s Google Drive using multipart upload.
+         * @param {ProviderGoogleDriveUploadFileIn} providerGoogleDriveUploadFileIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGoogleDriveFiles: async (providerGoogleDriveUploadFileIn: ProviderGoogleDriveUploadFileIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'providerGoogleDriveUploadFileIn' is not null or undefined
+            assertParamExists('postProviderGoogleDriveFiles', 'providerGoogleDriveUploadFileIn', providerGoogleDriveUploadFileIn)
+            const localVarPath = `/v1/provider/google/drive/files`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(providerGoogleDriveUploadFileIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Grants access to a file or folder in the signed-in caller\'s Google Drive by email, domain, or anyone-with-link.
+         * @summary Grants access to a file or folder in the signed-in caller\'s Google Drive by email, domain, or anyone-with-link.
+         * @param {string} id ID is the Google Drive file or folder ID from the :id path parameter.
+         * @param {ProviderGoogleDriveShareFileIn} providerGoogleDriveShareFileIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGoogleDriveFilesByIdShare: async (id: string, providerGoogleDriveShareFileIn: ProviderGoogleDriveShareFileIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postProviderGoogleDriveFilesByIdShare', 'id', id)
+            // verify required parameter 'providerGoogleDriveShareFileIn' is not null or undefined
+            assertParamExists('postProviderGoogleDriveFilesByIdShare', 'providerGoogleDriveShareFileIn', providerGoogleDriveShareFileIn)
+            const localVarPath = `/v1/provider/google/drive/files/{id}/share`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(providerGoogleDriveShareFileIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Creates a folder in the signed-in caller\'s Google Drive, optionally inside a parent folder.
+         * @summary Creates a folder in the signed-in caller\'s Google Drive, optionally inside a parent folder.
+         * @param {ProviderGoogleDriveCreateFolderIn} providerGoogleDriveCreateFolderIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGoogleDriveFolders: async (providerGoogleDriveCreateFolderIn: ProviderGoogleDriveCreateFolderIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'providerGoogleDriveCreateFolderIn' is not null or undefined
+            assertParamExists('postProviderGoogleDriveFolders', 'providerGoogleDriveCreateFolderIn', providerGoogleDriveCreateFolderIn)
+            const localVarPath = `/v1/provider/google/drive/folders`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(providerGoogleDriveCreateFolderIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Creates a draft email in the signed-in caller\'s Gmail account. The From header is always the caller\'s connected Google address.
+         * @summary Creates a draft email in the signed-in caller\'s Gmail account.
+         * @param {ProviderGoogleGmailCreateDraftIn} providerGoogleGmailCreateDraftIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGoogleGmailDrafts: async (providerGoogleGmailCreateDraftIn: ProviderGoogleGmailCreateDraftIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'providerGoogleGmailCreateDraftIn' is not null or undefined
+            assertParamExists('postProviderGoogleGmailDrafts', 'providerGoogleGmailCreateDraftIn', providerGoogleGmailCreateDraftIn)
+            const localVarPath = `/v1/provider/google/gmail/drafts`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(providerGoogleGmailCreateDraftIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Sends an email directly from the signed-in caller\'s connected Gmail account. The From header is always derived from the caller\'s own Google connection and every send is recorded in the audit trail.
+         * @summary Sends an email directly from the signed-in caller\'s connected Gmail account.
+         * @param {ProviderGoogleGmailSendIn} providerGoogleGmailSendIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGoogleGmailSend: async (providerGoogleGmailSendIn: ProviderGoogleGmailSendIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'providerGoogleGmailSendIn' is not null or undefined
+            assertParamExists('postProviderGoogleGmailSend', 'providerGoogleGmailSendIn', providerGoogleGmailSendIn)
+            const localVarPath = `/v1/provider/google/gmail/send`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(providerGoogleGmailSendIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Finishes connecting the caller\'s Google Workspace account: it takes the authorization the callback parked, trades it for the person\'s tokens, and seals them. Only the person who started the flow can complete it — another person\'s grant id is simply not found — and a grant completes once. A grant that leaves out all Workspace scopes (Drive, Gmail, Calendar), or offline access, is refused and nothing is kept.
+         * @summary Finishes connecting the caller\'s Google Workspace account: it takes the authorization the callback parked, trades it for the person\'s tokens, and seals them.
          * @param {ProviderGoogleUserCompleteIn} providerGoogleUserCompleteIn 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2464,8 +3985,8 @@ export const ProviderApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Begins connecting the caller\'s own Google account: it answers Google\'s consent page, asking offline access to send mail as them, carrying a state signed for this org and this person. Every member may connect their own; it grants nothing the person does not already hold at Google.
-         * @summary Begins connecting the caller\'s own Google account: it answers Google\'s consent page, asking offline access to send mail as them, carrying a state signed for this org and this person.
+         * Begins connecting the caller\'s own Google Workspace account: it answers Google\'s consent page, asking offline access for Drive, Gmail, and Calendar by default (or the caller\'s selected services/mode), with incremental scope inclusion and a state signed for this org and this person. Every member may connect their own; it grants nothing the person does not already hold at Google.
+         * @summary Begins connecting the caller\'s own Google Workspace account: it answers Google\'s consent page, asking offline access for Drive, Gmail, and Calendar by default (or the caller\'s selected services/mode), with incremental scope inclusion and a state signed for this org and this person.
          * @param {ProviderGoogleUserConnectIn} providerGoogleUserConnectIn 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2531,6 +4052,46 @@ export const ProviderApiAxiosParamCreator = function (configuration?: Configurat
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Sends an Instagram Direct message for the calling org via its connected Instagram Professional account and records the outbound DM interaction.
+         * @summary Sends an Instagram Direct message for the calling org via its connected Instagram Professional account and records the outbound DM interaction.
+         * @param {ProviderMetaSurfaceDMSendIn} providerMetaSurfaceDMSendIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderInstagramDm: async (providerMetaSurfaceDMSendIn: ProviderMetaSurfaceDMSendIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'providerMetaSurfaceDMSendIn' is not null or undefined
+            assertParamExists('postProviderInstagramDm', 'providerMetaSurfaceDMSendIn', providerMetaSurfaceDMSendIn)
+            const localVarPath = `/v1/provider/instagram/dm`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(providerMetaSurfaceDMSendIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -2685,6 +4246,154 @@ export const ProviderApiAxiosParamCreator = function (configuration?: Configurat
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Verifies X-LI-Signature and forwards LinkedIn Page/Lead events into CRM.
+         * @summary Verifies X-LI-Signature and forwards LinkedIn Page/Lead events into CRM.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderLinkedinWebhook: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/provider/linkedin/webhook`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Sends a Facebook Page Messenger or Instagram Direct message for the calling org via the org\'s connected Meta account and records the outbound DM interaction in the org\'s CRM/event plane.
+         * @summary Sends a Facebook Page Messenger or Instagram Direct message for the calling org via the org\'s connected Meta account and records the outbound DM interaction in the org\'s CRM/event plane.
+         * @param {ProviderMetaDMSendIn} providerMetaDMSendIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderMetaMessagingSend: async (providerMetaDMSendIn: ProviderMetaDMSendIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'providerMetaDMSendIn' is not null or undefined
+            assertParamExists('postProviderMetaMessagingSend', 'providerMetaDMSendIn', providerMetaDMSendIn)
+            const localVarPath = `/v1/provider/meta/messaging/send`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(providerMetaDMSendIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * One inbound Messaging delivery from Meta Graph webhooks for Facebook Page Messenger or Instagram Direct. Authenticity is the X-Hub-Signature-256 HMAC over the raw request body verified against META_APP_SECRET before decoding. Normalized inbound messages are resolved to the owning org by Page or Instagram account id and forwarded best-effort into the org\'s CRM and event planes.  The answer is acknowledged immediately and the work happens afterwards, because every one of these platforms times out a slow webhook. Duplicate deliveries are absorbed durably, so a platform retry of an event that already ran never runs it a second time or bills for it twice. When the agent pool is full nothing at all is recorded and the delivery is refused as retriable, so the message is re-delivered later rather than being lost or half-processed.
+         * @summary Meta Messenger & Instagram DM webhook
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderMetaMessagingWebhook: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/provider/meta/messaging/webhook`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Creates (or idempotently resolves) and links GitHub and/or GitLab outbound mirrors for a Hanzo Factory repository in one call.  At least one of github.enabled or gitlab.enabled must be true. Each enabled provider is invoked independently with link_repo set to the Factory repository, and per-provider outcomes are returned so partial success (for example GitHub created and linked while GitLab requires OAuth connect) is clearly reported without losing the successful mirror.
+         * @summary Creates (or idempotently resolves) and links GitHub and/or GitLab outbound mirrors for a Hanzo Factory repository in one call.
+         * @param {ProviderMirrorSetupReq} providerMirrorSetupReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderMirrorsSetup: async (providerMirrorSetupReq: ProviderMirrorSetupReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'providerMirrorSetupReq' is not null or undefined
+            assertParamExists('postProviderMirrorsSetup', 'providerMirrorSetupReq', providerMirrorSetupReq)
+            const localVarPath = `/v1/provider/mirrors/setup`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(providerMirrorSetupReq, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -3054,6 +4763,74 @@ export const ProviderApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
+         * Verifies X-Hub-Signature-256 and records Threads replies/mentions in CRM.
+         * @summary Verifies X-Hub-Signature-256 and records Threads replies/mentions in CRM.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderThreadsWebhook: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/provider/threads/webhook`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Verifies TikTok-Signature (t=<unix>,s=<hmac_sha256_hex>) over `<timestamp>.<raw_body>` or `<raw_body>` and pushes TikTok video/comment events to CRM.
+         * @summary Verifies TikTok-Signature (t=<unix>,s=<hmac_sha256_hex>) over `<timestamp>.<raw_body>` or `<raw_body>` and pushes TikTok video/comment events to CRM.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderTiktokWebhook: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/provider/tiktok/webhook`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Creates a group on the org\'s WhatsApp number and returns its invite link.  Org admin, because the group speaks as the org\'s number and the invite link admits anyone who holds it.
          * @summary Creates a group on the org\'s WhatsApp number and returns its invite link.
          * @param {ProviderWhatsappGroupIn} providerWhatsappGroupIn 
@@ -3101,6 +4878,114 @@ export const ProviderApiAxiosParamCreator = function (configuration?: Configurat
          */
         postProviderWhatsappWebhook: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/provider/whatsapp/webhook`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Sends a direct message over the caller organization\'s connected X (Twitter) account and captures the outbound interaction into CRM.
+         * @summary Sends a direct message over the caller organization\'s connected X (Twitter) account and captures the outbound interaction into CRM.
+         * @param {ProviderXDMSendIn} providerXDMSendIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderXDm: async (providerXDMSendIn: ProviderXDMSendIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'providerXDMSendIn' is not null or undefined
+            assertParamExists('postProviderXDm', 'providerXDMSendIn', providerXDMSendIn)
+            const localVarPath = `/v1/provider/x/dm`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(providerXDMSendIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Verifies X Account Activity signatures and captures inbound/outbound X DM events into CRM in real time (zero polling).
+         * @summary Verifies X Account Activity signatures and captures inbound/outbound X DM events into CRM in real time (zero polling).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderXDmWebhook: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/provider/x/dm/webhook`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Receives signed WebSub Atom XML notifications when a connected YouTube Channel publishes or updates a video and records it in CRM (zero polling).
+         * @summary Receives signed WebSub Atom XML notifications when a connected YouTube Channel publishes or updates a video and records it in CRM (zero polling).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderYoutubeWebhook: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/provider/youtube/webhook`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -3245,6 +5130,20 @@ export const ProviderApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deleteProviderGithubReposByRepoPages(repo, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ProviderApi.deleteProviderGithubReposByRepoPages']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Deletes or cancels an event from the signed-in caller\'s Google Calendar.
+         * @summary Deletes or cancels an event from the signed-in caller\'s Google Calendar.
+         * @param {string} id ID is the Google Calendar event ID from the :id path parameter.
+         * @param {string} [calendarId] CalendarID selects which calendar holds the event (defaults to \&quot;primary\&quot;).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteProviderGoogleCalendarEventsById(id: string, calendarId?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderGoogleCalendarDeleteEventOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteProviderGoogleCalendarEventsById(id, calendarId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.deleteProviderGoogleCalendarEventsById']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -3398,7 +5297,22 @@ export const ProviderApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Lists the GitHub repositories the caller may work on, most recently pushed first, searched and paged on the server.  A person who connected their own GitHub sees what their token reaches in this App\'s installations. An org admin who has not sees every repository in the installations their org holds. Anyone else gets an empty page with connected:false, which is the console\'s cue to ask them to connect.
+         * Lists pull requests across the caller\'s connected GitHub repositories (up to the 20 most-recently-pushed repositories), or narrowed to one repository via `repo=owner/name`. When the caller has no connected GitHub account or org installation, answers 200 with connected:false and an empty list.
+         * @summary Lists pull requests across the caller\'s connected GitHub repositories (up to the 20 most-recently-pushed repositories), or narrowed to one repository via `repo=owner/name`.
+         * @param {string} [repo] Repo narrows the list to one connected repository (\&quot;owner/name\&quot;). When empty, lists across up to the 20 most-recently-pushed connected repositories.
+         * @param {string} [state] State filters pull requests by GitHub state: \&quot;open\&quot; (default), \&quot;closed\&quot; or \&quot;all\&quot;.
+         * @param {number} [limit] Limit caps how many pull requests are returned: 1 to 100, default 30.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getProviderGithubPulls(repo?: string, state?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderGithubPullsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getProviderGithubPulls(repo, state, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.getProviderGithubPulls']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists the GitHub repositories the caller may work on, most recently pushed first, searched and paged on the server.  A person who connected their own GitHub sees what their token reaches in this App\'s installations. An org admin who has not sees every repository in the installations their org holds (with connected:true whenever the org holds an active installation, even with zero repositories). Anyone else gets an empty page with connected:false, which is the console\'s cue to ask them to connect.
          * @summary Lists the GitHub repositories the caller may work on, most recently pushed first, searched and paged on the server.
          * @param {string} [q] Q keeps repositories whose owner/name contains it, case-insensitively.
          * @param {string} [owner] Owner keeps one GitHub account\&#39;s repositories — an org or a user login.
@@ -3428,6 +5342,37 @@ export const ProviderApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getProviderGithubReposByOwnerByRepoBranches(owner, repo, q, limit, after, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ProviderApi.getProviderGithubReposByOwnerByRepoBranches']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists pull requests on one connected GitHub repository, most recently updated first. The repository must be in the caller\'s connected set or this answers 404.
+         * @summary Lists pull requests on one connected GitHub repository, most recently updated first.
+         * @param {string} owner Owner is the GitHub account that holds the repository.
+         * @param {string} repo Repo is the repository\&#39;s name within that account.
+         * @param {string} [state] State filters pull requests by GitHub state: \&quot;open\&quot; (default), \&quot;closed\&quot; or \&quot;all\&quot;.
+         * @param {number} [limit] Limit caps how many pull requests are returned: 1 to 100, default 30.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getProviderGithubReposByOwnerByRepoPulls(owner: string, repo: string, state?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderGithubPullsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getProviderGithubReposByOwnerByRepoPulls(owner, repo, state, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.getProviderGithubReposByOwnerByRepoPulls']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reads one pull request on a connected GitHub repository, including its changed files, commit statuses, check runs and mergeability. The repository must be in the caller\'s connected set or this answers 404.
+         * @summary Reads one pull request on a connected GitHub repository, including its changed files, commit statuses, check runs and mergeability.
+         * @param {string} owner Owner is the GitHub account that holds the repository.
+         * @param {string} repo Repo is the repository\&#39;s name within that account.
+         * @param {number} number Number is the pull request number within the repository.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getProviderGithubReposByOwnerByRepoPullsByNumber(owner: string, repo: string, number: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderGithubPullDetailOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getProviderGithubReposByOwnerByRepoPullsByNumber(owner, repo, number, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.getProviderGithubReposByOwnerByRepoPullsByNumber']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -3480,8 +5425,85 @@ export const ProviderApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Reports whether the caller has connected their own Google account in the org they act in, and as whom.
-         * @summary Reports whether the caller has connected their own Google account in the org they act in, and as whom.
+         * Lists upcoming or matching events on the signed-in caller\'s Google Calendar (defaulting to the \"primary\" calendar).
+         * @summary Lists upcoming or matching events on the signed-in caller\'s Google Calendar (defaulting to the \"primary\" calendar).
+         * @param {string} [calendarId] CalendarID selects which calendar to query (defaults to \&quot;primary\&quot;).
+         * @param {string} [timeMin] TimeMin is an optional RFC 3339 lower bound (inclusive) for event end times.
+         * @param {string} [timeMax] TimeMax is an optional RFC 3339 upper bound (exclusive) for event start times.
+         * @param {string} [q] Q is an optional free-text search query across summary, description, location, and attendees.
+         * @param {number} [maxResults] MaxResults caps how many events are returned per page (1-100, default 25).
+         * @param {string} [pageToken] PageToken continues listing from the previous response\&#39;s nextPageToken.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getProviderGoogleCalendarEvents(calendarId?: string, timeMin?: string, timeMax?: string, q?: string, maxResults?: number, pageToken?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderGoogleCalendarListEventsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getProviderGoogleCalendarEvents(calendarId, timeMin, timeMax, q, maxResults, pageToken, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.getProviderGoogleCalendarEvents']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists or searches files in the signed-in caller\'s own Google Drive. Supports optional Drive query expressions, parent folder scoping, pagination, and Shared Drives.
+         * @summary Lists or searches files in the signed-in caller\'s own Google Drive.
+         * @param {string} [q] Q is an optional Google Drive query expression, e.g. \&quot;name contains \&#39;proposal\&#39;\&quot;.
+         * @param {string} [folderId] FolderID restricts results to direct children of the given Drive folder ID.
+         * @param {number} [pageSize] PageSize caps how many files are returned per page (1-100, default 25).
+         * @param {string} [pageToken] PageToken continues listing from the previous response\&#39;s nextPageToken.
+         * @param {boolean} [includeSharedDrives] IncludeSharedDrives includes items from Shared Drives in addition to My Drive when true.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getProviderGoogleDriveFiles(q?: string, folderId?: string, pageSize?: number, pageToken?: string, includeSharedDrives?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderGoogleDriveListFilesOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getProviderGoogleDriveFiles(q, folderId, pageSize, pageToken, includeSharedDrives, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.getProviderGoogleDriveFiles']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Retrieves metadata for one file in the caller\'s Google Drive and optionally exports or downloads its text content (Google Docs as text/plain, Sheets as text/csv, Slides as text/plain, and text-based files capped at 256 KiB).
+         * @summary Retrieves metadata for one file in the caller\'s Google Drive and optionally exports or downloads its text content (Google Docs as text/plain, Sheets as text/csv, Slides as text/plain, and text-based files capped at 256 KiB).
+         * @param {string} id ID is the Google Drive file ID from the :id path parameter.
+         * @param {boolean} [includeContent] IncludeContent exports or downloads readable text content alongside metadata when true (Google Docs as text/plain, Sheets as text/csv, Slides as text/plain, and plain text/JSON/Markdown/XML files capped at 256 KiB).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getProviderGoogleDriveFilesById(id: string, includeContent?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderGoogleDriveFileDetailOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getProviderGoogleDriveFilesById(id, includeContent, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.getProviderGoogleDriveFilesById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists or searches messages in the signed-in caller\'s Gmail mailbox and returns header summaries (subject, from, to, date, snippet).
+         * @summary Lists or searches messages in the signed-in caller\'s Gmail mailbox and returns header summaries (subject, from, to, date, snippet).
+         * @param {string} [q] Q is an optional Gmail search query, e.g. \&quot;from:alice@example.com is:unread\&quot;.
+         * @param {number} [maxResults] MaxResults caps how many messages are returned per page (1-50, default 20).
+         * @param {string} [pageToken] PageToken continues listing from the previous response\&#39;s nextPageToken.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getProviderGoogleGmailMessages(q?: string, maxResults?: number, pageToken?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderGoogleGmailListMessagesOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getProviderGoogleGmailMessages(q, maxResults, pageToken, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.getProviderGoogleGmailMessages']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reads one full Gmail message (headers and decoded UTF-8 body, safely capped at 256 KiB) from the signed-in caller\'s mailbox.
+         * @summary Reads one full Gmail message (headers and decoded UTF-8 body, safely capped at 256 KiB) from the signed-in caller\'s mailbox.
+         * @param {string} id ID is the Gmail message ID from the :id path parameter.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getProviderGoogleGmailMessagesById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderGoogleGmailMessageOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getProviderGoogleGmailMessagesById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.getProviderGoogleGmailMessagesById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reports whether the caller has connected their own Google Workspace account in the org they act in, as whom, and which capabilities (Drive, Gmail read/send, Calendar) are granted.
+         * @summary Reports whether the caller has connected their own Google Workspace account in the org they act in, as whom, and which capabilities (Drive, Gmail read/send, Calendar) are granted.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -3501,6 +5523,87 @@ export const ProviderApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getProviderGoogleUserCallback(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ProviderApi.getProviderGoogleUserCallback']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Answers LinkedIn webhook CRC challenge requests.
+         * @summary Answers LinkedIn webhook CRC challenge requests.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getProviderLinkedinWebhook(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getProviderLinkedinWebhook(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.getProviderLinkedinWebhook']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Meta calls this once when the Facebook Page Messenger and Instagram Direct webhook is subscribed, carrying META_WEBHOOK_VERIFY_TOKEN and a challenge to echo. The token is compared in constant time before echoing the challenge.
+         * @summary Meta Messenger & Instagram DM subscription challenge
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getProviderMetaMessagingWebhook(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getProviderMetaMessagingWebhook(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.getProviderMetaMessagingWebhook']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Queries the connected QuickBooks Online company\'s Chart of Accounts (`SELECT * FROM Account MAXRESULTS 1000`) using the org\'s KMS-custodied OAuth credential, automatically rotating expiring access tokens before calling Intuit.
+         * @summary Queries the connected QuickBooks Online company\'s Chart of Accounts (`SELECT * FROM Account MAXRESULTS 1000`) using the org\'s KMS-custodied OAuth credential, automatically rotating expiring access tokens before calling Intuit.
+         * @param {string} [realmId] RealmID selects which connected QuickBooks company to query; optional when only one company is connected.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getProviderQuickbooksAccounts(realmId?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderQuickbooksQueryOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getProviderQuickbooksAccounts(realmId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.getProviderQuickbooksAccounts']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists every QuickBooks Online company connected for the caller\'s org, including each company\'s Intuit realmId, display label, connection timestamp, and access-token expiry. Tokens stay sealed in KMS and never appear in the response.
+         * @summary Lists every QuickBooks Online company connected for the caller\'s org, including each company\'s Intuit realmId, display label, connection timestamp, and access-token expiry.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getProviderQuickbooksCompanies(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderQuickbooksCompaniesOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getProviderQuickbooksCompanies(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.getProviderQuickbooksCompanies']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Fetches a live financial report (`ProfitAndLoss`, `BalanceSheet`, `TrialBalance`, or `GeneralLedger`) from QuickBooks Online for a connected company over an optional `start_date`..`end_date` window under `Accrual` (default) or `Cash` basis.
+         * @summary Fetches a live financial report (`ProfitAndLoss`, `BalanceSheet`, `TrialBalance`, or `GeneralLedger`) from QuickBooks Online for a connected company over an optional `start_date`..`end_date` window under `Accrual` (default) or `Cash` basis.
+         * @param {string} report Report is the QuickBooks Online report name from the :report path parameter: ProfitAndLoss, BalanceSheet, TrialBalance, or GeneralLedger.
+         * @param {string} [realmId] RealmID selects which connected QuickBooks company to query; optional when only one company is connected.
+         * @param {string} [startDate] StartDate is the optional report start date in YYYY-MM-DD format.
+         * @param {string} [endDate] EndDate is the optional report end date in YYYY-MM-DD format.
+         * @param {string} [accountingMethod] AccountingMethod selects \&quot;Accrual\&quot; (default) or \&quot;Cash\&quot; accounting basis.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getProviderQuickbooksReportsByReport(report: string, realmId?: string, startDate?: string, endDate?: string, accountingMethod?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderQuickbooksReportOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getProviderQuickbooksReportsByReport(report, realmId, startDate, endDate, accountingMethod, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.getProviderQuickbooksReportsByReport']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Queries live transaction records (`JournalEntry`, `Purchase`, `Invoice`, `Bill`, or `Deposit`) from a connected QuickBooks Online company.
+         * @summary Queries live transaction records (`JournalEntry`, `Purchase`, `Invoice`, `Bill`, or `Deposit`) from a connected QuickBooks Online company.
+         * @param {string} [realmId] RealmID selects which connected QuickBooks company to query; optional when only one company is connected.
+         * @param {string} [entity] Entity selects the QuickBooks transaction entity: JournalEntry (default), Purchase, Invoice, Bill, or Deposit.
+         * @param {number} [max] Max caps the maximum number of records returned (1..1000, default 200).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getProviderQuickbooksTransactions(realmId?: string, entity?: string, max?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderQuickbooksQueryOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getProviderQuickbooksTransactions(realmId, entity, max, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.getProviderQuickbooksTransactions']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -3668,6 +5771,18 @@ export const ProviderApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Echoes Meta Threads webhook verification challenges.
+         * @summary Echoes Meta Threads webhook verification challenges.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getProviderThreadsWebhook(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getProviderThreadsWebhook(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.getProviderThreadsWebhook']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Completes an X consent that arrived on the twitter spelling of the callback. The consent URL this process sends is /v1/provider/x/callback. The X app is also registered at this address, so a browser sent there still finishes the same flow. State is signed for provider x, and the answer is a redirect.
          * @summary Completes an X consent that arrived on the twitter spelling of the callback.
          * @param {*} [options] Override http request option.
@@ -3702,6 +5817,60 @@ export const ProviderApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getProviderWhatsappWebhook(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ProviderApi.getProviderWhatsappWebhook']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Answers X Account Activity API CRC verification challenges using HMAC-SHA256.
+         * @summary Answers X Account Activity API CRC verification challenges using HMAC-SHA256.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getProviderXDmWebhook(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getProviderXDmWebhook(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.getProviderXDmWebhook']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Echoes PubSubHubbub / WebSub subscription challenges for YouTube Channel push notifications.
+         * @summary Echoes PubSubHubbub / WebSub subscription challenges for YouTube Channel push notifications.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getProviderYoutubeWebhook(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getProviderYoutubeWebhook(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.getProviderYoutubeWebhook']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Edits an existing pull request (title, body, state or base branch) on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+         * @summary Edits an existing pull request (title, body, state or base branch) on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+         * @param {string} owner Owner is the GitHub account that holds the repository.
+         * @param {string} repo Repo is the repository\&#39;s name within that account.
+         * @param {number} number Number is the pull request number within the repository.
+         * @param {ProviderGithubPullUpdateIn} providerGithubPullUpdateIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async patchProviderGithubReposByOwnerByRepoPullsByNumber(owner: string, repo: string, number: number, providerGithubPullUpdateIn: ProviderGithubPullUpdateIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderGithubPull>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.patchProviderGithubReposByOwnerByRepoPullsByNumber(owner, repo, number, providerGithubPullUpdateIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.patchProviderGithubReposByOwnerByRepoPullsByNumber']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Updates one or more fields of an existing event on the signed-in caller\'s Google Calendar.
+         * @summary Updates one or more fields of an existing event on the signed-in caller\'s Google Calendar.
+         * @param {string} id ID is the Google Calendar event ID from the :id path parameter.
+         * @param {ProviderGoogleCalendarUpdateEventIn} providerGoogleCalendarUpdateEventIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async patchProviderGoogleCalendarEventsById(id: string, providerGoogleCalendarUpdateEventIn: ProviderGoogleCalendarUpdateEventIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderGoogleCalendarEvent>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.patchProviderGoogleCalendarEventsById(id, providerGoogleCalendarUpdateEventIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.patchProviderGoogleCalendarEventsById']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -3840,7 +6009,20 @@ export const ProviderApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Receives the forge\'s workflow_job delivery. The signature over the raw body is checked against the secret at KMS forge.WebhookRef before anything is decoded; a queued job becomes one ephemeral runner Job on the cluster, minted a registration token for exactly that job. Every other action is answered 200 and ignored.
+         * Sends a Facebook Page Messenger direct message for the calling org via its connected Facebook Page and records the outbound DM interaction.
+         * @summary Sends a Facebook Page Messenger direct message for the calling org via its connected Facebook Page and records the outbound DM interaction.
+         * @param {ProviderMetaSurfaceDMSendIn} providerMetaSurfaceDMSendIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderFacebookDm(providerMetaSurfaceDMSendIn: ProviderMetaSurfaceDMSendIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderMetaDMSendOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderFacebookDm(providerMetaSurfaceDMSendIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderFacebookDm']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Receives Hanzo Factory\'s workflow_job delivery. The signature over the raw body is checked against the secret at KMS forge.WebhookRef before anything is decoded; a queued job becomes one ephemeral runner Job on the cluster, started for exactly that job: its runner takes that job and no other, under its org\'s own runner credential, which only the pod\'s broker holds. A job of a pull request, of any action, also writes what its commit\'s runs say to GitHub as the commit status hanzo/ci. Every other action is answered 200 and ignored.
          * @summary Forge workflow_job webhook
          * @param {ForgeJob} [forgeJob] 
          * @param {*} [options] Override http request option.
@@ -3853,8 +6035,8 @@ export const ProviderApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Forks a granted repository.  GitHub\'s fork is ASYNCHRONOUS: it answers 202 with the target repo and populates it in the background, and it answers the same 202 when the fork already exists. So this reports what GitHub said rather than waiting — a call that blocked until the clone finished would time out on a large repository and tell the caller nothing it does not already know.
-         * @summary Forks a granted repository.
+         * Forks either an owner-qualified repository (\"owner/repo\", using the caller\'s connected personal GitHub OAuth token or a matching installation grant) or a bare repository name granted to the org\'s installation.  GitHub\'s fork is ASYNCHRONOUS: it answers 202 with the target repo and populates it in the background, and it answers the same 202 when the fork already exists. So this reports what GitHub said rather than waiting — a call that blocked until the clone finished would time out on a large repository and tell the caller nothing it does not already know.
+         * @summary Forks either an owner-qualified repository (\"owner/repo\", using the caller\'s connected personal GitHub OAuth token or a matching installation grant) or a bare repository name granted to the org\'s installation.
          * @param {ProviderGithubForkReq} providerGithubForkReq 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3876,6 +6058,66 @@ export const ProviderApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderGithubIssuesBackfill(providerGithubBackfillIn, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderGithubIssuesBackfill']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Creates a repository on GitHub under the caller\'s connected personal GitHub account (when org is omitted) or under a GitHub organization (when org is set).  Creating under a personal account uses the caller\'s connected GitHub user OAuth token (/v1/provider/github/user/connect). Creating under a GitHub organization prefers the caller\'s connected GitHub user token and falls back to the org\'s bound GitHub App installation token when that installation is an Organization. If a repository with the same name already exists on the target account (422), the existing repository is fetched and returned idempotently with existing:true. When link_repo is set, the repository\'s clone URL is also registered as an outbound mirror target on that Hanzo Git repository.
+         * @summary Creates a repository on GitHub under the caller\'s connected personal GitHub account (when org is omitted) or under a GitHub organization (when org is set).
+         * @param {ProviderGithubCreateRepoReq} providerGithubCreateRepoReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderGithubRepos(providerGithubCreateRepoReq: ProviderGithubCreateRepoReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderGithubCreateRepoOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderGithubRepos(providerGithubCreateRepoReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderGithubRepos']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Opens a new pull request on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+         * @summary Opens a new pull request on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+         * @param {string} owner Owner is the GitHub account that holds the repository.
+         * @param {string} repo Repo is the repository\&#39;s name within that account.
+         * @param {ProviderGithubPullCreateIn} providerGithubPullCreateIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderGithubReposByOwnerByRepoPulls(owner: string, repo: string, providerGithubPullCreateIn: ProviderGithubPullCreateIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderGithubPull>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderGithubReposByOwnerByRepoPulls(owner, repo, providerGithubPullCreateIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderGithubReposByOwnerByRepoPulls']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Posts a conversation comment on a pull request on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+         * @summary Posts a conversation comment on a pull request on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+         * @param {string} owner Owner is the GitHub account that holds the repository.
+         * @param {string} repo Repo is the repository\&#39;s name within that account.
+         * @param {number} number Number is the pull request number within the repository.
+         * @param {ProviderGithubPullCommentIn} providerGithubPullCommentIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderGithubReposByOwnerByRepoPullsByNumberComments(owner: string, repo: string, number: number, providerGithubPullCommentIn: ProviderGithubPullCommentIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderGithubPullCommentOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderGithubReposByOwnerByRepoPullsByNumberComments(owner, repo, number, providerGithubPullCommentIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderGithubReposByOwnerByRepoPullsByNumberComments']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Merges one pull request on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+         * @summary Merges one pull request on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+         * @param {string} owner Owner is the GitHub account that holds the repository.
+         * @param {string} repo Repo is the repository\&#39;s name within that account.
+         * @param {number} number Number is the pull request number within the repository.
+         * @param {ProviderGithubPullMergeIn} providerGithubPullMergeIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderGithubReposByOwnerByRepoPullsByNumberMerge(owner: string, repo: string, number: number, providerGithubPullMergeIn: ProviderGithubPullMergeIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderGithubPullMergeOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderGithubReposByOwnerByRepoPullsByNumberMerge(owner, repo, number, providerGithubPullMergeIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderGithubReposByOwnerByRepoPullsByNumberMerge']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -3982,8 +6224,112 @@ export const ProviderApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Finishes connecting the caller\'s Google account: it takes the authorization the callback parked, trades it for the person\'s tokens, and seals them. Only the person who started the flow can complete it — another person\'s grant id is simply not found — and a grant completes once. A grant that leaves out sending mail, or offline access, is refused and nothing is kept: a connection that cannot send is not one this surface offers.
-         * @summary Finishes connecting the caller\'s Google account: it takes the authorization the callback parked, trades it for the person\'s tokens, and seals them.
+         * Creates a project on GitLab under the org\'s connected GitLab personal namespace (when group is omitted) or under a GitLab group (when group is set).  The credential is read from the org\'s KMS-custodied GitLab OAuth token (/v1/provider/gitlab/connect) and is never echoed in responses or logs. If a project with the same path already exists in the target namespace (HTTP 400 \"has already been taken\"), the existing project is fetched and returned idempotently with existing:true. When link_repo is set, the project\'s HTTPS clone URL is registered as an outbound mirror target on that Hanzo Git repository; when sync_webhook is true (or link_repo is set with a configured webhook/sync secret), a GitLab webhook for push, tag_push, issues, merge_requests, note, and pipeline events to https://api.hanzo.ai/v1/provider/gitlab/webhook is ensured idempotently.
+         * @summary Creates a project on GitLab under the org\'s connected GitLab personal namespace (when group is omitted) or under a GitLab group (when group is set).
+         * @param {ProviderGitlabCreateProjectReq} providerGitlabCreateProjectReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderGitlabProjects(providerGitlabCreateProjectReq: ProviderGitlabCreateProjectReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderGitlabCreateProjectOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderGitlabProjects(providerGitlabCreateProjectReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderGitlabProjects']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * The address GitLab delivers Merge Request, Issue, Note, and Push hooks to. Each verified delivery is handed to the automations engine as a verified `gitlab` trigger (skipping bot actors to prevent automation loops), enabling unified tri-forge (Factory, GitHub, GitLab) triage into Hanzo Inbox.  Authentication is the secret token GitLab echoes in `X-Gitlab-Token`, verified fail-closed in constant time against the organization\'s KMS secret (with `GITLAB_WEBHOOK_SECRET` fallback for group/system hooks). Missing or invalid tokens are refused with 401; unknown organizations and unsupported event kinds answer a benign 200 so GitLab does not retry-storm.  The caller here is the PLATFORM, not a Hanzo tenant, so there is no bearer and no principal. The signature check IS the authentication, and it fails closed. The tenant is never read from the payload either: it is resolved from the verified platform identifier through the connection map, so an event from a workspace nobody connected does nothing. Refusals are written with their own status rather than being flattened to a 500, so a rejected signature reads as 401 and a malformed body as 400.
+         * @summary GitLab webhook
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderGitlabWebhook(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderGitlabWebhook(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderGitlabWebhook']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Creates a new event on the signed-in caller\'s Google Calendar and records the mutation in the audit trail.
+         * @summary Creates a new event on the signed-in caller\'s Google Calendar and records the mutation in the audit trail.
+         * @param {ProviderGoogleCalendarCreateEventIn} providerGoogleCalendarCreateEventIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderGoogleCalendarEvents(providerGoogleCalendarCreateEventIn: ProviderGoogleCalendarCreateEventIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderGoogleCalendarEvent>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderGoogleCalendarEvents(providerGoogleCalendarCreateEventIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderGoogleCalendarEvents']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Uploads a new file or updates an existing file (when fileId is provided) in the signed-in caller\'s Google Drive using multipart upload. Accepts either plain UTF-8 text (`content`) or base64 binary (`contentBase64`).
+         * @summary Uploads a new file or updates an existing file (when fileId is provided) in the signed-in caller\'s Google Drive using multipart upload.
+         * @param {ProviderGoogleDriveUploadFileIn} providerGoogleDriveUploadFileIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderGoogleDriveFiles(providerGoogleDriveUploadFileIn: ProviderGoogleDriveUploadFileIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderGoogleDriveFile>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderGoogleDriveFiles(providerGoogleDriveUploadFileIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderGoogleDriveFiles']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Grants access to a file or folder in the signed-in caller\'s Google Drive by email, domain, or anyone-with-link.
+         * @summary Grants access to a file or folder in the signed-in caller\'s Google Drive by email, domain, or anyone-with-link.
+         * @param {string} id ID is the Google Drive file or folder ID from the :id path parameter.
+         * @param {ProviderGoogleDriveShareFileIn} providerGoogleDriveShareFileIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderGoogleDriveFilesByIdShare(id: string, providerGoogleDriveShareFileIn: ProviderGoogleDriveShareFileIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderGoogleDriveShareOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderGoogleDriveFilesByIdShare(id, providerGoogleDriveShareFileIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderGoogleDriveFilesByIdShare']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Creates a folder in the signed-in caller\'s Google Drive, optionally inside a parent folder.
+         * @summary Creates a folder in the signed-in caller\'s Google Drive, optionally inside a parent folder.
+         * @param {ProviderGoogleDriveCreateFolderIn} providerGoogleDriveCreateFolderIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderGoogleDriveFolders(providerGoogleDriveCreateFolderIn: ProviderGoogleDriveCreateFolderIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderGoogleDriveFile>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderGoogleDriveFolders(providerGoogleDriveCreateFolderIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderGoogleDriveFolders']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Creates a draft email in the signed-in caller\'s Gmail account. The From header is always the caller\'s connected Google address.
+         * @summary Creates a draft email in the signed-in caller\'s Gmail account.
+         * @param {ProviderGoogleGmailCreateDraftIn} providerGoogleGmailCreateDraftIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderGoogleGmailDrafts(providerGoogleGmailCreateDraftIn: ProviderGoogleGmailCreateDraftIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderGoogleGmailDraftOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderGoogleGmailDrafts(providerGoogleGmailCreateDraftIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderGoogleGmailDrafts']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Sends an email directly from the signed-in caller\'s connected Gmail account. The From header is always derived from the caller\'s own Google connection and every send is recorded in the audit trail.
+         * @summary Sends an email directly from the signed-in caller\'s connected Gmail account.
+         * @param {ProviderGoogleGmailSendIn} providerGoogleGmailSendIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderGoogleGmailSend(providerGoogleGmailSendIn: ProviderGoogleGmailSendIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderGoogleGmailSendOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderGoogleGmailSend(providerGoogleGmailSendIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderGoogleGmailSend']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Finishes connecting the caller\'s Google Workspace account: it takes the authorization the callback parked, trades it for the person\'s tokens, and seals them. Only the person who started the flow can complete it — another person\'s grant id is simply not found — and a grant completes once. A grant that leaves out all Workspace scopes (Drive, Gmail, Calendar), or offline access, is refused and nothing is kept.
+         * @summary Finishes connecting the caller\'s Google Workspace account: it takes the authorization the callback parked, trades it for the person\'s tokens, and seals them.
          * @param {ProviderGoogleUserCompleteIn} providerGoogleUserCompleteIn 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3995,8 +6341,8 @@ export const ProviderApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Begins connecting the caller\'s own Google account: it answers Google\'s consent page, asking offline access to send mail as them, carrying a state signed for this org and this person. Every member may connect their own; it grants nothing the person does not already hold at Google.
-         * @summary Begins connecting the caller\'s own Google account: it answers Google\'s consent page, asking offline access to send mail as them, carrying a state signed for this org and this person.
+         * Begins connecting the caller\'s own Google Workspace account: it answers Google\'s consent page, asking offline access for Drive, Gmail, and Calendar by default (or the caller\'s selected services/mode), with incremental scope inclusion and a state signed for this org and this person. Every member may connect their own; it grants nothing the person does not already hold at Google.
+         * @summary Begins connecting the caller\'s own Google Workspace account: it answers Google\'s consent page, asking offline access for Drive, Gmail, and Calendar by default (or the caller\'s selected services/mode), with incremental scope inclusion and a state signed for this org and this person.
          * @param {ProviderGoogleUserConnectIn} providerGoogleUserConnectIn 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -4017,6 +6363,19 @@ export const ProviderApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderGoogleUserDisconnect(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderGoogleUserDisconnect']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Sends an Instagram Direct message for the calling org via its connected Instagram Professional account and records the outbound DM interaction.
+         * @summary Sends an Instagram Direct message for the calling org via its connected Instagram Professional account and records the outbound DM interaction.
+         * @param {ProviderMetaSurfaceDMSendIn} providerMetaSurfaceDMSendIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderInstagramDm(providerMetaSurfaceDMSendIn: ProviderMetaSurfaceDMSendIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderMetaDMSendOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderInstagramDm(providerMetaSurfaceDMSendIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderInstagramDm']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -4068,6 +6427,56 @@ export const ProviderApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderLinearWebhook(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderLinearWebhook']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Verifies X-LI-Signature and forwards LinkedIn Page/Lead events into CRM.
+         * @summary Verifies X-LI-Signature and forwards LinkedIn Page/Lead events into CRM.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderLinkedinWebhook(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderLinkedinWebhook(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderLinkedinWebhook']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Sends a Facebook Page Messenger or Instagram Direct message for the calling org via the org\'s connected Meta account and records the outbound DM interaction in the org\'s CRM/event plane.
+         * @summary Sends a Facebook Page Messenger or Instagram Direct message for the calling org via the org\'s connected Meta account and records the outbound DM interaction in the org\'s CRM/event plane.
+         * @param {ProviderMetaDMSendIn} providerMetaDMSendIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderMetaMessagingSend(providerMetaDMSendIn: ProviderMetaDMSendIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderMetaDMSendOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderMetaMessagingSend(providerMetaDMSendIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderMetaMessagingSend']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * One inbound Messaging delivery from Meta Graph webhooks for Facebook Page Messenger or Instagram Direct. Authenticity is the X-Hub-Signature-256 HMAC over the raw request body verified against META_APP_SECRET before decoding. Normalized inbound messages are resolved to the owning org by Page or Instagram account id and forwarded best-effort into the org\'s CRM and event planes.  The answer is acknowledged immediately and the work happens afterwards, because every one of these platforms times out a slow webhook. Duplicate deliveries are absorbed durably, so a platform retry of an event that already ran never runs it a second time or bills for it twice. When the agent pool is full nothing at all is recorded and the delivery is refused as retriable, so the message is re-delivered later rather than being lost or half-processed.
+         * @summary Meta Messenger & Instagram DM webhook
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderMetaMessagingWebhook(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderMetaMessagingWebhook(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderMetaMessagingWebhook']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Creates (or idempotently resolves) and links GitHub and/or GitLab outbound mirrors for a Hanzo Factory repository in one call.  At least one of github.enabled or gitlab.enabled must be true. Each enabled provider is invoked independently with link_repo set to the Factory repository, and per-provider outcomes are returned so partial success (for example GitHub created and linked while GitLab requires OAuth connect) is clearly reported without losing the successful mirror.
+         * @summary Creates (or idempotently resolves) and links GitHub and/or GitLab outbound mirrors for a Hanzo Factory repository in one call.
+         * @param {ProviderMirrorSetupReq} providerMirrorSetupReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderMirrorsSetup(providerMirrorSetupReq: ProviderMirrorSetupReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderMirrorSetupOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderMirrorsSetup(providerMirrorSetupReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderMirrorsSetup']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -4195,6 +6604,30 @@ export const ProviderApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Verifies X-Hub-Signature-256 and records Threads replies/mentions in CRM.
+         * @summary Verifies X-Hub-Signature-256 and records Threads replies/mentions in CRM.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderThreadsWebhook(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderThreadsWebhook(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderThreadsWebhook']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Verifies TikTok-Signature (t=<unix>,s=<hmac_sha256_hex>) over `<timestamp>.<raw_body>` or `<raw_body>` and pushes TikTok video/comment events to CRM.
+         * @summary Verifies TikTok-Signature (t=<unix>,s=<hmac_sha256_hex>) over `<timestamp>.<raw_body>` or `<raw_body>` and pushes TikTok video/comment events to CRM.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderTiktokWebhook(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderTiktokWebhook(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderTiktokWebhook']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Creates a group on the org\'s WhatsApp number and returns its invite link.  Org admin, because the group speaks as the org\'s number and the invite link admits anyone who holds it.
          * @summary Creates a group on the org\'s WhatsApp number and returns its invite link.
          * @param {ProviderWhatsappGroupIn} providerWhatsappGroupIn 
@@ -4217,6 +6650,43 @@ export const ProviderApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderWhatsappWebhook(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderWhatsappWebhook']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Sends a direct message over the caller organization\'s connected X (Twitter) account and captures the outbound interaction into CRM.
+         * @summary Sends a direct message over the caller organization\'s connected X (Twitter) account and captures the outbound interaction into CRM.
+         * @param {ProviderXDMSendIn} providerXDMSendIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderXDm(providerXDMSendIn: ProviderXDMSendIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProviderXDMSendOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderXDm(providerXDMSendIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderXDm']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Verifies X Account Activity signatures and captures inbound/outbound X DM events into CRM in real time (zero polling).
+         * @summary Verifies X Account Activity signatures and captures inbound/outbound X DM events into CRM in real time (zero polling).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderXDmWebhook(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderXDmWebhook(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderXDmWebhook']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Receives signed WebSub Atom XML notifications when a connected YouTube Channel publishes or updates a video and records it in CRM (zero polling).
+         * @summary Receives signed WebSub Atom XML notifications when a connected YouTube Channel publishes or updates a video and records it in CRM (zero polling).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postProviderYoutubeWebhook(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderYoutubeWebhook(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderYoutubeWebhook']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -4275,6 +6745,16 @@ export const ProviderApiFactory = function (configuration?: Configuration, baseP
          */
         deleteProviderGithubReposByRepoPages(requestParameters: ProviderApiDeleteProviderGithubReposByRepoPagesRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGithubPagesDisabledOut> {
             return localVarFp.deleteProviderGithubReposByRepoPages(requestParameters.repo, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Deletes or cancels an event from the signed-in caller\'s Google Calendar.
+         * @summary Deletes or cancels an event from the signed-in caller\'s Google Calendar.
+         * @param {ProviderApiDeleteProviderGoogleCalendarEventsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteProviderGoogleCalendarEventsById(requestParameters: ProviderApiDeleteProviderGoogleCalendarEventsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGoogleCalendarDeleteEventOut> {
+            return localVarFp.deleteProviderGoogleCalendarEventsById(requestParameters.id, requestParameters.calendarId, options).then((request) => request(axios, basePath));
         },
         /**
          * Takes back one of this app\'s messages: DELETE /v1/provider/slack/messages.
@@ -4390,7 +6870,17 @@ export const ProviderApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.getProviderGithubInstallations(options).then((request) => request(axios, basePath));
         },
         /**
-         * Lists the GitHub repositories the caller may work on, most recently pushed first, searched and paged on the server.  A person who connected their own GitHub sees what their token reaches in this App\'s installations. An org admin who has not sees every repository in the installations their org holds. Anyone else gets an empty page with connected:false, which is the console\'s cue to ask them to connect.
+         * Lists pull requests across the caller\'s connected GitHub repositories (up to the 20 most-recently-pushed repositories), or narrowed to one repository via `repo=owner/name`. When the caller has no connected GitHub account or org installation, answers 200 with connected:false and an empty list.
+         * @summary Lists pull requests across the caller\'s connected GitHub repositories (up to the 20 most-recently-pushed repositories), or narrowed to one repository via `repo=owner/name`.
+         * @param {ProviderApiGetProviderGithubPullsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderGithubPulls(requestParameters: ProviderApiGetProviderGithubPullsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGithubPullsOut> {
+            return localVarFp.getProviderGithubPulls(requestParameters.repo, requestParameters.state, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists the GitHub repositories the caller may work on, most recently pushed first, searched and paged on the server.  A person who connected their own GitHub sees what their token reaches in this App\'s installations. An org admin who has not sees every repository in the installations their org holds (with connected:true whenever the org holds an active installation, even with zero repositories). Anyone else gets an empty page with connected:false, which is the console\'s cue to ask them to connect.
          * @summary Lists the GitHub repositories the caller may work on, most recently pushed first, searched and paged on the server.
          * @param {ProviderApiGetProviderGithubReposRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -4408,6 +6898,26 @@ export const ProviderApiFactory = function (configuration?: Configuration, baseP
          */
         getProviderGithubReposByOwnerByRepoBranches(requestParameters: ProviderApiGetProviderGithubReposByOwnerByRepoBranchesRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGithubBranchesOut> {
             return localVarFp.getProviderGithubReposByOwnerByRepoBranches(requestParameters.owner, requestParameters.repo, requestParameters.q, requestParameters.limit, requestParameters.after, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists pull requests on one connected GitHub repository, most recently updated first. The repository must be in the caller\'s connected set or this answers 404.
+         * @summary Lists pull requests on one connected GitHub repository, most recently updated first.
+         * @param {ProviderApiGetProviderGithubReposByOwnerByRepoPullsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderGithubReposByOwnerByRepoPulls(requestParameters: ProviderApiGetProviderGithubReposByOwnerByRepoPullsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGithubPullsOut> {
+            return localVarFp.getProviderGithubReposByOwnerByRepoPulls(requestParameters.owner, requestParameters.repo, requestParameters.state, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reads one pull request on a connected GitHub repository, including its changed files, commit statuses, check runs and mergeability. The repository must be in the caller\'s connected set or this answers 404.
+         * @summary Reads one pull request on a connected GitHub repository, including its changed files, commit statuses, check runs and mergeability.
+         * @param {ProviderApiGetProviderGithubReposByOwnerByRepoPullsByNumberRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderGithubReposByOwnerByRepoPullsByNumber(requestParameters: ProviderApiGetProviderGithubReposByOwnerByRepoPullsByNumberRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGithubPullDetailOut> {
+            return localVarFp.getProviderGithubReposByOwnerByRepoPullsByNumber(requestParameters.owner, requestParameters.repo, requestParameters.number, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns the repo\'s Pages status, live URL, custom domain and build source. The repo is resolved against the org installation\'s GRANTED set, so a caller can never address a repo the App was not granted; 404 when the repo has no Pages site.
@@ -4447,8 +6957,58 @@ export const ProviderApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.getProviderGitlabProjects(options).then((request) => request(axios, basePath));
         },
         /**
-         * Reports whether the caller has connected their own Google account in the org they act in, and as whom.
-         * @summary Reports whether the caller has connected their own Google account in the org they act in, and as whom.
+         * Lists upcoming or matching events on the signed-in caller\'s Google Calendar (defaulting to the \"primary\" calendar).
+         * @summary Lists upcoming or matching events on the signed-in caller\'s Google Calendar (defaulting to the \"primary\" calendar).
+         * @param {ProviderApiGetProviderGoogleCalendarEventsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderGoogleCalendarEvents(requestParameters: ProviderApiGetProviderGoogleCalendarEventsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGoogleCalendarListEventsOut> {
+            return localVarFp.getProviderGoogleCalendarEvents(requestParameters.calendarId, requestParameters.timeMin, requestParameters.timeMax, requestParameters.q, requestParameters.maxResults, requestParameters.pageToken, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists or searches files in the signed-in caller\'s own Google Drive. Supports optional Drive query expressions, parent folder scoping, pagination, and Shared Drives.
+         * @summary Lists or searches files in the signed-in caller\'s own Google Drive.
+         * @param {ProviderApiGetProviderGoogleDriveFilesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderGoogleDriveFiles(requestParameters: ProviderApiGetProviderGoogleDriveFilesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGoogleDriveListFilesOut> {
+            return localVarFp.getProviderGoogleDriveFiles(requestParameters.q, requestParameters.folderId, requestParameters.pageSize, requestParameters.pageToken, requestParameters.includeSharedDrives, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Retrieves metadata for one file in the caller\'s Google Drive and optionally exports or downloads its text content (Google Docs as text/plain, Sheets as text/csv, Slides as text/plain, and text-based files capped at 256 KiB).
+         * @summary Retrieves metadata for one file in the caller\'s Google Drive and optionally exports or downloads its text content (Google Docs as text/plain, Sheets as text/csv, Slides as text/plain, and text-based files capped at 256 KiB).
+         * @param {ProviderApiGetProviderGoogleDriveFilesByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderGoogleDriveFilesById(requestParameters: ProviderApiGetProviderGoogleDriveFilesByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGoogleDriveFileDetailOut> {
+            return localVarFp.getProviderGoogleDriveFilesById(requestParameters.id, requestParameters.includeContent, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists or searches messages in the signed-in caller\'s Gmail mailbox and returns header summaries (subject, from, to, date, snippet).
+         * @summary Lists or searches messages in the signed-in caller\'s Gmail mailbox and returns header summaries (subject, from, to, date, snippet).
+         * @param {ProviderApiGetProviderGoogleGmailMessagesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderGoogleGmailMessages(requestParameters: ProviderApiGetProviderGoogleGmailMessagesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGoogleGmailListMessagesOut> {
+            return localVarFp.getProviderGoogleGmailMessages(requestParameters.q, requestParameters.maxResults, requestParameters.pageToken, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reads one full Gmail message (headers and decoded UTF-8 body, safely capped at 256 KiB) from the signed-in caller\'s mailbox.
+         * @summary Reads one full Gmail message (headers and decoded UTF-8 body, safely capped at 256 KiB) from the signed-in caller\'s mailbox.
+         * @param {ProviderApiGetProviderGoogleGmailMessagesByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderGoogleGmailMessagesById(requestParameters: ProviderApiGetProviderGoogleGmailMessagesByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGoogleGmailMessageOut> {
+            return localVarFp.getProviderGoogleGmailMessagesById(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reports whether the caller has connected their own Google Workspace account in the org they act in, as whom, and which capabilities (Drive, Gmail read/send, Calendar) are granted.
+         * @summary Reports whether the caller has connected their own Google Workspace account in the org they act in, as whom, and which capabilities (Drive, Gmail read/send, Calendar) are granted.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -4463,6 +7023,63 @@ export const ProviderApiFactory = function (configuration?: Configuration, baseP
          */
         getProviderGoogleUserCallback(options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.getProviderGoogleUserCallback(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Answers LinkedIn webhook CRC challenge requests.
+         * @summary Answers LinkedIn webhook CRC challenge requests.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderLinkedinWebhook(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.getProviderLinkedinWebhook(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Meta calls this once when the Facebook Page Messenger and Instagram Direct webhook is subscribed, carrying META_WEBHOOK_VERIFY_TOKEN and a challenge to echo. The token is compared in constant time before echoing the challenge.
+         * @summary Meta Messenger & Instagram DM subscription challenge
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderMetaMessagingWebhook(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.getProviderMetaMessagingWebhook(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Queries the connected QuickBooks Online company\'s Chart of Accounts (`SELECT * FROM Account MAXRESULTS 1000`) using the org\'s KMS-custodied OAuth credential, automatically rotating expiring access tokens before calling Intuit.
+         * @summary Queries the connected QuickBooks Online company\'s Chart of Accounts (`SELECT * FROM Account MAXRESULTS 1000`) using the org\'s KMS-custodied OAuth credential, automatically rotating expiring access tokens before calling Intuit.
+         * @param {ProviderApiGetProviderQuickbooksAccountsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderQuickbooksAccounts(requestParameters: ProviderApiGetProviderQuickbooksAccountsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ProviderQuickbooksQueryOut> {
+            return localVarFp.getProviderQuickbooksAccounts(requestParameters.realmId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists every QuickBooks Online company connected for the caller\'s org, including each company\'s Intuit realmId, display label, connection timestamp, and access-token expiry. Tokens stay sealed in KMS and never appear in the response.
+         * @summary Lists every QuickBooks Online company connected for the caller\'s org, including each company\'s Intuit realmId, display label, connection timestamp, and access-token expiry.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderQuickbooksCompanies(options?: RawAxiosRequestConfig): AxiosPromise<ProviderQuickbooksCompaniesOut> {
+            return localVarFp.getProviderQuickbooksCompanies(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Fetches a live financial report (`ProfitAndLoss`, `BalanceSheet`, `TrialBalance`, or `GeneralLedger`) from QuickBooks Online for a connected company over an optional `start_date`..`end_date` window under `Accrual` (default) or `Cash` basis.
+         * @summary Fetches a live financial report (`ProfitAndLoss`, `BalanceSheet`, `TrialBalance`, or `GeneralLedger`) from QuickBooks Online for a connected company over an optional `start_date`..`end_date` window under `Accrual` (default) or `Cash` basis.
+         * @param {ProviderApiGetProviderQuickbooksReportsByReportRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderQuickbooksReportsByReport(requestParameters: ProviderApiGetProviderQuickbooksReportsByReportRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderQuickbooksReportOut> {
+            return localVarFp.getProviderQuickbooksReportsByReport(requestParameters.report, requestParameters.realmId, requestParameters.startDate, requestParameters.endDate, requestParameters.accountingMethod, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Queries live transaction records (`JournalEntry`, `Purchase`, `Invoice`, `Bill`, or `Deposit`) from a connected QuickBooks Online company.
+         * @summary Queries live transaction records (`JournalEntry`, `Purchase`, `Invoice`, `Bill`, or `Deposit`) from a connected QuickBooks Online company.
+         * @param {ProviderApiGetProviderQuickbooksTransactionsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderQuickbooksTransactions(requestParameters: ProviderApiGetProviderQuickbooksTransactionsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ProviderQuickbooksQueryOut> {
+            return localVarFp.getProviderQuickbooksTransactions(requestParameters.realmId, requestParameters.entity, requestParameters.max, options).then((request) => request(axios, basePath));
         },
         /**
          * Lists Slack conversations for the caller\'s connected workspace. Read next_cursor until empty to discover channels, including private channels or group DMs when types requests them and the bot has their read scopes.
@@ -4584,6 +7201,15 @@ export const ProviderApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.getProviderTelegramLinkCallback(options).then((request) => request(axios, basePath));
         },
         /**
+         * Echoes Meta Threads webhook verification challenges.
+         * @summary Echoes Meta Threads webhook verification challenges.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderThreadsWebhook(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.getProviderThreadsWebhook(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Completes an X consent that arrived on the twitter spelling of the callback. The consent URL this process sends is /v1/provider/x/callback. The X app is also registered at this address, so a browser sent there still finishes the same flow. State is signed for provider x, and the answer is a redirect.
          * @summary Completes an X consent that arrived on the twitter spelling of the callback.
          * @param {*} [options] Override http request option.
@@ -4610,6 +7236,44 @@ export const ProviderApiFactory = function (configuration?: Configuration, baseP
          */
         getProviderWhatsappWebhook(options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.getProviderWhatsappWebhook(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Answers X Account Activity API CRC verification challenges using HMAC-SHA256.
+         * @summary Answers X Account Activity API CRC verification challenges using HMAC-SHA256.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderXDmWebhook(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.getProviderXDmWebhook(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Echoes PubSubHubbub / WebSub subscription challenges for YouTube Channel push notifications.
+         * @summary Echoes PubSubHubbub / WebSub subscription challenges for YouTube Channel push notifications.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getProviderYoutubeWebhook(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.getProviderYoutubeWebhook(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Edits an existing pull request (title, body, state or base branch) on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+         * @summary Edits an existing pull request (title, body, state or base branch) on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+         * @param {ProviderApiPatchProviderGithubReposByOwnerByRepoPullsByNumberRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchProviderGithubReposByOwnerByRepoPullsByNumber(requestParameters: ProviderApiPatchProviderGithubReposByOwnerByRepoPullsByNumberRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGithubPull> {
+            return localVarFp.patchProviderGithubReposByOwnerByRepoPullsByNumber(requestParameters.owner, requestParameters.repo, requestParameters.number, requestParameters.providerGithubPullUpdateIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Updates one or more fields of an existing event on the signed-in caller\'s Google Calendar.
+         * @summary Updates one or more fields of an existing event on the signed-in caller\'s Google Calendar.
+         * @param {ProviderApiPatchProviderGoogleCalendarEventsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchProviderGoogleCalendarEventsById(requestParameters: ProviderApiPatchProviderGoogleCalendarEventsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGoogleCalendarEvent> {
+            return localVarFp.patchProviderGoogleCalendarEventsById(requestParameters.id, requestParameters.providerGoogleCalendarUpdateEventIn, options).then((request) => request(axios, basePath));
         },
         /**
          * Forces a token rotation for a connected connector, ahead of the automatic rotation a token read would do inside the expiry window. Only providers that declare a Refresh support it.
@@ -4711,7 +7375,17 @@ export const ProviderApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.postProviderDiscordInteractions(options).then((request) => request(axios, basePath));
         },
         /**
-         * Receives the forge\'s workflow_job delivery. The signature over the raw body is checked against the secret at KMS forge.WebhookRef before anything is decoded; a queued job becomes one ephemeral runner Job on the cluster, minted a registration token for exactly that job. Every other action is answered 200 and ignored.
+         * Sends a Facebook Page Messenger direct message for the calling org via its connected Facebook Page and records the outbound DM interaction.
+         * @summary Sends a Facebook Page Messenger direct message for the calling org via its connected Facebook Page and records the outbound DM interaction.
+         * @param {ProviderApiPostProviderFacebookDmRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderFacebookDm(requestParameters: ProviderApiPostProviderFacebookDmRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderMetaDMSendOut> {
+            return localVarFp.postProviderFacebookDm(requestParameters.providerMetaSurfaceDMSendIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Receives Hanzo Factory\'s workflow_job delivery. The signature over the raw body is checked against the secret at KMS forge.WebhookRef before anything is decoded; a queued job becomes one ephemeral runner Job on the cluster, started for exactly that job: its runner takes that job and no other, under its org\'s own runner credential, which only the pod\'s broker holds. A job of a pull request, of any action, also writes what its commit\'s runs say to GitHub as the commit status hanzo/ci. Every other action is answered 200 and ignored.
          * @summary Forge workflow_job webhook
          * @param {ProviderApiPostProviderForgeWebhookRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -4721,8 +7395,8 @@ export const ProviderApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.postProviderForgeWebhook(requestParameters.forgeJob, options).then((request) => request(axios, basePath));
         },
         /**
-         * Forks a granted repository.  GitHub\'s fork is ASYNCHRONOUS: it answers 202 with the target repo and populates it in the background, and it answers the same 202 when the fork already exists. So this reports what GitHub said rather than waiting — a call that blocked until the clone finished would time out on a large repository and tell the caller nothing it does not already know.
-         * @summary Forks a granted repository.
+         * Forks either an owner-qualified repository (\"owner/repo\", using the caller\'s connected personal GitHub OAuth token or a matching installation grant) or a bare repository name granted to the org\'s installation.  GitHub\'s fork is ASYNCHRONOUS: it answers 202 with the target repo and populates it in the background, and it answers the same 202 when the fork already exists. So this reports what GitHub said rather than waiting — a call that blocked until the clone finished would time out on a large repository and tell the caller nothing it does not already know.
+         * @summary Forks either an owner-qualified repository (\"owner/repo\", using the caller\'s connected personal GitHub OAuth token or a matching installation grant) or a bare repository name granted to the org\'s installation.
          * @param {ProviderApiPostProviderGithubForkRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -4739,6 +7413,46 @@ export const ProviderApiFactory = function (configuration?: Configuration, baseP
          */
         postProviderGithubIssuesBackfill(requestParameters: ProviderApiPostProviderGithubIssuesBackfillRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGithubBackfillResult> {
             return localVarFp.postProviderGithubIssuesBackfill(requestParameters.providerGithubBackfillIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Creates a repository on GitHub under the caller\'s connected personal GitHub account (when org is omitted) or under a GitHub organization (when org is set).  Creating under a personal account uses the caller\'s connected GitHub user OAuth token (/v1/provider/github/user/connect). Creating under a GitHub organization prefers the caller\'s connected GitHub user token and falls back to the org\'s bound GitHub App installation token when that installation is an Organization. If a repository with the same name already exists on the target account (422), the existing repository is fetched and returned idempotently with existing:true. When link_repo is set, the repository\'s clone URL is also registered as an outbound mirror target on that Hanzo Git repository.
+         * @summary Creates a repository on GitHub under the caller\'s connected personal GitHub account (when org is omitted) or under a GitHub organization (when org is set).
+         * @param {ProviderApiPostProviderGithubReposRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGithubRepos(requestParameters: ProviderApiPostProviderGithubReposRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGithubCreateRepoOut> {
+            return localVarFp.postProviderGithubRepos(requestParameters.providerGithubCreateRepoReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Opens a new pull request on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+         * @summary Opens a new pull request on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+         * @param {ProviderApiPostProviderGithubReposByOwnerByRepoPullsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGithubReposByOwnerByRepoPulls(requestParameters: ProviderApiPostProviderGithubReposByOwnerByRepoPullsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGithubPull> {
+            return localVarFp.postProviderGithubReposByOwnerByRepoPulls(requestParameters.owner, requestParameters.repo, requestParameters.providerGithubPullCreateIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Posts a conversation comment on a pull request on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+         * @summary Posts a conversation comment on a pull request on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+         * @param {ProviderApiPostProviderGithubReposByOwnerByRepoPullsByNumberCommentsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGithubReposByOwnerByRepoPullsByNumberComments(requestParameters: ProviderApiPostProviderGithubReposByOwnerByRepoPullsByNumberCommentsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGithubPullCommentOut> {
+            return localVarFp.postProviderGithubReposByOwnerByRepoPullsByNumberComments(requestParameters.owner, requestParameters.repo, requestParameters.number, requestParameters.providerGithubPullCommentIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Merges one pull request on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+         * @summary Merges one pull request on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+         * @param {ProviderApiPostProviderGithubReposByOwnerByRepoPullsByNumberMergeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGithubReposByOwnerByRepoPullsByNumberMerge(requestParameters: ProviderApiPostProviderGithubReposByOwnerByRepoPullsByNumberMergeRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGithubPullMergeOut> {
+            return localVarFp.postProviderGithubReposByOwnerByRepoPullsByNumberMerge(requestParameters.owner, requestParameters.repo, requestParameters.number, requestParameters.providerGithubPullMergeIn, options).then((request) => request(axios, basePath));
         },
         /**
          * Creates the repo\'s Pages site and answers 201 Created with it. With buildType \"workflow\" the site builds via GitHub Actions; otherwise it builds from a branch source, defaulting to the repo\'s own default branch when none is given. Only \"/\" and \"/docs\" are legal source paths (GitHub\'s rule).
@@ -4819,8 +7533,87 @@ export const ProviderApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.postProviderGithubWebhook(options).then((request) => request(axios, basePath));
         },
         /**
-         * Finishes connecting the caller\'s Google account: it takes the authorization the callback parked, trades it for the person\'s tokens, and seals them. Only the person who started the flow can complete it — another person\'s grant id is simply not found — and a grant completes once. A grant that leaves out sending mail, or offline access, is refused and nothing is kept: a connection that cannot send is not one this surface offers.
-         * @summary Finishes connecting the caller\'s Google account: it takes the authorization the callback parked, trades it for the person\'s tokens, and seals them.
+         * Creates a project on GitLab under the org\'s connected GitLab personal namespace (when group is omitted) or under a GitLab group (when group is set).  The credential is read from the org\'s KMS-custodied GitLab OAuth token (/v1/provider/gitlab/connect) and is never echoed in responses or logs. If a project with the same path already exists in the target namespace (HTTP 400 \"has already been taken\"), the existing project is fetched and returned idempotently with existing:true. When link_repo is set, the project\'s HTTPS clone URL is registered as an outbound mirror target on that Hanzo Git repository; when sync_webhook is true (or link_repo is set with a configured webhook/sync secret), a GitLab webhook for push, tag_push, issues, merge_requests, note, and pipeline events to https://api.hanzo.ai/v1/provider/gitlab/webhook is ensured idempotently.
+         * @summary Creates a project on GitLab under the org\'s connected GitLab personal namespace (when group is omitted) or under a GitLab group (when group is set).
+         * @param {ProviderApiPostProviderGitlabProjectsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGitlabProjects(requestParameters: ProviderApiPostProviderGitlabProjectsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGitlabCreateProjectOut> {
+            return localVarFp.postProviderGitlabProjects(requestParameters.providerGitlabCreateProjectReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * The address GitLab delivers Merge Request, Issue, Note, and Push hooks to. Each verified delivery is handed to the automations engine as a verified `gitlab` trigger (skipping bot actors to prevent automation loops), enabling unified tri-forge (Factory, GitHub, GitLab) triage into Hanzo Inbox.  Authentication is the secret token GitLab echoes in `X-Gitlab-Token`, verified fail-closed in constant time against the organization\'s KMS secret (with `GITLAB_WEBHOOK_SECRET` fallback for group/system hooks). Missing or invalid tokens are refused with 401; unknown organizations and unsupported event kinds answer a benign 200 so GitLab does not retry-storm.  The caller here is the PLATFORM, not a Hanzo tenant, so there is no bearer and no principal. The signature check IS the authentication, and it fails closed. The tenant is never read from the payload either: it is resolved from the verified platform identifier through the connection map, so an event from a workspace nobody connected does nothing. Refusals are written with their own status rather than being flattened to a 500, so a rejected signature reads as 401 and a malformed body as 400.
+         * @summary GitLab webhook
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGitlabWebhook(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postProviderGitlabWebhook(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Creates a new event on the signed-in caller\'s Google Calendar and records the mutation in the audit trail.
+         * @summary Creates a new event on the signed-in caller\'s Google Calendar and records the mutation in the audit trail.
+         * @param {ProviderApiPostProviderGoogleCalendarEventsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGoogleCalendarEvents(requestParameters: ProviderApiPostProviderGoogleCalendarEventsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGoogleCalendarEvent> {
+            return localVarFp.postProviderGoogleCalendarEvents(requestParameters.providerGoogleCalendarCreateEventIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Uploads a new file or updates an existing file (when fileId is provided) in the signed-in caller\'s Google Drive using multipart upload. Accepts either plain UTF-8 text (`content`) or base64 binary (`contentBase64`).
+         * @summary Uploads a new file or updates an existing file (when fileId is provided) in the signed-in caller\'s Google Drive using multipart upload.
+         * @param {ProviderApiPostProviderGoogleDriveFilesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGoogleDriveFiles(requestParameters: ProviderApiPostProviderGoogleDriveFilesRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGoogleDriveFile> {
+            return localVarFp.postProviderGoogleDriveFiles(requestParameters.providerGoogleDriveUploadFileIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Grants access to a file or folder in the signed-in caller\'s Google Drive by email, domain, or anyone-with-link.
+         * @summary Grants access to a file or folder in the signed-in caller\'s Google Drive by email, domain, or anyone-with-link.
+         * @param {ProviderApiPostProviderGoogleDriveFilesByIdShareRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGoogleDriveFilesByIdShare(requestParameters: ProviderApiPostProviderGoogleDriveFilesByIdShareRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGoogleDriveShareOut> {
+            return localVarFp.postProviderGoogleDriveFilesByIdShare(requestParameters.id, requestParameters.providerGoogleDriveShareFileIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Creates a folder in the signed-in caller\'s Google Drive, optionally inside a parent folder.
+         * @summary Creates a folder in the signed-in caller\'s Google Drive, optionally inside a parent folder.
+         * @param {ProviderApiPostProviderGoogleDriveFoldersRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGoogleDriveFolders(requestParameters: ProviderApiPostProviderGoogleDriveFoldersRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGoogleDriveFile> {
+            return localVarFp.postProviderGoogleDriveFolders(requestParameters.providerGoogleDriveCreateFolderIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Creates a draft email in the signed-in caller\'s Gmail account. The From header is always the caller\'s connected Google address.
+         * @summary Creates a draft email in the signed-in caller\'s Gmail account.
+         * @param {ProviderApiPostProviderGoogleGmailDraftsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGoogleGmailDrafts(requestParameters: ProviderApiPostProviderGoogleGmailDraftsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGoogleGmailDraftOut> {
+            return localVarFp.postProviderGoogleGmailDrafts(requestParameters.providerGoogleGmailCreateDraftIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Sends an email directly from the signed-in caller\'s connected Gmail account. The From header is always derived from the caller\'s own Google connection and every send is recorded in the audit trail.
+         * @summary Sends an email directly from the signed-in caller\'s connected Gmail account.
+         * @param {ProviderApiPostProviderGoogleGmailSendRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderGoogleGmailSend(requestParameters: ProviderApiPostProviderGoogleGmailSendRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderGoogleGmailSendOut> {
+            return localVarFp.postProviderGoogleGmailSend(requestParameters.providerGoogleGmailSendIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Finishes connecting the caller\'s Google Workspace account: it takes the authorization the callback parked, trades it for the person\'s tokens, and seals them. Only the person who started the flow can complete it — another person\'s grant id is simply not found — and a grant completes once. A grant that leaves out all Workspace scopes (Drive, Gmail, Calendar), or offline access, is refused and nothing is kept.
+         * @summary Finishes connecting the caller\'s Google Workspace account: it takes the authorization the callback parked, trades it for the person\'s tokens, and seals them.
          * @param {ProviderApiPostProviderGoogleUserCompleteRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -4829,8 +7622,8 @@ export const ProviderApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.postProviderGoogleUserComplete(requestParameters.providerGoogleUserCompleteIn, options).then((request) => request(axios, basePath));
         },
         /**
-         * Begins connecting the caller\'s own Google account: it answers Google\'s consent page, asking offline access to send mail as them, carrying a state signed for this org and this person. Every member may connect their own; it grants nothing the person does not already hold at Google.
-         * @summary Begins connecting the caller\'s own Google account: it answers Google\'s consent page, asking offline access to send mail as them, carrying a state signed for this org and this person.
+         * Begins connecting the caller\'s own Google Workspace account: it answers Google\'s consent page, asking offline access for Drive, Gmail, and Calendar by default (or the caller\'s selected services/mode), with incremental scope inclusion and a state signed for this org and this person. Every member may connect their own; it grants nothing the person does not already hold at Google.
+         * @summary Begins connecting the caller\'s own Google Workspace account: it answers Google\'s consent page, asking offline access for Drive, Gmail, and Calendar by default (or the caller\'s selected services/mode), with incremental scope inclusion and a state signed for this org and this person.
          * @param {ProviderApiPostProviderGoogleUserConnectRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -4846,6 +7639,16 @@ export const ProviderApiFactory = function (configuration?: Configuration, baseP
          */
         postProviderGoogleUserDisconnect(options?: RawAxiosRequestConfig): AxiosPromise<ProviderGoogleUserDisconnectOut> {
             return localVarFp.postProviderGoogleUserDisconnect(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Sends an Instagram Direct message for the calling org via its connected Instagram Professional account and records the outbound DM interaction.
+         * @summary Sends an Instagram Direct message for the calling org via its connected Instagram Professional account and records the outbound DM interaction.
+         * @param {ProviderApiPostProviderInstagramDmRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderInstagramDm(requestParameters: ProviderApiPostProviderInstagramDmRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderMetaDMSendOut> {
+            return localVarFp.postProviderInstagramDm(requestParameters.providerMetaSurfaceDMSendIn, options).then((request) => request(axios, basePath));
         },
         /**
          * Binds the caller\'s Linear organization to the org and seals the webhook secret. The organization is READ from the caller\'s own key, never taken from the body: a person can only bind an organization they are a member of. An organization another org already holds is refused.
@@ -4885,6 +7688,44 @@ export const ProviderApiFactory = function (configuration?: Configuration, baseP
          */
         postProviderLinearWebhook(options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.postProviderLinearWebhook(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Verifies X-LI-Signature and forwards LinkedIn Page/Lead events into CRM.
+         * @summary Verifies X-LI-Signature and forwards LinkedIn Page/Lead events into CRM.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderLinkedinWebhook(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postProviderLinkedinWebhook(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Sends a Facebook Page Messenger or Instagram Direct message for the calling org via the org\'s connected Meta account and records the outbound DM interaction in the org\'s CRM/event plane.
+         * @summary Sends a Facebook Page Messenger or Instagram Direct message for the calling org via the org\'s connected Meta account and records the outbound DM interaction in the org\'s CRM/event plane.
+         * @param {ProviderApiPostProviderMetaMessagingSendRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderMetaMessagingSend(requestParameters: ProviderApiPostProviderMetaMessagingSendRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderMetaDMSendOut> {
+            return localVarFp.postProviderMetaMessagingSend(requestParameters.providerMetaDMSendIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * One inbound Messaging delivery from Meta Graph webhooks for Facebook Page Messenger or Instagram Direct. Authenticity is the X-Hub-Signature-256 HMAC over the raw request body verified against META_APP_SECRET before decoding. Normalized inbound messages are resolved to the owning org by Page or Instagram account id and forwarded best-effort into the org\'s CRM and event planes.  The answer is acknowledged immediately and the work happens afterwards, because every one of these platforms times out a slow webhook. Duplicate deliveries are absorbed durably, so a platform retry of an event that already ran never runs it a second time or bills for it twice. When the agent pool is full nothing at all is recorded and the delivery is refused as retriable, so the message is re-delivered later rather than being lost or half-processed.
+         * @summary Meta Messenger & Instagram DM webhook
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderMetaMessagingWebhook(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postProviderMetaMessagingWebhook(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Creates (or idempotently resolves) and links GitHub and/or GitLab outbound mirrors for a Hanzo Factory repository in one call.  At least one of github.enabled or gitlab.enabled must be true. Each enabled provider is invoked independently with link_repo set to the Factory repository, and per-provider outcomes are returned so partial success (for example GitHub created and linked while GitLab requires OAuth connect) is clearly reported without losing the successful mirror.
+         * @summary Creates (or idempotently resolves) and links GitHub and/or GitLab outbound mirrors for a Hanzo Factory repository in one call.
+         * @param {ProviderApiPostProviderMirrorsSetupRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderMirrorsSetup(requestParameters: ProviderApiPostProviderMirrorsSetupRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderMirrorSetupOut> {
+            return localVarFp.postProviderMirrorsSetup(requestParameters.providerMirrorSetupReq, options).then((request) => request(axios, basePath));
         },
         /**
          * OpenRouter\'s spend is invisible to every Hanzo money lens because those lenses read hanzo.cloud_usage and OpenRouter meters keys of its own. Point a Broadcast destination (Settings ▸ Observability ▸ Webhook) at this endpoint and each generation span becomes ONE row in that same ledger with provider `openrouter`, so one query answers what we spend everywhere. Enable the Cost and Identity field categories: cost is the money and identity carries `openrouter.api_key_name`, which is what says WHICH key spent it — it lands in `account` as openrouter/<key name>.  AUTHENTICATION IS A HANZO KEY. Broadcast signs nothing; its only authentication is the destination\'s Headers map, so send a key as `Authorization: Bearer pk-…` and it is admitted exactly as /v1/event admits a beacon\'s: a project key resolves through the project that minted it, an IAM-issued key through IAM. That key names the org every row is filed under; it can write and cannot read. No key, or a key that names no org, is 401 and nothing is stored.  The body is OTLP/JSON — `{resourceSpans:[{scopeSpans:[{spans:[…]}]}]}` — exactly as OpenTelemetry defines it; the model, tokens and cost are read from each span\'s `gen_ai.*` attributes and the key name from `openrouter.api_key_name`. The answer is `{stored, dropped}`: how many generations became rows, and how many spans named no model. Those are OpenRouter\'s trace and span parents — they carry no cost to meter. An empty payload stores nothing and answers 200, which is what makes Test Connection pass. A warehouse that cannot take the rows answers 503 so the delivery shows red and can be replayed: a row is keyed by its span id, so a redelivery collapses rather than double-counting.
@@ -4981,6 +7822,24 @@ export const ProviderApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.postProviderTelegramWebhook(options).then((request) => request(axios, basePath));
         },
         /**
+         * Verifies X-Hub-Signature-256 and records Threads replies/mentions in CRM.
+         * @summary Verifies X-Hub-Signature-256 and records Threads replies/mentions in CRM.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderThreadsWebhook(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postProviderThreadsWebhook(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Verifies TikTok-Signature (t=<unix>,s=<hmac_sha256_hex>) over `<timestamp>.<raw_body>` or `<raw_body>` and pushes TikTok video/comment events to CRM.
+         * @summary Verifies TikTok-Signature (t=<unix>,s=<hmac_sha256_hex>) over `<timestamp>.<raw_body>` or `<raw_body>` and pushes TikTok video/comment events to CRM.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderTiktokWebhook(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postProviderTiktokWebhook(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Creates a group on the org\'s WhatsApp number and returns its invite link.  Org admin, because the group speaks as the org\'s number and the invite link admits anyone who holds it.
          * @summary Creates a group on the org\'s WhatsApp number and returns its invite link.
          * @param {ProviderApiPostProviderWhatsappGroupsRequest} requestParameters Request parameters.
@@ -4998,6 +7857,34 @@ export const ProviderApiFactory = function (configuration?: Configuration, baseP
          */
         postProviderWhatsappWebhook(options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.postProviderWhatsappWebhook(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Sends a direct message over the caller organization\'s connected X (Twitter) account and captures the outbound interaction into CRM.
+         * @summary Sends a direct message over the caller organization\'s connected X (Twitter) account and captures the outbound interaction into CRM.
+         * @param {ProviderApiPostProviderXDmRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderXDm(requestParameters: ProviderApiPostProviderXDmRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProviderXDMSendOut> {
+            return localVarFp.postProviderXDm(requestParameters.providerXDMSendIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Verifies X Account Activity signatures and captures inbound/outbound X DM events into CRM in real time (zero polling).
+         * @summary Verifies X Account Activity signatures and captures inbound/outbound X DM events into CRM in real time (zero polling).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderXDmWebhook(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postProviderXDmWebhook(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Receives signed WebSub Atom XML notifications when a connected YouTube Channel publishes or updates a video and records it in CRM (zero polling).
+         * @summary Receives signed WebSub Atom XML notifications when a connected YouTube Channel publishes or updates a video and records it in CRM (zero polling).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postProviderYoutubeWebhook(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postProviderYoutubeWebhook(options).then((request) => request(axios, basePath));
         },
         /**
          * Sets or clears the custom domain (cname) and updates HTTPS enforcement, build type, or source. ONLY the provided fields are sent to GitHub, so an update never resets a setting the caller did not mention.
@@ -5048,6 +7935,27 @@ export interface ProviderApiDeleteProviderGithubReposByRepoPagesRequest {
      * @memberof ProviderApiDeleteProviderGithubReposByRepoPages
      */
     readonly repo: string
+}
+
+/**
+ * Request parameters for deleteProviderGoogleCalendarEventsById operation in ProviderApi.
+ * @export
+ * @interface ProviderApiDeleteProviderGoogleCalendarEventsByIdRequest
+ */
+export interface ProviderApiDeleteProviderGoogleCalendarEventsByIdRequest {
+    /**
+     * ID is the Google Calendar event ID from the :id path parameter.
+     * @type {string}
+     * @memberof ProviderApiDeleteProviderGoogleCalendarEventsById
+     */
+    readonly id: string
+
+    /**
+     * CalendarID selects which calendar holds the event (defaults to \&quot;primary\&quot;).
+     * @type {string}
+     * @memberof ProviderApiDeleteProviderGoogleCalendarEventsById
+     */
+    readonly calendarId?: string
 }
 
 /**
@@ -5128,6 +8036,34 @@ export interface ProviderApiGetProviderByProviderLogoRequest {
 }
 
 /**
+ * Request parameters for getProviderGithubPulls operation in ProviderApi.
+ * @export
+ * @interface ProviderApiGetProviderGithubPullsRequest
+ */
+export interface ProviderApiGetProviderGithubPullsRequest {
+    /**
+     * Repo narrows the list to one connected repository (\&quot;owner/name\&quot;). When empty, lists across up to the 20 most-recently-pushed connected repositories.
+     * @type {string}
+     * @memberof ProviderApiGetProviderGithubPulls
+     */
+    readonly repo?: string
+
+    /**
+     * State filters pull requests by GitHub state: \&quot;open\&quot; (default), \&quot;closed\&quot; or \&quot;all\&quot;.
+     * @type {string}
+     * @memberof ProviderApiGetProviderGithubPulls
+     */
+    readonly state?: string
+
+    /**
+     * Limit caps how many pull requests are returned: 1 to 100, default 30.
+     * @type {number}
+     * @memberof ProviderApiGetProviderGithubPulls
+     */
+    readonly limit?: number
+}
+
+/**
  * Request parameters for getProviderGithubRepos operation in ProviderApi.
  * @export
  * @interface ProviderApiGetProviderGithubReposRequest
@@ -5205,6 +8141,69 @@ export interface ProviderApiGetProviderGithubReposByOwnerByRepoBranchesRequest {
 }
 
 /**
+ * Request parameters for getProviderGithubReposByOwnerByRepoPulls operation in ProviderApi.
+ * @export
+ * @interface ProviderApiGetProviderGithubReposByOwnerByRepoPullsRequest
+ */
+export interface ProviderApiGetProviderGithubReposByOwnerByRepoPullsRequest {
+    /**
+     * Owner is the GitHub account that holds the repository.
+     * @type {string}
+     * @memberof ProviderApiGetProviderGithubReposByOwnerByRepoPulls
+     */
+    readonly owner: string
+
+    /**
+     * Repo is the repository\&#39;s name within that account.
+     * @type {string}
+     * @memberof ProviderApiGetProviderGithubReposByOwnerByRepoPulls
+     */
+    readonly repo: string
+
+    /**
+     * State filters pull requests by GitHub state: \&quot;open\&quot; (default), \&quot;closed\&quot; or \&quot;all\&quot;.
+     * @type {string}
+     * @memberof ProviderApiGetProviderGithubReposByOwnerByRepoPulls
+     */
+    readonly state?: string
+
+    /**
+     * Limit caps how many pull requests are returned: 1 to 100, default 30.
+     * @type {number}
+     * @memberof ProviderApiGetProviderGithubReposByOwnerByRepoPulls
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getProviderGithubReposByOwnerByRepoPullsByNumber operation in ProviderApi.
+ * @export
+ * @interface ProviderApiGetProviderGithubReposByOwnerByRepoPullsByNumberRequest
+ */
+export interface ProviderApiGetProviderGithubReposByOwnerByRepoPullsByNumberRequest {
+    /**
+     * Owner is the GitHub account that holds the repository.
+     * @type {string}
+     * @memberof ProviderApiGetProviderGithubReposByOwnerByRepoPullsByNumber
+     */
+    readonly owner: string
+
+    /**
+     * Repo is the repository\&#39;s name within that account.
+     * @type {string}
+     * @memberof ProviderApiGetProviderGithubReposByOwnerByRepoPullsByNumber
+     */
+    readonly repo: string
+
+    /**
+     * Number is the pull request number within the repository.
+     * @type {number}
+     * @memberof ProviderApiGetProviderGithubReposByOwnerByRepoPullsByNumber
+     */
+    readonly number: number
+}
+
+/**
  * Request parameters for getProviderGithubReposByRepoPages operation in ProviderApi.
  * @export
  * @interface ProviderApiGetProviderGithubReposByRepoPagesRequest
@@ -5216,6 +8215,244 @@ export interface ProviderApiGetProviderGithubReposByRepoPagesRequest {
      * @memberof ProviderApiGetProviderGithubReposByRepoPages
      */
     readonly repo: string
+}
+
+/**
+ * Request parameters for getProviderGoogleCalendarEvents operation in ProviderApi.
+ * @export
+ * @interface ProviderApiGetProviderGoogleCalendarEventsRequest
+ */
+export interface ProviderApiGetProviderGoogleCalendarEventsRequest {
+    /**
+     * CalendarID selects which calendar to query (defaults to \&quot;primary\&quot;).
+     * @type {string}
+     * @memberof ProviderApiGetProviderGoogleCalendarEvents
+     */
+    readonly calendarId?: string
+
+    /**
+     * TimeMin is an optional RFC 3339 lower bound (inclusive) for event end times.
+     * @type {string}
+     * @memberof ProviderApiGetProviderGoogleCalendarEvents
+     */
+    readonly timeMin?: string
+
+    /**
+     * TimeMax is an optional RFC 3339 upper bound (exclusive) for event start times.
+     * @type {string}
+     * @memberof ProviderApiGetProviderGoogleCalendarEvents
+     */
+    readonly timeMax?: string
+
+    /**
+     * Q is an optional free-text search query across summary, description, location, and attendees.
+     * @type {string}
+     * @memberof ProviderApiGetProviderGoogleCalendarEvents
+     */
+    readonly q?: string
+
+    /**
+     * MaxResults caps how many events are returned per page (1-100, default 25).
+     * @type {number}
+     * @memberof ProviderApiGetProviderGoogleCalendarEvents
+     */
+    readonly maxResults?: number
+
+    /**
+     * PageToken continues listing from the previous response\&#39;s nextPageToken.
+     * @type {string}
+     * @memberof ProviderApiGetProviderGoogleCalendarEvents
+     */
+    readonly pageToken?: string
+}
+
+/**
+ * Request parameters for getProviderGoogleDriveFiles operation in ProviderApi.
+ * @export
+ * @interface ProviderApiGetProviderGoogleDriveFilesRequest
+ */
+export interface ProviderApiGetProviderGoogleDriveFilesRequest {
+    /**
+     * Q is an optional Google Drive query expression, e.g. \&quot;name contains \&#39;proposal\&#39;\&quot;.
+     * @type {string}
+     * @memberof ProviderApiGetProviderGoogleDriveFiles
+     */
+    readonly q?: string
+
+    /**
+     * FolderID restricts results to direct children of the given Drive folder ID.
+     * @type {string}
+     * @memberof ProviderApiGetProviderGoogleDriveFiles
+     */
+    readonly folderId?: string
+
+    /**
+     * PageSize caps how many files are returned per page (1-100, default 25).
+     * @type {number}
+     * @memberof ProviderApiGetProviderGoogleDriveFiles
+     */
+    readonly pageSize?: number
+
+    /**
+     * PageToken continues listing from the previous response\&#39;s nextPageToken.
+     * @type {string}
+     * @memberof ProviderApiGetProviderGoogleDriveFiles
+     */
+    readonly pageToken?: string
+
+    /**
+     * IncludeSharedDrives includes items from Shared Drives in addition to My Drive when true.
+     * @type {boolean}
+     * @memberof ProviderApiGetProviderGoogleDriveFiles
+     */
+    readonly includeSharedDrives?: boolean
+}
+
+/**
+ * Request parameters for getProviderGoogleDriveFilesById operation in ProviderApi.
+ * @export
+ * @interface ProviderApiGetProviderGoogleDriveFilesByIdRequest
+ */
+export interface ProviderApiGetProviderGoogleDriveFilesByIdRequest {
+    /**
+     * ID is the Google Drive file ID from the :id path parameter.
+     * @type {string}
+     * @memberof ProviderApiGetProviderGoogleDriveFilesById
+     */
+    readonly id: string
+
+    /**
+     * IncludeContent exports or downloads readable text content alongside metadata when true (Google Docs as text/plain, Sheets as text/csv, Slides as text/plain, and plain text/JSON/Markdown/XML files capped at 256 KiB).
+     * @type {boolean}
+     * @memberof ProviderApiGetProviderGoogleDriveFilesById
+     */
+    readonly includeContent?: boolean
+}
+
+/**
+ * Request parameters for getProviderGoogleGmailMessages operation in ProviderApi.
+ * @export
+ * @interface ProviderApiGetProviderGoogleGmailMessagesRequest
+ */
+export interface ProviderApiGetProviderGoogleGmailMessagesRequest {
+    /**
+     * Q is an optional Gmail search query, e.g. \&quot;from:alice@example.com is:unread\&quot;.
+     * @type {string}
+     * @memberof ProviderApiGetProviderGoogleGmailMessages
+     */
+    readonly q?: string
+
+    /**
+     * MaxResults caps how many messages are returned per page (1-50, default 20).
+     * @type {number}
+     * @memberof ProviderApiGetProviderGoogleGmailMessages
+     */
+    readonly maxResults?: number
+
+    /**
+     * PageToken continues listing from the previous response\&#39;s nextPageToken.
+     * @type {string}
+     * @memberof ProviderApiGetProviderGoogleGmailMessages
+     */
+    readonly pageToken?: string
+}
+
+/**
+ * Request parameters for getProviderGoogleGmailMessagesById operation in ProviderApi.
+ * @export
+ * @interface ProviderApiGetProviderGoogleGmailMessagesByIdRequest
+ */
+export interface ProviderApiGetProviderGoogleGmailMessagesByIdRequest {
+    /**
+     * ID is the Gmail message ID from the :id path parameter.
+     * @type {string}
+     * @memberof ProviderApiGetProviderGoogleGmailMessagesById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for getProviderQuickbooksAccounts operation in ProviderApi.
+ * @export
+ * @interface ProviderApiGetProviderQuickbooksAccountsRequest
+ */
+export interface ProviderApiGetProviderQuickbooksAccountsRequest {
+    /**
+     * RealmID selects which connected QuickBooks company to query; optional when only one company is connected.
+     * @type {string}
+     * @memberof ProviderApiGetProviderQuickbooksAccounts
+     */
+    readonly realmId?: string
+}
+
+/**
+ * Request parameters for getProviderQuickbooksReportsByReport operation in ProviderApi.
+ * @export
+ * @interface ProviderApiGetProviderQuickbooksReportsByReportRequest
+ */
+export interface ProviderApiGetProviderQuickbooksReportsByReportRequest {
+    /**
+     * Report is the QuickBooks Online report name from the :report path parameter: ProfitAndLoss, BalanceSheet, TrialBalance, or GeneralLedger.
+     * @type {string}
+     * @memberof ProviderApiGetProviderQuickbooksReportsByReport
+     */
+    readonly report: string
+
+    /**
+     * RealmID selects which connected QuickBooks company to query; optional when only one company is connected.
+     * @type {string}
+     * @memberof ProviderApiGetProviderQuickbooksReportsByReport
+     */
+    readonly realmId?: string
+
+    /**
+     * StartDate is the optional report start date in YYYY-MM-DD format.
+     * @type {string}
+     * @memberof ProviderApiGetProviderQuickbooksReportsByReport
+     */
+    readonly startDate?: string
+
+    /**
+     * EndDate is the optional report end date in YYYY-MM-DD format.
+     * @type {string}
+     * @memberof ProviderApiGetProviderQuickbooksReportsByReport
+     */
+    readonly endDate?: string
+
+    /**
+     * AccountingMethod selects \&quot;Accrual\&quot; (default) or \&quot;Cash\&quot; accounting basis.
+     * @type {string}
+     * @memberof ProviderApiGetProviderQuickbooksReportsByReport
+     */
+    readonly accountingMethod?: string
+}
+
+/**
+ * Request parameters for getProviderQuickbooksTransactions operation in ProviderApi.
+ * @export
+ * @interface ProviderApiGetProviderQuickbooksTransactionsRequest
+ */
+export interface ProviderApiGetProviderQuickbooksTransactionsRequest {
+    /**
+     * RealmID selects which connected QuickBooks company to query; optional when only one company is connected.
+     * @type {string}
+     * @memberof ProviderApiGetProviderQuickbooksTransactions
+     */
+    readonly realmId?: string
+
+    /**
+     * Entity selects the QuickBooks transaction entity: JournalEntry (default), Purchase, Invoice, Bill, or Deposit.
+     * @type {string}
+     * @memberof ProviderApiGetProviderQuickbooksTransactions
+     */
+    readonly entity?: string
+
+    /**
+     * Max caps the maximum number of records returned (1..1000, default 200).
+     * @type {number}
+     * @memberof ProviderApiGetProviderQuickbooksTransactions
+     */
+    readonly max?: number
 }
 
 /**
@@ -5300,6 +8537,62 @@ export interface ProviderApiGetProviderWhatsappGroupsRequest {
      * @memberof ProviderApiGetProviderWhatsappGroups
      */
     readonly group?: string
+}
+
+/**
+ * Request parameters for patchProviderGithubReposByOwnerByRepoPullsByNumber operation in ProviderApi.
+ * @export
+ * @interface ProviderApiPatchProviderGithubReposByOwnerByRepoPullsByNumberRequest
+ */
+export interface ProviderApiPatchProviderGithubReposByOwnerByRepoPullsByNumberRequest {
+    /**
+     * Owner is the GitHub account that holds the repository.
+     * @type {string}
+     * @memberof ProviderApiPatchProviderGithubReposByOwnerByRepoPullsByNumber
+     */
+    readonly owner: string
+
+    /**
+     * Repo is the repository\&#39;s name within that account.
+     * @type {string}
+     * @memberof ProviderApiPatchProviderGithubReposByOwnerByRepoPullsByNumber
+     */
+    readonly repo: string
+
+    /**
+     * Number is the pull request number within the repository.
+     * @type {number}
+     * @memberof ProviderApiPatchProviderGithubReposByOwnerByRepoPullsByNumber
+     */
+    readonly number: number
+
+    /**
+     * 
+     * @type {ProviderGithubPullUpdateIn}
+     * @memberof ProviderApiPatchProviderGithubReposByOwnerByRepoPullsByNumber
+     */
+    readonly providerGithubPullUpdateIn: ProviderGithubPullUpdateIn
+}
+
+/**
+ * Request parameters for patchProviderGoogleCalendarEventsById operation in ProviderApi.
+ * @export
+ * @interface ProviderApiPatchProviderGoogleCalendarEventsByIdRequest
+ */
+export interface ProviderApiPatchProviderGoogleCalendarEventsByIdRequest {
+    /**
+     * ID is the Google Calendar event ID from the :id path parameter.
+     * @type {string}
+     * @memberof ProviderApiPatchProviderGoogleCalendarEventsById
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {ProviderGoogleCalendarUpdateEventIn}
+     * @memberof ProviderApiPatchProviderGoogleCalendarEventsById
+     */
+    readonly providerGoogleCalendarUpdateEventIn: ProviderGoogleCalendarUpdateEventIn
 }
 
 /**
@@ -5471,6 +8764,20 @@ export interface ProviderApiPostProviderByProviderVerifyRequest {
 }
 
 /**
+ * Request parameters for postProviderFacebookDm operation in ProviderApi.
+ * @export
+ * @interface ProviderApiPostProviderFacebookDmRequest
+ */
+export interface ProviderApiPostProviderFacebookDmRequest {
+    /**
+     * 
+     * @type {ProviderMetaSurfaceDMSendIn}
+     * @memberof ProviderApiPostProviderFacebookDm
+     */
+    readonly providerMetaSurfaceDMSendIn: ProviderMetaSurfaceDMSendIn
+}
+
+/**
  * Request parameters for postProviderForgeWebhook operation in ProviderApi.
  * @export
  * @interface ProviderApiPostProviderForgeWebhookRequest
@@ -5510,6 +8817,118 @@ export interface ProviderApiPostProviderGithubIssuesBackfillRequest {
      * @memberof ProviderApiPostProviderGithubIssuesBackfill
      */
     readonly providerGithubBackfillIn: ProviderGithubBackfillIn
+}
+
+/**
+ * Request parameters for postProviderGithubRepos operation in ProviderApi.
+ * @export
+ * @interface ProviderApiPostProviderGithubReposRequest
+ */
+export interface ProviderApiPostProviderGithubReposRequest {
+    /**
+     * 
+     * @type {ProviderGithubCreateRepoReq}
+     * @memberof ProviderApiPostProviderGithubRepos
+     */
+    readonly providerGithubCreateRepoReq: ProviderGithubCreateRepoReq
+}
+
+/**
+ * Request parameters for postProviderGithubReposByOwnerByRepoPulls operation in ProviderApi.
+ * @export
+ * @interface ProviderApiPostProviderGithubReposByOwnerByRepoPullsRequest
+ */
+export interface ProviderApiPostProviderGithubReposByOwnerByRepoPullsRequest {
+    /**
+     * Owner is the GitHub account that holds the repository.
+     * @type {string}
+     * @memberof ProviderApiPostProviderGithubReposByOwnerByRepoPulls
+     */
+    readonly owner: string
+
+    /**
+     * Repo is the repository\&#39;s name within that account.
+     * @type {string}
+     * @memberof ProviderApiPostProviderGithubReposByOwnerByRepoPulls
+     */
+    readonly repo: string
+
+    /**
+     * 
+     * @type {ProviderGithubPullCreateIn}
+     * @memberof ProviderApiPostProviderGithubReposByOwnerByRepoPulls
+     */
+    readonly providerGithubPullCreateIn: ProviderGithubPullCreateIn
+}
+
+/**
+ * Request parameters for postProviderGithubReposByOwnerByRepoPullsByNumberComments operation in ProviderApi.
+ * @export
+ * @interface ProviderApiPostProviderGithubReposByOwnerByRepoPullsByNumberCommentsRequest
+ */
+export interface ProviderApiPostProviderGithubReposByOwnerByRepoPullsByNumberCommentsRequest {
+    /**
+     * Owner is the GitHub account that holds the repository.
+     * @type {string}
+     * @memberof ProviderApiPostProviderGithubReposByOwnerByRepoPullsByNumberComments
+     */
+    readonly owner: string
+
+    /**
+     * Repo is the repository\&#39;s name within that account.
+     * @type {string}
+     * @memberof ProviderApiPostProviderGithubReposByOwnerByRepoPullsByNumberComments
+     */
+    readonly repo: string
+
+    /**
+     * Number is the pull request number within the repository.
+     * @type {number}
+     * @memberof ProviderApiPostProviderGithubReposByOwnerByRepoPullsByNumberComments
+     */
+    readonly number: number
+
+    /**
+     * 
+     * @type {ProviderGithubPullCommentIn}
+     * @memberof ProviderApiPostProviderGithubReposByOwnerByRepoPullsByNumberComments
+     */
+    readonly providerGithubPullCommentIn: ProviderGithubPullCommentIn
+}
+
+/**
+ * Request parameters for postProviderGithubReposByOwnerByRepoPullsByNumberMerge operation in ProviderApi.
+ * @export
+ * @interface ProviderApiPostProviderGithubReposByOwnerByRepoPullsByNumberMergeRequest
+ */
+export interface ProviderApiPostProviderGithubReposByOwnerByRepoPullsByNumberMergeRequest {
+    /**
+     * Owner is the GitHub account that holds the repository.
+     * @type {string}
+     * @memberof ProviderApiPostProviderGithubReposByOwnerByRepoPullsByNumberMerge
+     */
+    readonly owner: string
+
+    /**
+     * Repo is the repository\&#39;s name within that account.
+     * @type {string}
+     * @memberof ProviderApiPostProviderGithubReposByOwnerByRepoPullsByNumberMerge
+     */
+    readonly repo: string
+
+    /**
+     * Number is the pull request number within the repository.
+     * @type {number}
+     * @memberof ProviderApiPostProviderGithubReposByOwnerByRepoPullsByNumberMerge
+     */
+    readonly number: number
+
+    /**
+     * 
+     * @type {ProviderGithubPullMergeIn}
+     * @memberof ProviderApiPostProviderGithubReposByOwnerByRepoPullsByNumberMerge
+     */
+    readonly providerGithubPullMergeIn: ProviderGithubPullMergeIn
 }
 
 /**
@@ -5604,6 +9023,111 @@ export interface ProviderApiPostProviderGithubUserConnectRequest {
 }
 
 /**
+ * Request parameters for postProviderGitlabProjects operation in ProviderApi.
+ * @export
+ * @interface ProviderApiPostProviderGitlabProjectsRequest
+ */
+export interface ProviderApiPostProviderGitlabProjectsRequest {
+    /**
+     * 
+     * @type {ProviderGitlabCreateProjectReq}
+     * @memberof ProviderApiPostProviderGitlabProjects
+     */
+    readonly providerGitlabCreateProjectReq: ProviderGitlabCreateProjectReq
+}
+
+/**
+ * Request parameters for postProviderGoogleCalendarEvents operation in ProviderApi.
+ * @export
+ * @interface ProviderApiPostProviderGoogleCalendarEventsRequest
+ */
+export interface ProviderApiPostProviderGoogleCalendarEventsRequest {
+    /**
+     * 
+     * @type {ProviderGoogleCalendarCreateEventIn}
+     * @memberof ProviderApiPostProviderGoogleCalendarEvents
+     */
+    readonly providerGoogleCalendarCreateEventIn: ProviderGoogleCalendarCreateEventIn
+}
+
+/**
+ * Request parameters for postProviderGoogleDriveFiles operation in ProviderApi.
+ * @export
+ * @interface ProviderApiPostProviderGoogleDriveFilesRequest
+ */
+export interface ProviderApiPostProviderGoogleDriveFilesRequest {
+    /**
+     * 
+     * @type {ProviderGoogleDriveUploadFileIn}
+     * @memberof ProviderApiPostProviderGoogleDriveFiles
+     */
+    readonly providerGoogleDriveUploadFileIn: ProviderGoogleDriveUploadFileIn
+}
+
+/**
+ * Request parameters for postProviderGoogleDriveFilesByIdShare operation in ProviderApi.
+ * @export
+ * @interface ProviderApiPostProviderGoogleDriveFilesByIdShareRequest
+ */
+export interface ProviderApiPostProviderGoogleDriveFilesByIdShareRequest {
+    /**
+     * ID is the Google Drive file or folder ID from the :id path parameter.
+     * @type {string}
+     * @memberof ProviderApiPostProviderGoogleDriveFilesByIdShare
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {ProviderGoogleDriveShareFileIn}
+     * @memberof ProviderApiPostProviderGoogleDriveFilesByIdShare
+     */
+    readonly providerGoogleDriveShareFileIn: ProviderGoogleDriveShareFileIn
+}
+
+/**
+ * Request parameters for postProviderGoogleDriveFolders operation in ProviderApi.
+ * @export
+ * @interface ProviderApiPostProviderGoogleDriveFoldersRequest
+ */
+export interface ProviderApiPostProviderGoogleDriveFoldersRequest {
+    /**
+     * 
+     * @type {ProviderGoogleDriveCreateFolderIn}
+     * @memberof ProviderApiPostProviderGoogleDriveFolders
+     */
+    readonly providerGoogleDriveCreateFolderIn: ProviderGoogleDriveCreateFolderIn
+}
+
+/**
+ * Request parameters for postProviderGoogleGmailDrafts operation in ProviderApi.
+ * @export
+ * @interface ProviderApiPostProviderGoogleGmailDraftsRequest
+ */
+export interface ProviderApiPostProviderGoogleGmailDraftsRequest {
+    /**
+     * 
+     * @type {ProviderGoogleGmailCreateDraftIn}
+     * @memberof ProviderApiPostProviderGoogleGmailDrafts
+     */
+    readonly providerGoogleGmailCreateDraftIn: ProviderGoogleGmailCreateDraftIn
+}
+
+/**
+ * Request parameters for postProviderGoogleGmailSend operation in ProviderApi.
+ * @export
+ * @interface ProviderApiPostProviderGoogleGmailSendRequest
+ */
+export interface ProviderApiPostProviderGoogleGmailSendRequest {
+    /**
+     * 
+     * @type {ProviderGoogleGmailSendIn}
+     * @memberof ProviderApiPostProviderGoogleGmailSend
+     */
+    readonly providerGoogleGmailSendIn: ProviderGoogleGmailSendIn
+}
+
+/**
  * Request parameters for postProviderGoogleUserComplete operation in ProviderApi.
  * @export
  * @interface ProviderApiPostProviderGoogleUserCompleteRequest
@@ -5629,6 +9153,20 @@ export interface ProviderApiPostProviderGoogleUserConnectRequest {
      * @memberof ProviderApiPostProviderGoogleUserConnect
      */
     readonly providerGoogleUserConnectIn: ProviderGoogleUserConnectIn
+}
+
+/**
+ * Request parameters for postProviderInstagramDm operation in ProviderApi.
+ * @export
+ * @interface ProviderApiPostProviderInstagramDmRequest
+ */
+export interface ProviderApiPostProviderInstagramDmRequest {
+    /**
+     * 
+     * @type {ProviderMetaSurfaceDMSendIn}
+     * @memberof ProviderApiPostProviderInstagramDm
+     */
+    readonly providerMetaSurfaceDMSendIn: ProviderMetaSurfaceDMSendIn
 }
 
 /**
@@ -5671,6 +9209,34 @@ export interface ProviderApiPostProviderLinearIssuesBackfillRequest {
      * @memberof ProviderApiPostProviderLinearIssuesBackfill
      */
     readonly providerLinearBackfillIn: ProviderLinearBackfillIn
+}
+
+/**
+ * Request parameters for postProviderMetaMessagingSend operation in ProviderApi.
+ * @export
+ * @interface ProviderApiPostProviderMetaMessagingSendRequest
+ */
+export interface ProviderApiPostProviderMetaMessagingSendRequest {
+    /**
+     * 
+     * @type {ProviderMetaDMSendIn}
+     * @memberof ProviderApiPostProviderMetaMessagingSend
+     */
+    readonly providerMetaDMSendIn: ProviderMetaDMSendIn
+}
+
+/**
+ * Request parameters for postProviderMirrorsSetup operation in ProviderApi.
+ * @export
+ * @interface ProviderApiPostProviderMirrorsSetupRequest
+ */
+export interface ProviderApiPostProviderMirrorsSetupRequest {
+    /**
+     * 
+     * @type {ProviderMirrorSetupReq}
+     * @memberof ProviderApiPostProviderMirrorsSetup
+     */
+    readonly providerMirrorSetupReq: ProviderMirrorSetupReq
 }
 
 /**
@@ -5744,6 +9310,20 @@ export interface ProviderApiPostProviderWhatsappGroupsRequest {
 }
 
 /**
+ * Request parameters for postProviderXDm operation in ProviderApi.
+ * @export
+ * @interface ProviderApiPostProviderXDmRequest
+ */
+export interface ProviderApiPostProviderXDmRequest {
+    /**
+     * 
+     * @type {ProviderXDMSendIn}
+     * @memberof ProviderApiPostProviderXDm
+     */
+    readonly providerXDMSendIn: ProviderXDMSendIn
+}
+
+/**
  * Request parameters for putProviderGithubReposByRepoPages operation in ProviderApi.
  * @export
  * @interface ProviderApiPutProviderGithubReposByRepoPagesRequest
@@ -5807,6 +9387,18 @@ export class ProviderApi extends BaseAPI {
      */
     public deleteProviderGithubReposByRepoPages(requestParameters: ProviderApiDeleteProviderGithubReposByRepoPagesRequest, options?: RawAxiosRequestConfig) {
         return ProviderApiFp(this.configuration).deleteProviderGithubReposByRepoPages(requestParameters.repo, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Deletes or cancels an event from the signed-in caller\'s Google Calendar.
+     * @summary Deletes or cancels an event from the signed-in caller\'s Google Calendar.
+     * @param {ProviderApiDeleteProviderGoogleCalendarEventsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public deleteProviderGoogleCalendarEventsById(requestParameters: ProviderApiDeleteProviderGoogleCalendarEventsByIdRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).deleteProviderGoogleCalendarEventsById(requestParameters.id, requestParameters.calendarId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -5947,7 +9539,19 @@ export class ProviderApi extends BaseAPI {
     }
 
     /**
-     * Lists the GitHub repositories the caller may work on, most recently pushed first, searched and paged on the server.  A person who connected their own GitHub sees what their token reaches in this App\'s installations. An org admin who has not sees every repository in the installations their org holds. Anyone else gets an empty page with connected:false, which is the console\'s cue to ask them to connect.
+     * Lists pull requests across the caller\'s connected GitHub repositories (up to the 20 most-recently-pushed repositories), or narrowed to one repository via `repo=owner/name`. When the caller has no connected GitHub account or org installation, answers 200 with connected:false and an empty list.
+     * @summary Lists pull requests across the caller\'s connected GitHub repositories (up to the 20 most-recently-pushed repositories), or narrowed to one repository via `repo=owner/name`.
+     * @param {ProviderApiGetProviderGithubPullsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public getProviderGithubPulls(requestParameters: ProviderApiGetProviderGithubPullsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).getProviderGithubPulls(requestParameters.repo, requestParameters.state, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists the GitHub repositories the caller may work on, most recently pushed first, searched and paged on the server.  A person who connected their own GitHub sees what their token reaches in this App\'s installations. An org admin who has not sees every repository in the installations their org holds (with connected:true whenever the org holds an active installation, even with zero repositories). Anyone else gets an empty page with connected:false, which is the console\'s cue to ask them to connect.
      * @summary Lists the GitHub repositories the caller may work on, most recently pushed first, searched and paged on the server.
      * @param {ProviderApiGetProviderGithubReposRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -5968,6 +9572,30 @@ export class ProviderApi extends BaseAPI {
      */
     public getProviderGithubReposByOwnerByRepoBranches(requestParameters: ProviderApiGetProviderGithubReposByOwnerByRepoBranchesRequest, options?: RawAxiosRequestConfig) {
         return ProviderApiFp(this.configuration).getProviderGithubReposByOwnerByRepoBranches(requestParameters.owner, requestParameters.repo, requestParameters.q, requestParameters.limit, requestParameters.after, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists pull requests on one connected GitHub repository, most recently updated first. The repository must be in the caller\'s connected set or this answers 404.
+     * @summary Lists pull requests on one connected GitHub repository, most recently updated first.
+     * @param {ProviderApiGetProviderGithubReposByOwnerByRepoPullsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public getProviderGithubReposByOwnerByRepoPulls(requestParameters: ProviderApiGetProviderGithubReposByOwnerByRepoPullsRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).getProviderGithubReposByOwnerByRepoPulls(requestParameters.owner, requestParameters.repo, requestParameters.state, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reads one pull request on a connected GitHub repository, including its changed files, commit statuses, check runs and mergeability. The repository must be in the caller\'s connected set or this answers 404.
+     * @summary Reads one pull request on a connected GitHub repository, including its changed files, commit statuses, check runs and mergeability.
+     * @param {ProviderApiGetProviderGithubReposByOwnerByRepoPullsByNumberRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public getProviderGithubReposByOwnerByRepoPullsByNumber(requestParameters: ProviderApiGetProviderGithubReposByOwnerByRepoPullsByNumberRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).getProviderGithubReposByOwnerByRepoPullsByNumber(requestParameters.owner, requestParameters.repo, requestParameters.number, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -6016,8 +9644,68 @@ export class ProviderApi extends BaseAPI {
     }
 
     /**
-     * Reports whether the caller has connected their own Google account in the org they act in, and as whom.
-     * @summary Reports whether the caller has connected their own Google account in the org they act in, and as whom.
+     * Lists upcoming or matching events on the signed-in caller\'s Google Calendar (defaulting to the \"primary\" calendar).
+     * @summary Lists upcoming or matching events on the signed-in caller\'s Google Calendar (defaulting to the \"primary\" calendar).
+     * @param {ProviderApiGetProviderGoogleCalendarEventsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public getProviderGoogleCalendarEvents(requestParameters: ProviderApiGetProviderGoogleCalendarEventsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).getProviderGoogleCalendarEvents(requestParameters.calendarId, requestParameters.timeMin, requestParameters.timeMax, requestParameters.q, requestParameters.maxResults, requestParameters.pageToken, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists or searches files in the signed-in caller\'s own Google Drive. Supports optional Drive query expressions, parent folder scoping, pagination, and Shared Drives.
+     * @summary Lists or searches files in the signed-in caller\'s own Google Drive.
+     * @param {ProviderApiGetProviderGoogleDriveFilesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public getProviderGoogleDriveFiles(requestParameters: ProviderApiGetProviderGoogleDriveFilesRequest = {}, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).getProviderGoogleDriveFiles(requestParameters.q, requestParameters.folderId, requestParameters.pageSize, requestParameters.pageToken, requestParameters.includeSharedDrives, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Retrieves metadata for one file in the caller\'s Google Drive and optionally exports or downloads its text content (Google Docs as text/plain, Sheets as text/csv, Slides as text/plain, and text-based files capped at 256 KiB).
+     * @summary Retrieves metadata for one file in the caller\'s Google Drive and optionally exports or downloads its text content (Google Docs as text/plain, Sheets as text/csv, Slides as text/plain, and text-based files capped at 256 KiB).
+     * @param {ProviderApiGetProviderGoogleDriveFilesByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public getProviderGoogleDriveFilesById(requestParameters: ProviderApiGetProviderGoogleDriveFilesByIdRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).getProviderGoogleDriveFilesById(requestParameters.id, requestParameters.includeContent, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists or searches messages in the signed-in caller\'s Gmail mailbox and returns header summaries (subject, from, to, date, snippet).
+     * @summary Lists or searches messages in the signed-in caller\'s Gmail mailbox and returns header summaries (subject, from, to, date, snippet).
+     * @param {ProviderApiGetProviderGoogleGmailMessagesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public getProviderGoogleGmailMessages(requestParameters: ProviderApiGetProviderGoogleGmailMessagesRequest = {}, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).getProviderGoogleGmailMessages(requestParameters.q, requestParameters.maxResults, requestParameters.pageToken, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reads one full Gmail message (headers and decoded UTF-8 body, safely capped at 256 KiB) from the signed-in caller\'s mailbox.
+     * @summary Reads one full Gmail message (headers and decoded UTF-8 body, safely capped at 256 KiB) from the signed-in caller\'s mailbox.
+     * @param {ProviderApiGetProviderGoogleGmailMessagesByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public getProviderGoogleGmailMessagesById(requestParameters: ProviderApiGetProviderGoogleGmailMessagesByIdRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).getProviderGoogleGmailMessagesById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reports whether the caller has connected their own Google Workspace account in the org they act in, as whom, and which capabilities (Drive, Gmail read/send, Calendar) are granted.
+     * @summary Reports whether the caller has connected their own Google Workspace account in the org they act in, as whom, and which capabilities (Drive, Gmail read/send, Calendar) are granted.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ProviderApi
@@ -6035,6 +9723,75 @@ export class ProviderApi extends BaseAPI {
      */
     public getProviderGoogleUserCallback(options?: RawAxiosRequestConfig) {
         return ProviderApiFp(this.configuration).getProviderGoogleUserCallback(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Answers LinkedIn webhook CRC challenge requests.
+     * @summary Answers LinkedIn webhook CRC challenge requests.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public getProviderLinkedinWebhook(options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).getProviderLinkedinWebhook(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Meta calls this once when the Facebook Page Messenger and Instagram Direct webhook is subscribed, carrying META_WEBHOOK_VERIFY_TOKEN and a challenge to echo. The token is compared in constant time before echoing the challenge.
+     * @summary Meta Messenger & Instagram DM subscription challenge
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public getProviderMetaMessagingWebhook(options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).getProviderMetaMessagingWebhook(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Queries the connected QuickBooks Online company\'s Chart of Accounts (`SELECT * FROM Account MAXRESULTS 1000`) using the org\'s KMS-custodied OAuth credential, automatically rotating expiring access tokens before calling Intuit.
+     * @summary Queries the connected QuickBooks Online company\'s Chart of Accounts (`SELECT * FROM Account MAXRESULTS 1000`) using the org\'s KMS-custodied OAuth credential, automatically rotating expiring access tokens before calling Intuit.
+     * @param {ProviderApiGetProviderQuickbooksAccountsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public getProviderQuickbooksAccounts(requestParameters: ProviderApiGetProviderQuickbooksAccountsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).getProviderQuickbooksAccounts(requestParameters.realmId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists every QuickBooks Online company connected for the caller\'s org, including each company\'s Intuit realmId, display label, connection timestamp, and access-token expiry. Tokens stay sealed in KMS and never appear in the response.
+     * @summary Lists every QuickBooks Online company connected for the caller\'s org, including each company\'s Intuit realmId, display label, connection timestamp, and access-token expiry.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public getProviderQuickbooksCompanies(options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).getProviderQuickbooksCompanies(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Fetches a live financial report (`ProfitAndLoss`, `BalanceSheet`, `TrialBalance`, or `GeneralLedger`) from QuickBooks Online for a connected company over an optional `start_date`..`end_date` window under `Accrual` (default) or `Cash` basis.
+     * @summary Fetches a live financial report (`ProfitAndLoss`, `BalanceSheet`, `TrialBalance`, or `GeneralLedger`) from QuickBooks Online for a connected company over an optional `start_date`..`end_date` window under `Accrual` (default) or `Cash` basis.
+     * @param {ProviderApiGetProviderQuickbooksReportsByReportRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public getProviderQuickbooksReportsByReport(requestParameters: ProviderApiGetProviderQuickbooksReportsByReportRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).getProviderQuickbooksReportsByReport(requestParameters.report, requestParameters.realmId, requestParameters.startDate, requestParameters.endDate, requestParameters.accountingMethod, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Queries live transaction records (`JournalEntry`, `Purchase`, `Invoice`, `Bill`, or `Deposit`) from a connected QuickBooks Online company.
+     * @summary Queries live transaction records (`JournalEntry`, `Purchase`, `Invoice`, `Bill`, or `Deposit`) from a connected QuickBooks Online company.
+     * @param {ProviderApiGetProviderQuickbooksTransactionsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public getProviderQuickbooksTransactions(requestParameters: ProviderApiGetProviderQuickbooksTransactionsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).getProviderQuickbooksTransactions(requestParameters.realmId, requestParameters.entity, requestParameters.max, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -6183,6 +9940,17 @@ export class ProviderApi extends BaseAPI {
     }
 
     /**
+     * Echoes Meta Threads webhook verification challenges.
+     * @summary Echoes Meta Threads webhook verification challenges.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public getProviderThreadsWebhook(options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).getProviderThreadsWebhook(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Completes an X consent that arrived on the twitter spelling of the callback. The consent URL this process sends is /v1/provider/x/callback. The X app is also registered at this address, so a browser sent there still finishes the same flow. State is signed for provider x, and the answer is a redirect.
      * @summary Completes an X consent that arrived on the twitter spelling of the callback.
      * @param {*} [options] Override http request option.
@@ -6214,6 +9982,52 @@ export class ProviderApi extends BaseAPI {
      */
     public getProviderWhatsappWebhook(options?: RawAxiosRequestConfig) {
         return ProviderApiFp(this.configuration).getProviderWhatsappWebhook(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Answers X Account Activity API CRC verification challenges using HMAC-SHA256.
+     * @summary Answers X Account Activity API CRC verification challenges using HMAC-SHA256.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public getProviderXDmWebhook(options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).getProviderXDmWebhook(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Echoes PubSubHubbub / WebSub subscription challenges for YouTube Channel push notifications.
+     * @summary Echoes PubSubHubbub / WebSub subscription challenges for YouTube Channel push notifications.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public getProviderYoutubeWebhook(options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).getProviderYoutubeWebhook(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Edits an existing pull request (title, body, state or base branch) on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+     * @summary Edits an existing pull request (title, body, state or base branch) on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+     * @param {ProviderApiPatchProviderGithubReposByOwnerByRepoPullsByNumberRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public patchProviderGithubReposByOwnerByRepoPullsByNumber(requestParameters: ProviderApiPatchProviderGithubReposByOwnerByRepoPullsByNumberRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).patchProviderGithubReposByOwnerByRepoPullsByNumber(requestParameters.owner, requestParameters.repo, requestParameters.number, requestParameters.providerGithubPullUpdateIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Updates one or more fields of an existing event on the signed-in caller\'s Google Calendar.
+     * @summary Updates one or more fields of an existing event on the signed-in caller\'s Google Calendar.
+     * @param {ProviderApiPatchProviderGoogleCalendarEventsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public patchProviderGoogleCalendarEventsById(requestParameters: ProviderApiPatchProviderGoogleCalendarEventsByIdRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).patchProviderGoogleCalendarEventsById(requestParameters.id, requestParameters.providerGoogleCalendarUpdateEventIn, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -6336,7 +10150,19 @@ export class ProviderApi extends BaseAPI {
     }
 
     /**
-     * Receives the forge\'s workflow_job delivery. The signature over the raw body is checked against the secret at KMS forge.WebhookRef before anything is decoded; a queued job becomes one ephemeral runner Job on the cluster, minted a registration token for exactly that job. Every other action is answered 200 and ignored.
+     * Sends a Facebook Page Messenger direct message for the calling org via its connected Facebook Page and records the outbound DM interaction.
+     * @summary Sends a Facebook Page Messenger direct message for the calling org via its connected Facebook Page and records the outbound DM interaction.
+     * @param {ProviderApiPostProviderFacebookDmRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderFacebookDm(requestParameters: ProviderApiPostProviderFacebookDmRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderFacebookDm(requestParameters.providerMetaSurfaceDMSendIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Receives Hanzo Factory\'s workflow_job delivery. The signature over the raw body is checked against the secret at KMS forge.WebhookRef before anything is decoded; a queued job becomes one ephemeral runner Job on the cluster, started for exactly that job: its runner takes that job and no other, under its org\'s own runner credential, which only the pod\'s broker holds. A job of a pull request, of any action, also writes what its commit\'s runs say to GitHub as the commit status hanzo/ci. Every other action is answered 200 and ignored.
      * @summary Forge workflow_job webhook
      * @param {ProviderApiPostProviderForgeWebhookRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -6348,8 +10174,8 @@ export class ProviderApi extends BaseAPI {
     }
 
     /**
-     * Forks a granted repository.  GitHub\'s fork is ASYNCHRONOUS: it answers 202 with the target repo and populates it in the background, and it answers the same 202 when the fork already exists. So this reports what GitHub said rather than waiting — a call that blocked until the clone finished would time out on a large repository and tell the caller nothing it does not already know.
-     * @summary Forks a granted repository.
+     * Forks either an owner-qualified repository (\"owner/repo\", using the caller\'s connected personal GitHub OAuth token or a matching installation grant) or a bare repository name granted to the org\'s installation.  GitHub\'s fork is ASYNCHRONOUS: it answers 202 with the target repo and populates it in the background, and it answers the same 202 when the fork already exists. So this reports what GitHub said rather than waiting — a call that blocked until the clone finished would time out on a large repository and tell the caller nothing it does not already know.
+     * @summary Forks either an owner-qualified repository (\"owner/repo\", using the caller\'s connected personal GitHub OAuth token or a matching installation grant) or a bare repository name granted to the org\'s installation.
      * @param {ProviderApiPostProviderGithubForkRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -6369,6 +10195,54 @@ export class ProviderApi extends BaseAPI {
      */
     public postProviderGithubIssuesBackfill(requestParameters: ProviderApiPostProviderGithubIssuesBackfillRequest, options?: RawAxiosRequestConfig) {
         return ProviderApiFp(this.configuration).postProviderGithubIssuesBackfill(requestParameters.providerGithubBackfillIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creates a repository on GitHub under the caller\'s connected personal GitHub account (when org is omitted) or under a GitHub organization (when org is set).  Creating under a personal account uses the caller\'s connected GitHub user OAuth token (/v1/provider/github/user/connect). Creating under a GitHub organization prefers the caller\'s connected GitHub user token and falls back to the org\'s bound GitHub App installation token when that installation is an Organization. If a repository with the same name already exists on the target account (422), the existing repository is fetched and returned idempotently with existing:true. When link_repo is set, the repository\'s clone URL is also registered as an outbound mirror target on that Hanzo Git repository.
+     * @summary Creates a repository on GitHub under the caller\'s connected personal GitHub account (when org is omitted) or under a GitHub organization (when org is set).
+     * @param {ProviderApiPostProviderGithubReposRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderGithubRepos(requestParameters: ProviderApiPostProviderGithubReposRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderGithubRepos(requestParameters.providerGithubCreateRepoReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Opens a new pull request on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+     * @summary Opens a new pull request on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+     * @param {ProviderApiPostProviderGithubReposByOwnerByRepoPullsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderGithubReposByOwnerByRepoPulls(requestParameters: ProviderApiPostProviderGithubReposByOwnerByRepoPullsRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderGithubReposByOwnerByRepoPulls(requestParameters.owner, requestParameters.repo, requestParameters.providerGithubPullCreateIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Posts a conversation comment on a pull request on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+     * @summary Posts a conversation comment on a pull request on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+     * @param {ProviderApiPostProviderGithubReposByOwnerByRepoPullsByNumberCommentsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderGithubReposByOwnerByRepoPullsByNumberComments(requestParameters: ProviderApiPostProviderGithubReposByOwnerByRepoPullsByNumberCommentsRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderGithubReposByOwnerByRepoPullsByNumberComments(requestParameters.owner, requestParameters.repo, requestParameters.number, requestParameters.providerGithubPullCommentIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Merges one pull request on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+     * @summary Merges one pull request on a connected GitHub repository through the org\'s Hanzo Platform GitHub App installation (requiring org admin, including audited /v1/iam/assume support sessions) or through the caller\'s connected personal GitHub account.
+     * @param {ProviderApiPostProviderGithubReposByOwnerByRepoPullsByNumberMergeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderGithubReposByOwnerByRepoPullsByNumberMerge(requestParameters: ProviderApiPostProviderGithubReposByOwnerByRepoPullsByNumberMergeRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderGithubReposByOwnerByRepoPullsByNumberMerge(requestParameters.owner, requestParameters.repo, requestParameters.number, requestParameters.providerGithubPullMergeIn, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -6466,8 +10340,103 @@ export class ProviderApi extends BaseAPI {
     }
 
     /**
-     * Finishes connecting the caller\'s Google account: it takes the authorization the callback parked, trades it for the person\'s tokens, and seals them. Only the person who started the flow can complete it — another person\'s grant id is simply not found — and a grant completes once. A grant that leaves out sending mail, or offline access, is refused and nothing is kept: a connection that cannot send is not one this surface offers.
-     * @summary Finishes connecting the caller\'s Google account: it takes the authorization the callback parked, trades it for the person\'s tokens, and seals them.
+     * Creates a project on GitLab under the org\'s connected GitLab personal namespace (when group is omitted) or under a GitLab group (when group is set).  The credential is read from the org\'s KMS-custodied GitLab OAuth token (/v1/provider/gitlab/connect) and is never echoed in responses or logs. If a project with the same path already exists in the target namespace (HTTP 400 \"has already been taken\"), the existing project is fetched and returned idempotently with existing:true. When link_repo is set, the project\'s HTTPS clone URL is registered as an outbound mirror target on that Hanzo Git repository; when sync_webhook is true (or link_repo is set with a configured webhook/sync secret), a GitLab webhook for push, tag_push, issues, merge_requests, note, and pipeline events to https://api.hanzo.ai/v1/provider/gitlab/webhook is ensured idempotently.
+     * @summary Creates a project on GitLab under the org\'s connected GitLab personal namespace (when group is omitted) or under a GitLab group (when group is set).
+     * @param {ProviderApiPostProviderGitlabProjectsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderGitlabProjects(requestParameters: ProviderApiPostProviderGitlabProjectsRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderGitlabProjects(requestParameters.providerGitlabCreateProjectReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * The address GitLab delivers Merge Request, Issue, Note, and Push hooks to. Each verified delivery is handed to the automations engine as a verified `gitlab` trigger (skipping bot actors to prevent automation loops), enabling unified tri-forge (Factory, GitHub, GitLab) triage into Hanzo Inbox.  Authentication is the secret token GitLab echoes in `X-Gitlab-Token`, verified fail-closed in constant time against the organization\'s KMS secret (with `GITLAB_WEBHOOK_SECRET` fallback for group/system hooks). Missing or invalid tokens are refused with 401; unknown organizations and unsupported event kinds answer a benign 200 so GitLab does not retry-storm.  The caller here is the PLATFORM, not a Hanzo tenant, so there is no bearer and no principal. The signature check IS the authentication, and it fails closed. The tenant is never read from the payload either: it is resolved from the verified platform identifier through the connection map, so an event from a workspace nobody connected does nothing. Refusals are written with their own status rather than being flattened to a 500, so a rejected signature reads as 401 and a malformed body as 400.
+     * @summary GitLab webhook
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderGitlabWebhook(options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderGitlabWebhook(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creates a new event on the signed-in caller\'s Google Calendar and records the mutation in the audit trail.
+     * @summary Creates a new event on the signed-in caller\'s Google Calendar and records the mutation in the audit trail.
+     * @param {ProviderApiPostProviderGoogleCalendarEventsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderGoogleCalendarEvents(requestParameters: ProviderApiPostProviderGoogleCalendarEventsRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderGoogleCalendarEvents(requestParameters.providerGoogleCalendarCreateEventIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Uploads a new file or updates an existing file (when fileId is provided) in the signed-in caller\'s Google Drive using multipart upload. Accepts either plain UTF-8 text (`content`) or base64 binary (`contentBase64`).
+     * @summary Uploads a new file or updates an existing file (when fileId is provided) in the signed-in caller\'s Google Drive using multipart upload.
+     * @param {ProviderApiPostProviderGoogleDriveFilesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderGoogleDriveFiles(requestParameters: ProviderApiPostProviderGoogleDriveFilesRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderGoogleDriveFiles(requestParameters.providerGoogleDriveUploadFileIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Grants access to a file or folder in the signed-in caller\'s Google Drive by email, domain, or anyone-with-link.
+     * @summary Grants access to a file or folder in the signed-in caller\'s Google Drive by email, domain, or anyone-with-link.
+     * @param {ProviderApiPostProviderGoogleDriveFilesByIdShareRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderGoogleDriveFilesByIdShare(requestParameters: ProviderApiPostProviderGoogleDriveFilesByIdShareRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderGoogleDriveFilesByIdShare(requestParameters.id, requestParameters.providerGoogleDriveShareFileIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creates a folder in the signed-in caller\'s Google Drive, optionally inside a parent folder.
+     * @summary Creates a folder in the signed-in caller\'s Google Drive, optionally inside a parent folder.
+     * @param {ProviderApiPostProviderGoogleDriveFoldersRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderGoogleDriveFolders(requestParameters: ProviderApiPostProviderGoogleDriveFoldersRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderGoogleDriveFolders(requestParameters.providerGoogleDriveCreateFolderIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creates a draft email in the signed-in caller\'s Gmail account. The From header is always the caller\'s connected Google address.
+     * @summary Creates a draft email in the signed-in caller\'s Gmail account.
+     * @param {ProviderApiPostProviderGoogleGmailDraftsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderGoogleGmailDrafts(requestParameters: ProviderApiPostProviderGoogleGmailDraftsRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderGoogleGmailDrafts(requestParameters.providerGoogleGmailCreateDraftIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Sends an email directly from the signed-in caller\'s connected Gmail account. The From header is always derived from the caller\'s own Google connection and every send is recorded in the audit trail.
+     * @summary Sends an email directly from the signed-in caller\'s connected Gmail account.
+     * @param {ProviderApiPostProviderGoogleGmailSendRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderGoogleGmailSend(requestParameters: ProviderApiPostProviderGoogleGmailSendRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderGoogleGmailSend(requestParameters.providerGoogleGmailSendIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Finishes connecting the caller\'s Google Workspace account: it takes the authorization the callback parked, trades it for the person\'s tokens, and seals them. Only the person who started the flow can complete it — another person\'s grant id is simply not found — and a grant completes once. A grant that leaves out all Workspace scopes (Drive, Gmail, Calendar), or offline access, is refused and nothing is kept.
+     * @summary Finishes connecting the caller\'s Google Workspace account: it takes the authorization the callback parked, trades it for the person\'s tokens, and seals them.
      * @param {ProviderApiPostProviderGoogleUserCompleteRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -6478,8 +10447,8 @@ export class ProviderApi extends BaseAPI {
     }
 
     /**
-     * Begins connecting the caller\'s own Google account: it answers Google\'s consent page, asking offline access to send mail as them, carrying a state signed for this org and this person. Every member may connect their own; it grants nothing the person does not already hold at Google.
-     * @summary Begins connecting the caller\'s own Google account: it answers Google\'s consent page, asking offline access to send mail as them, carrying a state signed for this org and this person.
+     * Begins connecting the caller\'s own Google Workspace account: it answers Google\'s consent page, asking offline access for Drive, Gmail, and Calendar by default (or the caller\'s selected services/mode), with incremental scope inclusion and a state signed for this org and this person. Every member may connect their own; it grants nothing the person does not already hold at Google.
+     * @summary Begins connecting the caller\'s own Google Workspace account: it answers Google\'s consent page, asking offline access for Drive, Gmail, and Calendar by default (or the caller\'s selected services/mode), with incremental scope inclusion and a state signed for this org and this person.
      * @param {ProviderApiPostProviderGoogleUserConnectRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -6498,6 +10467,18 @@ export class ProviderApi extends BaseAPI {
      */
     public postProviderGoogleUserDisconnect(options?: RawAxiosRequestConfig) {
         return ProviderApiFp(this.configuration).postProviderGoogleUserDisconnect(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Sends an Instagram Direct message for the calling org via its connected Instagram Professional account and records the outbound DM interaction.
+     * @summary Sends an Instagram Direct message for the calling org via its connected Instagram Professional account and records the outbound DM interaction.
+     * @param {ProviderApiPostProviderInstagramDmRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderInstagramDm(requestParameters: ProviderApiPostProviderInstagramDmRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderInstagramDm(requestParameters.providerMetaSurfaceDMSendIn, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -6545,6 +10526,52 @@ export class ProviderApi extends BaseAPI {
      */
     public postProviderLinearWebhook(options?: RawAxiosRequestConfig) {
         return ProviderApiFp(this.configuration).postProviderLinearWebhook(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Verifies X-LI-Signature and forwards LinkedIn Page/Lead events into CRM.
+     * @summary Verifies X-LI-Signature and forwards LinkedIn Page/Lead events into CRM.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderLinkedinWebhook(options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderLinkedinWebhook(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Sends a Facebook Page Messenger or Instagram Direct message for the calling org via the org\'s connected Meta account and records the outbound DM interaction in the org\'s CRM/event plane.
+     * @summary Sends a Facebook Page Messenger or Instagram Direct message for the calling org via the org\'s connected Meta account and records the outbound DM interaction in the org\'s CRM/event plane.
+     * @param {ProviderApiPostProviderMetaMessagingSendRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderMetaMessagingSend(requestParameters: ProviderApiPostProviderMetaMessagingSendRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderMetaMessagingSend(requestParameters.providerMetaDMSendIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * One inbound Messaging delivery from Meta Graph webhooks for Facebook Page Messenger or Instagram Direct. Authenticity is the X-Hub-Signature-256 HMAC over the raw request body verified against META_APP_SECRET before decoding. Normalized inbound messages are resolved to the owning org by Page or Instagram account id and forwarded best-effort into the org\'s CRM and event planes.  The answer is acknowledged immediately and the work happens afterwards, because every one of these platforms times out a slow webhook. Duplicate deliveries are absorbed durably, so a platform retry of an event that already ran never runs it a second time or bills for it twice. When the agent pool is full nothing at all is recorded and the delivery is refused as retriable, so the message is re-delivered later rather than being lost or half-processed.
+     * @summary Meta Messenger & Instagram DM webhook
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderMetaMessagingWebhook(options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderMetaMessagingWebhook(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creates (or idempotently resolves) and links GitHub and/or GitLab outbound mirrors for a Hanzo Factory repository in one call.  At least one of github.enabled or gitlab.enabled must be true. Each enabled provider is invoked independently with link_repo set to the Factory repository, and per-provider outcomes are returned so partial success (for example GitHub created and linked while GitLab requires OAuth connect) is clearly reported without losing the successful mirror.
+     * @summary Creates (or idempotently resolves) and links GitHub and/or GitLab outbound mirrors for a Hanzo Factory repository in one call.
+     * @param {ProviderApiPostProviderMirrorsSetupRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderMirrorsSetup(requestParameters: ProviderApiPostProviderMirrorsSetupRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderMirrorsSetup(requestParameters.providerMirrorSetupReq, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -6662,6 +10689,28 @@ export class ProviderApi extends BaseAPI {
     }
 
     /**
+     * Verifies X-Hub-Signature-256 and records Threads replies/mentions in CRM.
+     * @summary Verifies X-Hub-Signature-256 and records Threads replies/mentions in CRM.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderThreadsWebhook(options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderThreadsWebhook(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Verifies TikTok-Signature (t=<unix>,s=<hmac_sha256_hex>) over `<timestamp>.<raw_body>` or `<raw_body>` and pushes TikTok video/comment events to CRM.
+     * @summary Verifies TikTok-Signature (t=<unix>,s=<hmac_sha256_hex>) over `<timestamp>.<raw_body>` or `<raw_body>` and pushes TikTok video/comment events to CRM.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderTiktokWebhook(options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderTiktokWebhook(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Creates a group on the org\'s WhatsApp number and returns its invite link.  Org admin, because the group speaks as the org\'s number and the invite link admits anyone who holds it.
      * @summary Creates a group on the org\'s WhatsApp number and returns its invite link.
      * @param {ProviderApiPostProviderWhatsappGroupsRequest} requestParameters Request parameters.
@@ -6682,6 +10731,40 @@ export class ProviderApi extends BaseAPI {
      */
     public postProviderWhatsappWebhook(options?: RawAxiosRequestConfig) {
         return ProviderApiFp(this.configuration).postProviderWhatsappWebhook(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Sends a direct message over the caller organization\'s connected X (Twitter) account and captures the outbound interaction into CRM.
+     * @summary Sends a direct message over the caller organization\'s connected X (Twitter) account and captures the outbound interaction into CRM.
+     * @param {ProviderApiPostProviderXDmRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderXDm(requestParameters: ProviderApiPostProviderXDmRequest, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderXDm(requestParameters.providerXDMSendIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Verifies X Account Activity signatures and captures inbound/outbound X DM events into CRM in real time (zero polling).
+     * @summary Verifies X Account Activity signatures and captures inbound/outbound X DM events into CRM in real time (zero polling).
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderXDmWebhook(options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderXDmWebhook(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Receives signed WebSub Atom XML notifications when a connected YouTube Channel publishes or updates a video and records it in CRM (zero polling).
+     * @summary Receives signed WebSub Atom XML notifications when a connected YouTube Channel publishes or updates a video and records it in CRM (zero polling).
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ProviderApi
+     */
+    public postProviderYoutubeWebhook(options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderYoutubeWebhook(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

@@ -82,6 +82,8 @@ import type { GitRepoView } from '../models';
 // @ts-ignore
 import type { GitRunLogs } from '../models';
 // @ts-ignore
+import type { GitRunRef } from '../models';
+// @ts-ignore
 import type { GitRunStart } from '../models';
 // @ts-ignore
 import type { GitRunnerList } from '../models';
@@ -136,8 +138,8 @@ import type { RunnerTaskOut } from '../models';
 export const GitApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * Removes a key; a push or fetch with it fails from the next connection. Answers 204. The person who registered it or an org admin may remove it; any other caller, and an id that is not this org\'s, is not found.
-         * @summary Removes a key; a push or fetch with it fails from the next connection.
+         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
+         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
          * @param {string} id ID is the key\&#39;s identifier, from the :id path segment.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -174,7 +176,7 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Removes a repo\'s metadata and purges its storage. Answers 204 with no body. The metadata row is the source of truth for existence, so a storage purge that fails is logged and the delete still succeeds — and a second call is a 404, not a second delete. A repository this app does not hold is looked for where getRepo looks next, the org\'s made workspace on the forge, so a customer\'s own repository (or the copy a GitHub link made there) is one a delete can reach, as their list already shows it.
+         * Removes a repo\'s metadata and purges its storage. Answers 204 with no body. The metadata row is the source of truth for existence, so a storage purge that fails is logged and the delete still succeeds — and a second call is a 404, not a second delete. A repository this app does not hold is looked for where getRepo looks next, the org\'s made workspace on Hanzo Factory, so a customer\'s own repository (or the copy a GitHub link made there) is one a delete can reach, as their list already shows it.
          * @summary Removes a repo\'s metadata and purges its storage.
          * @param {string} name Name is the repo\&#39;s org-unique handle, from the :name path segment. A trailing \&quot;.git\&quot; is stripped.
          * @param {*} [options] Override http request option.
@@ -296,9 +298,9 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Returns the repositories on the forge (git.hanzo.ai) the caller can read, in every forge namespace their org owns or in the one named, most recently updated first.  Each is named owner/name, the coordinate `repos get`, `runs`, `workflows` and the browse reads take. The read is the caller\'s own forge login, so a private repository they are not given on the forge is not listed. The repositories this app holds are `repos list`.
-         * @summary Returns the repositories on the forge (git.hanzo.ai) the caller can read, in every forge namespace their org owns or in the one named, most recently updated first.
-         * @param {string} [owner] Owner lists one forge namespace of the caller\&#39;s org, such as hanzo-inc. Empty lists every namespace the org owns.
+         * Returns the repositories on Hanzo Factory (git.hanzo.ai) the caller can read, in every Factory namespace their org owns or in the one named, most recently updated first.  Each is named owner/name, the coordinate `repos get`, `runs`, `workflows` and the browse reads take. The read is the caller\'s own Factory login, so a private repository they are not given on Hanzo Factory is not listed. The repositories this app holds are `repos list`.
+         * @summary Returns the repositories on Hanzo Factory (git.hanzo.ai) the caller can read, in every Factory namespace their org owns or in the one named, most recently updated first.
+         * @param {string} [owner] Owner lists one Factory namespace of the caller\&#39;s org, such as hanzo-inc. Empty lists every namespace the org owns.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -356,10 +358,6 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
             if (org !== undefined) {
                 localVarQueryParameter['org'] = org;
@@ -477,8 +475,8 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Reads the keys the caller may see: their own, or every key of the org for an org admin. `repo` narrows to one repository\'s deploy keys.
-         * @summary Reads the keys the caller may see: their own, or every key of the org for an org admin.
+         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
+         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
          * @param {string} [repo] Repo narrows to one repository\&#39;s deploy keys.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -584,7 +582,7 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Returns one repo with its live ref state: every branch name and the resolved HEAD commit. Both are read from the object store on each call, so an empty repo reports no branches and an empty head rather than failing. A repo outside the caller\'s scope is not found.  A name with an owner, hanzo-inc/cloud, is the repository on the forge (git.hanzo.ai), its one home, read there as the caller in a forge namespace their org owns; the tree and blob reads take the same coordinate.
+         * Returns one repo with its live ref state: every branch name and the resolved HEAD commit. Both are read from the object store on each call, so an empty repo reports no branches and an empty head rather than failing. A repo outside the caller\'s scope is not found.  A name with an owner, hanzo-inc/cloud, is the repository on Hanzo Factory (git.hanzo.ai), its one home, read there as the caller in Hanzo Factory namespace their org owns; the tree and blob reads take the same coordinate.
          * @summary Returns one repo with its live ref state: every branch name and the resolved HEAD commit.
          * @param {string} name Name is the repo\&#39;s org-unique handle, from the :name path segment. A trailing \&quot;.git\&quot; is stripped.
          * @param {*} [options] Override http request option.
@@ -622,7 +620,7 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Returns one file\'s bytes at one revision. Text comes back verbatim, binary comes back base64, and a file past the 1 MiB view cap comes back marked truncated with NO content — the client is expected to clone instead. A repository in the organization\'s own code workspace on the forge is read from there.
+         * Returns one file\'s bytes at one revision. Text comes back verbatim, binary comes back base64, and a file past the 1 MiB view cap comes back marked truncated with NO content — the client is expected to clone instead. A repository in the organization\'s own code workspace on Hanzo Factory is read from there.
          * @summary Returns one file\'s bytes at one revision.
          * @param {string} name Name is the repo to read, from the :name path segment.
          * @param {string} [ref] Ref is a branch, tag or commit; empty means the repo\&#39;s HEAD.
@@ -1055,7 +1053,7 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Lists the immediate children of one directory at one revision, directories before files. It does not recurse — walk down a level at a time. A repository in the organization\'s own code workspace on the forge is listed from there.
+         * Lists the immediate children of one directory at one revision, directories before files. It does not recurse — walk down a level at a time. A repository in the organization\'s own code workspace on Hanzo Factory is listed from there.
          * @summary Lists the immediate children of one directory at one revision, directories before files.
          * @param {string} name Name is the repo to read, from the :name path segment.
          * @param {string} [ref] Ref is a branch, tag or commit; empty means the repo\&#39;s HEAD.
@@ -1103,7 +1101,7 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Returns the runners that can run the caller\'s work, each with when it was last heard from, and the health of every pool.  First the forge\'s: the runners registered on git.hanzo.ai, which run every repository whose home is there — the platform starts one for each job the forge queues, labelled as the job asked. Then the daemons registered into this org\'s own declared pools. Pools groups the forge\'s by label set, with the caller\'s jobs queued on each, so a label set with work waiting and no runner online — a dead pool — is visible.  The forge\'s runners serve every tenant and are named for the repository whose job they took, so they are listed by name to a SuperAdmin; anyone else sees the pools their own queued jobs wait on — the jobs of repositories the forge lets them read — with how many runners carry each and when one was last heard.
+         * Returns the runners that can run the caller\'s work, each with when it was last heard from, and the health of every pool.  First Hanzo Factory\'s: the runners registered on git.hanzo.ai, which run every repository whose home is there — the platform starts one for each job the forge queues, labelled as the job asked. Then the daemons registered into this org\'s own declared pools. Pools groups Hanzo Factory\'s by label set, with the caller\'s jobs queued on each, so a label set with work waiting and no runner online — a dead pool — is visible.  Hanzo Factory\'s runners serve every tenant and are named for the repository whose job they took, so they are listed by name to a SuperAdmin; anyone else sees the pools their own queued jobs wait on — the jobs of repositories Hanzo Factory lets them read — with how many runners carry each and when one was last heard.
          * @summary Returns the runners that can run the caller\'s work, each with when it was last heard from, and the health of every pool.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1137,10 +1135,10 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Returns this org\'s runs, newest first.  A repository named owner/name is on the forge, and its runs are the forge\'s: the newest, or, when a ref is named, every run on the commit it resolves to, each with its jobs and steps and the ref\'s verdict in State.
+         * Returns this org\'s runs, newest first.  A repository named owner/name is on Hanzo Factory, and its runs are Hanzo Factory\'s: the newest, or, when a ref is named, every run on the commit it resolves to, each with its jobs and steps and the ref\'s verdict in State.
          * @summary Returns this org\'s runs, newest first.
-         * @param {string} [repo] Repo restricts the listing to one repository. owner/name, such as hanzo-inc/cloud, is a repository on the forge, and its runs are the forge\&#39;s; a bare name is one this app holds. Empty lists the whole org\&#39;s runs here.
-         * @param {string} [ref] Ref keeps one branch, tag or commit. On the forge it is resolved to its commit and every run on that commit is answered with its jobs, and State says whether the ref is green; here it keeps the runs of that branch.
+         * @param {string} [repo] Repo restricts the listing to one repository. owner/name, such as hanzo-inc/cloud, is a repository on Hanzo Factory, and its runs are Hanzo Factory\&#39;s; a bare name is one this app holds. Empty lists the whole org\&#39;s runs here.
+         * @param {string} [ref] Ref keeps one branch, tag or commit. On Hanzo Factory it is resolved to its commit and every run on that commit is answered with its jobs, and State says whether the ref is green; here it keeps the runs of that branch.
          * @param {number} [limit] Limit caps the answer; 0 means the default of 50, and 200 is the ceiling.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1186,10 +1184,10 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Returns one run with its jobs and their steps.  A run of a forge repository is addressed by its id on the forge and the repository, owner/name; one this app scheduled by its id alone.
+         * Returns one run with its jobs and their steps.  A run of Hanzo Factory repository is addressed by its id on Hanzo Factory and the repository, owner/name; one this app scheduled by its id alone.
          * @summary Returns one run with its jobs and their steps.
          * @param {string} id ID is the run to read, from the :id path segment.
-         * @param {string} [repo] Repo is the forge repository the run belongs to, owner/name; empty for a run this app scheduled.
+         * @param {string} [repo] Repo is Hanzo Factory repository the run belongs to, owner/name; empty for a run this app scheduled.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -1229,10 +1227,10 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Returns what a run\'s jobs wrote: one job\'s log, named by its id or its name, or by default the log of every job that failed, with the lines in each that say what failed picked out.  A run of a forge repository is addressed by its id on the forge and the repository, owner/name; one this app scheduled by its id alone.
+         * Returns what a run\'s jobs wrote: one job\'s log, named by its id or its name, or by default the log of every job that failed, with the lines in each that say what failed picked out.  A run of Hanzo Factory repository is addressed by its id on Hanzo Factory and the repository, owner/name; one this app scheduled by its id alone.
          * @summary Returns what a run\'s jobs wrote: one job\'s log, named by its id or its name, or by default the log of every job that failed, with the lines in each that say what failed picked out.
-         * @param {string} id ID is the run, from the :id path segment: its id on the forge for a forge repository, or the id this app gave it.
-         * @param {string} [repo] Repo is the forge repository the run belongs to, owner/name; empty for a run this app scheduled.
+         * @param {string} id ID is the run, from the :id path segment: its id on Hanzo Factory for Hanzo Factory repository, or the id this app gave it.
+         * @param {string} [repo] Repo is Hanzo Factory repository the run belongs to, owner/name; empty for a run this app scheduled.
          * @param {string} [job] Job is one job of the run, by its id or its name. Empty reads every job that failed.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1311,9 +1309,9 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Reports the workflows a repository declares at a ref and which declared pool would execute each job — the answer to \"would a push here run, and where\".  A repository named owner/name is read from the forge, at the commit the ref resolves to, in the same two directories the forge reads (.hanzo/workflows, then .github/workflows).
+         * Reports the workflows a repository declares at a ref and which declared pool would execute each job — the answer to \"would a push here run, and where\".  A repository named owner/name is read from Hanzo Factory, at the commit the ref resolves to, in the same two directories Hanzo Factory reads (.hanzo/workflows, then .github/workflows).
          * @summary Reports the workflows a repository declares at a ref and which declared pool would execute each job — the answer to \"would a push here run, and where\".
-         * @param {string} [repo] Repo is the repository whose workflows to read: owner/name on the forge, such as hanzo-inc/cloud, or a bare name this app holds.
+         * @param {string} [repo] Repo is the repository whose workflows to read: owner/name on Hanzo Factory, such as hanzo-inc/cloud, or a bare name this app holds.
          * @param {string} [ref] Ref is the branch to read them at; empty means the default.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1591,8 +1589,8 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Registers an SSH public key: the caller\'s own, or — with `repo` — a deploy key for one repository. Answers 201. A key already registered anywhere is a 409, and a repository outside the caller\'s scope is not found. Deploy keys are an admin\'s to register; a user key authenticates its owner into this org only.
-         * @summary Registers an SSH public key: the caller\'s own, or — with `repo` — a deploy key for one repository.
+         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
+         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
          * @param {GitKeyIn} gitKeyIn 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1837,8 +1835,8 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Moves a repository whose history is HERE to the forge (git.hanzo.ai), the one home of a repository no other host holds, and links it there: the repository is made in the org\'s own namespace on the forge, every branch and tag is pushed to it, the forge\'s refs are read back and must equal these, and only then does the row name the forge as its link, so this copy becomes the cache it can be fetched back into. A forge repository of that name that already exists is refused, never overwritten. Org admins only.
-         * @summary Moves a repository whose history is HERE to the forge (git.hanzo.ai), the one home of a repository no other host holds, and links it there: the repository is made in the org\'s own namespace on the forge, every branch and tag is pushed to it, the forge\'s refs are read back and must equal these, and only then does the row name the forge as its link, so this copy becomes the cache it can be fetched back into.
+         * Moves a repository whose history is HERE to Hanzo Factory (git.hanzo.ai), the one home of a repository no other host holds, and links it there: the repository is made in the org\'s own namespace on Hanzo Factory, every branch and tag is pushed to it, Hanzo Factory\'s refs are read back and must equal these, and only then does the row name Hanzo Factory as its link, so this copy becomes the cache it can be fetched back into. Hanzo Factory repository of that name that already exists is refused, never overwritten. Org admins only.
+         * @summary Moves a repository whose history is HERE to Hanzo Factory (git.hanzo.ai), the one home of a repository no other host holds, and links it there: the repository is made in the org\'s own namespace on Hanzo Factory, every branch and tag is pushed to it, Hanzo Factory\'s refs are read back and must equal these, and only then does the row name Hanzo Factory as its link, so this copy becomes the cache it can be fetched back into.
          * @param {string} name Name is the repository, from the :name path segment.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1875,7 +1873,7 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Records that a repository\'s history lives on another host, making the repository first when the org has none of that name. Nothing is copied: a read is served from a cache filled from the host, as the host lets the caller read, and a push goes to the host. A repository whose history is HERE is refused (409): a link would hide what only this store holds.
+         * Records that a repository\'s history lives on another host, making the repository first when the org has none of that name. Nothing is copied: a read is served from a cache filled from the host, as the host lets the caller read, and a push goes to the host. A repository whose history is HERE is refused (409): a link would hide what only this store holds. It takes an org admin (403), as /link and /home do.
          * @summary Records that a repository\'s history lives on another host, making the repository first when the org has none of that name.
          * @param {string} name Name is the repository, from the :name path segment. It is made when the org has none of that name.
          * @param {GitLinkReq} gitLinkReq 
@@ -2177,7 +2175,95 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * GONE (410). Push-to-deploy is not triggered by an inbound webhook. A push into this host\'s own git server fires the builder in-process, and a repository whose canonical home is GitHub is delivered by the Hanzo Platform GitHub App to POST /v1/provider/github/webhook. The forge does not report a push over HTTP.  Every delivery answers 410 whatever it carries — this endpoint reads no body and authenticates nothing.  410 rather than 404, because the address was real and its meaning moved, which is the distinction 410 carries. A 404 from this estate is ambiguous: Hanzo Git serves /v1, so /api/v1 404s too and reads as \"the API is switched off\". A retired endpoint says it is retired and names its replacement, so the answer carries its own fix.
+         * Stops a run of Hanzo Factory repository that has not finished.  Hanzo Factory\'s own ACL decides: it is the caller\'s write access to the repository, acting as the caller, that stops it. A run that already finished is 409.
+         * @summary Stops a run of Hanzo Factory repository that has not finished.
+         * @param {string} id ID is the run to read, from the :id path segment.
+         * @param {GitRunRef} gitRunRef 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postGitRunsByIdCancel: async (id: string, gitRunRef: GitRunRef, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postGitRunsByIdCancel', 'id', id)
+            // verify required parameter 'gitRunRef' is not null or undefined
+            assertParamExists('postGitRunsByIdCancel', 'gitRunRef', gitRunRef)
+            const localVarPath = `/v1/git/runs/{id}/cancel`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(gitRunRef, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Starts a finished run of Hanzo Factory repository again.  The same ACL as cancel: the caller\'s write access to the repository. A run still going is 409.
+         * @summary Starts a finished run of Hanzo Factory repository again.
+         * @param {string} id ID is the run to read, from the :id path segment.
+         * @param {GitRunRef} gitRunRef 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postGitRunsByIdRerun: async (id: string, gitRunRef: GitRunRef, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postGitRunsByIdRerun', 'id', id)
+            // verify required parameter 'gitRunRef' is not null or undefined
+            assertParamExists('postGitRunsByIdRerun', 'gitRunRef', gitRunRef)
+            const localVarPath = `/v1/git/runs/{id}/rerun`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(gitRunRef, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * GONE (410). Push-to-deploy is not triggered by an inbound webhook. A push into this host\'s own git server fires the builder in-process, and a repository whose canonical home is GitHub is delivered by the Hanzo Platform GitHub App to POST /v1/provider/github/webhook. Hanzo Factory does not report a push over HTTP.  Every delivery answers 410 whatever it carries — this endpoint reads no body and authenticates nothing.  410 rather than 404, because the address was real and its meaning moved, which is the distinction 410 carries. A 404 from this estate is ambiguous: Hanzo Git serves /v1, so /api/v1 404s too and reads as \"the API is switched off\". A retired endpoint says it is retired and names its replacement, so the answer carries its own fix.
          * @summary Retired — push-to-deploy has no inbound webhook
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2211,8 +2297,8 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Sets the org\'s code workspace up for the caller and answers it: the namespace, made when the org has none, and the caller\'s forge account and seat there. Idempotent. The estate\'s namespace is answered from the closed table and nobody is enrolled in it. A seat is a person\'s: an API key or an application is refused, and a SuperAdmin acting in another org reads the workspace as it is and makes nothing.
-         * @summary Sets the org\'s code workspace up for the caller and answers it: the namespace, made when the org has none, and the caller\'s forge account and seat there.
+         * Sets the org\'s code workspace up for the caller and answers it: the namespace, made when the org has none, and the caller\'s Factory account and seat there. Idempotent. The estate\'s namespace is answered from the closed table and nobody is enrolled in it. A seat is a person\'s: an API key or an application is refused, and a SuperAdmin acting in another org reads the workspace as it is and makes nothing.
+         * @summary Sets the org\'s code workspace up for the caller and answers it: the namespace, made when the org has none, and the caller\'s Factory account and seat there.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -2245,8 +2331,8 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Republishes what a registered runner can do, and answers with what this side understands, so the two learn about each other from one exchange.
-         * @summary Republishes what a registered runner can do, and answers with what this side understands, so the two learn about each other from one exchange.
+         * Republishes what a registered runner can do and returns server capabilities.
+         * @summary Republishes what a registered runner can do and returns server capabilities.
          * @param {RunnerDeclareIn} runnerDeclareIn 
          * @param {string} [xRunnerUuid] 
          * @param {string} [xRunnerToken] 
@@ -2293,8 +2379,8 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Adds console output to a task\'s log and answers with how far that log is durable, so the runner knows where to resend from.
-         * @summary Adds console output to a task\'s log and answers with how far that log is durable, so the runner knows where to resend from.
+         * Appends console output lines to a task\'s log and seals on completion.
+         * @summary Appends console output lines to a task\'s log and seals on completion.
          * @param {RunnerLogIn} runnerLogIn 
          * @param {string} [xRunnerUuid] 
          * @param {string} [xRunnerToken] 
@@ -2341,8 +2427,8 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Trades a pool\'s join secret for a runner identity and the token that authenticates every later call. It is the one operation with no credential to check, because a runner has none until this answers.  The secret names the pool it opens, and a pool exists only because somebody declared it. A daemon that starts against capacity nobody declared is refused here, which is where the rule that pools are declared state actually holds.
-         * @summary Trades a pool\'s join secret for a runner identity and the token that authenticates every later call.
+         * Trades a pool\'s join secret for a runner identity and credential token.
+         * @summary Trades a pool\'s join secret for a runner identity and credential token.
          * @param {RunnerRegisterIn} runnerRegisterIn 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2381,8 +2467,8 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Records a task\'s progress and that of its steps, and answers with the result this side now holds — which is how a runner learns its task was stopped from somewhere else.
-         * @summary Records a task\'s progress and that of its steps, and answers with the result this side now holds — which is how a runner learns its task was stopped from somewhere else.
+         * Records a leased task\'s progress, step statuses, and job outputs.
+         * @summary Records a leased task\'s progress, step statuses, and job outputs.
          * @param {RunnerStateIn} runnerStateIn 
          * @param {string} [xRunnerUuid] 
          * @param {string} [xRunnerToken] 
@@ -2429,8 +2515,8 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Hands the runner a job to execute, if its pool has one, and answers immediately either way. A runner sends the queue version it last saw; when it matches, nothing has been queued since and no lease transaction is opened.
-         * @summary Hands the runner a job to execute, if its pool has one, and answers immediately either way.
+         * Leases a queued workflow job to the calling runner if available.
+         * @summary Leases a queued workflow job to the calling runner if available.
          * @param {RunnerTaskIn} runnerTaskIn 
          * @param {string} [xRunnerUuid] 
          * @param {string} [xRunnerToken] 
@@ -2487,8 +2573,8 @@ export const GitApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = GitApiAxiosParamCreator(configuration)
     return {
         /**
-         * Removes a key; a push or fetch with it fails from the next connection. Answers 204. The person who registered it or an org admin may remove it; any other caller, and an id that is not this org\'s, is not found.
-         * @summary Removes a key; a push or fetch with it fails from the next connection.
+         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
+         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
          * @param {string} id ID is the key\&#39;s identifier, from the :id path segment.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2500,7 +2586,7 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Removes a repo\'s metadata and purges its storage. Answers 204 with no body. The metadata row is the source of truth for existence, so a storage purge that fails is logged and the delete still succeeds — and a second call is a 404, not a second delete. A repository this app does not hold is looked for where getRepo looks next, the org\'s made workspace on the forge, so a customer\'s own repository (or the copy a GitHub link made there) is one a delete can reach, as their list already shows it.
+         * Removes a repo\'s metadata and purges its storage. Answers 204 with no body. The metadata row is the source of truth for existence, so a storage purge that fails is logged and the delete still succeeds — and a second call is a 404, not a second delete. A repository this app does not hold is looked for where getRepo looks next, the org\'s made workspace on Hanzo Factory, so a customer\'s own repository (or the copy a GitHub link made there) is one a delete can reach, as their list already shows it.
          * @summary Removes a repo\'s metadata and purges its storage.
          * @param {string} name Name is the repo\&#39;s org-unique handle, from the :name path segment. A trailing \&quot;.git\&quot; is stripped.
          * @param {*} [options] Override http request option.
@@ -2541,9 +2627,9 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns the repositories on the forge (git.hanzo.ai) the caller can read, in every forge namespace their org owns or in the one named, most recently updated first.  Each is named owner/name, the coordinate `repos get`, `runs`, `workflows` and the browse reads take. The read is the caller\'s own forge login, so a private repository they are not given on the forge is not listed. The repositories this app holds are `repos list`.
-         * @summary Returns the repositories on the forge (git.hanzo.ai) the caller can read, in every forge namespace their org owns or in the one named, most recently updated first.
-         * @param {string} [owner] Owner lists one forge namespace of the caller\&#39;s org, such as hanzo-inc. Empty lists every namespace the org owns.
+         * Returns the repositories on Hanzo Factory (git.hanzo.ai) the caller can read, in every Factory namespace their org owns or in the one named, most recently updated first.  Each is named owner/name, the coordinate `repos get`, `runs`, `workflows` and the browse reads take. The read is the caller\'s own Factory login, so a private repository they are not given on Hanzo Factory is not listed. The repositories this app holds are `repos list`.
+         * @summary Returns the repositories on Hanzo Factory (git.hanzo.ai) the caller can read, in every Factory namespace their org owns or in the one named, most recently updated first.
+         * @param {string} [owner] Owner lists one Factory namespace of the caller\&#39;s org, such as hanzo-inc. Empty lists every namespace the org owns.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -2599,8 +2685,8 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Reads the keys the caller may see: their own, or every key of the org for an org admin. `repo` narrows to one repository\'s deploy keys.
-         * @summary Reads the keys the caller may see: their own, or every key of the org for an org admin.
+         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
+         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
          * @param {string} [repo] Repo narrows to one repository\&#39;s deploy keys.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2636,7 +2722,7 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns one repo with its live ref state: every branch name and the resolved HEAD commit. Both are read from the object store on each call, so an empty repo reports no branches and an empty head rather than failing. A repo outside the caller\'s scope is not found.  A name with an owner, hanzo-inc/cloud, is the repository on the forge (git.hanzo.ai), its one home, read there as the caller in a forge namespace their org owns; the tree and blob reads take the same coordinate.
+         * Returns one repo with its live ref state: every branch name and the resolved HEAD commit. Both are read from the object store on each call, so an empty repo reports no branches and an empty head rather than failing. A repo outside the caller\'s scope is not found.  A name with an owner, hanzo-inc/cloud, is the repository on Hanzo Factory (git.hanzo.ai), its one home, read there as the caller in Hanzo Factory namespace their org owns; the tree and blob reads take the same coordinate.
          * @summary Returns one repo with its live ref state: every branch name and the resolved HEAD commit.
          * @param {string} name Name is the repo\&#39;s org-unique handle, from the :name path segment. A trailing \&quot;.git\&quot; is stripped.
          * @param {*} [options] Override http request option.
@@ -2649,7 +2735,7 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns one file\'s bytes at one revision. Text comes back verbatim, binary comes back base64, and a file past the 1 MiB view cap comes back marked truncated with NO content — the client is expected to clone instead. A repository in the organization\'s own code workspace on the forge is read from there.
+         * Returns one file\'s bytes at one revision. Text comes back verbatim, binary comes back base64, and a file past the 1 MiB view cap comes back marked truncated with NO content — the client is expected to clone instead. A repository in the organization\'s own code workspace on Hanzo Factory is read from there.
          * @summary Returns one file\'s bytes at one revision.
          * @param {string} name Name is the repo to read, from the :name path segment.
          * @param {string} [ref] Ref is a branch, tag or commit; empty means the repo\&#39;s HEAD.
@@ -2790,7 +2876,7 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Lists the immediate children of one directory at one revision, directories before files. It does not recurse — walk down a level at a time. A repository in the organization\'s own code workspace on the forge is listed from there.
+         * Lists the immediate children of one directory at one revision, directories before files. It does not recurse — walk down a level at a time. A repository in the organization\'s own code workspace on Hanzo Factory is listed from there.
          * @summary Lists the immediate children of one directory at one revision, directories before files.
          * @param {string} name Name is the repo to read, from the :name path segment.
          * @param {string} [ref] Ref is a branch, tag or commit; empty means the repo\&#39;s HEAD.
@@ -2805,7 +2891,7 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns the runners that can run the caller\'s work, each with when it was last heard from, and the health of every pool.  First the forge\'s: the runners registered on git.hanzo.ai, which run every repository whose home is there — the platform starts one for each job the forge queues, labelled as the job asked. Then the daemons registered into this org\'s own declared pools. Pools groups the forge\'s by label set, with the caller\'s jobs queued on each, so a label set with work waiting and no runner online — a dead pool — is visible.  The forge\'s runners serve every tenant and are named for the repository whose job they took, so they are listed by name to a SuperAdmin; anyone else sees the pools their own queued jobs wait on — the jobs of repositories the forge lets them read — with how many runners carry each and when one was last heard.
+         * Returns the runners that can run the caller\'s work, each with when it was last heard from, and the health of every pool.  First Hanzo Factory\'s: the runners registered on git.hanzo.ai, which run every repository whose home is there — the platform starts one for each job the forge queues, labelled as the job asked. Then the daemons registered into this org\'s own declared pools. Pools groups Hanzo Factory\'s by label set, with the caller\'s jobs queued on each, so a label set with work waiting and no runner online — a dead pool — is visible.  Hanzo Factory\'s runners serve every tenant and are named for the repository whose job they took, so they are listed by name to a SuperAdmin; anyone else sees the pools their own queued jobs wait on — the jobs of repositories Hanzo Factory lets them read — with how many runners carry each and when one was last heard.
          * @summary Returns the runners that can run the caller\'s work, each with when it was last heard from, and the health of every pool.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2817,10 +2903,10 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns this org\'s runs, newest first.  A repository named owner/name is on the forge, and its runs are the forge\'s: the newest, or, when a ref is named, every run on the commit it resolves to, each with its jobs and steps and the ref\'s verdict in State.
+         * Returns this org\'s runs, newest first.  A repository named owner/name is on Hanzo Factory, and its runs are Hanzo Factory\'s: the newest, or, when a ref is named, every run on the commit it resolves to, each with its jobs and steps and the ref\'s verdict in State.
          * @summary Returns this org\'s runs, newest first.
-         * @param {string} [repo] Repo restricts the listing to one repository. owner/name, such as hanzo-inc/cloud, is a repository on the forge, and its runs are the forge\&#39;s; a bare name is one this app holds. Empty lists the whole org\&#39;s runs here.
-         * @param {string} [ref] Ref keeps one branch, tag or commit. On the forge it is resolved to its commit and every run on that commit is answered with its jobs, and State says whether the ref is green; here it keeps the runs of that branch.
+         * @param {string} [repo] Repo restricts the listing to one repository. owner/name, such as hanzo-inc/cloud, is a repository on Hanzo Factory, and its runs are Hanzo Factory\&#39;s; a bare name is one this app holds. Empty lists the whole org\&#39;s runs here.
+         * @param {string} [ref] Ref keeps one branch, tag or commit. On Hanzo Factory it is resolved to its commit and every run on that commit is answered with its jobs, and State says whether the ref is green; here it keeps the runs of that branch.
          * @param {number} [limit] Limit caps the answer; 0 means the default of 50, and 200 is the ceiling.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2832,10 +2918,10 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns one run with its jobs and their steps.  A run of a forge repository is addressed by its id on the forge and the repository, owner/name; one this app scheduled by its id alone.
+         * Returns one run with its jobs and their steps.  A run of Hanzo Factory repository is addressed by its id on Hanzo Factory and the repository, owner/name; one this app scheduled by its id alone.
          * @summary Returns one run with its jobs and their steps.
          * @param {string} id ID is the run to read, from the :id path segment.
-         * @param {string} [repo] Repo is the forge repository the run belongs to, owner/name; empty for a run this app scheduled.
+         * @param {string} [repo] Repo is Hanzo Factory repository the run belongs to, owner/name; empty for a run this app scheduled.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -2846,10 +2932,10 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns what a run\'s jobs wrote: one job\'s log, named by its id or its name, or by default the log of every job that failed, with the lines in each that say what failed picked out.  A run of a forge repository is addressed by its id on the forge and the repository, owner/name; one this app scheduled by its id alone.
+         * Returns what a run\'s jobs wrote: one job\'s log, named by its id or its name, or by default the log of every job that failed, with the lines in each that say what failed picked out.  A run of Hanzo Factory repository is addressed by its id on Hanzo Factory and the repository, owner/name; one this app scheduled by its id alone.
          * @summary Returns what a run\'s jobs wrote: one job\'s log, named by its id or its name, or by default the log of every job that failed, with the lines in each that say what failed picked out.
-         * @param {string} id ID is the run, from the :id path segment: its id on the forge for a forge repository, or the id this app gave it.
-         * @param {string} [repo] Repo is the forge repository the run belongs to, owner/name; empty for a run this app scheduled.
+         * @param {string} id ID is the run, from the :id path segment: its id on Hanzo Factory for Hanzo Factory repository, or the id this app gave it.
+         * @param {string} [repo] Repo is Hanzo Factory repository the run belongs to, owner/name; empty for a run this app scheduled.
          * @param {string} [job] Job is one job of the run, by its id or its name. Empty reads every job that failed.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2873,9 +2959,9 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Reports the workflows a repository declares at a ref and which declared pool would execute each job — the answer to \"would a push here run, and where\".  A repository named owner/name is read from the forge, at the commit the ref resolves to, in the same two directories the forge reads (.hanzo/workflows, then .github/workflows).
+         * Reports the workflows a repository declares at a ref and which declared pool would execute each job — the answer to \"would a push here run, and where\".  A repository named owner/name is read from Hanzo Factory, at the commit the ref resolves to, in the same two directories Hanzo Factory reads (.hanzo/workflows, then .github/workflows).
          * @summary Reports the workflows a repository declares at a ref and which declared pool would execute each job — the answer to \"would a push here run, and where\".
-         * @param {string} [repo] Repo is the repository whose workflows to read: owner/name on the forge, such as hanzo-inc/cloud, or a bare name this app holds.
+         * @param {string} [repo] Repo is the repository whose workflows to read: owner/name on Hanzo Factory, such as hanzo-inc/cloud, or a bare name this app holds.
          * @param {string} [ref] Ref is the branch to read them at; empty means the default.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2963,8 +3049,8 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Registers an SSH public key: the caller\'s own, or — with `repo` — a deploy key for one repository. Answers 201. A key already registered anywhere is a 409, and a repository outside the caller\'s scope is not found. Deploy keys are an admin\'s to register; a user key authenticates its owner into this org only.
-         * @summary Registers an SSH public key: the caller\'s own, or — with `repo` — a deploy key for one repository.
+         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
+         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
          * @param {GitKeyIn} gitKeyIn 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3043,8 +3129,8 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Moves a repository whose history is HERE to the forge (git.hanzo.ai), the one home of a repository no other host holds, and links it there: the repository is made in the org\'s own namespace on the forge, every branch and tag is pushed to it, the forge\'s refs are read back and must equal these, and only then does the row name the forge as its link, so this copy becomes the cache it can be fetched back into. A forge repository of that name that already exists is refused, never overwritten. Org admins only.
-         * @summary Moves a repository whose history is HERE to the forge (git.hanzo.ai), the one home of a repository no other host holds, and links it there: the repository is made in the org\'s own namespace on the forge, every branch and tag is pushed to it, the forge\'s refs are read back and must equal these, and only then does the row name the forge as its link, so this copy becomes the cache it can be fetched back into.
+         * Moves a repository whose history is HERE to Hanzo Factory (git.hanzo.ai), the one home of a repository no other host holds, and links it there: the repository is made in the org\'s own namespace on Hanzo Factory, every branch and tag is pushed to it, Hanzo Factory\'s refs are read back and must equal these, and only then does the row name Hanzo Factory as its link, so this copy becomes the cache it can be fetched back into. Hanzo Factory repository of that name that already exists is refused, never overwritten. Org admins only.
+         * @summary Moves a repository whose history is HERE to Hanzo Factory (git.hanzo.ai), the one home of a repository no other host holds, and links it there: the repository is made in the org\'s own namespace on Hanzo Factory, every branch and tag is pushed to it, Hanzo Factory\'s refs are read back and must equal these, and only then does the row name Hanzo Factory as its link, so this copy becomes the cache it can be fetched back into.
          * @param {string} name Name is the repository, from the :name path segment.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3056,7 +3142,7 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Records that a repository\'s history lives on another host, making the repository first when the org has none of that name. Nothing is copied: a read is served from a cache filled from the host, as the host lets the caller read, and a push goes to the host. A repository whose history is HERE is refused (409): a link would hide what only this store holds.
+         * Records that a repository\'s history lives on another host, making the repository first when the org has none of that name. Nothing is copied: a read is served from a cache filled from the host, as the host lets the caller read, and a push goes to the host. A repository whose history is HERE is refused (409): a link would hide what only this store holds. It takes an org admin (403), as /link and /home do.
          * @summary Records that a repository\'s history lives on another host, making the repository first when the org has none of that name.
          * @param {string} name Name is the repository, from the :name path segment. It is made when the org has none of that name.
          * @param {GitLinkReq} gitLinkReq 
@@ -3153,7 +3239,35 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * GONE (410). Push-to-deploy is not triggered by an inbound webhook. A push into this host\'s own git server fires the builder in-process, and a repository whose canonical home is GitHub is delivered by the Hanzo Platform GitHub App to POST /v1/provider/github/webhook. The forge does not report a push over HTTP.  Every delivery answers 410 whatever it carries — this endpoint reads no body and authenticates nothing.  410 rather than 404, because the address was real and its meaning moved, which is the distinction 410 carries. A 404 from this estate is ambiguous: Hanzo Git serves /v1, so /api/v1 404s too and reads as \"the API is switched off\". A retired endpoint says it is retired and names its replacement, so the answer carries its own fix.
+         * Stops a run of Hanzo Factory repository that has not finished.  Hanzo Factory\'s own ACL decides: it is the caller\'s write access to the repository, acting as the caller, that stops it. A run that already finished is 409.
+         * @summary Stops a run of Hanzo Factory repository that has not finished.
+         * @param {string} id ID is the run to read, from the :id path segment.
+         * @param {GitRunRef} gitRunRef 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postGitRunsByIdCancel(id: string, gitRunRef: GitRunRef, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GitWorkflowRun>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postGitRunsByIdCancel(id, gitRunRef, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GitApi.postGitRunsByIdCancel']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Starts a finished run of Hanzo Factory repository again.  The same ACL as cancel: the caller\'s write access to the repository. A run still going is 409.
+         * @summary Starts a finished run of Hanzo Factory repository again.
+         * @param {string} id ID is the run to read, from the :id path segment.
+         * @param {GitRunRef} gitRunRef 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postGitRunsByIdRerun(id: string, gitRunRef: GitRunRef, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GitWorkflowRun>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postGitRunsByIdRerun(id, gitRunRef, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GitApi.postGitRunsByIdRerun']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * GONE (410). Push-to-deploy is not triggered by an inbound webhook. A push into this host\'s own git server fires the builder in-process, and a repository whose canonical home is GitHub is delivered by the Hanzo Platform GitHub App to POST /v1/provider/github/webhook. Hanzo Factory does not report a push over HTTP.  Every delivery answers 410 whatever it carries — this endpoint reads no body and authenticates nothing.  410 rather than 404, because the address was real and its meaning moved, which is the distinction 410 carries. A 404 from this estate is ambiguous: Hanzo Git serves /v1, so /api/v1 404s too and reads as \"the API is switched off\". A retired endpoint says it is retired and names its replacement, so the answer carries its own fix.
          * @summary Retired — push-to-deploy has no inbound webhook
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3165,8 +3279,8 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Sets the org\'s code workspace up for the caller and answers it: the namespace, made when the org has none, and the caller\'s forge account and seat there. Idempotent. The estate\'s namespace is answered from the closed table and nobody is enrolled in it. A seat is a person\'s: an API key or an application is refused, and a SuperAdmin acting in another org reads the workspace as it is and makes nothing.
-         * @summary Sets the org\'s code workspace up for the caller and answers it: the namespace, made when the org has none, and the caller\'s forge account and seat there.
+         * Sets the org\'s code workspace up for the caller and answers it: the namespace, made when the org has none, and the caller\'s Factory account and seat there. Idempotent. The estate\'s namespace is answered from the closed table and nobody is enrolled in it. A seat is a person\'s: an API key or an application is refused, and a SuperAdmin acting in another org reads the workspace as it is and makes nothing.
+         * @summary Sets the org\'s code workspace up for the caller and answers it: the namespace, made when the org has none, and the caller\'s Factory account and seat there.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -3177,8 +3291,8 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Republishes what a registered runner can do, and answers with what this side understands, so the two learn about each other from one exchange.
-         * @summary Republishes what a registered runner can do, and answers with what this side understands, so the two learn about each other from one exchange.
+         * Republishes what a registered runner can do and returns server capabilities.
+         * @summary Republishes what a registered runner can do and returns server capabilities.
          * @param {RunnerDeclareIn} runnerDeclareIn 
          * @param {string} [xRunnerUuid] 
          * @param {string} [xRunnerToken] 
@@ -3192,8 +3306,8 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Adds console output to a task\'s log and answers with how far that log is durable, so the runner knows where to resend from.
-         * @summary Adds console output to a task\'s log and answers with how far that log is durable, so the runner knows where to resend from.
+         * Appends console output lines to a task\'s log and seals on completion.
+         * @summary Appends console output lines to a task\'s log and seals on completion.
          * @param {RunnerLogIn} runnerLogIn 
          * @param {string} [xRunnerUuid] 
          * @param {string} [xRunnerToken] 
@@ -3207,8 +3321,8 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Trades a pool\'s join secret for a runner identity and the token that authenticates every later call. It is the one operation with no credential to check, because a runner has none until this answers.  The secret names the pool it opens, and a pool exists only because somebody declared it. A daemon that starts against capacity nobody declared is refused here, which is where the rule that pools are declared state actually holds.
-         * @summary Trades a pool\'s join secret for a runner identity and the token that authenticates every later call.
+         * Trades a pool\'s join secret for a runner identity and credential token.
+         * @summary Trades a pool\'s join secret for a runner identity and credential token.
          * @param {RunnerRegisterIn} runnerRegisterIn 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3220,8 +3334,8 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Records a task\'s progress and that of its steps, and answers with the result this side now holds — which is how a runner learns its task was stopped from somewhere else.
-         * @summary Records a task\'s progress and that of its steps, and answers with the result this side now holds — which is how a runner learns its task was stopped from somewhere else.
+         * Records a leased task\'s progress, step statuses, and job outputs.
+         * @summary Records a leased task\'s progress, step statuses, and job outputs.
          * @param {RunnerStateIn} runnerStateIn 
          * @param {string} [xRunnerUuid] 
          * @param {string} [xRunnerToken] 
@@ -3235,8 +3349,8 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Hands the runner a job to execute, if its pool has one, and answers immediately either way. A runner sends the queue version it last saw; when it matches, nothing has been queued since and no lease transaction is opened.
-         * @summary Hands the runner a job to execute, if its pool has one, and answers immediately either way.
+         * Leases a queued workflow job to the calling runner if available.
+         * @summary Leases a queued workflow job to the calling runner if available.
          * @param {RunnerTaskIn} runnerTaskIn 
          * @param {string} [xRunnerUuid] 
          * @param {string} [xRunnerToken] 
@@ -3260,8 +3374,8 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
     const localVarFp = GitApiFp(configuration)
     return {
         /**
-         * Removes a key; a push or fetch with it fails from the next connection. Answers 204. The person who registered it or an org admin may remove it; any other caller, and an id that is not this org\'s, is not found.
-         * @summary Removes a key; a push or fetch with it fails from the next connection.
+         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
+         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
          * @param {GitApiDeleteGitKeysByIdRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3270,7 +3384,7 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.deleteGitKeysById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Removes a repo\'s metadata and purges its storage. Answers 204 with no body. The metadata row is the source of truth for existence, so a storage purge that fails is logged and the delete still succeeds — and a second call is a 404, not a second delete. A repository this app does not hold is looked for where getRepo looks next, the org\'s made workspace on the forge, so a customer\'s own repository (or the copy a GitHub link made there) is one a delete can reach, as their list already shows it.
+         * Removes a repo\'s metadata and purges its storage. Answers 204 with no body. The metadata row is the source of truth for existence, so a storage purge that fails is logged and the delete still succeeds — and a second call is a 404, not a second delete. A repository this app does not hold is looked for where getRepo looks next, the org\'s made workspace on Hanzo Factory, so a customer\'s own repository (or the copy a GitHub link made there) is one a delete can reach, as their list already shows it.
          * @summary Removes a repo\'s metadata and purges its storage.
          * @param {GitApiDeleteGitReposByNameRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -3300,8 +3414,8 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.deleteGitReposByNameTargetsById(requestParameters.name, requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns the repositories on the forge (git.hanzo.ai) the caller can read, in every forge namespace their org owns or in the one named, most recently updated first.  Each is named owner/name, the coordinate `repos get`, `runs`, `workflows` and the browse reads take. The read is the caller\'s own forge login, so a private repository they are not given on the forge is not listed. The repositories this app holds are `repos list`.
-         * @summary Returns the repositories on the forge (git.hanzo.ai) the caller can read, in every forge namespace their org owns or in the one named, most recently updated first.
+         * Returns the repositories on Hanzo Factory (git.hanzo.ai) the caller can read, in every Factory namespace their org owns or in the one named, most recently updated first.  Each is named owner/name, the coordinate `repos get`, `runs`, `workflows` and the browse reads take. The read is the caller\'s own Factory login, so a private repository they are not given on Hanzo Factory is not listed. The repositories this app holds are `repos list`.
+         * @summary Returns the repositories on Hanzo Factory (git.hanzo.ai) the caller can read, in every Factory namespace their org owns or in the one named, most recently updated first.
          * @param {GitApiGetGitRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3340,8 +3454,8 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.getGitByOrgByRepoInfoRefs(requestParameters.org, requestParameters.repo, options).then((request) => request(axios, basePath));
         },
         /**
-         * Reads the keys the caller may see: their own, or every key of the org for an org admin. `repo` narrows to one repository\'s deploy keys.
-         * @summary Reads the keys the caller may see: their own, or every key of the org for an org admin.
+         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
+         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
          * @param {GitApiGetGitKeysRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3368,7 +3482,7 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.getGitRepos(options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns one repo with its live ref state: every branch name and the resolved HEAD commit. Both are read from the object store on each call, so an empty repo reports no branches and an empty head rather than failing. A repo outside the caller\'s scope is not found.  A name with an owner, hanzo-inc/cloud, is the repository on the forge (git.hanzo.ai), its one home, read there as the caller in a forge namespace their org owns; the tree and blob reads take the same coordinate.
+         * Returns one repo with its live ref state: every branch name and the resolved HEAD commit. Both are read from the object store on each call, so an empty repo reports no branches and an empty head rather than failing. A repo outside the caller\'s scope is not found.  A name with an owner, hanzo-inc/cloud, is the repository on Hanzo Factory (git.hanzo.ai), its one home, read there as the caller in Hanzo Factory namespace their org owns; the tree and blob reads take the same coordinate.
          * @summary Returns one repo with its live ref state: every branch name and the resolved HEAD commit.
          * @param {GitApiGetGitReposByNameRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -3378,7 +3492,7 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.getGitReposByName(requestParameters.name, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns one file\'s bytes at one revision. Text comes back verbatim, binary comes back base64, and a file past the 1 MiB view cap comes back marked truncated with NO content — the client is expected to clone instead. A repository in the organization\'s own code workspace on the forge is read from there.
+         * Returns one file\'s bytes at one revision. Text comes back verbatim, binary comes back base64, and a file past the 1 MiB view cap comes back marked truncated with NO content — the client is expected to clone instead. A repository in the organization\'s own code workspace on Hanzo Factory is read from there.
          * @summary Returns one file\'s bytes at one revision.
          * @param {GitApiGetGitReposByNameBlobRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -3478,7 +3592,7 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.getGitReposByNameTargets(requestParameters.name, options).then((request) => request(axios, basePath));
         },
         /**
-         * Lists the immediate children of one directory at one revision, directories before files. It does not recurse — walk down a level at a time. A repository in the organization\'s own code workspace on the forge is listed from there.
+         * Lists the immediate children of one directory at one revision, directories before files. It does not recurse — walk down a level at a time. A repository in the organization\'s own code workspace on Hanzo Factory is listed from there.
          * @summary Lists the immediate children of one directory at one revision, directories before files.
          * @param {GitApiGetGitReposByNameTreeRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -3488,7 +3602,7 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.getGitReposByNameTree(requestParameters.name, requestParameters.ref, requestParameters.path, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns the runners that can run the caller\'s work, each with when it was last heard from, and the health of every pool.  First the forge\'s: the runners registered on git.hanzo.ai, which run every repository whose home is there — the platform starts one for each job the forge queues, labelled as the job asked. Then the daemons registered into this org\'s own declared pools. Pools groups the forge\'s by label set, with the caller\'s jobs queued on each, so a label set with work waiting and no runner online — a dead pool — is visible.  The forge\'s runners serve every tenant and are named for the repository whose job they took, so they are listed by name to a SuperAdmin; anyone else sees the pools their own queued jobs wait on — the jobs of repositories the forge lets them read — with how many runners carry each and when one was last heard.
+         * Returns the runners that can run the caller\'s work, each with when it was last heard from, and the health of every pool.  First Hanzo Factory\'s: the runners registered on git.hanzo.ai, which run every repository whose home is there — the platform starts one for each job the forge queues, labelled as the job asked. Then the daemons registered into this org\'s own declared pools. Pools groups Hanzo Factory\'s by label set, with the caller\'s jobs queued on each, so a label set with work waiting and no runner online — a dead pool — is visible.  Hanzo Factory\'s runners serve every tenant and are named for the repository whose job they took, so they are listed by name to a SuperAdmin; anyone else sees the pools their own queued jobs wait on — the jobs of repositories Hanzo Factory lets them read — with how many runners carry each and when one was last heard.
          * @summary Returns the runners that can run the caller\'s work, each with when it was last heard from, and the health of every pool.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3497,7 +3611,7 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.getGitRunners(options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns this org\'s runs, newest first.  A repository named owner/name is on the forge, and its runs are the forge\'s: the newest, or, when a ref is named, every run on the commit it resolves to, each with its jobs and steps and the ref\'s verdict in State.
+         * Returns this org\'s runs, newest first.  A repository named owner/name is on Hanzo Factory, and its runs are Hanzo Factory\'s: the newest, or, when a ref is named, every run on the commit it resolves to, each with its jobs and steps and the ref\'s verdict in State.
          * @summary Returns this org\'s runs, newest first.
          * @param {GitApiGetGitRunsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -3507,7 +3621,7 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.getGitRuns(requestParameters.repo, requestParameters.ref, requestParameters.limit, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns one run with its jobs and their steps.  A run of a forge repository is addressed by its id on the forge and the repository, owner/name; one this app scheduled by its id alone.
+         * Returns one run with its jobs and their steps.  A run of Hanzo Factory repository is addressed by its id on Hanzo Factory and the repository, owner/name; one this app scheduled by its id alone.
          * @summary Returns one run with its jobs and their steps.
          * @param {GitApiGetGitRunsByIdRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -3517,7 +3631,7 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.getGitRunsById(requestParameters.id, requestParameters.repo, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns what a run\'s jobs wrote: one job\'s log, named by its id or its name, or by default the log of every job that failed, with the lines in each that say what failed picked out.  A run of a forge repository is addressed by its id on the forge and the repository, owner/name; one this app scheduled by its id alone.
+         * Returns what a run\'s jobs wrote: one job\'s log, named by its id or its name, or by default the log of every job that failed, with the lines in each that say what failed picked out.  A run of Hanzo Factory repository is addressed by its id on Hanzo Factory and the repository, owner/name; one this app scheduled by its id alone.
          * @summary Returns what a run\'s jobs wrote: one job\'s log, named by its id or its name, or by default the log of every job that failed, with the lines in each that say what failed picked out.
          * @param {GitApiGetGitRunsByIdLogsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -3536,7 +3650,7 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.getGitUsage(options).then((request) => request(axios, basePath));
         },
         /**
-         * Reports the workflows a repository declares at a ref and which declared pool would execute each job — the answer to \"would a push here run, and where\".  A repository named owner/name is read from the forge, at the commit the ref resolves to, in the same two directories the forge reads (.hanzo/workflows, then .github/workflows).
+         * Reports the workflows a repository declares at a ref and which declared pool would execute each job — the answer to \"would a push here run, and where\".  A repository named owner/name is read from Hanzo Factory, at the commit the ref resolves to, in the same two directories Hanzo Factory reads (.hanzo/workflows, then .github/workflows).
          * @summary Reports the workflows a repository declares at a ref and which declared pool would execute each job — the answer to \"would a push here run, and where\".
          * @param {GitApiGetGitWorkflowsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -3596,8 +3710,8 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postGitByOrgByRepoGitUploadPack(requestParameters.org, requestParameters.repo, requestParameters.body, options).then((request) => request(axios, basePath));
         },
         /**
-         * Registers an SSH public key: the caller\'s own, or — with `repo` — a deploy key for one repository. Answers 201. A key already registered anywhere is a 409, and a repository outside the caller\'s scope is not found. Deploy keys are an admin\'s to register; a user key authenticates its owner into this org only.
-         * @summary Registers an SSH public key: the caller\'s own, or — with `repo` — a deploy key for one repository.
+         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
+         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
          * @param {GitApiPostGitKeysRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3656,8 +3770,8 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postGitReposByNameGc(requestParameters.name, options).then((request) => request(axios, basePath));
         },
         /**
-         * Moves a repository whose history is HERE to the forge (git.hanzo.ai), the one home of a repository no other host holds, and links it there: the repository is made in the org\'s own namespace on the forge, every branch and tag is pushed to it, the forge\'s refs are read back and must equal these, and only then does the row name the forge as its link, so this copy becomes the cache it can be fetched back into. A forge repository of that name that already exists is refused, never overwritten. Org admins only.
-         * @summary Moves a repository whose history is HERE to the forge (git.hanzo.ai), the one home of a repository no other host holds, and links it there: the repository is made in the org\'s own namespace on the forge, every branch and tag is pushed to it, the forge\'s refs are read back and must equal these, and only then does the row name the forge as its link, so this copy becomes the cache it can be fetched back into.
+         * Moves a repository whose history is HERE to Hanzo Factory (git.hanzo.ai), the one home of a repository no other host holds, and links it there: the repository is made in the org\'s own namespace on Hanzo Factory, every branch and tag is pushed to it, Hanzo Factory\'s refs are read back and must equal these, and only then does the row name Hanzo Factory as its link, so this copy becomes the cache it can be fetched back into. Hanzo Factory repository of that name that already exists is refused, never overwritten. Org admins only.
+         * @summary Moves a repository whose history is HERE to Hanzo Factory (git.hanzo.ai), the one home of a repository no other host holds, and links it there: the repository is made in the org\'s own namespace on Hanzo Factory, every branch and tag is pushed to it, Hanzo Factory\'s refs are read back and must equal these, and only then does the row name Hanzo Factory as its link, so this copy becomes the cache it can be fetched back into.
          * @param {GitApiPostGitReposByNameHomeRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3666,7 +3780,7 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postGitReposByNameHome(requestParameters.name, options).then((request) => request(axios, basePath));
         },
         /**
-         * Records that a repository\'s history lives on another host, making the repository first when the org has none of that name. Nothing is copied: a read is served from a cache filled from the host, as the host lets the caller read, and a push goes to the host. A repository whose history is HERE is refused (409): a link would hide what only this store holds.
+         * Records that a repository\'s history lives on another host, making the repository first when the org has none of that name. Nothing is copied: a read is served from a cache filled from the host, as the host lets the caller read, and a push goes to the host. A repository whose history is HERE is refused (409): a link would hide what only this store holds. It takes an org admin (403), as /link and /home do.
          * @summary Records that a repository\'s history lives on another host, making the repository first when the org has none of that name.
          * @param {GitApiPostGitReposByNameLinkRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -3736,7 +3850,27 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postGitRuns(requestParameters.gitRunStart, options).then((request) => request(axios, basePath));
         },
         /**
-         * GONE (410). Push-to-deploy is not triggered by an inbound webhook. A push into this host\'s own git server fires the builder in-process, and a repository whose canonical home is GitHub is delivered by the Hanzo Platform GitHub App to POST /v1/provider/github/webhook. The forge does not report a push over HTTP.  Every delivery answers 410 whatever it carries — this endpoint reads no body and authenticates nothing.  410 rather than 404, because the address was real and its meaning moved, which is the distinction 410 carries. A 404 from this estate is ambiguous: Hanzo Git serves /v1, so /api/v1 404s too and reads as \"the API is switched off\". A retired endpoint says it is retired and names its replacement, so the answer carries its own fix.
+         * Stops a run of Hanzo Factory repository that has not finished.  Hanzo Factory\'s own ACL decides: it is the caller\'s write access to the repository, acting as the caller, that stops it. A run that already finished is 409.
+         * @summary Stops a run of Hanzo Factory repository that has not finished.
+         * @param {GitApiPostGitRunsByIdCancelRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postGitRunsByIdCancel(requestParameters: GitApiPostGitRunsByIdCancelRequest, options?: RawAxiosRequestConfig): AxiosPromise<GitWorkflowRun> {
+            return localVarFp.postGitRunsByIdCancel(requestParameters.id, requestParameters.gitRunRef, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Starts a finished run of Hanzo Factory repository again.  The same ACL as cancel: the caller\'s write access to the repository. A run still going is 409.
+         * @summary Starts a finished run of Hanzo Factory repository again.
+         * @param {GitApiPostGitRunsByIdRerunRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postGitRunsByIdRerun(requestParameters: GitApiPostGitRunsByIdRerunRequest, options?: RawAxiosRequestConfig): AxiosPromise<GitWorkflowRun> {
+            return localVarFp.postGitRunsByIdRerun(requestParameters.id, requestParameters.gitRunRef, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * GONE (410). Push-to-deploy is not triggered by an inbound webhook. A push into this host\'s own git server fires the builder in-process, and a repository whose canonical home is GitHub is delivered by the Hanzo Platform GitHub App to POST /v1/provider/github/webhook. Hanzo Factory does not report a push over HTTP.  Every delivery answers 410 whatever it carries — this endpoint reads no body and authenticates nothing.  410 rather than 404, because the address was real and its meaning moved, which is the distinction 410 carries. A 404 from this estate is ambiguous: Hanzo Git serves /v1, so /api/v1 404s too and reads as \"the API is switched off\". A retired endpoint says it is retired and names its replacement, so the answer carries its own fix.
          * @summary Retired — push-to-deploy has no inbound webhook
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3745,8 +3879,8 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postGitWebhook(options).then((request) => request(axios, basePath));
         },
         /**
-         * Sets the org\'s code workspace up for the caller and answers it: the namespace, made when the org has none, and the caller\'s forge account and seat there. Idempotent. The estate\'s namespace is answered from the closed table and nobody is enrolled in it. A seat is a person\'s: an API key or an application is refused, and a SuperAdmin acting in another org reads the workspace as it is and makes nothing.
-         * @summary Sets the org\'s code workspace up for the caller and answers it: the namespace, made when the org has none, and the caller\'s forge account and seat there.
+         * Sets the org\'s code workspace up for the caller and answers it: the namespace, made when the org has none, and the caller\'s Factory account and seat there. Idempotent. The estate\'s namespace is answered from the closed table and nobody is enrolled in it. A seat is a person\'s: an API key or an application is refused, and a SuperAdmin acting in another org reads the workspace as it is and makes nothing.
+         * @summary Sets the org\'s code workspace up for the caller and answers it: the namespace, made when the org has none, and the caller\'s Factory account and seat there.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -3754,8 +3888,8 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postGitWorkspace(options).then((request) => request(axios, basePath));
         },
         /**
-         * Republishes what a registered runner can do, and answers with what this side understands, so the two learn about each other from one exchange.
-         * @summary Republishes what a registered runner can do, and answers with what this side understands, so the two learn about each other from one exchange.
+         * Republishes what a registered runner can do and returns server capabilities.
+         * @summary Republishes what a registered runner can do and returns server capabilities.
          * @param {GitApiPostRunnerDeclareRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3764,8 +3898,8 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postRunnerDeclare(requestParameters.runnerDeclareIn, requestParameters.xRunnerUuid, requestParameters.xRunnerToken, options).then((request) => request(axios, basePath));
         },
         /**
-         * Adds console output to a task\'s log and answers with how far that log is durable, so the runner knows where to resend from.
-         * @summary Adds console output to a task\'s log and answers with how far that log is durable, so the runner knows where to resend from.
+         * Appends console output lines to a task\'s log and seals on completion.
+         * @summary Appends console output lines to a task\'s log and seals on completion.
          * @param {GitApiPostRunnerLogRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3774,8 +3908,8 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postRunnerLog(requestParameters.runnerLogIn, requestParameters.xRunnerUuid, requestParameters.xRunnerToken, options).then((request) => request(axios, basePath));
         },
         /**
-         * Trades a pool\'s join secret for a runner identity and the token that authenticates every later call. It is the one operation with no credential to check, because a runner has none until this answers.  The secret names the pool it opens, and a pool exists only because somebody declared it. A daemon that starts against capacity nobody declared is refused here, which is where the rule that pools are declared state actually holds.
-         * @summary Trades a pool\'s join secret for a runner identity and the token that authenticates every later call.
+         * Trades a pool\'s join secret for a runner identity and credential token.
+         * @summary Trades a pool\'s join secret for a runner identity and credential token.
          * @param {GitApiPostRunnerRegisterRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3784,8 +3918,8 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postRunnerRegister(requestParameters.runnerRegisterIn, options).then((request) => request(axios, basePath));
         },
         /**
-         * Records a task\'s progress and that of its steps, and answers with the result this side now holds — which is how a runner learns its task was stopped from somewhere else.
-         * @summary Records a task\'s progress and that of its steps, and answers with the result this side now holds — which is how a runner learns its task was stopped from somewhere else.
+         * Records a leased task\'s progress, step statuses, and job outputs.
+         * @summary Records a leased task\'s progress, step statuses, and job outputs.
          * @param {GitApiPostRunnerStateRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3794,8 +3928,8 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postRunnerState(requestParameters.runnerStateIn, requestParameters.xRunnerUuid, requestParameters.xRunnerToken, options).then((request) => request(axios, basePath));
         },
         /**
-         * Hands the runner a job to execute, if its pool has one, and answers immediately either way. A runner sends the queue version it last saw; when it matches, nothing has been queued since and no lease transaction is opened.
-         * @summary Hands the runner a job to execute, if its pool has one, and answers immediately either way.
+         * Leases a queued workflow job to the calling runner if available.
+         * @summary Leases a queued workflow job to the calling runner if available.
          * @param {GitApiPostRunnerTaskRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3883,7 +4017,7 @@ export interface GitApiDeleteGitReposByNameTargetsByIdRequest {
  */
 export interface GitApiGetGitRequest {
     /**
-     * Owner lists one forge namespace of the caller\&#39;s org, such as hanzo-inc. Empty lists every namespace the org owns.
+     * Owner lists one Factory namespace of the caller\&#39;s org, such as hanzo-inc. Empty lists every namespace the org owns.
      * @type {string}
      * @memberof GitApiGetGit
      */
@@ -4254,14 +4388,14 @@ export interface GitApiGetGitReposByNameTreeRequest {
  */
 export interface GitApiGetGitRunsRequest {
     /**
-     * Repo restricts the listing to one repository. owner/name, such as hanzo-inc/cloud, is a repository on the forge, and its runs are the forge\&#39;s; a bare name is one this app holds. Empty lists the whole org\&#39;s runs here.
+     * Repo restricts the listing to one repository. owner/name, such as hanzo-inc/cloud, is a repository on Hanzo Factory, and its runs are Hanzo Factory\&#39;s; a bare name is one this app holds. Empty lists the whole org\&#39;s runs here.
      * @type {string}
      * @memberof GitApiGetGitRuns
      */
     readonly repo?: string
 
     /**
-     * Ref keeps one branch, tag or commit. On the forge it is resolved to its commit and every run on that commit is answered with its jobs, and State says whether the ref is green; here it keeps the runs of that branch.
+     * Ref keeps one branch, tag or commit. On Hanzo Factory it is resolved to its commit and every run on that commit is answered with its jobs, and State says whether the ref is green; here it keeps the runs of that branch.
      * @type {string}
      * @memberof GitApiGetGitRuns
      */
@@ -4289,7 +4423,7 @@ export interface GitApiGetGitRunsByIdRequest {
     readonly id: string
 
     /**
-     * Repo is the forge repository the run belongs to, owner/name; empty for a run this app scheduled.
+     * Repo is Hanzo Factory repository the run belongs to, owner/name; empty for a run this app scheduled.
      * @type {string}
      * @memberof GitApiGetGitRunsById
      */
@@ -4303,14 +4437,14 @@ export interface GitApiGetGitRunsByIdRequest {
  */
 export interface GitApiGetGitRunsByIdLogsRequest {
     /**
-     * ID is the run, from the :id path segment: its id on the forge for a forge repository, or the id this app gave it.
+     * ID is the run, from the :id path segment: its id on Hanzo Factory for Hanzo Factory repository, or the id this app gave it.
      * @type {string}
      * @memberof GitApiGetGitRunsByIdLogs
      */
     readonly id: string
 
     /**
-     * Repo is the forge repository the run belongs to, owner/name; empty for a run this app scheduled.
+     * Repo is Hanzo Factory repository the run belongs to, owner/name; empty for a run this app scheduled.
      * @type {string}
      * @memberof GitApiGetGitRunsByIdLogs
      */
@@ -4331,7 +4465,7 @@ export interface GitApiGetGitRunsByIdLogsRequest {
  */
 export interface GitApiGetGitWorkflowsRequest {
     /**
-     * Repo is the repository whose workflows to read: owner/name on the forge, such as hanzo-inc/cloud, or a bare name this app holds.
+     * Repo is the repository whose workflows to read: owner/name on Hanzo Factory, such as hanzo-inc/cloud, or a bare name this app holds.
      * @type {string}
      * @memberof GitApiGetGitWorkflows
      */
@@ -4745,6 +4879,48 @@ export interface GitApiPostGitRunsRequest {
 }
 
 /**
+ * Request parameters for postGitRunsByIdCancel operation in GitApi.
+ * @export
+ * @interface GitApiPostGitRunsByIdCancelRequest
+ */
+export interface GitApiPostGitRunsByIdCancelRequest {
+    /**
+     * ID is the run to read, from the :id path segment.
+     * @type {string}
+     * @memberof GitApiPostGitRunsByIdCancel
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {GitRunRef}
+     * @memberof GitApiPostGitRunsByIdCancel
+     */
+    readonly gitRunRef: GitRunRef
+}
+
+/**
+ * Request parameters for postGitRunsByIdRerun operation in GitApi.
+ * @export
+ * @interface GitApiPostGitRunsByIdRerunRequest
+ */
+export interface GitApiPostGitRunsByIdRerunRequest {
+    /**
+     * ID is the run to read, from the :id path segment.
+     * @type {string}
+     * @memberof GitApiPostGitRunsByIdRerun
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {GitRunRef}
+     * @memberof GitApiPostGitRunsByIdRerun
+     */
+    readonly gitRunRef: GitRunRef
+}
+
+/**
  * Request parameters for postRunnerDeclare operation in GitApi.
  * @export
  * @interface GitApiPostRunnerDeclareRequest
@@ -4878,8 +5054,8 @@ export interface GitApiPostRunnerTaskRequest {
  */
 export class GitApi extends BaseAPI {
     /**
-     * Removes a key; a push or fetch with it fails from the next connection. Answers 204. The person who registered it or an org admin may remove it; any other caller, and an id that is not this org\'s, is not found.
-     * @summary Removes a key; a push or fetch with it fails from the next connection.
+     * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
+     * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
      * @param {GitApiDeleteGitKeysByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -4890,7 +5066,7 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Removes a repo\'s metadata and purges its storage. Answers 204 with no body. The metadata row is the source of truth for existence, so a storage purge that fails is logged and the delete still succeeds — and a second call is a 404, not a second delete. A repository this app does not hold is looked for where getRepo looks next, the org\'s made workspace on the forge, so a customer\'s own repository (or the copy a GitHub link made there) is one a delete can reach, as their list already shows it.
+     * Removes a repo\'s metadata and purges its storage. Answers 204 with no body. The metadata row is the source of truth for existence, so a storage purge that fails is logged and the delete still succeeds — and a second call is a 404, not a second delete. A repository this app does not hold is looked for where getRepo looks next, the org\'s made workspace on Hanzo Factory, so a customer\'s own repository (or the copy a GitHub link made there) is one a delete can reach, as their list already shows it.
      * @summary Removes a repo\'s metadata and purges its storage.
      * @param {GitApiDeleteGitReposByNameRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -4926,8 +5102,8 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Returns the repositories on the forge (git.hanzo.ai) the caller can read, in every forge namespace their org owns or in the one named, most recently updated first.  Each is named owner/name, the coordinate `repos get`, `runs`, `workflows` and the browse reads take. The read is the caller\'s own forge login, so a private repository they are not given on the forge is not listed. The repositories this app holds are `repos list`.
-     * @summary Returns the repositories on the forge (git.hanzo.ai) the caller can read, in every forge namespace their org owns or in the one named, most recently updated first.
+     * Returns the repositories on Hanzo Factory (git.hanzo.ai) the caller can read, in every Factory namespace their org owns or in the one named, most recently updated first.  Each is named owner/name, the coordinate `repos get`, `runs`, `workflows` and the browse reads take. The read is the caller\'s own Factory login, so a private repository they are not given on Hanzo Factory is not listed. The repositories this app holds are `repos list`.
+     * @summary Returns the repositories on Hanzo Factory (git.hanzo.ai) the caller can read, in every Factory namespace their org owns or in the one named, most recently updated first.
      * @param {GitApiGetGitRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -4974,8 +5150,8 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Reads the keys the caller may see: their own, or every key of the org for an org admin. `repo` narrows to one repository\'s deploy keys.
-     * @summary Reads the keys the caller may see: their own, or every key of the org for an org admin.
+     * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
+     * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
      * @param {GitApiGetGitKeysRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -5008,7 +5184,7 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Returns one repo with its live ref state: every branch name and the resolved HEAD commit. Both are read from the object store on each call, so an empty repo reports no branches and an empty head rather than failing. A repo outside the caller\'s scope is not found.  A name with an owner, hanzo-inc/cloud, is the repository on the forge (git.hanzo.ai), its one home, read there as the caller in a forge namespace their org owns; the tree and blob reads take the same coordinate.
+     * Returns one repo with its live ref state: every branch name and the resolved HEAD commit. Both are read from the object store on each call, so an empty repo reports no branches and an empty head rather than failing. A repo outside the caller\'s scope is not found.  A name with an owner, hanzo-inc/cloud, is the repository on Hanzo Factory (git.hanzo.ai), its one home, read there as the caller in Hanzo Factory namespace their org owns; the tree and blob reads take the same coordinate.
      * @summary Returns one repo with its live ref state: every branch name and the resolved HEAD commit.
      * @param {GitApiGetGitReposByNameRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -5020,7 +5196,7 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Returns one file\'s bytes at one revision. Text comes back verbatim, binary comes back base64, and a file past the 1 MiB view cap comes back marked truncated with NO content — the client is expected to clone instead. A repository in the organization\'s own code workspace on the forge is read from there.
+     * Returns one file\'s bytes at one revision. Text comes back verbatim, binary comes back base64, and a file past the 1 MiB view cap comes back marked truncated with NO content — the client is expected to clone instead. A repository in the organization\'s own code workspace on Hanzo Factory is read from there.
      * @summary Returns one file\'s bytes at one revision.
      * @param {GitApiGetGitReposByNameBlobRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -5140,7 +5316,7 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Lists the immediate children of one directory at one revision, directories before files. It does not recurse — walk down a level at a time. A repository in the organization\'s own code workspace on the forge is listed from there.
+     * Lists the immediate children of one directory at one revision, directories before files. It does not recurse — walk down a level at a time. A repository in the organization\'s own code workspace on Hanzo Factory is listed from there.
      * @summary Lists the immediate children of one directory at one revision, directories before files.
      * @param {GitApiGetGitReposByNameTreeRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -5152,7 +5328,7 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Returns the runners that can run the caller\'s work, each with when it was last heard from, and the health of every pool.  First the forge\'s: the runners registered on git.hanzo.ai, which run every repository whose home is there — the platform starts one for each job the forge queues, labelled as the job asked. Then the daemons registered into this org\'s own declared pools. Pools groups the forge\'s by label set, with the caller\'s jobs queued on each, so a label set with work waiting and no runner online — a dead pool — is visible.  The forge\'s runners serve every tenant and are named for the repository whose job they took, so they are listed by name to a SuperAdmin; anyone else sees the pools their own queued jobs wait on — the jobs of repositories the forge lets them read — with how many runners carry each and when one was last heard.
+     * Returns the runners that can run the caller\'s work, each with when it was last heard from, and the health of every pool.  First Hanzo Factory\'s: the runners registered on git.hanzo.ai, which run every repository whose home is there — the platform starts one for each job the forge queues, labelled as the job asked. Then the daemons registered into this org\'s own declared pools. Pools groups Hanzo Factory\'s by label set, with the caller\'s jobs queued on each, so a label set with work waiting and no runner online — a dead pool — is visible.  Hanzo Factory\'s runners serve every tenant and are named for the repository whose job they took, so they are listed by name to a SuperAdmin; anyone else sees the pools their own queued jobs wait on — the jobs of repositories Hanzo Factory lets them read — with how many runners carry each and when one was last heard.
      * @summary Returns the runners that can run the caller\'s work, each with when it was last heard from, and the health of every pool.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -5163,7 +5339,7 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Returns this org\'s runs, newest first.  A repository named owner/name is on the forge, and its runs are the forge\'s: the newest, or, when a ref is named, every run on the commit it resolves to, each with its jobs and steps and the ref\'s verdict in State.
+     * Returns this org\'s runs, newest first.  A repository named owner/name is on Hanzo Factory, and its runs are Hanzo Factory\'s: the newest, or, when a ref is named, every run on the commit it resolves to, each with its jobs and steps and the ref\'s verdict in State.
      * @summary Returns this org\'s runs, newest first.
      * @param {GitApiGetGitRunsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -5175,7 +5351,7 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Returns one run with its jobs and their steps.  A run of a forge repository is addressed by its id on the forge and the repository, owner/name; one this app scheduled by its id alone.
+     * Returns one run with its jobs and their steps.  A run of Hanzo Factory repository is addressed by its id on Hanzo Factory and the repository, owner/name; one this app scheduled by its id alone.
      * @summary Returns one run with its jobs and their steps.
      * @param {GitApiGetGitRunsByIdRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -5187,7 +5363,7 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Returns what a run\'s jobs wrote: one job\'s log, named by its id or its name, or by default the log of every job that failed, with the lines in each that say what failed picked out.  A run of a forge repository is addressed by its id on the forge and the repository, owner/name; one this app scheduled by its id alone.
+     * Returns what a run\'s jobs wrote: one job\'s log, named by its id or its name, or by default the log of every job that failed, with the lines in each that say what failed picked out.  A run of Hanzo Factory repository is addressed by its id on Hanzo Factory and the repository, owner/name; one this app scheduled by its id alone.
      * @summary Returns what a run\'s jobs wrote: one job\'s log, named by its id or its name, or by default the log of every job that failed, with the lines in each that say what failed picked out.
      * @param {GitApiGetGitRunsByIdLogsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -5210,7 +5386,7 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Reports the workflows a repository declares at a ref and which declared pool would execute each job — the answer to \"would a push here run, and where\".  A repository named owner/name is read from the forge, at the commit the ref resolves to, in the same two directories the forge reads (.hanzo/workflows, then .github/workflows).
+     * Reports the workflows a repository declares at a ref and which declared pool would execute each job — the answer to \"would a push here run, and where\".  A repository named owner/name is read from Hanzo Factory, at the commit the ref resolves to, in the same two directories Hanzo Factory reads (.hanzo/workflows, then .github/workflows).
      * @summary Reports the workflows a repository declares at a ref and which declared pool would execute each job — the answer to \"would a push here run, and where\".
      * @param {GitApiGetGitWorkflowsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -5282,8 +5458,8 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Registers an SSH public key: the caller\'s own, or — with `repo` — a deploy key for one repository. Answers 201. A key already registered anywhere is a 409, and a repository outside the caller\'s scope is not found. Deploy keys are an admin\'s to register; a user key authenticates its owner into this org only.
-     * @summary Registers an SSH public key: the caller\'s own, or — with `repo` — a deploy key for one repository.
+     * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
+     * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
      * @param {GitApiPostGitKeysRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -5354,8 +5530,8 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Moves a repository whose history is HERE to the forge (git.hanzo.ai), the one home of a repository no other host holds, and links it there: the repository is made in the org\'s own namespace on the forge, every branch and tag is pushed to it, the forge\'s refs are read back and must equal these, and only then does the row name the forge as its link, so this copy becomes the cache it can be fetched back into. A forge repository of that name that already exists is refused, never overwritten. Org admins only.
-     * @summary Moves a repository whose history is HERE to the forge (git.hanzo.ai), the one home of a repository no other host holds, and links it there: the repository is made in the org\'s own namespace on the forge, every branch and tag is pushed to it, the forge\'s refs are read back and must equal these, and only then does the row name the forge as its link, so this copy becomes the cache it can be fetched back into.
+     * Moves a repository whose history is HERE to Hanzo Factory (git.hanzo.ai), the one home of a repository no other host holds, and links it there: the repository is made in the org\'s own namespace on Hanzo Factory, every branch and tag is pushed to it, Hanzo Factory\'s refs are read back and must equal these, and only then does the row name Hanzo Factory as its link, so this copy becomes the cache it can be fetched back into. Hanzo Factory repository of that name that already exists is refused, never overwritten. Org admins only.
+     * @summary Moves a repository whose history is HERE to Hanzo Factory (git.hanzo.ai), the one home of a repository no other host holds, and links it there: the repository is made in the org\'s own namespace on Hanzo Factory, every branch and tag is pushed to it, Hanzo Factory\'s refs are read back and must equal these, and only then does the row name Hanzo Factory as its link, so this copy becomes the cache it can be fetched back into.
      * @param {GitApiPostGitReposByNameHomeRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -5366,7 +5542,7 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Records that a repository\'s history lives on another host, making the repository first when the org has none of that name. Nothing is copied: a read is served from a cache filled from the host, as the host lets the caller read, and a push goes to the host. A repository whose history is HERE is refused (409): a link would hide what only this store holds.
+     * Records that a repository\'s history lives on another host, making the repository first when the org has none of that name. Nothing is copied: a read is served from a cache filled from the host, as the host lets the caller read, and a push goes to the host. A repository whose history is HERE is refused (409): a link would hide what only this store holds. It takes an org admin (403), as /link and /home do.
      * @summary Records that a repository\'s history lives on another host, making the repository first when the org has none of that name.
      * @param {GitApiPostGitReposByNameLinkRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -5450,7 +5626,31 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * GONE (410). Push-to-deploy is not triggered by an inbound webhook. A push into this host\'s own git server fires the builder in-process, and a repository whose canonical home is GitHub is delivered by the Hanzo Platform GitHub App to POST /v1/provider/github/webhook. The forge does not report a push over HTTP.  Every delivery answers 410 whatever it carries — this endpoint reads no body and authenticates nothing.  410 rather than 404, because the address was real and its meaning moved, which is the distinction 410 carries. A 404 from this estate is ambiguous: Hanzo Git serves /v1, so /api/v1 404s too and reads as \"the API is switched off\". A retired endpoint says it is retired and names its replacement, so the answer carries its own fix.
+     * Stops a run of Hanzo Factory repository that has not finished.  Hanzo Factory\'s own ACL decides: it is the caller\'s write access to the repository, acting as the caller, that stops it. A run that already finished is 409.
+     * @summary Stops a run of Hanzo Factory repository that has not finished.
+     * @param {GitApiPostGitRunsByIdCancelRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GitApi
+     */
+    public postGitRunsByIdCancel(requestParameters: GitApiPostGitRunsByIdCancelRequest, options?: RawAxiosRequestConfig) {
+        return GitApiFp(this.configuration).postGitRunsByIdCancel(requestParameters.id, requestParameters.gitRunRef, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Starts a finished run of Hanzo Factory repository again.  The same ACL as cancel: the caller\'s write access to the repository. A run still going is 409.
+     * @summary Starts a finished run of Hanzo Factory repository again.
+     * @param {GitApiPostGitRunsByIdRerunRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GitApi
+     */
+    public postGitRunsByIdRerun(requestParameters: GitApiPostGitRunsByIdRerunRequest, options?: RawAxiosRequestConfig) {
+        return GitApiFp(this.configuration).postGitRunsByIdRerun(requestParameters.id, requestParameters.gitRunRef, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * GONE (410). Push-to-deploy is not triggered by an inbound webhook. A push into this host\'s own git server fires the builder in-process, and a repository whose canonical home is GitHub is delivered by the Hanzo Platform GitHub App to POST /v1/provider/github/webhook. Hanzo Factory does not report a push over HTTP.  Every delivery answers 410 whatever it carries — this endpoint reads no body and authenticates nothing.  410 rather than 404, because the address was real and its meaning moved, which is the distinction 410 carries. A 404 from this estate is ambiguous: Hanzo Git serves /v1, so /api/v1 404s too and reads as \"the API is switched off\". A retired endpoint says it is retired and names its replacement, so the answer carries its own fix.
      * @summary Retired — push-to-deploy has no inbound webhook
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -5461,8 +5661,8 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Sets the org\'s code workspace up for the caller and answers it: the namespace, made when the org has none, and the caller\'s forge account and seat there. Idempotent. The estate\'s namespace is answered from the closed table and nobody is enrolled in it. A seat is a person\'s: an API key or an application is refused, and a SuperAdmin acting in another org reads the workspace as it is and makes nothing.
-     * @summary Sets the org\'s code workspace up for the caller and answers it: the namespace, made when the org has none, and the caller\'s forge account and seat there.
+     * Sets the org\'s code workspace up for the caller and answers it: the namespace, made when the org has none, and the caller\'s Factory account and seat there. Idempotent. The estate\'s namespace is answered from the closed table and nobody is enrolled in it. A seat is a person\'s: an API key or an application is refused, and a SuperAdmin acting in another org reads the workspace as it is and makes nothing.
+     * @summary Sets the org\'s code workspace up for the caller and answers it: the namespace, made when the org has none, and the caller\'s Factory account and seat there.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof GitApi
@@ -5472,8 +5672,8 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Republishes what a registered runner can do, and answers with what this side understands, so the two learn about each other from one exchange.
-     * @summary Republishes what a registered runner can do, and answers with what this side understands, so the two learn about each other from one exchange.
+     * Republishes what a registered runner can do and returns server capabilities.
+     * @summary Republishes what a registered runner can do and returns server capabilities.
      * @param {GitApiPostRunnerDeclareRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -5484,8 +5684,8 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Adds console output to a task\'s log and answers with how far that log is durable, so the runner knows where to resend from.
-     * @summary Adds console output to a task\'s log and answers with how far that log is durable, so the runner knows where to resend from.
+     * Appends console output lines to a task\'s log and seals on completion.
+     * @summary Appends console output lines to a task\'s log and seals on completion.
      * @param {GitApiPostRunnerLogRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -5496,8 +5696,8 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Trades a pool\'s join secret for a runner identity and the token that authenticates every later call. It is the one operation with no credential to check, because a runner has none until this answers.  The secret names the pool it opens, and a pool exists only because somebody declared it. A daemon that starts against capacity nobody declared is refused here, which is where the rule that pools are declared state actually holds.
-     * @summary Trades a pool\'s join secret for a runner identity and the token that authenticates every later call.
+     * Trades a pool\'s join secret for a runner identity and credential token.
+     * @summary Trades a pool\'s join secret for a runner identity and credential token.
      * @param {GitApiPostRunnerRegisterRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -5508,8 +5708,8 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Records a task\'s progress and that of its steps, and answers with the result this side now holds — which is how a runner learns its task was stopped from somewhere else.
-     * @summary Records a task\'s progress and that of its steps, and answers with the result this side now holds — which is how a runner learns its task was stopped from somewhere else.
+     * Records a leased task\'s progress, step statuses, and job outputs.
+     * @summary Records a leased task\'s progress, step statuses, and job outputs.
      * @param {GitApiPostRunnerStateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -5520,8 +5720,8 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Hands the runner a job to execute, if its pool has one, and answers immediately either way. A runner sends the queue version it last saw; when it matches, nothing has been queued since and no lease transaction is opened.
-     * @summary Hands the runner a job to execute, if its pool has one, and answers immediately either way.
+     * Leases a queued workflow job to the calling runner if available.
+     * @summary Leases a queued workflow job to the calling runner if available.
      * @param {GitApiPostRunnerTaskRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

@@ -45,7 +45,7 @@ export interface GitActivityOut {
      */
     'active'?: { [key: string]: number; };
     /**
-     * Complete is false while a repository the forge lists has never been read.
+     * Complete is false while a repository Hanzo Factory lists has never been read.
      * @type {boolean}
      * @memberof GitActivityOut
      */

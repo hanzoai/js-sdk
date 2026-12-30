@@ -27,7 +27,7 @@ export interface ProjectProjectsRepo {
      */
     'branch'?: string;
     /**
-     * Provider is the forge the URL was recognised as — it decides which webhook and which credential reach the repository, and is DERIVED from the URL rather than chosen by the caller.
+     * Provider is Hanzo Factory the URL was recognised as — it decides which webhook and which credential reach the repository, and is DERIVED from the URL rather than chosen by the caller.
      * @type {string}
      * @memberof ProjectProjectsRepo
      */

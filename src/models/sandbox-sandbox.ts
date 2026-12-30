@@ -21,7 +21,7 @@
  */
 export interface SandboxSandbox {
     /**
-     * Actor is the subject who LEASED this sandbox — the validated caller of the act that took the lease, never a value a request supplied. A sandbox is its lessee\'s: it holds their session, and a coding run\'s holds a write key to a repository and the codebase\'s secrets. So the org gates which store a row is in, and this gates who in the org may act on it (holder.holds): the lessee, or an admin of the org, or a SuperAdmin. Empty is a lease taken by the org\'s own background work, which no person holds.
+     * Actor is the subject who LEASED this sandbox — the validated caller of the act that took the lease, never a value a request supplied. A sandbox is its lessee\'s: it holds their session, and a coding run\'s holds a write key to a repository and the codebase\'s secrets. So the org gates which store a row is in, and this gates who in the org may act on it (holder.holds).
      * @type {string}
      * @memberof SandboxSandbox
      */
@@ -87,6 +87,12 @@ export interface SandboxSandbox {
      */
     'lastUsedAt'?: number;
     /**
+     * Network is the sandbox\'s networking mode: \"\" for a standard isolated sandbox, or \"zt\" for a native Hanzo Zero Trust dark microVM mediated by an ephemeral zt-tunnel sidecar.
+     * @type {string}
+     * @memberof SandboxSandbox
+     */
+    'network'?: string;
+    /**
      * Org is the org that holds the lease — the validated caller\'s, never a value a request supplied. It is also the store\'s key, so a sandbox is not merely filtered out of another org\'s answers; it is unreachable from them.
      * @type {string}
      * @memberof SandboxSandbox
@@ -116,5 +122,11 @@ export interface SandboxSandbox {
      * @memberof SandboxSandbox
      */
     'volume'?: string;
+    /**
+     * ZTServices lists the org-scoped .zt services this sandbox is permitted to dial through its zt-tunnel sidecar over loopback. Empty on a \"zt\" sandbox means a fully air-gapped dark microVM with no Dial policy.
+     * @type {Array<string>}
+     * @memberof SandboxSandbox
+     */
+    'ztServices'?: Array<string>;
 }
 

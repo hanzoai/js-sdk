@@ -36,7 +36,7 @@ export interface GitWorkflowRuns {
      */
     'data'?: Array<GitWorkflowRun>;
     /**
-     * State answers \"is this ref green?\" when the listing named a forge ref: passed, failed, running, queued or none. It is read over the latest attempt of each workflow on the commit: any failed or cancelled run or job is failed; otherwise any still going is running, any waiting for a runner is queued, and when everything finished as success or skipped it is passed. none means nothing ran.
+     * State answers \"is this ref green?\" when the listing named Hanzo Factory ref: passed, failed, running, queued or none. It is read over the latest attempt of each workflow on the commit: any failed or cancelled run or job is failed; otherwise any still going is running, any waiting for a runner is queued, and when everything finished as success or skipped it is passed. none means nothing ran.
      * @type {string}
      * @memberof GitWorkflowRuns
      */

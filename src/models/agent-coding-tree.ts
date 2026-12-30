@@ -30,7 +30,7 @@ export interface AgentCodingTree {
      */
     'entries'?: Array<AgentCodingEntry>;
     /**
-     * Ref is the branch this was read at: the run\'s own once the forge holds it, its base until then.
+     * Ref is the branch this was read at: the run\'s own once Hanzo Factory holds it, its base until then.
      * @type {string}
      * @memberof AgentCodingTree
      */

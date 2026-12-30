@@ -58,6 +58,8 @@ import type { StudioRun } from '../models';
 // @ts-ignore
 import type { StudioRunCreate } from '../models';
 // @ts-ignore
+import type { StudioRunEventsOut } from '../models';
+// @ts-ignore
 import type { StudioRunPage } from '../models';
 // @ts-ignore
 import type { StudioRunPatch } from '../models';
@@ -657,13 +659,14 @@ export const StudioApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
-         * Holds text/event-stream open on one run you may read and writes one frame per change until the run ends, then a final `done` frame, and closes. Every frame carries `id:`, the event\'s sequence number in the run, so a client that reconnects with Last-Event-ID (or ?after=) receives exactly what it missed. A run that already ended replays its events and closes.  Frames (`event:` name, `data:` JSON): `run` {seq, run} on a status change; `step` {seq, run, step} when a step\'s status, attempt or progress moves; `asset` {seq, run, step, asset} when an output lands, as its Library item with fresh signed URLs; `log` {seq, run, step, text}; `done` {seq, run} when the run ended (succeeded, failed or canceled). Each carries the run, step or asset as it is now. A `: ping` comment every 15 seconds keeps intermediaries from closing the stream.  Authenticate with `Authorization: Bearer` (a fetch-based reader; a browser EventSource cannot set it) or the session cookie. 404 for a run you may not read; 429 when your org already holds 64 streams.
-         * @summary Stream a run\'s progress as Server-Sent Events
-         * @param {string} id 
+         * Returns the replayable event history for one readable run plus the canonical ZAP realtime subscription metadata (/v1/zap + /v1/ws) for live updates. Pass ?after=<seq> to fetch only events strictly after seq.
+         * @summary Returns the replayable event history for one readable run plus the canonical ZAP realtime subscription metadata (/v1/zap + /v1/ws) for live updates.
+         * @param {string} id ID is the studio run identifier from the path.
+         * @param {string} [after] After optionally returns only events with seq greater than this sequence number.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getStudioRunsByIdEvents: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getStudioRunsByIdEvents: async (id: string, after?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('getStudioRunsByIdEvents', 'id', id)
             const localVarPath = `/v1/studio/runs/{id}/events`
@@ -682,6 +685,10 @@ export const StudioApiAxiosParamCreator = function (configuration?: Configuratio
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (after !== undefined) {
+                localVarQueryParameter['after'] = after;
+            }
 
 
     
@@ -1684,14 +1691,15 @@ export const StudioApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Holds text/event-stream open on one run you may read and writes one frame per change until the run ends, then a final `done` frame, and closes. Every frame carries `id:`, the event\'s sequence number in the run, so a client that reconnects with Last-Event-ID (or ?after=) receives exactly what it missed. A run that already ended replays its events and closes.  Frames (`event:` name, `data:` JSON): `run` {seq, run} on a status change; `step` {seq, run, step} when a step\'s status, attempt or progress moves; `asset` {seq, run, step, asset} when an output lands, as its Library item with fresh signed URLs; `log` {seq, run, step, text}; `done` {seq, run} when the run ended (succeeded, failed or canceled). Each carries the run, step or asset as it is now. A `: ping` comment every 15 seconds keeps intermediaries from closing the stream.  Authenticate with `Authorization: Bearer` (a fetch-based reader; a browser EventSource cannot set it) or the session cookie. 404 for a run you may not read; 429 when your org already holds 64 streams.
-         * @summary Stream a run\'s progress as Server-Sent Events
-         * @param {string} id 
+         * Returns the replayable event history for one readable run plus the canonical ZAP realtime subscription metadata (/v1/zap + /v1/ws) for live updates. Pass ?after=<seq> to fetch only events strictly after seq.
+         * @summary Returns the replayable event history for one readable run plus the canonical ZAP realtime subscription metadata (/v1/zap + /v1/ws) for live updates.
+         * @param {string} id ID is the studio run identifier from the path.
+         * @param {string} [after] After optionally returns only events with seq greater than this sequence number.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getStudioRunsByIdEvents(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getStudioRunsByIdEvents(id, options);
+        async getStudioRunsByIdEvents(id: string, after?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<StudioRunEventsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getStudioRunsByIdEvents(id, after, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['StudioApi.getStudioRunsByIdEvents']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -2104,14 +2112,14 @@ export const StudioApiFactory = function (configuration?: Configuration, basePat
             return localVarFp.getStudioRunsById(requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Holds text/event-stream open on one run you may read and writes one frame per change until the run ends, then a final `done` frame, and closes. Every frame carries `id:`, the event\'s sequence number in the run, so a client that reconnects with Last-Event-ID (or ?after=) receives exactly what it missed. A run that already ended replays its events and closes.  Frames (`event:` name, `data:` JSON): `run` {seq, run} on a status change; `step` {seq, run, step} when a step\'s status, attempt or progress moves; `asset` {seq, run, step, asset} when an output lands, as its Library item with fresh signed URLs; `log` {seq, run, step, text}; `done` {seq, run} when the run ended (succeeded, failed or canceled). Each carries the run, step or asset as it is now. A `: ping` comment every 15 seconds keeps intermediaries from closing the stream.  Authenticate with `Authorization: Bearer` (a fetch-based reader; a browser EventSource cannot set it) or the session cookie. 404 for a run you may not read; 429 when your org already holds 64 streams.
-         * @summary Stream a run\'s progress as Server-Sent Events
+         * Returns the replayable event history for one readable run plus the canonical ZAP realtime subscription metadata (/v1/zap + /v1/ws) for live updates. Pass ?after=<seq> to fetch only events strictly after seq.
+         * @summary Returns the replayable event history for one readable run plus the canonical ZAP realtime subscription metadata (/v1/zap + /v1/ws) for live updates.
          * @param {StudioApiGetStudioRunsByIdEventsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getStudioRunsByIdEvents(requestParameters: StudioApiGetStudioRunsByIdEventsRequest, options?: RawAxiosRequestConfig): AxiosPromise<File> {
-            return localVarFp.getStudioRunsByIdEvents(requestParameters.id, options).then((request) => request(axios, basePath));
+        getStudioRunsByIdEvents(requestParameters: StudioApiGetStudioRunsByIdEventsRequest, options?: RawAxiosRequestConfig): AxiosPromise<StudioRunEventsOut> {
+            return localVarFp.getStudioRunsByIdEvents(requestParameters.id, requestParameters.after, options).then((request) => request(axios, basePath));
         },
         /**
          * Lists every version of a creation you may read — the runs in this run\'s lineage — oldest (version 1) first.
@@ -2565,11 +2573,18 @@ export interface StudioApiGetStudioRunsByIdRequest {
  */
 export interface StudioApiGetStudioRunsByIdEventsRequest {
     /**
-     * 
+     * ID is the studio run identifier from the path.
      * @type {string}
      * @memberof StudioApiGetStudioRunsByIdEvents
      */
     readonly id: string
+
+    /**
+     * After optionally returns only events with seq greater than this sequence number.
+     * @type {string}
+     * @memberof StudioApiGetStudioRunsByIdEvents
+     */
+    readonly after?: string
 }
 
 /**
@@ -3084,15 +3099,15 @@ export class StudioApi extends BaseAPI {
     }
 
     /**
-     * Holds text/event-stream open on one run you may read and writes one frame per change until the run ends, then a final `done` frame, and closes. Every frame carries `id:`, the event\'s sequence number in the run, so a client that reconnects with Last-Event-ID (or ?after=) receives exactly what it missed. A run that already ended replays its events and closes.  Frames (`event:` name, `data:` JSON): `run` {seq, run} on a status change; `step` {seq, run, step} when a step\'s status, attempt or progress moves; `asset` {seq, run, step, asset} when an output lands, as its Library item with fresh signed URLs; `log` {seq, run, step, text}; `done` {seq, run} when the run ended (succeeded, failed or canceled). Each carries the run, step or asset as it is now. A `: ping` comment every 15 seconds keeps intermediaries from closing the stream.  Authenticate with `Authorization: Bearer` (a fetch-based reader; a browser EventSource cannot set it) or the session cookie. 404 for a run you may not read; 429 when your org already holds 64 streams.
-     * @summary Stream a run\'s progress as Server-Sent Events
+     * Returns the replayable event history for one readable run plus the canonical ZAP realtime subscription metadata (/v1/zap + /v1/ws) for live updates. Pass ?after=<seq> to fetch only events strictly after seq.
+     * @summary Returns the replayable event history for one readable run plus the canonical ZAP realtime subscription metadata (/v1/zap + /v1/ws) for live updates.
      * @param {StudioApiGetStudioRunsByIdEventsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof StudioApi
      */
     public getStudioRunsByIdEvents(requestParameters: StudioApiGetStudioRunsByIdEventsRequest, options?: RawAxiosRequestConfig) {
-        return StudioApiFp(this.configuration).getStudioRunsByIdEvents(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+        return StudioApiFp(this.configuration).getStudioRunsByIdEvents(requestParameters.id, requestParameters.after, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

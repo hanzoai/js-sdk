@@ -36,7 +36,7 @@ export interface AgentCodingStartIn {
      */
     'agentRef'?: string;
     /**
-     * Assignees are the GitHub logins the pull request Pull asks for is assigned to. GitHub repositories only; a forge repository ignores them.
+     * Assignees are the GitHub logins the pull request Pull asks for is assigned to. GitHub repositories only; Hanzo Factory repository ignores them.
      * @type {Array<string>}
      * @memberof AgentCodingStartIn
      */
@@ -53,6 +53,12 @@ export interface AgentCodingStartIn {
      * @memberof AgentCodingStartIn
      */
     'branch'?: string;
+    /**
+     * BudgetMicroUSD caps this coding run\'s spending in micro-USD (1 USD = 1_000_000 micro-USD), enforced server-side before first inference and across turns. Autonomous science runs enforce a $0.50/task (500_000 micro-USD) cap and a $5.00/month (5_000_000 micro-USD) org/principal cap. Both budget_micro_usd and camelCase budgetMicroUsd are accepted on JSON input.
+     * @type {number}
+     * @memberof AgentCodingStartIn
+     */
+    'budget_micro_usd'?: number;
     /**
      * Conversation is the Dev conversation this run is part of (POST /v1/agent/turns): one of the caller\'s own. The run is held in its tree, so it is read, steered and written as the conversation is — by its person alone. The app writes it; a run that carries on one in a conversation (After) is in that conversation without naming it. Empty is a run of its own.
      * @type {string}
@@ -71,6 +77,12 @@ export interface AgentCodingStartIn {
      * @memberof AgentCodingStartIn
      */
     'developerInstructions'?: string;
+    /**
+     * Dir is the folder on that machine the run works in: an absolute path inside one of the folders the machine\'s owner has let the web use (the target\'s `folders`). A folder outside every grant is refused 403 `folder_not_granted`, and the machine checks the real path again before it runs. It needs TargetID and is a run on no repository: a run works in a repository or in a folder of the machine, not both. Empty is the machine\'s own choice.
+     * @type {string}
+     * @memberof AgentCodingStartIn
+     */
+    'dir'?: string;
     /**
      * Draft opens the pull request Pull asks for as a draft.
      * @type {boolean}
@@ -96,7 +108,7 @@ export interface AgentCodingStartIn {
      */
     'issue'?: string;
     /**
-     * Mode is what the run may do to the repository: `build` edits, commits and pushes its branch; `plan` reads the repository and answers with a plan, writing nothing — its sandbox is handed a credential that can only read and no push step runs, and the plan arrives as the run\'s final status. `setup` is a plan put to one question: its agent explores the checkout, installs and checks what it finds, and ends with the codebase\'s environment, which is kept as the proposal at /v1/environment/{repo} until someone saves it. Empty is `build`. A plan or a setup runs in our sandbox only: a claimed machine clones and pushes with its own credential, so one routed to a machine is refused.
+     * Mode is what the run may do to the repository: `build` edits, commits and pushes its branch; `plan` reads the repository and answers with a plan, writing nothing — its sandbox is handed a credential that can only read and no push step runs, and the plan arrives as the run\'s final status. `setup` is a plan put to one question: its agent explores the checkout, installs and checks what it finds, and ends with the codebase\'s environment, which is kept as the proposal at /v1/environment/{repo} until someone saves it. Empty is `build`. A plan or a setup runs in our sandbox only: a claimed machine runs with its own credentials, so one routed to a machine is refused (for a read-only run on a claimed machine, use `build` with `readOnly: true` or `sandbox: \"read-only\"`).
      * @type {string}
      * @memberof AgentCodingStartIn
      */
@@ -107,6 +119,12 @@ export interface AgentCodingStartIn {
      * @memberof AgentCodingStartIn
      */
     'model'?: string;
+    /**
+     * Parallel forces a fresh isolated sandbox and branch even when After names an active session or a session whose sandbox is occupied by another run.
+     * @type {boolean}
+     * @memberof AgentCodingStartIn
+     */
+    'parallel'?: boolean;
     /**
      * Project scopes the run to one board\'s work when the org keeps more than one. Empty is the org\'s default.
      * @type {string}
@@ -126,6 +144,12 @@ export interface AgentCodingStartIn {
      */
     'pull'?: boolean;
     /**
+     * ReadOnly asks for a routed run whose harness may not write to the granted folder or checkout, commit, push or open a pull request. It needs a targetId: our own sandbox already hands plan runs a read-only credential, so use `mode: plan` for those. A target whose machine does not advertise readOnlyRuns is refused with 422 read_only_unsupported before a session is opened. Absent is today\'s writable run. This contains one harness run; it is NOT a promise about the machine itself.
+     * @type {boolean}
+     * @memberof AgentCodingStartIn
+     */
+    'readOnly'?: boolean;
+    /**
      * Reply is WHERE THE RUN NARRATES ITSELF, when the surface that started it has somewhere for it to talk. Empty means nobody is listening and the run simply does not narrate — which is the app surface\'s case, because /v1/agent/coding hands back a session id and the session stream is a better progress feed than any message could be.  IT IS NOT A FIELD A MODEL FILLS IN. A run asked for in a conversation is dispatched with the address that conversation is happening at, written over whatever arrived here (apps/agents/replyto.go). A model naming a channel is a model naming a channel it was not spoken to in, so the value it chose is discarded rather than argued with — which is the same rule that left the org and the subject off this type entirely.
      * @type {AgentReply}
      * @memberof AgentCodingStartIn
@@ -144,11 +168,23 @@ export interface AgentCodingStartIn {
      */
     'requestId'?: string;
     /**
-     * Reviewers are the GitHub logins asked to review the pull request Pull asks for. GitHub repositories only; a forge repository ignores them.
+     * Reviewers are the GitHub logins asked to review the pull request Pull asks for. GitHub repositories only; Hanzo Factory repository ignores them.
      * @type {Array<string>}
      * @memberof AgentCodingStartIn
      */
     'reviewers'?: Array<string>;
+    /**
+     * Sandbox selects the per-run sandbox policy for a routed machine runner: \"read-only\", \"workspace-write\", or \"danger-full-access\". Empty leaves the runner\'s default (or \"read-only\" when ReadOnly is true).
+     * @type {string}
+     * @memberof AgentCodingStartIn
+     */
+    'sandbox'?: string;
+    /**
+     * Steer redirects or queues this prompt into the session named by After when that session is still running or paused, instead of failing 409. When After has already finished, a normal follow-up run starts in its sandbox/branch.
+     * @type {boolean}
+     * @memberof AgentCodingStartIn
+     */
+    'steer'?: boolean;
     /**
      * TargetID routes the run to a registered machine the org has claimed instead of to a sandbox in our cluster. Empty runs it here, which is the usual case.
      * @type {string}

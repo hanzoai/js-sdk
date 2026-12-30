@@ -135,7 +135,7 @@ export interface MarketingLeadIn {
      */
     'phone'?: string;
     /**
-     * Program is the program the person applies to: beta, research or partner. Any other value is recorded as none. An application is mailed a code for 50% off the first three months, once per address (offer.go). Optional. \"enterprise\" is a sales inquiry about the Enterprise plan: recorded as the lead\'s program, offered the intro call as every inquiry is, and mailed no code. \"investor\" is an investor\'s subscription (investor.go): it is mailed no code, it is sent a SAFE, and Name, Amount and Address are required.
+     * Program is the program the person applies to: beta, research or partner. Any other value is recorded as none. An application is mailed a code for 20% off the first three months, once per address (offer.go). Optional. \"enterprise\" is a sales inquiry about the Enterprise plan: recorded as the lead\'s program, offered the intro call as every inquiry is, and mailed no code. \"investor\" is an investor\'s subscription (investor.go): it is mailed no code, it is sent a SAFE, and Name, Amount and Address are required.
      * @type {string}
      * @memberof MarketingLeadIn
      */

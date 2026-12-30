@@ -27,6 +27,12 @@ export interface ProviderDisconnectIn {
      */
     'account'?: string;
     /**
+     * Personal limits the disconnect strictly to the caller\'s own personal connection(s) for this provider, allowing non-admin members to revoke their own personal tokens safely.
+     * @type {boolean}
+     * @memberof ProviderDisconnectIn
+     */
+    'personal'?: boolean;
+    /**
      * Provider is the connector\'s registry id, from the :provider path segment.
      * @type {string}
      * @memberof ProviderDisconnectIn

@@ -57,6 +57,12 @@ export interface AgentCodingStarted {
      */
     'pull'?: string;
     /**
+     * Queued is true when a steered instruction was queued for the active session rather than delivered immediately into an open turn.
+     * @type {boolean}
+     * @memberof AgentCodingStarted
+     */
+    'queued'?: boolean;
+    /**
      * Repo is the repository the run was admitted against, echoed back as the engine resolved it.
      * @type {string}
      * @memberof AgentCodingStarted
@@ -74,6 +80,12 @@ export interface AgentCodingStarted {
      * @memberof AgentCodingStarted
      */
     'sessionId'?: string;
+    /**
+     * Steered is true when `steer: true` redirected or queued this prompt into the already-active session named by `after` rather than starting a second run.
+     * @type {boolean}
+     * @memberof AgentCodingStarted
+     */
+    'steered'?: boolean;
     /**
      * TargetID names that machine when Routed is true, and is empty otherwise.
      * @type {string}

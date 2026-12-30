@@ -28,6 +28,10 @@ import type { ExecCodeRun } from '../models';
 // @ts-ignore
 import type { ExecListing } from '../models';
 // @ts-ignore
+import type { ExecTestResult } from '../models';
+// @ts-ignore
+import type { ExecTestRun } from '../models';
+// @ts-ignore
 import type { ProblemDetails } from '../models';
 /**
  * ExecApi - axios parameter creator
@@ -74,7 +78,7 @@ export const ExecApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * Executes a program in a throwaway sandbox and answers with what it printed and what it left behind.  `lang` names one of the thirteen the sandbox image carries — py, js, ts, bash, r, php, go, rs, c, cpp, java, d, f90 — and `code` is the whole program, not a fragment: a compiled language is compiled and then run, an interpreted one is interpreted, and `args` becomes the program\'s own argv either way. Nothing is installed for you; the image is the environment.  A PROGRAM THAT FAILS IS A SUCCESSFUL CALL. A non-zero exit answers 200 with the diagnostics on `stderr`, because \"the code threw\" and \"the interpreter is down\" are different facts a caller renders differently. Only the second is an error status.  Runs are stateful through `session_id`. Omit it and the run gets a fresh sandbox whose id comes back on the answer; pass that id again and the next run sees the same filesystem, so a program can write a file one call and read it the next. `files` names bytes already uploaded to a session (POST /v1/exec/upload), copied in before the program starts. `files` on the ANSWER is what the program created or changed, by comparison against a marker taken at start — so it is the run\'s real output, not a listing of the directory — and each is fetched from GET /v1/exec/download/{session}/{name}.  The tenant is the caller\'s, never the body\'s, at every entry point. A typed op is also an MCP tool and an op-plane op; MCP\'s tools/call invokes it directly, with no route and therefore no middleware, so nothing there could have checked a credential. tenantOf refuses a context carrying no validated principal, so those entry points fail closed without a second gate to keep in step.
+         * Executes a program in a throwaway sandbox and answers with what it printed and what it left behind.  `lang` names one of the fifteen the sandbox image carries — py, js, jsx, ts, tsx, bash, r, php, go, rs, c, cpp, java, d, f90 (with js/jsx/ts/tsx executed natively by Bun) — and `code` is the whole program, not a fragment: a compiled language is compiled and then run, an interpreted one is interpreted, and `args` becomes the program\'s own argv either way. Nothing is installed for you; the image is the environment.  A PROGRAM THAT FAILS IS A SUCCESSFUL CALL. A non-zero exit answers 200 with the diagnostics on `stderr`, because \"the code threw\" and \"the interpreter is down\" are different facts a caller renders differently. Only the second is an error status.  Runs are stateful through `session_id`. Omit it and the run gets a fresh sandbox whose id comes back on the answer; pass that id again and the next run sees the same filesystem, so a program can write a file one call and read it the next. `files` names bytes already uploaded to a session (POST /v1/exec/upload), copied in before the program starts. `files` on the ANSWER is what the program created or changed, by comparison against a marker taken at start — so it is the run\'s real output, not a listing of the directory — and each is fetched from GET /v1/exec/download/{session}/{name}.  The tenant is the caller\'s, never the body\'s, at every entry point. A typed op is also an MCP tool and an op-plane op; MCP\'s tools/call invokes it directly, with no route and therefore no middleware, so nothing there could have checked a credential. tenantOf refuses a context carrying no validated principal, so those entry points fail closed without a second gate to keep in step.
          * @summary Run a code snippet in a sandboxed interpreter
          * @param {ExecCodeRun} execCodeRun 
          * @param {*} [options] Override http request option.
@@ -147,6 +151,46 @@ export const ExecApiAxiosParamCreator = function (configuration?: Configuration)
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * Runs a project test suite inside the caller\'s warm tenant sandbox.  When `lang` is omitted, the workspace is inspected for canonical manifest files: `bun.lock`/`bun.lockb`/`package.json` runs `bun test`, `go.mod` runs `go test -json ./...`, `Cargo.toml` runs `cargo test`, and `pyproject.toml` runs `uv run pytest`.  Every user-supplied argument (`dir`, `filter`, `args`, `env`, `repo`, `ref`) is strictly validated and passed via positional argv with zero shell interpolation. A test suite that fails exits non-zero and answers HTTP 200 with `ok: false`, `exit_code`, parsed counts (`passed`, `failed`, `skipped`), `duration_ms`, and `peak_rss_kib` when measurable.  Requires a validated IAM principal; the sandbox is leased strictly for the caller\'s validated org and subject.
+         * @summary Run a project test suite in a warm tenant sandbox
+         * @param {ExecTestRun} execTestRun 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postTest: async (execTestRun: ExecTestRun, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'execTestRun' is not null or undefined
+            assertParamExists('postTest', 'execTestRun', execTestRun)
+            const localVarPath = `/v1/test`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(execTestRun, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -171,7 +215,7 @@ export const ExecApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Executes a program in a throwaway sandbox and answers with what it printed and what it left behind.  `lang` names one of the thirteen the sandbox image carries — py, js, ts, bash, r, php, go, rs, c, cpp, java, d, f90 — and `code` is the whole program, not a fragment: a compiled language is compiled and then run, an interpreted one is interpreted, and `args` becomes the program\'s own argv either way. Nothing is installed for you; the image is the environment.  A PROGRAM THAT FAILS IS A SUCCESSFUL CALL. A non-zero exit answers 200 with the diagnostics on `stderr`, because \"the code threw\" and \"the interpreter is down\" are different facts a caller renders differently. Only the second is an error status.  Runs are stateful through `session_id`. Omit it and the run gets a fresh sandbox whose id comes back on the answer; pass that id again and the next run sees the same filesystem, so a program can write a file one call and read it the next. `files` names bytes already uploaded to a session (POST /v1/exec/upload), copied in before the program starts. `files` on the ANSWER is what the program created or changed, by comparison against a marker taken at start — so it is the run\'s real output, not a listing of the directory — and each is fetched from GET /v1/exec/download/{session}/{name}.  The tenant is the caller\'s, never the body\'s, at every entry point. A typed op is also an MCP tool and an op-plane op; MCP\'s tools/call invokes it directly, with no route and therefore no middleware, so nothing there could have checked a credential. tenantOf refuses a context carrying no validated principal, so those entry points fail closed without a second gate to keep in step.
+         * Executes a program in a throwaway sandbox and answers with what it printed and what it left behind.  `lang` names one of the fifteen the sandbox image carries — py, js, jsx, ts, tsx, bash, r, php, go, rs, c, cpp, java, d, f90 (with js/jsx/ts/tsx executed natively by Bun) — and `code` is the whole program, not a fragment: a compiled language is compiled and then run, an interpreted one is interpreted, and `args` becomes the program\'s own argv either way. Nothing is installed for you; the image is the environment.  A PROGRAM THAT FAILS IS A SUCCESSFUL CALL. A non-zero exit answers 200 with the diagnostics on `stderr`, because \"the code threw\" and \"the interpreter is down\" are different facts a caller renders differently. Only the second is an error status.  Runs are stateful through `session_id`. Omit it and the run gets a fresh sandbox whose id comes back on the answer; pass that id again and the next run sees the same filesystem, so a program can write a file one call and read it the next. `files` names bytes already uploaded to a session (POST /v1/exec/upload), copied in before the program starts. `files` on the ANSWER is what the program created or changed, by comparison against a marker taken at start — so it is the run\'s real output, not a listing of the directory — and each is fetched from GET /v1/exec/download/{session}/{name}.  The tenant is the caller\'s, never the body\'s, at every entry point. A typed op is also an MCP tool and an op-plane op; MCP\'s tools/call invokes it directly, with no route and therefore no middleware, so nothing there could have checked a credential. tenantOf refuses a context carrying no validated principal, so those entry points fail closed without a second gate to keep in step.
          * @summary Run a code snippet in a sandboxed interpreter
          * @param {ExecCodeRun} execCodeRun 
          * @param {*} [options] Override http request option.
@@ -195,6 +239,19 @@ export const ExecApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['ExecApi.postExecUpload']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * Runs a project test suite inside the caller\'s warm tenant sandbox.  When `lang` is omitted, the workspace is inspected for canonical manifest files: `bun.lock`/`bun.lockb`/`package.json` runs `bun test`, `go.mod` runs `go test -json ./...`, `Cargo.toml` runs `cargo test`, and `pyproject.toml` runs `uv run pytest`.  Every user-supplied argument (`dir`, `filter`, `args`, `env`, `repo`, `ref`) is strictly validated and passed via positional argv with zero shell interpolation. A test suite that fails exits non-zero and answers HTTP 200 with `ok: false`, `exit_code`, parsed counts (`passed`, `failed`, `skipped`), `duration_ms`, and `peak_rss_kib` when measurable.  Requires a validated IAM principal; the sandbox is leased strictly for the caller\'s validated org and subject.
+         * @summary Run a project test suite in a warm tenant sandbox
+         * @param {ExecTestRun} execTestRun 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postTest(execTestRun: ExecTestRun, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ExecTestResult>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postTest(execTestRun, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ExecApi.postTest']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -216,7 +273,7 @@ export const ExecApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.getExecFilesBySid(requestParameters.sid, options).then((request) => request(axios, basePath));
         },
         /**
-         * Executes a program in a throwaway sandbox and answers with what it printed and what it left behind.  `lang` names one of the thirteen the sandbox image carries — py, js, ts, bash, r, php, go, rs, c, cpp, java, d, f90 — and `code` is the whole program, not a fragment: a compiled language is compiled and then run, an interpreted one is interpreted, and `args` becomes the program\'s own argv either way. Nothing is installed for you; the image is the environment.  A PROGRAM THAT FAILS IS A SUCCESSFUL CALL. A non-zero exit answers 200 with the diagnostics on `stderr`, because \"the code threw\" and \"the interpreter is down\" are different facts a caller renders differently. Only the second is an error status.  Runs are stateful through `session_id`. Omit it and the run gets a fresh sandbox whose id comes back on the answer; pass that id again and the next run sees the same filesystem, so a program can write a file one call and read it the next. `files` names bytes already uploaded to a session (POST /v1/exec/upload), copied in before the program starts. `files` on the ANSWER is what the program created or changed, by comparison against a marker taken at start — so it is the run\'s real output, not a listing of the directory — and each is fetched from GET /v1/exec/download/{session}/{name}.  The tenant is the caller\'s, never the body\'s, at every entry point. A typed op is also an MCP tool and an op-plane op; MCP\'s tools/call invokes it directly, with no route and therefore no middleware, so nothing there could have checked a credential. tenantOf refuses a context carrying no validated principal, so those entry points fail closed without a second gate to keep in step.
+         * Executes a program in a throwaway sandbox and answers with what it printed and what it left behind.  `lang` names one of the fifteen the sandbox image carries — py, js, jsx, ts, tsx, bash, r, php, go, rs, c, cpp, java, d, f90 (with js/jsx/ts/tsx executed natively by Bun) — and `code` is the whole program, not a fragment: a compiled language is compiled and then run, an interpreted one is interpreted, and `args` becomes the program\'s own argv either way. Nothing is installed for you; the image is the environment.  A PROGRAM THAT FAILS IS A SUCCESSFUL CALL. A non-zero exit answers 200 with the diagnostics on `stderr`, because \"the code threw\" and \"the interpreter is down\" are different facts a caller renders differently. Only the second is an error status.  Runs are stateful through `session_id`. Omit it and the run gets a fresh sandbox whose id comes back on the answer; pass that id again and the next run sees the same filesystem, so a program can write a file one call and read it the next. `files` names bytes already uploaded to a session (POST /v1/exec/upload), copied in before the program starts. `files` on the ANSWER is what the program created or changed, by comparison against a marker taken at start — so it is the run\'s real output, not a listing of the directory — and each is fetched from GET /v1/exec/download/{session}/{name}.  The tenant is the caller\'s, never the body\'s, at every entry point. A typed op is also an MCP tool and an op-plane op; MCP\'s tools/call invokes it directly, with no route and therefore no middleware, so nothing there could have checked a credential. tenantOf refuses a context carrying no validated principal, so those entry points fail closed without a second gate to keep in step.
          * @summary Run a code snippet in a sandboxed interpreter
          * @param {ExecApiPostExecRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -233,6 +290,16 @@ export const ExecApiFactory = function (configuration?: Configuration, basePath?
          */
         postExecUpload(options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.postExecUpload(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Runs a project test suite inside the caller\'s warm tenant sandbox.  When `lang` is omitted, the workspace is inspected for canonical manifest files: `bun.lock`/`bun.lockb`/`package.json` runs `bun test`, `go.mod` runs `go test -json ./...`, `Cargo.toml` runs `cargo test`, and `pyproject.toml` runs `uv run pytest`.  Every user-supplied argument (`dir`, `filter`, `args`, `env`, `repo`, `ref`) is strictly validated and passed via positional argv with zero shell interpolation. A test suite that fails exits non-zero and answers HTTP 200 with `ok: false`, `exit_code`, parsed counts (`passed`, `failed`, `skipped`), `duration_ms`, and `peak_rss_kib` when measurable.  Requires a validated IAM principal; the sandbox is leased strictly for the caller\'s validated org and subject.
+         * @summary Run a project test suite in a warm tenant sandbox
+         * @param {ExecApiPostTestRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postTest(requestParameters: ExecApiPostTestRequest, options?: RawAxiosRequestConfig): AxiosPromise<ExecTestResult> {
+            return localVarFp.postTest(requestParameters.execTestRun, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -266,6 +333,20 @@ export interface ExecApiPostExecRequest {
 }
 
 /**
+ * Request parameters for postTest operation in ExecApi.
+ * @export
+ * @interface ExecApiPostTestRequest
+ */
+export interface ExecApiPostTestRequest {
+    /**
+     * 
+     * @type {ExecTestRun}
+     * @memberof ExecApiPostTest
+     */
+    readonly execTestRun: ExecTestRun
+}
+
+/**
  * ExecApi - object-oriented interface
  * @export
  * @class ExecApi
@@ -285,7 +366,7 @@ export class ExecApi extends BaseAPI {
     }
 
     /**
-     * Executes a program in a throwaway sandbox and answers with what it printed and what it left behind.  `lang` names one of the thirteen the sandbox image carries — py, js, ts, bash, r, php, go, rs, c, cpp, java, d, f90 — and `code` is the whole program, not a fragment: a compiled language is compiled and then run, an interpreted one is interpreted, and `args` becomes the program\'s own argv either way. Nothing is installed for you; the image is the environment.  A PROGRAM THAT FAILS IS A SUCCESSFUL CALL. A non-zero exit answers 200 with the diagnostics on `stderr`, because \"the code threw\" and \"the interpreter is down\" are different facts a caller renders differently. Only the second is an error status.  Runs are stateful through `session_id`. Omit it and the run gets a fresh sandbox whose id comes back on the answer; pass that id again and the next run sees the same filesystem, so a program can write a file one call and read it the next. `files` names bytes already uploaded to a session (POST /v1/exec/upload), copied in before the program starts. `files` on the ANSWER is what the program created or changed, by comparison against a marker taken at start — so it is the run\'s real output, not a listing of the directory — and each is fetched from GET /v1/exec/download/{session}/{name}.  The tenant is the caller\'s, never the body\'s, at every entry point. A typed op is also an MCP tool and an op-plane op; MCP\'s tools/call invokes it directly, with no route and therefore no middleware, so nothing there could have checked a credential. tenantOf refuses a context carrying no validated principal, so those entry points fail closed without a second gate to keep in step.
+     * Executes a program in a throwaway sandbox and answers with what it printed and what it left behind.  `lang` names one of the fifteen the sandbox image carries — py, js, jsx, ts, tsx, bash, r, php, go, rs, c, cpp, java, d, f90 (with js/jsx/ts/tsx executed natively by Bun) — and `code` is the whole program, not a fragment: a compiled language is compiled and then run, an interpreted one is interpreted, and `args` becomes the program\'s own argv either way. Nothing is installed for you; the image is the environment.  A PROGRAM THAT FAILS IS A SUCCESSFUL CALL. A non-zero exit answers 200 with the diagnostics on `stderr`, because \"the code threw\" and \"the interpreter is down\" are different facts a caller renders differently. Only the second is an error status.  Runs are stateful through `session_id`. Omit it and the run gets a fresh sandbox whose id comes back on the answer; pass that id again and the next run sees the same filesystem, so a program can write a file one call and read it the next. `files` names bytes already uploaded to a session (POST /v1/exec/upload), copied in before the program starts. `files` on the ANSWER is what the program created or changed, by comparison against a marker taken at start — so it is the run\'s real output, not a listing of the directory — and each is fetched from GET /v1/exec/download/{session}/{name}.  The tenant is the caller\'s, never the body\'s, at every entry point. A typed op is also an MCP tool and an op-plane op; MCP\'s tools/call invokes it directly, with no route and therefore no middleware, so nothing there could have checked a credential. tenantOf refuses a context carrying no validated principal, so those entry points fail closed without a second gate to keep in step.
      * @summary Run a code snippet in a sandboxed interpreter
      * @param {ExecApiPostExecRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -305,6 +386,18 @@ export class ExecApi extends BaseAPI {
      */
     public postExecUpload(options?: RawAxiosRequestConfig) {
         return ExecApiFp(this.configuration).postExecUpload(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Runs a project test suite inside the caller\'s warm tenant sandbox.  When `lang` is omitted, the workspace is inspected for canonical manifest files: `bun.lock`/`bun.lockb`/`package.json` runs `bun test`, `go.mod` runs `go test -json ./...`, `Cargo.toml` runs `cargo test`, and `pyproject.toml` runs `uv run pytest`.  Every user-supplied argument (`dir`, `filter`, `args`, `env`, `repo`, `ref`) is strictly validated and passed via positional argv with zero shell interpolation. A test suite that fails exits non-zero and answers HTTP 200 with `ok: false`, `exit_code`, parsed counts (`passed`, `failed`, `skipped`), `duration_ms`, and `peak_rss_kib` when measurable.  Requires a validated IAM principal; the sandbox is leased strictly for the caller\'s validated org and subject.
+     * @summary Run a project test suite in a warm tenant sandbox
+     * @param {ExecApiPostTestRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ExecApi
+     */
+    public postTest(requestParameters: ExecApiPostTestRequest, options?: RawAxiosRequestConfig) {
+        return ExecApiFp(this.configuration).postTest(requestParameters.execTestRun, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

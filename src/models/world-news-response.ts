@@ -16,6 +16,9 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { WorldNewsItem } from './world-news-item';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { WorldRealtime } from './world-realtime';
 
 /**
  * 
@@ -29,5 +32,11 @@ export interface WorldNewsResponse {
      * @memberof WorldNewsResponse
      */
     'items'?: Array<WorldNewsItem>;
+    /**
+     * Realtime advertises the unified binary ZAP primary endpoint (/v1/zap), binary WebSocket fallback (/v1/ws), and canonical tenant subject for live updates.
+     * @type {WorldRealtime}
+     * @memberof WorldNewsResponse
+     */
+    'realtime'?: WorldRealtime;
 }
 

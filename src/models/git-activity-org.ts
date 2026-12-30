@@ -51,13 +51,13 @@ export interface GitActivityOrg {
      */
     'empty'?: number;
     /**
-     * Forge is the org\'s page on the forge.
+     * Forge is the org\'s page on Hanzo Factory.
      * @type {string}
      * @memberof GitActivityOrg
      */
     'forge'?: string;
     /**
-     * GitHub is the org\'s page on GitHub; empty for a namespace only the forge has.
+     * GitHub is the org\'s page on GitHub; empty for a namespace only Hanzo Factory has.
      * @type {string}
      * @memberof GitActivityOrg
      */
@@ -99,7 +99,7 @@ export interface GitActivityOrg {
      */
     'months'?: Array<number>;
     /**
-     * Name is the org, as GitHub and the forge both spell it.
+     * Name is the org, as GitHub and Hanzo Factory both spell it.
      * @type {string}
      * @memberof GitActivityOrg
      */
@@ -135,7 +135,7 @@ export interface GitActivityOrg {
      */
     'public'?: number;
     /**
-     * Repos is how many repositories the scope holds on the forge.
+     * Repos is how many repositories the scope holds on Hanzo Factory.
      * @type {number}
      * @memberof GitActivityOrg
      */

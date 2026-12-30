@@ -24,7 +24,7 @@ import type { AgentCodingReview } from './agent-coding-review';
  */
 export interface AgentCodingPull {
     /**
-     * Mergeable is the forge\'s verdict that the base takes the branch without conflict.
+     * Mergeable is Hanzo Factory\'s verdict that the base takes the branch without conflict.
      * @type {boolean}
      * @memberof AgentCodingPull
      */

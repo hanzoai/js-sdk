@@ -27,6 +27,18 @@ export interface ComputeFleetSpec {
      */
     'arch'?: string;
     /**
+     * AttestationReady reports whether the unit holds a verified hardware attestation quote ready for confidential workloads.
+     * @type {boolean}
+     * @memberof ComputeFleetSpec
+     */
+    'attestation_ready'?: boolean;
+    /**
+     * CompositeAttestationRoot is the 64-hex (32-byte) composite hardware attestation root per LP-5626.
+     * @type {string}
+     * @memberof ComputeFleetSpec
+     */
+    'composite_attestation_root'?: string;
+    /**
      * CPUs is logical cores on the unit.
      * @type {number}
      * @memberof ComputeFleetSpec
@@ -56,5 +68,17 @@ export interface ComputeFleetSpec {
      * @memberof ComputeFleetSpec
      */
     'os'?: string;
+    /**
+     * TeeTier classifies the unit\'s hardware confidential-computing attestation tier: confidential-tee-io, confidential-cc, confidential-cpu, public, or unattested.
+     * @type {string}
+     * @memberof ComputeFleetSpec
+     */
+    'tee_tier'?: string;
+    /**
+     * WorkloadClasses lists supported workload classes advertised by this unit.
+     * @type {Array<string>}
+     * @memberof ComputeFleetSpec
+     */
+    'workload_classes'?: Array<string>;
 }
 

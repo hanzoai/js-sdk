@@ -145,6 +145,12 @@ export interface Video {
      * @type {string}
      * @memberof Video
      */
+    'organization'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof Video
+     */
     'owner'?: string;
     /**
      * 

@@ -16,6 +16,9 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { KnowledgeHit } from './knowledge-hit';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { KnowledgeRecallReceipt } from './knowledge-recall-receipt';
 
 /**
  * 
@@ -35,5 +38,11 @@ export interface KnowledgeSearchOut {
      * @memberof KnowledgeSearchOut
      */
     'hits'?: Array<KnowledgeHit>;
+    /**
+     * RecallReceipt is the Pure-PQ ML-DSA-65 signed receipt proving exact query, returned hit order, commit hashes, timestamp, tenant, and session_id.
+     * @type {KnowledgeRecallReceipt}
+     * @memberof KnowledgeSearchOut
+     */
+    'recall_receipt'?: KnowledgeRecallReceipt;
 }
 

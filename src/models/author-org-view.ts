@@ -33,7 +33,7 @@ export interface AuthorOrgView {
      */
     'createdAt'?: number;
     /**
-     * Method is HOW the owner was proven, always against its \".github\" control repository: \"oauth\" — an IAM-linked forge token showed admin or push on it; or \"file\" — a hanzo.json on its default branch carried this author\'s verify code. The \"maintainer\" shortcut is a per-repository attribution and never appears here. Omitted on a row written before the method was recorded.
+     * Method is HOW the owner was proven, always against its \".github\" control repository: \"oauth\" — an IAM-linked Factory token showed admin or push on it; or \"file\" — a hanzo.json on its default branch carried this author\'s verify code. The \"maintainer\" shortcut is a per-repository attribution and never appears here. Omitted on a row written before the method was recorded.
      * @type {string}
      * @memberof AuthorOrgView
      */

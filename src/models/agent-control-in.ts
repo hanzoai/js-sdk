@@ -27,7 +27,7 @@ export interface AgentControlIn {
      */
     'id'?: string;
     /**
-     * Message is free text for the running agent, up to 16 KiB. On a stop it is recorded as the cancellation reason.
+     * Message is free text for the running agent, up to 16 KiB, scanned for credentials before it is stored like the payload. On a stop it is recorded as the cancellation reason.
      * @type {string}
      * @memberof AgentControlIn
      */

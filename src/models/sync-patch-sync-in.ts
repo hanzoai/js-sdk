@@ -60,7 +60,7 @@ export interface SyncPatchSyncIn {
      */
     'target'?: SyncEndpointReq;
     /**
-     * Trigger is webhook, poll or manual. Omitted, the stored trigger stands.
+     * Trigger is webhook or manual. Omitted, the stored trigger stands.
      * @type {string}
      * @memberof SyncPatchSyncIn
      */

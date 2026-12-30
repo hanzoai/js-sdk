@@ -33,6 +33,12 @@ export interface AiReceipt {
      */
     'fallback'?: string;
     /**
+     * JinShadow is the validated non-mutating hanzo.enso.shadow_decision.v1 observation (X-Hanzo-Jin-Shadow), present only when shadow mode ran with route_override == false.
+     * @type {string}
+     * @memberof AiReceipt
+     */
+    'jin_shadow'?: string;
+    /**
      * PaidBy is plan, credits or free (X-Hanzo-Paid-By); absent when the answer named no payer, as a free model\'s does.
      * @type {string}
      * @memberof AiReceipt

@@ -33,7 +33,7 @@ export interface SocialChannelItem {
      */
     'disabled'?: boolean;
     /**
-     * ExternalID is the upstream platform or relay identifier bound to the sealed credential.
+     * ExternalID is the upstream platform identifier bound to the sealed credential.
      * @type {string}
      * @memberof SocialChannelItem
      */
@@ -57,7 +57,7 @@ export interface SocialChannelItem {
      */
     'handle'?: string;
     /**
-     * ID is the unique channel identifier used across /v1/channel, /v1/post, CLI, MCP, and post.hanzo.ai.
+     * ID is the unique channel identifier used across /v1/channel, /v1/post, CLI, and MCP.
      * @type {string}
      * @memberof SocialChannelItem
      */

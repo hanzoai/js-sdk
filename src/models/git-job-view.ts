@@ -33,7 +33,7 @@ export interface GitJobView {
      */
     'needs'?: Array<string>;
     /**
-     * Pool is where the job would run. Here it is the declared pool carrying every one of those labels, or empty when no pool does — which is the answer to \"why is nothing running\". On the forge it is the label set, sorted and joined by \"+\", that the platform starts a runner for when the job queues, and empty when no node in the cluster can run it (macOS, Windows) or the job asks for nothing.
+     * Pool is where the job would run. Here it is the declared pool carrying every one of those labels, or empty when no pool does — which is the answer to \"why is nothing running\". On Hanzo Factory it is the label set, sorted and joined by \"+\", that the platform starts a runner for when the job queues, and empty when no node in the cluster can run it (macOS, Windows) or the job asks for nothing.
      * @type {string}
      * @memberof GitJobView
      */
