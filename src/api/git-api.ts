@@ -30,17 +30,25 @@ import type { GitCombinedStatus } from '../models';
 // @ts-ignore
 import type { GitCommitsJSON } from '../models';
 // @ts-ignore
+import type { GitCreateIssueCommentReq } from '../models';
+// @ts-ignore
+import type { GitCreatePullCommentReq } from '../models';
+// @ts-ignore
+import type { GitCreatePullReviewReq } from '../models';
+// @ts-ignore
 import type { GitCreateReq } from '../models';
 // @ts-ignore
 import type { GitFilesJSON } from '../models';
 // @ts-ignore
 import type { GitGcOut } from '../models';
 // @ts-ignore
-import type { GitKeyIn } from '../models';
+import type { GitIssueCommentList } from '../models';
 // @ts-ignore
-import type { GitKeyList } from '../models';
+import type { GitIssueCommentView } from '../models';
 // @ts-ignore
-import type { GitKeyView } from '../models';
+import type { GitIssueList } from '../models';
+// @ts-ignore
+import type { GitIssueView } from '../models';
 // @ts-ignore
 import type { GitLinkAll } from '../models';
 // @ts-ignore
@@ -54,6 +62,8 @@ import type { GitMirrorTargetReq } from '../models';
 // @ts-ignore
 import type { GitMirrorTargetView } from '../models';
 // @ts-ignore
+import type { GitOpenIssueReq } from '../models';
+// @ts-ignore
 import type { GitOpenReq } from '../models';
 // @ts-ignore
 import type { GitPatchIn } from '../models';
@@ -64,7 +74,17 @@ import type { GitPoolDeclared } from '../models';
 // @ts-ignore
 import type { GitPoolList } from '../models';
 // @ts-ignore
+import type { GitPullCommentList } from '../models';
+// @ts-ignore
+import type { GitPullCommentView } from '../models';
+// @ts-ignore
+import type { GitPullDiffView } from '../models';
+// @ts-ignore
 import type { GitPullList } from '../models';
+// @ts-ignore
+import type { GitPullReviewList } from '../models';
+// @ts-ignore
+import type { GitPullReviewView } from '../models';
 // @ts-ignore
 import type { GitPullView } from '../models';
 // @ts-ignore
@@ -99,6 +119,10 @@ import type { GitSubscriptionList } from '../models';
 import type { GitSubscriptionView } from '../models';
 // @ts-ignore
 import type { GitTreeJSON } from '../models';
+// @ts-ignore
+import type { GitUpdateIssueReq } from '../models';
+// @ts-ignore
+import type { GitUpdatePullReq } from '../models';
 // @ts-ignore
 import type { GitUsageView } from '../models';
 // @ts-ignore
@@ -138,16 +162,62 @@ import type { RunnerTaskOut } from '../models';
 export const GitApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
-         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
-         * @param {string} id ID is the key\&#39;s identifier, from the :id path segment.
+         * Removes a repo\'s metadata and purges its storage. Answers 204 with no body. The metadata row is the source of truth for existence, so a storage purge that fails is logged and the delete still succeeds — and a second call is a 404, not a second delete. A repository this app does not hold is looked for where getRepo looks next, the org\'s made workspace on Hanzo Factory, so a customer\'s own repository (or the copy a GitHub link made there) is one a delete can reach, as their list already shows it.
+         * @summary Removes a repo\'s metadata and purges its storage.
+         * @param {string} name Name is the repo\&#39;s org-unique handle, from the :name path segment. A trailing \&quot;.git\&quot; is stripped.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deleteGitKeysById: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        deleteGitReposByName: async (name: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('deleteGitReposByName', 'name', name)
+            const localVarPath = `/v1/git/repos/{name}`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Deletes one discussion comment on an issue. Answers 204 with no body.
+         * @summary Deletes one discussion comment on an issue.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the issue number, from the :number path segment.
+         * @param {string} id ID is the comment identifier, from the :id path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteGitReposByNameIssuesByNumberCommentsById: async (name: string, number: number, id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('deleteGitReposByNameIssuesByNumberCommentsById', 'name', name)
+            // verify required parameter 'number' is not null or undefined
+            assertParamExists('deleteGitReposByNameIssuesByNumberCommentsById', 'number', number)
             // verify required parameter 'id' is not null or undefined
-            assertParamExists('deleteGitKeysById', 'id', id)
-            const localVarPath = `/v1/git/keys/{id}`
+            assertParamExists('deleteGitReposByNameIssuesByNumberCommentsById', 'id', id)
+            const localVarPath = `/v1/git/repos/{name}/issues/{number}/comments/{id}`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
+                .replace(`{${"number"}}`, encodeURIComponent(String(number)))
                 .replace(`{${"id"}}`, encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -176,16 +246,63 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Removes a repo\'s metadata and purges its storage. Answers 204 with no body. The metadata row is the source of truth for existence, so a storage purge that fails is logged and the delete still succeeds — and a second call is a 404, not a second delete. A repository this app does not hold is looked for where getRepo looks next, the org\'s made workspace on Hanzo Factory, so a customer\'s own repository (or the copy a GitHub link made there) is one a delete can reach, as their list already shows it.
-         * @summary Removes a repo\'s metadata and purges its storage.
-         * @param {string} name Name is the repo\&#39;s org-unique handle, from the :name path segment. A trailing \&quot;.git\&quot; is stripped.
+         * Deletes one discussion comment on a pull request. Answers 204 with no body.
+         * @summary Deletes one discussion comment on a pull request.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the pull request number, from the :number path segment.
+         * @param {string} id ID is the comment identifier, from the :id path segment.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deleteGitReposByName: async (name: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        deleteGitReposByNamePullsByNumberCommentsById: async (name: string, number: number, id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'name' is not null or undefined
-            assertParamExists('deleteGitReposByName', 'name', name)
-            const localVarPath = `/v1/git/repos/{name}`
+            assertParamExists('deleteGitReposByNamePullsByNumberCommentsById', 'name', name)
+            // verify required parameter 'number' is not null or undefined
+            assertParamExists('deleteGitReposByNamePullsByNumberCommentsById', 'number', number)
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteGitReposByNamePullsByNumberCommentsById', 'id', id)
+            const localVarPath = `/v1/git/repos/{name}/pulls/{number}/comments/{id}`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
+                .replace(`{${"number"}}`, encodeURIComponent(String(number)))
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Removes a branch or tag from a native repository. Accepts a short branch name or a full refs/heads/... / refs/tags/... reference via ?ref=. Refuses linked repositories and the default branch with 409, enforces the ref policy (400 on protected agent branches), and answers 204 with no body.
+         * @summary Removes a branch or tag from a native repository.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {string} [ref] Ref is a short branch name (\&quot;feature/x\&quot;) or a full ref (\&quot;refs/heads/feature/x\&quot;, \&quot;refs/tags/v1.0.0\&quot;), passed as the ?ref&#x3D; query parameter. Required.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteGitReposByNameRefs: async (name: string, ref?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('deleteGitReposByNameRefs', 'name', name)
+            const localVarPath = `/v1/git/repos/{name}/refs`
                 .replace(`{${"name"}}`, encodeURIComponent(String(name)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -201,6 +318,10 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (ref !== undefined) {
+                localVarQueryParameter['ref'] = ref;
+            }
 
 
     
@@ -462,45 +583,6 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
-         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
-         * @param {string} [repo] Repo narrows to one repository\&#39;s deploy keys.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getGitKeys: async (repo?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/v1/git/keys`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            if (repo !== undefined) {
-                localVarQueryParameter['repo'] = repo;
-            }
 
 
     
@@ -811,10 +893,142 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Returns a repo\'s pull requests, newest number first — what is waiting to be reviewed, and what has already landed. Narrow it with ?state=open or ?state=merged; omit state for every proposal.
-         * @summary Returns a repo\'s pull requests, newest number first — what is waiting to be reviewed, and what has already landed.
+         * Returns a repository\'s issues, newest number first. Narrow by ?state=open|closed|all and/or ?label=<tag>.
+         * @summary Returns a repository\'s issues, newest number first.
          * @param {string} name Name is the repo, from the :name path segment.
-         * @param {string} [state] State narrows the list to \&quot;open\&quot; or \&quot;merged\&quot;. Omit it for every proposal.
+         * @param {string} [state] State narrows the list to \&quot;open\&quot;, \&quot;closed\&quot;, or \&quot;all\&quot;. Omit it for every issue.
+         * @param {string} [label] Label narrows the list to issues carrying this exact label.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getGitReposByNameIssues: async (name: string, state?: string, label?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('getGitReposByNameIssues', 'name', name)
+            const localVarPath = `/v1/git/repos/{name}/issues`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (state !== undefined) {
+                localVarQueryParameter['state'] = state;
+            }
+
+            if (label !== undefined) {
+                localVarQueryParameter['label'] = label;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns one issue by its per-repo number.
+         * @summary Returns one issue by its per-repo number.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the issue\&#39;s per-repo number, from the :number path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getGitReposByNameIssuesByNumber: async (name: string, number: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('getGitReposByNameIssuesByNumber', 'name', name)
+            // verify required parameter 'number' is not null or undefined
+            assertParamExists('getGitReposByNameIssuesByNumber', 'number', number)
+            const localVarPath = `/v1/git/repos/{name}/issues/{number}`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
+                .replace(`{${"number"}}`, encodeURIComponent(String(number)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns every discussion comment on an issue, oldest first.
+         * @summary Returns every discussion comment on an issue, oldest first.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the issue\&#39;s per-repo number, from the :number path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getGitReposByNameIssuesByNumberComments: async (name: string, number: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('getGitReposByNameIssuesByNumberComments', 'name', name)
+            // verify required parameter 'number' is not null or undefined
+            assertParamExists('getGitReposByNameIssuesByNumberComments', 'number', number)
+            const localVarPath = `/v1/git/repos/{name}/issues/{number}/comments`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
+                .replace(`{${"number"}}`, encodeURIComponent(String(number)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns a repo\'s pull requests, newest number first — what is waiting to be reviewed, what was closed, and what has already landed. Narrow it with ?state=open, ?state=closed, ?state=merged, or ?state=all; omit state for every proposal.
+         * @summary Returns a repo\'s pull requests, newest number first — what is waiting to be reviewed, what was closed, and what has already landed.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {string} [state] State narrows the list to \&quot;open\&quot;, \&quot;closed\&quot;, \&quot;merged\&quot;, or \&quot;all\&quot;. Omit it for every proposal.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -867,6 +1081,132 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'number' is not null or undefined
             assertParamExists('getGitReposByNamePullsByNumber', 'number', number)
             const localVarPath = `/v1/git/repos/{name}/pulls/{number}`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
+                .replace(`{${"number"}}`, encodeURIComponent(String(number)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns every discussion comment on a pull request, oldest first.
+         * @summary Returns every discussion comment on a pull request, oldest first.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the proposal\&#39;s per-repo number, from the :number path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getGitReposByNamePullsByNumberComments: async (name: string, number: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('getGitReposByNamePullsByNumberComments', 'name', name)
+            // verify required parameter 'number' is not null or undefined
+            assertParamExists('getGitReposByNamePullsByNumberComments', 'number', number)
+            const localVarPath = `/v1/git/repos/{name}/pulls/{number}/comments`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
+                .replace(`{${"number"}}`, encodeURIComponent(String(number)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the unified diff and changed-file summary between the pull request\'s base and head branches. The unified diff text is capped at 1 MiB with truncated=true when larger.
+         * @summary Returns the unified diff and changed-file summary between the pull request\'s base and head branches.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the proposal\&#39;s per-repo number, from the :number path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getGitReposByNamePullsByNumberDiff: async (name: string, number: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('getGitReposByNamePullsByNumberDiff', 'name', name)
+            // verify required parameter 'number' is not null or undefined
+            assertParamExists('getGitReposByNamePullsByNumberDiff', 'number', number)
+            const localVarPath = `/v1/git/repos/{name}/pulls/{number}/diff`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
+                .replace(`{${"number"}}`, encodeURIComponent(String(number)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns every submitted review on a pull request, oldest first.
+         * @summary Returns every submitted review on a pull request, oldest first.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the proposal\&#39;s per-repo number, from the :number path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getGitReposByNamePullsByNumberReviews: async (name: string, number: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('getGitReposByNamePullsByNumberReviews', 'name', name)
+            // verify required parameter 'number' is not null or undefined
+            assertParamExists('getGitReposByNamePullsByNumberReviews', 'number', number)
+            const localVarPath = `/v1/git/repos/{name}/pulls/{number}/reviews`
                 .replace(`{${"name"}}`, encodeURIComponent(String(name)))
                 .replace(`{${"number"}}`, encodeURIComponent(String(number)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -1101,7 +1441,7 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Returns the runners that can run the caller\'s work, each with when it was last heard from, and the health of every pool.  First Hanzo Factory\'s: the runners registered on git.hanzo.ai, which run every repository whose home is there — the platform starts one for each job the forge queues, labelled as the job asked. Then the daemons registered into this org\'s own declared pools. Pools groups Hanzo Factory\'s by label set, with the caller\'s jobs queued on each, so a label set with work waiting and no runner online — a dead pool — is visible.  Hanzo Factory\'s runners serve every tenant and are named for the repository whose job they took, so they are listed by name to a SuperAdmin; anyone else sees the pools their own queued jobs wait on — the jobs of repositories Hanzo Factory lets them read — with how many runners carry each and when one was last heard.
+         * Returns the runners that can run the caller\'s work, each with when it was last heard from, and the health of every pool.  First Hanzo Factory\'s: the runners registered on factory.hanzo.ai, which run every repository whose home is there — the platform starts one for each job Hanzo Factory queues, labelled as the job asked. Then the daemons registered into this org\'s own declared pools. Pools groups Hanzo Factory\'s by label set, with the caller\'s jobs queued on each, so a label set with work waiting and no runner online — a dead pool — is visible.  Hanzo Factory\'s runners serve every tenant and are named for the repository whose job they took, so they are listed by name to a SuperAdmin; anyone else sees the pools their own queued jobs wait on — the jobs of repositories Hanzo Factory lets them read — with how many runners carry each and when one was last heard.
          * @summary Returns the runners that can run the caller\'s work, each with when it was last heard from, and the health of every pool.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1397,6 +1737,102 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
+         * Updates an issue\'s title, body, state (\"open\" or \"closed\"), and/or labels.
+         * @summary Updates an issue\'s title, body, state (\"open\" or \"closed\"), and/or labels.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the issue\&#39;s per-repo number, from the :number path segment.
+         * @param {GitUpdateIssueReq} gitUpdateIssueReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchGitReposByNameIssuesByNumber: async (name: string, number: number, gitUpdateIssueReq: GitUpdateIssueReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('patchGitReposByNameIssuesByNumber', 'name', name)
+            // verify required parameter 'number' is not null or undefined
+            assertParamExists('patchGitReposByNameIssuesByNumber', 'number', number)
+            // verify required parameter 'gitUpdateIssueReq' is not null or undefined
+            assertParamExists('patchGitReposByNameIssuesByNumber', 'gitUpdateIssueReq', gitUpdateIssueReq)
+            const localVarPath = `/v1/git/repos/{name}/issues/{number}`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
+                .replace(`{${"number"}}`, encodeURIComponent(String(number)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(gitUpdateIssueReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Updates a pull request\'s title, body, base branch, and/or state (\"open\" or \"closed\"). Changing state or base on a merged pull request is refused with 409, and reopening or retargeting base checks that no other open pull request already proposes the same head into base.
+         * @summary Updates a pull request\'s title, body, base branch, and/or state (\"open\" or \"closed\").
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the proposal\&#39;s per-repo number, from the :number path segment.
+         * @param {GitUpdatePullReq} gitUpdatePullReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchGitReposByNamePullsByNumber: async (name: string, number: number, gitUpdatePullReq: GitUpdatePullReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('patchGitReposByNamePullsByNumber', 'name', name)
+            // verify required parameter 'number' is not null or undefined
+            assertParamExists('patchGitReposByNamePullsByNumber', 'number', number)
+            // verify required parameter 'gitUpdatePullReq' is not null or undefined
+            assertParamExists('patchGitReposByNamePullsByNumber', 'gitUpdatePullReq', gitUpdatePullReq)
+            const localVarPath = `/v1/git/repos/{name}/pulls/{number}`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
+                .replace(`{${"number"}}`, encodeURIComponent(String(number)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(gitUpdatePullReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * The pack-transfer phase of a push, and the point at which a push becomes an EVENT. NEVER ANONYMOUS: a push always requires an authenticated org, and the org in the path must equal it.  Once the pack is on disk the repository\'s storage usage is metered and a build is fired for every branch whose tip actually moved, computed from the before/after branch diff rather than from what the client claimed. That runs on a cancel-immune context, so a client that hangs up the moment its push lands still gets its build, and it runs even when git itself exited non-zero — the refs on disk are the ground truth. Repacking housekeeping is detached and never blocks the response.  A Content-Type other than `application/x-git-receive-pack-request` is 400. Addressed under the API prefix, with the PROJECT as a middle path segment: project scope otherwise rides a header a git client cannot send, so this path is the only usable remote for a project-scoped repository. This is git\'s own wire protocol, not an API call to make by hand: point a git client at the clone URL and it makes this request itself.
          * @summary Accept a push, and turn it into a build
          * @param {string} org 
@@ -1582,46 +2018,6 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(body, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
-         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
-         * @param {GitKeyIn} gitKeyIn 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        postGitKeys: async (gitKeyIn: GitKeyIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'gitKeyIn' is not null or undefined
-            assertParamExists('postGitKeys', 'gitKeyIn', gitKeyIn)
-            const localVarPath = `/v1/git/keys`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(gitKeyIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1873,6 +2269,182 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
+         * Creates a new issue in a repository and returns it with its per-repo number. Answers 201.
+         * @summary Creates a new issue in a repository and returns it with its per-repo number.
+         * @param {string} name Name is the repo the issue belongs to, from the :name path segment.
+         * @param {GitOpenIssueReq} gitOpenIssueReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postGitReposByNameIssues: async (name: string, gitOpenIssueReq: GitOpenIssueReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('postGitReposByNameIssues', 'name', name)
+            // verify required parameter 'gitOpenIssueReq' is not null or undefined
+            assertParamExists('postGitReposByNameIssues', 'gitOpenIssueReq', gitOpenIssueReq)
+            const localVarPath = `/v1/git/repos/{name}/issues`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(gitOpenIssueReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Transitions an open issue to closed. Closing an already-closed issue is refused with 409.
+         * @summary Transitions an open issue to closed.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the issue\&#39;s per-repo number, from the :number path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postGitReposByNameIssuesByNumberClose: async (name: string, number: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('postGitReposByNameIssuesByNumberClose', 'name', name)
+            // verify required parameter 'number' is not null or undefined
+            assertParamExists('postGitReposByNameIssuesByNumberClose', 'number', number)
+            const localVarPath = `/v1/git/repos/{name}/issues/{number}/close`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
+                .replace(`{${"number"}}`, encodeURIComponent(String(number)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Posts a discussion comment on an issue and returns it. Answers 201.
+         * @summary Posts a discussion comment on an issue and returns it.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the issue number, from the :number path segment.
+         * @param {GitCreateIssueCommentReq} gitCreateIssueCommentReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postGitReposByNameIssuesByNumberComments: async (name: string, number: number, gitCreateIssueCommentReq: GitCreateIssueCommentReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('postGitReposByNameIssuesByNumberComments', 'name', name)
+            // verify required parameter 'number' is not null or undefined
+            assertParamExists('postGitReposByNameIssuesByNumberComments', 'number', number)
+            // verify required parameter 'gitCreateIssueCommentReq' is not null or undefined
+            assertParamExists('postGitReposByNameIssuesByNumberComments', 'gitCreateIssueCommentReq', gitCreateIssueCommentReq)
+            const localVarPath = `/v1/git/repos/{name}/issues/{number}/comments`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
+                .replace(`{${"number"}}`, encodeURIComponent(String(number)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(gitCreateIssueCommentReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Transitions a closed issue back to open. Reopening an already-open issue is refused with 409.
+         * @summary Transitions a closed issue back to open.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the issue\&#39;s per-repo number, from the :number path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postGitReposByNameIssuesByNumberReopen: async (name: string, number: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('postGitReposByNameIssuesByNumberReopen', 'name', name)
+            // verify required parameter 'number' is not null or undefined
+            assertParamExists('postGitReposByNameIssuesByNumberReopen', 'number', number)
+            const localVarPath = `/v1/git/repos/{name}/issues/{number}/reopen`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
+                .replace(`{${"number"}}`, encodeURIComponent(String(number)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Records that a repository\'s history lives on another host, making the repository first when the org has none of that name. Nothing is copied: a read is served from a cache filled from the host, as the host lets the caller read, and a push goes to the host. A repository whose history is HERE is refused (409): a link would hide what only this store holds. It takes an org admin (403), as /link and /home do.
          * @summary Records that a repository\'s history lives on another host, making the repository first when the org has none of that name.
          * @param {string} name Name is the repository, from the :name path segment. It is made when the org has none of that name.
@@ -1961,6 +2533,96 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
+         * Closes an open pull request without merging it. Closing a pull request that is already closed or merged is refused with 409.
+         * @summary Closes an open pull request without merging it.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the proposal\&#39;s per-repo number, from the :number path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postGitReposByNamePullsByNumberClose: async (name: string, number: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('postGitReposByNamePullsByNumberClose', 'name', name)
+            // verify required parameter 'number' is not null or undefined
+            assertParamExists('postGitReposByNamePullsByNumberClose', 'number', number)
+            const localVarPath = `/v1/git/repos/{name}/pulls/{number}/close`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
+                .replace(`{${"number"}}`, encodeURIComponent(String(number)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Posts a discussion comment on a pull request and returns it. Answers 201.
+         * @summary Posts a discussion comment on a pull request and returns it.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the pull request number, from the :number path segment.
+         * @param {GitCreatePullCommentReq} gitCreatePullCommentReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postGitReposByNamePullsByNumberComments: async (name: string, number: number, gitCreatePullCommentReq: GitCreatePullCommentReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('postGitReposByNamePullsByNumberComments', 'name', name)
+            // verify required parameter 'number' is not null or undefined
+            assertParamExists('postGitReposByNamePullsByNumberComments', 'number', number)
+            // verify required parameter 'gitCreatePullCommentReq' is not null or undefined
+            assertParamExists('postGitReposByNamePullsByNumberComments', 'gitCreatePullCommentReq', gitCreatePullCommentReq)
+            const localVarPath = `/v1/git/repos/{name}/pulls/{number}/comments`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
+                .replace(`{${"number"}}`, encodeURIComponent(String(number)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(gitCreatePullCommentReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Merges an open pull request by FAST-FORWARDING base to head, and answers the proposal in its merged state with the revision base now points at.  It merges only when base is already an ancestor of head — the case where head contains every commit base has, so moving the branch loses nothing and invents nothing. When base has moved on independently, this REFUSES with 409 and says so: a real three-way merge is not implemented here, and reporting one would claim a result these bytes do not produce. Rebase head onto base and merge again.  The move is judged by the same ref policy a `git push` of it would face, and fires the same build and notify reactions, so merging is not a way around either. Merging an already-merged proposal is a 409.
          * @summary Merges an open pull request by FAST-FORWARDING base to head, and answers the proposal in its merged state with the revision base now points at.
          * @param {string} name Name is the repo, from the :name path segment.
@@ -1996,6 +2658,96 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reopens a closed pull request. Reopening a merged or already-open pull request is refused with 409, as is reopening when another open pull request already proposes the same head into base.
+         * @summary Reopens a closed pull request.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the proposal\&#39;s per-repo number, from the :number path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postGitReposByNamePullsByNumberReopen: async (name: string, number: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('postGitReposByNamePullsByNumberReopen', 'name', name)
+            // verify required parameter 'number' is not null or undefined
+            assertParamExists('postGitReposByNamePullsByNumberReopen', 'number', number)
+            const localVarPath = `/v1/git/repos/{name}/pulls/{number}/reopen`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
+                .replace(`{${"number"}}`, encodeURIComponent(String(number)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Submits a review decision (\"approved\", \"changes_requested\", or \"commented\") with an optional body on a pull request. Answers 201.
+         * @summary Submits a review decision (\"approved\", \"changes_requested\", or \"commented\") with an optional body on a pull request.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the pull request number, from the :number path segment.
+         * @param {GitCreatePullReviewReq} gitCreatePullReviewReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postGitReposByNamePullsByNumberReviews: async (name: string, number: number, gitCreatePullReviewReq: GitCreatePullReviewReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('postGitReposByNamePullsByNumberReviews', 'name', name)
+            // verify required parameter 'number' is not null or undefined
+            assertParamExists('postGitReposByNamePullsByNumberReviews', 'number', number)
+            // verify required parameter 'gitCreatePullReviewReq' is not null or undefined
+            assertParamExists('postGitReposByNamePullsByNumberReviews', 'gitCreatePullReviewReq', gitCreatePullReviewReq)
+            const localVarPath = `/v1/git/repos/{name}/pulls/{number}/reviews`
+                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
+                .replace(`{${"number"}}`, encodeURIComponent(String(number)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(gitCreatePullReviewReq, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -2562,6 +3314,44 @@ export const GitApiAxiosParamCreator = function (configuration?: Configuration) 
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * Internal Pure-PQ ZAP binary authorization endpoint called by on-demand hanzo-vm ssh-worker microVMs after verifying a caller\'s short-lived Hanzo IAM SSH user certificate. Validates tenant org membership and repository existence, and returns the canonical repo_key, default branch, and immutable S3 pack endpoint for ephemeral per-op git-worker dispatch.
+         * @summary Authorize an isolated ssh-worker Git operation
+         * @param {File} [body] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postSshAuthorize: async (body?: File, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/ssh/authorize`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/octet-stream';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(body, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -2573,19 +3363,6 @@ export const GitApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = GitApiAxiosParamCreator(configuration)
     return {
         /**
-         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
-         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
-         * @param {string} id ID is the key\&#39;s identifier, from the :id path segment.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async deleteGitKeysById(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteGitKeysById(id, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['GitApi.deleteGitKeysById']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
          * Removes a repo\'s metadata and purges its storage. Answers 204 with no body. The metadata row is the source of truth for existence, so a storage purge that fails is logged and the delete still succeeds — and a second call is a 404, not a second delete. A repository this app does not hold is looked for where getRepo looks next, the org\'s made workspace on Hanzo Factory, so a customer\'s own repository (or the copy a GitHub link made there) is one a delete can reach, as their list already shows it.
          * @summary Removes a repo\'s metadata and purges its storage.
          * @param {string} name Name is the repo\&#39;s org-unique handle, from the :name path segment. A trailing \&quot;.git\&quot; is stripped.
@@ -2596,6 +3373,50 @@ export const GitApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deleteGitReposByName(name, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['GitApi.deleteGitReposByName']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Deletes one discussion comment on an issue. Answers 204 with no body.
+         * @summary Deletes one discussion comment on an issue.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the issue number, from the :number path segment.
+         * @param {string} id ID is the comment identifier, from the :id path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteGitReposByNameIssuesByNumberCommentsById(name: string, number: number, id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteGitReposByNameIssuesByNumberCommentsById(name, number, id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GitApi.deleteGitReposByNameIssuesByNumberCommentsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Deletes one discussion comment on a pull request. Answers 204 with no body.
+         * @summary Deletes one discussion comment on a pull request.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the pull request number, from the :number path segment.
+         * @param {string} id ID is the comment identifier, from the :id path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteGitReposByNamePullsByNumberCommentsById(name: string, number: number, id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteGitReposByNamePullsByNumberCommentsById(name, number, id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GitApi.deleteGitReposByNamePullsByNumberCommentsById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Removes a branch or tag from a native repository. Accepts a short branch name or a full refs/heads/... / refs/tags/... reference via ?ref=. Refuses linked repositories and the default branch with 409, enforces the ref policy (400 on protected agent branches), and answers 204 with no body.
+         * @summary Removes a branch or tag from a native repository.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {string} [ref] Ref is a short branch name (\&quot;feature/x\&quot;) or a full ref (\&quot;refs/heads/feature/x\&quot;, \&quot;refs/tags/v1.0.0\&quot;), passed as the ?ref&#x3D; query parameter. Required.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteGitReposByNameRefs(name: string, ref?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteGitReposByNameRefs(name, ref, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GitApi.deleteGitReposByNameRefs']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -2682,19 +3503,6 @@ export const GitApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getGitByOrgByRepoInfoRefs(org, repo, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['GitApi.getGitByOrgByRepoInfoRefs']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
-         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
-         * @param {string} [repo] Repo narrows to one repository\&#39;s deploy keys.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getGitKeys(repo?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GitKeyList>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getGitKeys(repo, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['GitApi.getGitKeys']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -2795,10 +3603,53 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns a repo\'s pull requests, newest number first — what is waiting to be reviewed, and what has already landed. Narrow it with ?state=open or ?state=merged; omit state for every proposal.
-         * @summary Returns a repo\'s pull requests, newest number first — what is waiting to be reviewed, and what has already landed.
+         * Returns a repository\'s issues, newest number first. Narrow by ?state=open|closed|all and/or ?label=<tag>.
+         * @summary Returns a repository\'s issues, newest number first.
          * @param {string} name Name is the repo, from the :name path segment.
-         * @param {string} [state] State narrows the list to \&quot;open\&quot; or \&quot;merged\&quot;. Omit it for every proposal.
+         * @param {string} [state] State narrows the list to \&quot;open\&quot;, \&quot;closed\&quot;, or \&quot;all\&quot;. Omit it for every issue.
+         * @param {string} [label] Label narrows the list to issues carrying this exact label.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getGitReposByNameIssues(name: string, state?: string, label?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GitIssueList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getGitReposByNameIssues(name, state, label, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GitApi.getGitReposByNameIssues']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns one issue by its per-repo number.
+         * @summary Returns one issue by its per-repo number.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the issue\&#39;s per-repo number, from the :number path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getGitReposByNameIssuesByNumber(name: string, number: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GitIssueView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getGitReposByNameIssuesByNumber(name, number, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GitApi.getGitReposByNameIssuesByNumber']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns every discussion comment on an issue, oldest first.
+         * @summary Returns every discussion comment on an issue, oldest first.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the issue\&#39;s per-repo number, from the :number path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getGitReposByNameIssuesByNumberComments(name: string, number: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GitIssueCommentList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getGitReposByNameIssuesByNumberComments(name, number, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GitApi.getGitReposByNameIssuesByNumberComments']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns a repo\'s pull requests, newest number first — what is waiting to be reviewed, what was closed, and what has already landed. Narrow it with ?state=open, ?state=closed, ?state=merged, or ?state=all; omit state for every proposal.
+         * @summary Returns a repo\'s pull requests, newest number first — what is waiting to be reviewed, what was closed, and what has already landed.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {string} [state] State narrows the list to \&quot;open\&quot;, \&quot;closed\&quot;, \&quot;merged\&quot;, or \&quot;all\&quot;. Omit it for every proposal.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -2820,6 +3671,48 @@ export const GitApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getGitReposByNamePullsByNumber(name, number, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['GitApi.getGitReposByNamePullsByNumber']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns every discussion comment on a pull request, oldest first.
+         * @summary Returns every discussion comment on a pull request, oldest first.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the proposal\&#39;s per-repo number, from the :number path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getGitReposByNamePullsByNumberComments(name: string, number: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GitPullCommentList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getGitReposByNamePullsByNumberComments(name, number, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GitApi.getGitReposByNamePullsByNumberComments']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the unified diff and changed-file summary between the pull request\'s base and head branches. The unified diff text is capped at 1 MiB with truncated=true when larger.
+         * @summary Returns the unified diff and changed-file summary between the pull request\'s base and head branches.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the proposal\&#39;s per-repo number, from the :number path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getGitReposByNamePullsByNumberDiff(name: string, number: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GitPullDiffView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getGitReposByNamePullsByNumberDiff(name, number, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GitApi.getGitReposByNamePullsByNumberDiff']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns every submitted review on a pull request, oldest first.
+         * @summary Returns every submitted review on a pull request, oldest first.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the proposal\&#39;s per-repo number, from the :number path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getGitReposByNamePullsByNumberReviews(name: string, number: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GitPullReviewList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getGitReposByNamePullsByNumberReviews(name, number, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GitApi.getGitReposByNamePullsByNumberReviews']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -2891,7 +3784,7 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns the runners that can run the caller\'s work, each with when it was last heard from, and the health of every pool.  First Hanzo Factory\'s: the runners registered on git.hanzo.ai, which run every repository whose home is there — the platform starts one for each job the forge queues, labelled as the job asked. Then the daemons registered into this org\'s own declared pools. Pools groups Hanzo Factory\'s by label set, with the caller\'s jobs queued on each, so a label set with work waiting and no runner online — a dead pool — is visible.  Hanzo Factory\'s runners serve every tenant and are named for the repository whose job they took, so they are listed by name to a SuperAdmin; anyone else sees the pools their own queued jobs wait on — the jobs of repositories Hanzo Factory lets them read — with how many runners carry each and when one was last heard.
+         * Returns the runners that can run the caller\'s work, each with when it was last heard from, and the health of every pool.  First Hanzo Factory\'s: the runners registered on factory.hanzo.ai, which run every repository whose home is there — the platform starts one for each job Hanzo Factory queues, labelled as the job asked. Then the daemons registered into this org\'s own declared pools. Pools groups Hanzo Factory\'s by label set, with the caller\'s jobs queued on each, so a label set with work waiting and no runner online — a dead pool — is visible.  Hanzo Factory\'s runners serve every tenant and are named for the repository whose job they took, so they are listed by name to a SuperAdmin; anyone else sees the pools their own queued jobs wait on — the jobs of repositories Hanzo Factory lets them read — with how many runners carry each and when one was last heard.
          * @summary Returns the runners that can run the caller\'s work, each with when it was last heard from, and the health of every pool.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2987,6 +3880,36 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Updates an issue\'s title, body, state (\"open\" or \"closed\"), and/or labels.
+         * @summary Updates an issue\'s title, body, state (\"open\" or \"closed\"), and/or labels.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the issue\&#39;s per-repo number, from the :number path segment.
+         * @param {GitUpdateIssueReq} gitUpdateIssueReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async patchGitReposByNameIssuesByNumber(name: string, number: number, gitUpdateIssueReq: GitUpdateIssueReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GitIssueView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.patchGitReposByNameIssuesByNumber(name, number, gitUpdateIssueReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GitApi.patchGitReposByNameIssuesByNumber']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Updates a pull request\'s title, body, base branch, and/or state (\"open\" or \"closed\"). Changing state or base on a merged pull request is refused with 409, and reopening or retargeting base checks that no other open pull request already proposes the same head into base.
+         * @summary Updates a pull request\'s title, body, base branch, and/or state (\"open\" or \"closed\").
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the proposal\&#39;s per-repo number, from the :number path segment.
+         * @param {GitUpdatePullReq} gitUpdatePullReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async patchGitReposByNamePullsByNumber(name: string, number: number, gitUpdatePullReq: GitUpdatePullReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GitPullView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.patchGitReposByNamePullsByNumber(name, number, gitUpdatePullReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GitApi.patchGitReposByNamePullsByNumber']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * The pack-transfer phase of a push, and the point at which a push becomes an EVENT. NEVER ANONYMOUS: a push always requires an authenticated org, and the org in the path must equal it.  Once the pack is on disk the repository\'s storage usage is metered and a build is fired for every branch whose tip actually moved, computed from the before/after branch diff rather than from what the client claimed. That runs on a cancel-immune context, so a client that hangs up the moment its push lands still gets its build, and it runs even when git itself exited non-zero — the refs on disk are the ground truth. Repacking housekeeping is detached and never blocks the response.  A Content-Type other than `application/x-git-receive-pack-request` is 400. Addressed under the API prefix, with the PROJECT as a middle path segment: project scope otherwise rides a header a git client cannot send, so this path is the only usable remote for a project-scoped repository. This is git\'s own wire protocol, not an API call to make by hand: point a git client at the clone URL and it makes this request itself.
          * @summary Accept a push, and turn it into a build
          * @param {string} org 
@@ -3046,19 +3969,6 @@ export const GitApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postGitByOrgByRepoGitUploadPack(org, repo, body, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['GitApi.postGitByOrgByRepoGitUploadPack']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
-         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
-         * @param {GitKeyIn} gitKeyIn 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async postGitKeys(gitKeyIn: GitKeyIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GitKeyView>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.postGitKeys(gitKeyIn, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['GitApi.postGitKeys']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -3142,6 +4052,63 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Creates a new issue in a repository and returns it with its per-repo number. Answers 201.
+         * @summary Creates a new issue in a repository and returns it with its per-repo number.
+         * @param {string} name Name is the repo the issue belongs to, from the :name path segment.
+         * @param {GitOpenIssueReq} gitOpenIssueReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postGitReposByNameIssues(name: string, gitOpenIssueReq: GitOpenIssueReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GitIssueView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postGitReposByNameIssues(name, gitOpenIssueReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GitApi.postGitReposByNameIssues']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Transitions an open issue to closed. Closing an already-closed issue is refused with 409.
+         * @summary Transitions an open issue to closed.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the issue\&#39;s per-repo number, from the :number path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postGitReposByNameIssuesByNumberClose(name: string, number: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GitIssueView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postGitReposByNameIssuesByNumberClose(name, number, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GitApi.postGitReposByNameIssuesByNumberClose']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Posts a discussion comment on an issue and returns it. Answers 201.
+         * @summary Posts a discussion comment on an issue and returns it.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the issue number, from the :number path segment.
+         * @param {GitCreateIssueCommentReq} gitCreateIssueCommentReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postGitReposByNameIssuesByNumberComments(name: string, number: number, gitCreateIssueCommentReq: GitCreateIssueCommentReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GitIssueCommentView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postGitReposByNameIssuesByNumberComments(name, number, gitCreateIssueCommentReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GitApi.postGitReposByNameIssuesByNumberComments']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Transitions a closed issue back to open. Reopening an already-open issue is refused with 409.
+         * @summary Transitions a closed issue back to open.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the issue\&#39;s per-repo number, from the :number path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postGitReposByNameIssuesByNumberReopen(name: string, number: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GitIssueView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postGitReposByNameIssuesByNumberReopen(name, number, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GitApi.postGitReposByNameIssuesByNumberReopen']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Records that a repository\'s history lives on another host, making the repository first when the org has none of that name. Nothing is copied: a read is served from a cache filled from the host, as the host lets the caller read, and a push goes to the host. A repository whose history is HERE is refused (409): a link would hide what only this store holds. It takes an org admin (403), as /link and /home do.
          * @summary Records that a repository\'s history lives on another host, making the repository first when the org has none of that name.
          * @param {string} name Name is the repository, from the :name path segment. It is made when the org has none of that name.
@@ -3170,6 +4137,35 @@ export const GitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Closes an open pull request without merging it. Closing a pull request that is already closed or merged is refused with 409.
+         * @summary Closes an open pull request without merging it.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the proposal\&#39;s per-repo number, from the :number path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postGitReposByNamePullsByNumberClose(name: string, number: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GitPullView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postGitReposByNamePullsByNumberClose(name, number, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GitApi.postGitReposByNamePullsByNumberClose']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Posts a discussion comment on a pull request and returns it. Answers 201.
+         * @summary Posts a discussion comment on a pull request and returns it.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the pull request number, from the :number path segment.
+         * @param {GitCreatePullCommentReq} gitCreatePullCommentReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postGitReposByNamePullsByNumberComments(name: string, number: number, gitCreatePullCommentReq: GitCreatePullCommentReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GitPullCommentView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postGitReposByNamePullsByNumberComments(name, number, gitCreatePullCommentReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GitApi.postGitReposByNamePullsByNumberComments']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Merges an open pull request by FAST-FORWARDING base to head, and answers the proposal in its merged state with the revision base now points at.  It merges only when base is already an ancestor of head — the case where head contains every commit base has, so moving the branch loses nothing and invents nothing. When base has moved on independently, this REFUSES with 409 and says so: a real three-way merge is not implemented here, and reporting one would claim a result these bytes do not produce. Rebase head onto base and merge again.  The move is judged by the same ref policy a `git push` of it would face, and fires the same build and notify reactions, so merging is not a way around either. Merging an already-merged proposal is a 409.
          * @summary Merges an open pull request by FAST-FORWARDING base to head, and answers the proposal in its merged state with the revision base now points at.
          * @param {string} name Name is the repo, from the :name path segment.
@@ -3181,6 +4177,35 @@ export const GitApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postGitReposByNamePullsByNumberMerge(name, number, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['GitApi.postGitReposByNamePullsByNumberMerge']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reopens a closed pull request. Reopening a merged or already-open pull request is refused with 409, as is reopening when another open pull request already proposes the same head into base.
+         * @summary Reopens a closed pull request.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the proposal\&#39;s per-repo number, from the :number path segment.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postGitReposByNamePullsByNumberReopen(name: string, number: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GitPullView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postGitReposByNamePullsByNumberReopen(name, number, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GitApi.postGitReposByNamePullsByNumberReopen']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Submits a review decision (\"approved\", \"changes_requested\", or \"commented\") with an optional body on a pull request. Answers 201.
+         * @summary Submits a review decision (\"approved\", \"changes_requested\", or \"commented\") with an optional body on a pull request.
+         * @param {string} name Name is the repo, from the :name path segment.
+         * @param {number} number Number is the pull request number, from the :number path segment.
+         * @param {GitCreatePullReviewReq} gitCreatePullReviewReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postGitReposByNamePullsByNumberReviews(name: string, number: number, gitCreatePullReviewReq: GitCreatePullReviewReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GitPullReviewView>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postGitReposByNamePullsByNumberReviews(name, number, gitCreatePullReviewReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GitApi.postGitReposByNamePullsByNumberReviews']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -3363,6 +4388,19 @@ export const GitApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['GitApi.postRunnerTask']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * Internal Pure-PQ ZAP binary authorization endpoint called by on-demand hanzo-vm ssh-worker microVMs after verifying a caller\'s short-lived Hanzo IAM SSH user certificate. Validates tenant org membership and repository existence, and returns the canonical repo_key, default branch, and immutable S3 pack endpoint for ephemeral per-op git-worker dispatch.
+         * @summary Authorize an isolated ssh-worker Git operation
+         * @param {File} [body] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postSshAuthorize(body?: File, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postSshAuthorize(body, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GitApi.postSshAuthorize']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -3374,16 +4412,6 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
     const localVarFp = GitApiFp(configuration)
     return {
         /**
-         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
-         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
-         * @param {GitApiDeleteGitKeysByIdRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        deleteGitKeysById(requestParameters: GitApiDeleteGitKeysByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.deleteGitKeysById(requestParameters.id, options).then((request) => request(axios, basePath));
-        },
-        /**
          * Removes a repo\'s metadata and purges its storage. Answers 204 with no body. The metadata row is the source of truth for existence, so a storage purge that fails is logged and the delete still succeeds — and a second call is a 404, not a second delete. A repository this app does not hold is looked for where getRepo looks next, the org\'s made workspace on Hanzo Factory, so a customer\'s own repository (or the copy a GitHub link made there) is one a delete can reach, as their list already shows it.
          * @summary Removes a repo\'s metadata and purges its storage.
          * @param {GitApiDeleteGitReposByNameRequest} requestParameters Request parameters.
@@ -3392,6 +4420,36 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
          */
         deleteGitReposByName(requestParameters: GitApiDeleteGitReposByNameRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.deleteGitReposByName(requestParameters.name, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Deletes one discussion comment on an issue. Answers 204 with no body.
+         * @summary Deletes one discussion comment on an issue.
+         * @param {GitApiDeleteGitReposByNameIssuesByNumberCommentsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteGitReposByNameIssuesByNumberCommentsById(requestParameters: GitApiDeleteGitReposByNameIssuesByNumberCommentsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.deleteGitReposByNameIssuesByNumberCommentsById(requestParameters.name, requestParameters.number, requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Deletes one discussion comment on a pull request. Answers 204 with no body.
+         * @summary Deletes one discussion comment on a pull request.
+         * @param {GitApiDeleteGitReposByNamePullsByNumberCommentsByIdRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteGitReposByNamePullsByNumberCommentsById(requestParameters: GitApiDeleteGitReposByNamePullsByNumberCommentsByIdRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.deleteGitReposByNamePullsByNumberCommentsById(requestParameters.name, requestParameters.number, requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Removes a branch or tag from a native repository. Accepts a short branch name or a full refs/heads/... / refs/tags/... reference via ?ref=. Refuses linked repositories and the default branch with 409, enforces the ref policy (400 on protected agent branches), and answers 204 with no body.
+         * @summary Removes a branch or tag from a native repository.
+         * @param {GitApiDeleteGitReposByNameRefsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteGitReposByNameRefs(requestParameters: GitApiDeleteGitReposByNameRefsRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.deleteGitReposByNameRefs(requestParameters.name, requestParameters.ref, options).then((request) => request(axios, basePath));
         },
         /**
          * Removes one Slack subscription from a repo; the notifier stops posting that repo\'s events to that channel. Answers 204 with no body. An id that is not this repo\'s subscription is not found.
@@ -3452,16 +4510,6 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
          */
         getGitByOrgByRepoInfoRefs(requestParameters: GitApiGetGitByOrgByRepoInfoRefsRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.getGitByOrgByRepoInfoRefs(requestParameters.org, requestParameters.repo, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
-         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
-         * @param {GitApiGetGitKeysRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getGitKeys(requestParameters: GitApiGetGitKeysRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<GitKeyList> {
-            return localVarFp.getGitKeys(requestParameters.repo, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns the capacity this org has declared and how many daemons have entered each pool.
@@ -3532,8 +4580,38 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.getGitReposByNameFiles(requestParameters.name, requestParameters.ref, requestParameters.glob, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns a repo\'s pull requests, newest number first — what is waiting to be reviewed, and what has already landed. Narrow it with ?state=open or ?state=merged; omit state for every proposal.
-         * @summary Returns a repo\'s pull requests, newest number first — what is waiting to be reviewed, and what has already landed.
+         * Returns a repository\'s issues, newest number first. Narrow by ?state=open|closed|all and/or ?label=<tag>.
+         * @summary Returns a repository\'s issues, newest number first.
+         * @param {GitApiGetGitReposByNameIssuesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getGitReposByNameIssues(requestParameters: GitApiGetGitReposByNameIssuesRequest, options?: RawAxiosRequestConfig): AxiosPromise<GitIssueList> {
+            return localVarFp.getGitReposByNameIssues(requestParameters.name, requestParameters.state, requestParameters.label, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns one issue by its per-repo number.
+         * @summary Returns one issue by its per-repo number.
+         * @param {GitApiGetGitReposByNameIssuesByNumberRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getGitReposByNameIssuesByNumber(requestParameters: GitApiGetGitReposByNameIssuesByNumberRequest, options?: RawAxiosRequestConfig): AxiosPromise<GitIssueView> {
+            return localVarFp.getGitReposByNameIssuesByNumber(requestParameters.name, requestParameters.number, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns every discussion comment on an issue, oldest first.
+         * @summary Returns every discussion comment on an issue, oldest first.
+         * @param {GitApiGetGitReposByNameIssuesByNumberCommentsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getGitReposByNameIssuesByNumberComments(requestParameters: GitApiGetGitReposByNameIssuesByNumberCommentsRequest, options?: RawAxiosRequestConfig): AxiosPromise<GitIssueCommentList> {
+            return localVarFp.getGitReposByNameIssuesByNumberComments(requestParameters.name, requestParameters.number, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns a repo\'s pull requests, newest number first — what is waiting to be reviewed, what was closed, and what has already landed. Narrow it with ?state=open, ?state=closed, ?state=merged, or ?state=all; omit state for every proposal.
+         * @summary Returns a repo\'s pull requests, newest number first — what is waiting to be reviewed, what was closed, and what has already landed.
          * @param {GitApiGetGitReposByNamePullsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3550,6 +4628,36 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
          */
         getGitReposByNamePullsByNumber(requestParameters: GitApiGetGitReposByNamePullsByNumberRequest, options?: RawAxiosRequestConfig): AxiosPromise<GitPullView> {
             return localVarFp.getGitReposByNamePullsByNumber(requestParameters.name, requestParameters.number, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns every discussion comment on a pull request, oldest first.
+         * @summary Returns every discussion comment on a pull request, oldest first.
+         * @param {GitApiGetGitReposByNamePullsByNumberCommentsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getGitReposByNamePullsByNumberComments(requestParameters: GitApiGetGitReposByNamePullsByNumberCommentsRequest, options?: RawAxiosRequestConfig): AxiosPromise<GitPullCommentList> {
+            return localVarFp.getGitReposByNamePullsByNumberComments(requestParameters.name, requestParameters.number, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the unified diff and changed-file summary between the pull request\'s base and head branches. The unified diff text is capped at 1 MiB with truncated=true when larger.
+         * @summary Returns the unified diff and changed-file summary between the pull request\'s base and head branches.
+         * @param {GitApiGetGitReposByNamePullsByNumberDiffRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getGitReposByNamePullsByNumberDiff(requestParameters: GitApiGetGitReposByNamePullsByNumberDiffRequest, options?: RawAxiosRequestConfig): AxiosPromise<GitPullDiffView> {
+            return localVarFp.getGitReposByNamePullsByNumberDiff(requestParameters.name, requestParameters.number, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns every submitted review on a pull request, oldest first.
+         * @summary Returns every submitted review on a pull request, oldest first.
+         * @param {GitApiGetGitReposByNamePullsByNumberReviewsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getGitReposByNamePullsByNumberReviews(requestParameters: GitApiGetGitReposByNamePullsByNumberReviewsRequest, options?: RawAxiosRequestConfig): AxiosPromise<GitPullReviewList> {
+            return localVarFp.getGitReposByNamePullsByNumberReviews(requestParameters.name, requestParameters.number, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns the README at the tree root as plain text — unrendered, so the caller decides how to present it. A repo with no README is not found.
@@ -3602,7 +4710,7 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.getGitReposByNameTree(requestParameters.name, requestParameters.ref, requestParameters.path, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns the runners that can run the caller\'s work, each with when it was last heard from, and the health of every pool.  First Hanzo Factory\'s: the runners registered on git.hanzo.ai, which run every repository whose home is there — the platform starts one for each job the forge queues, labelled as the job asked. Then the daemons registered into this org\'s own declared pools. Pools groups Hanzo Factory\'s by label set, with the caller\'s jobs queued on each, so a label set with work waiting and no runner online — a dead pool — is visible.  Hanzo Factory\'s runners serve every tenant and are named for the repository whose job they took, so they are listed by name to a SuperAdmin; anyone else sees the pools their own queued jobs wait on — the jobs of repositories Hanzo Factory lets them read — with how many runners carry each and when one was last heard.
+         * Returns the runners that can run the caller\'s work, each with when it was last heard from, and the health of every pool.  First Hanzo Factory\'s: the runners registered on factory.hanzo.ai, which run every repository whose home is there — the platform starts one for each job Hanzo Factory queues, labelled as the job asked. Then the daemons registered into this org\'s own declared pools. Pools groups Hanzo Factory\'s by label set, with the caller\'s jobs queued on each, so a label set with work waiting and no runner online — a dead pool — is visible.  Hanzo Factory\'s runners serve every tenant and are named for the repository whose job they took, so they are listed by name to a SuperAdmin; anyone else sees the pools their own queued jobs wait on — the jobs of repositories Hanzo Factory lets them read — with how many runners carry each and when one was last heard.
          * @summary Returns the runners that can run the caller\'s work, each with when it was last heard from, and the health of every pool.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3670,6 +4778,26 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.patchGitReposByName(requestParameters.name, requestParameters.gitPatchIn, options).then((request) => request(axios, basePath));
         },
         /**
+         * Updates an issue\'s title, body, state (\"open\" or \"closed\"), and/or labels.
+         * @summary Updates an issue\'s title, body, state (\"open\" or \"closed\"), and/or labels.
+         * @param {GitApiPatchGitReposByNameIssuesByNumberRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchGitReposByNameIssuesByNumber(requestParameters: GitApiPatchGitReposByNameIssuesByNumberRequest, options?: RawAxiosRequestConfig): AxiosPromise<GitIssueView> {
+            return localVarFp.patchGitReposByNameIssuesByNumber(requestParameters.name, requestParameters.number, requestParameters.gitUpdateIssueReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Updates a pull request\'s title, body, base branch, and/or state (\"open\" or \"closed\"). Changing state or base on a merged pull request is refused with 409, and reopening or retargeting base checks that no other open pull request already proposes the same head into base.
+         * @summary Updates a pull request\'s title, body, base branch, and/or state (\"open\" or \"closed\").
+         * @param {GitApiPatchGitReposByNamePullsByNumberRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        patchGitReposByNamePullsByNumber(requestParameters: GitApiPatchGitReposByNamePullsByNumberRequest, options?: RawAxiosRequestConfig): AxiosPromise<GitPullView> {
+            return localVarFp.patchGitReposByNamePullsByNumber(requestParameters.name, requestParameters.number, requestParameters.gitUpdatePullReq, options).then((request) => request(axios, basePath));
+        },
+        /**
          * The pack-transfer phase of a push, and the point at which a push becomes an EVENT. NEVER ANONYMOUS: a push always requires an authenticated org, and the org in the path must equal it.  Once the pack is on disk the repository\'s storage usage is metered and a build is fired for every branch whose tip actually moved, computed from the before/after branch diff rather than from what the client claimed. That runs on a cancel-immune context, so a client that hangs up the moment its push lands still gets its build, and it runs even when git itself exited non-zero — the refs on disk are the ground truth. Repacking housekeeping is detached and never blocks the response.  A Content-Type other than `application/x-git-receive-pack-request` is 400. Addressed under the API prefix, with the PROJECT as a middle path segment: project scope otherwise rides a header a git client cannot send, so this path is the only usable remote for a project-scoped repository. This is git\'s own wire protocol, not an API call to make by hand: point a git client at the clone URL and it makes this request itself.
          * @summary Accept a push, and turn it into a build
          * @param {GitApiPostGitByOrgByProjectByRepoGitReceivePackRequest} requestParameters Request parameters.
@@ -3708,16 +4836,6 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
          */
         postGitByOrgByRepoGitUploadPack(requestParameters: GitApiPostGitByOrgByRepoGitUploadPackRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.postGitByOrgByRepoGitUploadPack(requestParameters.org, requestParameters.repo, requestParameters.body, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
-         * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
-         * @param {GitApiPostGitKeysRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        postGitKeys(requestParameters: GitApiPostGitKeysRequest, options?: RawAxiosRequestConfig): AxiosPromise<GitKeyView> {
-            return localVarFp.postGitKeys(requestParameters.gitKeyIn, options).then((request) => request(axios, basePath));
         },
         /**
          * Links every repository of the caller\'s org that holds no history here and names no link to github.com/<owner>/<name>, where GitHub lets the caller read it. A repository with no such namesake is listed and left alone, and one holding history here is listed and never touched. Nothing is fetched: a linked repository\'s cache fills on its first read. Org admins only.
@@ -3780,6 +4898,46 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postGitReposByNameHome(requestParameters.name, options).then((request) => request(axios, basePath));
         },
         /**
+         * Creates a new issue in a repository and returns it with its per-repo number. Answers 201.
+         * @summary Creates a new issue in a repository and returns it with its per-repo number.
+         * @param {GitApiPostGitReposByNameIssuesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postGitReposByNameIssues(requestParameters: GitApiPostGitReposByNameIssuesRequest, options?: RawAxiosRequestConfig): AxiosPromise<GitIssueView> {
+            return localVarFp.postGitReposByNameIssues(requestParameters.name, requestParameters.gitOpenIssueReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Transitions an open issue to closed. Closing an already-closed issue is refused with 409.
+         * @summary Transitions an open issue to closed.
+         * @param {GitApiPostGitReposByNameIssuesByNumberCloseRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postGitReposByNameIssuesByNumberClose(requestParameters: GitApiPostGitReposByNameIssuesByNumberCloseRequest, options?: RawAxiosRequestConfig): AxiosPromise<GitIssueView> {
+            return localVarFp.postGitReposByNameIssuesByNumberClose(requestParameters.name, requestParameters.number, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Posts a discussion comment on an issue and returns it. Answers 201.
+         * @summary Posts a discussion comment on an issue and returns it.
+         * @param {GitApiPostGitReposByNameIssuesByNumberCommentsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postGitReposByNameIssuesByNumberComments(requestParameters: GitApiPostGitReposByNameIssuesByNumberCommentsRequest, options?: RawAxiosRequestConfig): AxiosPromise<GitIssueCommentView> {
+            return localVarFp.postGitReposByNameIssuesByNumberComments(requestParameters.name, requestParameters.number, requestParameters.gitCreateIssueCommentReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Transitions a closed issue back to open. Reopening an already-open issue is refused with 409.
+         * @summary Transitions a closed issue back to open.
+         * @param {GitApiPostGitReposByNameIssuesByNumberReopenRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postGitReposByNameIssuesByNumberReopen(requestParameters: GitApiPostGitReposByNameIssuesByNumberReopenRequest, options?: RawAxiosRequestConfig): AxiosPromise<GitIssueView> {
+            return localVarFp.postGitReposByNameIssuesByNumberReopen(requestParameters.name, requestParameters.number, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Records that a repository\'s history lives on another host, making the repository first when the org has none of that name. Nothing is copied: a read is served from a cache filled from the host, as the host lets the caller read, and a push goes to the host. A repository whose history is HERE is refused (409): a link would hide what only this store holds. It takes an org admin (403), as /link and /home do.
          * @summary Records that a repository\'s history lives on another host, making the repository first when the org has none of that name.
          * @param {GitApiPostGitReposByNameLinkRequest} requestParameters Request parameters.
@@ -3800,6 +4958,26 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.postGitReposByNamePulls(requestParameters.name, requestParameters.gitOpenReq, options).then((request) => request(axios, basePath));
         },
         /**
+         * Closes an open pull request without merging it. Closing a pull request that is already closed or merged is refused with 409.
+         * @summary Closes an open pull request without merging it.
+         * @param {GitApiPostGitReposByNamePullsByNumberCloseRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postGitReposByNamePullsByNumberClose(requestParameters: GitApiPostGitReposByNamePullsByNumberCloseRequest, options?: RawAxiosRequestConfig): AxiosPromise<GitPullView> {
+            return localVarFp.postGitReposByNamePullsByNumberClose(requestParameters.name, requestParameters.number, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Posts a discussion comment on a pull request and returns it. Answers 201.
+         * @summary Posts a discussion comment on a pull request and returns it.
+         * @param {GitApiPostGitReposByNamePullsByNumberCommentsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postGitReposByNamePullsByNumberComments(requestParameters: GitApiPostGitReposByNamePullsByNumberCommentsRequest, options?: RawAxiosRequestConfig): AxiosPromise<GitPullCommentView> {
+            return localVarFp.postGitReposByNamePullsByNumberComments(requestParameters.name, requestParameters.number, requestParameters.gitCreatePullCommentReq, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Merges an open pull request by FAST-FORWARDING base to head, and answers the proposal in its merged state with the revision base now points at.  It merges only when base is already an ancestor of head — the case where head contains every commit base has, so moving the branch loses nothing and invents nothing. When base has moved on independently, this REFUSES with 409 and says so: a real three-way merge is not implemented here, and reporting one would claim a result these bytes do not produce. Rebase head onto base and merge again.  The move is judged by the same ref policy a `git push` of it would face, and fires the same build and notify reactions, so merging is not a way around either. Merging an already-merged proposal is a 409.
          * @summary Merges an open pull request by FAST-FORWARDING base to head, and answers the proposal in its merged state with the revision base now points at.
          * @param {GitApiPostGitReposByNamePullsByNumberMergeRequest} requestParameters Request parameters.
@@ -3808,6 +4986,26 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
          */
         postGitReposByNamePullsByNumberMerge(requestParameters: GitApiPostGitReposByNamePullsByNumberMergeRequest, options?: RawAxiosRequestConfig): AxiosPromise<GitPullView> {
             return localVarFp.postGitReposByNamePullsByNumberMerge(requestParameters.name, requestParameters.number, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reopens a closed pull request. Reopening a merged or already-open pull request is refused with 409, as is reopening when another open pull request already proposes the same head into base.
+         * @summary Reopens a closed pull request.
+         * @param {GitApiPostGitReposByNamePullsByNumberReopenRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postGitReposByNamePullsByNumberReopen(requestParameters: GitApiPostGitReposByNamePullsByNumberReopenRequest, options?: RawAxiosRequestConfig): AxiosPromise<GitPullView> {
+            return localVarFp.postGitReposByNamePullsByNumberReopen(requestParameters.name, requestParameters.number, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Submits a review decision (\"approved\", \"changes_requested\", or \"commented\") with an optional body on a pull request. Answers 201.
+         * @summary Submits a review decision (\"approved\", \"changes_requested\", or \"commented\") with an optional body on a pull request.
+         * @param {GitApiPostGitReposByNamePullsByNumberReviewsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postGitReposByNamePullsByNumberReviews(requestParameters: GitApiPostGitReposByNamePullsByNumberReviewsRequest, options?: RawAxiosRequestConfig): AxiosPromise<GitPullReviewView> {
+            return localVarFp.postGitReposByNamePullsByNumberReviews(requestParameters.name, requestParameters.number, requestParameters.gitCreatePullReviewReq, options).then((request) => request(axios, basePath));
         },
         /**
          * Lands a set of files as one commit without a git client — the hanzo.app builder\'s push. The repo is CREATED on first push, the files are merged onto the branch tip (unlisted files survive), and the same push-to-deploy hook a real receive-pack fires is fired, so downstream this is indistinguishable from a `git push`.  It is for generated content. Changing CI through it needs an org admin (403 otherwise), and a workflow whose newest change came in through it is not run automatically; CI written through git runs as usual.
@@ -3937,22 +5135,18 @@ export const GitApiFactory = function (configuration?: Configuration, basePath?:
         postRunnerTask(requestParameters: GitApiPostRunnerTaskRequest, options?: RawAxiosRequestConfig): AxiosPromise<RunnerTaskOut> {
             return localVarFp.postRunnerTask(requestParameters.runnerTaskIn, requestParameters.xRunnerUuid, requestParameters.xRunnerToken, options).then((request) => request(axios, basePath));
         },
+        /**
+         * Internal Pure-PQ ZAP binary authorization endpoint called by on-demand hanzo-vm ssh-worker microVMs after verifying a caller\'s short-lived Hanzo IAM SSH user certificate. Validates tenant org membership and repository existence, and returns the canonical repo_key, default branch, and immutable S3 pack endpoint for ephemeral per-op git-worker dispatch.
+         * @summary Authorize an isolated ssh-worker Git operation
+         * @param {GitApiPostSshAuthorizeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postSshAuthorize(requestParameters: GitApiPostSshAuthorizeRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postSshAuthorize(requestParameters.body, options).then((request) => request(axios, basePath));
+        },
     };
 };
-
-/**
- * Request parameters for deleteGitKeysById operation in GitApi.
- * @export
- * @interface GitApiDeleteGitKeysByIdRequest
- */
-export interface GitApiDeleteGitKeysByIdRequest {
-    /**
-     * ID is the key\&#39;s identifier, from the :id path segment.
-     * @type {string}
-     * @memberof GitApiDeleteGitKeysById
-     */
-    readonly id: string
-}
 
 /**
  * Request parameters for deleteGitReposByName operation in GitApi.
@@ -3966,6 +5160,83 @@ export interface GitApiDeleteGitReposByNameRequest {
      * @memberof GitApiDeleteGitReposByName
      */
     readonly name: string
+}
+
+/**
+ * Request parameters for deleteGitReposByNameIssuesByNumberCommentsById operation in GitApi.
+ * @export
+ * @interface GitApiDeleteGitReposByNameIssuesByNumberCommentsByIdRequest
+ */
+export interface GitApiDeleteGitReposByNameIssuesByNumberCommentsByIdRequest {
+    /**
+     * Name is the repo, from the :name path segment.
+     * @type {string}
+     * @memberof GitApiDeleteGitReposByNameIssuesByNumberCommentsById
+     */
+    readonly name: string
+
+    /**
+     * Number is the issue number, from the :number path segment.
+     * @type {number}
+     * @memberof GitApiDeleteGitReposByNameIssuesByNumberCommentsById
+     */
+    readonly number: number
+
+    /**
+     * ID is the comment identifier, from the :id path segment.
+     * @type {string}
+     * @memberof GitApiDeleteGitReposByNameIssuesByNumberCommentsById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for deleteGitReposByNamePullsByNumberCommentsById operation in GitApi.
+ * @export
+ * @interface GitApiDeleteGitReposByNamePullsByNumberCommentsByIdRequest
+ */
+export interface GitApiDeleteGitReposByNamePullsByNumberCommentsByIdRequest {
+    /**
+     * Name is the repo, from the :name path segment.
+     * @type {string}
+     * @memberof GitApiDeleteGitReposByNamePullsByNumberCommentsById
+     */
+    readonly name: string
+
+    /**
+     * Number is the pull request number, from the :number path segment.
+     * @type {number}
+     * @memberof GitApiDeleteGitReposByNamePullsByNumberCommentsById
+     */
+    readonly number: number
+
+    /**
+     * ID is the comment identifier, from the :id path segment.
+     * @type {string}
+     * @memberof GitApiDeleteGitReposByNamePullsByNumberCommentsById
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for deleteGitReposByNameRefs operation in GitApi.
+ * @export
+ * @interface GitApiDeleteGitReposByNameRefsRequest
+ */
+export interface GitApiDeleteGitReposByNameRefsRequest {
+    /**
+     * Name is the repo, from the :name path segment.
+     * @type {string}
+     * @memberof GitApiDeleteGitReposByNameRefs
+     */
+    readonly name: string
+
+    /**
+     * Ref is a short branch name (\&quot;feature/x\&quot;) or a full ref (\&quot;refs/heads/feature/x\&quot;, \&quot;refs/tags/v1.0.0\&quot;), passed as the ?ref&#x3D; query parameter. Required.
+     * @type {string}
+     * @memberof GitApiDeleteGitReposByNameRefs
+     */
+    readonly ref?: string
 }
 
 /**
@@ -4109,20 +5380,6 @@ export interface GitApiGetGitByOrgByRepoInfoRefsRequest {
 }
 
 /**
- * Request parameters for getGitKeys operation in GitApi.
- * @export
- * @interface GitApiGetGitKeysRequest
- */
-export interface GitApiGetGitKeysRequest {
-    /**
-     * Repo narrows to one repository\&#39;s deploy keys.
-     * @type {string}
-     * @memberof GitApiGetGitKeys
-     */
-    readonly repo?: string
-}
-
-/**
  * Request parameters for getGitReposByName operation in GitApi.
  * @export
  * @interface GitApiGetGitReposByNameRequest
@@ -4249,6 +5506,76 @@ export interface GitApiGetGitReposByNameFilesRequest {
 }
 
 /**
+ * Request parameters for getGitReposByNameIssues operation in GitApi.
+ * @export
+ * @interface GitApiGetGitReposByNameIssuesRequest
+ */
+export interface GitApiGetGitReposByNameIssuesRequest {
+    /**
+     * Name is the repo, from the :name path segment.
+     * @type {string}
+     * @memberof GitApiGetGitReposByNameIssues
+     */
+    readonly name: string
+
+    /**
+     * State narrows the list to \&quot;open\&quot;, \&quot;closed\&quot;, or \&quot;all\&quot;. Omit it for every issue.
+     * @type {string}
+     * @memberof GitApiGetGitReposByNameIssues
+     */
+    readonly state?: string
+
+    /**
+     * Label narrows the list to issues carrying this exact label.
+     * @type {string}
+     * @memberof GitApiGetGitReposByNameIssues
+     */
+    readonly label?: string
+}
+
+/**
+ * Request parameters for getGitReposByNameIssuesByNumber operation in GitApi.
+ * @export
+ * @interface GitApiGetGitReposByNameIssuesByNumberRequest
+ */
+export interface GitApiGetGitReposByNameIssuesByNumberRequest {
+    /**
+     * Name is the repo, from the :name path segment.
+     * @type {string}
+     * @memberof GitApiGetGitReposByNameIssuesByNumber
+     */
+    readonly name: string
+
+    /**
+     * Number is the issue\&#39;s per-repo number, from the :number path segment.
+     * @type {number}
+     * @memberof GitApiGetGitReposByNameIssuesByNumber
+     */
+    readonly number: number
+}
+
+/**
+ * Request parameters for getGitReposByNameIssuesByNumberComments operation in GitApi.
+ * @export
+ * @interface GitApiGetGitReposByNameIssuesByNumberCommentsRequest
+ */
+export interface GitApiGetGitReposByNameIssuesByNumberCommentsRequest {
+    /**
+     * Name is the repo, from the :name path segment.
+     * @type {string}
+     * @memberof GitApiGetGitReposByNameIssuesByNumberComments
+     */
+    readonly name: string
+
+    /**
+     * Number is the issue\&#39;s per-repo number, from the :number path segment.
+     * @type {number}
+     * @memberof GitApiGetGitReposByNameIssuesByNumberComments
+     */
+    readonly number: number
+}
+
+/**
  * Request parameters for getGitReposByNamePulls operation in GitApi.
  * @export
  * @interface GitApiGetGitReposByNamePullsRequest
@@ -4262,7 +5589,7 @@ export interface GitApiGetGitReposByNamePullsRequest {
     readonly name: string
 
     /**
-     * State narrows the list to \&quot;open\&quot; or \&quot;merged\&quot;. Omit it for every proposal.
+     * State narrows the list to \&quot;open\&quot;, \&quot;closed\&quot;, \&quot;merged\&quot;, or \&quot;all\&quot;. Omit it for every proposal.
      * @type {string}
      * @memberof GitApiGetGitReposByNamePulls
      */
@@ -4286,6 +5613,69 @@ export interface GitApiGetGitReposByNamePullsByNumberRequest {
      * Number is the proposal\&#39;s per-repo number, from the :number path segment.
      * @type {number}
      * @memberof GitApiGetGitReposByNamePullsByNumber
+     */
+    readonly number: number
+}
+
+/**
+ * Request parameters for getGitReposByNamePullsByNumberComments operation in GitApi.
+ * @export
+ * @interface GitApiGetGitReposByNamePullsByNumberCommentsRequest
+ */
+export interface GitApiGetGitReposByNamePullsByNumberCommentsRequest {
+    /**
+     * Name is the repo, from the :name path segment.
+     * @type {string}
+     * @memberof GitApiGetGitReposByNamePullsByNumberComments
+     */
+    readonly name: string
+
+    /**
+     * Number is the proposal\&#39;s per-repo number, from the :number path segment.
+     * @type {number}
+     * @memberof GitApiGetGitReposByNamePullsByNumberComments
+     */
+    readonly number: number
+}
+
+/**
+ * Request parameters for getGitReposByNamePullsByNumberDiff operation in GitApi.
+ * @export
+ * @interface GitApiGetGitReposByNamePullsByNumberDiffRequest
+ */
+export interface GitApiGetGitReposByNamePullsByNumberDiffRequest {
+    /**
+     * Name is the repo, from the :name path segment.
+     * @type {string}
+     * @memberof GitApiGetGitReposByNamePullsByNumberDiff
+     */
+    readonly name: string
+
+    /**
+     * Number is the proposal\&#39;s per-repo number, from the :number path segment.
+     * @type {number}
+     * @memberof GitApiGetGitReposByNamePullsByNumberDiff
+     */
+    readonly number: number
+}
+
+/**
+ * Request parameters for getGitReposByNamePullsByNumberReviews operation in GitApi.
+ * @export
+ * @interface GitApiGetGitReposByNamePullsByNumberReviewsRequest
+ */
+export interface GitApiGetGitReposByNamePullsByNumberReviewsRequest {
+    /**
+     * Name is the repo, from the :name path segment.
+     * @type {string}
+     * @memberof GitApiGetGitReposByNamePullsByNumberReviews
+     */
+    readonly name: string
+
+    /**
+     * Number is the proposal\&#39;s per-repo number, from the :number path segment.
+     * @type {number}
+     * @memberof GitApiGetGitReposByNamePullsByNumberReviews
      */
     readonly number: number
 }
@@ -4501,6 +5891,62 @@ export interface GitApiPatchGitReposByNameRequest {
 }
 
 /**
+ * Request parameters for patchGitReposByNameIssuesByNumber operation in GitApi.
+ * @export
+ * @interface GitApiPatchGitReposByNameIssuesByNumberRequest
+ */
+export interface GitApiPatchGitReposByNameIssuesByNumberRequest {
+    /**
+     * Name is the repo, from the :name path segment.
+     * @type {string}
+     * @memberof GitApiPatchGitReposByNameIssuesByNumber
+     */
+    readonly name: string
+
+    /**
+     * Number is the issue\&#39;s per-repo number, from the :number path segment.
+     * @type {number}
+     * @memberof GitApiPatchGitReposByNameIssuesByNumber
+     */
+    readonly number: number
+
+    /**
+     * 
+     * @type {GitUpdateIssueReq}
+     * @memberof GitApiPatchGitReposByNameIssuesByNumber
+     */
+    readonly gitUpdateIssueReq: GitUpdateIssueReq
+}
+
+/**
+ * Request parameters for patchGitReposByNamePullsByNumber operation in GitApi.
+ * @export
+ * @interface GitApiPatchGitReposByNamePullsByNumberRequest
+ */
+export interface GitApiPatchGitReposByNamePullsByNumberRequest {
+    /**
+     * Name is the repo, from the :name path segment.
+     * @type {string}
+     * @memberof GitApiPatchGitReposByNamePullsByNumber
+     */
+    readonly name: string
+
+    /**
+     * Number is the proposal\&#39;s per-repo number, from the :number path segment.
+     * @type {number}
+     * @memberof GitApiPatchGitReposByNamePullsByNumber
+     */
+    readonly number: number
+
+    /**
+     * 
+     * @type {GitUpdatePullReq}
+     * @memberof GitApiPatchGitReposByNamePullsByNumber
+     */
+    readonly gitUpdatePullReq: GitUpdatePullReq
+}
+
+/**
  * Request parameters for postGitByOrgByProjectByRepoGitReceivePack operation in GitApi.
  * @export
  * @interface GitApiPostGitByOrgByProjectByRepoGitReceivePackRequest
@@ -4627,20 +6073,6 @@ export interface GitApiPostGitByOrgByRepoGitUploadPackRequest {
 }
 
 /**
- * Request parameters for postGitKeys operation in GitApi.
- * @export
- * @interface GitApiPostGitKeysRequest
- */
-export interface GitApiPostGitKeysRequest {
-    /**
-     * 
-     * @type {GitKeyIn}
-     * @memberof GitApiPostGitKeys
-     */
-    readonly gitKeyIn: GitKeyIn
-}
-
-/**
  * Request parameters for postGitLink operation in GitApi.
  * @export
  * @interface GitApiPostGitLinkRequest
@@ -4739,6 +6171,97 @@ export interface GitApiPostGitReposByNameHomeRequest {
 }
 
 /**
+ * Request parameters for postGitReposByNameIssues operation in GitApi.
+ * @export
+ * @interface GitApiPostGitReposByNameIssuesRequest
+ */
+export interface GitApiPostGitReposByNameIssuesRequest {
+    /**
+     * Name is the repo the issue belongs to, from the :name path segment.
+     * @type {string}
+     * @memberof GitApiPostGitReposByNameIssues
+     */
+    readonly name: string
+
+    /**
+     * 
+     * @type {GitOpenIssueReq}
+     * @memberof GitApiPostGitReposByNameIssues
+     */
+    readonly gitOpenIssueReq: GitOpenIssueReq
+}
+
+/**
+ * Request parameters for postGitReposByNameIssuesByNumberClose operation in GitApi.
+ * @export
+ * @interface GitApiPostGitReposByNameIssuesByNumberCloseRequest
+ */
+export interface GitApiPostGitReposByNameIssuesByNumberCloseRequest {
+    /**
+     * Name is the repo, from the :name path segment.
+     * @type {string}
+     * @memberof GitApiPostGitReposByNameIssuesByNumberClose
+     */
+    readonly name: string
+
+    /**
+     * Number is the issue\&#39;s per-repo number, from the :number path segment.
+     * @type {number}
+     * @memberof GitApiPostGitReposByNameIssuesByNumberClose
+     */
+    readonly number: number
+}
+
+/**
+ * Request parameters for postGitReposByNameIssuesByNumberComments operation in GitApi.
+ * @export
+ * @interface GitApiPostGitReposByNameIssuesByNumberCommentsRequest
+ */
+export interface GitApiPostGitReposByNameIssuesByNumberCommentsRequest {
+    /**
+     * Name is the repo, from the :name path segment.
+     * @type {string}
+     * @memberof GitApiPostGitReposByNameIssuesByNumberComments
+     */
+    readonly name: string
+
+    /**
+     * Number is the issue number, from the :number path segment.
+     * @type {number}
+     * @memberof GitApiPostGitReposByNameIssuesByNumberComments
+     */
+    readonly number: number
+
+    /**
+     * 
+     * @type {GitCreateIssueCommentReq}
+     * @memberof GitApiPostGitReposByNameIssuesByNumberComments
+     */
+    readonly gitCreateIssueCommentReq: GitCreateIssueCommentReq
+}
+
+/**
+ * Request parameters for postGitReposByNameIssuesByNumberReopen operation in GitApi.
+ * @export
+ * @interface GitApiPostGitReposByNameIssuesByNumberReopenRequest
+ */
+export interface GitApiPostGitReposByNameIssuesByNumberReopenRequest {
+    /**
+     * Name is the repo, from the :name path segment.
+     * @type {string}
+     * @memberof GitApiPostGitReposByNameIssuesByNumberReopen
+     */
+    readonly name: string
+
+    /**
+     * Number is the issue\&#39;s per-repo number, from the :number path segment.
+     * @type {number}
+     * @memberof GitApiPostGitReposByNameIssuesByNumberReopen
+     */
+    readonly number: number
+}
+
+/**
  * Request parameters for postGitReposByNameLink operation in GitApi.
  * @export
  * @interface GitApiPostGitReposByNameLinkRequest
@@ -4781,6 +6304,55 @@ export interface GitApiPostGitReposByNamePullsRequest {
 }
 
 /**
+ * Request parameters for postGitReposByNamePullsByNumberClose operation in GitApi.
+ * @export
+ * @interface GitApiPostGitReposByNamePullsByNumberCloseRequest
+ */
+export interface GitApiPostGitReposByNamePullsByNumberCloseRequest {
+    /**
+     * Name is the repo, from the :name path segment.
+     * @type {string}
+     * @memberof GitApiPostGitReposByNamePullsByNumberClose
+     */
+    readonly name: string
+
+    /**
+     * Number is the proposal\&#39;s per-repo number, from the :number path segment.
+     * @type {number}
+     * @memberof GitApiPostGitReposByNamePullsByNumberClose
+     */
+    readonly number: number
+}
+
+/**
+ * Request parameters for postGitReposByNamePullsByNumberComments operation in GitApi.
+ * @export
+ * @interface GitApiPostGitReposByNamePullsByNumberCommentsRequest
+ */
+export interface GitApiPostGitReposByNamePullsByNumberCommentsRequest {
+    /**
+     * Name is the repo, from the :name path segment.
+     * @type {string}
+     * @memberof GitApiPostGitReposByNamePullsByNumberComments
+     */
+    readonly name: string
+
+    /**
+     * Number is the pull request number, from the :number path segment.
+     * @type {number}
+     * @memberof GitApiPostGitReposByNamePullsByNumberComments
+     */
+    readonly number: number
+
+    /**
+     * 
+     * @type {GitCreatePullCommentReq}
+     * @memberof GitApiPostGitReposByNamePullsByNumberComments
+     */
+    readonly gitCreatePullCommentReq: GitCreatePullCommentReq
+}
+
+/**
  * Request parameters for postGitReposByNamePullsByNumberMerge operation in GitApi.
  * @export
  * @interface GitApiPostGitReposByNamePullsByNumberMergeRequest
@@ -4799,6 +6371,55 @@ export interface GitApiPostGitReposByNamePullsByNumberMergeRequest {
      * @memberof GitApiPostGitReposByNamePullsByNumberMerge
      */
     readonly number: number
+}
+
+/**
+ * Request parameters for postGitReposByNamePullsByNumberReopen operation in GitApi.
+ * @export
+ * @interface GitApiPostGitReposByNamePullsByNumberReopenRequest
+ */
+export interface GitApiPostGitReposByNamePullsByNumberReopenRequest {
+    /**
+     * Name is the repo, from the :name path segment.
+     * @type {string}
+     * @memberof GitApiPostGitReposByNamePullsByNumberReopen
+     */
+    readonly name: string
+
+    /**
+     * Number is the proposal\&#39;s per-repo number, from the :number path segment.
+     * @type {number}
+     * @memberof GitApiPostGitReposByNamePullsByNumberReopen
+     */
+    readonly number: number
+}
+
+/**
+ * Request parameters for postGitReposByNamePullsByNumberReviews operation in GitApi.
+ * @export
+ * @interface GitApiPostGitReposByNamePullsByNumberReviewsRequest
+ */
+export interface GitApiPostGitReposByNamePullsByNumberReviewsRequest {
+    /**
+     * Name is the repo, from the :name path segment.
+     * @type {string}
+     * @memberof GitApiPostGitReposByNamePullsByNumberReviews
+     */
+    readonly name: string
+
+    /**
+     * Number is the pull request number, from the :number path segment.
+     * @type {number}
+     * @memberof GitApiPostGitReposByNamePullsByNumberReviews
+     */
+    readonly number: number
+
+    /**
+     * 
+     * @type {GitCreatePullReviewReq}
+     * @memberof GitApiPostGitReposByNamePullsByNumberReviews
+     */
+    readonly gitCreatePullReviewReq: GitCreatePullReviewReq
 }
 
 /**
@@ -5047,24 +6668,26 @@ export interface GitApiPostRunnerTaskRequest {
 }
 
 /**
+ * Request parameters for postSshAuthorize operation in GitApi.
+ * @export
+ * @interface GitApiPostSshAuthorizeRequest
+ */
+export interface GitApiPostSshAuthorizeRequest {
+    /**
+     * 
+     * @type {File}
+     * @memberof GitApiPostSshAuthorize
+     */
+    readonly body?: File
+}
+
+/**
  * GitApi - object-oriented interface
  * @export
  * @class GitApi
  * @extends {BaseAPI}
  */
 export class GitApi extends BaseAPI {
-    /**
-     * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
-     * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
-     * @param {GitApiDeleteGitKeysByIdRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof GitApi
-     */
-    public deleteGitKeysById(requestParameters: GitApiDeleteGitKeysByIdRequest, options?: RawAxiosRequestConfig) {
-        return GitApiFp(this.configuration).deleteGitKeysById(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
-    }
-
     /**
      * Removes a repo\'s metadata and purges its storage. Answers 204 with no body. The metadata row is the source of truth for existence, so a storage purge that fails is logged and the delete still succeeds — and a second call is a 404, not a second delete. A repository this app does not hold is looked for where getRepo looks next, the org\'s made workspace on Hanzo Factory, so a customer\'s own repository (or the copy a GitHub link made there) is one a delete can reach, as their list already shows it.
      * @summary Removes a repo\'s metadata and purges its storage.
@@ -5075,6 +6698,42 @@ export class GitApi extends BaseAPI {
      */
     public deleteGitReposByName(requestParameters: GitApiDeleteGitReposByNameRequest, options?: RawAxiosRequestConfig) {
         return GitApiFp(this.configuration).deleteGitReposByName(requestParameters.name, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Deletes one discussion comment on an issue. Answers 204 with no body.
+     * @summary Deletes one discussion comment on an issue.
+     * @param {GitApiDeleteGitReposByNameIssuesByNumberCommentsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GitApi
+     */
+    public deleteGitReposByNameIssuesByNumberCommentsById(requestParameters: GitApiDeleteGitReposByNameIssuesByNumberCommentsByIdRequest, options?: RawAxiosRequestConfig) {
+        return GitApiFp(this.configuration).deleteGitReposByNameIssuesByNumberCommentsById(requestParameters.name, requestParameters.number, requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Deletes one discussion comment on a pull request. Answers 204 with no body.
+     * @summary Deletes one discussion comment on a pull request.
+     * @param {GitApiDeleteGitReposByNamePullsByNumberCommentsByIdRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GitApi
+     */
+    public deleteGitReposByNamePullsByNumberCommentsById(requestParameters: GitApiDeleteGitReposByNamePullsByNumberCommentsByIdRequest, options?: RawAxiosRequestConfig) {
+        return GitApiFp(this.configuration).deleteGitReposByNamePullsByNumberCommentsById(requestParameters.name, requestParameters.number, requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Removes a branch or tag from a native repository. Accepts a short branch name or a full refs/heads/... / refs/tags/... reference via ?ref=. Refuses linked repositories and the default branch with 409, enforces the ref policy (400 on protected agent branches), and answers 204 with no body.
+     * @summary Removes a branch or tag from a native repository.
+     * @param {GitApiDeleteGitReposByNameRefsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GitApi
+     */
+    public deleteGitReposByNameRefs(requestParameters: GitApiDeleteGitReposByNameRefsRequest, options?: RawAxiosRequestConfig) {
+        return GitApiFp(this.configuration).deleteGitReposByNameRefs(requestParameters.name, requestParameters.ref, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -5147,18 +6806,6 @@ export class GitApi extends BaseAPI {
      */
     public getGitByOrgByRepoInfoRefs(requestParameters: GitApiGetGitByOrgByRepoInfoRefsRequest, options?: RawAxiosRequestConfig) {
         return GitApiFp(this.configuration).getGitByOrgByRepoInfoRefs(requestParameters.org, requestParameters.repo, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
-     * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
-     * @param {GitApiGetGitKeysRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof GitApi
-     */
-    public getGitKeys(requestParameters: GitApiGetGitKeysRequest = {}, options?: RawAxiosRequestConfig) {
-        return GitApiFp(this.configuration).getGitKeys(requestParameters.repo, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -5244,8 +6891,44 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Returns a repo\'s pull requests, newest number first — what is waiting to be reviewed, and what has already landed. Narrow it with ?state=open or ?state=merged; omit state for every proposal.
-     * @summary Returns a repo\'s pull requests, newest number first — what is waiting to be reviewed, and what has already landed.
+     * Returns a repository\'s issues, newest number first. Narrow by ?state=open|closed|all and/or ?label=<tag>.
+     * @summary Returns a repository\'s issues, newest number first.
+     * @param {GitApiGetGitReposByNameIssuesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GitApi
+     */
+    public getGitReposByNameIssues(requestParameters: GitApiGetGitReposByNameIssuesRequest, options?: RawAxiosRequestConfig) {
+        return GitApiFp(this.configuration).getGitReposByNameIssues(requestParameters.name, requestParameters.state, requestParameters.label, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one issue by its per-repo number.
+     * @summary Returns one issue by its per-repo number.
+     * @param {GitApiGetGitReposByNameIssuesByNumberRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GitApi
+     */
+    public getGitReposByNameIssuesByNumber(requestParameters: GitApiGetGitReposByNameIssuesByNumberRequest, options?: RawAxiosRequestConfig) {
+        return GitApiFp(this.configuration).getGitReposByNameIssuesByNumber(requestParameters.name, requestParameters.number, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns every discussion comment on an issue, oldest first.
+     * @summary Returns every discussion comment on an issue, oldest first.
+     * @param {GitApiGetGitReposByNameIssuesByNumberCommentsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GitApi
+     */
+    public getGitReposByNameIssuesByNumberComments(requestParameters: GitApiGetGitReposByNameIssuesByNumberCommentsRequest, options?: RawAxiosRequestConfig) {
+        return GitApiFp(this.configuration).getGitReposByNameIssuesByNumberComments(requestParameters.name, requestParameters.number, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns a repo\'s pull requests, newest number first — what is waiting to be reviewed, what was closed, and what has already landed. Narrow it with ?state=open, ?state=closed, ?state=merged, or ?state=all; omit state for every proposal.
+     * @summary Returns a repo\'s pull requests, newest number first — what is waiting to be reviewed, what was closed, and what has already landed.
      * @param {GitApiGetGitReposByNamePullsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -5265,6 +6948,42 @@ export class GitApi extends BaseAPI {
      */
     public getGitReposByNamePullsByNumber(requestParameters: GitApiGetGitReposByNamePullsByNumberRequest, options?: RawAxiosRequestConfig) {
         return GitApiFp(this.configuration).getGitReposByNamePullsByNumber(requestParameters.name, requestParameters.number, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns every discussion comment on a pull request, oldest first.
+     * @summary Returns every discussion comment on a pull request, oldest first.
+     * @param {GitApiGetGitReposByNamePullsByNumberCommentsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GitApi
+     */
+    public getGitReposByNamePullsByNumberComments(requestParameters: GitApiGetGitReposByNamePullsByNumberCommentsRequest, options?: RawAxiosRequestConfig) {
+        return GitApiFp(this.configuration).getGitReposByNamePullsByNumberComments(requestParameters.name, requestParameters.number, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the unified diff and changed-file summary between the pull request\'s base and head branches. The unified diff text is capped at 1 MiB with truncated=true when larger.
+     * @summary Returns the unified diff and changed-file summary between the pull request\'s base and head branches.
+     * @param {GitApiGetGitReposByNamePullsByNumberDiffRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GitApi
+     */
+    public getGitReposByNamePullsByNumberDiff(requestParameters: GitApiGetGitReposByNamePullsByNumberDiffRequest, options?: RawAxiosRequestConfig) {
+        return GitApiFp(this.configuration).getGitReposByNamePullsByNumberDiff(requestParameters.name, requestParameters.number, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns every submitted review on a pull request, oldest first.
+     * @summary Returns every submitted review on a pull request, oldest first.
+     * @param {GitApiGetGitReposByNamePullsByNumberReviewsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GitApi
+     */
+    public getGitReposByNamePullsByNumberReviews(requestParameters: GitApiGetGitReposByNamePullsByNumberReviewsRequest, options?: RawAxiosRequestConfig) {
+        return GitApiFp(this.configuration).getGitReposByNamePullsByNumberReviews(requestParameters.name, requestParameters.number, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -5328,7 +7047,7 @@ export class GitApi extends BaseAPI {
     }
 
     /**
-     * Returns the runners that can run the caller\'s work, each with when it was last heard from, and the health of every pool.  First Hanzo Factory\'s: the runners registered on git.hanzo.ai, which run every repository whose home is there — the platform starts one for each job the forge queues, labelled as the job asked. Then the daemons registered into this org\'s own declared pools. Pools groups Hanzo Factory\'s by label set, with the caller\'s jobs queued on each, so a label set with work waiting and no runner online — a dead pool — is visible.  Hanzo Factory\'s runners serve every tenant and are named for the repository whose job they took, so they are listed by name to a SuperAdmin; anyone else sees the pools their own queued jobs wait on — the jobs of repositories Hanzo Factory lets them read — with how many runners carry each and when one was last heard.
+     * Returns the runners that can run the caller\'s work, each with when it was last heard from, and the health of every pool.  First Hanzo Factory\'s: the runners registered on factory.hanzo.ai, which run every repository whose home is there — the platform starts one for each job Hanzo Factory queues, labelled as the job asked. Then the daemons registered into this org\'s own declared pools. Pools groups Hanzo Factory\'s by label set, with the caller\'s jobs queued on each, so a label set with work waiting and no runner online — a dead pool — is visible.  Hanzo Factory\'s runners serve every tenant and are named for the repository whose job they took, so they are listed by name to a SuperAdmin; anyone else sees the pools their own queued jobs wait on — the jobs of repositories Hanzo Factory lets them read — with how many runners carry each and when one was last heard.
      * @summary Returns the runners that can run the caller\'s work, each with when it was last heard from, and the health of every pool.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -5410,6 +7129,30 @@ export class GitApi extends BaseAPI {
     }
 
     /**
+     * Updates an issue\'s title, body, state (\"open\" or \"closed\"), and/or labels.
+     * @summary Updates an issue\'s title, body, state (\"open\" or \"closed\"), and/or labels.
+     * @param {GitApiPatchGitReposByNameIssuesByNumberRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GitApi
+     */
+    public patchGitReposByNameIssuesByNumber(requestParameters: GitApiPatchGitReposByNameIssuesByNumberRequest, options?: RawAxiosRequestConfig) {
+        return GitApiFp(this.configuration).patchGitReposByNameIssuesByNumber(requestParameters.name, requestParameters.number, requestParameters.gitUpdateIssueReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Updates a pull request\'s title, body, base branch, and/or state (\"open\" or \"closed\"). Changing state or base on a merged pull request is refused with 409, and reopening or retargeting base checks that no other open pull request already proposes the same head into base.
+     * @summary Updates a pull request\'s title, body, base branch, and/or state (\"open\" or \"closed\").
+     * @param {GitApiPatchGitReposByNamePullsByNumberRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GitApi
+     */
+    public patchGitReposByNamePullsByNumber(requestParameters: GitApiPatchGitReposByNamePullsByNumberRequest, options?: RawAxiosRequestConfig) {
+        return GitApiFp(this.configuration).patchGitReposByNamePullsByNumber(requestParameters.name, requestParameters.number, requestParameters.gitUpdatePullReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * The pack-transfer phase of a push, and the point at which a push becomes an EVENT. NEVER ANONYMOUS: a push always requires an authenticated org, and the org in the path must equal it.  Once the pack is on disk the repository\'s storage usage is metered and a build is fired for every branch whose tip actually moved, computed from the before/after branch diff rather than from what the client claimed. That runs on a cancel-immune context, so a client that hangs up the moment its push lands still gets its build, and it runs even when git itself exited non-zero — the refs on disk are the ground truth. Repacking housekeeping is detached and never blocks the response.  A Content-Type other than `application/x-git-receive-pack-request` is 400. Addressed under the API prefix, with the PROJECT as a middle path segment: project scope otherwise rides a header a git client cannot send, so this path is the only usable remote for a project-scoped repository. This is git\'s own wire protocol, not an API call to make by hand: point a git client at the clone URL and it makes this request itself.
      * @summary Accept a push, and turn it into a build
      * @param {GitApiPostGitByOrgByProjectByRepoGitReceivePackRequest} requestParameters Request parameters.
@@ -5455,18 +7198,6 @@ export class GitApi extends BaseAPI {
      */
     public postGitByOrgByRepoGitUploadPack(requestParameters: GitApiPostGitByOrgByRepoGitUploadPackRequest, options?: RawAxiosRequestConfig) {
         return GitApiFp(this.configuration).postGitByOrgByRepoGitUploadPack(requestParameters.org, requestParameters.repo, requestParameters.body, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
-     * @summary Is retired (410 Gone); SSH authentication uses /v1/iam/ssh/ca.
-     * @param {GitApiPostGitKeysRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof GitApi
-     */
-    public postGitKeys(requestParameters: GitApiPostGitKeysRequest, options?: RawAxiosRequestConfig) {
-        return GitApiFp(this.configuration).postGitKeys(requestParameters.gitKeyIn, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -5542,6 +7273,54 @@ export class GitApi extends BaseAPI {
     }
 
     /**
+     * Creates a new issue in a repository and returns it with its per-repo number. Answers 201.
+     * @summary Creates a new issue in a repository and returns it with its per-repo number.
+     * @param {GitApiPostGitReposByNameIssuesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GitApi
+     */
+    public postGitReposByNameIssues(requestParameters: GitApiPostGitReposByNameIssuesRequest, options?: RawAxiosRequestConfig) {
+        return GitApiFp(this.configuration).postGitReposByNameIssues(requestParameters.name, requestParameters.gitOpenIssueReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Transitions an open issue to closed. Closing an already-closed issue is refused with 409.
+     * @summary Transitions an open issue to closed.
+     * @param {GitApiPostGitReposByNameIssuesByNumberCloseRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GitApi
+     */
+    public postGitReposByNameIssuesByNumberClose(requestParameters: GitApiPostGitReposByNameIssuesByNumberCloseRequest, options?: RawAxiosRequestConfig) {
+        return GitApiFp(this.configuration).postGitReposByNameIssuesByNumberClose(requestParameters.name, requestParameters.number, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Posts a discussion comment on an issue and returns it. Answers 201.
+     * @summary Posts a discussion comment on an issue and returns it.
+     * @param {GitApiPostGitReposByNameIssuesByNumberCommentsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GitApi
+     */
+    public postGitReposByNameIssuesByNumberComments(requestParameters: GitApiPostGitReposByNameIssuesByNumberCommentsRequest, options?: RawAxiosRequestConfig) {
+        return GitApiFp(this.configuration).postGitReposByNameIssuesByNumberComments(requestParameters.name, requestParameters.number, requestParameters.gitCreateIssueCommentReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Transitions a closed issue back to open. Reopening an already-open issue is refused with 409.
+     * @summary Transitions a closed issue back to open.
+     * @param {GitApiPostGitReposByNameIssuesByNumberReopenRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GitApi
+     */
+    public postGitReposByNameIssuesByNumberReopen(requestParameters: GitApiPostGitReposByNameIssuesByNumberReopenRequest, options?: RawAxiosRequestConfig) {
+        return GitApiFp(this.configuration).postGitReposByNameIssuesByNumberReopen(requestParameters.name, requestParameters.number, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Records that a repository\'s history lives on another host, making the repository first when the org has none of that name. Nothing is copied: a read is served from a cache filled from the host, as the host lets the caller read, and a push goes to the host. A repository whose history is HERE is refused (409): a link would hide what only this store holds. It takes an org admin (403), as /link and /home do.
      * @summary Records that a repository\'s history lives on another host, making the repository first when the org has none of that name.
      * @param {GitApiPostGitReposByNameLinkRequest} requestParameters Request parameters.
@@ -5566,6 +7345,30 @@ export class GitApi extends BaseAPI {
     }
 
     /**
+     * Closes an open pull request without merging it. Closing a pull request that is already closed or merged is refused with 409.
+     * @summary Closes an open pull request without merging it.
+     * @param {GitApiPostGitReposByNamePullsByNumberCloseRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GitApi
+     */
+    public postGitReposByNamePullsByNumberClose(requestParameters: GitApiPostGitReposByNamePullsByNumberCloseRequest, options?: RawAxiosRequestConfig) {
+        return GitApiFp(this.configuration).postGitReposByNamePullsByNumberClose(requestParameters.name, requestParameters.number, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Posts a discussion comment on a pull request and returns it. Answers 201.
+     * @summary Posts a discussion comment on a pull request and returns it.
+     * @param {GitApiPostGitReposByNamePullsByNumberCommentsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GitApi
+     */
+    public postGitReposByNamePullsByNumberComments(requestParameters: GitApiPostGitReposByNamePullsByNumberCommentsRequest, options?: RawAxiosRequestConfig) {
+        return GitApiFp(this.configuration).postGitReposByNamePullsByNumberComments(requestParameters.name, requestParameters.number, requestParameters.gitCreatePullCommentReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Merges an open pull request by FAST-FORWARDING base to head, and answers the proposal in its merged state with the revision base now points at.  It merges only when base is already an ancestor of head — the case where head contains every commit base has, so moving the branch loses nothing and invents nothing. When base has moved on independently, this REFUSES with 409 and says so: a real three-way merge is not implemented here, and reporting one would claim a result these bytes do not produce. Rebase head onto base and merge again.  The move is judged by the same ref policy a `git push` of it would face, and fires the same build and notify reactions, so merging is not a way around either. Merging an already-merged proposal is a 409.
      * @summary Merges an open pull request by FAST-FORWARDING base to head, and answers the proposal in its merged state with the revision base now points at.
      * @param {GitApiPostGitReposByNamePullsByNumberMergeRequest} requestParameters Request parameters.
@@ -5575,6 +7378,30 @@ export class GitApi extends BaseAPI {
      */
     public postGitReposByNamePullsByNumberMerge(requestParameters: GitApiPostGitReposByNamePullsByNumberMergeRequest, options?: RawAxiosRequestConfig) {
         return GitApiFp(this.configuration).postGitReposByNamePullsByNumberMerge(requestParameters.name, requestParameters.number, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reopens a closed pull request. Reopening a merged or already-open pull request is refused with 409, as is reopening when another open pull request already proposes the same head into base.
+     * @summary Reopens a closed pull request.
+     * @param {GitApiPostGitReposByNamePullsByNumberReopenRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GitApi
+     */
+    public postGitReposByNamePullsByNumberReopen(requestParameters: GitApiPostGitReposByNamePullsByNumberReopenRequest, options?: RawAxiosRequestConfig) {
+        return GitApiFp(this.configuration).postGitReposByNamePullsByNumberReopen(requestParameters.name, requestParameters.number, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Submits a review decision (\"approved\", \"changes_requested\", or \"commented\") with an optional body on a pull request. Answers 201.
+     * @summary Submits a review decision (\"approved\", \"changes_requested\", or \"commented\") with an optional body on a pull request.
+     * @param {GitApiPostGitReposByNamePullsByNumberReviewsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GitApi
+     */
+    public postGitReposByNamePullsByNumberReviews(requestParameters: GitApiPostGitReposByNamePullsByNumberReviewsRequest, options?: RawAxiosRequestConfig) {
+        return GitApiFp(this.configuration).postGitReposByNamePullsByNumberReviews(requestParameters.name, requestParameters.number, requestParameters.gitCreatePullReviewReq, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -5729,6 +7556,18 @@ export class GitApi extends BaseAPI {
      */
     public postRunnerTask(requestParameters: GitApiPostRunnerTaskRequest, options?: RawAxiosRequestConfig) {
         return GitApiFp(this.configuration).postRunnerTask(requestParameters.runnerTaskIn, requestParameters.xRunnerUuid, requestParameters.xRunnerToken, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Internal Pure-PQ ZAP binary authorization endpoint called by on-demand hanzo-vm ssh-worker microVMs after verifying a caller\'s short-lived Hanzo IAM SSH user certificate. Validates tenant org membership and repository existence, and returns the canonical repo_key, default branch, and immutable S3 pack endpoint for ephemeral per-op git-worker dispatch.
+     * @summary Authorize an isolated ssh-worker Git operation
+     * @param {GitApiPostSshAuthorizeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GitApi
+     */
+    public postSshAuthorize(requestParameters: GitApiPostSshAuthorizeRequest = {}, options?: RawAxiosRequestConfig) {
+        return GitApiFp(this.configuration).postSshAuthorize(requestParameters.body, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

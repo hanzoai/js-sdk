@@ -34,6 +34,12 @@ export interface ScienceZooStatusUpdateIn {
     'blockers'?: Array<string>;
     /**
      * 
+     * @type {boolean}
+     * @memberof ScienceZooStatusUpdateIn
+     */
+    'certified'?: boolean;
+    /**
+     * 
      * @type {string}
      * @memberof ScienceZooStatusUpdateIn
      */

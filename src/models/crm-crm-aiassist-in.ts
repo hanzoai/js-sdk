@@ -21,7 +21,7 @@
  */
 export interface CrmCrmAIAssistIn {
     /**
-     * Mode selects the copilot task: ask, enrich, draft_email, or summarize.
+     * Mode selects the copilot task: ask, enrich, draft_email, draft_dm, or summarize.
      * @type {string}
      * @memberof CrmCrmAIAssistIn
      */

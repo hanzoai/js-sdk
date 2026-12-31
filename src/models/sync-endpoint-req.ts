@@ -33,7 +33,7 @@ export interface SyncEndpointReq {
      */
     'locator'?: string;
     /**
-     * Provider is the platform: github, gitlab, forge, or hanzo-git; a target defaults to the native Hanzo Factory / Hanzo Git plane.
+     * Provider is the platform: github, gitlab, factory, or hanzo-git; a target defaults to the native Hanzo Factory / Hanzo Git plane.
      * @type {string}
      * @memberof SyncEndpointReq
      */

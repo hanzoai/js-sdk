@@ -69,11 +69,23 @@ export interface ComputeFleetSpec {
      */
     'os'?: string;
     /**
+     * Sandbox names the unit\'s workload isolation runtime (e.g. \"hanzo-vm\").
+     * @type {string}
+     * @memberof ComputeFleetSpec
+     */
+    'sandbox'?: string;
+    /**
      * TeeTier classifies the unit\'s hardware confidential-computing attestation tier: confidential-tee-io, confidential-cc, confidential-cpu, public, or unattested.
      * @type {string}
      * @memberof ComputeFleetSpec
      */
     'tee_tier'?: string;
+    /**
+     * TrustPlane classifies the unit\'s trust boundary (\"corp-private\" or \"community-oss\").
+     * @type {string}
+     * @memberof ComputeFleetSpec
+     */
+    'trust_plane'?: string;
     /**
      * WorkloadClasses lists supported workload classes advertised by this unit.
      * @type {Array<string>}

@@ -105,7 +105,7 @@ export interface GitActivityOut {
      */
     'repos'?: GitActivityPage;
     /**
-     * Source names what was read: \"forge\", its repositories and database.
+     * Source names what was read: \"factory\", its repositories and database.
      * @type {string}
      * @memberof GitActivityOut
      */

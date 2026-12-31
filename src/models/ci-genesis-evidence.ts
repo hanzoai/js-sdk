@@ -39,7 +39,7 @@ export interface CiGenesisEvidence {
      */
     'detail'?: string;
     /**
-     * Kind identifies the evidence source (\"forge\", \"run\", or \"attestation\").
+     * Kind identifies the evidence source (\"factory\", \"run\", or \"attestation\").
      * @type {string}
      * @memberof CiGenesisEvidence
      */

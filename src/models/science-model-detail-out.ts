@@ -15,9 +15,6 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { ScienceZooModel } from './science-zoo-model';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { ScienceZooModelProvenance } from './science-zoo-model-provenance';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -31,10 +28,10 @@ import type { ScienceZooUpdateEntry } from './science-zoo-update-entry';
 export interface ScienceModelDetailOut {
     /**
      * 
-     * @type {ScienceZooModel}
+     * @type {any}
      * @memberof ScienceModelDetailOut
      */
-    'model'?: ScienceZooModel;
+    'model'?: any;
     /**
      * 
      * @type {ScienceZooModelProvenance}

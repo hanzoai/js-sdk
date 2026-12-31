@@ -75,7 +75,7 @@ export interface CiRunCompletedReceipt {
      */
     'org'?: string;
     /**
-     * Provenance records how the event was authenticated (webhook:hmac, poller:forge, or principal:<id>).
+     * Provenance records how the event was authenticated (webhook:hmac, poller:factory, or principal:<id>).
      * @type {string}
      * @memberof CiRunCompletedReceipt
      */

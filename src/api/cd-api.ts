@@ -64,12 +64,13 @@ import type { ProblemDetails } from '../models';
 export const CdApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * Returns the fleet as an argocd ApplicationList: one projected Application per operator App CR, carrying the image tag the CR DECLARES, the tag actually RUNNING in the cluster\'s Deployment, the reconciled health, and the sync verdict those two produce (declared == running ⇒ Synced, both known and different ⇒ OutOfSync, either unknown ⇒ Unknown).  It is TENANT-SCOPED: a platform SuperAdmin reads every platform namespace, a validated org member reads only its own org\'s tenant namespace and only the App CRs labelled with its org, and anyone else is refused. A cross-tenant CR is never projected into an answer. The CD Applications the caller may see follow, then the sites of the caller\'s org (or the org a SuperAdmin acts in), each named site-<slug>; sites the projects app cannot answer for are left out.
+         * Returns the fleet as an argocd ApplicationList: one projected Application per operator App CR, carrying the image tag the CR DECLARES, the tag actually RUNNING in the cluster\'s Deployment, the reconciled health, and the sync verdict those two produce (declared == running ⇒ Synced, both known and different ⇒ OutOfSync, either unknown ⇒ Unknown).  It is TENANT-SCOPED: a platform SuperAdmin reads every platform namespace, a validated org member reads only its own org\'s tenant namespace and only the App CRs labelled with its org, and anyone else is refused. A cross-tenant CR is never projected into an answer. The CD Applications the caller may see follow. Pass ?include=sites to also append the sites of the caller\'s org (or the org a SuperAdmin acts in), each named site-<slug>; sites the projects app cannot answer for are left out.
          * @summary Returns the fleet as an argocd ApplicationList: one projected Application per operator App CR, carrying the image tag the CR DECLARES, the tag actually RUNNING in the cluster\'s Deployment, the reconciled health, and the sync verdict those two produce (declared == running ⇒ Synced, both known and different ⇒ OutOfSync, either unknown ⇒ Unknown).
+         * @param {string} [include] Include is an optional comma-separated list of extra projections to append (pass \&quot;sites\&quot; to include the caller org\&#39;s static sites from the projects app). Omitted by default so dashboard loads skip scanning hundreds of static sites.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getCdApplications: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getCdApplications: async (include?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/cd/applications`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -85,6 +86,10 @@ export const CdApiAxiosParamCreator = function (configuration?: Configuration) {
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (include !== undefined) {
+                localVarQueryParameter['include'] = include;
+            }
 
 
     
@@ -700,6 +705,40 @@ export const CdApiAxiosParamCreator = function (configuration?: Configuration) {
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * Verifies the raw request body against the Factory/Git webhook secret using constant-time HMAC-SHA256 (`X-Git-Signature` or `X-Hub-Signature-256`, plus optional ±5m replay check on `X-Hanzo-Timestamp`/`X-Webhook-Timestamp`), failing closed with 401 when the secret is unset or the signature is invalid. Pushes to the configured GitOps branch (default `main`) immediately publish `deploy.reconcile.trigger` to wake the CD leader in <1s; pushes to other refs answer 200 `ignored` without waking reconciliation.
+         * @summary Receive an HMAC-signed Git push webhook to wake native CD reconcile
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCdWebhookGit: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/cd/webhook/git`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -711,13 +750,14 @@ export const CdApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CdApiAxiosParamCreator(configuration)
     return {
         /**
-         * Returns the fleet as an argocd ApplicationList: one projected Application per operator App CR, carrying the image tag the CR DECLARES, the tag actually RUNNING in the cluster\'s Deployment, the reconciled health, and the sync verdict those two produce (declared == running ⇒ Synced, both known and different ⇒ OutOfSync, either unknown ⇒ Unknown).  It is TENANT-SCOPED: a platform SuperAdmin reads every platform namespace, a validated org member reads only its own org\'s tenant namespace and only the App CRs labelled with its org, and anyone else is refused. A cross-tenant CR is never projected into an answer. The CD Applications the caller may see follow, then the sites of the caller\'s org (or the org a SuperAdmin acts in), each named site-<slug>; sites the projects app cannot answer for are left out.
+         * Returns the fleet as an argocd ApplicationList: one projected Application per operator App CR, carrying the image tag the CR DECLARES, the tag actually RUNNING in the cluster\'s Deployment, the reconciled health, and the sync verdict those two produce (declared == running ⇒ Synced, both known and different ⇒ OutOfSync, either unknown ⇒ Unknown).  It is TENANT-SCOPED: a platform SuperAdmin reads every platform namespace, a validated org member reads only its own org\'s tenant namespace and only the App CRs labelled with its org, and anyone else is refused. A cross-tenant CR is never projected into an answer. The CD Applications the caller may see follow. Pass ?include=sites to also append the sites of the caller\'s org (or the org a SuperAdmin acts in), each named site-<slug>; sites the projects app cannot answer for are left out.
          * @summary Returns the fleet as an argocd ApplicationList: one projected Application per operator App CR, carrying the image tag the CR DECLARES, the tag actually RUNNING in the cluster\'s Deployment, the reconciled health, and the sync verdict those two produce (declared == running ⇒ Synced, both known and different ⇒ OutOfSync, either unknown ⇒ Unknown).
+         * @param {string} [include] Include is an optional comma-separated list of extra projections to append (pass \&quot;sites\&quot; to include the caller org\&#39;s static sites from the projects app). Omitted by default so dashboard loads skip scanning hundreds of static sites.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getCdApplications(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CdArgoAppList>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getCdApplications(options);
+        async getCdApplications(include?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CdArgoAppList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCdApplications(include, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CdApi.getCdApplications']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -927,6 +967,18 @@ export const CdApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['CdApi.postCdLogout']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * Verifies the raw request body against the Factory/Git webhook secret using constant-time HMAC-SHA256 (`X-Git-Signature` or `X-Hub-Signature-256`, plus optional ±5m replay check on `X-Hanzo-Timestamp`/`X-Webhook-Timestamp`), failing closed with 401 when the secret is unset or the signature is invalid. Pushes to the configured GitOps branch (default `main`) immediately publish `deploy.reconcile.trigger` to wake the CD leader in <1s; pushes to other refs answer 200 `ignored` without waking reconciliation.
+         * @summary Receive an HMAC-signed Git push webhook to wake native CD reconcile
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postCdWebhookGit(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postCdWebhookGit(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CdApi.postCdWebhookGit']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -938,13 +990,14 @@ export const CdApiFactory = function (configuration?: Configuration, basePath?: 
     const localVarFp = CdApiFp(configuration)
     return {
         /**
-         * Returns the fleet as an argocd ApplicationList: one projected Application per operator App CR, carrying the image tag the CR DECLARES, the tag actually RUNNING in the cluster\'s Deployment, the reconciled health, and the sync verdict those two produce (declared == running ⇒ Synced, both known and different ⇒ OutOfSync, either unknown ⇒ Unknown).  It is TENANT-SCOPED: a platform SuperAdmin reads every platform namespace, a validated org member reads only its own org\'s tenant namespace and only the App CRs labelled with its org, and anyone else is refused. A cross-tenant CR is never projected into an answer. The CD Applications the caller may see follow, then the sites of the caller\'s org (or the org a SuperAdmin acts in), each named site-<slug>; sites the projects app cannot answer for are left out.
+         * Returns the fleet as an argocd ApplicationList: one projected Application per operator App CR, carrying the image tag the CR DECLARES, the tag actually RUNNING in the cluster\'s Deployment, the reconciled health, and the sync verdict those two produce (declared == running ⇒ Synced, both known and different ⇒ OutOfSync, either unknown ⇒ Unknown).  It is TENANT-SCOPED: a platform SuperAdmin reads every platform namespace, a validated org member reads only its own org\'s tenant namespace and only the App CRs labelled with its org, and anyone else is refused. A cross-tenant CR is never projected into an answer. The CD Applications the caller may see follow. Pass ?include=sites to also append the sites of the caller\'s org (or the org a SuperAdmin acts in), each named site-<slug>; sites the projects app cannot answer for are left out.
          * @summary Returns the fleet as an argocd ApplicationList: one projected Application per operator App CR, carrying the image tag the CR DECLARES, the tag actually RUNNING in the cluster\'s Deployment, the reconciled health, and the sync verdict those two produce (declared == running ⇒ Synced, both known and different ⇒ OutOfSync, either unknown ⇒ Unknown).
+         * @param {CdApiGetCdApplicationsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getCdApplications(options?: RawAxiosRequestConfig): AxiosPromise<CdArgoAppList> {
-            return localVarFp.getCdApplications(options).then((request) => request(axios, basePath));
+        getCdApplications(requestParameters: CdApiGetCdApplicationsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<CdArgoAppList> {
+            return localVarFp.getCdApplications(requestParameters.include, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns ONE projected argocd Application by name, with status.resources filled in from its reconciled resource tree — which is what makes it the detail view rather than a row of the list.  A CD Application and a site (site-<slug>) also carry status.history: the revisions they were deployed at, which a sync names to roll back to.  It is TENANT-SCOPED, and a name that belongs to another org is reported NOT FOUND rather than refused: a 403 would confirm the application exists, so the route would become a cross-tenant existence oracle. A name that is not a DNS-1123 label is a 400 before any cluster read.
@@ -1099,8 +1152,31 @@ export const CdApiFactory = function (configuration?: Configuration, basePath?: 
         postCdLogout(options?: RawAxiosRequestConfig): AxiosPromise<CdSessionEnded> {
             return localVarFp.postCdLogout(options).then((request) => request(axios, basePath));
         },
+        /**
+         * Verifies the raw request body against the Factory/Git webhook secret using constant-time HMAC-SHA256 (`X-Git-Signature` or `X-Hub-Signature-256`, plus optional ±5m replay check on `X-Hanzo-Timestamp`/`X-Webhook-Timestamp`), failing closed with 401 when the secret is unset or the signature is invalid. Pushes to the configured GitOps branch (default `main`) immediately publish `deploy.reconcile.trigger` to wake the CD leader in <1s; pushes to other refs answer 200 `ignored` without waking reconciliation.
+         * @summary Receive an HMAC-signed Git push webhook to wake native CD reconcile
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postCdWebhookGit(options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.postCdWebhookGit(options).then((request) => request(axios, basePath));
+        },
     };
 };
+
+/**
+ * Request parameters for getCdApplications operation in CdApi.
+ * @export
+ * @interface CdApiGetCdApplicationsRequest
+ */
+export interface CdApiGetCdApplicationsRequest {
+    /**
+     * Include is an optional comma-separated list of extra projections to append (pass \&quot;sites\&quot; to include the caller org\&#39;s static sites from the projects app). Omitted by default so dashboard loads skip scanning hundreds of static sites.
+     * @type {string}
+     * @memberof CdApiGetCdApplications
+     */
+    readonly include?: string
+}
 
 /**
  * Request parameters for getCdApplicationsByName operation in CdApi.
@@ -1264,14 +1340,15 @@ export interface CdApiPostCdDeployRequest {
  */
 export class CdApi extends BaseAPI {
     /**
-     * Returns the fleet as an argocd ApplicationList: one projected Application per operator App CR, carrying the image tag the CR DECLARES, the tag actually RUNNING in the cluster\'s Deployment, the reconciled health, and the sync verdict those two produce (declared == running ⇒ Synced, both known and different ⇒ OutOfSync, either unknown ⇒ Unknown).  It is TENANT-SCOPED: a platform SuperAdmin reads every platform namespace, a validated org member reads only its own org\'s tenant namespace and only the App CRs labelled with its org, and anyone else is refused. A cross-tenant CR is never projected into an answer. The CD Applications the caller may see follow, then the sites of the caller\'s org (or the org a SuperAdmin acts in), each named site-<slug>; sites the projects app cannot answer for are left out.
+     * Returns the fleet as an argocd ApplicationList: one projected Application per operator App CR, carrying the image tag the CR DECLARES, the tag actually RUNNING in the cluster\'s Deployment, the reconciled health, and the sync verdict those two produce (declared == running ⇒ Synced, both known and different ⇒ OutOfSync, either unknown ⇒ Unknown).  It is TENANT-SCOPED: a platform SuperAdmin reads every platform namespace, a validated org member reads only its own org\'s tenant namespace and only the App CRs labelled with its org, and anyone else is refused. A cross-tenant CR is never projected into an answer. The CD Applications the caller may see follow. Pass ?include=sites to also append the sites of the caller\'s org (or the org a SuperAdmin acts in), each named site-<slug>; sites the projects app cannot answer for are left out.
      * @summary Returns the fleet as an argocd ApplicationList: one projected Application per operator App CR, carrying the image tag the CR DECLARES, the tag actually RUNNING in the cluster\'s Deployment, the reconciled health, and the sync verdict those two produce (declared == running ⇒ Synced, both known and different ⇒ OutOfSync, either unknown ⇒ Unknown).
+     * @param {CdApiGetCdApplicationsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof CdApi
      */
-    public getCdApplications(options?: RawAxiosRequestConfig) {
-        return CdApiFp(this.configuration).getCdApplications(options).then((request) => request(this.axios, this.basePath));
+    public getCdApplications(requestParameters: CdApiGetCdApplicationsRequest = {}, options?: RawAxiosRequestConfig) {
+        return CdApiFp(this.configuration).getCdApplications(requestParameters.include, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1457,6 +1534,17 @@ export class CdApi extends BaseAPI {
      */
     public postCdLogout(options?: RawAxiosRequestConfig) {
         return CdApiFp(this.configuration).postCdLogout(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Verifies the raw request body against the Factory/Git webhook secret using constant-time HMAC-SHA256 (`X-Git-Signature` or `X-Hub-Signature-256`, plus optional ±5m replay check on `X-Hanzo-Timestamp`/`X-Webhook-Timestamp`), failing closed with 401 when the secret is unset or the signature is invalid. Pushes to the configured GitOps branch (default `main`) immediately publish `deploy.reconcile.trigger` to wake the CD leader in <1s; pushes to other refs answer 200 `ignored` without waking reconciliation.
+     * @summary Receive an HMAC-signed Git push webhook to wake native CD reconcile
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CdApi
+     */
+    public postCdWebhookGit(options?: RawAxiosRequestConfig) {
+        return CdApiFp(this.configuration).postCdWebhookGit(options).then((request) => request(this.axios, this.basePath));
     }
 }
 

@@ -15,12 +15,6 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { ScienceZooGenerationSummary } from './science-zoo-generation-summary';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ScienceZooModel } from './science-zoo-model';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { ScienceZooUpdateEntry } from './science-zoo-update-entry';
 
 /**
@@ -31,16 +25,16 @@ import type { ScienceZooUpdateEntry } from './science-zoo-update-entry';
 export interface ScienceZooGenerationDetailOut {
     /**
      * 
-     * @type {ScienceZooGenerationSummary}
+     * @type {any}
      * @memberof ScienceZooGenerationDetailOut
      */
-    'generation'?: ScienceZooGenerationSummary;
+    'generation'?: any;
     /**
      * 
-     * @type {Array<ScienceZooModel>}
+     * @type {Array<any>}
      * @memberof ScienceZooGenerationDetailOut
      */
-    'models'?: Array<ScienceZooModel>;
+    'models'?: Array<any>;
     /**
      * 
      * @type {Array<ScienceZooUpdateEntry>}

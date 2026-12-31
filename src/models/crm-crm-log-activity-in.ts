@@ -63,7 +63,7 @@ export interface CrmCrmLogActivityIn {
      */
     'direction'?: string;
     /**
-     * Kind is the activity kind (call, meeting, note, email, task, sms, whatsapp, chat, form, order, booking, system).
+     * Kind is the activity kind (call, meeting, note, email, task, sms, whatsapp, chat, form, order, booking, system, dm, pr, social, insight).
      * @type {string}
      * @memberof CrmCrmLogActivityIn
      */

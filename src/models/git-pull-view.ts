@@ -69,7 +69,7 @@ export interface GitPullView {
      */
     'repo'?: string;
     /**
-     * State is \"open\" or \"merged\".
+     * State is \"open\", \"closed\", or \"merged\".
      * @type {string}
      * @memberof GitPullView
      */

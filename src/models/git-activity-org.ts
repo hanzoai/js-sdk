@@ -51,11 +51,11 @@ export interface GitActivityOrg {
      */
     'empty'?: number;
     /**
-     * Forge is the org\'s page on Hanzo Factory.
+     * Factory is the org\'s page on Hanzo Factory.
      * @type {string}
      * @memberof GitActivityOrg
      */
-    'forge'?: string;
+    'factory'?: string;
     /**
      * GitHub is the org\'s page on GitHub; empty for a namespace only Hanzo Factory has.
      * @type {string}

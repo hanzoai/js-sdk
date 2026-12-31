@@ -39,7 +39,7 @@ export interface ProvisioningProvisionedResource {
      */
     'id'?: string;
     /**
-     * Kind is the product: sql, vector, datastore, kv, search, s3 or docdb.
+     * Kind is sql, kv, datastore, vector, search, or s3.
      * @type {string}
      * @memberof ProvisioningProvisionedResource
      */

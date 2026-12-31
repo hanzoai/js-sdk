@@ -13,9 +13,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ScienceZooGenerationSummary } from './science-zoo-generation-summary';
 
 /**
  * 
@@ -25,16 +22,16 @@ import type { ScienceZooGenerationSummary } from './science-zoo-generation-summa
 export interface ScienceZooGenerationsOut {
     /**
      * 
-     * @type {Array<ScienceZooGenerationSummary>}
+     * @type {Array<any>}
      * @memberof ScienceZooGenerationsOut
      */
-    'core'?: Array<ScienceZooGenerationSummary>;
+    'core'?: Array<any>;
     /**
      * 
-     * @type {Array<ScienceZooGenerationSummary>}
+     * @type {Array<any>}
      * @memberof ScienceZooGenerationsOut
      */
-    'specialists'?: Array<ScienceZooGenerationSummary>;
+    'specialists'?: Array<any>;
     /**
      * 
      * @type {number}

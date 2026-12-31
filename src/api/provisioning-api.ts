@@ -76,44 +76,6 @@ export const ProvisioningApiAxiosParamCreator = function (configuration?: Config
             };
         },
         /**
-         * Deprovisions one Hanzo DocDB database. It reverts any app instance bound to it back to Base BEFORE tearing down the org\'s dedicated FerretDB instance, then deletes the sealed credential and removes the metadata row. Answers 204 with no body; a second call is a 404.
-         * @summary Deprovisions one Hanzo DocDB database.
-         * @param {string} name Name is the resource\&#39;s org-unique slug, from the path. Lower-cased and trimmed before lookup, exactly as it was at create.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        deleteProvisioningDocdbByName: async (name: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'name' is not null or undefined
-            assertParamExists('deleteProvisioningDocdbByName', 'name', name)
-            const localVarPath = `/v1/provisioning/docdb/{name}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
          * Deprovisions one Hanzo KV store. It reverts any app instance bound to it back to Base BEFORE tearing down the org\'s dedicated Valkey instance, then deletes the sealed credential and removes the metadata row. Answers 204 with no body; a second call is a 404.
          * @summary Deprovisions one Hanzo KV store.
          * @param {string} name Name is the resource\&#39;s org-unique slug, from the path. Lower-cased and trimmed before lookup, exactly as it was at create.
@@ -348,78 +310,6 @@ export const ProvisioningApiAxiosParamCreator = function (configuration?: Config
             // verify required parameter 'name' is not null or undefined
             assertParamExists('getProvisioningDatastoreByName', 'name', name)
             const localVarPath = `/v1/provisioning/datastore/{name}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Lists the caller org\'s Hanzo DocDB document databases. Each one is a DEDICATED FerretDB instance the org alone runs, speaking the MongoDB wire protocol, so the host is that instance\'s own in-cluster Service and the port is 27017.
-         * @summary Lists the caller org\'s Hanzo DocDB document databases.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getProvisioningDocdb: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/v1/provisioning/docdb`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * Returns one Hanzo DocDB database\'s metadata. It carries the database\'s status, its instance address and the SCRAM user the instance was set up with — never the password. A still-booting instance reads \"provisioning\", reconciled from the operator\'s live view.
-         * @summary Returns one Hanzo DocDB database\'s metadata.
-         * @param {string} name Name is the resource\&#39;s org-unique slug, from the path. Lower-cased and trimmed before lookup, exactly as it was at create.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getProvisioningDocdbByName: async (name: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'name' is not null or undefined
-            assertParamExists('getProvisioningDocdbByName', 'name', name)
-            const localVarPath = `/v1/provisioning/docdb/{name}`
                 .replace(`{${"name"}}`, encodeURIComponent(String(name)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -848,46 +738,6 @@ export const ProvisioningApiAxiosParamCreator = function (configuration?: Config
             };
         },
         /**
-         * Launches your org\'s OWN document-database instance and answers with its `mongodb://` connection string. It speaks the MongoDB wire protocol, so existing MongoDB drivers connect unchanged.  The instance is yours alone — a deployment in your own tenant namespace, so its admin credential is naturally scoped to you and no other tenant shares the process. Off-cluster this fails closed with 503 rather than handing back a shared one.
-         * @summary Launches your org\'s OWN document-database instance and answers with its `mongodb://` connection string.
-         * @param {ProvisioningProvisionRequest} provisioningProvisionRequest 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        postProvisioningDocdb: async (provisioningProvisionRequest: ProvisioningProvisionRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'provisioningProvisionRequest' is not null or undefined
-            assertParamExists('postProvisioningDocdb', 'provisioningProvisionRequest', provisioningProvisionRequest)
-            const localVarPath = `/v1/provisioning/docdb`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(provisioningProvisionRequest, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
          * Launches your org\'s OWN key-value instance and answers with its `kv://` connection string.  The instance is yours alone — a deployment in your own tenant namespace, so its admin credential is naturally scoped to you and no other tenant shares the process. Off-cluster this fails closed with 503 rather than handing back a shared one.
          * @summary Launches your org\'s OWN key-value instance and answers with its `kv://` connection string.
          * @param {ProvisioningProvisionRequest} provisioningProvisionRequest 
@@ -1111,19 +961,6 @@ export const ProvisioningApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Deprovisions one Hanzo DocDB database. It reverts any app instance bound to it back to Base BEFORE tearing down the org\'s dedicated FerretDB instance, then deletes the sealed credential and removes the metadata row. Answers 204 with no body; a second call is a 404.
-         * @summary Deprovisions one Hanzo DocDB database.
-         * @param {string} name Name is the resource\&#39;s org-unique slug, from the path. Lower-cased and trimmed before lookup, exactly as it was at create.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async deleteProvisioningDocdbByName(name: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteProvisioningDocdbByName(name, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ProvisioningApi.deleteProvisioningDocdbByName']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
          * Deprovisions one Hanzo KV store. It reverts any app instance bound to it back to Base BEFORE tearing down the org\'s dedicated Valkey instance, then deletes the sealed credential and removes the metadata row. Answers 204 with no body; a second call is a 404.
          * @summary Deprovisions one Hanzo KV store.
          * @param {string} name Name is the resource\&#39;s org-unique slug, from the path. Lower-cased and trimmed before lookup, exactly as it was at create.
@@ -1211,31 +1048,6 @@ export const ProvisioningApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getProvisioningDatastoreByName(name, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ProvisioningApi.getProvisioningDatastoreByName']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Lists the caller org\'s Hanzo DocDB document databases. Each one is a DEDICATED FerretDB instance the org alone runs, speaking the MongoDB wire protocol, so the host is that instance\'s own in-cluster Service and the port is 27017.
-         * @summary Lists the caller org\'s Hanzo DocDB document databases.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getProvisioningDocdb(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ProvisioningProvisionedSummary>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getProvisioningDocdb(options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ProvisioningApi.getProvisioningDocdb']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * Returns one Hanzo DocDB database\'s metadata. It carries the database\'s status, its instance address and the SCRAM user the instance was set up with — never the password. A still-booting instance reads \"provisioning\", reconciled from the operator\'s live view.
-         * @summary Returns one Hanzo DocDB database\'s metadata.
-         * @param {string} name Name is the resource\&#39;s org-unique slug, from the path. Lower-cased and trimmed before lookup, exactly as it was at create.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getProvisioningDocdbByName(name: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProvisioningProvisionedResource>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getProvisioningDocdbByName(name, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ProvisioningApi.getProvisioningDocdbByName']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1377,19 +1189,6 @@ export const ProvisioningApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Launches your org\'s OWN document-database instance and answers with its `mongodb://` connection string. It speaks the MongoDB wire protocol, so existing MongoDB drivers connect unchanged.  The instance is yours alone — a deployment in your own tenant namespace, so its admin credential is naturally scoped to you and no other tenant shares the process. Off-cluster this fails closed with 503 rather than handing back a shared one.
-         * @summary Launches your org\'s OWN document-database instance and answers with its `mongodb://` connection string.
-         * @param {ProvisioningProvisionRequest} provisioningProvisionRequest 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async postProvisioningDocdb(provisioningProvisionRequest: ProvisioningProvisionRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProvisioningProvisionResult>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.postProvisioningDocdb(provisioningProvisionRequest, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ProvisioningApi.postProvisioningDocdb']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
          * Launches your org\'s OWN key-value instance and answers with its `kv://` connection string.  The instance is yours alone — a deployment in your own tenant namespace, so its admin credential is naturally scoped to you and no other tenant shares the process. Off-cluster this fails closed with 503 rather than handing back a shared one.
          * @summary Launches your org\'s OWN key-value instance and answers with its `kv://` connection string.
          * @param {ProvisioningProvisionRequest} provisioningProvisionRequest 
@@ -1475,16 +1274,6 @@ export const ProvisioningApiFactory = function (configuration?: Configuration, b
             return localVarFp.deleteProvisioningDatastoreByName(requestParameters.name, options).then((request) => request(axios, basePath));
         },
         /**
-         * Deprovisions one Hanzo DocDB database. It reverts any app instance bound to it back to Base BEFORE tearing down the org\'s dedicated FerretDB instance, then deletes the sealed credential and removes the metadata row. Answers 204 with no body; a second call is a 404.
-         * @summary Deprovisions one Hanzo DocDB database.
-         * @param {ProvisioningApiDeleteProvisioningDocdbByNameRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        deleteProvisioningDocdbByName(requestParameters: ProvisioningApiDeleteProvisioningDocdbByNameRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
-            return localVarFp.deleteProvisioningDocdbByName(requestParameters.name, options).then((request) => request(axios, basePath));
-        },
-        /**
          * Deprovisions one Hanzo KV store. It reverts any app instance bound to it back to Base BEFORE tearing down the org\'s dedicated Valkey instance, then deletes the sealed credential and removes the metadata row. Answers 204 with no body; a second call is a 404.
          * @summary Deprovisions one Hanzo KV store.
          * @param {ProvisioningApiDeleteProvisioningKvByNameRequest} requestParameters Request parameters.
@@ -1552,25 +1341,6 @@ export const ProvisioningApiFactory = function (configuration?: Configuration, b
          */
         getProvisioningDatastoreByName(requestParameters: ProvisioningApiGetProvisioningDatastoreByNameRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProvisioningProvisionedResource> {
             return localVarFp.getProvisioningDatastoreByName(requestParameters.name, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Lists the caller org\'s Hanzo DocDB document databases. Each one is a DEDICATED FerretDB instance the org alone runs, speaking the MongoDB wire protocol, so the host is that instance\'s own in-cluster Service and the port is 27017.
-         * @summary Lists the caller org\'s Hanzo DocDB document databases.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getProvisioningDocdb(options?: RawAxiosRequestConfig): AxiosPromise<Array<ProvisioningProvisionedSummary>> {
-            return localVarFp.getProvisioningDocdb(options).then((request) => request(axios, basePath));
-        },
-        /**
-         * Returns one Hanzo DocDB database\'s metadata. It carries the database\'s status, its instance address and the SCRAM user the instance was set up with — never the password. A still-booting instance reads \"provisioning\", reconciled from the operator\'s live view.
-         * @summary Returns one Hanzo DocDB database\'s metadata.
-         * @param {ProvisioningApiGetProvisioningDocdbByNameRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getProvisioningDocdbByName(requestParameters: ProvisioningApiGetProvisioningDocdbByNameRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProvisioningProvisionedResource> {
-            return localVarFp.getProvisioningDocdbByName(requestParameters.name, options).then((request) => request(axios, basePath));
         },
         /**
          * Lists the caller org\'s Hanzo KV stores. Each one is a DEDICATED Valkey instance the org alone runs, so the host is that instance\'s own in-cluster Service and the port is 6379.
@@ -1678,16 +1448,6 @@ export const ProvisioningApiFactory = function (configuration?: Configuration, b
             return localVarFp.postProvisioningDatastore(requestParameters.provisioningProvisionRequest, options).then((request) => request(axios, basePath));
         },
         /**
-         * Launches your org\'s OWN document-database instance and answers with its `mongodb://` connection string. It speaks the MongoDB wire protocol, so existing MongoDB drivers connect unchanged.  The instance is yours alone — a deployment in your own tenant namespace, so its admin credential is naturally scoped to you and no other tenant shares the process. Off-cluster this fails closed with 503 rather than handing back a shared one.
-         * @summary Launches your org\'s OWN document-database instance and answers with its `mongodb://` connection string.
-         * @param {ProvisioningApiPostProvisioningDocdbRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        postProvisioningDocdb(requestParameters: ProvisioningApiPostProvisioningDocdbRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProvisioningProvisionResult> {
-            return localVarFp.postProvisioningDocdb(requestParameters.provisioningProvisionRequest, options).then((request) => request(axios, basePath));
-        },
-        /**
          * Launches your org\'s OWN key-value instance and answers with its `kv://` connection string.  The instance is yours alone — a deployment in your own tenant namespace, so its admin credential is naturally scoped to you and no other tenant shares the process. Off-cluster this fails closed with 503 rather than handing back a shared one.
          * @summary Launches your org\'s OWN key-value instance and answers with its `kv://` connection string.
          * @param {ProvisioningApiPostProvisioningKvRequest} requestParameters Request parameters.
@@ -1750,20 +1510,6 @@ export interface ProvisioningApiDeleteProvisioningDatastoreByNameRequest {
      * Name is the resource\&#39;s org-unique slug, from the path. Lower-cased and trimmed before lookup, exactly as it was at create.
      * @type {string}
      * @memberof ProvisioningApiDeleteProvisioningDatastoreByName
-     */
-    readonly name: string
-}
-
-/**
- * Request parameters for deleteProvisioningDocdbByName operation in ProvisioningApi.
- * @export
- * @interface ProvisioningApiDeleteProvisioningDocdbByNameRequest
- */
-export interface ProvisioningApiDeleteProvisioningDocdbByNameRequest {
-    /**
-     * Name is the resource\&#39;s org-unique slug, from the path. Lower-cased and trimmed before lookup, exactly as it was at create.
-     * @type {string}
-     * @memberof ProvisioningApiDeleteProvisioningDocdbByName
      */
     readonly name: string
 }
@@ -1853,20 +1599,6 @@ export interface ProvisioningApiGetProvisioningDatastoreByNameRequest {
 }
 
 /**
- * Request parameters for getProvisioningDocdbByName operation in ProvisioningApi.
- * @export
- * @interface ProvisioningApiGetProvisioningDocdbByNameRequest
- */
-export interface ProvisioningApiGetProvisioningDocdbByNameRequest {
-    /**
-     * Name is the resource\&#39;s org-unique slug, from the path. Lower-cased and trimmed before lookup, exactly as it was at create.
-     * @type {string}
-     * @memberof ProvisioningApiGetProvisioningDocdbByName
-     */
-    readonly name: string
-}
-
-/**
  * Request parameters for getProvisioningKvByName operation in ProvisioningApi.
  * @export
  * @interface ProvisioningApiGetProvisioningKvByNameRequest
@@ -1946,20 +1678,6 @@ export interface ProvisioningApiPostProvisioningDatastoreRequest {
      * 
      * @type {ProvisioningProvisionRequest}
      * @memberof ProvisioningApiPostProvisioningDatastore
-     */
-    readonly provisioningProvisionRequest: ProvisioningProvisionRequest
-}
-
-/**
- * Request parameters for postProvisioningDocdb operation in ProvisioningApi.
- * @export
- * @interface ProvisioningApiPostProvisioningDocdbRequest
- */
-export interface ProvisioningApiPostProvisioningDocdbRequest {
-    /**
-     * 
-     * @type {ProvisioningProvisionRequest}
-     * @memberof ProvisioningApiPostProvisioningDocdb
      */
     readonly provisioningProvisionRequest: ProvisioningProvisionRequest
 }
@@ -2054,18 +1772,6 @@ export class ProvisioningApi extends BaseAPI {
     }
 
     /**
-     * Deprovisions one Hanzo DocDB database. It reverts any app instance bound to it back to Base BEFORE tearing down the org\'s dedicated FerretDB instance, then deletes the sealed credential and removes the metadata row. Answers 204 with no body; a second call is a 404.
-     * @summary Deprovisions one Hanzo DocDB database.
-     * @param {ProvisioningApiDeleteProvisioningDocdbByNameRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof ProvisioningApi
-     */
-    public deleteProvisioningDocdbByName(requestParameters: ProvisioningApiDeleteProvisioningDocdbByNameRequest, options?: RawAxiosRequestConfig) {
-        return ProvisioningApiFp(this.configuration).deleteProvisioningDocdbByName(requestParameters.name, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
      * Deprovisions one Hanzo KV store. It reverts any app instance bound to it back to Base BEFORE tearing down the org\'s dedicated Valkey instance, then deletes the sealed credential and removes the metadata row. Answers 204 with no body; a second call is a 404.
      * @summary Deprovisions one Hanzo KV store.
      * @param {ProvisioningApiDeleteProvisioningKvByNameRequest} requestParameters Request parameters.
@@ -2146,29 +1852,6 @@ export class ProvisioningApi extends BaseAPI {
      */
     public getProvisioningDatastoreByName(requestParameters: ProvisioningApiGetProvisioningDatastoreByNameRequest, options?: RawAxiosRequestConfig) {
         return ProvisioningApiFp(this.configuration).getProvisioningDatastoreByName(requestParameters.name, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Lists the caller org\'s Hanzo DocDB document databases. Each one is a DEDICATED FerretDB instance the org alone runs, speaking the MongoDB wire protocol, so the host is that instance\'s own in-cluster Service and the port is 27017.
-     * @summary Lists the caller org\'s Hanzo DocDB document databases.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof ProvisioningApi
-     */
-    public getProvisioningDocdb(options?: RawAxiosRequestConfig) {
-        return ProvisioningApiFp(this.configuration).getProvisioningDocdb(options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Returns one Hanzo DocDB database\'s metadata. It carries the database\'s status, its instance address and the SCRAM user the instance was set up with — never the password. A still-booting instance reads \"provisioning\", reconciled from the operator\'s live view.
-     * @summary Returns one Hanzo DocDB database\'s metadata.
-     * @param {ProvisioningApiGetProvisioningDocdbByNameRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof ProvisioningApi
-     */
-    public getProvisioningDocdbByName(requestParameters: ProvisioningApiGetProvisioningDocdbByNameRequest, options?: RawAxiosRequestConfig) {
-        return ProvisioningApiFp(this.configuration).getProvisioningDocdbByName(requestParameters.name, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2296,18 +1979,6 @@ export class ProvisioningApi extends BaseAPI {
      */
     public postProvisioningDatastore(requestParameters: ProvisioningApiPostProvisioningDatastoreRequest, options?: RawAxiosRequestConfig) {
         return ProvisioningApiFp(this.configuration).postProvisioningDatastore(requestParameters.provisioningProvisionRequest, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * Launches your org\'s OWN document-database instance and answers with its `mongodb://` connection string. It speaks the MongoDB wire protocol, so existing MongoDB drivers connect unchanged.  The instance is yours alone — a deployment in your own tenant namespace, so its admin credential is naturally scoped to you and no other tenant shares the process. Off-cluster this fails closed with 503 rather than handing back a shared one.
-     * @summary Launches your org\'s OWN document-database instance and answers with its `mongodb://` connection string.
-     * @param {ProvisioningApiPostProvisioningDocdbRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof ProvisioningApi
-     */
-    public postProvisioningDocdb(requestParameters: ProvisioningApiPostProvisioningDocdbRequest, options?: RawAxiosRequestConfig) {
-        return ProvisioningApiFp(this.configuration).postProvisioningDocdb(requestParameters.provisioningProvisionRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

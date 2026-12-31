@@ -54,6 +54,16 @@ import type { ComputeClusterList } from '../models';
 // @ts-ignore
 import type { ComputeClusterView } from '../models';
 // @ts-ignore
+import type { ComputeCommunityClaimOut } from '../models';
+// @ts-ignore
+import type { ComputeCommunityClaimReq } from '../models';
+// @ts-ignore
+import type { ComputeCommunityQuorumVerifyReq } from '../models';
+// @ts-ignore
+import type { ComputeCommunityReceiptOut } from '../models';
+// @ts-ignore
+import type { ComputeCommunityReceiptReq } from '../models';
+// @ts-ignore
 import type { ComputeComputeReceiptList } from '../models';
 // @ts-ignore
 import type { ComputeCreateClusterReq } from '../models';
@@ -147,6 +157,8 @@ import type { ComputeProviderList } from '../models';
 import type { ComputeProviderUpsertReq } from '../models';
 // @ts-ignore
 import type { ComputeProviderView } from '../models';
+// @ts-ignore
+import type { ComputeQuorumDecision } from '../models';
 // @ts-ignore
 import type { ComputeRenewReservationIn } from '../models';
 // @ts-ignore
@@ -369,6 +381,46 @@ export const ComputeApiAxiosParamCreator = function (configuration?: Configurati
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(computeJobCancel, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Admits an outbound-only Plane-1 community hanzod worker bee to execute an explicitly public, secret-free job in {oss-ci, open-research, free-sandbox}. Rejects private/corp jobs, secret-bearing jobs, and workers lacking ephemeral hanzo-vm isolation fail-closed with 403 Forbidden, caps the lease to <=15m, and returns a strictly stripped read-only scoped lease plus a FIPS 204 ML-DSA-65 claim receipt.
+         * @summary Admits an outbound-only Plane-1 community hanzod worker bee to execute an explicitly public, secret-free job in {oss-ci, open-research, free-sandbox}.
+         * @param {ComputeCommunityClaimReq} computeCommunityClaimReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        claimCommunityWork: async (computeCommunityClaimReq: ComputeCommunityClaimReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'computeCommunityClaimReq' is not null or undefined
+            assertParamExists('claimCommunityWork', 'computeCommunityClaimReq', computeCommunityClaimReq)
+            const localVarPath = `/v1/compute/worker-bees/claim`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeCommunityClaimReq, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -3922,6 +3974,46 @@ export const ComputeApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Commits a Plane-1 worker bee\'s execution result gated by its Quasar fencing token, mints a FIPS 204 ML-DSA-65 ComputeReceiptEnvelope, and evaluates 2-of-2 deterministic digest quorum (or verified TEE exemption) before granting promotion or PoAI credit eligibility.
+         * @summary Commits a Plane-1 worker bee\'s execution result gated by its Quasar fencing token, mints a FIPS 204 ML-DSA-65 ComputeReceiptEnvelope, and evaluates 2-of-2 deterministic digest quorum (or verified TEE exemption) before granting promotion or PoAI credit eligibility.
+         * @param {ComputeCommunityReceiptReq} computeCommunityReceiptReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        submitCommunityReceipt: async (computeCommunityReceiptReq: ComputeCommunityReceiptReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'computeCommunityReceiptReq' is not null or undefined
+            assertParamExists('submitCommunityReceipt', 'computeCommunityReceiptReq', computeCommunityReceiptReq)
+            const localVarPath = `/v1/compute/worker-bees/receipts`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeCommunityReceiptReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Enqueues a job onto the caller org\'s canonical `gpu` fleet queue — targeting a specific linked machine (`gpu: \"dev_…\"` → queue `gpu:dev_…`) or broadcasting on `gpu` when `gpu` is omitted. `type` defaults to `research.bench` when omitted. Idempotent on `id`: re-submitting an existing job id returns that job without duplicating or resetting an active claim.
          * @summary Enqueues a job onto the caller org\'s canonical `gpu` fleet queue — targeting a specific linked machine (`gpu: \"dev_…\"` → queue `gpu:dev_…`) or broadcasting on `gpu` when `gpu` is omitted.
          * @param {ComputeJobSubmit} computeJobSubmit 
@@ -4039,6 +4131,46 @@ export const ComputeApiAxiosParamCreator = function (configuration?: Configurati
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * Validates a set of FIPS 204 ML-DSA-65 signed execution receipts offline against the compute plane\'s trusted public key and reports whether 2-of-2 deterministic digest agreement (or verified TEE exemption) is satisfied for promotion and PoAI credit.
+         * @summary Validates a set of FIPS 204 ML-DSA-65 signed execution receipts offline against the compute plane\'s trusted public key and reports whether 2-of-2 deterministic digest agreement (or verified TEE exemption) is satisfied for promotion and PoAI credit.
+         * @param {ComputeCommunityQuorumVerifyReq} computeCommunityQuorumVerifyReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        verifyCommunityQuorum: async (computeCommunityQuorumVerifyReq: ComputeCommunityQuorumVerifyReq, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'computeCommunityQuorumVerifyReq' is not null or undefined
+            assertParamExists('verifyCommunityQuorum', 'computeCommunityQuorumVerifyReq', computeCommunityQuorumVerifyReq)
+            const localVarPath = `/v1/compute/worker-bees/quorum/verify`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(computeCommunityQuorumVerifyReq, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -4102,6 +4234,19 @@ export const ComputeApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.cancelGpuQueueJob(id, computeJobCancel, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ComputeApi.cancelGpuQueueJob']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Admits an outbound-only Plane-1 community hanzod worker bee to execute an explicitly public, secret-free job in {oss-ci, open-research, free-sandbox}. Rejects private/corp jobs, secret-bearing jobs, and workers lacking ephemeral hanzo-vm isolation fail-closed with 403 Forbidden, caps the lease to <=15m, and returns a strictly stripped read-only scoped lease plus a FIPS 204 ML-DSA-65 claim receipt.
+         * @summary Admits an outbound-only Plane-1 community hanzod worker bee to execute an explicitly public, secret-free job in {oss-ci, open-research, free-sandbox}.
+         * @param {ComputeCommunityClaimReq} computeCommunityClaimReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async claimCommunityWork(computeCommunityClaimReq: ComputeCommunityClaimReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeCommunityClaimOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.claimCommunityWork(computeCommunityClaimReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.claimCommunityWork']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -5270,6 +5415,19 @@ export const ComputeApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Commits a Plane-1 worker bee\'s execution result gated by its Quasar fencing token, mints a FIPS 204 ML-DSA-65 ComputeReceiptEnvelope, and evaluates 2-of-2 deterministic digest quorum (or verified TEE exemption) before granting promotion or PoAI credit eligibility.
+         * @summary Commits a Plane-1 worker bee\'s execution result gated by its Quasar fencing token, mints a FIPS 204 ML-DSA-65 ComputeReceiptEnvelope, and evaluates 2-of-2 deterministic digest quorum (or verified TEE exemption) before granting promotion or PoAI credit eligibility.
+         * @param {ComputeCommunityReceiptReq} computeCommunityReceiptReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async submitCommunityReceipt(computeCommunityReceiptReq: ComputeCommunityReceiptReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeCommunityReceiptOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.submitCommunityReceipt(computeCommunityReceiptReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.submitCommunityReceipt']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Enqueues a job onto the caller org\'s canonical `gpu` fleet queue — targeting a specific linked machine (`gpu: \"dev_…\"` → queue `gpu:dev_…`) or broadcasting on `gpu` when `gpu` is omitted. `type` defaults to `research.bench` when omitted. Idempotent on `id`: re-submitting an existing job id returns that job without duplicating or resetting an active claim.
          * @summary Enqueues a job onto the caller org\'s canonical `gpu` fleet queue — targeting a specific linked machine (`gpu: \"dev_…\"` → queue `gpu:dev_…`) or broadcasting on `gpu` when `gpu` is omitted.
          * @param {ComputeJobSubmit} computeJobSubmit 
@@ -5306,6 +5464,19 @@ export const ComputeApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.upsertComputeProvider(computeProviderUpsertReq, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ComputeApi.upsertComputeProvider']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Validates a set of FIPS 204 ML-DSA-65 signed execution receipts offline against the compute plane\'s trusted public key and reports whether 2-of-2 deterministic digest agreement (or verified TEE exemption) is satisfied for promotion and PoAI credit.
+         * @summary Validates a set of FIPS 204 ML-DSA-65 signed execution receipts offline against the compute plane\'s trusted public key and reports whether 2-of-2 deterministic digest agreement (or verified TEE exemption) is satisfied for promotion and PoAI credit.
+         * @param {ComputeCommunityQuorumVerifyReq} computeCommunityQuorumVerifyReq 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async verifyCommunityQuorum(computeCommunityQuorumVerifyReq: ComputeCommunityQuorumVerifyReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ComputeQuorumDecision>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.verifyCommunityQuorum(computeCommunityQuorumVerifyReq, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ComputeApi.verifyCommunityQuorum']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -5357,6 +5528,16 @@ export const ComputeApiFactory = function (configuration?: Configuration, basePa
          */
         cancelGpuQueueJob(requestParameters: ComputeApiCancelGpuQueueJobRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeJobCanceled> {
             return localVarFp.cancelGpuQueueJob(requestParameters.id, requestParameters.computeJobCancel, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Admits an outbound-only Plane-1 community hanzod worker bee to execute an explicitly public, secret-free job in {oss-ci, open-research, free-sandbox}. Rejects private/corp jobs, secret-bearing jobs, and workers lacking ephemeral hanzo-vm isolation fail-closed with 403 Forbidden, caps the lease to <=15m, and returns a strictly stripped read-only scoped lease plus a FIPS 204 ML-DSA-65 claim receipt.
+         * @summary Admits an outbound-only Plane-1 community hanzod worker bee to execute an explicitly public, secret-free job in {oss-ci, open-research, free-sandbox}.
+         * @param {ComputeApiClaimCommunityWorkRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        claimCommunityWork(requestParameters: ComputeApiClaimCommunityWorkRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeCommunityClaimOut> {
+            return localVarFp.claimCommunityWork(requestParameters.computeCommunityClaimReq, options).then((request) => request(axios, basePath));
         },
         /**
          * Acquires an exclusive Quasar-backed lease with a strictly monotonic fencing token for one GPU job and emits an ML-DSA-65 signed claim receipt. Duplicate claims by contending workers fail closed with 409 Conflict; expired leases may be re-claimed with a strictly higher fencing token.
@@ -6210,6 +6391,16 @@ export const ComputeApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.scaleNodePool(requestParameters.clusterId, requestParameters.poolId, requestParameters.computePoolScale, options).then((request) => request(axios, basePath));
         },
         /**
+         * Commits a Plane-1 worker bee\'s execution result gated by its Quasar fencing token, mints a FIPS 204 ML-DSA-65 ComputeReceiptEnvelope, and evaluates 2-of-2 deterministic digest quorum (or verified TEE exemption) before granting promotion or PoAI credit eligibility.
+         * @summary Commits a Plane-1 worker bee\'s execution result gated by its Quasar fencing token, mints a FIPS 204 ML-DSA-65 ComputeReceiptEnvelope, and evaluates 2-of-2 deterministic digest quorum (or verified TEE exemption) before granting promotion or PoAI credit eligibility.
+         * @param {ComputeApiSubmitCommunityReceiptRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        submitCommunityReceipt(requestParameters: ComputeApiSubmitCommunityReceiptRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeCommunityReceiptOut> {
+            return localVarFp.submitCommunityReceipt(requestParameters.computeCommunityReceiptReq, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Enqueues a job onto the caller org\'s canonical `gpu` fleet queue — targeting a specific linked machine (`gpu: \"dev_…\"` → queue `gpu:dev_…`) or broadcasting on `gpu` when `gpu` is omitted. `type` defaults to `research.bench` when omitted. Idempotent on `id`: re-submitting an existing job id returns that job without duplicating or resetting an active claim.
          * @summary Enqueues a job onto the caller org\'s canonical `gpu` fleet queue — targeting a specific linked machine (`gpu: \"dev_…\"` → queue `gpu:dev_…`) or broadcasting on `gpu` when `gpu` is omitted.
          * @param {ComputeApiSubmitFleetJobRequest} requestParameters Request parameters.
@@ -6238,6 +6429,16 @@ export const ComputeApiFactory = function (configuration?: Configuration, basePa
          */
         upsertComputeProvider(requestParameters: ComputeApiUpsertComputeProviderRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeProviderView> {
             return localVarFp.upsertComputeProvider(requestParameters.computeProviderUpsertReq, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Validates a set of FIPS 204 ML-DSA-65 signed execution receipts offline against the compute plane\'s trusted public key and reports whether 2-of-2 deterministic digest agreement (or verified TEE exemption) is satisfied for promotion and PoAI credit.
+         * @summary Validates a set of FIPS 204 ML-DSA-65 signed execution receipts offline against the compute plane\'s trusted public key and reports whether 2-of-2 deterministic digest agreement (or verified TEE exemption) is satisfied for promotion and PoAI credit.
+         * @param {ComputeApiVerifyCommunityQuorumRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        verifyCommunityQuorum(requestParameters: ComputeApiVerifyCommunityQuorumRequest, options?: RawAxiosRequestConfig): AxiosPromise<ComputeQuorumDecision> {
+            return localVarFp.verifyCommunityQuorum(requestParameters.computeCommunityQuorumVerifyReq, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -6317,6 +6518,20 @@ export interface ComputeApiCancelGpuQueueJobRequest {
      * @memberof ComputeApiCancelGpuQueueJob
      */
     readonly computeJobCancel: ComputeJobCancel
+}
+
+/**
+ * Request parameters for claimCommunityWork operation in ComputeApi.
+ * @export
+ * @interface ComputeApiClaimCommunityWorkRequest
+ */
+export interface ComputeApiClaimCommunityWorkRequest {
+    /**
+     * 
+     * @type {ComputeCommunityClaimReq}
+     * @memberof ComputeApiClaimCommunityWork
+     */
+    readonly computeCommunityClaimReq: ComputeCommunityClaimReq
 }
 
 /**
@@ -7643,6 +7858,20 @@ export interface ComputeApiScaleNodePoolRequest {
 }
 
 /**
+ * Request parameters for submitCommunityReceipt operation in ComputeApi.
+ * @export
+ * @interface ComputeApiSubmitCommunityReceiptRequest
+ */
+export interface ComputeApiSubmitCommunityReceiptRequest {
+    /**
+     * 
+     * @type {ComputeCommunityReceiptReq}
+     * @memberof ComputeApiSubmitCommunityReceipt
+     */
+    readonly computeCommunityReceiptReq: ComputeCommunityReceiptReq
+}
+
+/**
  * Request parameters for submitFleetJob operation in ComputeApi.
  * @export
  * @interface ComputeApiSubmitFleetJobRequest
@@ -7682,6 +7911,20 @@ export interface ComputeApiUpsertComputeProviderRequest {
      * @memberof ComputeApiUpsertComputeProvider
      */
     readonly computeProviderUpsertReq: ComputeProviderUpsertReq
+}
+
+/**
+ * Request parameters for verifyCommunityQuorum operation in ComputeApi.
+ * @export
+ * @interface ComputeApiVerifyCommunityQuorumRequest
+ */
+export interface ComputeApiVerifyCommunityQuorumRequest {
+    /**
+     * 
+     * @type {ComputeCommunityQuorumVerifyReq}
+     * @memberof ComputeApiVerifyCommunityQuorum
+     */
+    readonly computeCommunityQuorumVerifyReq: ComputeCommunityQuorumVerifyReq
 }
 
 /**
@@ -7737,6 +7980,18 @@ export class ComputeApi extends BaseAPI {
      */
     public cancelGpuQueueJob(requestParameters: ComputeApiCancelGpuQueueJobRequest, options?: RawAxiosRequestConfig) {
         return ComputeApiFp(this.configuration).cancelGpuQueueJob(requestParameters.id, requestParameters.computeJobCancel, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Admits an outbound-only Plane-1 community hanzod worker bee to execute an explicitly public, secret-free job in {oss-ci, open-research, free-sandbox}. Rejects private/corp jobs, secret-bearing jobs, and workers lacking ephemeral hanzo-vm isolation fail-closed with 403 Forbidden, caps the lease to <=15m, and returns a strictly stripped read-only scoped lease plus a FIPS 204 ML-DSA-65 claim receipt.
+     * @summary Admits an outbound-only Plane-1 community hanzod worker bee to execute an explicitly public, secret-free job in {oss-ci, open-research, free-sandbox}.
+     * @param {ComputeApiClaimCommunityWorkRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public claimCommunityWork(requestParameters: ComputeApiClaimCommunityWorkRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).claimCommunityWork(requestParameters.computeCommunityClaimReq, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -8765,6 +9020,18 @@ export class ComputeApi extends BaseAPI {
     }
 
     /**
+     * Commits a Plane-1 worker bee\'s execution result gated by its Quasar fencing token, mints a FIPS 204 ML-DSA-65 ComputeReceiptEnvelope, and evaluates 2-of-2 deterministic digest quorum (or verified TEE exemption) before granting promotion or PoAI credit eligibility.
+     * @summary Commits a Plane-1 worker bee\'s execution result gated by its Quasar fencing token, mints a FIPS 204 ML-DSA-65 ComputeReceiptEnvelope, and evaluates 2-of-2 deterministic digest quorum (or verified TEE exemption) before granting promotion or PoAI credit eligibility.
+     * @param {ComputeApiSubmitCommunityReceiptRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public submitCommunityReceipt(requestParameters: ComputeApiSubmitCommunityReceiptRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).submitCommunityReceipt(requestParameters.computeCommunityReceiptReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Enqueues a job onto the caller org\'s canonical `gpu` fleet queue — targeting a specific linked machine (`gpu: \"dev_…\"` → queue `gpu:dev_…`) or broadcasting on `gpu` when `gpu` is omitted. `type` defaults to `research.bench` when omitted. Idempotent on `id`: re-submitting an existing job id returns that job without duplicating or resetting an active claim.
      * @summary Enqueues a job onto the caller org\'s canonical `gpu` fleet queue — targeting a specific linked machine (`gpu: \"dev_…\"` → queue `gpu:dev_…`) or broadcasting on `gpu` when `gpu` is omitted.
      * @param {ComputeApiSubmitFleetJobRequest} requestParameters Request parameters.
@@ -8798,6 +9065,18 @@ export class ComputeApi extends BaseAPI {
      */
     public upsertComputeProvider(requestParameters: ComputeApiUpsertComputeProviderRequest, options?: RawAxiosRequestConfig) {
         return ComputeApiFp(this.configuration).upsertComputeProvider(requestParameters.computeProviderUpsertReq, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Validates a set of FIPS 204 ML-DSA-65 signed execution receipts offline against the compute plane\'s trusted public key and reports whether 2-of-2 deterministic digest agreement (or verified TEE exemption) is satisfied for promotion and PoAI credit.
+     * @summary Validates a set of FIPS 204 ML-DSA-65 signed execution receipts offline against the compute plane\'s trusted public key and reports whether 2-of-2 deterministic digest agreement (or verified TEE exemption) is satisfied for promotion and PoAI credit.
+     * @param {ComputeApiVerifyCommunityQuorumRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ComputeApi
+     */
+    public verifyCommunityQuorum(requestParameters: ComputeApiVerifyCommunityQuorumRequest, options?: RawAxiosRequestConfig) {
+        return ComputeApiFp(this.configuration).verifyCommunityQuorum(requestParameters.computeCommunityQuorumVerifyReq, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

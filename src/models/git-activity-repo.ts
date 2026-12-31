@@ -39,11 +39,11 @@ export interface GitActivityRepo {
      */
     'description'?: string;
     /**
-     * Forge is its page on Hanzo Factory.
+     * Factory is its page on Hanzo Factory.
      * @type {string}
      * @memberof GitActivityRepo
      */
-    'forge'?: string;
+    'factory'?: string;
     /**
      * Fork is whether GitHub calls it a fork.
      * @type {boolean}

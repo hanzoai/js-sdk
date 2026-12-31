@@ -25,6 +25,18 @@ export interface ScienceZooGatePatch {
      * @type {string}
      * @memberof ScienceZooGatePatch
      */
+    'artifact_revision'?: string;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceZooGatePatch
+     */
+    'certified'?: boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceZooGatePatch
+     */
     'detail'?: string;
     /**
      * 
@@ -32,6 +44,12 @@ export interface ScienceZooGatePatch {
      * @memberof ScienceZooGatePatch
      */
     'gate'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceZooGatePatch
+     */
+    'measured_sha256'?: string;
     /**
      * 
      * @type {string}

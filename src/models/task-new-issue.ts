@@ -30,7 +30,7 @@ export interface TaskNewIssue {
      */
     'description'?: string;
     /**
-     * Key is the board — the repository name, from the path. `owner/name`, or `github.com/owner/name`, names a repository on GitHub that no board on the forge stands for.
+     * Key is the board — the repository name, from the path. `owner/name`, or `github.com/owner/name`, names a repository on GitHub that no board on Hanzo Factory stands for.
      * @type {string}
      * @memberof TaskNewIssue
      */

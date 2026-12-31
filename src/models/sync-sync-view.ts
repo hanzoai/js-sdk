@@ -57,7 +57,7 @@ export interface SyncSyncView {
      */
     'kind'?: string;
     /**
-     * Native is the repo link\'s copy on Hanzo Factory: where it lives and how it stands. Absent for an account link, and absent when Hanzo Factory could not be read — an unread forge is not reported as a healthy one.
+     * Native is the repo link\'s copy on Hanzo Factory: where it lives and how it stands. Absent for an account link, and absent when Hanzo Factory could not be read — an unread Hanzo Factory is not reported as a healthy one.
      * @type {SyncNativeView}
      * @memberof SyncSyncView
      */

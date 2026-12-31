@@ -318,7 +318,7 @@ export SPEC=~/work/hanzo/cloud/openapi.yaml   # the document, by value
 ```
 
 Drop `SPEC` and the driver fetches the ref `.spec-lock` names, which needs a
-forge token; passing the document by value is the offline route. Every generator
+Factory token; passing the document by value is the offline route. Every generator
 knob lives once, in that repo's `generate.py` and `sdks.yaml`.
 
 `.generated` lists what the driver owns. A file it does not name is this repo's

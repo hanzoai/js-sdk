@@ -21,9 +21,6 @@ import type { ScienceZooGPUSummary } from './science-zoo-gpusummary';
 import type { ScienceZooGateSpec } from './science-zoo-gate-spec';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { ScienceZooGenerationSummary } from './science-zoo-generation-summary';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { ScienceZooKPIs } from './science-zoo-kpis';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -64,10 +61,10 @@ export interface ScienceZooHomeOut {
     'generated_at'?: string;
     /**
      * 
-     * @type {Array<ScienceZooGenerationSummary>}
+     * @type {Array<any>}
      * @memberof ScienceZooHomeOut
      */
-    'generations'?: Array<ScienceZooGenerationSummary>;
+    'generations'?: Array<any>;
     /**
      * 
      * @type {ScienceZooGPUSummary}
@@ -94,10 +91,10 @@ export interface ScienceZooHomeOut {
     'recent_updates'?: Array<ScienceZooUpdateEntry>;
     /**
      * 
-     * @type {Array<ScienceZooGenerationSummary>}
+     * @type {Array<any>}
      * @memberof ScienceZooHomeOut
      */
-    'specialists'?: Array<ScienceZooGenerationSummary>;
+    'specialists'?: Array<any>;
     /**
      * 
      * @type {string}

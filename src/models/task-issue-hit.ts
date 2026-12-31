@@ -63,7 +63,7 @@ export interface TaskIssueHit {
      */
     'repo'?: string;
     /**
-     * Source is which surface opened it: team, git, crm, helpdesk, cms or agent. \"git\" is how the mirrored forge and GitHub rows are spelled.
+     * Source is which surface opened it: team, git, crm, helpdesk, cms or agent. \"git\" is how the mirrored Hanzo Factory and GitHub rows are spelled.
      * @type {string}
      * @memberof TaskIssueHit
      */

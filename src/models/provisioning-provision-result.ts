@@ -45,7 +45,7 @@ export interface ProvisioningProvisionResult {
      */
     'id'?: string;
     /**
-     * Kind is the product provisioned: sql, vector, datastore, kv, search, s3 or docdb. It is the route that was called, not a body field.
+     * Kind is the product provisioned: sql, kv, datastore, vector, search, or s3. It is the route that was called, not a body field.
      * @type {string}
      * @memberof ProvisioningProvisionResult
      */

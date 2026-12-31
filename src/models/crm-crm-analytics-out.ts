@@ -18,6 +18,9 @@
 import type { CrmCrmChannelMetric } from './crm-crm-channel-metric';
 // May contain unused imports in some cases
 // @ts-ignore
+import type { CrmCrmCommerceSummary } from './crm-crm-commerce-summary';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { CrmCrmOutreachFunnel } from './crm-crm-outreach-funnel';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -25,6 +28,9 @@ import type { CrmCrmPipelineSummary } from './crm-crm-pipeline-summary';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { CrmCrmTaskMetrics } from './crm-crm-task-metrics';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { CrmCrmWarehouseSummary } from './crm-crm-warehouse-summary';
 
 /**
  * 
@@ -50,6 +56,12 @@ export interface CrmCrmAnalyticsOut {
      * @memberof CrmCrmAnalyticsOut
      */
     'channels'?: Array<CrmCrmChannelMetric>;
+    /**
+     * Commerce summarizes customer LTV, orders, refunds, store credit, and RFM segmentation.
+     * @type {CrmCrmCommerceSummary}
+     * @memberof CrmCrmAnalyticsOut
+     */
+    'commerce'?: CrmCrmCommerceSummary;
     /**
      * CompaniesCount is the total number of companies in the organization\'s CRM.
      * @type {number}
@@ -92,6 +104,12 @@ export interface CrmCrmAnalyticsOut {
      * @memberof CrmCrmAnalyticsOut
      */
     'tasks'?: CrmCrmTaskMetrics;
+    /**
+     * Warehouse summarizes Insights and commerce metrics queried from Hanzo Datastore when configured.
+     * @type {CrmCrmWarehouseSummary}
+     * @memberof CrmCrmAnalyticsOut
+     */
+    'warehouse'?: CrmCrmWarehouseSummary;
     /**
      * WinRate is the overall closed win rate across included pipelines.
      * @type {number}

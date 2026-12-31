@@ -63,6 +63,18 @@ export interface ComputeGpuJobClaimReq {
      */
     'run_id'?: string;
     /**
+     * Sandbox optionally declares the claiming worker\'s isolation runtime (e.g. \"hanzo-vm\").
+     * @type {string}
+     * @memberof ComputeGpuJobClaimReq
+     */
+    'sandbox'?: string;
+    /**
+     * TrustPlane optionally declares the claiming worker\'s trust plane (\"corp-private\" or \"community-oss\"); Plane-1 workers are rejected fail-closed on corp-private GPU queues.
+     * @type {string}
+     * @memberof ComputeGpuJobClaimReq
+     */
+    'trust_plane'?: string;
+    /**
      * WorkerID identifies the claiming compute worker node; defaults to the authenticated principal when omitted.
      * @type {string}
      * @memberof ComputeGpuJobClaimReq

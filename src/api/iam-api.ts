@@ -146,10 +146,6 @@ import type { IamRolesDeleteOutput } from '../models';
 // @ts-ignore
 import type { IamRolesListOutput } from '../models';
 // @ts-ignore
-import type { IamRunnerCredentialInput } from '../models';
-// @ts-ignore
-import type { IamRunnerCredentialOutput } from '../models';
-// @ts-ignore
 import type { IamSendOutput } from '../models';
 // @ts-ignore
 import type { IamSession } from '../models';
@@ -5556,46 +5552,6 @@ export const IamApiAxiosParamCreator = function (configuration?: Configuration) 
         },
         /**
          * 
-         * @summary Mint a runner credential for an organization
-         * @param {IamRunnerCredentialInput} iamRunnerCredentialInput 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        postIamServiceAccountsRunner: async (iamRunnerCredentialInput: IamRunnerCredentialInput, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'iamRunnerCredentialInput' is not null or undefined
-            assertParamExists('postIamServiceAccountsRunner', 'iamRunnerCredentialInput', iamRunnerCredentialInput)
-            const localVarPath = `/v1/iam/service-accounts/runner`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(iamRunnerCredentialInput, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
          * @summary Bootstrap the initial owner=admin account using the one-time setup token
          * @param {IamSetupRequest} iamSetupRequest 
          * @param {*} [options] Override http request option.
@@ -9318,19 +9274,6 @@ export const IamApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary Mint a runner credential for an organization
-         * @param {IamRunnerCredentialInput} iamRunnerCredentialInput 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async postIamServiceAccountsRunner(iamRunnerCredentialInput: IamRunnerCredentialInput, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<IamRunnerCredentialOutput>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.postIamServiceAccountsRunner(iamRunnerCredentialInput, options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['IamApi.postIamServiceAccountsRunner']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
          * @summary Bootstrap the initial owner=admin account using the one-time setup token
          * @param {IamSetupRequest} iamSetupRequest 
          * @param {*} [options] Override http request option.
@@ -11272,16 +11215,6 @@ export const IamApiFactory = function (configuration?: Configuration, basePath?:
          */
         postIamServiceAccountsByNameKeys(requestParameters: IamApiPostIamServiceAccountsByNameKeysRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.postIamServiceAccountsByNameKeys(requestParameters.name, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @summary Mint a runner credential for an organization
-         * @param {IamApiPostIamServiceAccountsRunnerRequest} requestParameters Request parameters.
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        postIamServiceAccountsRunner(requestParameters: IamApiPostIamServiceAccountsRunnerRequest, options?: RawAxiosRequestConfig): AxiosPromise<IamRunnerCredentialOutput> {
-            return localVarFp.postIamServiceAccountsRunner(requestParameters.iamRunnerCredentialInput, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -13307,20 +13240,6 @@ export interface IamApiPostIamServiceAccountsByNameKeysRequest {
      * @memberof IamApiPostIamServiceAccountsByNameKeys
      */
     readonly name: string
-}
-
-/**
- * Request parameters for postIamServiceAccountsRunner operation in IamApi.
- * @export
- * @interface IamApiPostIamServiceAccountsRunnerRequest
- */
-export interface IamApiPostIamServiceAccountsRunnerRequest {
-    /**
-     * 
-     * @type {IamRunnerCredentialInput}
-     * @memberof IamApiPostIamServiceAccountsRunner
-     */
-    readonly iamRunnerCredentialInput: IamRunnerCredentialInput
 }
 
 /**
@@ -15835,18 +15754,6 @@ export class IamApi extends BaseAPI {
      */
     public postIamServiceAccountsByNameKeys(requestParameters: IamApiPostIamServiceAccountsByNameKeysRequest, options?: RawAxiosRequestConfig) {
         return IamApiFp(this.configuration).postIamServiceAccountsByNameKeys(requestParameters.name, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @summary Mint a runner credential for an organization
-     * @param {IamApiPostIamServiceAccountsRunnerRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof IamApi
-     */
-    public postIamServiceAccountsRunner(requestParameters: IamApiPostIamServiceAccountsRunnerRequest, options?: RawAxiosRequestConfig) {
-        return IamApiFp(this.configuration).postIamServiceAccountsRunner(requestParameters.iamRunnerCredentialInput, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

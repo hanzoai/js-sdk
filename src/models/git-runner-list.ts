@@ -33,7 +33,7 @@ export interface GitRunnerList {
      */
     'data'?: Array<GitRunnerView>;
     /**
-     * Fault says why Hanzo Factory\'s runners are missing from this answer, when the forge could not be read; the daemons here are listed either way.
+     * Fault says why Hanzo Factory\'s runners are missing from this answer, when Hanzo Factory could not be read; the daemons here are listed either way.
      * @type {string}
      * @memberof GitRunnerList
      */

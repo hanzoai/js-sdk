@@ -58,6 +58,8 @@ import type { ScienceBenchmarkSubmitOut } from '../models';
 // @ts-ignore
 import type { ScienceBenchmarkSummaryOut } from '../models';
 // @ts-ignore
+import type { ScienceBenchmarksOut } from '../models';
+// @ts-ignore
 import type { ScienceBetaBoard } from '../models';
 // @ts-ignore
 import type { ScienceBoard } from '../models';
@@ -74,6 +76,8 @@ import type { ScienceCanonicalProtocolSpec } from '../models';
 // @ts-ignore
 import type { ScienceChainOut } from '../models';
 // @ts-ignore
+import type { ScienceChallengesOut } from '../models';
+// @ts-ignore
 import type { ScienceClaimLeaseIn } from '../models';
 // @ts-ignore
 import type { ScienceClaimsOut } from '../models';
@@ -85,6 +89,8 @@ import type { ScienceCommonsOut } from '../models';
 import type { ScienceCompareOut } from '../models';
 // @ts-ignore
 import type { ScienceConfirmWeightAuditIn } from '../models';
+// @ts-ignore
+import type { ScienceContributionsOut } from '../models';
 // @ts-ignore
 import type { ScienceCreateBody } from '../models';
 // @ts-ignore
@@ -104,17 +110,31 @@ import type { ScienceDatasetsOut } from '../models';
 // @ts-ignore
 import type { ScienceDecideBody } from '../models';
 // @ts-ignore
+import type { ScienceEvaluationsOut } from '../models';
+// @ts-ignore
 import type { ScienceEvaluatorList } from '../models';
 // @ts-ignore
 import type { ScienceEvaluatorReq } from '../models';
 // @ts-ignore
 import type { ScienceEvaluatorView } from '../models';
 // @ts-ignore
+import type { ScienceEvolutionDeltaOut } from '../models';
+// @ts-ignore
+import type { ScienceEvolutionDeltasOut } from '../models';
+// @ts-ignore
+import type { ScienceEvolutionRoundOut } from '../models';
+// @ts-ignore
+import type { ScienceEvolutionRoundsOut } from '../models';
+// @ts-ignore
 import type { ScienceExperimentList } from '../models';
+// @ts-ignore
+import type { ScienceExperimentsOut } from '../models';
 // @ts-ignore
 import type { ScienceFamiliesOut } from '../models';
 // @ts-ignore
 import type { ScienceFamilyDetailOut } from '../models';
+// @ts-ignore
+import type { ScienceFederatedDeltaEnvelope } from '../models';
 // @ts-ignore
 import type { ScienceFederatedOut } from '../models';
 // @ts-ignore
@@ -160,11 +180,15 @@ import type { ScienceModelDetailOut } from '../models';
 // @ts-ignore
 import type { ScienceModelsOut } from '../models';
 // @ts-ignore
+import type { ScienceNetworkOut } from '../models';
+// @ts-ignore
 import type { ScienceOperation } from '../models';
 // @ts-ignore
 import type { ScienceOperationIn } from '../models';
 // @ts-ignore
 import type { ScienceOperationList } from '../models';
+// @ts-ignore
+import type { ScienceOptimizationsOut } from '../models';
 // @ts-ignore
 import type { ScienceOptinView } from '../models';
 // @ts-ignore
@@ -175,6 +199,8 @@ import type { ScienceOrgOptinView } from '../models';
 import type { ScienceOverviewOut } from '../models';
 // @ts-ignore
 import type { SciencePairing } from '../models';
+// @ts-ignore
+import type { SciencePapersOut } from '../models';
 // @ts-ignore
 import type { SciencePayoutsOut } from '../models';
 // @ts-ignore
@@ -206,11 +232,17 @@ import type { SciencePutClaimsIn } from '../models';
 // @ts-ignore
 import type { SciencePutClaimsOut } from '../models';
 // @ts-ignore
+import type { ScienceReceiptsOut } from '../models';
+// @ts-ignore
 import type { ScienceReleaseIndexOut } from '../models';
 // @ts-ignore
 import type { ScienceReleaseLeaseIn } from '../models';
 // @ts-ignore
+import type { ScienceReleasesOut } from '../models';
+// @ts-ignore
 import type { ScienceRenewLeaseIn } from '../models';
+// @ts-ignore
+import type { ScienceReplicationsOut } from '../models';
 // @ts-ignore
 import type { ScienceResearchAllocationUpdate } from '../models';
 // @ts-ignore
@@ -219,6 +251,8 @@ import type { ScienceResearchAllocationView } from '../models';
 import type { ScienceReviewIn } from '../models';
 // @ts-ignore
 import type { ScienceReviewOut } from '../models';
+// @ts-ignore
+import type { ScienceRewardsOut } from '../models';
 // @ts-ignore
 import type { ScienceRun } from '../models';
 // @ts-ignore
@@ -270,15 +304,21 @@ import type { ScienceUpdateGenerationIn } from '../models';
 // @ts-ignore
 import type { ScienceUpdatesOut } from '../models';
 // @ts-ignore
+import type { ScienceUpsertEvolutionRoundIn } from '../models';
+// @ts-ignore
 import type { ScienceUpsertWeightAuditIn } from '../models';
 // @ts-ignore
 import type { ScienceUserOptinReq } from '../models';
 // @ts-ignore
 import type { ScienceUserOptinView } from '../models';
 // @ts-ignore
+import type { ScienceVerificationsOut } from '../models';
+// @ts-ignore
 import type { ScienceWeightAuditOut } from '../models';
 // @ts-ignore
 import type { ScienceZooAncestorsOut } from '../models';
+// @ts-ignore
+import type { ScienceZooClaimsOut } from '../models';
 // @ts-ignore
 import type { ScienceZooDescendantsOut } from '../models';
 // @ts-ignore
@@ -289,6 +329,8 @@ import type { ScienceZooGenerationDetailOut } from '../models';
 import type { ScienceZooGenerationsOut } from '../models';
 // @ts-ignore
 import type { ScienceZooHomeOut } from '../models';
+// @ts-ignore
+import type { ScienceZooHypothesesOut } from '../models';
 // @ts-ignore
 import type { ScienceZooPublishUpdateIn } from '../models';
 // @ts-ignore
@@ -2960,6 +3002,56 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Returns canonical benchmark specifications and live observed run coverage from the Science Ledger.
+         * @summary Returns canonical benchmark specifications and live observed run coverage from the Science Ledger.
+         * @param {string} [project] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooBenchmarks: async (project?: string, q?: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/benchmarks`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (project !== undefined) {
+                localVarQueryParameter['project'] = project;
+            }
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Returns live on-chain Zoo/Hanzo L1 and Quasar consensus state (15s TTL cached, graceful degradation on timeout), the newest Proof-of-AI claims the Hanzo chain settled, and ZIP links.
          * @summary Returns live on-chain Zoo/Hanzo L1 and Quasar consensus state (15s TTL cached, graceful degradation on timeout), the newest Proof-of-AI claims the Hanzo chain settled, and ZIP links.
          * @param {*} [options] Override http request option.
@@ -2977,6 +3069,121 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns open scientific challenges and benchmark tracks grounded in live Science Ledger studies and benchmarks.
+         * @summary Returns open scientific challenges and benchmark tracks grounded in live Science Ledger studies and benchmarks.
+         * @param {string} [status] 
+         * @param {string} [domain] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooChallenges: async (status?: string, domain?: string, q?: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/challenges`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (domain !== undefined) {
+                localVarQueryParameter['domain'] = domain;
+            }
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns curated editorial claims (excluding private Zen 8 on public reads) and verified scientific discovery claims from the Science Ledger.
+         * @summary Returns curated editorial claims (excluding private Zen 8 on public reads) and verified scientific discovery claims from the Science Ledger.
+         * @param {string} [model] 
+         * @param {string} [track] 
+         * @param {string} [kind] editorial | confirmed_improvement | falsified
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooClaims: async (model?: string, track?: string, kind?: string, q?: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/claims`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (model !== undefined) {
+                localVarQueryParameter['model'] = model;
+            }
+
+            if (track !== undefined) {
+                localVarQueryParameter['track'] = track;
+            }
+
+            if (kind !== undefined) {
+                localVarQueryParameter['kind'] = kind;
+            }
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
 
 
     
@@ -3089,6 +3296,66 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Returns verified scientific, commons, and on-chain PoAI contributions.
+         * @summary Returns verified scientific, commons, and on-chain PoAI contributions.
+         * @param {string} [kind] run | commons | poai_anchor
+         * @param {string} [contributor] 
+         * @param {string} [domain] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooContributions: async (kind?: string, contributor?: string, domain?: string, q?: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/contributions`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (kind !== undefined) {
+                localVarQueryParameter['kind'] = kind;
+            }
+
+            if (contributor !== undefined) {
+                localVarQueryParameter['contributor'] = contributor;
+            }
+
+            if (domain !== undefined) {
+                localVarQueryParameter['domain'] = domain;
+            }
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Self-contained interactive dark research dashboard covering all 10 AI species (Zen 1–8, Kai, Enso, Sekai, Jin, Satori, Zoo, Search, Guard, Agents), 12/12 dual-format hanzo-gate readiness, live SSE status feed, and authenticated management controls.
          * @summary Serve the Hanzo × Zoo Global AI Zoo Dashboard
          * @param {*} [options] Override http request option.
@@ -3143,6 +3410,258 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
 
             if (domain !== undefined) {
                 localVarQueryParameter['domain'] = domain;
+            }
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns visible benchmark evaluation records from the Science Ledger.
+         * @summary Returns visible benchmark evaluation records from the Science Ledger.
+         * @param {string} [model] 
+         * @param {string} [benchmark] 
+         * @param {string} [study] 
+         * @param {string} [split] 
+         * @param {string} [outcome] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooEvaluations: async (model?: string, benchmark?: string, study?: string, split?: string, outcome?: string, q?: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/evaluations`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (model !== undefined) {
+                localVarQueryParameter['model'] = model;
+            }
+
+            if (benchmark !== undefined) {
+                localVarQueryParameter['benchmark'] = benchmark;
+            }
+
+            if (study !== undefined) {
+                localVarQueryParameter['study'] = study;
+            }
+
+            if (split !== undefined) {
+                localVarQueryParameter['split'] = split;
+            }
+
+            if (outcome !== undefined) {
+                localVarQueryParameter['outcome'] = outcome;
+            }
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Serves GET /v1/zoo/evolution/deltas?round_id=...&limit=... — returns bounded, strictly sanitized public delta receipts (never raw filesystem paths or PII).
+         * @summary Serves GET /v1/zoo/evolution/deltas?round_id=...&limit=...
+         * @param {string} [roundId] 
+         * @param {string} [status] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooEvolutionDeltas: async (roundId?: string, status?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/evolution/deltas`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (roundId !== undefined) {
+                localVarQueryParameter['round_id'] = roundId;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Serves GET /v1/zoo/evolution/rounds — public list of Zen 8 federated evolution rounds with truthful delta counts and active round pointer.
+         * @summary Serves GET /v1/zoo/evolution/rounds — public list of Zen 8 federated evolution rounds with truthful delta counts and active round pointer.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooEvolutionRounds: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/evolution/rounds`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Serves GET /v1/zoo/evolution/rounds/active — auto-discovery endpoint for opted-in `zoo.network` nodes.
+         * @summary Serves GET /v1/zoo/evolution/rounds/active — auto-discovery endpoint for opted-in `zoo.network` nodes.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooEvolutionRoundsActive: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/evolution/rounds/active`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns visible experiment records from the Science Ledger.
+         * @summary Returns visible experiment records from the Science Ledger.
+         * @param {string} [project] 
+         * @param {string} [kind] 
+         * @param {string} [subject] 
+         * @param {string} [status] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooExperiments: async (project?: string, kind?: string, subject?: string, status?: string, q?: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/experiments`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (project !== undefined) {
+                localVarQueryParameter['project'] = project;
+            }
+
+            if (kind !== undefined) {
+                localVarQueryParameter['kind'] = kind;
+            }
+
+            if (subject !== undefined) {
+                localVarQueryParameter['subject'] = subject;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
             }
 
             if (q !== undefined) {
@@ -3529,6 +4048,61 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Returns registered research hypotheses/studies from the Science Ledger with linked run, confirmation, falsification, and replication counts.
+         * @summary Returns registered research hypotheses/studies from the Science Ledger with linked run, confirmation, falsification, and replication counts.
+         * @param {string} [project] 
+         * @param {string} [status] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooHypotheses: async (project?: string, status?: string, q?: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/hypotheses`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (project !== undefined) {
+                localVarQueryParameter['project'] = project;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Returns cross-model Shared Memory Banks mountable across compatible Zoo models and monetizable on zoo.network.
          * @summary Returns cross-model Shared Memory Banks mountable across compatible Zoo models and monetizable on zoo.network.
          * @param {string} [kind] 
@@ -3732,6 +4306,194 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
+         * Returns verified formats, weight audits, HF repositories, and linked Science Ledger artifacts for one model ID. Strictly redacts private Zen 8 on public reads.
+         * @summary Returns verified formats, weight audits, HF repositories, and linked Science Ledger artifacts for one model ID.
+         * @param {string} id 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooModelsByIdArtifacts: async (id: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getZooModelsByIdArtifacts', 'id', id)
+            const localVarPath = `/v1/zoo/models/{id}/artifacts`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns provenance, upstream ancestors, and downstream descendants for one model ID. Strictly redacts private Zen 8 on public reads.
+         * @summary Returns provenance, upstream ancestors, and downstream descendants for one model ID.
+         * @param {string} id 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooModelsByIdLineage: async (id: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getZooModelsByIdLineage', 'id', id)
+            const localVarPath = `/v1/zoo/models/{id}/lineage`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the unified Open Intelligence Network overview across commons, federated DSO rounds, contributions, challenges, verifications, PoAI rewards, and live chain state.
+         * @summary Returns the unified Open Intelligence Network overview across commons, federated DSO rounds, contributions, challenges, verifications, PoAI rewards, and live chain state.
+         * @param {string} [org] Org optionally selects the target organization (defaults to the public org \&quot;hanzo\&quot; for public reads, or the caller\&#39;s acting org when authenticated).
+         * @param {boolean} [includePrivate] IncludePrivate requests private lab runs, studies, datasets, and org/personal memory banks. Refused 403 unless the caller is a SuperAdmin (owner&#x3D;&#x3D;\&quot;admin\&quot;) or authenticated into the target organization.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooNetwork: async (org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/network`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns recorded model, quantization, evolution, and inference optimization runs/experiments from the Science Ledger.
+         * @summary Returns recorded model, quantization, evolution, and inference optimization runs/experiments from the Science Ledger.
+         * @param {string} [model] 
+         * @param {string} [domain] 
+         * @param {string} [study] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooOptimizations: async (model?: string, domain?: string, study?: string, q?: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/optimizations`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (model !== undefined) {
+                localVarQueryParameter['model'] = model;
+            }
+
+            if (domain !== undefined) {
+                localVarQueryParameter['domain'] = domain;
+            }
+
+            if (study !== undefined) {
+                localVarQueryParameter['study'] = study;
+            }
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Returns the aggregated Zoo summary across models, studies, runs, datasets, verified discoveries, Satori milestones, federated DSO status, shared memory banks / social commons, and live chain state.
          * @summary Returns the aggregated Zoo summary across models, studies, runs, datasets, verified discoveries, Satori milestones, federated DSO status, shared memory banks / social commons, and live chain state.
          * @param {string} [org] Org optionally selects the target organization (defaults to the public org \&quot;hanzo\&quot; for public reads, or the caller\&#39;s acting org when authenticated).
@@ -3751,6 +4513,116 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns recorded papers, manuscript artifacts, and benchmark citations from the Science Ledger (returns empty list when none are recorded).
+         * @summary Returns recorded papers, manuscript artifacts, and benchmark citations from the Science Ledger (returns empty list when none are recorded).
+         * @param {string} [study] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooPapers: async (study?: string, q?: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/papers`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (study !== undefined) {
+                localVarQueryParameter['study'] = study;
+            }
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns verifiable gate receipts (publicly gated behind dual-format certification + publish_gate_receipts), weight audit digests, Science Ledger evidence/artifact digests, and on-chain PoAI anchors.
+         * @summary Returns verifiable gate receipts (publicly gated behind dual-format certification + publish_gate_receipts), weight audit digests, Science Ledger evidence/artifact digests, and on-chain PoAI anchors.
+         * @param {string} [kind] gate | weight_audit | evidence | artifact | poai_anchor
+         * @param {string} [model] 
+         * @param {string} [runId] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooReceipts: async (kind?: string, model?: string, runId?: string, q?: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/receipts`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (kind !== undefined) {
+                localVarQueryParameter['kind'] = kind;
+            }
+
+            if (model !== undefined) {
+                localVarQueryParameter['model'] = model;
+            }
+
+            if (runId !== undefined) {
+                localVarQueryParameter['run_id'] = runId;
+            }
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
 
             if (org !== undefined) {
                 localVarQueryParameter['org'] = org;
@@ -3810,6 +4682,181 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
 
             if (confirmed !== undefined) {
                 localVarQueryParameter['confirmed'] = confirmed;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns model release certification records derived strictly from paired G1-G12 gates, matching artifact revision, and publication policy. Strictly excludes private Zen 8 on public reads.
+         * @summary Returns model release certification records derived strictly from paired G1-G12 gates, matching artifact revision, and publication policy.
+         * @param {string} [family] 
+         * @param {string} [model] 
+         * @param {string} [status] 
+         * @param {string} [certified] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooReleases: async (family?: string, model?: string, status?: string, certified?: string, q?: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/releases`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (family !== undefined) {
+                localVarQueryParameter['family'] = family;
+            }
+
+            if (model !== undefined) {
+                localVarQueryParameter['model'] = model;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (certified !== undefined) {
+                localVarQueryParameter['certified'] = certified;
+            }
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns independent replication runs from the Science Ledger.
+         * @summary Returns independent replication runs from the Science Ledger.
+         * @param {string} [model] 
+         * @param {string} [benchmark] 
+         * @param {string} [replicatedFrom] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooReplications: async (model?: string, benchmark?: string, replicatedFrom?: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/replications`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (model !== undefined) {
+                localVarQueryParameter['model'] = model;
+            }
+
+            if (benchmark !== undefined) {
+                localVarQueryParameter['benchmark'] = benchmark;
+            }
+
+            if (replicatedFrom !== undefined) {
+                localVarQueryParameter['replicated_from'] = replicatedFrom;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns settled on-chain PoAI rewards and Science Ledger scientific credit entries (crediting both confirmed improvements and falsifications without fabricating token payouts).
+         * @summary Returns settled on-chain PoAI rewards and Science Ledger scientific credit entries (crediting both confirmed improvements and falsifications without fabricating token payouts).
+         * @param {string} [status] settled_on_chain | ledger_recorded
+         * @param {string} [kind] poai_anchor | confirmed_improvement | falsification
+         * @param {string} [recipient] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooRewards: async (status?: string, kind?: string, recipient?: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/rewards`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (kind !== undefined) {
+                localVarQueryParameter['kind'] = kind;
+            }
+
+            if (recipient !== undefined) {
+                localVarQueryParameter['recipient'] = recipient;
             }
 
             if (org !== undefined) {
@@ -3941,10 +4988,6 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
             if (org !== undefined) {
                 localVarQueryParameter['org'] = org;
             }
@@ -3988,10 +5031,6 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
             if (org !== undefined) {
                 localVarQueryParameter['org'] = org;
@@ -4038,10 +5077,6 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
             if (relation !== undefined) {
                 localVarQueryParameter['relation'] = relation;
             }
@@ -4053,6 +5088,36 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
             if (includePrivate !== undefined) {
                 localVarQueryParameter['include_private'] = includePrivate;
             }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Streams sanitized public Zoo events (updates, gate milestones, releases) over text/event-stream backed directly by sdk/bus. Private research events (including Zen 8, internal hostnames, LAN IPs, and fleet heartbeats) are never emitted on the public stream. Passing ?include_private=true requires an authenticated organization member or SuperAdmin caller (403 otherwise).
+         * @summary Stream live Zoo events as Server-Sent Events
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooStream: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/stream`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
 
 
     
@@ -4109,6 +5174,61 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
 
             if (limit !== undefined) {
                 localVarQueryParameter['limit'] = limit;
+            }
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+            if (includePrivate !== undefined) {
+                localVarQueryParameter['include_private'] = includePrivate;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns independent weight audit, provenance, replication, and on-chain PoAI verification records.
+         * @summary Returns independent weight audit, provenance, replication, and on-chain PoAI verification records.
+         * @param {string} [kind] weight_audit | run_provenance | replication | poai_anchor
+         * @param {string} [status] 
+         * @param {string} [model] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooVerifications: async (kind?: string, status?: string, model?: string, org?: string, includePrivate?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/zoo/verifications`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (kind !== undefined) {
+                localVarQueryParameter['kind'] = kind;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (model !== undefined) {
+                localVarQueryParameter['model'] = model;
             }
 
             if (org !== undefined) {
@@ -5068,6 +6188,86 @@ export const ScienceApiAxiosParamCreator = function (configuration?: Configurati
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(scienceAgentHeartbeatIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Serves POST /v1/zoo/evolution/deltas — accepts an authenticated, opt-in `zen8-fed-delta/v1` `FederatedDeltaEnvelope`, applies fail-closed privacy, schema, CR/LF, SHA-256, non-zero norm, exact NIST FIPS 204 ML-DSA-65 length, Frobenius, and 3-way Sybil checks, stores it pending `hanzo-evo federate verify-delta` & `aggregate-round`, and publishes `federated_delta_submitted`.
+         * @summary Serves POST /v1/zoo/evolution/deltas — accepts an authenticated, opt-in `zen8-fed-delta/v1` `FederatedDeltaEnvelope`, applies fail-closed privacy, schema, CR/LF, SHA-256, non-zero norm, exact NIST FIPS 204 ML-DSA-65 length, Frobenius, and 3-way Sybil checks, stores it pending `hanzo-evo federate verify-delta` & `aggregate-round`, and publishes `federated_delta_submitted`.
+         * @param {ScienceFederatedDeltaEnvelope} scienceFederatedDeltaEnvelope 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooEvolutionDeltas: async (scienceFederatedDeltaEnvelope: ScienceFederatedDeltaEnvelope, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'scienceFederatedDeltaEnvelope' is not null or undefined
+            assertParamExists('postZooEvolutionDeltas', 'scienceFederatedDeltaEnvelope', scienceFederatedDeltaEnvelope)
+            const localVarPath = `/v1/zoo/evolution/deltas`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceFederatedDeltaEnvelope, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Serves POST /v1/zoo/evolution/rounds — strictly admin-authenticated (SuperAdmin or hanzo org admin via requireFrontierWriter) to open or update a round.
+         * @summary Serves POST /v1/zoo/evolution/rounds — strictly admin-authenticated (SuperAdmin or hanzo org admin via requireFrontierWriter) to open or update a round.
+         * @param {ScienceUpsertEvolutionRoundIn} scienceUpsertEvolutionRoundIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooEvolutionRounds: async (scienceUpsertEvolutionRoundIn: ScienceUpsertEvolutionRoundIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'scienceUpsertEvolutionRoundIn' is not null or undefined
+            assertParamExists('postZooEvolutionRounds', 'scienceUpsertEvolutionRoundIn', scienceUpsertEvolutionRoundIn)
+            const localVarPath = `/v1/zoo/evolution/rounds`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(scienceUpsertEvolutionRoundIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -6578,6 +7778,22 @@ export const ScienceApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns canonical benchmark specifications and live observed run coverage from the Science Ledger.
+         * @summary Returns canonical benchmark specifications and live observed run coverage from the Science Ledger.
+         * @param {string} [project] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooBenchmarks(project?: string, q?: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceBenchmarksOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooBenchmarks(project, q, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooBenchmarks']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns live on-chain Zoo/Hanzo L1 and Quasar consensus state (15s TTL cached, graceful degradation on timeout), the newest Proof-of-AI claims the Hanzo chain settled, and ZIP links.
          * @summary Returns live on-chain Zoo/Hanzo L1 and Quasar consensus state (15s TTL cached, graceful degradation on timeout), the newest Proof-of-AI claims the Hanzo chain settled, and ZIP links.
          * @param {*} [options] Override http request option.
@@ -6587,6 +7803,41 @@ export const ScienceApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getZooChain(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooChain']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns open scientific challenges and benchmark tracks grounded in live Science Ledger studies and benchmarks.
+         * @summary Returns open scientific challenges and benchmark tracks grounded in live Science Ledger studies and benchmarks.
+         * @param {string} [status] 
+         * @param {string} [domain] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooChallenges(status?: string, domain?: string, q?: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceChallengesOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooChallenges(status, domain, q, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooChallenges']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns curated editorial claims (excluding private Zen 8 on public reads) and verified scientific discovery claims from the Science Ledger.
+         * @summary Returns curated editorial claims (excluding private Zen 8 on public reads) and verified scientific discovery claims from the Science Ledger.
+         * @param {string} [model] 
+         * @param {string} [track] 
+         * @param {string} [kind] editorial | confirmed_improvement | falsified
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooClaims(model?: string, track?: string, kind?: string, q?: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceZooClaimsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooClaims(model, track, kind, q, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooClaims']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -6622,6 +7873,24 @@ export const ScienceApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns verified scientific, commons, and on-chain PoAI contributions.
+         * @summary Returns verified scientific, commons, and on-chain PoAI contributions.
+         * @param {string} [kind] run | commons | poai_anchor
+         * @param {string} [contributor] 
+         * @param {string} [domain] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooContributions(kind?: string, contributor?: string, domain?: string, q?: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceContributionsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooContributions(kind, contributor, domain, q, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooContributions']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Self-contained interactive dark research dashboard covering all 10 AI species (Zen 1–8, Kai, Enso, Sekai, Jin, Satori, Zoo, Search, Guard, Agents), 12/12 dual-format hanzo-gate readiness, live SSE status feed, and authenticated management controls.
          * @summary Serve the Hanzo × Zoo Global AI Zoo Dashboard
          * @param {*} [options] Override http request option.
@@ -6647,6 +7916,84 @@ export const ScienceApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getZooDatasets(domain, q, org, includePrivate, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooDatasets']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns visible benchmark evaluation records from the Science Ledger.
+         * @summary Returns visible benchmark evaluation records from the Science Ledger.
+         * @param {string} [model] 
+         * @param {string} [benchmark] 
+         * @param {string} [study] 
+         * @param {string} [split] 
+         * @param {string} [outcome] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooEvaluations(model?: string, benchmark?: string, study?: string, split?: string, outcome?: string, q?: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceEvaluationsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooEvaluations(model, benchmark, study, split, outcome, q, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooEvaluations']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Serves GET /v1/zoo/evolution/deltas?round_id=...&limit=... — returns bounded, strictly sanitized public delta receipts (never raw filesystem paths or PII).
+         * @summary Serves GET /v1/zoo/evolution/deltas?round_id=...&limit=...
+         * @param {string} [roundId] 
+         * @param {string} [status] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooEvolutionDeltas(roundId?: string, status?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceEvolutionDeltasOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooEvolutionDeltas(roundId, status, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooEvolutionDeltas']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Serves GET /v1/zoo/evolution/rounds — public list of Zen 8 federated evolution rounds with truthful delta counts and active round pointer.
+         * @summary Serves GET /v1/zoo/evolution/rounds — public list of Zen 8 federated evolution rounds with truthful delta counts and active round pointer.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooEvolutionRounds(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceEvolutionRoundsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooEvolutionRounds(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooEvolutionRounds']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Serves GET /v1/zoo/evolution/rounds/active — auto-discovery endpoint for opted-in `zoo.network` nodes.
+         * @summary Serves GET /v1/zoo/evolution/rounds/active — auto-discovery endpoint for opted-in `zoo.network` nodes.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooEvolutionRoundsActive(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceEvolutionRoundOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooEvolutionRoundsActive(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooEvolutionRoundsActive']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns visible experiment records from the Science Ledger.
+         * @summary Returns visible experiment records from the Science Ledger.
+         * @param {string} [project] 
+         * @param {string} [kind] 
+         * @param {string} [subject] 
+         * @param {string} [status] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooExperiments(project?: string, kind?: string, subject?: string, status?: string, q?: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceExperimentsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooExperiments(project, kind, subject, status, q, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooExperiments']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -6770,6 +8117,23 @@ export const ScienceApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns registered research hypotheses/studies from the Science Ledger with linked run, confirmation, falsification, and replication counts.
+         * @summary Returns registered research hypotheses/studies from the Science Ledger with linked run, confirmation, falsification, and replication counts.
+         * @param {string} [project] 
+         * @param {string} [status] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooHypotheses(project?: string, status?: string, q?: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceZooHypothesesOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooHypotheses(project, status, q, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooHypotheses']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns cross-model Shared Memory Banks mountable across compatible Zoo models and monetizable on zoo.network.
          * @summary Returns cross-model Shared Memory Banks mountable across compatible Zoo models and monetizable on zoo.network.
          * @param {string} [kind] 
@@ -6835,6 +8199,68 @@ export const ScienceApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns verified formats, weight audits, HF repositories, and linked Science Ledger artifacts for one model ID. Strictly redacts private Zen 8 on public reads.
+         * @summary Returns verified formats, weight audits, HF repositories, and linked Science Ledger artifacts for one model ID.
+         * @param {string} id 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooModelsByIdArtifacts(id: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooModelsByIdArtifacts(id, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooModelsByIdArtifacts']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns provenance, upstream ancestors, and downstream descendants for one model ID. Strictly redacts private Zen 8 on public reads.
+         * @summary Returns provenance, upstream ancestors, and downstream descendants for one model ID.
+         * @param {string} id 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooModelsByIdLineage(id: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooModelsByIdLineage(id, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooModelsByIdLineage']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the unified Open Intelligence Network overview across commons, federated DSO rounds, contributions, challenges, verifications, PoAI rewards, and live chain state.
+         * @summary Returns the unified Open Intelligence Network overview across commons, federated DSO rounds, contributions, challenges, verifications, PoAI rewards, and live chain state.
+         * @param {string} [org] Org optionally selects the target organization (defaults to the public org \&quot;hanzo\&quot; for public reads, or the caller\&#39;s acting org when authenticated).
+         * @param {boolean} [includePrivate] IncludePrivate requests private lab runs, studies, datasets, and org/personal memory banks. Refused 403 unless the caller is a SuperAdmin (owner&#x3D;&#x3D;\&quot;admin\&quot;) or authenticated into the target organization.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooNetwork(org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceNetworkOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooNetwork(org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooNetwork']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns recorded model, quantization, evolution, and inference optimization runs/experiments from the Science Ledger.
+         * @summary Returns recorded model, quantization, evolution, and inference optimization runs/experiments from the Science Ledger.
+         * @param {string} [model] 
+         * @param {string} [domain] 
+         * @param {string} [study] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooOptimizations(model?: string, domain?: string, study?: string, q?: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceOptimizationsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooOptimizations(model, domain, study, q, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooOptimizations']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns the aggregated Zoo summary across models, studies, runs, datasets, verified discoveries, Satori milestones, federated DSO status, shared memory banks / social commons, and live chain state.
          * @summary Returns the aggregated Zoo summary across models, studies, runs, datasets, verified discoveries, Satori milestones, federated DSO status, shared memory banks / social commons, and live chain state.
          * @param {string} [org] Org optionally selects the target organization (defaults to the public org \&quot;hanzo\&quot; for public reads, or the caller\&#39;s acting org when authenticated).
@@ -6846,6 +8272,40 @@ export const ScienceApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getZooOverview(org, includePrivate, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooOverview']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns recorded papers, manuscript artifacts, and benchmark citations from the Science Ledger (returns empty list when none are recorded).
+         * @summary Returns recorded papers, manuscript artifacts, and benchmark citations from the Science Ledger (returns empty list when none are recorded).
+         * @param {string} [study] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooPapers(study?: string, q?: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SciencePapersOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooPapers(study, q, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooPapers']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns verifiable gate receipts (publicly gated behind dual-format certification + publish_gate_receipts), weight audit digests, Science Ledger evidence/artifact digests, and on-chain PoAI anchors.
+         * @summary Returns verifiable gate receipts (publicly gated behind dual-format certification + publish_gate_receipts), weight audit digests, Science Ledger evidence/artifact digests, and on-chain PoAI anchors.
+         * @param {string} [kind] gate | weight_audit | evidence | artifact | poai_anchor
+         * @param {string} [model] 
+         * @param {string} [runId] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooReceipts(kind?: string, model?: string, runId?: string, q?: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceReceiptsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooReceipts(kind, model, runId, q, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooReceipts']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -6864,6 +8324,59 @@ export const ScienceApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getZooReleaseIndex(species, family, status, confirmed, org, includePrivate, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooReleaseIndex']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns model release certification records derived strictly from paired G1-G12 gates, matching artifact revision, and publication policy. Strictly excludes private Zen 8 on public reads.
+         * @summary Returns model release certification records derived strictly from paired G1-G12 gates, matching artifact revision, and publication policy.
+         * @param {string} [family] 
+         * @param {string} [model] 
+         * @param {string} [status] 
+         * @param {string} [certified] 
+         * @param {string} [q] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooReleases(family?: string, model?: string, status?: string, certified?: string, q?: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceReleasesOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooReleases(family, model, status, certified, q, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooReleases']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns independent replication runs from the Science Ledger.
+         * @summary Returns independent replication runs from the Science Ledger.
+         * @param {string} [model] 
+         * @param {string} [benchmark] 
+         * @param {string} [replicatedFrom] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooReplications(model?: string, benchmark?: string, replicatedFrom?: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceReplicationsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooReplications(model, benchmark, replicatedFrom, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooReplications']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns settled on-chain PoAI rewards and Science Ledger scientific credit entries (crediting both confirmed improvements and falsifications without fabricating token payouts).
+         * @summary Returns settled on-chain PoAI rewards and Science Ledger scientific credit entries (crediting both confirmed improvements and falsifications without fabricating token payouts).
+         * @param {string} [status] settled_on_chain | ledger_recorded
+         * @param {string} [kind] poai_anchor | confirmed_improvement | falsification
+         * @param {string} [recipient] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooRewards(status?: string, kind?: string, recipient?: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceRewardsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooRewards(status, kind, recipient, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooRewards']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -6936,6 +8449,18 @@ export const ScienceApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Streams sanitized public Zoo events (updates, gate milestones, releases) over text/event-stream backed directly by sdk/bus. Private research events (including Zen 8, internal hostnames, LAN IPs, and fleet heartbeats) are never emitted on the public stream. Passing ?include_private=true requires an authenticated organization member or SuperAdmin caller (403 otherwise).
+         * @summary Stream live Zoo events as Server-Sent Events
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooStream(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooStream(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooStream']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns the filterable live status update activity stream across all AI species and generations, strictly filtered by visibility and sanitized on public reads.
          * @summary Returns the filterable live status update activity stream across all AI species and generations, strictly filtered by visibility and sanitized on public reads.
          * @param {string} [species] 
@@ -6952,6 +8477,23 @@ export const ScienceApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getZooUpdates(species, family, generation, kind, limit, org, includePrivate, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooUpdates']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns independent weight audit, provenance, replication, and on-chain PoAI verification records.
+         * @summary Returns independent weight audit, provenance, replication, and on-chain PoAI verification records.
+         * @param {string} [kind] weight_audit | run_provenance | replication | poai_anchor
+         * @param {string} [status] 
+         * @param {string} [model] 
+         * @param {string} [org] 
+         * @param {boolean} [includePrivate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getZooVerifications(kind?: string, status?: string, model?: string, org?: string, includePrivate?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceVerificationsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getZooVerifications(kind, status, model, org, includePrivate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.getZooVerifications']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -7257,6 +8799,32 @@ export const ScienceApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postZooAgentsHeartbeat(scienceAgentHeartbeatIn, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ScienceApi.postZooAgentsHeartbeat']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Serves POST /v1/zoo/evolution/deltas — accepts an authenticated, opt-in `zen8-fed-delta/v1` `FederatedDeltaEnvelope`, applies fail-closed privacy, schema, CR/LF, SHA-256, non-zero norm, exact NIST FIPS 204 ML-DSA-65 length, Frobenius, and 3-way Sybil checks, stores it pending `hanzo-evo federate verify-delta` & `aggregate-round`, and publishes `federated_delta_submitted`.
+         * @summary Serves POST /v1/zoo/evolution/deltas — accepts an authenticated, opt-in `zen8-fed-delta/v1` `FederatedDeltaEnvelope`, applies fail-closed privacy, schema, CR/LF, SHA-256, non-zero norm, exact NIST FIPS 204 ML-DSA-65 length, Frobenius, and 3-way Sybil checks, stores it pending `hanzo-evo federate verify-delta` & `aggregate-round`, and publishes `federated_delta_submitted`.
+         * @param {ScienceFederatedDeltaEnvelope} scienceFederatedDeltaEnvelope 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postZooEvolutionDeltas(scienceFederatedDeltaEnvelope: ScienceFederatedDeltaEnvelope, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceEvolutionDeltaOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postZooEvolutionDeltas(scienceFederatedDeltaEnvelope, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postZooEvolutionDeltas']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Serves POST /v1/zoo/evolution/rounds — strictly admin-authenticated (SuperAdmin or hanzo org admin via requireFrontierWriter) to open or update a round.
+         * @summary Serves POST /v1/zoo/evolution/rounds — strictly admin-authenticated (SuperAdmin or hanzo org admin via requireFrontierWriter) to open or update a round.
+         * @param {ScienceUpsertEvolutionRoundIn} scienceUpsertEvolutionRoundIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postZooEvolutionRounds(scienceUpsertEvolutionRoundIn: ScienceUpsertEvolutionRoundIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ScienceEvolutionRoundOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postZooEvolutionRounds(scienceUpsertEvolutionRoundIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ScienceApi.postZooEvolutionRounds']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -8060,6 +9628,16 @@ export const ScienceApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getZoo(requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns canonical benchmark specifications and live observed run coverage from the Science Ledger.
+         * @summary Returns canonical benchmark specifications and live observed run coverage from the Science Ledger.
+         * @param {ScienceApiGetZooBenchmarksRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooBenchmarks(requestParameters: ScienceApiGetZooBenchmarksRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceBenchmarksOut> {
+            return localVarFp.getZooBenchmarks(requestParameters.project, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns live on-chain Zoo/Hanzo L1 and Quasar consensus state (15s TTL cached, graceful degradation on timeout), the newest Proof-of-AI claims the Hanzo chain settled, and ZIP links.
          * @summary Returns live on-chain Zoo/Hanzo L1 and Quasar consensus state (15s TTL cached, graceful degradation on timeout), the newest Proof-of-AI claims the Hanzo chain settled, and ZIP links.
          * @param {*} [options] Override http request option.
@@ -8067,6 +9645,26 @@ export const ScienceApiFactory = function (configuration?: Configuration, basePa
          */
         getZooChain(options?: RawAxiosRequestConfig): AxiosPromise<ScienceChainOut> {
             return localVarFp.getZooChain(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns open scientific challenges and benchmark tracks grounded in live Science Ledger studies and benchmarks.
+         * @summary Returns open scientific challenges and benchmark tracks grounded in live Science Ledger studies and benchmarks.
+         * @param {ScienceApiGetZooChallengesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooChallenges(requestParameters: ScienceApiGetZooChallengesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceChallengesOut> {
+            return localVarFp.getZooChallenges(requestParameters.status, requestParameters.domain, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns curated editorial claims (excluding private Zen 8 on public reads) and verified scientific discovery claims from the Science Ledger.
+         * @summary Returns curated editorial claims (excluding private Zen 8 on public reads) and verified scientific discovery claims from the Science Ledger.
+         * @param {ScienceApiGetZooClaimsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooClaims(requestParameters: ScienceApiGetZooClaimsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceZooClaimsOut> {
+            return localVarFp.getZooClaims(requestParameters.model, requestParameters.track, requestParameters.kind, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns the unified zoo.network Open Network Social Commons feed across all shareable AI artifact kinds (weight, mem, agent, dataset, policy, system, study). Accepts ?kind=hmem as a backwards-compatible alias for mem.
@@ -8089,6 +9687,16 @@ export const ScienceApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getZooCommonsById(requestParameters.id, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns verified scientific, commons, and on-chain PoAI contributions.
+         * @summary Returns verified scientific, commons, and on-chain PoAI contributions.
+         * @param {ScienceApiGetZooContributionsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooContributions(requestParameters: ScienceApiGetZooContributionsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceContributionsOut> {
+            return localVarFp.getZooContributions(requestParameters.kind, requestParameters.contributor, requestParameters.domain, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Self-contained interactive dark research dashboard covering all 10 AI species (Zen 1–8, Kai, Enso, Sekai, Jin, Satori, Zoo, Search, Guard, Agents), 12/12 dual-format hanzo-gate readiness, live SSE status feed, and authenticated management controls.
          * @summary Serve the Hanzo × Zoo Global AI Zoo Dashboard
          * @param {*} [options] Override http request option.
@@ -8106,6 +9714,54 @@ export const ScienceApiFactory = function (configuration?: Configuration, basePa
          */
         getZooDatasets(requestParameters: ScienceApiGetZooDatasetsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceDatasetsOut> {
             return localVarFp.getZooDatasets(requestParameters.domain, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns visible benchmark evaluation records from the Science Ledger.
+         * @summary Returns visible benchmark evaluation records from the Science Ledger.
+         * @param {ScienceApiGetZooEvaluationsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooEvaluations(requestParameters: ScienceApiGetZooEvaluationsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceEvaluationsOut> {
+            return localVarFp.getZooEvaluations(requestParameters.model, requestParameters.benchmark, requestParameters.study, requestParameters.split, requestParameters.outcome, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Serves GET /v1/zoo/evolution/deltas?round_id=...&limit=... — returns bounded, strictly sanitized public delta receipts (never raw filesystem paths or PII).
+         * @summary Serves GET /v1/zoo/evolution/deltas?round_id=...&limit=...
+         * @param {ScienceApiGetZooEvolutionDeltasRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooEvolutionDeltas(requestParameters: ScienceApiGetZooEvolutionDeltasRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceEvolutionDeltasOut> {
+            return localVarFp.getZooEvolutionDeltas(requestParameters.roundId, requestParameters.status, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Serves GET /v1/zoo/evolution/rounds — public list of Zen 8 federated evolution rounds with truthful delta counts and active round pointer.
+         * @summary Serves GET /v1/zoo/evolution/rounds — public list of Zen 8 federated evolution rounds with truthful delta counts and active round pointer.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooEvolutionRounds(options?: RawAxiosRequestConfig): AxiosPromise<ScienceEvolutionRoundsOut> {
+            return localVarFp.getZooEvolutionRounds(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Serves GET /v1/zoo/evolution/rounds/active — auto-discovery endpoint for opted-in `zoo.network` nodes.
+         * @summary Serves GET /v1/zoo/evolution/rounds/active — auto-discovery endpoint for opted-in `zoo.network` nodes.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooEvolutionRoundsActive(options?: RawAxiosRequestConfig): AxiosPromise<ScienceEvolutionRoundOut> {
+            return localVarFp.getZooEvolutionRoundsActive(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns visible experiment records from the Science Ledger.
+         * @summary Returns visible experiment records from the Science Ledger.
+         * @param {ScienceApiGetZooExperimentsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooExperiments(requestParameters: ScienceApiGetZooExperimentsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceExperimentsOut> {
+            return localVarFp.getZooExperiments(requestParameters.project, requestParameters.kind, requestParameters.subject, requestParameters.status, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns all canonical AI species (Zen, Kai, Enso, Sekai, Jin, Satori, Zoo, Search, Guard, Agents) with generation counts, release readiness, format coverage, and 12/12 hanzo-gate dual-format status.
@@ -8187,6 +9843,16 @@ export const ScienceApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getZooHealth(options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns registered research hypotheses/studies from the Science Ledger with linked run, confirmation, falsification, and replication counts.
+         * @summary Returns registered research hypotheses/studies from the Science Ledger with linked run, confirmation, falsification, and replication counts.
+         * @param {ScienceApiGetZooHypothesesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooHypotheses(requestParameters: ScienceApiGetZooHypothesesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceZooHypothesesOut> {
+            return localVarFp.getZooHypotheses(requestParameters.project, requestParameters.status, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns cross-model Shared Memory Banks mountable across compatible Zoo models and monetizable on zoo.network.
          * @summary Returns cross-model Shared Memory Banks mountable across compatible Zoo models and monetizable on zoo.network.
          * @param {ScienceApiGetZooMemoryBanksRequest} requestParameters Request parameters.
@@ -8227,6 +9893,46 @@ export const ScienceApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getZooModelsById(requestParameters.id, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns verified formats, weight audits, HF repositories, and linked Science Ledger artifacts for one model ID. Strictly redacts private Zen 8 on public reads.
+         * @summary Returns verified formats, weight audits, HF repositories, and linked Science Ledger artifacts for one model ID.
+         * @param {ScienceApiGetZooModelsByIdArtifactsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooModelsByIdArtifacts(requestParameters: ScienceApiGetZooModelsByIdArtifactsRequest, options?: RawAxiosRequestConfig): AxiosPromise<any> {
+            return localVarFp.getZooModelsByIdArtifacts(requestParameters.id, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns provenance, upstream ancestors, and downstream descendants for one model ID. Strictly redacts private Zen 8 on public reads.
+         * @summary Returns provenance, upstream ancestors, and downstream descendants for one model ID.
+         * @param {ScienceApiGetZooModelsByIdLineageRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooModelsByIdLineage(requestParameters: ScienceApiGetZooModelsByIdLineageRequest, options?: RawAxiosRequestConfig): AxiosPromise<any> {
+            return localVarFp.getZooModelsByIdLineage(requestParameters.id, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the unified Open Intelligence Network overview across commons, federated DSO rounds, contributions, challenges, verifications, PoAI rewards, and live chain state.
+         * @summary Returns the unified Open Intelligence Network overview across commons, federated DSO rounds, contributions, challenges, verifications, PoAI rewards, and live chain state.
+         * @param {ScienceApiGetZooNetworkRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooNetwork(requestParameters: ScienceApiGetZooNetworkRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceNetworkOut> {
+            return localVarFp.getZooNetwork(requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns recorded model, quantization, evolution, and inference optimization runs/experiments from the Science Ledger.
+         * @summary Returns recorded model, quantization, evolution, and inference optimization runs/experiments from the Science Ledger.
+         * @param {ScienceApiGetZooOptimizationsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooOptimizations(requestParameters: ScienceApiGetZooOptimizationsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceOptimizationsOut> {
+            return localVarFp.getZooOptimizations(requestParameters.model, requestParameters.domain, requestParameters.study, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns the aggregated Zoo summary across models, studies, runs, datasets, verified discoveries, Satori milestones, federated DSO status, shared memory banks / social commons, and live chain state.
          * @summary Returns the aggregated Zoo summary across models, studies, runs, datasets, verified discoveries, Satori milestones, federated DSO status, shared memory banks / social commons, and live chain state.
          * @param {ScienceApiGetZooOverviewRequest} requestParameters Request parameters.
@@ -8237,6 +9943,26 @@ export const ScienceApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getZooOverview(requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns recorded papers, manuscript artifacts, and benchmark citations from the Science Ledger (returns empty list when none are recorded).
+         * @summary Returns recorded papers, manuscript artifacts, and benchmark citations from the Science Ledger (returns empty list when none are recorded).
+         * @param {ScienceApiGetZooPapersRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooPapers(requestParameters: ScienceApiGetZooPapersRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<SciencePapersOut> {
+            return localVarFp.getZooPapers(requestParameters.study, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns verifiable gate receipts (publicly gated behind dual-format certification + publish_gate_receipts), weight audit digests, Science Ledger evidence/artifact digests, and on-chain PoAI anchors.
+         * @summary Returns verifiable gate receipts (publicly gated behind dual-format certification + publish_gate_receipts), weight audit digests, Science Ledger evidence/artifact digests, and on-chain PoAI anchors.
+         * @param {ScienceApiGetZooReceiptsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooReceipts(requestParameters: ScienceApiGetZooReceiptsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceReceiptsOut> {
+            return localVarFp.getZooReceipts(requestParameters.kind, requestParameters.model, requestParameters.runId, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns the complete flat and lineage-indexed Release Audit Matrix across every visible AI species and generation (Zen 1–8 + specialist species), combining catalog weights, per-weight audit checks, active leases, and confirmation sign-offs while strictly enforcing privacy isolation.
          * @summary Returns the complete flat and lineage-indexed Release Audit Matrix across every visible AI species and generation (Zen 1–8 + specialist species), combining catalog weights, per-weight audit checks, active leases, and confirmation sign-offs while strictly enforcing privacy isolation.
          * @param {ScienceApiGetZooReleaseIndexRequest} requestParameters Request parameters.
@@ -8245,6 +9971,36 @@ export const ScienceApiFactory = function (configuration?: Configuration, basePa
          */
         getZooReleaseIndex(requestParameters: ScienceApiGetZooReleaseIndexRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceReleaseIndexOut> {
             return localVarFp.getZooReleaseIndex(requestParameters.species, requestParameters.family, requestParameters.status, requestParameters.confirmed, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns model release certification records derived strictly from paired G1-G12 gates, matching artifact revision, and publication policy. Strictly excludes private Zen 8 on public reads.
+         * @summary Returns model release certification records derived strictly from paired G1-G12 gates, matching artifact revision, and publication policy.
+         * @param {ScienceApiGetZooReleasesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooReleases(requestParameters: ScienceApiGetZooReleasesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceReleasesOut> {
+            return localVarFp.getZooReleases(requestParameters.family, requestParameters.model, requestParameters.status, requestParameters.certified, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns independent replication runs from the Science Ledger.
+         * @summary Returns independent replication runs from the Science Ledger.
+         * @param {ScienceApiGetZooReplicationsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooReplications(requestParameters: ScienceApiGetZooReplicationsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceReplicationsOut> {
+            return localVarFp.getZooReplications(requestParameters.model, requestParameters.benchmark, requestParameters.replicatedFrom, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns settled on-chain PoAI rewards and Science Ledger scientific credit entries (crediting both confirmed improvements and falsifications without fabricating token payouts).
+         * @summary Returns settled on-chain PoAI rewards and Science Ledger scientific credit entries (crediting both confirmed improvements and falsifications without fabricating token payouts).
+         * @param {ScienceApiGetZooRewardsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooRewards(requestParameters: ScienceApiGetZooRewardsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceRewardsOut> {
+            return localVarFp.getZooRewards(requestParameters.status, requestParameters.kind, requestParameters.recipient, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
         },
         /**
          * Provides a filterable, cursor-paginated explorer across all visible training, evolution, inference, systems, memory, federated, and benchmark runs.
@@ -8287,6 +10043,15 @@ export const ScienceApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getZooSpecimensByIdDescendants(requestParameters.id, requestParameters.relation, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
         },
         /**
+         * Streams sanitized public Zoo events (updates, gate milestones, releases) over text/event-stream backed directly by sdk/bus. Private research events (including Zen 8, internal hostnames, LAN IPs, and fleet heartbeats) are never emitted on the public stream. Passing ?include_private=true requires an authenticated organization member or SuperAdmin caller (403 otherwise).
+         * @summary Stream live Zoo events as Server-Sent Events
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooStream(options?: RawAxiosRequestConfig): AxiosPromise<File> {
+            return localVarFp.getZooStream(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns the filterable live status update activity stream across all AI species and generations, strictly filtered by visibility and sanitized on public reads.
          * @summary Returns the filterable live status update activity stream across all AI species and generations, strictly filtered by visibility and sanitized on public reads.
          * @param {ScienceApiGetZooUpdatesRequest} requestParameters Request parameters.
@@ -8295,6 +10060,16 @@ export const ScienceApiFactory = function (configuration?: Configuration, basePa
          */
         getZooUpdates(requestParameters: ScienceApiGetZooUpdatesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceUpdatesOut> {
             return localVarFp.getZooUpdates(requestParameters.species, requestParameters.family, requestParameters.generation, requestParameters.kind, requestParameters.limit, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns independent weight audit, provenance, replication, and on-chain PoAI verification records.
+         * @summary Returns independent weight audit, provenance, replication, and on-chain PoAI verification records.
+         * @param {ScienceApiGetZooVerificationsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getZooVerifications(requestParameters: ScienceApiGetZooVerificationsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ScienceVerificationsOut> {
+            return localVarFp.getZooVerifications(requestParameters.kind, requestParameters.status, requestParameters.model, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(axios, basePath));
         },
         /**
          * Records claims for the caller\'s org: one to correct a number, many to import a leaderboard. Any signed-in caller may write; a caller with no verified principal is refused 401.  The org and the author are the verified caller\'s. Nothing in the body names either, and a body that tries is not read. Claims are private to that org unless visibility is \"public\". Writing as org \"admin\" curates the leaderboard, so it takes a SuperAdmin; anyone else acting there is refused 403, and the refusal is audited.  Every row must carry a Source, because a claim without its citation is a number nobody can check, and a benchmark id from /catalog, because an unknown id would sit in the store invisible to every read. A row names its benchmark, model, provider and protocol in at most 128 characters each, cites a source of at most 2048 bytes, and scores a percentage from 0 to 100; a row outside that is rejected by number.  A request carries at most 500 rows in at most 1 MiB (413 past either), and an org writes at most 2000 rows per UTC day (429 past that, and nothing from the request is written).  The trail takes the call\'s intent, naming every row, BEFORE the first row lands; a trail that cannot take it answers 503 and nothing is written. A second record then names which rows were stored and which failed.  Writes are append-only, so this never destroys the value it replaces. A vendor restating a score leaves both rows on disk, which is how the restating itself becomes visible.
@@ -8525,6 +10300,26 @@ export const ScienceApiFactory = function (configuration?: Configuration, basePa
          */
         postZooAgentsHeartbeat(requestParameters: ScienceApiPostZooAgentsHeartbeatRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceAgentHeartbeatOut> {
             return localVarFp.postZooAgentsHeartbeat(requestParameters.scienceAgentHeartbeatIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Serves POST /v1/zoo/evolution/deltas — accepts an authenticated, opt-in `zen8-fed-delta/v1` `FederatedDeltaEnvelope`, applies fail-closed privacy, schema, CR/LF, SHA-256, non-zero norm, exact NIST FIPS 204 ML-DSA-65 length, Frobenius, and 3-way Sybil checks, stores it pending `hanzo-evo federate verify-delta` & `aggregate-round`, and publishes `federated_delta_submitted`.
+         * @summary Serves POST /v1/zoo/evolution/deltas — accepts an authenticated, opt-in `zen8-fed-delta/v1` `FederatedDeltaEnvelope`, applies fail-closed privacy, schema, CR/LF, SHA-256, non-zero norm, exact NIST FIPS 204 ML-DSA-65 length, Frobenius, and 3-way Sybil checks, stores it pending `hanzo-evo federate verify-delta` & `aggregate-round`, and publishes `federated_delta_submitted`.
+         * @param {ScienceApiPostZooEvolutionDeltasRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooEvolutionDeltas(requestParameters: ScienceApiPostZooEvolutionDeltasRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceEvolutionDeltaOut> {
+            return localVarFp.postZooEvolutionDeltas(requestParameters.scienceFederatedDeltaEnvelope, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Serves POST /v1/zoo/evolution/rounds — strictly admin-authenticated (SuperAdmin or hanzo org admin via requireFrontierWriter) to open or update a round.
+         * @summary Serves POST /v1/zoo/evolution/rounds — strictly admin-authenticated (SuperAdmin or hanzo org admin via requireFrontierWriter) to open or update a round.
+         * @param {ScienceApiPostZooEvolutionRoundsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postZooEvolutionRounds(requestParameters: ScienceApiPostZooEvolutionRoundsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ScienceEvolutionRoundOut> {
+            return localVarFp.postZooEvolutionRounds(requestParameters.scienceUpsertEvolutionRoundIn, options).then((request) => request(axios, basePath));
         },
         /**
          * Upserts a per-weight audit record strictly bound to weight_sha256, rejects 2-bit ternary pretenders (422), automatically flags stale/copied receipts when measured_sha256 != weight_sha256, and broadcasts an event-driven SSE audit_updated event.
@@ -9895,6 +11690,132 @@ export interface ScienceApiGetZooRequest {
 }
 
 /**
+ * Request parameters for getZooBenchmarks operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooBenchmarksRequest
+ */
+export interface ScienceApiGetZooBenchmarksRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooBenchmarks
+     */
+    readonly project?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooBenchmarks
+     */
+    readonly q?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooBenchmarks
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooBenchmarks
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooChallenges operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooChallengesRequest
+ */
+export interface ScienceApiGetZooChallengesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooChallenges
+     */
+    readonly status?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooChallenges
+     */
+    readonly domain?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooChallenges
+     */
+    readonly q?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooChallenges
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooChallenges
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooClaims operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooClaimsRequest
+ */
+export interface ScienceApiGetZooClaimsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooClaims
+     */
+    readonly model?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooClaims
+     */
+    readonly track?: string
+
+    /**
+     * editorial | confirmed_improvement | falsified
+     * @type {string}
+     * @memberof ScienceApiGetZooClaims
+     */
+    readonly kind?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooClaims
+     */
+    readonly q?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooClaims
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooClaims
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
  * Request parameters for getZooCommons operation in ScienceApi.
  * @export
  * @interface ScienceApiGetZooCommonsRequest
@@ -9965,6 +11886,55 @@ export interface ScienceApiGetZooCommonsByIdRequest {
 }
 
 /**
+ * Request parameters for getZooContributions operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooContributionsRequest
+ */
+export interface ScienceApiGetZooContributionsRequest {
+    /**
+     * run | commons | poai_anchor
+     * @type {string}
+     * @memberof ScienceApiGetZooContributions
+     */
+    readonly kind?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooContributions
+     */
+    readonly contributor?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooContributions
+     */
+    readonly domain?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooContributions
+     */
+    readonly q?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooContributions
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooContributions
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
  * Request parameters for getZooDatasets operation in ScienceApi.
  * @export
  * @interface ScienceApiGetZooDatasetsRequest
@@ -9995,6 +11965,153 @@ export interface ScienceApiGetZooDatasetsRequest {
      * 
      * @type {boolean}
      * @memberof ScienceApiGetZooDatasets
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooEvaluations operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooEvaluationsRequest
+ */
+export interface ScienceApiGetZooEvaluationsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooEvaluations
+     */
+    readonly model?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooEvaluations
+     */
+    readonly benchmark?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooEvaluations
+     */
+    readonly study?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooEvaluations
+     */
+    readonly split?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooEvaluations
+     */
+    readonly outcome?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooEvaluations
+     */
+    readonly q?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooEvaluations
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooEvaluations
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooEvolutionDeltas operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooEvolutionDeltasRequest
+ */
+export interface ScienceApiGetZooEvolutionDeltasRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooEvolutionDeltas
+     */
+    readonly roundId?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooEvolutionDeltas
+     */
+    readonly status?: string
+
+    /**
+     * 
+     * @type {number}
+     * @memberof ScienceApiGetZooEvolutionDeltas
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for getZooExperiments operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooExperimentsRequest
+ */
+export interface ScienceApiGetZooExperimentsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooExperiments
+     */
+    readonly project?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooExperiments
+     */
+    readonly kind?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooExperiments
+     */
+    readonly subject?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooExperiments
+     */
+    readonly status?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooExperiments
+     */
+    readonly q?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooExperiments
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooExperiments
      */
     readonly includePrivate?: boolean
 }
@@ -10217,6 +12334,48 @@ export interface ScienceApiGetZooGenerationsByGenRequest {
 }
 
 /**
+ * Request parameters for getZooHypotheses operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooHypothesesRequest
+ */
+export interface ScienceApiGetZooHypothesesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooHypotheses
+     */
+    readonly project?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooHypotheses
+     */
+    readonly status?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooHypotheses
+     */
+    readonly q?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooHypotheses
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooHypotheses
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
  * Request parameters for getZooMemoryBanks operation in ScienceApi.
  * @export
  * @interface ScienceApiGetZooMemoryBanksRequest
@@ -10364,6 +12523,132 @@ export interface ScienceApiGetZooModelsByIdRequest {
 }
 
 /**
+ * Request parameters for getZooModelsByIdArtifacts operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooModelsByIdArtifactsRequest
+ */
+export interface ScienceApiGetZooModelsByIdArtifactsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooModelsByIdArtifacts
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooModelsByIdArtifacts
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooModelsByIdArtifacts
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooModelsByIdLineage operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooModelsByIdLineageRequest
+ */
+export interface ScienceApiGetZooModelsByIdLineageRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooModelsByIdLineage
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooModelsByIdLineage
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooModelsByIdLineage
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooNetwork operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooNetworkRequest
+ */
+export interface ScienceApiGetZooNetworkRequest {
+    /**
+     * Org optionally selects the target organization (defaults to the public org \&quot;hanzo\&quot; for public reads, or the caller\&#39;s acting org when authenticated).
+     * @type {string}
+     * @memberof ScienceApiGetZooNetwork
+     */
+    readonly org?: string
+
+    /**
+     * IncludePrivate requests private lab runs, studies, datasets, and org/personal memory banks. Refused 403 unless the caller is a SuperAdmin (owner&#x3D;&#x3D;\&quot;admin\&quot;) or authenticated into the target organization.
+     * @type {boolean}
+     * @memberof ScienceApiGetZooNetwork
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooOptimizations operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooOptimizationsRequest
+ */
+export interface ScienceApiGetZooOptimizationsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooOptimizations
+     */
+    readonly model?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooOptimizations
+     */
+    readonly domain?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooOptimizations
+     */
+    readonly study?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooOptimizations
+     */
+    readonly q?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooOptimizations
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooOptimizations
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
  * Request parameters for getZooOverview operation in ScienceApi.
  * @export
  * @interface ScienceApiGetZooOverviewRequest
@@ -10380,6 +12665,90 @@ export interface ScienceApiGetZooOverviewRequest {
      * IncludePrivate requests private lab runs, studies, datasets, and org/personal memory banks. Refused 403 unless the caller is a SuperAdmin (owner&#x3D;&#x3D;\&quot;admin\&quot;) or authenticated into the target organization.
      * @type {boolean}
      * @memberof ScienceApiGetZooOverview
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooPapers operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooPapersRequest
+ */
+export interface ScienceApiGetZooPapersRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooPapers
+     */
+    readonly study?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooPapers
+     */
+    readonly q?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooPapers
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooPapers
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooReceipts operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooReceiptsRequest
+ */
+export interface ScienceApiGetZooReceiptsRequest {
+    /**
+     * gate | weight_audit | evidence | artifact | poai_anchor
+     * @type {string}
+     * @memberof ScienceApiGetZooReceipts
+     */
+    readonly kind?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooReceipts
+     */
+    readonly model?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooReceipts
+     */
+    readonly runId?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooReceipts
+     */
+    readonly q?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooReceipts
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooReceipts
      */
     readonly includePrivate?: boolean
 }
@@ -10429,6 +12798,146 @@ export interface ScienceApiGetZooReleaseIndexRequest {
      * 
      * @type {boolean}
      * @memberof ScienceApiGetZooReleaseIndex
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooReleases operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooReleasesRequest
+ */
+export interface ScienceApiGetZooReleasesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooReleases
+     */
+    readonly family?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooReleases
+     */
+    readonly model?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooReleases
+     */
+    readonly status?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooReleases
+     */
+    readonly certified?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooReleases
+     */
+    readonly q?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooReleases
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooReleases
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooReplications operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooReplicationsRequest
+ */
+export interface ScienceApiGetZooReplicationsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooReplications
+     */
+    readonly model?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooReplications
+     */
+    readonly benchmark?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooReplications
+     */
+    readonly replicatedFrom?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooReplications
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooReplications
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooRewards operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooRewardsRequest
+ */
+export interface ScienceApiGetZooRewardsRequest {
+    /**
+     * settled_on_chain | ledger_recorded
+     * @type {string}
+     * @memberof ScienceApiGetZooRewards
+     */
+    readonly status?: string
+
+    /**
+     * poai_anchor | confirmed_improvement | falsification
+     * @type {string}
+     * @memberof ScienceApiGetZooRewards
+     */
+    readonly kind?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooRewards
+     */
+    readonly recipient?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooRewards
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooRewards
      */
     readonly includePrivate?: boolean
 }
@@ -10660,6 +13169,48 @@ export interface ScienceApiGetZooUpdatesRequest {
      * 
      * @type {boolean}
      * @memberof ScienceApiGetZooUpdates
+     */
+    readonly includePrivate?: boolean
+}
+
+/**
+ * Request parameters for getZooVerifications operation in ScienceApi.
+ * @export
+ * @interface ScienceApiGetZooVerificationsRequest
+ */
+export interface ScienceApiGetZooVerificationsRequest {
+    /**
+     * weight_audit | run_provenance | replication | poai_anchor
+     * @type {string}
+     * @memberof ScienceApiGetZooVerifications
+     */
+    readonly kind?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooVerifications
+     */
+    readonly status?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooVerifications
+     */
+    readonly model?: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceApiGetZooVerifications
+     */
+    readonly org?: string
+
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceApiGetZooVerifications
      */
     readonly includePrivate?: boolean
 }
@@ -11026,6 +13577,34 @@ export interface ScienceApiPostZooAgentsHeartbeatRequest {
      * @memberof ScienceApiPostZooAgentsHeartbeat
      */
     readonly scienceAgentHeartbeatIn: ScienceAgentHeartbeatIn
+}
+
+/**
+ * Request parameters for postZooEvolutionDeltas operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostZooEvolutionDeltasRequest
+ */
+export interface ScienceApiPostZooEvolutionDeltasRequest {
+    /**
+     * 
+     * @type {ScienceFederatedDeltaEnvelope}
+     * @memberof ScienceApiPostZooEvolutionDeltas
+     */
+    readonly scienceFederatedDeltaEnvelope: ScienceFederatedDeltaEnvelope
+}
+
+/**
+ * Request parameters for postZooEvolutionRounds operation in ScienceApi.
+ * @export
+ * @interface ScienceApiPostZooEvolutionRoundsRequest
+ */
+export interface ScienceApiPostZooEvolutionRoundsRequest {
+    /**
+     * 
+     * @type {ScienceUpsertEvolutionRoundIn}
+     * @memberof ScienceApiPostZooEvolutionRounds
+     */
+    readonly scienceUpsertEvolutionRoundIn: ScienceUpsertEvolutionRoundIn
 }
 
 /**
@@ -12064,6 +14643,18 @@ export class ScienceApi extends BaseAPI {
     }
 
     /**
+     * Returns canonical benchmark specifications and live observed run coverage from the Science Ledger.
+     * @summary Returns canonical benchmark specifications and live observed run coverage from the Science Ledger.
+     * @param {ScienceApiGetZooBenchmarksRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooBenchmarks(requestParameters: ScienceApiGetZooBenchmarksRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooBenchmarks(requestParameters.project, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns live on-chain Zoo/Hanzo L1 and Quasar consensus state (15s TTL cached, graceful degradation on timeout), the newest Proof-of-AI claims the Hanzo chain settled, and ZIP links.
      * @summary Returns live on-chain Zoo/Hanzo L1 and Quasar consensus state (15s TTL cached, graceful degradation on timeout), the newest Proof-of-AI claims the Hanzo chain settled, and ZIP links.
      * @param {*} [options] Override http request option.
@@ -12072,6 +14663,30 @@ export class ScienceApi extends BaseAPI {
      */
     public getZooChain(options?: RawAxiosRequestConfig) {
         return ScienceApiFp(this.configuration).getZooChain(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns open scientific challenges and benchmark tracks grounded in live Science Ledger studies and benchmarks.
+     * @summary Returns open scientific challenges and benchmark tracks grounded in live Science Ledger studies and benchmarks.
+     * @param {ScienceApiGetZooChallengesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooChallenges(requestParameters: ScienceApiGetZooChallengesRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooChallenges(requestParameters.status, requestParameters.domain, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns curated editorial claims (excluding private Zen 8 on public reads) and verified scientific discovery claims from the Science Ledger.
+     * @summary Returns curated editorial claims (excluding private Zen 8 on public reads) and verified scientific discovery claims from the Science Ledger.
+     * @param {ScienceApiGetZooClaimsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooClaims(requestParameters: ScienceApiGetZooClaimsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooClaims(requestParameters.model, requestParameters.track, requestParameters.kind, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -12099,6 +14714,18 @@ export class ScienceApi extends BaseAPI {
     }
 
     /**
+     * Returns verified scientific, commons, and on-chain PoAI contributions.
+     * @summary Returns verified scientific, commons, and on-chain PoAI contributions.
+     * @param {ScienceApiGetZooContributionsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooContributions(requestParameters: ScienceApiGetZooContributionsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooContributions(requestParameters.kind, requestParameters.contributor, requestParameters.domain, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Self-contained interactive dark research dashboard covering all 10 AI species (Zen 1–8, Kai, Enso, Sekai, Jin, Satori, Zoo, Search, Guard, Agents), 12/12 dual-format hanzo-gate readiness, live SSE status feed, and authenticated management controls.
      * @summary Serve the Hanzo × Zoo Global AI Zoo Dashboard
      * @param {*} [options] Override http request option.
@@ -12119,6 +14746,64 @@ export class ScienceApi extends BaseAPI {
      */
     public getZooDatasets(requestParameters: ScienceApiGetZooDatasetsRequest = {}, options?: RawAxiosRequestConfig) {
         return ScienceApiFp(this.configuration).getZooDatasets(requestParameters.domain, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns visible benchmark evaluation records from the Science Ledger.
+     * @summary Returns visible benchmark evaluation records from the Science Ledger.
+     * @param {ScienceApiGetZooEvaluationsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooEvaluations(requestParameters: ScienceApiGetZooEvaluationsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooEvaluations(requestParameters.model, requestParameters.benchmark, requestParameters.study, requestParameters.split, requestParameters.outcome, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Serves GET /v1/zoo/evolution/deltas?round_id=...&limit=... — returns bounded, strictly sanitized public delta receipts (never raw filesystem paths or PII).
+     * @summary Serves GET /v1/zoo/evolution/deltas?round_id=...&limit=...
+     * @param {ScienceApiGetZooEvolutionDeltasRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooEvolutionDeltas(requestParameters: ScienceApiGetZooEvolutionDeltasRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooEvolutionDeltas(requestParameters.roundId, requestParameters.status, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Serves GET /v1/zoo/evolution/rounds — public list of Zen 8 federated evolution rounds with truthful delta counts and active round pointer.
+     * @summary Serves GET /v1/zoo/evolution/rounds — public list of Zen 8 federated evolution rounds with truthful delta counts and active round pointer.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooEvolutionRounds(options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooEvolutionRounds(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Serves GET /v1/zoo/evolution/rounds/active — auto-discovery endpoint for opted-in `zoo.network` nodes.
+     * @summary Serves GET /v1/zoo/evolution/rounds/active — auto-discovery endpoint for opted-in `zoo.network` nodes.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooEvolutionRoundsActive(options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooEvolutionRoundsActive(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns visible experiment records from the Science Ledger.
+     * @summary Returns visible experiment records from the Science Ledger.
+     * @param {ScienceApiGetZooExperimentsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooExperiments(requestParameters: ScienceApiGetZooExperimentsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooExperiments(requestParameters.project, requestParameters.kind, requestParameters.subject, requestParameters.status, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -12217,6 +14902,18 @@ export class ScienceApi extends BaseAPI {
     }
 
     /**
+     * Returns registered research hypotheses/studies from the Science Ledger with linked run, confirmation, falsification, and replication counts.
+     * @summary Returns registered research hypotheses/studies from the Science Ledger with linked run, confirmation, falsification, and replication counts.
+     * @param {ScienceApiGetZooHypothesesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooHypotheses(requestParameters: ScienceApiGetZooHypothesesRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooHypotheses(requestParameters.project, requestParameters.status, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns cross-model Shared Memory Banks mountable across compatible Zoo models and monetizable on zoo.network.
      * @summary Returns cross-model Shared Memory Banks mountable across compatible Zoo models and monetizable on zoo.network.
      * @param {ScienceApiGetZooMemoryBanksRequest} requestParameters Request parameters.
@@ -12265,6 +14962,54 @@ export class ScienceApi extends BaseAPI {
     }
 
     /**
+     * Returns verified formats, weight audits, HF repositories, and linked Science Ledger artifacts for one model ID. Strictly redacts private Zen 8 on public reads.
+     * @summary Returns verified formats, weight audits, HF repositories, and linked Science Ledger artifacts for one model ID.
+     * @param {ScienceApiGetZooModelsByIdArtifactsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooModelsByIdArtifacts(requestParameters: ScienceApiGetZooModelsByIdArtifactsRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooModelsByIdArtifacts(requestParameters.id, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns provenance, upstream ancestors, and downstream descendants for one model ID. Strictly redacts private Zen 8 on public reads.
+     * @summary Returns provenance, upstream ancestors, and downstream descendants for one model ID.
+     * @param {ScienceApiGetZooModelsByIdLineageRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooModelsByIdLineage(requestParameters: ScienceApiGetZooModelsByIdLineageRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooModelsByIdLineage(requestParameters.id, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the unified Open Intelligence Network overview across commons, federated DSO rounds, contributions, challenges, verifications, PoAI rewards, and live chain state.
+     * @summary Returns the unified Open Intelligence Network overview across commons, federated DSO rounds, contributions, challenges, verifications, PoAI rewards, and live chain state.
+     * @param {ScienceApiGetZooNetworkRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooNetwork(requestParameters: ScienceApiGetZooNetworkRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooNetwork(requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns recorded model, quantization, evolution, and inference optimization runs/experiments from the Science Ledger.
+     * @summary Returns recorded model, quantization, evolution, and inference optimization runs/experiments from the Science Ledger.
+     * @param {ScienceApiGetZooOptimizationsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooOptimizations(requestParameters: ScienceApiGetZooOptimizationsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooOptimizations(requestParameters.model, requestParameters.domain, requestParameters.study, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns the aggregated Zoo summary across models, studies, runs, datasets, verified discoveries, Satori milestones, federated DSO status, shared memory banks / social commons, and live chain state.
      * @summary Returns the aggregated Zoo summary across models, studies, runs, datasets, verified discoveries, Satori milestones, federated DSO status, shared memory banks / social commons, and live chain state.
      * @param {ScienceApiGetZooOverviewRequest} requestParameters Request parameters.
@@ -12277,6 +15022,30 @@ export class ScienceApi extends BaseAPI {
     }
 
     /**
+     * Returns recorded papers, manuscript artifacts, and benchmark citations from the Science Ledger (returns empty list when none are recorded).
+     * @summary Returns recorded papers, manuscript artifacts, and benchmark citations from the Science Ledger (returns empty list when none are recorded).
+     * @param {ScienceApiGetZooPapersRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooPapers(requestParameters: ScienceApiGetZooPapersRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooPapers(requestParameters.study, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns verifiable gate receipts (publicly gated behind dual-format certification + publish_gate_receipts), weight audit digests, Science Ledger evidence/artifact digests, and on-chain PoAI anchors.
+     * @summary Returns verifiable gate receipts (publicly gated behind dual-format certification + publish_gate_receipts), weight audit digests, Science Ledger evidence/artifact digests, and on-chain PoAI anchors.
+     * @param {ScienceApiGetZooReceiptsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooReceipts(requestParameters: ScienceApiGetZooReceiptsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooReceipts(requestParameters.kind, requestParameters.model, requestParameters.runId, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns the complete flat and lineage-indexed Release Audit Matrix across every visible AI species and generation (Zen 1–8 + specialist species), combining catalog weights, per-weight audit checks, active leases, and confirmation sign-offs while strictly enforcing privacy isolation.
      * @summary Returns the complete flat and lineage-indexed Release Audit Matrix across every visible AI species and generation (Zen 1–8 + specialist species), combining catalog weights, per-weight audit checks, active leases, and confirmation sign-offs while strictly enforcing privacy isolation.
      * @param {ScienceApiGetZooReleaseIndexRequest} requestParameters Request parameters.
@@ -12286,6 +15055,42 @@ export class ScienceApi extends BaseAPI {
      */
     public getZooReleaseIndex(requestParameters: ScienceApiGetZooReleaseIndexRequest = {}, options?: RawAxiosRequestConfig) {
         return ScienceApiFp(this.configuration).getZooReleaseIndex(requestParameters.species, requestParameters.family, requestParameters.status, requestParameters.confirmed, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns model release certification records derived strictly from paired G1-G12 gates, matching artifact revision, and publication policy. Strictly excludes private Zen 8 on public reads.
+     * @summary Returns model release certification records derived strictly from paired G1-G12 gates, matching artifact revision, and publication policy.
+     * @param {ScienceApiGetZooReleasesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooReleases(requestParameters: ScienceApiGetZooReleasesRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooReleases(requestParameters.family, requestParameters.model, requestParameters.status, requestParameters.certified, requestParameters.q, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns independent replication runs from the Science Ledger.
+     * @summary Returns independent replication runs from the Science Ledger.
+     * @param {ScienceApiGetZooReplicationsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooReplications(requestParameters: ScienceApiGetZooReplicationsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooReplications(requestParameters.model, requestParameters.benchmark, requestParameters.replicatedFrom, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns settled on-chain PoAI rewards and Science Ledger scientific credit entries (crediting both confirmed improvements and falsifications without fabricating token payouts).
+     * @summary Returns settled on-chain PoAI rewards and Science Ledger scientific credit entries (crediting both confirmed improvements and falsifications without fabricating token payouts).
+     * @param {ScienceApiGetZooRewardsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooRewards(requestParameters: ScienceApiGetZooRewardsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooRewards(requestParameters.status, requestParameters.kind, requestParameters.recipient, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -12337,6 +15142,17 @@ export class ScienceApi extends BaseAPI {
     }
 
     /**
+     * Streams sanitized public Zoo events (updates, gate milestones, releases) over text/event-stream backed directly by sdk/bus. Private research events (including Zen 8, internal hostnames, LAN IPs, and fleet heartbeats) are never emitted on the public stream. Passing ?include_private=true requires an authenticated organization member or SuperAdmin caller (403 otherwise).
+     * @summary Stream live Zoo events as Server-Sent Events
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooStream(options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooStream(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns the filterable live status update activity stream across all AI species and generations, strictly filtered by visibility and sanitized on public reads.
      * @summary Returns the filterable live status update activity stream across all AI species and generations, strictly filtered by visibility and sanitized on public reads.
      * @param {ScienceApiGetZooUpdatesRequest} requestParameters Request parameters.
@@ -12346,6 +15162,18 @@ export class ScienceApi extends BaseAPI {
      */
     public getZooUpdates(requestParameters: ScienceApiGetZooUpdatesRequest = {}, options?: RawAxiosRequestConfig) {
         return ScienceApiFp(this.configuration).getZooUpdates(requestParameters.species, requestParameters.family, requestParameters.generation, requestParameters.kind, requestParameters.limit, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns independent weight audit, provenance, replication, and on-chain PoAI verification records.
+     * @summary Returns independent weight audit, provenance, replication, and on-chain PoAI verification records.
+     * @param {ScienceApiGetZooVerificationsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public getZooVerifications(requestParameters: ScienceApiGetZooVerificationsRequest = {}, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).getZooVerifications(requestParameters.kind, requestParameters.status, requestParameters.model, requestParameters.org, requestParameters.includePrivate, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -12622,6 +15450,30 @@ export class ScienceApi extends BaseAPI {
      */
     public postZooAgentsHeartbeat(requestParameters: ScienceApiPostZooAgentsHeartbeatRequest, options?: RawAxiosRequestConfig) {
         return ScienceApiFp(this.configuration).postZooAgentsHeartbeat(requestParameters.scienceAgentHeartbeatIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Serves POST /v1/zoo/evolution/deltas — accepts an authenticated, opt-in `zen8-fed-delta/v1` `FederatedDeltaEnvelope`, applies fail-closed privacy, schema, CR/LF, SHA-256, non-zero norm, exact NIST FIPS 204 ML-DSA-65 length, Frobenius, and 3-way Sybil checks, stores it pending `hanzo-evo federate verify-delta` & `aggregate-round`, and publishes `federated_delta_submitted`.
+     * @summary Serves POST /v1/zoo/evolution/deltas — accepts an authenticated, opt-in `zen8-fed-delta/v1` `FederatedDeltaEnvelope`, applies fail-closed privacy, schema, CR/LF, SHA-256, non-zero norm, exact NIST FIPS 204 ML-DSA-65 length, Frobenius, and 3-way Sybil checks, stores it pending `hanzo-evo federate verify-delta` & `aggregate-round`, and publishes `federated_delta_submitted`.
+     * @param {ScienceApiPostZooEvolutionDeltasRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postZooEvolutionDeltas(requestParameters: ScienceApiPostZooEvolutionDeltasRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postZooEvolutionDeltas(requestParameters.scienceFederatedDeltaEnvelope, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Serves POST /v1/zoo/evolution/rounds — strictly admin-authenticated (SuperAdmin or hanzo org admin via requireFrontierWriter) to open or update a round.
+     * @summary Serves POST /v1/zoo/evolution/rounds — strictly admin-authenticated (SuperAdmin or hanzo org admin via requireFrontierWriter) to open or update a round.
+     * @param {ScienceApiPostZooEvolutionRoundsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ScienceApi
+     */
+    public postZooEvolutionRounds(requestParameters: ScienceApiPostZooEvolutionRoundsRequest, options?: RawAxiosRequestConfig) {
+        return ScienceApiFp(this.configuration).postZooEvolutionRounds(requestParameters.scienceUpsertEvolutionRoundIn, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

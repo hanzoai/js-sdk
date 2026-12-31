@@ -152,8 +152,8 @@ export const CiApiAxiosParamCreator = function (configuration?: Configuration) {
             };
         },
         /**
-         * Evaluates where one commit stands across all six Genesis states (source_merged, manual_qualification, native_ci_qualified, release_authorization, deployed, live_acceptance_verified) from authoritative Forge, CI run, and attestation evidence.
-         * @summary Evaluates where one commit stands across all six Genesis states (source_merged, manual_qualification, native_ci_qualified, release_authorization, deployed, live_acceptance_verified) from authoritative Forge, CI run, and attestation evidence.
+         * Evaluates where one commit stands across all six Genesis states (source_merged, manual_qualification, native_ci_qualified, release_authorization, deployed, live_acceptance_verified) from authoritative Hanzo Factory, CI run, and attestation evidence.
+         * @summary Evaluates where one commit stands across all six Genesis states (source_merged, manual_qualification, native_ci_qualified, release_authorization, deployed, live_acceptance_verified) from authoritative Hanzo Factory, CI run, and attestation evidence.
          * @param {string} [repo] Repo is the repository (\&quot;owner/name\&quot;).
          * @param {string} [commit] Commit is the full 40-character commit SHA.
          * @param {*} [options] Override http request option.
@@ -284,15 +284,16 @@ export const CiApiAxiosParamCreator = function (configuration?: Configuration) {
             };
         },
         /**
-         * Returns live runner inventory, labels, online/busy status, and capacity directly from Hanzo Factory. Propagates Forge errors explicitly as 502/503.
+         * Returns live runner inventory, labels, online/busy status, and capacity directly from Hanzo Factory. Propagates Hanzo Factory errors explicitly as 502/503.
          * @summary Returns live runner inventory, labels, online/busy status, and capacity directly from Hanzo Factory.
          * @param {string} [label] Label filters runners that advertise this label.
          * @param {string} [status] Status filters runners by status (online, offline, busy, idle, disabled).
+         * @param {string} [plane] Plane filters runners by trust plane (\&quot;corp-private\&quot; or \&quot;community-oss\&quot;).
          * @param {boolean} [includeOffline] IncludeOffline includes offline/stale runners when true; defaults to false unless Status explicitly requests offline.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getCiRunners: async (label?: string, status?: string, includeOffline?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getCiRunners: async (label?: string, status?: string, plane?: string, includeOffline?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/ci/runners`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -317,6 +318,10 @@ export const CiApiAxiosParamCreator = function (configuration?: Configuration) {
                 localVarQueryParameter['status'] = status;
             }
 
+            if (plane !== undefined) {
+                localVarQueryParameter['plane'] = plane;
+            }
+
             if (includeOffline !== undefined) {
                 localVarQueryParameter['includeOffline'] = includeOffline;
             }
@@ -333,9 +338,9 @@ export const CiApiAxiosParamCreator = function (configuration?: Configuration) {
             };
         },
         /**
-         * Lists recent builds across the caller\'s authorized namespaces, newest first, with optional org, repo, ref, sha, status, conclusion, and limit filters. Upstream Forge failures propagate explicitly as 502/503 instead of returning a misleading empty list.
+         * Lists recent builds across the caller\'s authorized namespaces, newest first, with optional org, repo, ref, sha, status, conclusion, and limit filters. Upstream Hanzo Factory failures propagate explicitly as 502/503 instead of returning a misleading empty list.
          * @summary Lists recent builds across the caller\'s authorized namespaces, newest first, with optional org, repo, ref, sha, status, conclusion, and limit filters.
-         * @param {string} [org] Org filters runs to a single forge organization within the caller\&#39;s scope.
+         * @param {string} [org] Org filters runs to a single Hanzo Factory organization within the caller\&#39;s scope.
          * @param {string} [repo] Repo filters runs to a repository (\&quot;owner/name\&quot; or \&quot;name\&quot; when Org is set).
          * @param {string} [ref] Ref filters runs to a branch or tag ref name.
          * @param {string} [sha] SHA filters runs to a commit SHA (full SHA or prefix).
@@ -404,7 +409,7 @@ export const CiApiAxiosParamCreator = function (configuration?: Configuration) {
         /**
          * Returns detailed metadata, timing, verdict, and matrix jobs for one CI run.
          * @summary Returns detailed metadata, timing, verdict, and matrix jobs for one CI run.
-         * @param {string} id ID is the numeric Forge workflow run identifier from the :id path segment.
+         * @param {string} id ID is the numeric Hanzo Factory workflow run identifier from the :id path segment.
          * @param {string} [repo] Repo is the repository owning the run (\&quot;owner/name\&quot;). Optional when the run is present in the CI snapshot or durable event index.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -447,7 +452,7 @@ export const CiApiAxiosParamCreator = function (configuration?: Configuration) {
         /**
          * Returns Factory run artifacts plus commit-linked OCI digest, SBOM, and provenance metadata for one CI run.
          * @summary Returns Factory run artifacts plus commit-linked OCI digest, SBOM, and provenance metadata for one CI run.
-         * @param {string} id ID is the numeric Forge workflow run identifier from the :id path segment.
+         * @param {string} id ID is the numeric Hanzo Factory workflow run identifier from the :id path segment.
          * @param {string} [repo] Repo is the repository owning the run (\&quot;owner/name\&quot;). Optional when the run is present in the CI snapshot or durable event index.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -490,7 +495,7 @@ export const CiApiAxiosParamCreator = function (configuration?: Configuration) {
         /**
          * Returns the matrix jobs and per-step execution results for one CI run.
          * @summary Returns the matrix jobs and per-step execution results for one CI run.
-         * @param {string} id ID is the numeric Forge workflow run identifier from the :id path segment.
+         * @param {string} id ID is the numeric Hanzo Factory workflow run identifier from the :id path segment.
          * @param {string} [repo] Repo is the repository owning the run (\&quot;owner/name\&quot;). Optional when the run is present in the CI snapshot or durable event index.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -533,7 +538,7 @@ export const CiApiAxiosParamCreator = function (configuration?: Configuration) {
         /**
          * Returns bounded build/job logs and extracted failure lines for one CI run. Returns an explicit error when the requested job or its logs are unavailable.
          * @summary Returns bounded build/job logs and extracted failure lines for one CI run.
-         * @param {string} id ID is the numeric Forge workflow run identifier from the :id path segment.
+         * @param {string} id ID is the numeric Hanzo Factory workflow run identifier from the :id path segment.
          * @param {string} [repo] Repo is the repository owning the run (\&quot;owner/name\&quot;). Optional when the run is present in the CI snapshot or durable event index.
          * @param {string} [job] Job narrows logs to one job by its numeric ID or workflow job name. Empty returns logs for failed jobs (or all jobs up to the per-request bound when none failed).
          * @param {*} [options] Override http request option.
@@ -737,8 +742,8 @@ export const CiApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Evaluates where one commit stands across all six Genesis states (source_merged, manual_qualification, native_ci_qualified, release_authorization, deployed, live_acceptance_verified) from authoritative Forge, CI run, and attestation evidence.
-         * @summary Evaluates where one commit stands across all six Genesis states (source_merged, manual_qualification, native_ci_qualified, release_authorization, deployed, live_acceptance_verified) from authoritative Forge, CI run, and attestation evidence.
+         * Evaluates where one commit stands across all six Genesis states (source_merged, manual_qualification, native_ci_qualified, release_authorization, deployed, live_acceptance_verified) from authoritative Hanzo Factory, CI run, and attestation evidence.
+         * @summary Evaluates where one commit stands across all six Genesis states (source_merged, manual_qualification, native_ci_qualified, release_authorization, deployed, live_acceptance_verified) from authoritative Hanzo Factory, CI run, and attestation evidence.
          * @param {string} [repo] Repo is the repository (\&quot;owner/name\&quot;).
          * @param {string} [commit] Commit is the full 40-character commit SHA.
          * @param {*} [options] Override http request option.
@@ -779,24 +784,25 @@ export const CiApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns live runner inventory, labels, online/busy status, and capacity directly from Hanzo Factory. Propagates Forge errors explicitly as 502/503.
+         * Returns live runner inventory, labels, online/busy status, and capacity directly from Hanzo Factory. Propagates Hanzo Factory errors explicitly as 502/503.
          * @summary Returns live runner inventory, labels, online/busy status, and capacity directly from Hanzo Factory.
          * @param {string} [label] Label filters runners that advertise this label.
          * @param {string} [status] Status filters runners by status (online, offline, busy, idle, disabled).
+         * @param {string} [plane] Plane filters runners by trust plane (\&quot;corp-private\&quot; or \&quot;community-oss\&quot;).
          * @param {boolean} [includeOffline] IncludeOffline includes offline/stale runners when true; defaults to false unless Status explicitly requests offline.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getCiRunners(label?: string, status?: string, includeOffline?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CiRunnersResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getCiRunners(label, status, includeOffline, options);
+        async getCiRunners(label?: string, status?: string, plane?: string, includeOffline?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CiRunnersResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getCiRunners(label, status, plane, includeOffline, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CiApi.getCiRunners']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Lists recent builds across the caller\'s authorized namespaces, newest first, with optional org, repo, ref, sha, status, conclusion, and limit filters. Upstream Forge failures propagate explicitly as 502/503 instead of returning a misleading empty list.
+         * Lists recent builds across the caller\'s authorized namespaces, newest first, with optional org, repo, ref, sha, status, conclusion, and limit filters. Upstream Hanzo Factory failures propagate explicitly as 502/503 instead of returning a misleading empty list.
          * @summary Lists recent builds across the caller\'s authorized namespaces, newest first, with optional org, repo, ref, sha, status, conclusion, and limit filters.
-         * @param {string} [org] Org filters runs to a single forge organization within the caller\&#39;s scope.
+         * @param {string} [org] Org filters runs to a single Hanzo Factory organization within the caller\&#39;s scope.
          * @param {string} [repo] Repo filters runs to a repository (\&quot;owner/name\&quot; or \&quot;name\&quot; when Org is set).
          * @param {string} [ref] Ref filters runs to a branch or tag ref name.
          * @param {string} [sha] SHA filters runs to a commit SHA (full SHA or prefix).
@@ -815,7 +821,7 @@ export const CiApiFp = function(configuration?: Configuration) {
         /**
          * Returns detailed metadata, timing, verdict, and matrix jobs for one CI run.
          * @summary Returns detailed metadata, timing, verdict, and matrix jobs for one CI run.
-         * @param {string} id ID is the numeric Forge workflow run identifier from the :id path segment.
+         * @param {string} id ID is the numeric Hanzo Factory workflow run identifier from the :id path segment.
          * @param {string} [repo] Repo is the repository owning the run (\&quot;owner/name\&quot;). Optional when the run is present in the CI snapshot or durable event index.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -829,7 +835,7 @@ export const CiApiFp = function(configuration?: Configuration) {
         /**
          * Returns Factory run artifacts plus commit-linked OCI digest, SBOM, and provenance metadata for one CI run.
          * @summary Returns Factory run artifacts plus commit-linked OCI digest, SBOM, and provenance metadata for one CI run.
-         * @param {string} id ID is the numeric Forge workflow run identifier from the :id path segment.
+         * @param {string} id ID is the numeric Hanzo Factory workflow run identifier from the :id path segment.
          * @param {string} [repo] Repo is the repository owning the run (\&quot;owner/name\&quot;). Optional when the run is present in the CI snapshot or durable event index.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -843,7 +849,7 @@ export const CiApiFp = function(configuration?: Configuration) {
         /**
          * Returns the matrix jobs and per-step execution results for one CI run.
          * @summary Returns the matrix jobs and per-step execution results for one CI run.
-         * @param {string} id ID is the numeric Forge workflow run identifier from the :id path segment.
+         * @param {string} id ID is the numeric Hanzo Factory workflow run identifier from the :id path segment.
          * @param {string} [repo] Repo is the repository owning the run (\&quot;owner/name\&quot;). Optional when the run is present in the CI snapshot or durable event index.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -857,7 +863,7 @@ export const CiApiFp = function(configuration?: Configuration) {
         /**
          * Returns bounded build/job logs and extracted failure lines for one CI run. Returns an explicit error when the requested job or its logs are unavailable.
          * @summary Returns bounded build/job logs and extracted failure lines for one CI run.
-         * @param {string} id ID is the numeric Forge workflow run identifier from the :id path segment.
+         * @param {string} id ID is the numeric Hanzo Factory workflow run identifier from the :id path segment.
          * @param {string} [repo] Repo is the repository owning the run (\&quot;owner/name\&quot;). Optional when the run is present in the CI snapshot or durable event index.
          * @param {string} [job] Job narrows logs to one job by its numeric ID or workflow job name. Empty returns logs for failed jobs (or all jobs up to the per-request bound when none failed).
          * @param {*} [options] Override http request option.
@@ -939,8 +945,8 @@ export const CiApiFactory = function (configuration?: Configuration, basePath?: 
             return localVarFp.getCiEvents(requestParameters.repo, requestParameters.state, requestParameters.limit, options).then((request) => request(axios, basePath));
         },
         /**
-         * Evaluates where one commit stands across all six Genesis states (source_merged, manual_qualification, native_ci_qualified, release_authorization, deployed, live_acceptance_verified) from authoritative Forge, CI run, and attestation evidence.
-         * @summary Evaluates where one commit stands across all six Genesis states (source_merged, manual_qualification, native_ci_qualified, release_authorization, deployed, live_acceptance_verified) from authoritative Forge, CI run, and attestation evidence.
+         * Evaluates where one commit stands across all six Genesis states (source_merged, manual_qualification, native_ci_qualified, release_authorization, deployed, live_acceptance_verified) from authoritative Hanzo Factory, CI run, and attestation evidence.
+         * @summary Evaluates where one commit stands across all six Genesis states (source_merged, manual_qualification, native_ci_qualified, release_authorization, deployed, live_acceptance_verified) from authoritative Hanzo Factory, CI run, and attestation evidence.
          * @param {CiApiGetCiLedgerRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -969,17 +975,17 @@ export const CiApiFactory = function (configuration?: Configuration, basePath?: 
             return localVarFp.getCiReleases(requestParameters.service, requestParameters.commit, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns live runner inventory, labels, online/busy status, and capacity directly from Hanzo Factory. Propagates Forge errors explicitly as 502/503.
+         * Returns live runner inventory, labels, online/busy status, and capacity directly from Hanzo Factory. Propagates Hanzo Factory errors explicitly as 502/503.
          * @summary Returns live runner inventory, labels, online/busy status, and capacity directly from Hanzo Factory.
          * @param {CiApiGetCiRunnersRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         getCiRunners(requestParameters: CiApiGetCiRunnersRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<CiRunnersResponse> {
-            return localVarFp.getCiRunners(requestParameters.label, requestParameters.status, requestParameters.includeOffline, options).then((request) => request(axios, basePath));
+            return localVarFp.getCiRunners(requestParameters.label, requestParameters.status, requestParameters.plane, requestParameters.includeOffline, options).then((request) => request(axios, basePath));
         },
         /**
-         * Lists recent builds across the caller\'s authorized namespaces, newest first, with optional org, repo, ref, sha, status, conclusion, and limit filters. Upstream Forge failures propagate explicitly as 502/503 instead of returning a misleading empty list.
+         * Lists recent builds across the caller\'s authorized namespaces, newest first, with optional org, repo, ref, sha, status, conclusion, and limit filters. Upstream Hanzo Factory failures propagate explicitly as 502/503 instead of returning a misleading empty list.
          * @summary Lists recent builds across the caller\'s authorized namespaces, newest first, with optional org, repo, ref, sha, status, conclusion, and limit filters.
          * @param {CiApiGetCiRunsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1187,6 +1193,13 @@ export interface CiApiGetCiRunnersRequest {
     readonly status?: string
 
     /**
+     * Plane filters runners by trust plane (\&quot;corp-private\&quot; or \&quot;community-oss\&quot;).
+     * @type {string}
+     * @memberof CiApiGetCiRunners
+     */
+    readonly plane?: string
+
+    /**
      * IncludeOffline includes offline/stale runners when true; defaults to false unless Status explicitly requests offline.
      * @type {boolean}
      * @memberof CiApiGetCiRunners
@@ -1201,7 +1214,7 @@ export interface CiApiGetCiRunnersRequest {
  */
 export interface CiApiGetCiRunsRequest {
     /**
-     * Org filters runs to a single forge organization within the caller\&#39;s scope.
+     * Org filters runs to a single Hanzo Factory organization within the caller\&#39;s scope.
      * @type {string}
      * @memberof CiApiGetCiRuns
      */
@@ -1257,7 +1270,7 @@ export interface CiApiGetCiRunsRequest {
  */
 export interface CiApiGetCiRunsByIdRequest {
     /**
-     * ID is the numeric Forge workflow run identifier from the :id path segment.
+     * ID is the numeric Hanzo Factory workflow run identifier from the :id path segment.
      * @type {string}
      * @memberof CiApiGetCiRunsById
      */
@@ -1278,7 +1291,7 @@ export interface CiApiGetCiRunsByIdRequest {
  */
 export interface CiApiGetCiRunsByIdArtifactsRequest {
     /**
-     * ID is the numeric Forge workflow run identifier from the :id path segment.
+     * ID is the numeric Hanzo Factory workflow run identifier from the :id path segment.
      * @type {string}
      * @memberof CiApiGetCiRunsByIdArtifacts
      */
@@ -1299,7 +1312,7 @@ export interface CiApiGetCiRunsByIdArtifactsRequest {
  */
 export interface CiApiGetCiRunsByIdJobsRequest {
     /**
-     * ID is the numeric Forge workflow run identifier from the :id path segment.
+     * ID is the numeric Hanzo Factory workflow run identifier from the :id path segment.
      * @type {string}
      * @memberof CiApiGetCiRunsByIdJobs
      */
@@ -1320,7 +1333,7 @@ export interface CiApiGetCiRunsByIdJobsRequest {
  */
 export interface CiApiGetCiRunsByIdLogsRequest {
     /**
-     * ID is the numeric Forge workflow run identifier from the :id path segment.
+     * ID is the numeric Hanzo Factory workflow run identifier from the :id path segment.
      * @type {string}
      * @memberof CiApiGetCiRunsByIdLogs
      */
@@ -1415,8 +1428,8 @@ export class CiApi extends BaseAPI {
     }
 
     /**
-     * Evaluates where one commit stands across all six Genesis states (source_merged, manual_qualification, native_ci_qualified, release_authorization, deployed, live_acceptance_verified) from authoritative Forge, CI run, and attestation evidence.
-     * @summary Evaluates where one commit stands across all six Genesis states (source_merged, manual_qualification, native_ci_qualified, release_authorization, deployed, live_acceptance_verified) from authoritative Forge, CI run, and attestation evidence.
+     * Evaluates where one commit stands across all six Genesis states (source_merged, manual_qualification, native_ci_qualified, release_authorization, deployed, live_acceptance_verified) from authoritative Hanzo Factory, CI run, and attestation evidence.
+     * @summary Evaluates where one commit stands across all six Genesis states (source_merged, manual_qualification, native_ci_qualified, release_authorization, deployed, live_acceptance_verified) from authoritative Hanzo Factory, CI run, and attestation evidence.
      * @param {CiApiGetCiLedgerRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1451,7 +1464,7 @@ export class CiApi extends BaseAPI {
     }
 
     /**
-     * Returns live runner inventory, labels, online/busy status, and capacity directly from Hanzo Factory. Propagates Forge errors explicitly as 502/503.
+     * Returns live runner inventory, labels, online/busy status, and capacity directly from Hanzo Factory. Propagates Hanzo Factory errors explicitly as 502/503.
      * @summary Returns live runner inventory, labels, online/busy status, and capacity directly from Hanzo Factory.
      * @param {CiApiGetCiRunnersRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1459,11 +1472,11 @@ export class CiApi extends BaseAPI {
      * @memberof CiApi
      */
     public getCiRunners(requestParameters: CiApiGetCiRunnersRequest = {}, options?: RawAxiosRequestConfig) {
-        return CiApiFp(this.configuration).getCiRunners(requestParameters.label, requestParameters.status, requestParameters.includeOffline, options).then((request) => request(this.axios, this.basePath));
+        return CiApiFp(this.configuration).getCiRunners(requestParameters.label, requestParameters.status, requestParameters.plane, requestParameters.includeOffline, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * Lists recent builds across the caller\'s authorized namespaces, newest first, with optional org, repo, ref, sha, status, conclusion, and limit filters. Upstream Forge failures propagate explicitly as 502/503 instead of returning a misleading empty list.
+     * Lists recent builds across the caller\'s authorized namespaces, newest first, with optional org, repo, ref, sha, status, conclusion, and limit filters. Upstream Hanzo Factory failures propagate explicitly as 502/503 instead of returning a misleading empty list.
      * @summary Lists recent builds across the caller\'s authorized namespaces, newest first, with optional org, repo, ref, sha, status, conclusion, and limit filters.
      * @param {CiApiGetCiRunsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.

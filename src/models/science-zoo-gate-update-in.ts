@@ -28,6 +28,18 @@ export interface ScienceZooGateUpdateIn {
      * @type {string}
      * @memberof ScienceZooGateUpdateIn
      */
+    'artifact_revision'?: string;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ScienceZooGateUpdateIn
+     */
+    'certified'?: boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceZooGateUpdateIn
+     */
     'checkpoint_sha256'?: string;
     /**
      * 

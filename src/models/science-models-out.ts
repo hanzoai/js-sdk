@@ -13,9 +13,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ScienceZooModel } from './science-zoo-model';
 
 /**
  * 
@@ -31,10 +28,10 @@ export interface ScienceModelsOut {
     'by_family'?: { [key: string]: number; };
     /**
      * 
-     * @type {Array<ScienceZooModel>}
+     * @type {Array<any>}
      * @memberof ScienceModelsOut
      */
-    'data'?: Array<ScienceZooModel>;
+    'data'?: Array<any>;
     /**
      * 
      * @type {number}

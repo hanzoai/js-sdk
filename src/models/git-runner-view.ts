@@ -33,11 +33,11 @@ export interface GitRunnerView {
      */
     'ephemeral'?: boolean;
     /**
-     * Forge is true for a runner registered on Hanzo Factory (git.hanzo.ai), which runs the repositories whose home is there, and false for a daemon in one of this org\'s declared pools.
+     * Factory is true for a runner registered on Hanzo Factory (factory.hanzo.ai), which runs the repositories whose home is there, and false for a daemon in one of this org\'s declared pools.
      * @type {boolean}
      * @memberof GitRunnerView
      */
-    'forge'?: boolean;
+    'factory'?: boolean;
     /**
      * Labels are what the daemon last said it can do.
      * @type {Array<string>}

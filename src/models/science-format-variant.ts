@@ -37,6 +37,12 @@ export interface ScienceFormatVariant {
      * @type {string}
      * @memberof ScienceFormatVariant
      */
+    'hf_revision'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ScienceFormatVariant
+     */
     'hf_url'?: string;
     /**
      * 

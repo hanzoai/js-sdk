@@ -210,6 +210,12 @@ export interface ComputeByoWorker {
      */
     'rocm'?: string;
     /**
+     * Sandbox names the worker\'s workload isolation runtime (e.g. \"hanzo-vm\" ephemeral microVM required for Plane-1 community-oss workers).
+     * @type {string}
+     * @memberof ComputeByoWorker
+     */
+    'sandbox'?: string;
+    /**
      * Status is \"online\" when the last heartbeat landed within 90s, else \"offline\" — so it is a fact about heartbeat freshness, not about the box being powered on. A worker that has never beaten reads offline.
      * @type {string}
      * @memberof ComputeByoWorker
@@ -222,13 +228,19 @@ export interface ComputeByoWorker {
      */
     'tee_tier'?: string;
     /**
+     * TrustPlane identifies the worker\'s hard trust boundary: \"corp-private\" (Plane 0 prod fleet) or \"community-oss\" (Plane 1 outbound-only worker bee).
+     * @type {string}
+     * @memberof ComputeByoWorker
+     */
+    'trust_plane'?: string;
+    /**
      * Version is the `hanzo` CLI version running on the node. It is what to check when a worker is missing a field a newer registration reports.
      * @type {string}
      * @memberof ComputeByoWorker
      */
     'version'?: string;
     /**
-     * WorkloadClasses lists supported workload classes advertised by this worker (e.g. confidential_inference, tee_training, tier0_edge).
+     * WorkloadClasses lists supported workload classes advertised by this worker (e.g. confidential_inference, tee_training, tier0_edge, oss-ci, open-research, free-sandbox).
      * @type {Array<string>}
      * @memberof ComputeByoWorker
      */

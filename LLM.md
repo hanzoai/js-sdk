@@ -353,11 +353,11 @@ to main, so push when no `CI/CD` dispatch run is in flight.
 The npm credential comes from KMS, like every other publish credential in the
 fleet, and the address is `GET /v1/kms/secrets/NPM_TOKEN?env=prod`, answering
 `{name, env, value}`. The org is the token's OWNER CLAIM, not a path segment —
-the forge identity is organization `hanzo`, so that read lands on the `hanzo`
+the Factory identity is organization `hanzo`, so that read lands on the `hanzo`
 root, where NPM_TOKEN is. `/v1/kms/orgs/<org>/secrets/<path>/<name>` is not a
 route this KMS has: it answers 404 for every name, including names that are
 there, which reads as an unseeded secret and is a wrong address. Only the KMS
-machine identity (`KMS_CLIENT_ID`/`KMS_CLIENT_SECRET`) is a forge secret.
+machine identity (`KMS_CLIENT_ID`/`KMS_CLIENT_SECRET`) is a Factory secret.
 
 ## The declarations name `globalAxios` as a namespace, and it is not one
 

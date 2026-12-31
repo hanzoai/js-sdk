@@ -81,10 +81,22 @@ export interface CiRunnerDetail {
      */
     'online'?: boolean;
     /**
+     * Sandbox names the runner\'s microVM isolation runtime (e.g. \"hanzo-vm\").
+     * @type {string}
+     * @memberof CiRunnerDetail
+     */
+    'sandbox'?: string;
+    /**
      * Status is online, busy, offline, or disabled.
      * @type {string}
      * @memberof CiRunnerDetail
      */
     'status'?: string;
+    /**
+     * TrustPlane classifies the runner\'s isolation plane (\"corp-private\" or \"community-oss\").
+     * @type {string}
+     * @memberof CiRunnerDetail
+     */
+    'trustPlane'?: string;
 }
 

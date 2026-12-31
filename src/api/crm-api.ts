@@ -30,11 +30,51 @@ import type { CrmCrmAnalyticsOut } from '../models';
 // @ts-ignore
 import type { CrmCrmApplication } from '../models';
 // @ts-ignore
+import type { CrmCrmAutomation } from '../models';
+// @ts-ignore
+import type { CrmCrmChannelConnectIn } from '../models';
+// @ts-ignore
+import type { CrmCrmChannelConnectOut } from '../models';
+// @ts-ignore
+import type { CrmCrmChannelDMIn } from '../models';
+// @ts-ignore
+import type { CrmCrmChannelDMOut } from '../models';
+// @ts-ignore
+import type { CrmCrmChannelEventIn } from '../models';
+// @ts-ignore
+import type { CrmCrmChannelEventOut } from '../models';
+// @ts-ignore
+import type { CrmCrmChannelProviderDeleteOut } from '../models';
+// @ts-ignore
+import type { CrmCrmChannelProviderOut } from '../models';
+// @ts-ignore
+import type { CrmCrmChannelProviderUpsertIn } from '../models';
+// @ts-ignore
+import type { CrmCrmChannelProvidersOut } from '../models';
+// @ts-ignore
+import type { CrmCrmChannelsHubOut } from '../models';
+// @ts-ignore
 import type { CrmCrmCreateApplicationIn } from '../models';
 // @ts-ignore
 import type { CrmCrmCreateRecordIn } from '../models';
 // @ts-ignore
+import type { CrmCrmCreateShortLinkIn } from '../models';
+// @ts-ignore
+import type { CrmCrmDMAckIn } from '../models';
+// @ts-ignore
+import type { CrmCrmDMAckOut } from '../models';
+// @ts-ignore
+import type { CrmCrmDMThreadsOut } from '../models';
+// @ts-ignore
+import type { CrmCrmDeleteAutomationOut } from '../models';
+// @ts-ignore
 import type { CrmCrmDeleteRecordOut } from '../models';
+// @ts-ignore
+import type { CrmCrmDeleteShortLinkOut } from '../models';
+// @ts-ignore
+import type { CrmCrmEvaluateSegmentIn } from '../models';
+// @ts-ignore
+import type { CrmCrmEvaluateSegmentOut } from '../models';
 // @ts-ignore
 import type { CrmCrmGetRecordOut } from '../models';
 // @ts-ignore
@@ -44,7 +84,13 @@ import type { CrmCrmInboundEmailOut } from '../models';
 // @ts-ignore
 import type { CrmCrmListApplicationsOut } from '../models';
 // @ts-ignore
+import type { CrmCrmListAutomationsOut } from '../models';
+// @ts-ignore
 import type { CrmCrmListRecordsOut } from '../models';
+// @ts-ignore
+import type { CrmCrmListSegmentPresetsOut } from '../models';
+// @ts-ignore
+import type { CrmCrmListShortLinksOut } from '../models';
 // @ts-ignore
 import type { CrmCrmLogActivityIn } from '../models';
 // @ts-ignore
@@ -60,13 +106,33 @@ import type { CrmCrmMoveDealStageOut } from '../models';
 // @ts-ignore
 import type { CrmCrmObjectsOut } from '../models';
 // @ts-ignore
+import type { CrmCrmOmnichannelIn } from '../models';
+// @ts-ignore
+import type { CrmCrmOmnichannelOut } from '../models';
+// @ts-ignore
 import type { CrmCrmRecordOut } from '../models';
 // @ts-ignore
+import type { CrmCrmRecordTransactionIn } from '../models';
+// @ts-ignore
+import type { CrmCrmRecordTransactionOut } from '../models';
+// @ts-ignore
+import type { CrmCrmRunAutomationIn } from '../models';
+// @ts-ignore
+import type { CrmCrmRunAutomationOut } from '../models';
+// @ts-ignore
 import type { CrmCrmSearchOut } from '../models';
+// @ts-ignore
+import type { CrmCrmShopifyWebhookIn } from '../models';
+// @ts-ignore
+import type { CrmCrmShopifyWebhookOut } from '../models';
+// @ts-ignore
+import type { CrmCrmShortLink } from '../models';
 // @ts-ignore
 import type { CrmCrmUpdateApplicationIn } from '../models';
 // @ts-ignore
 import type { CrmCrmUpdateRecordIn } from '../models';
+// @ts-ignore
+import type { CrmCrmUpsertAutomationIn } from '../models';
 // @ts-ignore
 import type { ProblemDetails } from '../models';
 /**
@@ -75,6 +141,86 @@ import type { ProblemDetails } from '../models';
  */
 export const CrmApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * Records browser/ZAP delivery or failure for a queued DM activity.
+         * @summary Confirm browser or webhook delivery status for a queued DM activity
+         * @param {CrmCrmDMAckIn} crmCrmDMAckIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        ackCrmDm: async (crmCrmDMAckIn: CrmCrmDMAckIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'crmCrmDMAckIn' is not null or undefined
+            assertParamExists('ackCrmDm', 'crmCrmDMAckIn', crmCrmDMAckIn)
+            const localVarPath = `/v1/crm/channels/dm/ack`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(crmCrmDMAckIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Starts OAuth or connects a credential-backed social page, channel, or messaging account via Hanzo Cloud and mirrors it to CRM.
+         * @summary Start OAuth or connect a social page, channel, or messaging account into CRM
+         * @param {CrmCrmChannelConnectIn} crmCrmChannelConnectIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        connectCrmChannel: async (crmCrmChannelConnectIn: CrmCrmChannelConnectIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'crmCrmChannelConnectIn' is not null or undefined
+            assertParamExists('connectCrmChannel', 'crmCrmChannelConnectIn', crmCrmChannelConnectIn)
+            const localVarPath = `/v1/crm/channels/connect`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(crmCrmChannelConnectIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * Handles POST /v1/crm/applications.
          * @summary Create or upsert a Startup Program application in the caller\'s organization
@@ -160,6 +306,46 @@ export const CrmApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
+         * Validates target_url, assigns a unique code when omitted, and saves a tracked short link.
+         * @summary Create or upsert a tracked CRM short link with optional UTM and person attribution
+         * @param {CrmCrmCreateShortLinkIn} crmCrmCreateShortLinkIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createCrmShortLink: async (crmCrmCreateShortLinkIn: CrmCrmCreateShortLinkIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'crmCrmCreateShortLinkIn' is not null or undefined
+            assertParamExists('createCrmShortLink', 'crmCrmCreateShortLinkIn', crmCrmCreateShortLinkIn)
+            const localVarPath = `/v1/crm/links`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(crmCrmCreateShortLinkIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Loads real CRM record and timeline context from Base and calls deps.AI to answer questions, enrich records, draft emails, or summarize history.
          * @summary AI-native CRM copilot grounded in live record and timeline context
          * @param {CrmCrmAIAssistIn} crmCrmAIAssistIn 
@@ -193,6 +379,82 @@ export const CrmApiAxiosParamCreator = function (configuration?: Configuration) 
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(crmCrmAIAssistIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Deletes a scheduled CRM automation by record ID.
+         * @summary Delete a scheduled CRM automation by record ID
+         * @param {string} id ID is the Base crm_automations record ID from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteCrmAutomation: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteCrmAutomation', 'id', id)
+            const localVarPath = `/v1/crm/automations/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Removes an organization\'s dynamic channel or MCP provider configuration.
+         * @summary Delete a dynamic channel or MCP provider configuration
+         * @param {string} provider Provider is the provider slug from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteCrmChannelProvider: async (provider: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'provider' is not null or undefined
+            assertParamExists('deleteCrmChannelProvider', 'provider', provider)
+            const localVarPath = `/v1/crm/channels/providers/{provider}`
+                .replace(`{${"provider"}}`, encodeURIComponent(String(provider)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -242,7 +504,85 @@ export const CrmApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Computes live CRM pipeline, win rate, entity, task, and outreach metrics from Base, caching snapshots per org/pipeline for 30s with singleflight coalescing and write invalidation.
+         * Deletes a tracked short link by Base record ID.
+         * @summary Delete a tracked CRM short link by record ID
+         * @param {string} id ID is the Base short_links record ID from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteCrmShortLink: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteCrmShortLink', 'id', id)
+            const localVarPath = `/v1/crm/links/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Compiles structured Shopify-style customer segmentation rules or presets against Base, computes matched revenue metrics, and optionally materializes the matched customers into a Base campaign list.
+         * @summary Evaluate structured customer segments or presets and optionally sync a campaign list
+         * @param {CrmCrmEvaluateSegmentIn} crmCrmEvaluateSegmentIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        evaluateCrmSegment: async (crmCrmEvaluateSegmentIn: CrmCrmEvaluateSegmentIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'crmCrmEvaluateSegmentIn' is not null or undefined
+            assertParamExists('evaluateCrmSegment', 'crmCrmEvaluateSegmentIn', crmCrmEvaluateSegmentIn)
+            const localVarPath = `/v1/crm/segments/evaluate`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(crmCrmEvaluateSegmentIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Computes live CRM pipeline, win rate, entity, task, and outreach metrics from Base and Hanzo Datastore, caching snapshots per org/pipeline in KV (coord.Cached) with singleflight coalescing and event-driven invalidation on writes.
          * @summary Compute CRM pipeline, win rate, entity, task, and outreach funnel analytics
          * @param {string} [pipeline] Pipeline optionally limits deal stage breakdowns to \&quot;sales\&quot; or \&quot;fundraising\&quot; (empty returns both).
          * @param {boolean} [refresh] Refresh bypasses the 30-second analytics TTL cache when true.
@@ -376,6 +716,46 @@ export const CrmApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
+         * Records one push/webhook event for a connected social page, YouTube channel, TikTok account, published post, comment, or DM directly into Base CRM.
+         * @summary Ingest event-driven webhook or lifecycle notifications from connected social pages, channels, and posts into CRM
+         * @param {CrmCrmChannelEventIn} crmCrmChannelEventIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        ingestCrmChannelEvent: async (crmCrmChannelEventIn: CrmCrmChannelEventIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'crmCrmChannelEventIn' is not null or undefined
+            assertParamExists('ingestCrmChannelEvent', 'crmCrmChannelEventIn', crmCrmChannelEventIn)
+            const localVarPath = `/v1/crm/channels/events`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(crmCrmChannelEventIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Matches an inbound email sender to a CRM person, files an inbound email activity on their timeline, and advances their outreach status to \"replied\".
          * @summary Ingest an inbound email reply, log it to the matched person\'s timeline, and advance outreach to replied
          * @param {CrmCrmInboundEmailIn} crmCrmInboundEmailIn 
@@ -409,6 +789,86 @@ export const CrmApiAxiosParamCreator = function (configuration?: Configuration) 
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(crmCrmInboundEmailIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Resolves or creates the company and person for an omnichannel interaction, files an idempotent activity on their timeline, updates contacted and outreach state, invalidates analytics cache, and emits crm.interaction.<channel>.
+         * @summary Ingest an omnichannel interaction (DM, PR, social, or insight), resolve or create the company/person, log it to their timeline, and emit crm.interaction.<channel>
+         * @param {CrmCrmOmnichannelIn} crmCrmOmnichannelIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        ingestCrmOmnichannelInbound: async (crmCrmOmnichannelIn: CrmCrmOmnichannelIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'crmCrmOmnichannelIn' is not null or undefined
+            assertParamExists('ingestCrmOmnichannelInbound', 'crmCrmOmnichannelIn', crmCrmOmnichannelIn)
+            const localVarPath = `/v1/crm/omnichannel/inbound`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(crmCrmOmnichannelIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Receives Shopify customer, order, refund, and abandoned checkout webhooks (verifying X-Shopify-Hmac-Sha256 when configured) and mirrors every purchase, refund, consent, tag, and B2B company into the CRM automatically.
+         * @summary Receive Shopify order, refund, customer, and checkout webhooks into CRM
+         * @param {CrmCrmShopifyWebhookIn} crmCrmShopifyWebhookIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        ingestShopifyCrmWebhook: async (crmCrmShopifyWebhookIn: CrmCrmShopifyWebhookIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'crmCrmShopifyWebhookIn' is not null or undefined
+            assertParamExists('ingestShopifyCrmWebhook', 'crmCrmShopifyWebhookIn', crmCrmShopifyWebhookIn)
+            const localVarPath = `/v1/crm/webhooks/shopify`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(crmCrmShopifyWebhookIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -466,6 +926,182 @@ export const CrmApiAxiosParamCreator = function (configuration?: Configuration) 
 
             if (perPage !== undefined) {
                 localVarQueryParameter['perPage'] = perPage;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists scheduled CRM automations for the caller\'s organization.
+         * @summary List scheduled CRM outreach and MCP automations
+         * @param {string} [kind] Kind optionally filters automations by kind.
+         * @param {string} [channel] Channel optionally filters automations by channel.
+         * @param {string} [enabled] Enabled optionally filters by enabled state (\&quot;true\&quot; or \&quot;false\&quot;).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listCrmAutomations: async (kind?: string, channel?: string, enabled?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/crm/automations`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (kind !== undefined) {
+                localVarQueryParameter['kind'] = kind;
+            }
+
+            if (channel !== undefined) {
+                localVarQueryParameter['channel'] = channel;
+            }
+
+            if (enabled !== undefined) {
+                localVarQueryParameter['enabled'] = enabled;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists all organization-configured dynamic channels and MCP providers.
+         * @summary List dynamic channel and MCP provider configurations for the caller\'s organization
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listCrmChannelProviders: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/crm/channels/providers`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns a unified view of all connected social pages/channels (Facebook Pages, YouTube Channels, TikTok Accounts, Instagram, LinkedIn, X, Threads, Bluesky, Mastodon, Pinterest, Reddit, Twitch, Discord, Telegram, WhatsApp, Slack) alongside provider readiness, live CRM activity counts, and Hanzo Datastore event metrics, cached in KV (coord.Cached) with event-driven invalidation.
+         * @summary List connected social pages, channels, messaging readiness, and CRM channel activity counts
+         * @param {boolean} [refresh] Refresh bypasses the KV/RAM channels cache when true.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listCrmChannels: async (refresh?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/crm/channels`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (refresh !== undefined) {
+                localVarQueryParameter['refresh'] = refresh;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Aggregates Base CRM DM activities and matched People records into grouped two-way conversations sorted newest-first with outbox telemetry.
+         * @summary List grouped two-way DM threads and browser-bridge outbox items across channels
+         * @param {string} [channel] Channel filters to a specific DM channel (for example \&quot;linkedin_dm\&quot;, \&quot;facebook_dm\&quot;, \&quot;instagram_dm\&quot;, \&quot;x_dm\&quot;, or \&quot;all\&quot;).
+         * @param {string} [status] Status filters threads by routing status (\&quot;all\&quot;, \&quot;queued\&quot;, \&quot;delivered\&quot;, \&quot;failed\&quot;, \&quot;inbound\&quot;, \&quot;replied\&quot;).
+         * @param {string} [q] Q searches across participant names, handles, LinkedIn URLs, and message bodies.
+         * @param {number} [limit] Limit bounds how many threads are returned (default 50, max 200).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listCrmDmThreads: async (channel?: string, status?: string, q?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/crm/channels/dm/threads`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (channel !== undefined) {
+                localVarQueryParameter['channel'] = channel;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (q !== undefined) {
+                localVarQueryParameter['q'] = q;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
             }
 
 
@@ -573,6 +1209,94 @@ export const CrmApiAxiosParamCreator = function (configuration?: Configuration) 
 
             if (skipTotal !== undefined) {
                 localVarQueryParameter['skip_total'] = skipTotal;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns Shopify-style curated customer and B2B segments.
+         * @summary List Shopify-parity customer and B2B segment presets
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listCrmSegmentPresets: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/crm/segments/presets`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Lists tracked CRM short links for the caller\'s organization.
+         * @summary List tracked CRM short links and click counters for the caller\'s organization
+         * @param {string} [personId] PersonID optionally filters links targeting a specific person.
+         * @param {string} [channel] Channel optionally filters links by outreach channel.
+         * @param {string} [campaign] Campaign optionally filters links by campaign name.
+         * @param {number} [limit] Limit bounds how many links are returned (default 100, max 500).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listCrmShortLinks: async (personId?: string, channel?: string, campaign?: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/crm/links`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (personId !== undefined) {
+                localVarQueryParameter['person_id'] = personId;
+            }
+
+            if (channel !== undefined) {
+                localVarQueryParameter['channel'] = channel;
+            }
+
+            if (campaign !== undefined) {
+                localVarQueryParameter['campaign'] = campaign;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
             }
 
 
@@ -715,6 +1439,129 @@ export const CrmApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
+         * Records a commerce, refund, subscription, store-credit, or abandoned-checkout transaction against an organization\'s CRM customer profile, updating lifetime spend, RFM score, B2B company totals, and chronological timeline.
+         * @summary Record a commerce, subscription, refund, store-credit, or abandoned-checkout event against CRM
+         * @param {CrmCrmRecordTransactionIn} crmCrmRecordTransactionIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        recordCrmTransaction: async (crmCrmRecordTransactionIn: CrmCrmRecordTransactionIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'crmCrmRecordTransactionIn' is not null or undefined
+            assertParamExists('recordCrmTransaction', 'crmCrmRecordTransactionIn', crmCrmRecordTransactionIn)
+            const localVarPath = `/v1/crm/transactions`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(crmCrmRecordTransactionIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Handles public GET /v1/crm/l/:code clicks: increments counters, logs a CRM insight activity + outreach=\"clicked\" when matched to a person, emits link_clicked on the event plane, and responds with a 302 redirect appending UTMs.
+         * @summary Public tracked short link 302 redirect that logs a CRM insight activity and emits link_clicked
+         * @param {string} code Code is the tracked short link slug from the path.
+         * @param {string} [org] Org optionally hints the organization when local cache/KV index is cold.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        redirectCrmShortLink: async (code: string, org?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'code' is not null or undefined
+            assertParamExists('redirectCrmShortLink', 'code', code)
+            const localVarPath = `/v1/crm/l/{code}`
+                .replace(`{${"code"}}`, encodeURIComponent(String(code)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (org !== undefined) {
+                localVarQueryParameter['org'] = org;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Executes a scheduled CRM automation immediately, queuing any DM follow-up, logging timeline activity onto the target person, updating run state, and emitting telemetry.
+         * @summary Execute a scheduled CRM automation immediately and emit crm.automation.ran telemetry
+         * @param {string} id ID is the Base crm_automations record ID from the path.
+         * @param {CrmCrmRunAutomationIn} crmCrmRunAutomationIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        runCrmAutomation: async (id: string, crmCrmRunAutomationIn: CrmCrmRunAutomationIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('runCrmAutomation', 'id', id)
+            // verify required parameter 'crmCrmRunAutomationIn' is not null or undefined
+            assertParamExists('runCrmAutomation', 'crmCrmRunAutomationIn', crmCrmRunAutomationIn)
+            const localVarPath = `/v1/crm/automations/{id}/run`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(crmCrmRunAutomationIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Runs a cross-object search across allowed CRM collections for the caller\'s organization.
          * @summary Search across CRM objects for the caller\'s organization
          * @param {string} [q] Q is the search query matched across searchable fields of each target object.
@@ -757,6 +1604,46 @@ export const CrmApiAxiosParamCreator = function (configuration?: Configuration) 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Dispatches an outbound Direct Message through the connected Cloud provider transport (when connected + RecipientID is set) and records the DM onto the recipient\'s omnichannel CRM timeline via one canonical endpoint.
+         * @summary Send, queue for browser bridge, or log a 1:1 Direct Message across connected social and messaging channels
+         * @param {CrmCrmChannelDMIn} crmCrmChannelDMIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        sendCrmChannelDm: async (crmCrmChannelDMIn: CrmCrmChannelDMIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'crmCrmChannelDMIn' is not null or undefined
+            assertParamExists('sendCrmChannelDm', 'crmCrmChannelDMIn', crmCrmChannelDMIn)
+            const localVarPath = `/v1/crm/channels/dm`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(crmCrmChannelDMIn, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -855,6 +1742,86 @@ export const CrmApiAxiosParamCreator = function (configuration?: Configuration) 
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * Creates or updates a scheduled CRM automation.
+         * @summary Create or update a scheduled CRM outreach or MCP automation
+         * @param {CrmCrmUpsertAutomationIn} crmCrmUpsertAutomationIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        upsertCrmAutomation: async (crmCrmUpsertAutomationIn: CrmCrmUpsertAutomationIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'crmCrmUpsertAutomationIn' is not null or undefined
+            assertParamExists('upsertCrmAutomation', 'crmCrmUpsertAutomationIn', crmCrmUpsertAutomationIn)
+            const localVarPath = `/v1/crm/automations`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(crmCrmUpsertAutomationIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Creates or updates an org-scoped dynamic channel or MCP provider.
+         * @summary Create or update a dynamic channel or MCP provider configuration
+         * @param {CrmCrmChannelProviderUpsertIn} crmCrmChannelProviderUpsertIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        upsertCrmChannelProvider: async (crmCrmChannelProviderUpsertIn: CrmCrmChannelProviderUpsertIn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'crmCrmChannelProviderUpsertIn' is not null or undefined
+            assertParamExists('upsertCrmChannelProvider', 'crmCrmChannelProviderUpsertIn', crmCrmChannelProviderUpsertIn)
+            const localVarPath = `/v1/crm/channels/providers`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(crmCrmChannelProviderUpsertIn, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -865,6 +1832,32 @@ export const CrmApiAxiosParamCreator = function (configuration?: Configuration) 
 export const CrmApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CrmApiAxiosParamCreator(configuration)
     return {
+        /**
+         * Records browser/ZAP delivery or failure for a queued DM activity.
+         * @summary Confirm browser or webhook delivery status for a queued DM activity
+         * @param {CrmCrmDMAckIn} crmCrmDMAckIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async ackCrmDm(crmCrmDMAckIn: CrmCrmDMAckIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CrmCrmDMAckOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.ackCrmDm(crmCrmDMAckIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CrmApi.ackCrmDm']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Starts OAuth or connects a credential-backed social page, channel, or messaging account via Hanzo Cloud and mirrors it to CRM.
+         * @summary Start OAuth or connect a social page, channel, or messaging account into CRM
+         * @param {CrmCrmChannelConnectIn} crmCrmChannelConnectIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async connectCrmChannel(crmCrmChannelConnectIn: CrmCrmChannelConnectIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CrmCrmChannelConnectOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.connectCrmChannel(crmCrmChannelConnectIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CrmApi.connectCrmChannel']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
         /**
          * Handles POST /v1/crm/applications.
          * @summary Create or upsert a Startup Program application in the caller\'s organization
@@ -893,6 +1886,19 @@ export const CrmApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Validates target_url, assigns a unique code when omitted, and saves a tracked short link.
+         * @summary Create or upsert a tracked CRM short link with optional UTM and person attribution
+         * @param {CrmCrmCreateShortLinkIn} crmCrmCreateShortLinkIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async createCrmShortLink(crmCrmCreateShortLinkIn: CrmCrmCreateShortLinkIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CrmCrmShortLink>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.createCrmShortLink(crmCrmCreateShortLinkIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CrmApi.createCrmShortLink']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Loads real CRM record and timeline context from Base and calls deps.AI to answer questions, enrich records, draft emails, or summarize history.
          * @summary AI-native CRM copilot grounded in live record and timeline context
          * @param {CrmCrmAIAssistIn} crmCrmAIAssistIn 
@@ -903,6 +1909,32 @@ export const CrmApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.crmAiAssist(crmCrmAIAssistIn, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CrmApi.crmAiAssist']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Deletes a scheduled CRM automation by record ID.
+         * @summary Delete a scheduled CRM automation by record ID
+         * @param {string} id ID is the Base crm_automations record ID from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteCrmAutomation(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CrmCrmDeleteAutomationOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteCrmAutomation(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CrmApi.deleteCrmAutomation']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Removes an organization\'s dynamic channel or MCP provider configuration.
+         * @summary Delete a dynamic channel or MCP provider configuration
+         * @param {string} provider Provider is the provider slug from the URL path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteCrmChannelProvider(provider: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CrmCrmChannelProviderDeleteOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteCrmChannelProvider(provider, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CrmApi.deleteCrmChannelProvider']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -920,7 +1952,33 @@ export const CrmApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Computes live CRM pipeline, win rate, entity, task, and outreach metrics from Base, caching snapshots per org/pipeline for 30s with singleflight coalescing and write invalidation.
+         * Deletes a tracked short link by Base record ID.
+         * @summary Delete a tracked CRM short link by record ID
+         * @param {string} id ID is the Base short_links record ID from the path.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteCrmShortLink(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CrmCrmDeleteShortLinkOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteCrmShortLink(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CrmApi.deleteCrmShortLink']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Compiles structured Shopify-style customer segmentation rules or presets against Base, computes matched revenue metrics, and optionally materializes the matched customers into a Base campaign list.
+         * @summary Evaluate structured customer segments or presets and optionally sync a campaign list
+         * @param {CrmCrmEvaluateSegmentIn} crmCrmEvaluateSegmentIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async evaluateCrmSegment(crmCrmEvaluateSegmentIn: CrmCrmEvaluateSegmentIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CrmCrmEvaluateSegmentOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.evaluateCrmSegment(crmCrmEvaluateSegmentIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CrmApi.evaluateCrmSegment']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Computes live CRM pipeline, win rate, entity, task, and outreach metrics from Base and Hanzo Datastore, caching snapshots per org/pipeline in KV (coord.Cached) with singleflight coalescing and event-driven invalidation on writes.
          * @summary Compute CRM pipeline, win rate, entity, task, and outreach funnel analytics
          * @param {string} [pipeline] Pipeline optionally limits deal stage breakdowns to \&quot;sales\&quot; or \&quot;fundraising\&quot; (empty returns both).
          * @param {boolean} [refresh] Refresh bypasses the 30-second analytics TTL cache when true.
@@ -963,6 +2021,19 @@ export const CrmApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Records one push/webhook event for a connected social page, YouTube channel, TikTok account, published post, comment, or DM directly into Base CRM.
+         * @summary Ingest event-driven webhook or lifecycle notifications from connected social pages, channels, and posts into CRM
+         * @param {CrmCrmChannelEventIn} crmCrmChannelEventIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async ingestCrmChannelEvent(crmCrmChannelEventIn: CrmCrmChannelEventIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CrmCrmChannelEventOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.ingestCrmChannelEvent(crmCrmChannelEventIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CrmApi.ingestCrmChannelEvent']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Matches an inbound email sender to a CRM person, files an inbound email activity on their timeline, and advances their outreach status to \"replied\".
          * @summary Ingest an inbound email reply, log it to the matched person\'s timeline, and advance outreach to replied
          * @param {CrmCrmInboundEmailIn} crmCrmInboundEmailIn 
@@ -973,6 +2044,32 @@ export const CrmApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ingestCrmInboundEmail(crmCrmInboundEmailIn, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CrmApi.ingestCrmInboundEmail']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Resolves or creates the company and person for an omnichannel interaction, files an idempotent activity on their timeline, updates contacted and outreach state, invalidates analytics cache, and emits crm.interaction.<channel>.
+         * @summary Ingest an omnichannel interaction (DM, PR, social, or insight), resolve or create the company/person, log it to their timeline, and emit crm.interaction.<channel>
+         * @param {CrmCrmOmnichannelIn} crmCrmOmnichannelIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async ingestCrmOmnichannelInbound(crmCrmOmnichannelIn: CrmCrmOmnichannelIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CrmCrmOmnichannelOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.ingestCrmOmnichannelInbound(crmCrmOmnichannelIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CrmApi.ingestCrmOmnichannelInbound']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Receives Shopify customer, order, refund, and abandoned checkout webhooks (verifying X-Shopify-Hmac-Sha256 when configured) and mirrors every purchase, refund, consent, tag, and B2B company into the CRM automatically.
+         * @summary Receive Shopify order, refund, customer, and checkout webhooks into CRM
+         * @param {CrmCrmShopifyWebhookIn} crmCrmShopifyWebhookIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async ingestShopifyCrmWebhook(crmCrmShopifyWebhookIn: CrmCrmShopifyWebhookIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CrmCrmShopifyWebhookOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.ingestShopifyCrmWebhook(crmCrmShopifyWebhookIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CrmApi.ingestShopifyCrmWebhook']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -991,6 +2088,62 @@ export const CrmApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.listCrmApplications(stage, tier1, search, sort, page, perPage, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CrmApi.listCrmApplications']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists scheduled CRM automations for the caller\'s organization.
+         * @summary List scheduled CRM outreach and MCP automations
+         * @param {string} [kind] Kind optionally filters automations by kind.
+         * @param {string} [channel] Channel optionally filters automations by channel.
+         * @param {string} [enabled] Enabled optionally filters by enabled state (\&quot;true\&quot; or \&quot;false\&quot;).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async listCrmAutomations(kind?: string, channel?: string, enabled?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CrmCrmListAutomationsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listCrmAutomations(kind, channel, enabled, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CrmApi.listCrmAutomations']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists all organization-configured dynamic channels and MCP providers.
+         * @summary List dynamic channel and MCP provider configurations for the caller\'s organization
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async listCrmChannelProviders(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CrmCrmChannelProvidersOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listCrmChannelProviders(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CrmApi.listCrmChannelProviders']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns a unified view of all connected social pages/channels (Facebook Pages, YouTube Channels, TikTok Accounts, Instagram, LinkedIn, X, Threads, Bluesky, Mastodon, Pinterest, Reddit, Twitch, Discord, Telegram, WhatsApp, Slack) alongside provider readiness, live CRM activity counts, and Hanzo Datastore event metrics, cached in KV (coord.Cached) with event-driven invalidation.
+         * @summary List connected social pages, channels, messaging readiness, and CRM channel activity counts
+         * @param {boolean} [refresh] Refresh bypasses the KV/RAM channels cache when true.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async listCrmChannels(refresh?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CrmCrmChannelsHubOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listCrmChannels(refresh, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CrmApi.listCrmChannels']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Aggregates Base CRM DM activities and matched People records into grouped two-way conversations sorted newest-first with outbox telemetry.
+         * @summary List grouped two-way DM threads and browser-bridge outbox items across channels
+         * @param {string} [channel] Channel filters to a specific DM channel (for example \&quot;linkedin_dm\&quot;, \&quot;facebook_dm\&quot;, \&quot;instagram_dm\&quot;, \&quot;x_dm\&quot;, or \&quot;all\&quot;).
+         * @param {string} [status] Status filters threads by routing status (\&quot;all\&quot;, \&quot;queued\&quot;, \&quot;delivered\&quot;, \&quot;failed\&quot;, \&quot;inbound\&quot;, \&quot;replied\&quot;).
+         * @param {string} [q] Q searches across participant names, handles, LinkedIn URLs, and message bodies.
+         * @param {number} [limit] Limit bounds how many threads are returned (default 50, max 200).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async listCrmDmThreads(channel?: string, status?: string, q?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CrmCrmDMThreadsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listCrmDmThreads(channel, status, q, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CrmApi.listCrmDmThreads']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1023,6 +2176,34 @@ export const CrmApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.listCrmRecords(object, filter, sort, search, page, perPage, expand, skipTotal, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CrmApi.listCrmRecords']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns Shopify-style curated customer and B2B segments.
+         * @summary List Shopify-parity customer and B2B segment presets
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async listCrmSegmentPresets(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CrmCrmListSegmentPresetsOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listCrmSegmentPresets(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CrmApi.listCrmSegmentPresets']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Lists tracked CRM short links for the caller\'s organization.
+         * @summary List tracked CRM short links and click counters for the caller\'s organization
+         * @param {string} [personId] PersonID optionally filters links targeting a specific person.
+         * @param {string} [channel] Channel optionally filters links by outreach channel.
+         * @param {string} [campaign] Campaign optionally filters links by campaign name.
+         * @param {number} [limit] Limit bounds how many links are returned (default 100, max 500).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async listCrmShortLinks(personId?: string, channel?: string, campaign?: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CrmCrmListShortLinksOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listCrmShortLinks(personId, channel, campaign, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CrmApi.listCrmShortLinks']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1067,6 +2248,47 @@ export const CrmApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Records a commerce, refund, subscription, store-credit, or abandoned-checkout transaction against an organization\'s CRM customer profile, updating lifetime spend, RFM score, B2B company totals, and chronological timeline.
+         * @summary Record a commerce, subscription, refund, store-credit, or abandoned-checkout event against CRM
+         * @param {CrmCrmRecordTransactionIn} crmCrmRecordTransactionIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async recordCrmTransaction(crmCrmRecordTransactionIn: CrmCrmRecordTransactionIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CrmCrmRecordTransactionOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.recordCrmTransaction(crmCrmRecordTransactionIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CrmApi.recordCrmTransaction']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Handles public GET /v1/crm/l/:code clicks: increments counters, logs a CRM insight activity + outreach=\"clicked\" when matched to a person, emits link_clicked on the event plane, and responds with a 302 redirect appending UTMs.
+         * @summary Public tracked short link 302 redirect that logs a CRM insight activity and emits link_clicked
+         * @param {string} code Code is the tracked short link slug from the path.
+         * @param {string} [org] Org optionally hints the organization when local cache/KV index is cold.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async redirectCrmShortLink(code: string, org?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProblemDetails>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.redirectCrmShortLink(code, org, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CrmApi.redirectCrmShortLink']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Executes a scheduled CRM automation immediately, queuing any DM follow-up, logging timeline activity onto the target person, updating run state, and emitting telemetry.
+         * @summary Execute a scheduled CRM automation immediately and emit crm.automation.ran telemetry
+         * @param {string} id ID is the Base crm_automations record ID from the path.
+         * @param {CrmCrmRunAutomationIn} crmCrmRunAutomationIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async runCrmAutomation(id: string, crmCrmRunAutomationIn: CrmCrmRunAutomationIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CrmCrmRunAutomationOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.runCrmAutomation(id, crmCrmRunAutomationIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CrmApi.runCrmAutomation']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Runs a cross-object search across allowed CRM collections for the caller\'s organization.
          * @summary Search across CRM objects for the caller\'s organization
          * @param {string} [q] Q is the search query matched across searchable fields of each target object.
@@ -1079,6 +2301,19 @@ export const CrmApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.searchCrm(q, objects, limit, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['CrmApi.searchCrm']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Dispatches an outbound Direct Message through the connected Cloud provider transport (when connected + RecipientID is set) and records the DM onto the recipient\'s omnichannel CRM timeline via one canonical endpoint.
+         * @summary Send, queue for browser bridge, or log a 1:1 Direct Message across connected social and messaging channels
+         * @param {CrmCrmChannelDMIn} crmCrmChannelDMIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async sendCrmChannelDm(crmCrmChannelDMIn: CrmCrmChannelDMIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CrmCrmChannelDMOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.sendCrmChannelDm(crmCrmChannelDMIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CrmApi.sendCrmChannelDm']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1110,6 +2345,32 @@ export const CrmApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['CrmApi.updateCrmRecord']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * Creates or updates a scheduled CRM automation.
+         * @summary Create or update a scheduled CRM outreach or MCP automation
+         * @param {CrmCrmUpsertAutomationIn} crmCrmUpsertAutomationIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async upsertCrmAutomation(crmCrmUpsertAutomationIn: CrmCrmUpsertAutomationIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CrmCrmAutomation>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.upsertCrmAutomation(crmCrmUpsertAutomationIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CrmApi.upsertCrmAutomation']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Creates or updates an org-scoped dynamic channel or MCP provider.
+         * @summary Create or update a dynamic channel or MCP provider configuration
+         * @param {CrmCrmChannelProviderUpsertIn} crmCrmChannelProviderUpsertIn 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async upsertCrmChannelProvider(crmCrmChannelProviderUpsertIn: CrmCrmChannelProviderUpsertIn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CrmCrmChannelProviderOut>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.upsertCrmChannelProvider(crmCrmChannelProviderUpsertIn, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CrmApi.upsertCrmChannelProvider']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -1120,6 +2381,26 @@ export const CrmApiFp = function(configuration?: Configuration) {
 export const CrmApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = CrmApiFp(configuration)
     return {
+        /**
+         * Records browser/ZAP delivery or failure for a queued DM activity.
+         * @summary Confirm browser or webhook delivery status for a queued DM activity
+         * @param {CrmApiAckCrmDmRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        ackCrmDm(requestParameters: CrmApiAckCrmDmRequest, options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmDMAckOut> {
+            return localVarFp.ackCrmDm(requestParameters.crmCrmDMAckIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Starts OAuth or connects a credential-backed social page, channel, or messaging account via Hanzo Cloud and mirrors it to CRM.
+         * @summary Start OAuth or connect a social page, channel, or messaging account into CRM
+         * @param {CrmApiConnectCrmChannelRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        connectCrmChannel(requestParameters: CrmApiConnectCrmChannelRequest, options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmChannelConnectOut> {
+            return localVarFp.connectCrmChannel(requestParameters.crmCrmChannelConnectIn, options).then((request) => request(axios, basePath));
+        },
         /**
          * Handles POST /v1/crm/applications.
          * @summary Create or upsert a Startup Program application in the caller\'s organization
@@ -1141,6 +2422,16 @@ export const CrmApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.createCrmRecord(requestParameters.object, requestParameters.crmCrmCreateRecordIn, options).then((request) => request(axios, basePath));
         },
         /**
+         * Validates target_url, assigns a unique code when omitted, and saves a tracked short link.
+         * @summary Create or upsert a tracked CRM short link with optional UTM and person attribution
+         * @param {CrmApiCreateCrmShortLinkRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createCrmShortLink(requestParameters: CrmApiCreateCrmShortLinkRequest, options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmShortLink> {
+            return localVarFp.createCrmShortLink(requestParameters.crmCrmCreateShortLinkIn, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Loads real CRM record and timeline context from Base and calls deps.AI to answer questions, enrich records, draft emails, or summarize history.
          * @summary AI-native CRM copilot grounded in live record and timeline context
          * @param {CrmApiCrmAiAssistRequest} requestParameters Request parameters.
@@ -1149,6 +2440,26 @@ export const CrmApiFactory = function (configuration?: Configuration, basePath?:
          */
         crmAiAssist(requestParameters: CrmApiCrmAiAssistRequest, options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmAIAssistOut> {
             return localVarFp.crmAiAssist(requestParameters.crmCrmAIAssistIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Deletes a scheduled CRM automation by record ID.
+         * @summary Delete a scheduled CRM automation by record ID
+         * @param {CrmApiDeleteCrmAutomationRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteCrmAutomation(requestParameters: CrmApiDeleteCrmAutomationRequest, options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmDeleteAutomationOut> {
+            return localVarFp.deleteCrmAutomation(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Removes an organization\'s dynamic channel or MCP provider configuration.
+         * @summary Delete a dynamic channel or MCP provider configuration
+         * @param {CrmApiDeleteCrmChannelProviderRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteCrmChannelProvider(requestParameters: CrmApiDeleteCrmChannelProviderRequest, options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmChannelProviderDeleteOut> {
+            return localVarFp.deleteCrmChannelProvider(requestParameters.provider, options).then((request) => request(axios, basePath));
         },
         /**
          * Deletes a single CRM record after confirming it exists in the caller\'s organization.
@@ -1161,7 +2472,27 @@ export const CrmApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.deleteCrmRecord(requestParameters.object, requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Computes live CRM pipeline, win rate, entity, task, and outreach metrics from Base, caching snapshots per org/pipeline for 30s with singleflight coalescing and write invalidation.
+         * Deletes a tracked short link by Base record ID.
+         * @summary Delete a tracked CRM short link by record ID
+         * @param {CrmApiDeleteCrmShortLinkRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteCrmShortLink(requestParameters: CrmApiDeleteCrmShortLinkRequest, options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmDeleteShortLinkOut> {
+            return localVarFp.deleteCrmShortLink(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Compiles structured Shopify-style customer segmentation rules or presets against Base, computes matched revenue metrics, and optionally materializes the matched customers into a Base campaign list.
+         * @summary Evaluate structured customer segments or presets and optionally sync a campaign list
+         * @param {CrmApiEvaluateCrmSegmentRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        evaluateCrmSegment(requestParameters: CrmApiEvaluateCrmSegmentRequest, options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmEvaluateSegmentOut> {
+            return localVarFp.evaluateCrmSegment(requestParameters.crmCrmEvaluateSegmentIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Computes live CRM pipeline, win rate, entity, task, and outreach metrics from Base and Hanzo Datastore, caching snapshots per org/pipeline in KV (coord.Cached) with singleflight coalescing and event-driven invalidation on writes.
          * @summary Compute CRM pipeline, win rate, entity, task, and outreach funnel analytics
          * @param {CrmApiGetCrmAnalyticsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1191,6 +2522,16 @@ export const CrmApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.getCrmRecord(requestParameters.object, requestParameters.id, requestParameters.expand, requestParameters.include, options).then((request) => request(axios, basePath));
         },
         /**
+         * Records one push/webhook event for a connected social page, YouTube channel, TikTok account, published post, comment, or DM directly into Base CRM.
+         * @summary Ingest event-driven webhook or lifecycle notifications from connected social pages, channels, and posts into CRM
+         * @param {CrmApiIngestCrmChannelEventRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        ingestCrmChannelEvent(requestParameters: CrmApiIngestCrmChannelEventRequest, options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmChannelEventOut> {
+            return localVarFp.ingestCrmChannelEvent(requestParameters.crmCrmChannelEventIn, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Matches an inbound email sender to a CRM person, files an inbound email activity on their timeline, and advances their outreach status to \"replied\".
          * @summary Ingest an inbound email reply, log it to the matched person\'s timeline, and advance outreach to replied
          * @param {CrmApiIngestCrmInboundEmailRequest} requestParameters Request parameters.
@@ -1201,6 +2542,26 @@ export const CrmApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.ingestCrmInboundEmail(requestParameters.crmCrmInboundEmailIn, options).then((request) => request(axios, basePath));
         },
         /**
+         * Resolves or creates the company and person for an omnichannel interaction, files an idempotent activity on their timeline, updates contacted and outreach state, invalidates analytics cache, and emits crm.interaction.<channel>.
+         * @summary Ingest an omnichannel interaction (DM, PR, social, or insight), resolve or create the company/person, log it to their timeline, and emit crm.interaction.<channel>
+         * @param {CrmApiIngestCrmOmnichannelInboundRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        ingestCrmOmnichannelInbound(requestParameters: CrmApiIngestCrmOmnichannelInboundRequest, options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmOmnichannelOut> {
+            return localVarFp.ingestCrmOmnichannelInbound(requestParameters.crmCrmOmnichannelIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Receives Shopify customer, order, refund, and abandoned checkout webhooks (verifying X-Shopify-Hmac-Sha256 when configured) and mirrors every purchase, refund, consent, tag, and B2B company into the CRM automatically.
+         * @summary Receive Shopify order, refund, customer, and checkout webhooks into CRM
+         * @param {CrmApiIngestShopifyCrmWebhookRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        ingestShopifyCrmWebhook(requestParameters: CrmApiIngestShopifyCrmWebhookRequest, options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmShopifyWebhookOut> {
+            return localVarFp.ingestShopifyCrmWebhook(requestParameters.crmCrmShopifyWebhookIn, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Handles GET /v1/crm/applications.
          * @summary List Startup Program and accelerator applications for the caller\'s organization
          * @param {CrmApiListCrmApplicationsRequest} requestParameters Request parameters.
@@ -1209,6 +2570,45 @@ export const CrmApiFactory = function (configuration?: Configuration, basePath?:
          */
         listCrmApplications(requestParameters: CrmApiListCrmApplicationsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmListApplicationsOut> {
             return localVarFp.listCrmApplications(requestParameters.stage, requestParameters.tier1, requestParameters.search, requestParameters.sort, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists scheduled CRM automations for the caller\'s organization.
+         * @summary List scheduled CRM outreach and MCP automations
+         * @param {CrmApiListCrmAutomationsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listCrmAutomations(requestParameters: CrmApiListCrmAutomationsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmListAutomationsOut> {
+            return localVarFp.listCrmAutomations(requestParameters.kind, requestParameters.channel, requestParameters.enabled, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists all organization-configured dynamic channels and MCP providers.
+         * @summary List dynamic channel and MCP provider configurations for the caller\'s organization
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listCrmChannelProviders(options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmChannelProvidersOut> {
+            return localVarFp.listCrmChannelProviders(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns a unified view of all connected social pages/channels (Facebook Pages, YouTube Channels, TikTok Accounts, Instagram, LinkedIn, X, Threads, Bluesky, Mastodon, Pinterest, Reddit, Twitch, Discord, Telegram, WhatsApp, Slack) alongside provider readiness, live CRM activity counts, and Hanzo Datastore event metrics, cached in KV (coord.Cached) with event-driven invalidation.
+         * @summary List connected social pages, channels, messaging readiness, and CRM channel activity counts
+         * @param {CrmApiListCrmChannelsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listCrmChannels(requestParameters: CrmApiListCrmChannelsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmChannelsHubOut> {
+            return localVarFp.listCrmChannels(requestParameters.refresh, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Aggregates Base CRM DM activities and matched People records into grouped two-way conversations sorted newest-first with outbox telemetry.
+         * @summary List grouped two-way DM threads and browser-bridge outbox items across channels
+         * @param {CrmApiListCrmDmThreadsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listCrmDmThreads(requestParameters: CrmApiListCrmDmThreadsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmDMThreadsOut> {
+            return localVarFp.listCrmDmThreads(requestParameters.channel, requestParameters.status, requestParameters.q, requestParameters.limit, options).then((request) => request(axios, basePath));
         },
         /**
          * Returns the organization\'s CRM object catalog and field schemas.
@@ -1228,6 +2628,25 @@ export const CrmApiFactory = function (configuration?: Configuration, basePath?:
          */
         listCrmRecords(requestParameters: CrmApiListCrmRecordsRequest, options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmListRecordsOut> {
             return localVarFp.listCrmRecords(requestParameters.object, requestParameters.filter, requestParameters.sort, requestParameters.search, requestParameters.page, requestParameters.perPage, requestParameters.expand, requestParameters.skipTotal, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns Shopify-style curated customer and B2B segments.
+         * @summary List Shopify-parity customer and B2B segment presets
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listCrmSegmentPresets(options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmListSegmentPresetsOut> {
+            return localVarFp.listCrmSegmentPresets(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Lists tracked CRM short links for the caller\'s organization.
+         * @summary List tracked CRM short links and click counters for the caller\'s organization
+         * @param {CrmApiListCrmShortLinksRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listCrmShortLinks(requestParameters: CrmApiListCrmShortLinksRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmListShortLinksOut> {
+            return localVarFp.listCrmShortLinks(requestParameters.personId, requestParameters.channel, requestParameters.campaign, requestParameters.limit, options).then((request) => request(axios, basePath));
         },
         /**
          * Writes an activity onto a person, company, deal, or candidate timeline.
@@ -1260,6 +2679,36 @@ export const CrmApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.moveCrmDealStage(requestParameters.id, requestParameters.crmCrmMoveDealStageIn, options).then((request) => request(axios, basePath));
         },
         /**
+         * Records a commerce, refund, subscription, store-credit, or abandoned-checkout transaction against an organization\'s CRM customer profile, updating lifetime spend, RFM score, B2B company totals, and chronological timeline.
+         * @summary Record a commerce, subscription, refund, store-credit, or abandoned-checkout event against CRM
+         * @param {CrmApiRecordCrmTransactionRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        recordCrmTransaction(requestParameters: CrmApiRecordCrmTransactionRequest, options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmRecordTransactionOut> {
+            return localVarFp.recordCrmTransaction(requestParameters.crmCrmRecordTransactionIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Handles public GET /v1/crm/l/:code clicks: increments counters, logs a CRM insight activity + outreach=\"clicked\" when matched to a person, emits link_clicked on the event plane, and responds with a 302 redirect appending UTMs.
+         * @summary Public tracked short link 302 redirect that logs a CRM insight activity and emits link_clicked
+         * @param {CrmApiRedirectCrmShortLinkRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        redirectCrmShortLink(requestParameters: CrmApiRedirectCrmShortLinkRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProblemDetails> {
+            return localVarFp.redirectCrmShortLink(requestParameters.code, requestParameters.org, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Executes a scheduled CRM automation immediately, queuing any DM follow-up, logging timeline activity onto the target person, updating run state, and emitting telemetry.
+         * @summary Execute a scheduled CRM automation immediately and emit crm.automation.ran telemetry
+         * @param {CrmApiRunCrmAutomationRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        runCrmAutomation(requestParameters: CrmApiRunCrmAutomationRequest, options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmRunAutomationOut> {
+            return localVarFp.runCrmAutomation(requestParameters.id, requestParameters.crmCrmRunAutomationIn, options).then((request) => request(axios, basePath));
+        },
+        /**
          * Runs a cross-object search across allowed CRM collections for the caller\'s organization.
          * @summary Search across CRM objects for the caller\'s organization
          * @param {CrmApiSearchCrmRequest} requestParameters Request parameters.
@@ -1268,6 +2717,16 @@ export const CrmApiFactory = function (configuration?: Configuration, basePath?:
          */
         searchCrm(requestParameters: CrmApiSearchCrmRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmSearchOut> {
             return localVarFp.searchCrm(requestParameters.q, requestParameters.objects, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Dispatches an outbound Direct Message through the connected Cloud provider transport (when connected + RecipientID is set) and records the DM onto the recipient\'s omnichannel CRM timeline via one canonical endpoint.
+         * @summary Send, queue for browser bridge, or log a 1:1 Direct Message across connected social and messaging channels
+         * @param {CrmApiSendCrmChannelDmRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        sendCrmChannelDm(requestParameters: CrmApiSendCrmChannelDmRequest, options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmChannelDMOut> {
+            return localVarFp.sendCrmChannelDm(requestParameters.crmCrmChannelDMIn, options).then((request) => request(axios, basePath));
         },
         /**
          * Handles PATCH /v1/crm/applications/:id.
@@ -1289,8 +2748,56 @@ export const CrmApiFactory = function (configuration?: Configuration, basePath?:
         updateCrmRecord(requestParameters: CrmApiUpdateCrmRecordRequest, options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmRecordOut> {
             return localVarFp.updateCrmRecord(requestParameters.object, requestParameters.id, requestParameters.crmCrmUpdateRecordIn, options).then((request) => request(axios, basePath));
         },
+        /**
+         * Creates or updates a scheduled CRM automation.
+         * @summary Create or update a scheduled CRM outreach or MCP automation
+         * @param {CrmApiUpsertCrmAutomationRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        upsertCrmAutomation(requestParameters: CrmApiUpsertCrmAutomationRequest, options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmAutomation> {
+            return localVarFp.upsertCrmAutomation(requestParameters.crmCrmUpsertAutomationIn, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Creates or updates an org-scoped dynamic channel or MCP provider.
+         * @summary Create or update a dynamic channel or MCP provider configuration
+         * @param {CrmApiUpsertCrmChannelProviderRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        upsertCrmChannelProvider(requestParameters: CrmApiUpsertCrmChannelProviderRequest, options?: RawAxiosRequestConfig): AxiosPromise<CrmCrmChannelProviderOut> {
+            return localVarFp.upsertCrmChannelProvider(requestParameters.crmCrmChannelProviderUpsertIn, options).then((request) => request(axios, basePath));
+        },
     };
 };
+
+/**
+ * Request parameters for ackCrmDm operation in CrmApi.
+ * @export
+ * @interface CrmApiAckCrmDmRequest
+ */
+export interface CrmApiAckCrmDmRequest {
+    /**
+     * 
+     * @type {CrmCrmDMAckIn}
+     * @memberof CrmApiAckCrmDm
+     */
+    readonly crmCrmDMAckIn: CrmCrmDMAckIn
+}
+
+/**
+ * Request parameters for connectCrmChannel operation in CrmApi.
+ * @export
+ * @interface CrmApiConnectCrmChannelRequest
+ */
+export interface CrmApiConnectCrmChannelRequest {
+    /**
+     * 
+     * @type {CrmCrmChannelConnectIn}
+     * @memberof CrmApiConnectCrmChannel
+     */
+    readonly crmCrmChannelConnectIn: CrmCrmChannelConnectIn
+}
 
 /**
  * Request parameters for createCrmApplication operation in CrmApi.
@@ -1328,6 +2835,20 @@ export interface CrmApiCreateCrmRecordRequest {
 }
 
 /**
+ * Request parameters for createCrmShortLink operation in CrmApi.
+ * @export
+ * @interface CrmApiCreateCrmShortLinkRequest
+ */
+export interface CrmApiCreateCrmShortLinkRequest {
+    /**
+     * 
+     * @type {CrmCrmCreateShortLinkIn}
+     * @memberof CrmApiCreateCrmShortLink
+     */
+    readonly crmCrmCreateShortLinkIn: CrmCrmCreateShortLinkIn
+}
+
+/**
  * Request parameters for crmAiAssist operation in CrmApi.
  * @export
  * @interface CrmApiCrmAiAssistRequest
@@ -1339,6 +2860,34 @@ export interface CrmApiCrmAiAssistRequest {
      * @memberof CrmApiCrmAiAssist
      */
     readonly crmCrmAIAssistIn: CrmCrmAIAssistIn
+}
+
+/**
+ * Request parameters for deleteCrmAutomation operation in CrmApi.
+ * @export
+ * @interface CrmApiDeleteCrmAutomationRequest
+ */
+export interface CrmApiDeleteCrmAutomationRequest {
+    /**
+     * ID is the Base crm_automations record ID from the path.
+     * @type {string}
+     * @memberof CrmApiDeleteCrmAutomation
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for deleteCrmChannelProvider operation in CrmApi.
+ * @export
+ * @interface CrmApiDeleteCrmChannelProviderRequest
+ */
+export interface CrmApiDeleteCrmChannelProviderRequest {
+    /**
+     * Provider is the provider slug from the URL path.
+     * @type {string}
+     * @memberof CrmApiDeleteCrmChannelProvider
+     */
+    readonly provider: string
 }
 
 /**
@@ -1360,6 +2909,34 @@ export interface CrmApiDeleteCrmRecordRequest {
      * @memberof CrmApiDeleteCrmRecord
      */
     readonly id: string
+}
+
+/**
+ * Request parameters for deleteCrmShortLink operation in CrmApi.
+ * @export
+ * @interface CrmApiDeleteCrmShortLinkRequest
+ */
+export interface CrmApiDeleteCrmShortLinkRequest {
+    /**
+     * ID is the Base short_links record ID from the path.
+     * @type {string}
+     * @memberof CrmApiDeleteCrmShortLink
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for evaluateCrmSegment operation in CrmApi.
+ * @export
+ * @interface CrmApiEvaluateCrmSegmentRequest
+ */
+export interface CrmApiEvaluateCrmSegmentRequest {
+    /**
+     * 
+     * @type {CrmCrmEvaluateSegmentIn}
+     * @memberof CrmApiEvaluateCrmSegment
+     */
+    readonly crmCrmEvaluateSegmentIn: CrmCrmEvaluateSegmentIn
 }
 
 /**
@@ -1433,6 +3010,20 @@ export interface CrmApiGetCrmRecordRequest {
 }
 
 /**
+ * Request parameters for ingestCrmChannelEvent operation in CrmApi.
+ * @export
+ * @interface CrmApiIngestCrmChannelEventRequest
+ */
+export interface CrmApiIngestCrmChannelEventRequest {
+    /**
+     * 
+     * @type {CrmCrmChannelEventIn}
+     * @memberof CrmApiIngestCrmChannelEvent
+     */
+    readonly crmCrmChannelEventIn: CrmCrmChannelEventIn
+}
+
+/**
  * Request parameters for ingestCrmInboundEmail operation in CrmApi.
  * @export
  * @interface CrmApiIngestCrmInboundEmailRequest
@@ -1444,6 +3035,34 @@ export interface CrmApiIngestCrmInboundEmailRequest {
      * @memberof CrmApiIngestCrmInboundEmail
      */
     readonly crmCrmInboundEmailIn: CrmCrmInboundEmailIn
+}
+
+/**
+ * Request parameters for ingestCrmOmnichannelInbound operation in CrmApi.
+ * @export
+ * @interface CrmApiIngestCrmOmnichannelInboundRequest
+ */
+export interface CrmApiIngestCrmOmnichannelInboundRequest {
+    /**
+     * 
+     * @type {CrmCrmOmnichannelIn}
+     * @memberof CrmApiIngestCrmOmnichannelInbound
+     */
+    readonly crmCrmOmnichannelIn: CrmCrmOmnichannelIn
+}
+
+/**
+ * Request parameters for ingestShopifyCrmWebhook operation in CrmApi.
+ * @export
+ * @interface CrmApiIngestShopifyCrmWebhookRequest
+ */
+export interface CrmApiIngestShopifyCrmWebhookRequest {
+    /**
+     * 
+     * @type {CrmCrmShopifyWebhookIn}
+     * @memberof CrmApiIngestShopifyCrmWebhook
+     */
+    readonly crmCrmShopifyWebhookIn: CrmCrmShopifyWebhookIn
 }
 
 /**
@@ -1493,6 +3112,83 @@ export interface CrmApiListCrmApplicationsRequest {
      * @memberof CrmApiListCrmApplications
      */
     readonly perPage?: number
+}
+
+/**
+ * Request parameters for listCrmAutomations operation in CrmApi.
+ * @export
+ * @interface CrmApiListCrmAutomationsRequest
+ */
+export interface CrmApiListCrmAutomationsRequest {
+    /**
+     * Kind optionally filters automations by kind.
+     * @type {string}
+     * @memberof CrmApiListCrmAutomations
+     */
+    readonly kind?: string
+
+    /**
+     * Channel optionally filters automations by channel.
+     * @type {string}
+     * @memberof CrmApiListCrmAutomations
+     */
+    readonly channel?: string
+
+    /**
+     * Enabled optionally filters by enabled state (\&quot;true\&quot; or \&quot;false\&quot;).
+     * @type {string}
+     * @memberof CrmApiListCrmAutomations
+     */
+    readonly enabled?: string
+}
+
+/**
+ * Request parameters for listCrmChannels operation in CrmApi.
+ * @export
+ * @interface CrmApiListCrmChannelsRequest
+ */
+export interface CrmApiListCrmChannelsRequest {
+    /**
+     * Refresh bypasses the KV/RAM channels cache when true.
+     * @type {boolean}
+     * @memberof CrmApiListCrmChannels
+     */
+    readonly refresh?: boolean
+}
+
+/**
+ * Request parameters for listCrmDmThreads operation in CrmApi.
+ * @export
+ * @interface CrmApiListCrmDmThreadsRequest
+ */
+export interface CrmApiListCrmDmThreadsRequest {
+    /**
+     * Channel filters to a specific DM channel (for example \&quot;linkedin_dm\&quot;, \&quot;facebook_dm\&quot;, \&quot;instagram_dm\&quot;, \&quot;x_dm\&quot;, or \&quot;all\&quot;).
+     * @type {string}
+     * @memberof CrmApiListCrmDmThreads
+     */
+    readonly channel?: string
+
+    /**
+     * Status filters threads by routing status (\&quot;all\&quot;, \&quot;queued\&quot;, \&quot;delivered\&quot;, \&quot;failed\&quot;, \&quot;inbound\&quot;, \&quot;replied\&quot;).
+     * @type {string}
+     * @memberof CrmApiListCrmDmThreads
+     */
+    readonly status?: string
+
+    /**
+     * Q searches across participant names, handles, LinkedIn URLs, and message bodies.
+     * @type {string}
+     * @memberof CrmApiListCrmDmThreads
+     */
+    readonly q?: string
+
+    /**
+     * Limit bounds how many threads are returned (default 50, max 200).
+     * @type {number}
+     * @memberof CrmApiListCrmDmThreads
+     */
+    readonly limit?: number
 }
 
 /**
@@ -1559,6 +3255,41 @@ export interface CrmApiListCrmRecordsRequest {
 }
 
 /**
+ * Request parameters for listCrmShortLinks operation in CrmApi.
+ * @export
+ * @interface CrmApiListCrmShortLinksRequest
+ */
+export interface CrmApiListCrmShortLinksRequest {
+    /**
+     * PersonID optionally filters links targeting a specific person.
+     * @type {string}
+     * @memberof CrmApiListCrmShortLinks
+     */
+    readonly personId?: string
+
+    /**
+     * Channel optionally filters links by outreach channel.
+     * @type {string}
+     * @memberof CrmApiListCrmShortLinks
+     */
+    readonly channel?: string
+
+    /**
+     * Campaign optionally filters links by campaign name.
+     * @type {string}
+     * @memberof CrmApiListCrmShortLinks
+     */
+    readonly campaign?: string
+
+    /**
+     * Limit bounds how many links are returned (default 100, max 500).
+     * @type {number}
+     * @memberof CrmApiListCrmShortLinks
+     */
+    readonly limit?: number
+}
+
+/**
  * Request parameters for logCrmActivity operation in CrmApi.
  * @export
  * @interface CrmApiLogCrmActivityRequest
@@ -1615,6 +3346,62 @@ export interface CrmApiMoveCrmDealStageRequest {
 }
 
 /**
+ * Request parameters for recordCrmTransaction operation in CrmApi.
+ * @export
+ * @interface CrmApiRecordCrmTransactionRequest
+ */
+export interface CrmApiRecordCrmTransactionRequest {
+    /**
+     * 
+     * @type {CrmCrmRecordTransactionIn}
+     * @memberof CrmApiRecordCrmTransaction
+     */
+    readonly crmCrmRecordTransactionIn: CrmCrmRecordTransactionIn
+}
+
+/**
+ * Request parameters for redirectCrmShortLink operation in CrmApi.
+ * @export
+ * @interface CrmApiRedirectCrmShortLinkRequest
+ */
+export interface CrmApiRedirectCrmShortLinkRequest {
+    /**
+     * Code is the tracked short link slug from the path.
+     * @type {string}
+     * @memberof CrmApiRedirectCrmShortLink
+     */
+    readonly code: string
+
+    /**
+     * Org optionally hints the organization when local cache/KV index is cold.
+     * @type {string}
+     * @memberof CrmApiRedirectCrmShortLink
+     */
+    readonly org?: string
+}
+
+/**
+ * Request parameters for runCrmAutomation operation in CrmApi.
+ * @export
+ * @interface CrmApiRunCrmAutomationRequest
+ */
+export interface CrmApiRunCrmAutomationRequest {
+    /**
+     * ID is the Base crm_automations record ID from the path.
+     * @type {string}
+     * @memberof CrmApiRunCrmAutomation
+     */
+    readonly id: string
+
+    /**
+     * 
+     * @type {CrmCrmRunAutomationIn}
+     * @memberof CrmApiRunCrmAutomation
+     */
+    readonly crmCrmRunAutomationIn: CrmCrmRunAutomationIn
+}
+
+/**
  * Request parameters for searchCrm operation in CrmApi.
  * @export
  * @interface CrmApiSearchCrmRequest
@@ -1640,6 +3427,20 @@ export interface CrmApiSearchCrmRequest {
      * @memberof CrmApiSearchCrm
      */
     readonly limit?: number
+}
+
+/**
+ * Request parameters for sendCrmChannelDm operation in CrmApi.
+ * @export
+ * @interface CrmApiSendCrmChannelDmRequest
+ */
+export interface CrmApiSendCrmChannelDmRequest {
+    /**
+     * 
+     * @type {CrmCrmChannelDMIn}
+     * @memberof CrmApiSendCrmChannelDm
+     */
+    readonly crmCrmChannelDMIn: CrmCrmChannelDMIn
 }
 
 /**
@@ -1692,12 +3493,64 @@ export interface CrmApiUpdateCrmRecordRequest {
 }
 
 /**
+ * Request parameters for upsertCrmAutomation operation in CrmApi.
+ * @export
+ * @interface CrmApiUpsertCrmAutomationRequest
+ */
+export interface CrmApiUpsertCrmAutomationRequest {
+    /**
+     * 
+     * @type {CrmCrmUpsertAutomationIn}
+     * @memberof CrmApiUpsertCrmAutomation
+     */
+    readonly crmCrmUpsertAutomationIn: CrmCrmUpsertAutomationIn
+}
+
+/**
+ * Request parameters for upsertCrmChannelProvider operation in CrmApi.
+ * @export
+ * @interface CrmApiUpsertCrmChannelProviderRequest
+ */
+export interface CrmApiUpsertCrmChannelProviderRequest {
+    /**
+     * 
+     * @type {CrmCrmChannelProviderUpsertIn}
+     * @memberof CrmApiUpsertCrmChannelProvider
+     */
+    readonly crmCrmChannelProviderUpsertIn: CrmCrmChannelProviderUpsertIn
+}
+
+/**
  * CrmApi - object-oriented interface
  * @export
  * @class CrmApi
  * @extends {BaseAPI}
  */
 export class CrmApi extends BaseAPI {
+    /**
+     * Records browser/ZAP delivery or failure for a queued DM activity.
+     * @summary Confirm browser or webhook delivery status for a queued DM activity
+     * @param {CrmApiAckCrmDmRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CrmApi
+     */
+    public ackCrmDm(requestParameters: CrmApiAckCrmDmRequest, options?: RawAxiosRequestConfig) {
+        return CrmApiFp(this.configuration).ackCrmDm(requestParameters.crmCrmDMAckIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Starts OAuth or connects a credential-backed social page, channel, or messaging account via Hanzo Cloud and mirrors it to CRM.
+     * @summary Start OAuth or connect a social page, channel, or messaging account into CRM
+     * @param {CrmApiConnectCrmChannelRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CrmApi
+     */
+    public connectCrmChannel(requestParameters: CrmApiConnectCrmChannelRequest, options?: RawAxiosRequestConfig) {
+        return CrmApiFp(this.configuration).connectCrmChannel(requestParameters.crmCrmChannelConnectIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * Handles POST /v1/crm/applications.
      * @summary Create or upsert a Startup Program application in the caller\'s organization
@@ -1723,6 +3576,18 @@ export class CrmApi extends BaseAPI {
     }
 
     /**
+     * Validates target_url, assigns a unique code when omitted, and saves a tracked short link.
+     * @summary Create or upsert a tracked CRM short link with optional UTM and person attribution
+     * @param {CrmApiCreateCrmShortLinkRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CrmApi
+     */
+    public createCrmShortLink(requestParameters: CrmApiCreateCrmShortLinkRequest, options?: RawAxiosRequestConfig) {
+        return CrmApiFp(this.configuration).createCrmShortLink(requestParameters.crmCrmCreateShortLinkIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Loads real CRM record and timeline context from Base and calls deps.AI to answer questions, enrich records, draft emails, or summarize history.
      * @summary AI-native CRM copilot grounded in live record and timeline context
      * @param {CrmApiCrmAiAssistRequest} requestParameters Request parameters.
@@ -1732,6 +3597,30 @@ export class CrmApi extends BaseAPI {
      */
     public crmAiAssist(requestParameters: CrmApiCrmAiAssistRequest, options?: RawAxiosRequestConfig) {
         return CrmApiFp(this.configuration).crmAiAssist(requestParameters.crmCrmAIAssistIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Deletes a scheduled CRM automation by record ID.
+     * @summary Delete a scheduled CRM automation by record ID
+     * @param {CrmApiDeleteCrmAutomationRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CrmApi
+     */
+    public deleteCrmAutomation(requestParameters: CrmApiDeleteCrmAutomationRequest, options?: RawAxiosRequestConfig) {
+        return CrmApiFp(this.configuration).deleteCrmAutomation(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Removes an organization\'s dynamic channel or MCP provider configuration.
+     * @summary Delete a dynamic channel or MCP provider configuration
+     * @param {CrmApiDeleteCrmChannelProviderRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CrmApi
+     */
+    public deleteCrmChannelProvider(requestParameters: CrmApiDeleteCrmChannelProviderRequest, options?: RawAxiosRequestConfig) {
+        return CrmApiFp(this.configuration).deleteCrmChannelProvider(requestParameters.provider, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1747,7 +3636,31 @@ export class CrmApi extends BaseAPI {
     }
 
     /**
-     * Computes live CRM pipeline, win rate, entity, task, and outreach metrics from Base, caching snapshots per org/pipeline for 30s with singleflight coalescing and write invalidation.
+     * Deletes a tracked short link by Base record ID.
+     * @summary Delete a tracked CRM short link by record ID
+     * @param {CrmApiDeleteCrmShortLinkRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CrmApi
+     */
+    public deleteCrmShortLink(requestParameters: CrmApiDeleteCrmShortLinkRequest, options?: RawAxiosRequestConfig) {
+        return CrmApiFp(this.configuration).deleteCrmShortLink(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Compiles structured Shopify-style customer segmentation rules or presets against Base, computes matched revenue metrics, and optionally materializes the matched customers into a Base campaign list.
+     * @summary Evaluate structured customer segments or presets and optionally sync a campaign list
+     * @param {CrmApiEvaluateCrmSegmentRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CrmApi
+     */
+    public evaluateCrmSegment(requestParameters: CrmApiEvaluateCrmSegmentRequest, options?: RawAxiosRequestConfig) {
+        return CrmApiFp(this.configuration).evaluateCrmSegment(requestParameters.crmCrmEvaluateSegmentIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Computes live CRM pipeline, win rate, entity, task, and outreach metrics from Base and Hanzo Datastore, caching snapshots per org/pipeline in KV (coord.Cached) with singleflight coalescing and event-driven invalidation on writes.
      * @summary Compute CRM pipeline, win rate, entity, task, and outreach funnel analytics
      * @param {CrmApiGetCrmAnalyticsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1783,6 +3696,18 @@ export class CrmApi extends BaseAPI {
     }
 
     /**
+     * Records one push/webhook event for a connected social page, YouTube channel, TikTok account, published post, comment, or DM directly into Base CRM.
+     * @summary Ingest event-driven webhook or lifecycle notifications from connected social pages, channels, and posts into CRM
+     * @param {CrmApiIngestCrmChannelEventRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CrmApi
+     */
+    public ingestCrmChannelEvent(requestParameters: CrmApiIngestCrmChannelEventRequest, options?: RawAxiosRequestConfig) {
+        return CrmApiFp(this.configuration).ingestCrmChannelEvent(requestParameters.crmCrmChannelEventIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Matches an inbound email sender to a CRM person, files an inbound email activity on their timeline, and advances their outreach status to \"replied\".
      * @summary Ingest an inbound email reply, log it to the matched person\'s timeline, and advance outreach to replied
      * @param {CrmApiIngestCrmInboundEmailRequest} requestParameters Request parameters.
@@ -1795,6 +3720,30 @@ export class CrmApi extends BaseAPI {
     }
 
     /**
+     * Resolves or creates the company and person for an omnichannel interaction, files an idempotent activity on their timeline, updates contacted and outreach state, invalidates analytics cache, and emits crm.interaction.<channel>.
+     * @summary Ingest an omnichannel interaction (DM, PR, social, or insight), resolve or create the company/person, log it to their timeline, and emit crm.interaction.<channel>
+     * @param {CrmApiIngestCrmOmnichannelInboundRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CrmApi
+     */
+    public ingestCrmOmnichannelInbound(requestParameters: CrmApiIngestCrmOmnichannelInboundRequest, options?: RawAxiosRequestConfig) {
+        return CrmApiFp(this.configuration).ingestCrmOmnichannelInbound(requestParameters.crmCrmOmnichannelIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Receives Shopify customer, order, refund, and abandoned checkout webhooks (verifying X-Shopify-Hmac-Sha256 when configured) and mirrors every purchase, refund, consent, tag, and B2B company into the CRM automatically.
+     * @summary Receive Shopify order, refund, customer, and checkout webhooks into CRM
+     * @param {CrmApiIngestShopifyCrmWebhookRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CrmApi
+     */
+    public ingestShopifyCrmWebhook(requestParameters: CrmApiIngestShopifyCrmWebhookRequest, options?: RawAxiosRequestConfig) {
+        return CrmApiFp(this.configuration).ingestShopifyCrmWebhook(requestParameters.crmCrmShopifyWebhookIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Handles GET /v1/crm/applications.
      * @summary List Startup Program and accelerator applications for the caller\'s organization
      * @param {CrmApiListCrmApplicationsRequest} requestParameters Request parameters.
@@ -1804,6 +3753,53 @@ export class CrmApi extends BaseAPI {
      */
     public listCrmApplications(requestParameters: CrmApiListCrmApplicationsRequest = {}, options?: RawAxiosRequestConfig) {
         return CrmApiFp(this.configuration).listCrmApplications(requestParameters.stage, requestParameters.tier1, requestParameters.search, requestParameters.sort, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists scheduled CRM automations for the caller\'s organization.
+     * @summary List scheduled CRM outreach and MCP automations
+     * @param {CrmApiListCrmAutomationsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CrmApi
+     */
+    public listCrmAutomations(requestParameters: CrmApiListCrmAutomationsRequest = {}, options?: RawAxiosRequestConfig) {
+        return CrmApiFp(this.configuration).listCrmAutomations(requestParameters.kind, requestParameters.channel, requestParameters.enabled, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists all organization-configured dynamic channels and MCP providers.
+     * @summary List dynamic channel and MCP provider configurations for the caller\'s organization
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CrmApi
+     */
+    public listCrmChannelProviders(options?: RawAxiosRequestConfig) {
+        return CrmApiFp(this.configuration).listCrmChannelProviders(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns a unified view of all connected social pages/channels (Facebook Pages, YouTube Channels, TikTok Accounts, Instagram, LinkedIn, X, Threads, Bluesky, Mastodon, Pinterest, Reddit, Twitch, Discord, Telegram, WhatsApp, Slack) alongside provider readiness, live CRM activity counts, and Hanzo Datastore event metrics, cached in KV (coord.Cached) with event-driven invalidation.
+     * @summary List connected social pages, channels, messaging readiness, and CRM channel activity counts
+     * @param {CrmApiListCrmChannelsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CrmApi
+     */
+    public listCrmChannels(requestParameters: CrmApiListCrmChannelsRequest = {}, options?: RawAxiosRequestConfig) {
+        return CrmApiFp(this.configuration).listCrmChannels(requestParameters.refresh, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Aggregates Base CRM DM activities and matched People records into grouped two-way conversations sorted newest-first with outbox telemetry.
+     * @summary List grouped two-way DM threads and browser-bridge outbox items across channels
+     * @param {CrmApiListCrmDmThreadsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CrmApi
+     */
+    public listCrmDmThreads(requestParameters: CrmApiListCrmDmThreadsRequest = {}, options?: RawAxiosRequestConfig) {
+        return CrmApiFp(this.configuration).listCrmDmThreads(requestParameters.channel, requestParameters.status, requestParameters.q, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1827,6 +3823,29 @@ export class CrmApi extends BaseAPI {
      */
     public listCrmRecords(requestParameters: CrmApiListCrmRecordsRequest, options?: RawAxiosRequestConfig) {
         return CrmApiFp(this.configuration).listCrmRecords(requestParameters.object, requestParameters.filter, requestParameters.sort, requestParameters.search, requestParameters.page, requestParameters.perPage, requestParameters.expand, requestParameters.skipTotal, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns Shopify-style curated customer and B2B segments.
+     * @summary List Shopify-parity customer and B2B segment presets
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CrmApi
+     */
+    public listCrmSegmentPresets(options?: RawAxiosRequestConfig) {
+        return CrmApiFp(this.configuration).listCrmSegmentPresets(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Lists tracked CRM short links for the caller\'s organization.
+     * @summary List tracked CRM short links and click counters for the caller\'s organization
+     * @param {CrmApiListCrmShortLinksRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CrmApi
+     */
+    public listCrmShortLinks(requestParameters: CrmApiListCrmShortLinksRequest = {}, options?: RawAxiosRequestConfig) {
+        return CrmApiFp(this.configuration).listCrmShortLinks(requestParameters.personId, requestParameters.channel, requestParameters.campaign, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1866,6 +3885,42 @@ export class CrmApi extends BaseAPI {
     }
 
     /**
+     * Records a commerce, refund, subscription, store-credit, or abandoned-checkout transaction against an organization\'s CRM customer profile, updating lifetime spend, RFM score, B2B company totals, and chronological timeline.
+     * @summary Record a commerce, subscription, refund, store-credit, or abandoned-checkout event against CRM
+     * @param {CrmApiRecordCrmTransactionRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CrmApi
+     */
+    public recordCrmTransaction(requestParameters: CrmApiRecordCrmTransactionRequest, options?: RawAxiosRequestConfig) {
+        return CrmApiFp(this.configuration).recordCrmTransaction(requestParameters.crmCrmRecordTransactionIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Handles public GET /v1/crm/l/:code clicks: increments counters, logs a CRM insight activity + outreach=\"clicked\" when matched to a person, emits link_clicked on the event plane, and responds with a 302 redirect appending UTMs.
+     * @summary Public tracked short link 302 redirect that logs a CRM insight activity and emits link_clicked
+     * @param {CrmApiRedirectCrmShortLinkRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CrmApi
+     */
+    public redirectCrmShortLink(requestParameters: CrmApiRedirectCrmShortLinkRequest, options?: RawAxiosRequestConfig) {
+        return CrmApiFp(this.configuration).redirectCrmShortLink(requestParameters.code, requestParameters.org, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Executes a scheduled CRM automation immediately, queuing any DM follow-up, logging timeline activity onto the target person, updating run state, and emitting telemetry.
+     * @summary Execute a scheduled CRM automation immediately and emit crm.automation.ran telemetry
+     * @param {CrmApiRunCrmAutomationRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CrmApi
+     */
+    public runCrmAutomation(requestParameters: CrmApiRunCrmAutomationRequest, options?: RawAxiosRequestConfig) {
+        return CrmApiFp(this.configuration).runCrmAutomation(requestParameters.id, requestParameters.crmCrmRunAutomationIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Runs a cross-object search across allowed CRM collections for the caller\'s organization.
      * @summary Search across CRM objects for the caller\'s organization
      * @param {CrmApiSearchCrmRequest} requestParameters Request parameters.
@@ -1875,6 +3930,18 @@ export class CrmApi extends BaseAPI {
      */
     public searchCrm(requestParameters: CrmApiSearchCrmRequest = {}, options?: RawAxiosRequestConfig) {
         return CrmApiFp(this.configuration).searchCrm(requestParameters.q, requestParameters.objects, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Dispatches an outbound Direct Message through the connected Cloud provider transport (when connected + RecipientID is set) and records the DM onto the recipient\'s omnichannel CRM timeline via one canonical endpoint.
+     * @summary Send, queue for browser bridge, or log a 1:1 Direct Message across connected social and messaging channels
+     * @param {CrmApiSendCrmChannelDmRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CrmApi
+     */
+    public sendCrmChannelDm(requestParameters: CrmApiSendCrmChannelDmRequest, options?: RawAxiosRequestConfig) {
+        return CrmApiFp(this.configuration).sendCrmChannelDm(requestParameters.crmCrmChannelDMIn, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1899,6 +3966,30 @@ export class CrmApi extends BaseAPI {
      */
     public updateCrmRecord(requestParameters: CrmApiUpdateCrmRecordRequest, options?: RawAxiosRequestConfig) {
         return CrmApiFp(this.configuration).updateCrmRecord(requestParameters.object, requestParameters.id, requestParameters.crmCrmUpdateRecordIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creates or updates a scheduled CRM automation.
+     * @summary Create or update a scheduled CRM outreach or MCP automation
+     * @param {CrmApiUpsertCrmAutomationRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CrmApi
+     */
+    public upsertCrmAutomation(requestParameters: CrmApiUpsertCrmAutomationRequest, options?: RawAxiosRequestConfig) {
+        return CrmApiFp(this.configuration).upsertCrmAutomation(requestParameters.crmCrmUpsertAutomationIn, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creates or updates an org-scoped dynamic channel or MCP provider.
+     * @summary Create or update a dynamic channel or MCP provider configuration
+     * @param {CrmApiUpsertCrmChannelProviderRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof CrmApi
+     */
+    public upsertCrmChannelProvider(requestParameters: CrmApiUpsertCrmChannelProviderRequest, options?: RawAxiosRequestConfig) {
+        return CrmApiFp(this.configuration).upsertCrmChannelProvider(requestParameters.crmCrmChannelProviderUpsertIn, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

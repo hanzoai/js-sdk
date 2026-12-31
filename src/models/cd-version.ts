@@ -66,7 +66,7 @@ export interface CdVersion {
      */
     'smoked'?: Array<string>;
     /**
-     * State answers \"is this commit green?\": passed, failed, running, queued or none, over the latest attempt of each workflow on it. A superseded attempt counts only for a job of it that ran and did not pass (forge.Speaks): it can fail the commit, never pass it.
+     * State answers \"is this commit green?\": passed, failed, running, queued or none, over the latest attempt of each workflow on it. A superseded attempt counts only for a job of it that ran and did not pass (factory.Speaks): it can fail the commit, never pass it.
      * @type {string}
      * @memberof CdVersion
      */

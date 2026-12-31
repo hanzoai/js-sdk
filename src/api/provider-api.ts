@@ -22,9 +22,9 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import type { ForgeJob } from '../models';
+import type { FactoryJob } from '../models';
 // @ts-ignore
-import type { ForgeLaunched } from '../models';
+import type { FactoryLaunched } from '../models';
 // @ts-ignore
 import type { ProblemDetails } from '../models';
 // @ts-ignore
@@ -3007,14 +3007,14 @@ export const ProviderApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Receives Hanzo Factory\'s workflow_job delivery. The signature over the raw body is checked against the secret at KMS forge.WebhookRef before anything is decoded; a queued job becomes one ephemeral runner Job on the cluster, started for exactly that job: its runner takes that job and no other, under its org\'s own runner credential, which only the pod\'s broker holds. A job of a pull request, of any action, also writes what its commit\'s runs say to GitHub as the commit status hanzo/ci. Every other action is answered 200 and ignored.
-         * @summary Forge workflow_job webhook
-         * @param {ForgeJob} [forgeJob] 
+         * Receives Hanzo Factory\'s workflow_job delivery. The signature over the raw body is checked against the secret at KMS factory.WebhookRef before anything is decoded; a queued job becomes one ephemeral runner Job on the cluster, started for exactly that job: its runner takes that job and no other, under its org\'s own runner credential, which only the pod\'s broker holds. A job of a pull request, of any action, also writes what its commit\'s runs say to GitHub as the commit status hanzo/ci. Every other action is answered 200 and ignored.
+         * @summary Factory workflow_job webhook
+         * @param {FactoryJob} [factoryJob] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        postProviderForgeWebhook: async (forgeJob?: ForgeJob, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/v1/provider/forge/webhook`;
+        postProviderFactoryWebhook: async (factoryJob?: FactoryJob, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/provider/factory/webhook`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -3037,7 +3037,7 @@ export const ProviderApiAxiosParamCreator = function (configuration?: Configurat
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(forgeJob, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(factoryJob, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -3667,7 +3667,7 @@ export const ProviderApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * The address GitLab delivers Merge Request, Issue, Note, and Push hooks to. Each verified delivery is handed to the automations engine as a verified `gitlab` trigger (skipping bot actors to prevent automation loops), enabling unified tri-forge (Factory, GitHub, GitLab) triage into Hanzo Inbox.  Authentication is the secret token GitLab echoes in `X-Gitlab-Token`, verified fail-closed in constant time against the organization\'s KMS secret (with `GITLAB_WEBHOOK_SECRET` fallback for group/system hooks). Missing or invalid tokens are refused with 401; unknown organizations and unsupported event kinds answer a benign 200 so GitLab does not retry-storm.  The caller here is the PLATFORM, not a Hanzo tenant, so there is no bearer and no principal. The signature check IS the authentication, and it fails closed. The tenant is never read from the payload either: it is resolved from the verified platform identifier through the connection map, so an event from a workspace nobody connected does nothing. Refusals are written with their own status rather than being flattened to a 500, so a rejected signature reads as 401 and a malformed body as 400.
+         * The address GitLab delivers Merge Request, Issue, Note, and Push hooks to. Each verified delivery is handed to the automations engine as a verified `gitlab` trigger (skipping bot actors to prevent automation loops), enabling unified tri-provider (Factory, GitHub, GitLab) triage into Hanzo Inbox.  Authentication is the secret token GitLab echoes in `X-Gitlab-Token`, verified fail-closed in constant time against the organization\'s KMS secret (with `GITLAB_WEBHOOK_SECRET` fallback for group/system hooks). Missing or invalid tokens are refused with 401; unknown organizations and unsupported event kinds answer a benign 200 so GitLab does not retry-storm.  The caller here is the PLATFORM, not a Hanzo tenant, so there is no bearer and no principal. The signature check IS the authentication, and it fails closed. The tenant is never read from the payload either: it is resolved from the verified platform identifier through the connection map, so an event from a workspace nobody connected does nothing. Refusals are written with their own status rather than being flattened to a 500, so a rejected signature reads as 401 and a malformed body as 400.
          * @summary GitLab webhook
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -6022,16 +6022,16 @@ export const ProviderApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Receives Hanzo Factory\'s workflow_job delivery. The signature over the raw body is checked against the secret at KMS forge.WebhookRef before anything is decoded; a queued job becomes one ephemeral runner Job on the cluster, started for exactly that job: its runner takes that job and no other, under its org\'s own runner credential, which only the pod\'s broker holds. A job of a pull request, of any action, also writes what its commit\'s runs say to GitHub as the commit status hanzo/ci. Every other action is answered 200 and ignored.
-         * @summary Forge workflow_job webhook
-         * @param {ForgeJob} [forgeJob] 
+         * Receives Hanzo Factory\'s workflow_job delivery. The signature over the raw body is checked against the secret at KMS factory.WebhookRef before anything is decoded; a queued job becomes one ephemeral runner Job on the cluster, started for exactly that job: its runner takes that job and no other, under its org\'s own runner credential, which only the pod\'s broker holds. A job of a pull request, of any action, also writes what its commit\'s runs say to GitHub as the commit status hanzo/ci. Every other action is answered 200 and ignored.
+         * @summary Factory workflow_job webhook
+         * @param {FactoryJob} [factoryJob] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async postProviderForgeWebhook(forgeJob?: ForgeJob, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ForgeLaunched>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderForgeWebhook(forgeJob, options);
+        async postProviderFactoryWebhook(factoryJob?: FactoryJob, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FactoryLaunched>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postProviderFactoryWebhook(factoryJob, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderForgeWebhook']?.[localVarOperationServerIndex]?.url;
+            const localVarOperationServerBasePath = operationServerMap['ProviderApi.postProviderFactoryWebhook']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -6237,7 +6237,7 @@ export const ProviderApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * The address GitLab delivers Merge Request, Issue, Note, and Push hooks to. Each verified delivery is handed to the automations engine as a verified `gitlab` trigger (skipping bot actors to prevent automation loops), enabling unified tri-forge (Factory, GitHub, GitLab) triage into Hanzo Inbox.  Authentication is the secret token GitLab echoes in `X-Gitlab-Token`, verified fail-closed in constant time against the organization\'s KMS secret (with `GITLAB_WEBHOOK_SECRET` fallback for group/system hooks). Missing or invalid tokens are refused with 401; unknown organizations and unsupported event kinds answer a benign 200 so GitLab does not retry-storm.  The caller here is the PLATFORM, not a Hanzo tenant, so there is no bearer and no principal. The signature check IS the authentication, and it fails closed. The tenant is never read from the payload either: it is resolved from the verified platform identifier through the connection map, so an event from a workspace nobody connected does nothing. Refusals are written with their own status rather than being flattened to a 500, so a rejected signature reads as 401 and a malformed body as 400.
+         * The address GitLab delivers Merge Request, Issue, Note, and Push hooks to. Each verified delivery is handed to the automations engine as a verified `gitlab` trigger (skipping bot actors to prevent automation loops), enabling unified tri-provider (Factory, GitHub, GitLab) triage into Hanzo Inbox.  Authentication is the secret token GitLab echoes in `X-Gitlab-Token`, verified fail-closed in constant time against the organization\'s KMS secret (with `GITLAB_WEBHOOK_SECRET` fallback for group/system hooks). Missing or invalid tokens are refused with 401; unknown organizations and unsupported event kinds answer a benign 200 so GitLab does not retry-storm.  The caller here is the PLATFORM, not a Hanzo tenant, so there is no bearer and no principal. The signature check IS the authentication, and it fails closed. The tenant is never read from the payload either: it is resolved from the verified platform identifier through the connection map, so an event from a workspace nobody connected does nothing. Refusals are written with their own status rather than being flattened to a 500, so a rejected signature reads as 401 and a malformed body as 400.
          * @summary GitLab webhook
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -7385,14 +7385,14 @@ export const ProviderApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.postProviderFacebookDm(requestParameters.providerMetaSurfaceDMSendIn, options).then((request) => request(axios, basePath));
         },
         /**
-         * Receives Hanzo Factory\'s workflow_job delivery. The signature over the raw body is checked against the secret at KMS forge.WebhookRef before anything is decoded; a queued job becomes one ephemeral runner Job on the cluster, started for exactly that job: its runner takes that job and no other, under its org\'s own runner credential, which only the pod\'s broker holds. A job of a pull request, of any action, also writes what its commit\'s runs say to GitHub as the commit status hanzo/ci. Every other action is answered 200 and ignored.
-         * @summary Forge workflow_job webhook
-         * @param {ProviderApiPostProviderForgeWebhookRequest} requestParameters Request parameters.
+         * Receives Hanzo Factory\'s workflow_job delivery. The signature over the raw body is checked against the secret at KMS factory.WebhookRef before anything is decoded; a queued job becomes one ephemeral runner Job on the cluster, started for exactly that job: its runner takes that job and no other, under its org\'s own runner credential, which only the pod\'s broker holds. A job of a pull request, of any action, also writes what its commit\'s runs say to GitHub as the commit status hanzo/ci. Every other action is answered 200 and ignored.
+         * @summary Factory workflow_job webhook
+         * @param {ProviderApiPostProviderFactoryWebhookRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        postProviderForgeWebhook(requestParameters: ProviderApiPostProviderForgeWebhookRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ForgeLaunched> {
-            return localVarFp.postProviderForgeWebhook(requestParameters.forgeJob, options).then((request) => request(axios, basePath));
+        postProviderFactoryWebhook(requestParameters: ProviderApiPostProviderFactoryWebhookRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<FactoryLaunched> {
+            return localVarFp.postProviderFactoryWebhook(requestParameters.factoryJob, options).then((request) => request(axios, basePath));
         },
         /**
          * Forks either an owner-qualified repository (\"owner/repo\", using the caller\'s connected personal GitHub OAuth token or a matching installation grant) or a bare repository name granted to the org\'s installation.  GitHub\'s fork is ASYNCHRONOUS: it answers 202 with the target repo and populates it in the background, and it answers the same 202 when the fork already exists. So this reports what GitHub said rather than waiting — a call that blocked until the clone finished would time out on a large repository and tell the caller nothing it does not already know.
@@ -7543,7 +7543,7 @@ export const ProviderApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.postProviderGitlabProjects(requestParameters.providerGitlabCreateProjectReq, options).then((request) => request(axios, basePath));
         },
         /**
-         * The address GitLab delivers Merge Request, Issue, Note, and Push hooks to. Each verified delivery is handed to the automations engine as a verified `gitlab` trigger (skipping bot actors to prevent automation loops), enabling unified tri-forge (Factory, GitHub, GitLab) triage into Hanzo Inbox.  Authentication is the secret token GitLab echoes in `X-Gitlab-Token`, verified fail-closed in constant time against the organization\'s KMS secret (with `GITLAB_WEBHOOK_SECRET` fallback for group/system hooks). Missing or invalid tokens are refused with 401; unknown organizations and unsupported event kinds answer a benign 200 so GitLab does not retry-storm.  The caller here is the PLATFORM, not a Hanzo tenant, so there is no bearer and no principal. The signature check IS the authentication, and it fails closed. The tenant is never read from the payload either: it is resolved from the verified platform identifier through the connection map, so an event from a workspace nobody connected does nothing. Refusals are written with their own status rather than being flattened to a 500, so a rejected signature reads as 401 and a malformed body as 400.
+         * The address GitLab delivers Merge Request, Issue, Note, and Push hooks to. Each verified delivery is handed to the automations engine as a verified `gitlab` trigger (skipping bot actors to prevent automation loops), enabling unified tri-provider (Factory, GitHub, GitLab) triage into Hanzo Inbox.  Authentication is the secret token GitLab echoes in `X-Gitlab-Token`, verified fail-closed in constant time against the organization\'s KMS secret (with `GITLAB_WEBHOOK_SECRET` fallback for group/system hooks). Missing or invalid tokens are refused with 401; unknown organizations and unsupported event kinds answer a benign 200 so GitLab does not retry-storm.  The caller here is the PLATFORM, not a Hanzo tenant, so there is no bearer and no principal. The signature check IS the authentication, and it fails closed. The tenant is never read from the payload either: it is resolved from the verified platform identifier through the connection map, so an event from a workspace nobody connected does nothing. Refusals are written with their own status rather than being flattened to a 500, so a rejected signature reads as 401 and a malformed body as 400.
          * @summary GitLab webhook
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -8778,17 +8778,17 @@ export interface ProviderApiPostProviderFacebookDmRequest {
 }
 
 /**
- * Request parameters for postProviderForgeWebhook operation in ProviderApi.
+ * Request parameters for postProviderFactoryWebhook operation in ProviderApi.
  * @export
- * @interface ProviderApiPostProviderForgeWebhookRequest
+ * @interface ProviderApiPostProviderFactoryWebhookRequest
  */
-export interface ProviderApiPostProviderForgeWebhookRequest {
+export interface ProviderApiPostProviderFactoryWebhookRequest {
     /**
      * 
-     * @type {ForgeJob}
-     * @memberof ProviderApiPostProviderForgeWebhook
+     * @type {FactoryJob}
+     * @memberof ProviderApiPostProviderFactoryWebhook
      */
-    readonly forgeJob?: ForgeJob
+    readonly factoryJob?: FactoryJob
 }
 
 /**
@@ -10162,15 +10162,15 @@ export class ProviderApi extends BaseAPI {
     }
 
     /**
-     * Receives Hanzo Factory\'s workflow_job delivery. The signature over the raw body is checked against the secret at KMS forge.WebhookRef before anything is decoded; a queued job becomes one ephemeral runner Job on the cluster, started for exactly that job: its runner takes that job and no other, under its org\'s own runner credential, which only the pod\'s broker holds. A job of a pull request, of any action, also writes what its commit\'s runs say to GitHub as the commit status hanzo/ci. Every other action is answered 200 and ignored.
-     * @summary Forge workflow_job webhook
-     * @param {ProviderApiPostProviderForgeWebhookRequest} requestParameters Request parameters.
+     * Receives Hanzo Factory\'s workflow_job delivery. The signature over the raw body is checked against the secret at KMS factory.WebhookRef before anything is decoded; a queued job becomes one ephemeral runner Job on the cluster, started for exactly that job: its runner takes that job and no other, under its org\'s own runner credential, which only the pod\'s broker holds. A job of a pull request, of any action, also writes what its commit\'s runs say to GitHub as the commit status hanzo/ci. Every other action is answered 200 and ignored.
+     * @summary Factory workflow_job webhook
+     * @param {ProviderApiPostProviderFactoryWebhookRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ProviderApi
      */
-    public postProviderForgeWebhook(requestParameters: ProviderApiPostProviderForgeWebhookRequest = {}, options?: RawAxiosRequestConfig) {
-        return ProviderApiFp(this.configuration).postProviderForgeWebhook(requestParameters.forgeJob, options).then((request) => request(this.axios, this.basePath));
+    public postProviderFactoryWebhook(requestParameters: ProviderApiPostProviderFactoryWebhookRequest = {}, options?: RawAxiosRequestConfig) {
+        return ProviderApiFp(this.configuration).postProviderFactoryWebhook(requestParameters.factoryJob, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -10352,7 +10352,7 @@ export class ProviderApi extends BaseAPI {
     }
 
     /**
-     * The address GitLab delivers Merge Request, Issue, Note, and Push hooks to. Each verified delivery is handed to the automations engine as a verified `gitlab` trigger (skipping bot actors to prevent automation loops), enabling unified tri-forge (Factory, GitHub, GitLab) triage into Hanzo Inbox.  Authentication is the secret token GitLab echoes in `X-Gitlab-Token`, verified fail-closed in constant time against the organization\'s KMS secret (with `GITLAB_WEBHOOK_SECRET` fallback for group/system hooks). Missing or invalid tokens are refused with 401; unknown organizations and unsupported event kinds answer a benign 200 so GitLab does not retry-storm.  The caller here is the PLATFORM, not a Hanzo tenant, so there is no bearer and no principal. The signature check IS the authentication, and it fails closed. The tenant is never read from the payload either: it is resolved from the verified platform identifier through the connection map, so an event from a workspace nobody connected does nothing. Refusals are written with their own status rather than being flattened to a 500, so a rejected signature reads as 401 and a malformed body as 400.
+     * The address GitLab delivers Merge Request, Issue, Note, and Push hooks to. Each verified delivery is handed to the automations engine as a verified `gitlab` trigger (skipping bot actors to prevent automation loops), enabling unified tri-provider (Factory, GitHub, GitLab) triage into Hanzo Inbox.  Authentication is the secret token GitLab echoes in `X-Gitlab-Token`, verified fail-closed in constant time against the organization\'s KMS secret (with `GITLAB_WEBHOOK_SECRET` fallback for group/system hooks). Missing or invalid tokens are refused with 401; unknown organizations and unsupported event kinds answer a benign 200 so GitLab does not retry-storm.  The caller here is the PLATFORM, not a Hanzo tenant, so there is no bearer and no principal. The signature check IS the authentication, and it fails closed. The tenant is never read from the payload either: it is resolved from the verified platform identifier through the connection map, so an event from a workspace nobody connected does nothing. Refusals are written with their own status rather than being flattened to a 500, so a rejected signature reads as 401 and a malformed body as 400.
      * @summary GitLab webhook
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

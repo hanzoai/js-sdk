@@ -314,7 +314,7 @@ export const TaskApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * Returns one board of your org by its key — the repository name. 404 when your org has no repository under that key, or when your own forge account cannot see it.
+         * Returns one board of your org by its key — the repository name. 404 when your org has no repository under that key, or when your own Hanzo Factory account cannot see it.
          * @summary Returns one board of your org by its key — the repository name.
          * @param {string} key Key is the project\&#39;s org-unique handle: 2-8 uppercase alphanumerics starting with a letter (\&quot;ENG\&quot;, \&quot;OPS2\&quot;). Matched case-insensitively.
          * @param {*} [options] Override http request option.
@@ -634,9 +634,9 @@ export const TaskApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * Opens a work item on the board, filed as YOU, where the repository lives: an issue on the deployment\'s forge, or on GitHub for a repository Hanzo Factory mirrors from there or does not hold at all. Answers 201 with the card: its `number`, its `id`, and the issue\'s address as `url`. A create that cannot say what it made answers 502, never an empty 2xx.  The column and priority are written as LABELS, which is what makes the card and the issue the same object: someone relabelling in the web UI has moved your card.  Asked for in a chat thread, the issue is bound to that thread, and what happens to it on GitHub is said there.
-         * @summary Opens a work item on the board, filed as YOU, where the repository lives: an issue on the deployment\'s forge, or on GitHub for a repository Hanzo Factory mirrors from there or does not hold at all.
-         * @param {string} key Key is the board — the repository name, from the path. &#x60;owner/name&#x60;, or &#x60;github.com/owner/name&#x60;, names a repository on GitHub that no board on the forge stands for.
+         * Opens a work item on the board, filed as YOU, where the repository lives: an issue on Hanzo Factory, or on GitHub for a repository Hanzo Factory mirrors from there or does not hold at all. Answers 201 with the card: its `number`, its `id`, and the issue\'s address as `url`. A create that cannot say what it made answers 502, never an empty 2xx.  The column and priority are written as LABELS, which is what makes the card and the issue the same object: someone relabelling in the web UI has moved your card.  Asked for in a chat thread, the issue is bound to that thread, and what happens to it on GitHub is said there.
+         * @summary Opens a work item on the board, filed as YOU, where the repository lives: an issue on Hanzo Factory, or on GitHub for a repository Hanzo Factory mirrors from there or does not hold at all.
+         * @param {string} key Key is the board — the repository name, from the path. &#x60;owner/name&#x60;, or &#x60;github.com/owner/name&#x60;, names a repository on GitHub that no board on Hanzo Factory stands for.
          * @param {TaskNewIssue} taskNewIssue 
          * @param {string} [idempotencyKey] 
          * @param {*} [options] Override http request option.
@@ -814,7 +814,7 @@ export const TaskApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns one board of your org by its key — the repository name. 404 when your org has no repository under that key, or when your own forge account cannot see it.
+         * Returns one board of your org by its key — the repository name. 404 when your org has no repository under that key, or when your own Hanzo Factory account cannot see it.
          * @summary Returns one board of your org by its key — the repository name.
          * @param {string} key Key is the project\&#39;s org-unique handle: 2-8 uppercase alphanumerics starting with a letter (\&quot;ENG\&quot;, \&quot;OPS2\&quot;). Matched case-insensitively.
          * @param {*} [options] Override http request option.
@@ -916,9 +916,9 @@ export const TaskApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Opens a work item on the board, filed as YOU, where the repository lives: an issue on the deployment\'s forge, or on GitHub for a repository Hanzo Factory mirrors from there or does not hold at all. Answers 201 with the card: its `number`, its `id`, and the issue\'s address as `url`. A create that cannot say what it made answers 502, never an empty 2xx.  The column and priority are written as LABELS, which is what makes the card and the issue the same object: someone relabelling in the web UI has moved your card.  Asked for in a chat thread, the issue is bound to that thread, and what happens to it on GitHub is said there.
-         * @summary Opens a work item on the board, filed as YOU, where the repository lives: an issue on the deployment\'s forge, or on GitHub for a repository Hanzo Factory mirrors from there or does not hold at all.
-         * @param {string} key Key is the board — the repository name, from the path. &#x60;owner/name&#x60;, or &#x60;github.com/owner/name&#x60;, names a repository on GitHub that no board on the forge stands for.
+         * Opens a work item on the board, filed as YOU, where the repository lives: an issue on Hanzo Factory, or on GitHub for a repository Hanzo Factory mirrors from there or does not hold at all. Answers 201 with the card: its `number`, its `id`, and the issue\'s address as `url`. A create that cannot say what it made answers 502, never an empty 2xx.  The column and priority are written as LABELS, which is what makes the card and the issue the same object: someone relabelling in the web UI has moved your card.  Asked for in a chat thread, the issue is bound to that thread, and what happens to it on GitHub is said there.
+         * @summary Opens a work item on the board, filed as YOU, where the repository lives: an issue on Hanzo Factory, or on GitHub for a repository Hanzo Factory mirrors from there or does not hold at all.
+         * @param {string} key Key is the board — the repository name, from the path. &#x60;owner/name&#x60;, or &#x60;github.com/owner/name&#x60;, names a repository on GitHub that no board on Hanzo Factory stands for.
          * @param {TaskNewIssue} taskNewIssue 
          * @param {string} [idempotencyKey] 
          * @param {*} [options] Override http request option.
@@ -1004,7 +1004,7 @@ export const TaskApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.getTaskProjects(options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns one board of your org by its key — the repository name. 404 when your org has no repository under that key, or when your own forge account cannot see it.
+         * Returns one board of your org by its key — the repository name. 404 when your org has no repository under that key, or when your own Hanzo Factory account cannot see it.
          * @summary Returns one board of your org by its key — the repository name.
          * @param {TaskApiGetTaskProjectsByKeyRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1073,8 +1073,8 @@ export const TaskApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.postTaskProjects(options).then((request) => request(axios, basePath));
         },
         /**
-         * Opens a work item on the board, filed as YOU, where the repository lives: an issue on the deployment\'s forge, or on GitHub for a repository Hanzo Factory mirrors from there or does not hold at all. Answers 201 with the card: its `number`, its `id`, and the issue\'s address as `url`. A create that cannot say what it made answers 502, never an empty 2xx.  The column and priority are written as LABELS, which is what makes the card and the issue the same object: someone relabelling in the web UI has moved your card.  Asked for in a chat thread, the issue is bound to that thread, and what happens to it on GitHub is said there.
-         * @summary Opens a work item on the board, filed as YOU, where the repository lives: an issue on the deployment\'s forge, or on GitHub for a repository Hanzo Factory mirrors from there or does not hold at all.
+         * Opens a work item on the board, filed as YOU, where the repository lives: an issue on Hanzo Factory, or on GitHub for a repository Hanzo Factory mirrors from there or does not hold at all. Answers 201 with the card: its `number`, its `id`, and the issue\'s address as `url`. A create that cannot say what it made answers 502, never an empty 2xx.  The column and priority are written as LABELS, which is what makes the card and the issue the same object: someone relabelling in the web UI has moved your card.  Asked for in a chat thread, the issue is bound to that thread, and what happens to it on GitHub is said there.
+         * @summary Opens a work item on the board, filed as YOU, where the repository lives: an issue on Hanzo Factory, or on GitHub for a repository Hanzo Factory mirrors from there or does not hold at all.
          * @param {TaskApiPostTaskProjectsByKeyIssuesRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1438,7 +1438,7 @@ export interface TaskApiPatchTaskProjectsByKeyIssuesByNumRequest {
  */
 export interface TaskApiPostTaskProjectsByKeyIssuesRequest {
     /**
-     * Key is the board — the repository name, from the path. &#x60;owner/name&#x60;, or &#x60;github.com/owner/name&#x60;, names a repository on GitHub that no board on the forge stands for.
+     * Key is the board — the repository name, from the path. &#x60;owner/name&#x60;, or &#x60;github.com/owner/name&#x60;, names a repository on GitHub that no board on Hanzo Factory stands for.
      * @type {string}
      * @memberof TaskApiPostTaskProjectsByKeyIssues
      */
@@ -1547,7 +1547,7 @@ export class TaskApi extends BaseAPI {
     }
 
     /**
-     * Returns one board of your org by its key — the repository name. 404 when your org has no repository under that key, or when your own forge account cannot see it.
+     * Returns one board of your org by its key — the repository name. 404 when your org has no repository under that key, or when your own Hanzo Factory account cannot see it.
      * @summary Returns one board of your org by its key — the repository name.
      * @param {TaskApiGetTaskProjectsByKeyRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1630,8 +1630,8 @@ export class TaskApi extends BaseAPI {
     }
 
     /**
-     * Opens a work item on the board, filed as YOU, where the repository lives: an issue on the deployment\'s forge, or on GitHub for a repository Hanzo Factory mirrors from there or does not hold at all. Answers 201 with the card: its `number`, its `id`, and the issue\'s address as `url`. A create that cannot say what it made answers 502, never an empty 2xx.  The column and priority are written as LABELS, which is what makes the card and the issue the same object: someone relabelling in the web UI has moved your card.  Asked for in a chat thread, the issue is bound to that thread, and what happens to it on GitHub is said there.
-     * @summary Opens a work item on the board, filed as YOU, where the repository lives: an issue on the deployment\'s forge, or on GitHub for a repository Hanzo Factory mirrors from there or does not hold at all.
+     * Opens a work item on the board, filed as YOU, where the repository lives: an issue on Hanzo Factory, or on GitHub for a repository Hanzo Factory mirrors from there or does not hold at all. Answers 201 with the card: its `number`, its `id`, and the issue\'s address as `url`. A create that cannot say what it made answers 502, never an empty 2xx.  The column and priority are written as LABELS, which is what makes the card and the issue the same object: someone relabelling in the web UI has moved your card.  Asked for in a chat thread, the issue is bound to that thread, and what happens to it on GitHub is said there.
+     * @summary Opens a work item on the board, filed as YOU, where the repository lives: an issue on Hanzo Factory, or on GitHub for a repository Hanzo Factory mirrors from there or does not hold at all.
      * @param {TaskApiPostTaskProjectsByKeyIssuesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

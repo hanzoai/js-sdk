@@ -27,7 +27,7 @@ export interface SyncEndpointView {
      */
     'connector'?: string;
     /**
-     * Locator addresses the thing INSIDE that provider, in the provider\'s own terms — an https clone URL for a hosted forge, a bare repository name for hanzo-git. It never carries a credential.
+     * Locator addresses the thing INSIDE that provider, in the provider\'s own terms — an https clone URL for a hosted git server, a bare repository name for hanzo-git. It never carries a credential.
      * @type {string}
      * @memberof SyncEndpointView
      */

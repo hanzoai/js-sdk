@@ -39,7 +39,7 @@ export interface GitLink {
      */
     'owner'?: string;
     /**
-     * Provider is \"github\", \"forge\" (git.hanzo.ai, Hanzo\'s own), or \"git\" for any other host.
+     * Provider is \"github\", \"factory\" (git.hanzo.ai, Hanzo\'s own), or \"git\" for any other host.
      * @type {string}
      * @memberof GitLink
      */
