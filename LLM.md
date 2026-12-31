@@ -324,7 +324,7 @@ failed call is not evidence about the client; retry before concluding anything.
 ## CI and release
 
 Root `hanzo.yml` holds the gate (build, wire, smoke, examples). The workflows
-that call it are **`.github/workflows/{cicd,publish}.yml`** — moved there from
+that call it are **`.hanzo/workflows/{cicd,publish}.yml`** — moved there from
 `.hanzo/workflows`, and this repo is not served at `git.hanzo.ai` (HTTPS answers
 404, SSH :22 does not answer at all), so GitHub is where it lives and where its
 runners are. A workflow in one directory is not also a job in the other; keep

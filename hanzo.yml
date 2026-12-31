@@ -2,7 +2,7 @@
 #
 # No `images:` and no `deploy:`: this is a client library. A consumer installs
 # it from npm at a tag, so what CI owes is a gate, not an artifact. Publishing
-# stays where it already is — .github/workflows/publish.yml, on a push to main.
+# stays where it already is — .hanzo/workflows/publish.yml, on a push to main.
 # Two publish paths would be one too many.
 
 test:
