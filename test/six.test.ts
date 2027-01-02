@@ -15,7 +15,7 @@ test('budget.left reports what remains, and reports nothing where nothing bounds
   t.after(bounded.restore);
 
   const a = await client().budget.left();
-  assert.equal(bounded[1].url, 'https://api.hanzo.ai/v1/allowance');
+  assert.equal(bounded[1].url, 'https://api.hanzo.ai/v1/billing/allowance');
   assert.equal(a.left, 17);
   assert.equal(a.window, 'day');
   assert.deepEqual(a.resets, new Date(1_788_000_000_000));

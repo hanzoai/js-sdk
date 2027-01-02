@@ -25,7 +25,7 @@ test('mints with client credentials and carries the token', async (t) => {
     'grant_type=client_credentials&resource=https%3A%2F%2Fapi.hanzo.ai',
   );
 
-  assert.equal(call.url, 'https://api.hanzo.ai/v1/allowance');
+  assert.equal(call.url, 'https://api.hanzo.ai/v1/billing/allowance');
   assert.equal(call.headers.authorization, 'Bearer tok-1');
 });
 

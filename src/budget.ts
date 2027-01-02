@@ -94,7 +94,7 @@ export class Budget {
 
   /** What is left of the plan's free-call allowance this period. Reading it does not spend. */
   async left(): Promise<Allowance> {
-    return value(await this.call('GET', '/v1/allowance'), (body) => {
+    return value(await this.call('GET', '/v1/billing/allowance'), (body) => {
       const b = obj(body);
       const limit = num(b['limit']);
       const used = num(b['used']);
@@ -126,7 +126,7 @@ export class Budget {
 
   /** Which console apps the org may open, and the plan slug that decides it. */
   async plan(): Promise<Plan> {
-    return value(await this.call('GET', '/v1/entitlement'), (body) => {
+    return value(await this.call('GET', '/v1/billing/entitlement'), (body) => {
       const b = obj(body);
       const apps: Record<string, boolean> = {};
       for (const [k, v] of Object.entries(obj(b['apps']))) apps[k] = bool(v);
