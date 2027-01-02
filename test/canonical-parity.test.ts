@@ -93,7 +93,7 @@ function startMockServer(): {
               id: 'job_1',
               status: 'running',
               gpu: 'dev_1:0',
-              worker: 'dgx-spark',
+              worker: 'gpu-worker-1',
               zoo_family: 'zen7',
               lineage_id: 'lin-zen7-v2g',
               experiment_id: 'exp-01',

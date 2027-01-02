@@ -849,7 +849,7 @@ test('zoo atomic generation leases (claim, renew, release) and release audit mat
     const claimed = await c.zoo.claim('zen', 'zen7', {
       holder: 'agent-1',
       work: 'ptq1-qat',
-      node: 'dgx-1',
+      node: 'gpu-node-1',
       job_id: 'job-99',
       ttl_seconds: 1800,
       track: 'exp/ptq1',

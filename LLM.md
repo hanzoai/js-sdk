@@ -388,3 +388,11 @@ so patching the emitted tree is not available and should not be invented.
 them absent from the document, 33 of those pass-throughs to a competing AI
 stack. It was never published, so nothing depended on it. The one MCP server is
 hanzoai/cloud's. This repo is client-side only.
+
+## Canonical Standards (HIP-1528)
+
+- **Naming:** Plain CS/systems nouns only (`db`, `lease`, `id`, `idempotency`, `redact`, `geo`, `meter`, `drain`, `rpc`, `cluster`, `testutil`). Never invent poetic or thesaurus-Latin identifiers (`locus`, `tenure`, `mint`, `once`, `scrub`, `locate`, `supply`, `plane`, `coord`, `kit`, `seam`, `wire`, `forge`).
+- **Endpoints & Transport:** First-party HTTP routes use `/v1/` only (including `/v1/machines`; never `/api/`). Native binary traffic runs over unified Pure-PQ mTLS 1.3 ZAP (`:9999`, `zap://<host>.zt` with no port numbers in config) and ZAP over UDS locally — zero legacy ports (`:9182`, `:2380`, `:9631`, `:19653`).
+- **Stack & Coordination:** TypeScript (`.ts`/`.tsx`) with `bun`, Python with `uv`. Coordinate multi-agent work through `hanzo-mcp` (`memory`, `tracker`, `agent`, `think`, `research`).
+- **Git Hosting:** Hanzo Factory (`git@git.zt` / `https://factory.hanzo.ai`) is canonical for pushes, PRs, issues, releases, and CI — never push to GitHub. Keep private org references and internal hostnames out of OSS repos.
+- **Project Memory:** `LLM.md` is the only tracked memory file; `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, and `QWEN.md` are gitignored local symlinks to `LLM.md`.
